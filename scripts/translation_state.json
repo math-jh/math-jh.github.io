@@ -1241,13 +1241,13 @@
     },
     "_posts/Math/Mirror_Symmetry/ko/2026-05-21-Dubrovin_Connection.md": {
       "status": "done",
-      "last_attempt_ts": 1779597328.590097,
+      "last_attempt_ts": 1779601036.6939433,
       "en_path": "_posts/Math/Mirror_Symmetry/en/2026-05-21-Dubrovin_Connection.md",
-      "ko_git_commit_ts": 1779591607.0,
-      "translated_at": "2026-05-24T04:30:01+00:00",
-      "in_chars": 18357,
-      "out_chars": 20751,
-      "reason": "pending"
+      "ko_git_commit_ts": 1779598807.0,
+      "translated_at": "2026-05-24T05:30:02+00:00",
+      "in_chars": 18364,
+      "out_chars": 20783,
+      "reason": "drift"
     },
     "_posts/Math/Multilinear_Algebra/ko/2022-12-03-Tensor_Algebras.md": {
       "status": "done",
@@ -1604,16 +1604,6 @@
       "out_chars": 17933,
       "reason": "pending"
     },
-    "_posts/Math/Scheme_Theory/ko/2026-05-07-Spectrums.md": {
-      "status": "done",
-      "last_attempt_ts": 1779568865.9424272,
-      "en_path": "_posts/Math/Scheme_Theory/en/2026-05-07-Spectrums.md",
-      "ko_git_commit_ts": 1779152404.0,
-      "translated_at": "2026-05-23T20:30:01+00:00",
-      "in_chars": 24543,
-      "out_chars": 1559,
-      "reason": "pending"
-    },
     "_posts/Math/Scheme_Theory/ko/2026-05-07-Topology_of_Schemes.md": {
       "status": "done",
       "last_attempt_ts": 1779482414.7788494,
@@ -1775,9 +1765,14 @@
       "reason": "pending"
     },
     "_posts/Math/Topology/ko/2023-11-01-Sheaves.md": {
-      "status": "failed",
-      "last_attempt_ts": 1779509701.6252182,
-      "error": "timeout after 900s"
+      "status": "done",
+      "last_attempt_ts": 1779599316.451529,
+      "en_path": "_posts/Math/Topology/en/2023-11-01-Sheaves.md",
+      "ko_git_commit_ts": 1776164421.0,
+      "translated_at": "2026-05-24T05:00:01+00:00",
+      "in_chars": 20391,
+      "out_chars": 19133,
+      "reason": "pending"
     },
     "_posts/Math/Topology/ko/2024-11-19-Open_Mappings_and_Closed_Mappings.md": {
       "status": "done",
@@ -2006,11 +2001,22 @@
       "in_chars": 17719,
       "out_chars": 8846,
       "reason": "polish"
+    },
+    "_posts/Math/Scheme_Theory/ko/2026-05-07-Spectrums.md": {
+      "status": "done",
+      "last_attempt_ts": 1779605128.9103472,
+      "en_path": "_posts/Math/Scheme_Theory/en/2026-05-07-Spectrums.md",
+      "ko_git_commit_ts": 1779152404.0,
+      "translated_at": "2026-05-24T06:45:28+00:00",
+      "in_chars": 22470,
+      "out_chars": 26566,
+      "reason": "pending",
+      "note": "manual translation by Claude (Kimi timeouts on this 30KB post); source label kept as kimi-cli"
     }
   },
   "stats": {
-    "total_done": 189,
-    "total_in_chars": 2516978,
-    "total_out_chars": 2453696
+    "total_done": 192,
+    "total_in_chars": 2578203,
+    "total_out_chars": 2520178
   }
 }
