@@ -2,16 +2,17 @@
   "files": {
     "_posts/Math/Algebraic_Structures/ko/2024-08-30-Algebras.md": {
       "status": "done",
-      "last_attempt_ts": 1779671325.2019308,
+      "last_attempt_ts": 1779786159.2278829,
       "en_path": "_posts/Math/Algebraic_Structures/en/2024-08-30-Algebras.md",
-      "ko_git_commit_ts": 1779145204.0,
-      "translated_at": "2026-05-25T01:00:04+00:00",
-      "in_chars": 29047,
-      "out_chars": 14639,
-      "reason": "polish",
+      "ko_git_commit_ts": 1779778808.0,
+      "translated_at": "2026-05-26T09:00:01+00:00",
+      "in_chars": 13847,
+      "out_chars": 14291,
+      "reason": "drift",
       "warnings": [
-        "math block count mismatch: ko=219, en=220"
-      ]
+        "math block count mismatch: ko=219, en=218"
+      ],
+      "verify_verdict": "VERDICT: safe\nCOUNTS: ko=219 en=218\nFINDINGS:\n- [intro, before def1] SAFE-REPHRASE: KO repeats $$G$$ in \"$$G$$의 덧셈\" while EN uses \"its addition\" without a math block—same meaning, one fewer block in EN.\n- [between def1 and def2] SAFE-REPHRASE: KO writes \"on $$\\rho^\\ast E$$\" as a standalone block before $$\\mu$$; EN says \"the multiplication on $$E$$ gives a map $$\\mu:\\rho^\\ast E\\times\\dots$$\"—$$\\rho^\\ast E$$ still appears inside the $$\\mu$$ block in EN.\n- [prop6 proof] SAFE-REPHRASE: EN splits $$\\bar{u}: G \\rightarrow E$$ and its full definition into two consecutive $$ blocks; KO merges them into one block.\n- [def1 block] SAFE-REPHRASE: sentence reordering (\"$$A$$-module $$E$$ 위에 $$A$$-bilinear map $$\\mu$$\" vs \"If an $$A$$-bilinear map $$\\mu$$ is given on an $$A$$-module $$E$$\") shuffles block order without changing content.\n- [historical paragraph] SAFE-REPHRASE: identical math blocks appear in different order due to clause reordering.\n- [prop12 item 4] SAFE-REPHRASE: KO order is $$E$$, $$\\mathfrak{a}$$, $$E/\\mathfrak{a}$$, $$\\mathfrak{a}$$, $$A$$; EN order is $$\\mathfrak{a}$$, $$E$$, $$E/\\mathfrak{a}$$, $$A$$, $$\\mathfrak{a}$$—same five blocks, sentence rephrased.\n- [tilde-f formula] SAFE-REPHRASE: KO uses $$f(\\x_i)^\\alpha_i$$, EN uses $$f(\\x_i)^{\\alpha_i}$$—equivalent LaTeX syntax, no semantic change."
     },
     "_posts/Math/Algebraic_Structures/ko/2024-10-07-Operations_of_Algebras.md": {
       "status": "stub",
@@ -2548,8 +2549,8 @@
     }
   },
   "stats": {
-    "total_done": 278,
-    "total_in_chars": 4816086,
-    "total_out_chars": 4102147
+    "total_done": 279,
+    "total_in_chars": 4829933,
+    "total_out_chars": 4116438
   }
 }
