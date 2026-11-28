@@ -12697,6 +12697,13 @@ L:
   defs:
   - label: '[위상수학] §집합의 내부, 폐포, 경계'
     url: /ko/math/topology/other_concepts
+- id: locally_finite_family
+  en: locally finite family
+  ko: 국소유한족
+  primary: en
+  defs:
+  - label: '[위상수학] §열린사상과 닫힌사상'
+    url: /ko/math/topology/open_mappings_and_closed_mappings
 - id: locally_free_sheaf
   en: locally free sheaf
   ko: 국소 자유층
