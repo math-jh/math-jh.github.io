@@ -46,6 +46,7 @@ LOCAL_ONLY_POST_ROOTS = (ROOT / "_posts" / "Math" / "Gromov_Witten_Theory",)
 from common import by_permalink, en_counterpart, find_box, iter_posts, parse_labels, protected_spans  # noqa: E402
 import md_lint  # noqa: E402
 from blog_file_lock import try_acquire_file_locks  # noqa: E402
+import agy_headless  # noqa: E402
 import link_relations as ledger  # noqa: E402,F401 — importers reach the ledger as core.ledger
 from cron_commit import commit_outputs, dirty_paths  # noqa: E402
 
@@ -414,8 +415,10 @@ def parse_json_value(raw: str) -> dict:
 def ask_antigravity(prompt: str) -> dict:
     proc = subprocess.run(
         # `[cron]` 접두사: 세션 리퍼가 agy 대화 db 를 봇 대화로 알아보는 표지.
-        [AGY_BIN, "--print", "[cron]\n\n" + prompt,
+        # 기본 에이전트 + 도구 차단(scripts/lib/agy_headless.py).
+        [AGY_BIN, "--print", agy_headless.cron_prompt(prompt),
          *(["--model", AGY_MODEL] if AGY_MODEL else ["--effort", AGY_EFFORT]),
+         *agy_headless.no_tools_args(),
          "--output-format", "json", "--disable-slash-commands", "--print-timeout", "15m"],
         cwd="/tmp", stdin=subprocess.DEVNULL, capture_output=True, text=True,
         timeout=MODEL_TIMEOUT,
