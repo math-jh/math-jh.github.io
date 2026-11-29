@@ -9121,6 +9121,13 @@ H:
   see:
   - label: Verma module
     id: verma_module
+- id: hilbert_cube
+  en: Hilbert cube
+  ko: 힐베르트 큐브
+  primary: en
+  defs:
+  - label: '[위상수학] §Urysohn 보조정리와 Tietze 확장정리'
+    url: /ko/math/topology/urysohn_and_tietze
 - id: hilbert_function
   en: Hilbert function
   ko: 힐베르트 함수
