@@ -15205,6 +15205,13 @@ P:
   see:
   - label: Locally compact
     id: locally_compact
+- id: paracompact_space
+  en: paracompact space
+  ko: 파라콤팩트 공간
+  primary: en
+  defs:
+  - label: '[위상수학] §파라콤팩트 공간과 단위분할'
+    url: /ko/math/topology/paracompact_spaces
 - id: parallel
   en: parallel
   ko: 평행
