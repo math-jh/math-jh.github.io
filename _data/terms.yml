@@ -3258,6 +3258,13 @@ C:
   defs:
   - label: '[리 이론] §Borel subgroup'
     url: /ko/math/lie_theory/borel_subgroup
+- id: compact_neighborhood
+  en: compact neighborhood
+  ko: 옹골근방
+  primary: en
+  defs:
+  - label: '[위상수학] §국소 옹골공간과 일점 옹골화'
+    url: /ko/math/topology/locally_compact_spaces
 - id: compact_real_form
   en: compact real form
   ko: 콤팩트 실형식
