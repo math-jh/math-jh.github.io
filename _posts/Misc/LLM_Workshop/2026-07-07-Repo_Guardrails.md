@@ -202,11 +202,11 @@ PLAN _posts/Math/Linear_Algebra/ko/2026-06-19-Quotient_Space.md: 번호 5개 shi
 ```
 {: data-filename="relabel.py shift · 출력 예시, diff와 inbound 두 줄 생략"}
 
-표의 다섯 종류는 세 함수가 센다. `shift_opening_lines`가 여는 줄과 증명 귀속을, `shift_citations`가 `is_target_file` 여부로 나눠 글 내부 참조와 inbound 인용을, `shift_data_urls`가 url 앵커를 센다.
+표의 여섯 종류는 세 함수가 센다. `shift_opening_lines`가 여는 줄·명시형 id·증명 귀속을, `shift_citations`가 `is_target_file` 여부로 나눠 글 내부 참조와 inbound 인용을, `shift_data_urls`가 url 앵커를 센다.
 
 ```python
 TALLY: dict[tuple[str, str], int] = {}   # (파일, 변경 종류) → 건수 (변경 내역 보고용)
-TALLY_KINDS = ("라벨 정의 줄", "증명 귀속", "글 내부 참조", "inbound 인용", "url 앵커")
+TALLY_KINDS = ("라벨 정의 줄", "명시형 id", "증명 귀속", "글 내부 참조", "inbound 인용", "url 앵커")
 
 
 def tally(rel: str, kind: str) -> None:
@@ -234,7 +234,24 @@ if nums2 != expected:
 
 기대값은 원래 번호마다 매핑을 적용해 정렬한 목록이고, 다시 파싱한 번호를 정렬한 목록과 원소 하나하나가 같아야 통과한다. 첫 판은 번호가 겹치지 않는지만 봤다. 그런데 `정의 6`과 `정의 6′`처럼 번호를 일부러 공유하는 박스가 있는 글에서는 중복 검사가 멀쩡한 결과도 실패로 본다. 둘째 게이트는 쓴 파일을 다시 훑어, 대상 글을 가리키는 유도형 앵커가 전부 실존하는지 본다. 두 게이트는 파일을 쓴 뒤에 돌기 때문에, 걸리면 실행은 오류로 끝나지만 쓴 내용은 남는다. 그때 되돌리는 수단이 앞의 백업이다.
 
-링크 없는 평문 언급("명제 6"), `[§정칙국소환](…/regular_local_rings)의 명제 4`처럼 앵커 없이 번호만 부른 inbound 인용, 명시형 `{#id}`(표시 번호만 밀고 id 개명은 별개 판단), 텍스트와 앵커가 이미 어긋나 있던 기존 오류는 자동으로 고치지 않고 `REVIEW` 목록으로 내놓는다.
+앵커를 손으로 지은 박스(`추정 5 {#conj5}`처럼 여는 줄에 `{#id}`가 붙은 것)는 유도형 앵커(`def3`, `prop6`)와 달리 번호에서 앵커가 나오지 않는다. 첫 판은 이 id를 그대로 두고 표시 번호만 밀었다. 그러면 5가 3으로 당겨진 박스가 `#conj5`로 남고, 사람이 앵커를 따로 고쳐야 했다.
+
+이를 바꾸자는 말은 사용자가 연구노트를 고치다 앵커 이름을 바꿔야 한다고 말하면서 나왔다. 사용자는 글을 쓰는 쪽 지침(GUIDELINE-Edit)에서 앵커 이름과 관련된 대목을 지우라고 하면서 이유를 이렇게 댔다.
+
+> relabel 파이썬이 그거 잡으라고 있는거잖아.
+
+id 개명은 이 도구가 맡고, 지침에는 번호를 따르는 id는 함께 바뀌고 커스텀 id는 그대로라는 규칙만 남았다. 도구 쪽은 id가 그 박스의 번호로 끝날 때만 번호와 함께 개명하게 됐다([51fe9f25](https://github.com/math-jh/math-jh.github.io/commit/51fe9f2594e8587c66be2339a95be5ef6cf92904)).
+
+```python
+m = re.fullmatch(r"(.*\D)(\d+)", b.anchor)
+if m and int(m.group(2)) == b.number and mapping[b.number] != b.number:
+    out[b.anchor] = f"{m.group(1)}{mapping[b.number]}"
+```
+{: data-filename="scripts/postnav/relabel.py · build_id_rename 일부 발췌"}
+
+끝자리 숫자가 박스 번호와 같아야 한다는 조건이 개명과 유지의 경계다. `명제 5 {#prop-def3}`의 3은 번호와 무관한 이름의 일부일 수 있어서, 이런 id는 계속 건드리지 않고 표시 번호만 민 채 REVIEW에 올린다. 개명이 정해지면 같은 매핑이 여는 줄의 `{#id}`, 이 id를 가리키는 `[텍스트](경로#conj5)` 인용의 앵커, `_data`의 `url:` 앵커까지 간다. 개명한 id를 쓰는 인용의 텍스트에 번호가 없으면 앵커만 바꾸고 REVIEW에 알린다. 개명 결과가 글 안의 다른 앵커와 겹치면(`{#conj5}`가 `conj3`이 되는데 이미 `conj3`이 있을 때) 쓰기 전에 멈춘다. 쓴 뒤의 둘째 게이트도 개명 전 id가 남은 인용을 `개명 전 명시형 id` 오류로 잡는다.
+
+링크 없는 평문 언급("명제 6"), `[§정칙국소환](…/regular_local_rings)의 명제 4`처럼 앵커 없이 번호만 부른 inbound 인용, 번호를 따르지 않는 커스텀 `{#id}`, 텍스트와 앵커가 이미 어긋나 있던 기존 오류는 자동으로 고치지 않고 `REVIEW` 목록으로 내놓는다.
 
 조사도 REVIEW다. 6이 7로 바뀌면 뒤 조사(이/가, 을/를, 으로/로)의 받침 범주가 바뀔 수 있어서, 한자어 숫자 읽기의 끝자리 받침으로 조사가 바뀌어야 하는 경우만 골라 알린다. `으로/로`에서 ㄹ은 받침 없음 쪽에 묶인다(칠로, 팔로). 아래 표에서 0이 ㅂ인 것은 10, 20처럼 끝자리가 0인 번호가 '십'으로 끝나기 때문이다.
 
