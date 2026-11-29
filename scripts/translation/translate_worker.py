@@ -70,10 +70,13 @@ AGY_BIN               = os.environ.get("AGY_BIN") or str(
 # AGY_MODEL 을 주면 그 ID 로 고정한다 (Gemini 계열만 — Claude·GPT 는 다른 쿼터 버킷).
 AGY_MODEL             = os.environ.get("AGY_MODEL")
 AGY_EFFORT            = os.environ.get("AGY_EFFORT") or "high"
+# agent 파일 이름이다. agy 에 `--agent` 로 넘기지 않는다 — custom agent 대화는 agy 1.5.17
+# 부터 쿼터를 4배로 깎는다(2026-11-29, scripts/lib/agy_headless.py). 기본 에이전트에 도구
+# 차단 설정을 걸고, 이 파일의 본문을 프롬프트 앞에 붙인다.
 AGY_AGENT             = os.environ.get("AGY_AGENT", "blog-translator")
 # Antigravity 7d 예측이 runs out 이면 call_translator 는 같은 프롬프트를 Gemini API 선불
 # 크레딧(TTS 와 같은 키·잔액)으로 부른다 — 판정·호출·원장은 ~/.local/bin/gemini-credit,
-# 시스템 프롬프트는 위 custom agent 파일. 거절·실패하면 agy 로 넘어간다. 과금 경로만
+# 시스템 프롬프트는 아래 agent 파일(agy 경로와 같은 본문). 거절·실패하면 agy 로 넘어간다. 과금 경로만
 # 바뀌고 TRANSLATOR_BACKEND 는 antigravity 그대로라 provenance·폴리싱 태그는 그대로다.
 # 그래서 번역·후속 워커는 Antigravity quota governor 의 정지 대상이 아니다.
 GEMINI_CREDIT_BIN     = os.environ.get("GEMINI_CREDIT_BIN") or str(
@@ -179,6 +182,7 @@ from terms_common import published_false_in_fm as _published_false_in_fm  # noqa
 
 sys.path.insert(0, str(BLOG_ROOT / "scripts" / "lib"))
 from blog_file_lock import try_acquire_file_locks  # noqa: E402
+import agy_headless  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -1798,7 +1802,10 @@ def call_translator(prompt: str, *, thinking: bool = False,
                     mcp_config_file: Optional[str] = None) -> str:
     """Run the configured headless translator and return only its response.
 
-    Antigravity is pinned to a global custom agent with ``tools: []``. Its JSON
+    Antigravity runs the default agent with every tool denied for the session
+    and the blog-translator agent file's instructions in front of the prompt
+    (no ``--agent``: custom agents draw 4x quota since agy 1.5.17; see
+    scripts/lib/agy_headless.py). Its JSON
     envelope gives us an explicit terminal status while keeping diagnostics off
     the Markdown response. Kimi's old stdin protocol remains available for a
     deliberate rollback; its optional no-tools files are retained for that path.
@@ -1822,10 +1829,10 @@ def call_translator(prompt: str, *, thinking: bool = False,
         if api_out is not None:
             return _clean_translator_output(api_out)
         # 첫 user 메시지의 리터럴 `[cron]` 은 세션 리퍼(reap-claude-sessions.py)가
-        # agy 대화 db 를 봇 대화로 알아보는 표지다.
-        args = [AGY_BIN, "--print", "[cron]\n\n" + prompt,
+        # agy 대화 db 를 봇 대화로 알아보는 표지다 — cron_prompt 가 맨 앞에 붙인다.
+        args = [AGY_BIN, "--print", agy_headless.cron_prompt(prompt, AGY_AGENT_FILE),
                 *(["--model", AGY_MODEL] if AGY_MODEL else ["--effort", AGY_EFFORT]),
-                "--agent", AGY_AGENT,
+                *agy_headless.no_tools_args(),
                 "--output-format", "json",
                 "--disable-slash-commands",
                 "--print-timeout", "60m"]
@@ -3146,7 +3153,7 @@ def cmd_dry_run(state: dict) -> int:
     if TRANSLATOR_BACKEND == "antigravity":
         print(f"  agy binary: {AGY_BIN}")
         print(f"  agy model: {AGY_MODEL or f'(CLI 기본) effort {AGY_EFFORT}'}")
-        print(f"  agy agent: {AGY_AGENT}")
+        print(f"  agy agent: default, tools denied; instructions {AGY_AGENT_FILE}")
     elif TRANSLATOR_BACKEND == "kimi":
         print(f"  kimi binary: {KIMI_BIN}")
     return 0

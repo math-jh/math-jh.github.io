@@ -17,8 +17,8 @@
 그 글에 나오는 용어의 영어=한글 표(_data/terms.yml 과 본문의 <sub> 병기),
 그 글 주제의 실제 검색어(구글·네이버 자동완성).
 
-환경변수: FM_PROFILE(korean 기본 | english — 본문의 영어 용어를 그대로 두는 과목용), FM_MODEL(기본 gemini-4-hydrogen-high), FM_AGENT(기본 blog-translator — 도구 없는
-에이전트), AGY_BIN, FM_WORK(기본 /var/tmp/blog-frontmatter).
+환경변수: FM_PROFILE(korean 기본 | english — 본문의 영어 용어를 그대로 두는 과목용), FM_MODEL(기본 gemini-4-hydrogen-high), FM_AGENT(기본 blog-translator — 프롬프트 앞에 붙일
+지침의 agent 파일 이름, 호출은 도구를 막은 기본 에이전트), AGY_BIN, FM_WORK(기본 /var/tmp/blog-frontmatter).
 """
 import concurrent.futures
 import hashlib
@@ -35,10 +35,17 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "lib"))
+import agy_headless  # noqa: E402
+
 WORK = Path(os.environ.get("FM_WORK", "/var/tmp/blog-frontmatter"))
 AGY_BIN = os.environ.get("AGY_BIN") or str(Path.home() / ".gemini/bin/agy")
 MODEL = os.environ.get("FM_MODEL", "gemini-4-hydrogen-high")
+# agent 파일 이름이다. `--agent` 로 넘기지 않고 기본 에이전트에 도구 차단을 건 뒤 이 파일의
+# 본문을 프롬프트 앞에 붙인다 — custom agent 는 agy 1.5.17 부터 쿼터를 4배로 깎는다
+# (2026-11-29, scripts/lib/agy_headless.py).
 AGENT = os.environ.get("FM_AGENT", "blog-translator")
+AGENT_FILE = Path.home() / ".gemini/config/agents" / AGENT / "agent.md"
 UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
 
 EXCERPT_RANGE = (10, 45)
@@ -198,7 +205,8 @@ def build_prompt(post, terms, queries):
 def ask(prompt):
     # 첫 메시지의 리터럴 [cron] 은 세션 리퍼가 봇 대화로 알아보는 표지다 (translate_worker 와 같은 규약).
     proc = subprocess.run(
-        [AGY_BIN, "--print", "[cron]\n\n" + prompt, "--model", MODEL, "--agent", AGENT,
+        [AGY_BIN, "--print", agy_headless.cron_prompt(prompt, AGENT_FILE), "--model", MODEL,
+         *agy_headless.no_tools_args(),
          "--output-format", "json", "--disable-slash-commands", "--print-timeout", "10m"],
         capture_output=True, text=True, stdin=subprocess.DEVNULL, cwd="/tmp", timeout=900)
     if proc.returncode != 0:

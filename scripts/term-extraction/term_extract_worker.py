@@ -77,6 +77,7 @@ import yaml  # noqa: E402
 sys.path.insert(0, str(BLOG_ROOT / "scripts/lib"))
 from blog_file_lock import try_acquire_file_locks  # noqa: E402
 from cron_commit import commit_outputs, dirty_paths  # noqa: E402
+import agy_headless  # noqa: E402
 
 STATE_PATH = SCRIPT_DIR / "term_extract_worker_state.json"
 LOCK_PATH = Path("/tmp/term-extract-worker.lock")
@@ -260,8 +261,12 @@ def _call_antigravity(prompt: str) -> str:
 
     봉투의 status 를 보지 않으면 실패한 호출의 빈 response 가 "모델이 아무것도
     못 찾았다" 와 구별되지 않는다.
+
+    기본 에이전트에 이 세션만 도구를 전부 막는다(scripts/lib/agy_headless.py) —
+    전역 설정이 always-proceed 라 막지 않으면 셸·파일 도구를 승인 없이 쓴다.
     """
-    args = [LLM_BIN, "--print", "[cron]\n\n" + prompt,
+    args = [LLM_BIN, "--print", agy_headless.cron_prompt(prompt),
+            *agy_headless.no_tools_args(),
             "--output-format", "json", "--disable-slash-commands",
             "--print-timeout", "15m"]
     args += ["--model", LLM_MODEL] if LLM_MODEL else ["--effort", LLM_EFFORT]

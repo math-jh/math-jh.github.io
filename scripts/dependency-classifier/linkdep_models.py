@@ -8,11 +8,16 @@ scheduler pick other work instead of substituting a model.
 Each call returns ``(payload, usage)``.  ``usage`` is whatever token accounting
 the CLI reports, kept so the pilot can measure what a judgment costs.
 
-Calls are kept lean on purpose.  Antigravity runs the tool-less agent
-``blog-dependency-judge`` (~/.gemini/config/agents), which halves its fixed
-prompt overhead; Claude runs with no tools and a one-line system prompt from
-/tmp.  The first user message of a Claude call starts with the literal
-``[cron]`` — reap-claude-sessions.py deletes bot transcripts by that prefix.
+Calls are kept lean on purpose.  Antigravity runs the default agent with every
+tool denied for the session, and the instructions of the agent file
+``blog-dependency-judge`` (~/.gemini/config/agents) go in front of the prompt.
+It no longer runs that file as a custom agent (``--agent``): since agy 1.5.17 a
+custom-agent conversation draws 4x the quota for the same tokens, which costs far
+more than the default agent's extra ~7k tokens of fixed context
+(2026-11-29, scripts/lib/agy_headless.py).  Claude runs with no tools and a
+one-line system prompt from /tmp.  The first user message of an agy or Claude
+call starts with the literal ``[cron]`` — reap-claude-sessions.py deletes bot
+transcripts by that prefix.
 
 Billing of S2 (2026-11-02).  Once the quota gate lets an S2 call through,
 ``claude-credit route`` (~/.local/bin) picks who pays for it: the Max plan's
@@ -47,6 +52,7 @@ import time
 from pathlib import Path
 
 import linkdep_core as core
+import agy_headless  # scripts/lib, on sys.path through linkdep_core
 
 STAGES = ("S1", "S2", "S3")
 PROVIDER = {"S1": "Antigravity", "S2": "Claude Opus", "S3": "Codex"}
@@ -285,7 +291,8 @@ def _run_until_envelope(args: list[str]) -> str:
 def _agy(prompt: str) -> tuple[dict, dict]:
     raw = _run_until_envelope(
         # `[cron]` 접두사: 세션 리퍼가 agy 대화 db 를 봇 대화로 알아보는 표지.
-        [AGY_BIN, "--print", "[cron]\n\n" + prompt, "--agent", AGY_AGENT, "--effort", AGY_EFFORT,
+        [AGY_BIN, "--print", agy_headless.cron_prompt(prompt, AGY_AGENT_FILE),
+         *agy_headless.no_tools_args(), "--effort", AGY_EFFORT,
          "--output-format", "json", "--disable-slash-commands", "--print-timeout", "20m"])
     envelope = json.loads(raw)
     if envelope.get("status") != "SUCCESS":
