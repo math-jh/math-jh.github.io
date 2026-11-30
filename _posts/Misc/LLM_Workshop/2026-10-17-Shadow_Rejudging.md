@@ -35,7 +35,7 @@ group: agents
 
 ## 세 모델의 블라인드 투표와 판례 대조
 
-판정은 세 차수다. S1이 Antigravity, S2가 Claude Opus, S3가 Codex이고, 모델은 차수마다 고정이라 쿼터가 닫혀도 서로 대신하지 않는다. 사용자가 정한 원칙은 한 줄이었다.
+판정은 세 차수다. S1이 Antigravity, S2가 Claude Opus, S3가 Codex이고, 모델은 차수마다 고정이라 쿼터가 닫혀도 서로 대신하지 않는다. 다만 S1은 Antigravity 쿼터가 닫힌 동안 같은 모델을 Gemini API로 부를 수 있다(아래 호출 방식 절). 사용자가 정한 원칙은 한 줄이었다.
 
 > 우선 (1)의 경우, 나는 만장일치가 아니라면 무조건 사람에게 보내는 것을 원칙으로 하는 것을 생각중이야.
 
@@ -113,7 +113,7 @@ front matter의 `description`과 `excerpt`는 글을 요약할 뿐인데 모델�
 
 호출 단위는 글이다. 원문 전체를 한 번 넣고, 다른 글의 대상은 발췌문을 붙인다. agy는 프롬프트를 명령행 인자 하나로 받는데, 인자 하나 한도는 페이지 크기의 32배라 16K 페이지인 이 Pi에서는 600,000바이트에서 `Argument list too long`이 났다. 그래서 `MAX_PROMPT_BYTES`는 400KB이고, 링크를 나눠 물어도 이를 넘는 글은 본문 지문이 바뀔 때까지(길어도 일주일) 세워 둔다. 같은 본문은 같은 프롬프트를 만들기 때문이다.
 
-출력 쪽은 effort가 갈랐다. 10월 17일의 측정에서 high는 링크 8개에 사고 토큰을 33,561개 썼고 medium은 15,509개에 관계는 8개 모두 같았다. 그래서 기본값은 medium이었고, 11월 15일에 사용자가 high로 올릴 때까지 그대로였다. 호출당 링크는 20개까지이고, 출력 한도에 걸리면 반으로 나눠 다시 묻는다. 모델 이름은 넣지 않는다.
+출력 쪽은 effort가 갈랐다. 10월 17일의 측정에서 high는 링크 8개에 사고 토큰을 33,561개 썼고 medium은 15,509개에 관계는 8개 모두 같았다. 그래서 기본값은 medium이었고, 11월 15일에 사용자가 high로 올렸다가 25일에 다시 medium으로 내렸다. 호출당 링크는 20개까지이고, 출력 한도에 걸리면 반으로 나눠 다시 묻는다. 모델 이름은 넣지 않는다.
 
 > gemini는 모델 명시 안 하고, effort만 medium으로 두기로 한 게 우리 표준 관례야 (나중에 깨지지 않게 하기 위해)
 
@@ -122,6 +122,8 @@ Codex에 고정해 둔 `gpt-5.6-sol`은 10월 19일에 Free 계정에서 거부�
 agy의 응답은 근거 문장의 `\im`, `\[` 같은 역슬래시를 JSON 이스케이프 없이 내놓는다. `repair_json_text`는 유효한 이스케이프로 시작하지 않는 역슬래시와, `\theta`처럼 이스케이프 문자 뒤에 글자가 이어지는 LaTeX 명령의 역슬래시를 두 배로 만든다. 그러지 않으면 `\t`가 탭으로 읽혀 "heta"만 남는다.
 
 agy는 응답 envelope을 다 찍고도 종료하지 않을 때가 있어서, `_run_until_envelope`가 `Popen`의 파이프를 스레드로 읽다가 모인 stdout이 JSON으로 파싱되는 순간 프로세스를 정리한다. 이게 없던 10월 17일 밤에는 틱 하나가 1500초 타임아웃까지 붙들렸다.
+
+차수가 중간에 멈춰도 받은 답은 남는다. Step 1 묶음, Step 4 배치, reveal 배치가 끝날 때마다 `checkpoint`가 답을 판정 단위 기록에 저장하고, 다음 틱은 Step 1이 있는 링크는 Step 1을, Step 4가 있는 링크는 Step 4를, reveal이 있는 링크는 reveal을 건너뛴다. Step 4에서 모델이 배치의 일부만 답하면 `run_step4`가 `PartialStep4`로 답한 항목을 넘기고, 나머지만 다시 묻는다. 호출 자체가 깨진 배치(쿼터 게이트 닫힘, 프롬프트 초과, 깨진 응답)는 받은 것을 저장한 뒤 차수를 바로 멈추고, 단지 빠진 항목은 모든 배치를 돌고 나서 멈춘다.
 
 S2의 Claude 호출은 11월 3일부터 구독이 아니라 API 크레딧으로 나갈 수도 있다. 사용자가 Max 5x 요금제에 딸린 프로모션 크레딧 100달러를 쓸 수 있느냐고 물었고, 다음 날 새벽에 "S2로 가자"고 정한 일이다. 쿼터 게이트는 그대로라서 Claude 쿼터가 닫혀 있으면 S2는 여전히 서지만, 게이트를 통과한 호출마다 `~/.local/bin/claude-credit route --json`이 누가 낼지 고른다. 7일 예측이 소진으로 나오거나 크레딧 주기의 마지막 주이면 크레딧, 아니면 구독이고, 라우터가 없거나 답이 읽히지 않을 때도 구독이다. S2가 원래 가던 길이 기본값이다.
 
@@ -144,6 +146,8 @@ _credit_cli("exhausted", "--kind", refusal, "--detail", detail[:300], "--by", CR
 {: data-filename="scripts/dependency-classifier/linkdep_models.py · 일부 생략, 주석 번역·요약"}
 
 거절 판정(`_credit_refusal`)은 HTTP 401·403이면 `auth`, 응답이나 stderr에 `credit balance`·`purchase credits`·`add funds`가 있으면 `credit`이고, 그 밖의 실패는 거절이 아니라 평소의 오류로 넘어간다. 거절이면 라우터에 `exhausted`를 알리고 같은 요청을 구독으로 다시 부르므로 크레딧이 바닥나도 S2는 멈추지 않는다. 어느 쪽이 냈는지는 `usage["billing"]`에 `credit`이나 `subscription`으로 남는다([커밋 2b454562](https://github.com/math-jh/math-jh.github.io/commit/2b454562)).
+
+S1에도 같은 꼴의 대체 경로가 11월 28일부터 있다. 쿼터 게이트가 Antigravity를 닫고 있으면 `available("S1")`은 `gemini-credit usable`이 참인지(키가 있고 거절 뒤 재확인을 기다리는 상태가 아닌지)를 보고, 참이면 같은 프롬프트를 `gemini-credit generate`로 Gemini API의 선불 크레딧에 보낸다. agy와 달리 API는 모델 ID가 필요해서 agy가 이 에이전트에 쓰는 `gemini-4-neon`을 적고, agy의 effort를 사고 수준으로, 에이전트 파일을 시스템 지시로 넘기며, Flex 티어를 먼저 쓰다가 Flex가 바쁘면 표준 티어로 간다. 거절되거나 깨진 호출은 닫힌 게이트처럼 차수를 멈추고 다음 실행이 이어받는다. 분류기 쪽에는 지출 상한이 없고, `usage["billing"]`은 `gemini-api`로 티어와 비용(USD)이 같이 남는다.
 
 ## 감사 페이지 안의 재판정 화면
 
