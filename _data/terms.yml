@@ -21217,6 +21217,13 @@ T:
   defs:
   - label: '[리 이론] §원환면의 작용'
     url: /ko/math/lie_theory/torus_action
+- id: torus-invariant_divisor
+  en: torus-invariant divisor
+  ko: 토러스 불변 인자
+  primary: en
+  defs:
+  - label: '[토릭 기하학] §토러스 인자와 선다발'
+    url: /ko/math/toric_geometry/toric_divisors
 - id: torus-invariant_prime_divisor
   en: torus-invariant prime divisor
   ko: 토러스 불변 소인자
