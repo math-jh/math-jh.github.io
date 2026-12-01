@@ -440,6 +440,7 @@ def run(state: dict, paths: list[Path], stage: str, unit: units.Unit, reason: st
                 store.save_ledger(records)
         entry.update({"next": NEXT[stage], "updated": int(time.time()), "fp": unit.fingerprint})
         entry.pop("error", None)
+        entry.pop("fails", None)
         entry.pop("retry_after", None)
         entry.pop("parked_fp", None)
         log(f"{stage} {key}: {summary}")
@@ -470,8 +471,11 @@ def run(state: dict, paths: list[Path], stage: str, unit: units.Unit, reason: st
                             f"넘어 글이 바뀔 때까지 이 글은 건너뜁니다.\n{exc}",
                             level="passive", url=core.DASHBOARD_URL, digest=True)
             return 0
+        # "fails" counts consecutive failures of this unit's current stage; a success clears it.
+        # worker_health.py :: dependency_handled reads it: the first failures are retried here
+        # after RETRY_SEC without paging anyone, and only a unit that keeps failing is alerted.
         entry.update({"updated": int(time.time()), "retry_after": int(time.time() + RETRY_SEC),
-                      "error": str(exc)[:1000]})
+                      "error": str(exc)[:1000], "fails": int(entry.get("fails", 0)) + 1})
         store.save_state(state)
         log(f"ERROR {stage} {key}: {exc}")
         return 1

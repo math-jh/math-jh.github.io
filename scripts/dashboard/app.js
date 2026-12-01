@@ -29,7 +29,7 @@ var ROUTES = ['drafts', 'translation', 'audit', 'index', 'activity', 'cron'];
 var SECTION_LABEL = { drafts: '미발행', translation: '번역 큐', audit: '감사', index: '색인', activity: '활동', cron: '크론 제어' };
 var PAGE_DESC = {
   drafts: '카테고리별 weight 지도와 미발행 글',
-  translation: '지금 큐·한글 원문 지적·최근 시도', audit: '링크·frontmatter 감사, 번역 짝 맞춤, 링크 의존성 판정',
+  translation: '지금 큐·한글 원문 지적·최근 시도', audit: '점검 지적, 링크·frontmatter 감사, 번역 짝 맞춤, 링크 의존성 판정',
   index: 'GSC 색인 분포와 조치 대상', activity: '커밋·대기 댓글 PR·시스템 상태',
   cron: '블로그 크론 워커 일시정지·재개'
 };
@@ -990,6 +990,56 @@ function openRecentAttempts(t) {
   });
   list.appendChild(table(['글', '상태', { label: '시각', num: true }], rows));
 }
+/* EN 뒤처짐 — KO 본문이 바뀌었는데 drift_needed 표시 없이 EN 이 그대로인 글
+   (scripts/translation/en_staleness.py 가 판정). 재번역은 자동으로 걸지 않는다 — 손으로 고친
+   EN 을 기계번역이 덮어쓴 사고 때문에 drift 는 사람이 정한다. 여기서는 잊은 것을 보여 주고
+   두 버튼으로 닫는다: 'drift 걸기'는 KO frontmatter 에 drift_needed: true 를 넣고,
+   '이미 맞춤'은 번역할 것이 없다는 판정으로 기준점만 지금 KO 로 옮긴다. */
+var STALE_HELP = 'KO 본문이 EN 이 마지막으로 맞춰진 뒤에 바뀌었는데 drift_needed 표시가 없는 글이다. ' +
+  '재번역은 자동으로 걸리지 않는다.\n\n' +
+  'drift 걸기 — KO frontmatter 에 drift_needed: true 를 넣는다. 다음 번역 틱(4시간 주기)이 재번역한다.\n' +
+  '이미 맞춤 — 번역할 것이 없다(조사·한글 전용 각주 등)고 보고 기준점만 지금 KO 로 옮긴다.\n\n' +
+  '기준점은 번역 워커가 번역·재번역·폴리싱을 끝낼 때, 후속 워커가 KO·EN diff 를 승인할 때 다시 잡힌다. ' +
+  '[lastmod-skip] 커밋만 있는 변경, KO 와 EN 을 같은 커밋에서 고친 변경은 뒤처짐으로 치지 않는다. ' +
+  '초안·개정 중·drift 표시가 있는 글은 여기 나오지 않고, 표시가 풀리면 그때 판정한다.\n\n' +
+  '줄 수는 기준 시각 뒤 본문 커밋들의 KO 변경량이다. 행에 마우스를 올리면 그 커밋들이 보인다.';
+function staleAct(btn, path, action) {
+  var tr = btn.closest('tr');
+  Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) { b.disabled = true; });
+  fetch(API + 'translation/stale', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Dash-Action': '1' },
+    body: JSON.stringify({ path: path, action: action })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) throw new Error(j.error || '실패');
+    load(true);
+  }).catch(function (e) {
+    Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) { b.disabled = false; });
+    openModal('EN 뒤처짐 — 처리하지 못했다', String(e.message || e));
+  });
+}
+function staleEnView(items) {
+  var box = el('div', 'stale-en');
+  box.appendChild(h3Help('EN 뒤처짐 — ' + items.length + '편', STALE_HELP));
+  box.appendChild(table(['글', 'KO 변경', { label: '최근', num: true }, ''], items.map(function (x) {
+    var last = x.commits && x.commits.length ? x.commits[0].ts : x.since;
+    var tr = row([
+      { text: postLabel(x.path),
+        title: (x.commits || []).map(function (c) { return c.h + '  ' + c.s; }).join('\n') ||
+               'EN 이 맞춰진 시점을 모른다 (개정 중·초안이던 글)' },
+      { text: x.n_commits ? '+' + x.added + ' / −' + x.removed + '줄 · 커밋 ' + x.n_commits : '기준 없음',
+        cls: 'muted sans nowrap' },
+      { text: ago(last), cls: 'num muted nowrap' },
+      { html: '<button type="button" class="ghost-btn" data-a="drift">drift 걸기</button> ' +
+              '<button type="button" class="ghost-btn" data-a="synced">이미 맞춤</button>', cls: 'nowrap' }
+    ]);
+    Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) {
+      b.onclick = function () { staleAct(b, x.path, b.getAttribute('data-a')); };
+    });
+    return tr;
+  })));
+  return box;
+}
 function secTranslation(d) {
   var t = d.translation;
   var s = secNode('번역 큐', t ? num((t.stats || {}).total_done) + '편 누적' : null);
@@ -1009,6 +1059,11 @@ function secTranslation(d) {
   } else {
     left.appendChild(el('p', 'hint', t.queue_error ? '큐 집계 실패: ' + t.queue_error
       : '큐를 집계하는 중이다 (몇 초). 잠시 뒤 새로고침.'));
+  }
+  if (t.stale_en === null || t.stale_en === undefined) {
+    left.appendChild(el('p', 'hint', 'EN 뒤처짐 목록을 읽지 못했다 (en_staleness).'));
+  } else if (t.stale_en.length) {
+    left.appendChild(staleEnView(t.stale_en));
   }
   var st = t.stats || {};
   left.appendChild(el('p', 'hint', '누적 ' + num(st.total_done) + '편 · 입력 ' + kchars(st.total_in_chars) +
@@ -1232,9 +1287,81 @@ function auditGrouped(items) {
     return p + by[p].map(function (r) { return '\n  ' + r; }).join('');
   }).join('\n\n');
 }
+/* 점검 지적 — 주기 점검 워커(scripts/review/review_worker.py)가 모델에게 받아 근거 인용을 확인한 지적.
+   세 종류: 문서 어긋남(주 1회) · 알림 회고(월 1회) · 글 사이 모순(하루 한 창).
+   수용·기각은 둘 다 목록에서 내리는 판정이고, 지문이 남아 같은 지적은 다시 올라오지 않는다.
+   아래 집계가 종류별 적중률이다 — 수용이 거의 없는 종류는 끄는 것이 맞다. */
+var REVIEW_HELP = '주기 점검 워커가 매일 03:30 에 하나씩 돌며 모델에게 받은 지적이다. 지적마다 근거 인용이 ' +
+  '넘긴 자료에 글자 그대로 있는지 기계가 확인하고, 없으면 버린다. 한 번에 최대 5건.\n\n' +
+  '문서 어긋남 — 주 1회, 그 주 [dev] 커밋의 diff 를 README·머리 주석·service-map 과 대조.\n' +
+  '알림 회고 — 월 1회, 알림 발송 기록 30일치 집계에서 소음을 줄일 규칙 변경 제안.\n' +
+  '글 사이 모순 — 하루 한 창, 한 범주의 글들을 함께 읽고 서로 다른 두 글의 정의·표기·주장 충돌.\n\n' +
+  '수용 — 맞는 지적이라 처리하겠다. 기각 — 틀렸거나 고칠 필요 없다. 어느 쪽이든 목록에서 내려가고 ' +
+  '같은 지적은 다시 올라오지 않는다. 고치는 일은 여기서 하지 않는다.\n\n' +
+  '종류별 수용·기각 수가 적중률이다. 한 달쯤 돌려 수용이 거의 없는 종류는 끄는 것이 맞다 ' +
+  '(크론 제어의 주기 점검을 정지하면 셋 다 멈춘다).';
+function reviewAct(btn, id, action) {
+  var tr = btn.closest('tr');
+  Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) { b.disabled = true; });
+  fetch(API + 'review-finding', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Dash-Action': '1' },
+    body: JSON.stringify({ id: id, action: action })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) throw new Error(j.error || '실패');
+    load(true);
+  }).catch(function (e) {
+    Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) { b.disabled = false; });
+    openModal('점검 지적 — 판정하지 못했다', String(e.message || e));
+  });
+}
+function reviewDetail(x, label) {
+  var ev = (x.evidence || []).map(function (e) {
+    return '<dt>' + esc(e.file.indexOf('_posts/') === 0 ? postLabel(e.file) : e.file) + '</dt><dd>' +
+      esc(e.quote) + '</dd>';
+  }).join('');
+  openModalHtml(label + ' — ' + x.title,
+    '<dl class="rv"><dt>무엇이 어긋나나</dt><dd>' + esc(x.issue) + '</dd>' +
+    (x.fix ? '<dt>고칠 방향</dt><dd>' + esc(x.fix) + '</dd>' : '') + ev +
+    '<dt>대상</dt><dd>' + esc(x.unit) + ' · ' + esc(ago(x.at)) + '</dd></dl>', true);
+}
+function reviewView(rv) {
+  var box = el('div', 'review');
+  var open = rv.open || [], labels = rv.labels || {};
+  box.appendChild(h3Help('점검 지적 — ' + open.length + '건', REVIEW_HELP));
+  if (open.length) {
+    box.appendChild(table(['종류', '지적', { label: '언제', num: true }, ''], open.map(function (x) {
+      var tr = row([
+        { text: labels[x.kind] || x.kind, cls: 'muted sans nowrap' },
+        { text: x.title },
+        { text: ago(x.at), cls: 'num muted nowrap' },
+        { html: '<button type="button" class="ghost-btn" data-a="accept">수용</button> ' +
+                '<button type="button" class="ghost-btn" data-a="dismiss">기각</button>', cls: 'nowrap' }
+      ], 'clickable');
+      tr.onclick = function (e) {
+        if (e.target.closest('button')) return;
+        reviewDetail(x, labels[x.kind] || x.kind);
+      };
+      Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) {
+        b.onclick = function () { reviewAct(b, x.id, b.getAttribute('data-a')); };
+      });
+      return tr;
+    })));
+  }
+  var c = rv.counts || {};
+  var tally = Object.keys(labels).map(function (k) {
+    var v = c[k] || {};
+    return labels[k] + ' 수용 ' + (v.accepted || 0) + ' · 기각 ' + (v.dismissed || 0);
+  }).join('   /   ');
+  var last = (rv.runs || [])[0];
+  box.appendChild(el('p', 'hint', tally + (last ? '   —   마지막 실행 ' + ago(last.at) + ' (' +
+    (labels[last.kind] || last.kind) + ' ' + last.unit + ', 새 지적 ' + last.new + '건)' : '')));
+  return box;
+}
 function secAudit(d) {
   var a = d.audit;
   var s = secNode('감사', a ? ago(a.mtime) + ' 갱신' : null);
+  if (d.review) s.appendChild(reviewView(d.review));
   var c = el('div', 'cols2'), left = el('div'), right = el('div');
   left.appendChild(h3Help('링크·frontmatter', a ? '주간 cron(일 05:00)의 scripts/audit/check_links.py 결과다. ' +
     '행을 누르면 글·줄 단위 상세가 열린다.\n\n' + Object.keys(AUDIT_KIND).map(function (k) {

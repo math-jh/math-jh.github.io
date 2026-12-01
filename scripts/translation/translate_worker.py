@@ -421,6 +421,35 @@ def clear_drift_flag(ko_path: Path) -> None:
         ko_path.write_text(new_fm + body, encoding="utf-8")
 
 
+def _en_sync_note(e: BaseException) -> str:
+    # 대시보드의 오류 스캔(_ERR_RE)이 로그의 error·exception 을 고장으로 읽는다 —
+    # 예외 클래스 이름을 그대로 싣지 않는다 (계약 blog-worker-log-timestamp).
+    return re.sub(r"(?i)error|exception", "", type(e).__name__) or "unknown"
+
+
+def record_en_sync(ko_path: Path, by: str) -> None:
+    """EN 이 방금 이 KO 본문과 맞춰졌다고 en_staleness 의 기준점을 잡는다.
+
+    번역·재번역·폴리싱이 끝난 자리와 후속 워커의 승인 자리에서 부른다. 빠뜨리면 그 글은
+    다음에 KO 가 바뀌지 않았는데도 'EN 뒤처짐'으로 뜬다 (계약 en-sync-baseline).
+    기록에 실패해도 번역은 살린다.
+    """
+    try:
+        import en_staleness
+        en_staleness.record_sync(str(ko_path.relative_to(BLOG_ROOT)), by)
+    except Exception as e:  # noqa: BLE001
+        log(f"EN-STALE: 기준점 기록을 못 함 ({_en_sync_note(e)}) — 번역에는 영향 없음")
+
+
+def en_stale_tick() -> None:
+    """뒤처진 EN 을 훑어 새로 생긴 것만 하루 요약에 넣는다. 번역 틱마다 한 번."""
+    try:
+        import en_staleness
+        en_staleness.tick(log)
+    except Exception as e:  # noqa: BLE001
+        log(f"EN-STALE: 점검을 못 함 ({_en_sync_note(e)}) — 번역에는 영향 없음")
+
+
 # ── git: 봇 산출물은 봇이 커밋한다 ─────────────────────────────────────────
 #
 # EN 은 사실상 봇 산출물이라 사람이 손댈 일이 거의 없다. 워커가 자기 산출물을 직접
@@ -3639,6 +3668,8 @@ def main() -> int:
     if _migrated_keys:
         save_state(state)
 
+    en_stale_tick()
+
     file_lease = None
     try:
         excluded: set[Path] = set()
@@ -3704,6 +3735,7 @@ def main() -> int:
                 stats["total_in_chars"]  = stats.get("total_in_chars", 0) + in_chars
                 stats["total_out_chars"] = stats.get("total_out_chars", 0) + out_chars
                 save_state(state)
+                record_en_sync(ko_path, "drift-incremental")
                 log(f"DONE (incremental drift): {en_path.relative_to(BLOG_ROOT)} — "
                     f"re-translated {n_re}/{n_tot} region(s), kept {n_tot - n_re} "
                     f"(in={in_chars}c, out={out_chars}c)")
@@ -3864,6 +3896,7 @@ def main() -> int:
                 "translation_polish_source", TRANSLATION_POLISH_SOURCE_TAG
             )
         state.pop("failure_notice", None)   # 엔진이 살아났다 — 다음 장애는 첫 통부터
+        record_en_sync(ko_path, reason)
         if lossy_history:
             state["files"][key]["lossy_retry_count"] = len(lossy_history)
         if verdict_text:

@@ -44,6 +44,8 @@ RESUME_GRACE_SLACK = 15 * 60
 TRANSLATION_STATE = BLOG / "scripts/translation/translation_state.json"
 TERMS_STATE = BLOG / "scripts/term-extraction/term_extract_worker_state.json"
 TERMS_QUARANTINE_SEC = 7 * 24 * 3600   # term_extract_worker.QUARANTINE_SEC
+DEPENDENCY_STATE = HOME / ".local/state/dependency-classifier/state.json"
+DEPENDENCY_LOUD_FAILS = 3              # 같은 글·같은 단계가 이만큼 연속으로 실패하면 알린다
 
 
 def log(msg: str) -> None:
@@ -106,9 +108,27 @@ def terms_handled(now: float, interval: float) -> bool:
     return False
 
 
+def dependency_handled(now: float, interval: float) -> bool:
+    """링크 의존성 분류기의 글 단위 실패는 linkdep_tick 이 retry_after 를 걸어 스스로 다시 한다.
+
+    모델이 몇 항목에 답하지 않았거나 호출이 시간 초과된 것이 대부분이라 다음 시도에서 풀린다
+    (2026-11 한 달 '블로그 워커 오류' 35건 중 29건이 이것이었고 손댈 일은 없었다). 그래서 방금
+    실패한 글이 있고, 실패가 쌓인 글이 전부 DEPENDENCY_LOUD_FAILS 미만일 때만 붙잡힌 실패로 본다.
+    같은 글이 계속 실패하거나, 글 단위가 아닌 실패(원장 커밋·재판정·요약)는 그대로 알린다 —
+    그런 실패는 상태 파일에 방금 고쳐진 error 항목을 남기지 않는다.
+    """
+    units = (load_json(DEPENDENCY_STATE) or {}).get("units", {})
+    failing = [u for u in units.values() if isinstance(u, dict) and u.get("error")
+               and not u.get("parked_fp")]
+    if any(int(u.get("fails", 1)) >= DEPENDENCY_LOUD_FAILS for u in failing):
+        return False
+    return any(now - float(u.get("updated", 0)) < interval + RESUME_GRACE_SLACK for u in failing)
+
+
 WORKER_HANDLED = {
     "translation": lambda now, interval: translation_handled(now),
     "terms": terms_handled,
+    "dependency": dependency_handled,
 }
 
 
