@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`workers/comments/src/`](https://github.com/math-jh/math-jh.github.io/tree/main/workers/comments/src), [`_includes/comments-providers/custom.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/comments-providers/custom.html), [`assets/js/custom/Comments.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Comments.js), [`_plugins/comment_markdown.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/comment_markdown.rb), [`_plugins/recent_comments.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/recent_comments.rb), [`_sass/_comments.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_comments.scss), [`scripts/comments/`](https://github.com/math-jh/math-jh.github.io/tree/main/scripts/comments), [`.github/workflows/comments-notify.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/workflows/comments-notify.yml), [`scripts/pr-notify/notify_open_prs.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/pr-notify/notify_open_prs.py), [커밋 d5c5489a](https://github.com/math-jh/math-jh.github.io/commit/d5c5489a), [커밋 846f2751](https://github.com/math-jh/math-jh.github.io/commit/846f2751)
+관련 파일: [`workers/comments/src/`](https://github.com/math-jh/math-jh.github.io/tree/main/workers/comments/src), [`_includes/comments-providers/custom.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/comments-providers/custom.html), [`assets/js/custom/Comments.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Comments.js), [`_plugins/comment_markdown.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/comment_markdown.rb), [`_plugins/recent_comments.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/recent_comments.rb), [`_sass/_comments.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_comments.scss), [`scripts/comments/`](https://github.com/math-jh/math-jh.github.io/tree/main/scripts/comments), [`.github/workflows/comments-notify.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/workflows/comments-notify.yml), [`scripts/pr-notify/notify_open_prs.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/pr-notify/notify_open_prs.py), [커밋 d5c5489a](https://github.com/math-jh/math-jh.github.io/commit/d5c5489a), [커밋 846f2751](https://github.com/math-jh/math-jh.github.io/commit/846f2751), [`_plugins/comment_fragments.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/comment_fragments.rb), [커밋 984e88fc](https://github.com/math-jh/math-jh.github.io/commit/984e88fc), [커밋 04493e98](https://github.com/math-jh/math-jh.github.io/commit/04493e98), [커밋 ee2c8a31](https://github.com/math-jh/math-jh.github.io/commit/ee2c8a31)
 {: .notice--info}
 
 이 블로그는 Disqus를 거쳐 GitHub Discussions 기반의 giscus를 댓글로 썼다. 하지만 giscus에서는 댓글을 쓰려면 GitHub 계정으로 로그인해야 했다. 사용자는 GitHub 계정이 없는 방문자도 댓글을 남길 수 있기를 원했다. 수학 블로그를 찾아온 사람이 GitHub 계정이 있기를 기대하는 것이 비현실적이라는 이유였다.
@@ -83,6 +83,31 @@ export const THREAD_RE = /^(?:ko|en)__[A-Za-z0-9_-]{1,116}$/;
 
 대소문자와 하이픈은 실제 permalink에 쓰이므로 보존한다. 처음 명세처럼 소문자로 바꾸거나 하이픈을 막으면 일부 글에서 키를 원래 URL로 되돌리지 못한다. 폼, 최근 댓글 목록, 알림도 모두 같은 변환 규칙을 사용한다. [사이드바의 최근 댓글](/ko/llm_workshop/recents_sidebar)은 이 댓글 파일들을 빌드할 때 읽어, 삭제된 것을 제외한 언어별 최신 다섯 건을 뽑는다.
 
+### 검색엔진에 보이지 않는 댓글 목록
+
+처음에는 댓글 목록을 글 HTML에 그대로 출력했다. 사용자가 "이거 댓글 영역도 구글 검색에 잡히나?"라고 묻자 답은 그렇다였다. 방문자가 쓴 글이 이 블로그 글의 일부로 색인되고, 사이드바의 최근 댓글에 든 작성자 이름도 모든 페이지의 HTML에 들어 있었다.
+
+`_plugins/comment_fragments.rb`는 `_data/comments`의 스레드마다 `/comments/<스레드 키>.html`을, 사이드바용으로 `/comments/recent-ko.html`과 `recent-en.html`을 만든다. 레이아웃도 sitemap 항목도 없는 조각 파일이고, 본문은 목록 마크업을 담은 `comments-thread.html`·`comments-recent.html`을 include한 것이 전부다. 글 HTML에는 댓글 수와 조각 주소만 남는다.
+
+{% raw %}
+```liquid
+<div class="js-comments comment-list"
+     {%- if _comment_objects.size > 0 %} data-src="{{ _comment_src }}?v={{ site.time | date: '%s' }}"{% endif %}>
+```
+{: data-filename="_includes/comments-providers/custom.html · 일부 발췌"}
+{% endraw %}
+
+`Comments.js`가 페이지를 연 브라우저에서 이 `data-src`를 `fetch`해 목록에 끼운다. `?v=`는 빌드 시각이라, 배포로 댓글이 바뀌면 브라우저 캐시의 옛 조각을 쓰지 않는다. 댓글이 없는 글은 불러올 것이 없으므로 `data-src` 없이 빈 안내만 둔다. 조각은 페이지의 KaTeX 자동 렌더가 끝난 뒤에 들어오기 때문에, 끼운 직후 날짜 표시, 수정·삭제 폼 연결, 수식 렌더를 따로 한 번 더 돌리고, `#comment-<id>`로 들어온 링크(사이드바와 알림 메일)는 목록이 들어온 뒤에야 대상이 생기므로 그때 스크롤한다.
+
+색인에서 빼는 일은 `robots.txt`가 한다.
+
+```text
+Disallow: /comments/
+```
+{: data-filename="robots.txt · 일부 발췌"}
+
+조각 경로를 막아 두면 검색엔진의 렌더러도 조각을 가져오지 못해, 렌더된 글에 댓글이 없다. 이 경로는 플러그인, 글 페이지(`custom.html`)와 사이드바(`nav_recents.html`)의 `data-src`, `robots.txt` 네 곳이 함께 알고 있어서 한 곳만 바뀌면 댓글이 404로 사라지거나 다시 색인된다.
+
 ## 작성자 확인과 수정·삭제
 
 계정 없이 댓글을 받더라도, 남이 쓴 댓글을 아무나 고치거나 지울 수는 없어야 한다. 사용자는 작성할 때 필수로 받는 암호로 권한을 확인하도록 정했다. 이메일은 알림을 원하는 경우에만 받는다.
@@ -94,6 +119,14 @@ export const THREAD_RE = /^(?:ko|en)__[A-Za-z0-9_-]{1,116}$/;
 삭제는 작성자 확인이 끝나면 별도 승인 없이 기본 브랜치에 반영한다. 아직 공개 전이면 대기 중인 PR을 닫고 브랜치를 지운다. 공개된 댓글에 답글이나 멘션이 없으면 파일을 지우고, 연결된 댓글이 있으면 본문 대신 "작성자가 삭제한 댓글입니다"라는 자리만 남긴다. 이 삭제 표시는 원래 댓글의 식별자와 연결 구조를 보존해 답글이 갈 곳을 잃지 않게 한다.
 
 삭제할 때는 대기 중인 수정 PR도 함께 닫는다. 이를 남겨 두면 나중에 수정안을 머지하면서 지운 댓글이 되살아날 수 있다. 암호와 알림 구독 등 해당 댓글의 비공개 기록도 함께 정리한다. 사이트에 표시된 내용은 다음 빌드와 배포가 끝나면 바뀐다.
+
+### preview의 운영자 모드
+
+운영자도 처음에는 방문자와 같은 폼으로 댓글을 달았다. 11월 말에 사용자가 실제 사용자 경로로 댓글을 시험하고 GitHub에서 PR까지 올려 보더니, 같은 경로로 달면 알아서 운영자로 달리게 할 수 있느냐고 물었다. Worker를 거치면 이름·암호·Turnstile을 채우고 PR을 머지해야 하기 때문이다.
+
+dev 빌드(preview)에서는 `custom.html`이 `data-owner-endpoint="/dash/api/comment"`를 단다. 프로덕션 HTML에는 이 속성이 없고, 속성이 붙는 dev 빌드의 폼에서는 이름·암호·메일 입력란과 Turnstile이 빠진다. 이 속성이 있으면 `Comments.js`는 작성·수정·삭제를 Worker 대신 `ownerPost`로 [대시보드 서버](/ko/llm_workshop/dashboard)에 보낸다. 서버의 `_comment_action`은 `scripts/comments/add_comment.rb`를 이름 `K`, `role: owner`로 불러 `_data/comments`의 YAML을 바로 고친다. 수정과 삭제를 위해 이 스크립트에 `--edit`·`--delete`가 생겼고, 삭제는 Worker의 규칙대로 답글·멘션이 걸린 댓글이면 삭제 표시만 남기고 아니면 파일을 지운다. PR도 암호 검증도 없는 것은 쓰는 사람이 이미 대시보드 접근 권한을 가진 운영자이기 때문이다.
+
+커밋은 하지 않는다. 파일이 바뀌면 `blog-autopush`가 다음 실행에서 커밋하고 push한다. 서버는 그 글 md의 mtime만 올려, 댓글 수와 조각 주소가 든 글 HTML을 dev 서버가 다시 렌더하게 한다. 조각 쪽은 파일이 없는 페이지라 빌드마다 새로 만들어지므로 따로 건드릴 것이 없다. 폼 제목은 운영자 모드에서 "댓글 남기기 (운영자)"로 표시된다. 이 문구는 사용자의 요청이었다.
 
 ## 마크다운과 댓글 조판
 
