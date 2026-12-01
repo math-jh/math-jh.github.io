@@ -147,9 +147,23 @@ def rebuild_index(kind: str) -> None:
     store.write_text(folder / "INDEX.md", "\n".join(lines) + "\n")
 
 
+def _number(entry_id: str) -> int:
+    m = re.search(r"-(\d+)$", entry_id)
+    return int(m.group(1)) if m else 0
+
+
 def index_lines(kind: str, question: str | None = None, limit: int | None = None) -> list[str]:
+    """One line per live entry.
+
+    With ``limit`` the list is what a prompt has room for: entries with a link
+    still waiting for a human ruling first, then the newest.  An issue raised one
+    batch ago is then on the list the next batch reads, and a link can join it.
+    """
     rows = [e for e in live(kind) if question is None or e.meta.get("question") == question]
     if limit is not None:
+        waiting = set(store.load_queue()["human"])
+        rows.sort(key=lambda e: (not waiting.intersection(e.meta.get("links") or []),
+                                 -_number(e.id)))
         rows = rows[:limit]
     return [f"{e.id} — {e.description} (question: {e.meta.get('question', '?')})" for e in rows]
 
