@@ -708,6 +708,13 @@ A:
   defs:
   - label: '[대수다양체] §선형계'
     url: /ko/math/algebraic_varieties/linear_systems
+- id: ample_divisor
+  en: ample divisor
+  ko: 풍부 인자
+  primary: en
+  defs:
+  - label: '[대수다양체] §곡면에서의 리만-로흐 정리'
+    url: /ko/math/algebraic_varieties/riemann_roch_surfaces
 - id: ample_line_bundle
   en: ample line bundle
   ko: 풍부한 선다발
