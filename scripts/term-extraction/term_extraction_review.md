@@ -5502,3 +5502,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Toric_Geometry/ko/2026-03-09-Cox_Construction_and_GIT_Quotient.md: 주요 용어 'reductive group' ko 미상 — 보류
 - _posts/Math/Toric_Geometry/ko/2026-03-09-Cox_Construction_and_GIT_Quotient.md: 주요 용어 'secondary fan' ko 미상 — 보류
+
+## term_extract_worker 2026-12-02 05:16
+
+- _posts/Math/Toric_Geometry/ko/2026-06-20-Toric_Cohomology.md: 주요 용어 'nef divisor' ko 미상 — 보류

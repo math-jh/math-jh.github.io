@@ -17398,6 +17398,13 @@ R:
   defs:
   - label: '[체론] §분리가능확대체'
     url: /ko/math/field_theory/separable_extensions
+- id: reduced_cohomology
+  en: reduced cohomology
+  ko: 축소 코호몰로지
+  primary: en
+  defs:
+  - label: '[토릭 기하학] §토릭 다양체의 층 코호몰로지'
+    url: /ko/math/toric_geometry/toric_cohomology
 - id: reduced_expression
   en: reduced expression
   ko: 기약 표현
