@@ -15727,6 +15727,13 @@ P:
   defs:
   - label: '[그로모프-위튼 이론] §그로모프-위튼 불변량'
     url: /ko/math/gromov-witten_theory/gromov-witten_invariants
+- id: poincaré_residue
+  en: Poincaré residue
+  ko: 푸앵카레 유수
+  primary: en
+  defs:
+  - label: '[토릭 기하학] §토릭 다양체 위의 로그 미분형식'
+    url: /ko/math/toric_geometry/logarithmic_differentials
 - id: point
   en: point
   ko: 점
