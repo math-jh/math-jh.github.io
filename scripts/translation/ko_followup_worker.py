@@ -667,6 +667,7 @@ def _process_target_locked(target: tuple, state: dict) -> int:
     entry["reason"] = "ko-followup"
     entry["ko_git_commit_ts"] = tw.git_last_commit_ts(ko_path)
     tw.save_state(state)
+    tw.record_en_sync(ko_path, "ko-followup")
     latest = _read_json(REQUEST_STATE)
     latest.pop(request_key, None)
     _write_json(REQUEST_STATE, latest)

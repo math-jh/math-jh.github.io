@@ -15,13 +15,19 @@ nginx(4000)의 /dash/ location이 여기로 proxy_pass 한다 — Jekyll을 거�
     GET /api/lint?path=<p>  단일 글에 md_lint.py CLI 실행 (발행 준비도)
     GET/POST /api/kotypo    KO-TYPOS '수정' 체크 상태 (전체 map 교체 방식)
     POST /api/kotypo-note   후속 검증 모델에게 전할 메모 (요청 키 단위 병합 저장)
+    POST /api/translation/stale  'EN 뒤처짐' 목록의 두 버튼 — drift_needed 넣기 · 이미 맞춤
+                            (판정·쓰기는 scripts/translation/en_staleness.py)
+    POST /api/review-finding  주기 점검 지적의 수용·기각 (저장은 scripts/review/review_store.py)
     GET /api/compare/*      판본 비교기 — 목록·diff·감사 지적 전문·판본별 매크로
     POST /api/review        비교기의 검토 판정 (항목 단위 병합 저장)
     GET/POST /api/linkdeps/*  링크 의존성 판정(#audit 아래쪽) — 데이터와 동작은 linkdeps_api.py
 
 링크 의존성 판정은 linkdeps_api 가 `_data/link_relations.yml` 과 ~/.local/state/dependency-classifier 에
-쓴다. 그 외의 쓰기는 상태 파일뿐이다:
-~/.local/state/blog_dashboard_kotypo.json · …_kotypo_notes.json · …_review.json,
+쓴다. 'EN 뒤처짐'의 drift 버튼은 en_staleness 가 그 KO 글 frontmatter 에 `drift_needed: true`
+한 줄을 넣는다(글 파일을 고치는 쓰기는 이 둘뿐이다). 그 외의 쓰기는 상태 파일뿐이다:
+~/.local/state/blog_dashboard_kotypo.json · …_kotypo_notes.json · …_review.json ·
+blog-en-sync.json(EN 뒤처짐 기준점 — en_staleness 소유) · blog-review.json(주기 점검 지적함 —
+review_store 소유),
 그리고 로컬 글 스냅샷 저장소 blog-dashboard-local-posts.git
 (git 밖 KO 글을 2시간마다 커밋 — 원격 없음, 레포의 .git 과 별개).
 """
@@ -112,6 +118,22 @@ except Exception:
     def _ko_typos(_verdict):
         return []
 
+# EN 뒤처짐(KO 본문이 바뀌었는데 drift_needed 없이 EN 이 그대로인 글) — 판정과 두 버튼의
+# 동작은 번역 워커와 같은 모듈이 한다 (계약 en-sync-baseline). import 가 실패하면 목록이
+# 없는 것으로 둔다(None → 화면에 '읽지 못했다').
+try:
+    import en_staleness as _en_stale
+except Exception:
+    _en_stale = None
+
+# 주기 점검(scripts/review/review_worker.py)의 지적함 — 열린 지적 목록과 수용·기각 판정.
+# 저장소는 review_store 하나가 맡고(계약 review-findings-store), 여기는 읽고 판정만 넘긴다.
+sys.path.insert(0, f"{ROOT}/scripts/review")
+try:
+    import review_store as _review
+except Exception:
+    _review = None
+
 # 링크 의존성 판정(감사 페이지 #audit 아래쪽)의 데이터층 — 분류기 파이프라인과 같은 모듈로 읽고 쓴다.
 try:
     import linkdeps_api as _linkdeps
@@ -149,6 +171,8 @@ WORKERS = [
          log=f"{ROOT}/scripts/blogdev-bot/run.log"),
     dict(key="pagefind", name="Pagefind 재색인", schedule="매일 04:50", interval=86400,
          watch=f"{ROOT}/_site/pagefind/pagefind-entry.json"),
+    dict(key="review", name="주기 점검", schedule="매일 03:30", interval=86400,
+         log=f"{ROOT}/scripts/review/review.log"),
 ]
 WORKER_BY_KEY = {w["key"]: w for w in WORKERS}
 
@@ -678,7 +702,12 @@ def sec_translation():
     recent.sort(key=lambda r: r["ts"], reverse=True)
     ko_typos.sort(key=lambda r: r["verified_at"], reverse=True)
     queue, queue_error = translation_queue()
+    try:
+        stale_en = _en_stale.scan() if _en_stale else None
+    except Exception:
+        stale_en = None
     return dict(stats=d.get("stats", {}), queue=queue, queue_error=queue_error,
+                stale_en=stale_en,
                 recent=recent[:30], ko_typos=ko_typos,
                 ko_typo_actionable=n_actionable, ko_typo_false=n_false,
                 ko_typo_unreviewed=n_unreviewed, state_mtime=mtime(p))
@@ -1039,6 +1068,7 @@ CRON_JOBS = [
     dict(id="blog-pr-notify",        name="PR 알림",          worker=None),
     dict(id="blog-dependabot",       name="Dependabot 검토",  worker=None),
     dict(id="blog-worker-health",    name="워커 감시",        worker=None),
+    dict(id="blog-review",           name="주기 점검",        worker="review"),
     dict(id="timer:blog-autopush",   name="autopush",         worker=None),
 ]
 CRON_IDS = {j["id"] for j in CRON_JOBS}
@@ -1100,6 +1130,14 @@ def billing_routes():
     return out
 
 
+def sec_review():
+    """주기 점검의 지적함 — 열린 지적, 종류별 판정 집계, 최근 실행 (review_store.summary)."""
+    try:
+        return _review.summary() if _review else None
+    except Exception:
+        return None
+
+
 def build_summary():
     posts = scan_posts()
     stats, categories, orphan_en, unpublished = sec_posts(posts)
@@ -1136,6 +1174,7 @@ def build_summary():
         git=sec_git(),
         system=sec_system(),
         cron=sec_cron(),
+        review=sec_review(),
     )
 
 
@@ -1431,7 +1470,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(403, json.dumps({"ok": False, "error": why}, ensure_ascii=False))
             return self._comment_action(path.rsplit("/", 1)[1])
         if path not in ("/api/kotypo", "/api/kotypo-note", "/api/cron/pause", "/api/cron/resume",
-                        "/api/cron/force-resume",
+                        "/api/cron/force-resume", "/api/translation/stale",
+                        "/api/review-finding",
                         "/api/review", "/api/compare/snapshot",
                         "/api/compare/snapshot-delete", "/api/compare/prefs"):
             return self._send(404, "not found", "text/plain; charset=utf-8")
@@ -1454,6 +1494,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._review()
         if path == "/api/kotypo-note":
             return self._kotypo_note()
+        if path == "/api/translation/stale":
+            return self._stale_action()
+        if path == "/api/review-finding":
+            return self._review_finding()
         if path != "/api/kotypo":
             return self._cron_action(path)
         # 클라이언트가 전체 map 을 보내 통째로 교체한다 (키 (path@verified_at) → 1).
@@ -1694,6 +1738,66 @@ class Handler(BaseHTTPRequestHandler):
                                               ensure_ascii=False))
         return self._send(200, json.dumps({"ok": True, "state": state},
                                           ensure_ascii=False))
+
+    def _review_finding(self):
+        """주기 점검 지적의 판정. body = {id, action: "accept" | "dismiss"}.
+
+        판정한 지적은 지워지지 않고 지문으로 남아, 같은 지적이 다시 올라오는 것을 막는다.
+        """
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            if not 0 <= n <= 4096:
+                raise ValueError
+            body = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
+            fid, action = body.get("id"), body.get("action")
+            if not isinstance(fid, str) or not re.fullmatch(r"[0-9a-f]{16}", fid) \
+                    or action not in ("accept", "dismiss"):
+                raise ValueError
+        except Exception:
+            return self._send(400, json.dumps({"ok": False, "error": "bad body"},
+                                              ensure_ascii=False))
+        if _review is None:
+            return self._send(500, json.dumps({"ok": False, "error": "review_store 를 읽지 못했다"},
+                                              ensure_ascii=False))
+        try:
+            _review.set_status(fid, "accepted" if action == "accept" else "dismissed")
+        except ValueError as e:
+            return self._send(409, json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False))
+        _cache["ts"] = 0
+        return self._send(200, json.dumps({"ok": True}, ensure_ascii=False))
+
+    def _stale_action(self):
+        """EN 뒤처짐 목록의 두 버튼. body = {path, action: "drift" | "synced"}.
+
+        drift 는 그 KO 글의 frontmatter 에 `drift_needed: true` 를 넣고(재번역은 다음 번역
+        틱), synced 는 번역할 것이 없다는 판정으로 기준점만 지금 KO 로 옮긴다. 둘 다
+        en_staleness 가 '지금 뒤처짐 목록에 있는 글'인지 다시 확인하므로 임의 경로를
+        건드리지 못한다.
+        """
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            if not 0 <= n <= 4096:
+                raise ValueError
+            body = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
+            rel, action = body.get("path"), body.get("action")
+            if not isinstance(rel, str) or action not in ("drift", "synced") \
+                    or not rel.startswith("_posts/") or ".." in rel or not rel.endswith(".md"):
+                raise ValueError
+        except Exception:
+            return self._send(400, json.dumps({"ok": False, "error": "bad body"},
+                                              ensure_ascii=False))
+        if _en_stale is None:
+            return self._send(500, json.dumps({"ok": False, "error": "en_staleness 를 읽지 못했다"},
+                                              ensure_ascii=False))
+        try:
+            (_en_stale.flag_drift if action == "drift" else _en_stale.mark_synced)(rel)
+        except (ValueError, RuntimeError, OSError) as e:
+            return self._send(409, json.dumps({"ok": False, "error": str(e)[:200]},
+                                              ensure_ascii=False))
+        # 큐 집계(translation_queue)는 글 파일이 바뀌면 지문이 달라져 스스로 다시 돈다 —
+        # drift 표시는 몇 초 뒤 '재번역 대기'로 넘어간다.
+        _cache["ts"] = 0
+        return self._send(200, json.dumps({"ok": True}, ensure_ascii=False))
 
     def _cron_action(self, path):
         try:
