@@ -5497,3 +5497,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-11-27 15:17
 
 - _posts/Math/Topology/ko/2022-11-08-Topological_Bases.md: 주요 용어 'coinitial subset' ko 미상 — 보류
+
+## term_extract_worker 2026-12-01 19:15
+
+- _posts/Math/Toric_Geometry/ko/2026-03-09-Cox_Construction_and_GIT_Quotient.md: 주요 용어 'reductive group' ko 미상 — 보류
+- _posts/Math/Toric_Geometry/ko/2026-03-09-Cox_Construction_and_GIT_Quotient.md: 주요 용어 'secondary fan' ko 미상 — 보류
