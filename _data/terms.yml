@@ -3399,6 +3399,13 @@ C:
   see:
   - label: Cocomplete category
     id: cocomplete_category
+- id: complete_fan
+  en: complete fan
+  ko: 완비 부채
+  primary: en
+  defs:
+  - label: '[토릭 기하학] §파노 다양체'
+    url: /ko/math/toric_geometry/reflexive_polytope_fano
 - id: complete_homogeneous_symmetric_polynomial
   en: complete homogeneous symmetric polynomial
   ko: 완전동차대칭다항식
