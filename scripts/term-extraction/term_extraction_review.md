@@ -5506,3 +5506,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-02 05:16
 
 - _posts/Math/Toric_Geometry/ko/2026-06-20-Toric_Cohomology.md: 주요 용어 'nef divisor' ko 미상 — 보류
+
+## term_extract_worker 2026-12-02 07:15
+
+- _posts/Math/Toric_Geometry/ko/2026-06-20-Toric_Intersection_Theory.md: 주요 용어 'star subdivision' ko 미상 — 보류
