@@ -6356,6 +6356,13 @@ E:
   defs:
   - label: '[토릭 기하학] §Atiyah–Bott localization 정리'
     url: /ko/math/toric_geometry/atiyah_bott_localization
+- id: equivariant_formality
+  en: equivariant formality
+  ko: 동변 형식성
+  primary: en
+  defs:
+  - label: '[토릭 기하학] §동변 코호몰로지'
+    url: /ko/math/toric_geometry/equivariant_cohomology
 - id: equivariant_integration
   en: equivariant integration
   ko: 동변 적분
