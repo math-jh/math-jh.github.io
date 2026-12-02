@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/blogdev-bot/drive.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/drive.sh), [`scripts/blogdev-bot/edit_guard.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/edit_guard.py), [`scripts/blogdev-bot/editor.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor.md), [`scripts/blogdev-bot/marvin.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/marvin.md) ([42095cdf](https://github.com/math-jh/math-jh.github.io/commit/42095cdf32faf38b1a13c9ed44d80ac5917baec9))
+관련 파일: [`scripts/blogdev-bot/drive.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/drive.sh), [`scripts/blogdev-bot/edit_guard.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/edit_guard.py), [`scripts/blogdev-bot/editor.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor.md), [`scripts/blogdev-bot/editor_report.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor_report.py), [`scripts/blogdev-bot/marvin.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/marvin.md) ([42095cdf](https://github.com/math-jh/math-jh.github.io/commit/42095cdf32faf38b1a13c9ed44d80ac5917baec9), [b606c025](https://github.com/math-jh/math-jh.github.io/commit/b606c02587d24e2299415249f19aa6740dd11ff5), [662f3600](https://github.com/math-jh/math-jh.github.io/commit/662f3600be5b06c7144fb213495d35c2619364dc))
 {: .notice--info}
 
 사용자는 11월 22일에 [섀도 재판정](/ko/llm_workshop/shadow_rejudging) 글을 읽다가, 한 작업이었던 일이 별개 절로 적혀 있는 것을 짚었다. 본편 승격은 옛 분류기 제거와 개명이 합쳐진 일이었는데, 글에는 따로 선 절로 들어가 있었다.
@@ -38,31 +38,39 @@ group: agents
 
 ```bash
 EDIT_STORE="$(mktemp -d)"
-trap 'rm -rf "$BEFORE_DIRTY" "$EDIT_STORE"' EXIT
+EDIT_REPORT="$(mktemp)"
+trap 'rm -rf "$BEFORE_DIRTY" "$WRITE_REPORT" "$EDIT_STORE" "$EDIT_REPORT"' EXIT
 # edit_guard.py 가 죽어도 드라이버는 계속 간다 — 편집을 건너뛸 뿐 커밋은 해야 한다.
 EDIT_TARGETS="$("$HERE/edit_guard.py" --save "$EDIT_STORE" --before "$BEFORE_DIRTY" | tr '\n' ' ' || true)"
 if [ -n "${EDIT_TARGETS// /}" ]; then
   log "launching claude -p (opus) for editor: $EDIT_TARGETS"
   if timeout 2400 "$CLAUDE_BIN" -p --model opus \
         --permission-mode bypassPermissions \
-        "[cron] Read $HERE/editor.md and execute it now. 대상 글: $EDIT_TARGETS"; then
+        "[cron] Read $HERE/editor.md and execute it now. 대상 글: $EDIT_TARGETS 집필 턴 보고: $WRITE_REPORT" \
+        | tee "$EDIT_REPORT"; then
     "$HERE/edit_guard.py" --check "$EDIT_STORE" 2>&1 | while read -r line; do
       log "$line"
     done || true
     log "editor turn complete"
+    "$HERE/editor_report.py" "$EDIT_REPORT" $EDIT_TARGETS 2>&1 | while read -r line; do
+      log "$line"
+    done || true
   else
     "$HERE/edit_guard.py" --restore "$EDIT_STORE" 2>&1 | while read -r line; do
       log "$line"
     done || true
-    log "editor turn failed — 집필 턴의 글을 그대로 커밋한다"
+    # ...
+    "$HERE/editor_report.py" --editor-failed "$WRITE_REPORT" $EDIT_TARGETS 2>&1 | while read -r line; do
+      log "$line"
+    done || true
   fi
 fi
 ```
-{: data-filename="scripts/blogdev-bot/drive.sh · 일부 발췌"}
+{: data-filename="scripts/blogdev-bot/drive.sh · 일부 생략"}
 
 `edit_guard.py --save`가 먼저 대상 글을 찾아 임시 디렉토리에 복사해 두고 경로를 출력한다. 대상은 워크숍 경로에서 커밋되지 않은 `.md` 파일 가운데, 집필 턴이 시작되기 전의 dirty 목록(`--before`, `commit_posts.py --snapshot`이 남긴 것)에 없던 것이다. 그 목록에 있던 글은 사용자가 손으로 편집하던 글이므로 편집 턴에 넘기지 않는다. 대상이 없으면 편집 턴은 뜨지 않는다. `edit_guard.py`가 죽어도 `|| true`로 넘어가므로, 이때도 편집만 건너뛰고 커밋은 진행된다.
 
-편집 턴이 정상적으로 끝나면 `--check`가 결과를 검사하고, 비정상으로 끝나면(타임아웃 포함) `--restore`가 검사 없이 집필 판본을 되돌린다. 어느 쪽이든 마지막에 커밋되는 것은 집필 턴이 낸 글이거나 검사를 통과한 편집본이다.
+편집 턴이 정상적으로 끝나면 `--check`가 결과를 검사하고, 비정상으로 끝나면(타임아웃 포함) `--restore`가 검사 없이 집필 판본을 되돌린다. 어느 쪽이든 마지막에 커밋되는 것은 집필 턴이 낸 글이거나 검사를 통과한 편집본이다. 두 턴의 출력은 `tee`로 받아 임시 파일에 따로 남기는데, 그 쓰임은 뒤의 「보고와 알림」에서 다룬다.
 
 ## diff를 보지 않는 편집자
 
@@ -107,3 +115,19 @@ def problem(rel: str, store: Path) -> str | None:
 `front_matter()`는 파일 첫머리의 `---` 블록을 그대로 잘라 낸다. 그래서 이 비교는 키별 검사가 아니라 문자열 일치이고, 공백 하나만 바뀌어도 걸린다. 편집은 덜어내는 일이 많으니 분량이 줄어드는 것은 허용하지만, 기준선 `MIN_SIZE_RATIO`는 0.5다. 절반 넘게 사라졌다면 덜어낸 것이 아니라 끊긴 것으로 본다. 마지막 조건은 절 제목(`\n## `)이 하나라도 남아 있는지다. 하나라도 어긋나면 `shutil.copy2`가 임시 디렉토리의 집필 판본을 그 자리에 덮어쓰고, 이유와 함께 로그에 `되돌림` 줄을 남긴다. 통과하면 `그대로`나 `편집됨`이 남는다.
 
 이 검사는 형태만 본다. 편집 결과가 구성상 더 나은지는 판정하지 못한다. 그 판정은 편집자의 보고와 이후 사용자의 독해에 남는다.
+
+## 보고와 알림
+
+편집 턴에는 구성을 고치는 일 말고 하나가 더 있다. 집필 턴은 틱 끝의 보고에 자기가 하지 못한 일을 적는다. 글에 필요한 화면, 어긋난 제목이나 excerpt, 확인하지 못한 설명 같은 것이다. 이 보고는 `run.log`에만 남았고, 11월 27일에 사용자는 이렇게 물었다.
+
+> 개발노트 봇에서 편집 턴이 사용자가 정할 것을 고르면 나한텐 어떻게 들어와? 들어온 적이 없었어서.
+
+들어오는 길이 없었다. 같은 날 사용자는 거기에 한 가지를 더 정했다.
+
+> 일차로 편집자 (opus)가 제공 가능한건지 시도해보고 실패하면 넘기는 식으로.
+
+그래서 편집 턴은 집필 턴 보고를 받아 직접 끝낼 수 있는 것부터 처리한다. 다만 그 보고를 여는 것은 구성을 고치는 일이 끝난 뒤다. 거기에는 집필 턴이 본 커밋의 내용이 들어 있어서, 먼저 열면 편집자도 diff를 보며 고치는 처지가 된다. 지금 코드로 렌더되는 화면이면 dev 서버에서 찍어 글에 넣고(`commit_posts.py`는 글과 함께 `assets/images/Misc/LLM_Workshop/`의 이미지도 커밋 대상으로 잡는다), 사실이 의심되는 설명은 코드를 읽거나 재현해 확인해 고친다. 바뀌기 전 화면처럼 지금은 렌더할 수 없는 것, 제목·excerpt 어긋남, 사용자가 쓴 줄의 문제는 끝내지 못한 것으로 남는다. 편집 턴은 이것만 보고 맨 끝에 `사용자가 정할 것:` 줄로 적는다(항목이 없으면 `사용자가 정할 것: 없음`).
+
+`editor_report.py`는 드라이버가 `tee`로 받아 둔 편집 턴의 보고에서 마지막 `사용자가 정할 것:` 줄을 정규식으로 찾는다. 굵은 글씨나 목록 기호가 붙어도 찾고, 줄 뒤의 `- ` 항목들을 본문으로 모아 `notify --digest`로 보낸다. 하루 요약이라 HUD에는 바로, 폰에는 다음 날 요약으로 들어간다. 항목이 없으면 `decisions: 없음`만 로그에 찍고 아무것도 보내지 않는다. 그 줄이 보고에 없으면 보고의 마지막 800자를 "꼴 어긋남" 알림으로 대신 보낸다. 꼴이 어긋났다는 이유로 정할 것이 조용히 묻히지 않게 하려는 것이다.
+
+편집 턴이 실패로 끝난 경우에는 집필 턴 보고를 아무도 처리하지 못했다. 이때는 `--editor-failed`로 집필 턴 보고의 마지막 800자를 그대로 보낸다. 글은 `--restore`로 집필 판본이 커밋된다. 알림 전송 자체가 실패하면 `decisions: notify failed` 줄이 로그에 남는다.
