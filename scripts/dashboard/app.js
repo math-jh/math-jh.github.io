@@ -29,7 +29,7 @@ var ROUTES = ['drafts', 'translation', 'audit', 'index', 'activity', 'cron'];
 var SECTION_LABEL = { drafts: '미발행', translation: '번역 큐', audit: '감사', index: '색인', activity: '활동', cron: '크론 제어' };
 var PAGE_DESC = {
   drafts: '카테고리별 weight 지도와 미발행 글',
-  translation: '지금 큐·한글 원문 지적·최근 시도', audit: '점검 지적, 링크·frontmatter 감사, 번역 짝 맞춤, 링크 의존성 판정',
+  translation: '지금 큐·한글 원문 지적·최근 시도', audit: '링크·frontmatter 감사, 번역 짝 맞춤, 링크 의존성 판정',
   index: 'GSC 색인 분포와 조치 대상', activity: '커밋·대기 댓글 PR·시스템 상태',
   cron: '블로그 크론 워커 일시정지·재개'
 };
@@ -1287,81 +1287,9 @@ function auditGrouped(items) {
     return p + by[p].map(function (r) { return '\n  ' + r; }).join('');
   }).join('\n\n');
 }
-/* 점검 지적 — 주기 점검 워커(scripts/review/review_worker.py)가 모델에게 받아 근거 인용을 확인한 지적.
-   세 종류: 문서 어긋남(주 1회) · 알림 회고(월 1회) · 글 사이 모순(하루 한 창).
-   수용·기각은 둘 다 목록에서 내리는 판정이고, 지문이 남아 같은 지적은 다시 올라오지 않는다.
-   아래 집계가 종류별 적중률이다 — 수용이 거의 없는 종류는 끄는 것이 맞다. */
-var REVIEW_HELP = '주기 점검 워커가 매일 03:30 에 하나씩 돌며 모델에게 받은 지적이다. 지적마다 근거 인용이 ' +
-  '넘긴 자료에 글자 그대로 있는지 기계가 확인하고, 없으면 버린다. 한 번에 최대 5건.\n\n' +
-  '문서 어긋남 — 주 1회, 그 주 [dev] 커밋의 diff 를 README·머리 주석·service-map 과 대조.\n' +
-  '알림 회고 — 월 1회, 알림 발송 기록 30일치 집계에서 소음을 줄일 규칙 변경 제안.\n' +
-  '글 사이 모순 — 하루 한 창, 한 범주의 글들을 함께 읽고 서로 다른 두 글의 정의·표기·주장 충돌.\n\n' +
-  '수용 — 맞는 지적이라 처리하겠다. 기각 — 틀렸거나 고칠 필요 없다. 어느 쪽이든 목록에서 내려가고 ' +
-  '같은 지적은 다시 올라오지 않는다. 고치는 일은 여기서 하지 않는다.\n\n' +
-  '종류별 수용·기각 수가 적중률이다. 한 달쯤 돌려 수용이 거의 없는 종류는 끄는 것이 맞다 ' +
-  '(크론 제어의 주기 점검을 정지하면 셋 다 멈춘다).';
-function reviewAct(btn, id, action) {
-  var tr = btn.closest('tr');
-  Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) { b.disabled = true; });
-  fetch(API + 'review-finding', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Dash-Action': '1' },
-    body: JSON.stringify({ id: id, action: action })
-  }).then(function (r) { return r.json(); }).then(function (j) {
-    if (!j.ok) throw new Error(j.error || '실패');
-    load(true);
-  }).catch(function (e) {
-    Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) { b.disabled = false; });
-    openModal('점검 지적 — 판정하지 못했다', String(e.message || e));
-  });
-}
-function reviewDetail(x, label) {
-  var ev = (x.evidence || []).map(function (e) {
-    return '<dt>' + esc(e.file.indexOf('_posts/') === 0 ? postLabel(e.file) : e.file) + '</dt><dd>' +
-      esc(e.quote) + '</dd>';
-  }).join('');
-  openModalHtml(label + ' — ' + x.title,
-    '<dl class="rv"><dt>무엇이 어긋나나</dt><dd>' + esc(x.issue) + '</dd>' +
-    (x.fix ? '<dt>고칠 방향</dt><dd>' + esc(x.fix) + '</dd>' : '') + ev +
-    '<dt>대상</dt><dd>' + esc(x.unit) + ' · ' + esc(ago(x.at)) + '</dd></dl>', true);
-}
-function reviewView(rv) {
-  var box = el('div', 'review');
-  var open = rv.open || [], labels = rv.labels || {};
-  box.appendChild(h3Help('점검 지적 — ' + open.length + '건', REVIEW_HELP));
-  if (open.length) {
-    box.appendChild(table(['종류', '지적', { label: '언제', num: true }, ''], open.map(function (x) {
-      var tr = row([
-        { text: labels[x.kind] || x.kind, cls: 'muted sans nowrap' },
-        { text: x.title },
-        { text: ago(x.at), cls: 'num muted nowrap' },
-        { html: '<button type="button" class="ghost-btn" data-a="accept">수용</button> ' +
-                '<button type="button" class="ghost-btn" data-a="dismiss">기각</button>', cls: 'nowrap' }
-      ], 'clickable');
-      tr.onclick = function (e) {
-        if (e.target.closest('button')) return;
-        reviewDetail(x, labels[x.kind] || x.kind);
-      };
-      Array.prototype.forEach.call(tr.querySelectorAll('button'), function (b) {
-        b.onclick = function () { reviewAct(b, x.id, b.getAttribute('data-a')); };
-      });
-      return tr;
-    })));
-  }
-  var c = rv.counts || {};
-  var tally = Object.keys(labels).map(function (k) {
-    var v = c[k] || {};
-    return labels[k] + ' 수용 ' + (v.accepted || 0) + ' · 기각 ' + (v.dismissed || 0);
-  }).join('   /   ');
-  var last = (rv.runs || [])[0];
-  box.appendChild(el('p', 'hint', tally + (last ? '   —   마지막 실행 ' + ago(last.at) + ' (' +
-    (labels[last.kind] || last.kind) + ' ' + last.unit + ', 새 지적 ' + last.new + '건)' : '')));
-  return box;
-}
 function secAudit(d) {
   var a = d.audit;
   var s = secNode('감사', a ? ago(a.mtime) + ' 갱신' : null);
-  if (d.review) s.appendChild(reviewView(d.review));
   var c = el('div', 'cols2'), left = el('div'), right = el('div');
   left.appendChild(h3Help('링크·frontmatter', a ? '주간 cron(일 05:00)의 scripts/audit/check_links.py 결과다. ' +
     '행을 누르면 글·줄 단위 상세가 열린다.\n\n' + Object.keys(AUDIT_KIND).map(function (k) {
