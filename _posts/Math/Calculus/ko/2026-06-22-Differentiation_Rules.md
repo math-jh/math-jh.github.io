@@ -33,7 +33,7 @@ $\lvert a\rvert<R$을 고정하고 $\lvert a\rvert<r<s<R$인 두 수 $r,s$를 �
 
 $$n(n-1)\lvert c_n\rvert r^{n-2}=\frac{\lvert c_n\rvert s^n}{s^2}n(n-1)q^{n-2}\leq \frac{M}{s^2}n(n-1)q^{n-2}$$
 
-이고, 우변의 급수는 인접 항의 비가 $q<1$로 수렴하므로 [§무한급수, ⁋정리 6](/ko/math/calculus/series#thm6)에 의해 $C=\sum_{n=2}^\infty n(n-1)\lvert c_n\rvert r^{n-2}$이 수렴한다. $n \geq 2$에서 $n\lvert c_n\rvert r^{n-1} \leq r\cdot n(n-1)\lvert c_n\rvert r^{n-2}$이므로 $g(a)=\sum_{n=1}^\infty nc_n a^{n-1}$도 절대수렴하고, 도함수 급수의 수렴반경 $R'$은 적어도 $R$이다. 반대로 $0<\lvert y\rvert<R'$이면 $\lvert c_n y^n\rvert \leq \lvert y\rvert \cdot n\lvert c_n\rvert\lvert y\rvert^{n-1}$에서 $\sum c_n y^n$도 절대수렴하여 $\lvert y\rvert \leq R$이므로 $R'=R$이다.
+이고, 우변의 급수는 인접 항의 비가 $q<1$로 수렴하므로 [§무한급수, ⁋정리 6](/ko/math/calculus/series#thm6){: data-lid="6f21n" }에 의해 $C=\sum_{n=2}^\infty n(n-1)\lvert c_n\rvert r^{n-2}$이 수렴한다. $n \geq 2$에서 $n\lvert c_n\rvert r^{n-1} \leq r\cdot n(n-1)\lvert c_n\rvert r^{n-2}$이므로 $g(a)=\sum_{n=1}^\infty nc_n a^{n-1}$도 절대수렴하고, 도함수 급수의 수렴반경 $R'$은 적어도 $R$이다. 반대로 $0<\lvert y\rvert<R'$이면 $\lvert c_n y^n\rvert \leq \lvert y\rvert \cdot n\lvert c_n\rvert\lvert y\rvert^{n-1}$에서 $\sum c_n y^n$도 절대수렴하여 $\lvert y\rvert \leq R$이므로 $R'=R$이다.
 
 이제 $\lvert a\rvert+\lvert h\rvert<r$인 $h\neq 0$과 $n \geq 2$에 대해 이항정리로 $(a+h)^n-a^n-na^{n-1}h=\sum_{k=2}^n \binom{n}{k}a^{n-k}h^k$라 쓰자. $k \geq 2$에서 $k(k-1)\binom{n}{k}=n(n-1)\binom{n-2}{k-2}$이고 $k(k-1) \geq 1$이므로
 
@@ -43,11 +43,11 @@ $$\begin{aligned}
 &=n(n-1)(\lvert a\rvert+\lvert h\rvert)^{n-2}\lvert h\rvert \leq n(n-1)r^{n-2}\lvert h\rvert
 \end{aligned}$$
 
-이다. 따라서 [§무한급수, ⁋명제 3](/ko/math/calculus/series#prop3)과 삼각부등식으로
+이다. 따라서 [§무한급수, ⁋명제 3](/ko/math/calculus/series#prop3){: data-lid="x4tqs" }과 삼각부등식으로
 
 $$\left\lvert \frac{f(a+h)-f(a)}{h}-g(a)\right\rvert=\left\lvert \sum_{n=2}^\infty c_n\left(\frac{(a+h)^n-a^n}{h}-na^{n-1}\right)\right\rvert \leq C\lvert h\rvert$$
 
-를 얻고, $h \rightarrow 0$일 때 [§함수의 극한, ⁋명제 8](/ko/math/calculus/functions_and_limits#prop8)에 의해 $f'(a)=g(a)$이다.
+를 얻고, $h \rightarrow 0$일 때 [§함수의 극한, ⁋명제 8](/ko/math/calculus/functions_and_limits#prop8){: data-lid="5jkkm" }에 의해 $f'(a)=g(a)$이다.
 :::
 
 ## 삼각함수와 지수함수의 도함수
