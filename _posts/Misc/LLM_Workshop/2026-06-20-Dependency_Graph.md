@@ -218,6 +218,58 @@ A에서 B로 갈 수 없으면 그 방향의 경로는 없다. 갈 수 있다면
 
 그래서 선형 보기의 제목 배치 코드를 함께 쓴다. 한 줄 제목은 점의 좌우와 비스듬한 위아래를 후보로 삼고, 여러 줄 제목은 점 바로 위아래에 가운데 맞춰 놓는다. 상자 안에 들어가는 후보 중 다른 점을 가장 적게 덮는 자리를 고른다. 선까지 모두 피할 자리는 부족하므로, 제목이 선을 덮는 것은 허용한다.
 
+## 사슬이 대신하는 필수 선
+
+11월 27일 사용자는 미적분학 글의 로컬 그래프를 보다가 선 하나가 군더더기라고 짚었다.
+
+> 지금 미적분학의 미분과 도함수 글의 로컬 그래프에서 보면 미분과 도함수 글이 함수의 극한 글, 연속함수 글과 각각 이어져있는데 연속함수 글은 함수의 극한 글과 이어져 있지 않거든. (전체에서는 이어져 있어) 그리고 이런 상황에서는 사실 미분과 도함수 글이 연속함수를 직접 참조하는 글이 있더라도, 연속함수 글만 보면 (함수의 극한이 연속함수의 required prerequisite이므로) 충분할 것 같고 그럼 그래프를 정리할 수 있을 것 같은데, 어떻게 생각해?
+
+`required`는 먼저 읽어야 한다는 관계라서 사슬로 이어지면 직접 선이 없어도 성립한다. 함수의 극한→연속함수→미분과 도함수가 있으면, 함수의 극한→미분과 도함수 선은 읽는 순서에 보태는 것이 없다. 이런 선을 고르는 것이 `Linear_layout.js`의 `redundantRequired`다.
+
+```js
+function redundantRequired(data, order) {
+  order = order || requiredOrder(data);
+  var out = new Set();
+  data.links.forEach(function (l) {
+    if (l.relation !== 'required') return;
+    var e = endpoints(l), a = order.compOf[e[0]], b = order.compOf[e[1]], via = false;
+    if (a === undefined || b === undefined || a === b) return;
+    order.next[a].forEach(function (c) { if (c !== b && order.reach[c].has(b)) via = true; });
+    if (via) out.add(lid(l));
+  });
+  return out;
+}
+```
+{: data-filename="assets/js/custom/Linear_layout.js · 일부 발췌"}
+
+판단은 글 단위가 아니라 앞에서 설명한 강연결요소, 곧 서로를 요구하는 글의 묶음 단위로 한다. `requiredOrder`는 묶음마다 `required` 선으로 바로 닿는 묶음 `next`와, 사슬을 따라 닿는 묶음 전체 `reach`를 구한다. 묶음을 찾는 탐색은 뒤에 읽을 묶음부터 확정하므로, 어떤 묶음의 `reach`를 계산할 때는 그 묶음이 바로 닿는 묶음들의 `reach`가 이미 나와 있다. 그것들을 합치기만 하면 된다. 선 a→b가 있을 때 a가 바로 닿는 다른 묶음 c 가운데 하나라도 b에 닿으면, a→b는 다른 사슬이 이미 잇고 있는 선이다.
+
+같은 묶음 안의 선은 건드리지 않는다. 순환 안에서 선을 지우기 시작하면 어느 선을 남겨야 묶음이 계속 이어지는지 따로 따져야 하고, 잘못 지우면 글이 그래프에서 떨어져 나간다. 묶음 사이의 선만 지우면 지운 선의 두 끝은 늘 남은 사슬로 이어져 있다.
+
+[같은 날 변경](https://github.com/math-jh/math-jh.github.io/commit/1fb63bc0)부터 의존성 페이지는 데이터를 읽자마자 이 선들을 `links`에서 `hiddenLinks`로 옮긴다. 그 뒤로는 힘 기반 보기와 선형 보기 모두 이 선을 그리지 않고, 고른 글의 이웃이나 두 글 사이의 경로를 찾을 때도 세지 않는다. 선형 보기의 첫 부모 후보에서도 뺀다. 선형 보기는 첫 부모 선으로 사슬을 그리므로, 그리지 않는 선을 첫 부모로 고르면 사슬이 화면에서 끊긴다. 다만 점의 크기와 선형 보기의 첫 부모 비교에 쓰는 연결 수에는 넣는다. 연결 수는 그 글이 얼마나 인용되는가를 나타내는 값이고, 그림에서 선 하나를 줄였다고 인용이 줄어든 것은 아니기 때문이다. 데이터 파일과 원장, 글 머리의 필수지식 목록도 그대로다. 줄어드는 것은 그림의 선뿐이다. 앞의 힘 기반 보기 화면은 이 변경 전에 찍은 것이고, 같은 페이지를 변경 뒤에 찍으면 선이 훨씬 적다.
+
+![선을 줄인 뒤의 힘 기반 보기. 다른 사슬이 대신하는 필수 선이 빠졌다.](/assets/images/Misc/LLM_Workshop/Dependency_Graph-force-reduced.png)
+
+로컬 그래프는 모은 글들 사이의 선만 남긴 뒤 그 부분그래프에 `redundantRequired`를 다시 적용한다. 전역에서 지운 선을 그대로 가져오지 않는 것은, 전역에서 A→C를 대신하던 사슬 A→B→C의 B가 이 작은 그래프에 없을 수 있기 때문이다. 그때 A→C까지 지우면 C는 A와 끊긴 채로 그려진다. 부분그래프 안에서 다시 판단하면 A→B→C가 모두 보일 때만 A→C가 빠진다.
+
+```js
+var links = data.links.filter(function (l) {
+  var e = L.endpoints(l);
+  return keep.has(e[0]) && keep.has(e[1]);
+});
+var skipped = L.redundantRequired({
+  nodes: data.nodes.filter(function (n) { return keep.has(n.id); }), links: links
+});
+links = links.filter(function (l) { return !skipped.has(L.lid(l)); });
+```
+{: data-filename="assets/js/custom/Local_graph.js · 일부 발췌"}
+
+사용자가 예로 든 미분과 도함수 글에서는 함수의 극한→연속함수→미분과 도함수가 한 줄로 이어지고, 함수의 극한에서 바로 오던 선은 사라졌다.
+
+![미분과 도함수 글의 로컬 그래프를 크게 본 화면. 왼쪽의 두 선수 글과 현재 글이 한 줄로 이어진다.](/assets/images/Misc/LLM_Workshop/Dependency_Graph-local-reduced.png)
+
+첫 부모 후보도 이렇게 남은 `required` 선의 출발 글 가운데서 고른다. 그중 전역 배치와 로컬 배치 양쪽에서 왼쪽에 있는 글만 후보가 된다.
+
 ## 선수지식과 다음 글 목록
 
 그래프에서 글의 연결을 찾아볼 수도 있지만, 글을 읽는 자리에서 필요한 링크를 바로 볼 수 있으면 편하다. 그래서 같은 관계 데이터를 이용해 글 머리에는 먼저 읽을 글을, 글 꼬리에는 이어 읽을 글을 붙였다. `_plugins/graph_data.rb`가 글별 `semantic_navigation` 데이터를 만들고, 각 목록의 include가 이를 출력한다.
