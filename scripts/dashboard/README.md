@@ -165,7 +165,6 @@ Cmd·Ctrl·Shift·Alt·가운데 클릭은 브라우저에 맡겨 새 탭으로 
 | `/api/lint?path=<repo상대경로>` | 글 하나에 `.agents/hooks/md_lint.py` CLI 실행 |
 | `/api/kotypo` (GET/POST) | KO-TYPOS '수정' 체크 상태 — POST 는 전체 map 교체, `~/.local/state/blog_dashboard_kotypo.json` 에 저장 |
 | `/api/translation/stale` (POST) | 번역 큐의 'EN 뒤처짐' 목록(`summary.translation.stale_en`)의 두 버튼. body `{path, action}` — `drift` 는 그 KO 글 frontmatter 에 `drift_needed: true` 를 넣고, `synced` 는 기준점만 지금 KO 로 옮긴다. 판정·쓰기는 `scripts/translation/en_staleness.py` 가 하고, 목록에 없는 글은 409 로 거절한다 |
-| `/api/review-finding` (POST) | 감사 페이지 맨 위 '점검 지적' 목록(`summary.review`)의 수용·기각. body `{id, action}` — `accept`·`dismiss` 둘 다 그 지적을 목록에서 내리고 지문을 남겨 같은 지적이 다시 올라오지 않게 한다. 저장은 `scripts/review/review_store.py`(`~/.local/state/blog-review.json`), 지적을 내는 쪽은 매일 03:30 의 `scripts/review/review_worker.py`. 이미 판정했거나 없는 id 는 409 |
 | `/api/compare/list?old=&new=&audit=` | 비교 대상 글 목록 + 스냅샷 목록 + 진행 집계 (비면 기본 짝) |
 | `/api/compare/refs` | 판본 고르개용 — 브랜치·최근 커밋 40개·구워둔 스냅샷 |
 | `/api/compare/audits` | 감사 목록 — `notes/audit-<slug>/audit*.json` 을 slug 별로 합쳐 센다 |

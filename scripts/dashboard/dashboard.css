@@ -196,11 +196,6 @@ pre.log{background:var(--code-bg);border:1px solid var(--rule);padding:.8rem .9r
 /* EN 뒤처짐 — 지금 큐 아래. 행마다 두 버튼(drift 걸기 · 이미 맞춤). */
 .stale-en{margin-top:2rem}
 .stale-en td:last-child{text-align:right}
-/* 점검 지적 — 감사 페이지 맨 위. 행을 누르면 근거 인용이 든 상세 창. */
-.review{margin-bottom:2.4rem}
-.review td:last-child{text-align:right}
-.rv dt{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;color:var(--muted);margin-top:1rem}
-.rv dd{margin:.25rem 0 0;white-space:pre-wrap;line-height:1.6}
 /* 최근 시도 — 넓은 모달 두 칸(왼쪽 목록, 오른쪽 고른 글의 시도 로그). 칸마다 따로 스크롤한다. */
 .modal__box--wide{width:min(1400px,96vw);height:86vh;max-height:86vh}
 .tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.2rem;height:calc(86vh - 4.6rem);padding-top:.6rem}
