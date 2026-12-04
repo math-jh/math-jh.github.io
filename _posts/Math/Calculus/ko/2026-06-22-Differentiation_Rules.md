@@ -18,7 +18,7 @@ revising: true
 
 ## 멱급수의 항별 미분
 
-우리는 [§미분과 도함수, ⁋명제 5](/ko/math/calculus/derivatives#prop5){: data-lid="4405y" }에서 미분은 덧셈을 보존한다는 것을 살펴보았다. 그러나 일반적으로 미분은 무한합과 잘 어울리지 <em-ko>않으므로</em-ko>, 다항함수와는 달리 멱급수의 미분은 이 명제로부터 바로 따라오는 것이 아니며, 다음 명제가 중요하다. 
+우리는 [§미분과 도함수, ⁋명제 5](/ko/math/calculus/derivatives#prop5){: data-lid="4405y" }에서 미분은 덧셈을 보존한다는 것을 살펴보았다. 그러나 일반적으로 미분은 무한합과 잘 어울리지 <em-ko>않으므로</em-ko>, 다항함수와는 달리 멱급수의 미분은 이 명제로부터 바로 따라오는 것이 아니며 다음 명제가 중요하다. 
 
 ::: 명제 1 (멱급수의 항별 미분)
 멱급수 $f(x)=\sum_{n=0}^\infty c_n x^n$이 수렴반경 $R>0$을 가지면, $f$는 $\lvert x\rvert<R$에서 미분가능하고
@@ -28,38 +28,42 @@ $$f'(x)=\sum_{n=1}^\infty n c_n x^{n-1}$$
 이며, 이 급수의 수렴반경도 $R$이다.
 :::
 
-이 명제의 증명은 해석학의 범위에 속하므로 여기서는 사실로 받아들이고 넘어가기로 한다. 도함수 급수의 수렴반경이 여전히 $R$이므로 이 명제를 반복 적용하면 멱급수가 $\lvert x\rvert<R$에서 무한번 미분가능함도 바로 따라온다. 다만 경계점 $\lvert x\rvert=R$에서의 수렴 여부까지 미분으로 보존되는 것은 아니다.
+이 명제의 증명 또한 (지금 할 수는 있지만) 해석학의 범위에 속하므로 여기서는 사실로 받아들이고 넘어가기로 한다. 도함수 급수의 수렴반경이 여전히 $R$이므로 이 명제를 반복 적용하면 멱급수가 $\lvert x\rvert<R$에서 무한번 미분가능함도 바로 따라온다. 다만 경계점 $\lvert x\rvert=R$에서의 수렴 여부까지 미분으로 보존되는 것은 아니라는 것을 주의해야 하는데, 예를 들어 [§멱급수, ⁋정리 2](/ko/math/calculus/power_series#thm2) 직후에서 살펴본 급수 $\sum_{n=1}^\infty x^n/n$의 domain of convergence는 $[-1,1)$이지만, 이를 항별로 미분한 $\sum_{n=1}^\infty x^{n-1}$은 $x=-1$에서 발산하여 domain of convergence가 $(-1,1)$로 줄어든다.
 
 ## 삼각함수와 지수함수의 도함수
 
-본격적으로 미분규칙들을 살펴보기 전에, 우리는 다양한 함수들의 도함수를 유도한다. 
+본격적으로 미분규칙들을 살펴보기 전에, 우리는 이미 살펴본 함수들의 도함수를 유도한다. 가장 단순한 것은 다항함수로, 우리는 [§미분과 도함수, ⁋명제 5](/ko/math/calculus/derivatives#prop5) 직후에서 이미 그 도함수를 구해 두었으며, 위의 [명제 1](#prop1)에서 멱급수 또한 항별로 미분이 가능하다는 것을 확인하였으므로 멱급수로 정의된 함수들 또한 미분을 해 줄 수 있다.
 
-우선 지수함수는 [§멱급수, ⁋예시 3](/ko/math/calculus/power_series#ex3){: data-lid="00w8x" }에서 $e^x=\sum_{n\geq 0} x^n/n!$로 정의하였다. 이제 [명제 1](#prop1){: data-lid="z8pkw" }을 적용하면 그 미분은 항별 미분의 합
+우선 지수함수는 [§멱급수, ⁋예시 3](/ko/math/calculus/power_series#ex3){: data-lid="00w8x" }에서 $e^x=\sum_{n\geq 0} x^n/n!$로 정의하였다. 여기에 [명제 1](#prop1){: data-lid="z8pkw" }을 적용하면 그 미분은 항별 미분의 합
 
 $$(e^x)'=\sum_{n=1}^\infty n \frac{x^{n-1}}{n!}=\sum_{n=1}^\infty \frac{x^{n-1}}{(n-1)!}=\sum_{m=0}^\infty \frac{x^m}{m!}=e^x$$
 
-이므로, 지수함수는 미분에 대해 불변이다. 이는, 고등학교에서는 다음의 극한
+이므로, 지수함수 $e^x$는 여러번 미분해도 자기자신이 나온다는 것을 알 수 있다. 이는, 고등학교에서는 다음의 극한
 
 $$\lim_{h\rightarrow 0}(e^h-1)/h=1$$
 
 로부터 얻어지는 결과였다.
 
-삼각함수 또한 머지않아 멱급수의 형태로 쓸 것이지만, 우선은 두 극한
+삼각함수 또한 머지않아 멱급수의 형태로 쓸 것이지만, 이를 위해서는 어쨌든 별도의 경로로 미분을 얻어내야 한다. 우리는 이미 [§함수의 극한, ⁋예시 10](/ko/math/calculus/functions_and_limits#ex10){: data-lid="gvxns" }에서 다음의 극한
 
-$$\lim_{h \rightarrow 0} \frac{\sin h}{h}=1, \qquad \lim_{h \rightarrow 0} \frac{1-\cos h}{h}=0$$
+$$\lim_{h \rightarrow 0} \frac{\sin h}{h}=1$$
 
-을 사용하여 얻어내기로 한다. 첫 극한은 [§함수의 극한, ⁋예시 10](/ko/math/calculus/functions_and_limits#ex10){: data-lid="gvxns" }에서 조임정리로 얻었고, 둘째 극한은 같은 예시가 세운 부등식 $\lvert 1-\cos h\rvert \leq h^2/2$로부터 $\lvert(1-\cos h)/h\rvert \leq \lvert h\rvert/2$가 되어 따라온다. 
+을 얻었으며, 같은 예시에서 세운 부등식 $\lvert 1-\cos h\rvert \leq h^2/2$로부터 $\lvert(1-\cos h)/h\rvert \leq \lvert h\rvert/2$이므로 이와 유사한 극한
+
+$$\lim_{h \rightarrow 0} \frac{1-\cos h}{h}=0$$
+
+또한 알고 있다. 그럼 이들을 이용하여 다음을 증명할 수 있다. 
 
 ::: 명제 2 (삼각함수의 도함수)
 모든 점에서 $(\sin x)'=\cos x$이고 $(\cos x)'=-\sin x$이다.
 :::
 
 ::: 증명
-덧셈정리 $\sin(x+h)=\sin x\cos h+\cos x \sin h$로 평균변화율을 가르면
+덧셈정리 $\sin(x+h)=\sin x\cos h+\cos x \sin h$에 의하여
 
 $$\frac{\sin(x+h)-\sin x}{h}=\sin x \cdot \frac{\cos h-1}{h}+\cos x \cdot \frac{\sin h}{h}$$
 
-이고, $h \rightarrow 0$일 때 위 두 극한에 의해 $\sin x \cdot 0+\cos x \cdot 1=\cos x$로 수렴한다. $\cos x$의 도함수도 같은 방법으로 얻는다.
+이고, $h \rightarrow 0$일 때 위 두 극한에 의해 그 값은 $\sin x \cdot 0+\cos x \cdot 1=\cos x$로 수렴한다. $\cos x$의 도함수도 같은 방법으로 얻는다.
 :::
 
 ## 여러가지 미분법
@@ -73,16 +77,15 @@ $$(fg)'(a)=f'(a) g(a)+f(a) g'(a)$$
 
 이다.
 :::
-
 ::: 증명
 평균변화율에 같은 항을 더하고 빼면
 
 $$\frac{f(a+h)g(a+h)-f(a)g(a)}{h}=\frac{f(a+h)-f(a)}{h} g(a+h)+f(a) \frac{g(a+h)-g(a)}{h}$$
 
-이다. $h \rightarrow 0$일 때 첫 항의 평균변화율은 $f'(a)$로, $g(a+h)$는 $g$의 연속성으로 ([§미분과 도함수, ⁋명제 3](/ko/math/calculus/derivatives#prop3){: data-lid="hzft9" }) $g(a)$로, 둘째 항의 평균변화율은 $g'(a)$로 수렴하므로, [§함수의 극한, ⁋명제 5](/ko/math/calculus/functions_and_limits#prop5){: data-lid="edoso" }에 의해 합은 $f'(a)g(a)+f(a)g'(a)$로 수렴한다.
+이다. $h \rightarrow 0$일 때 첫 항의 평균변화율은 $f'(a)$로, $g(a+h)$는 $g$의 연속성으로 ([§미분과 도함수, ⁋명제 3](/ko/math/calculus/derivatives#prop3){: data-lid="hzft9" }) $g(a)$로 수렴하는 것을 안다. 비슷하게 둘째 항의 평균변화율은 $g'(a)$로 수렴하며, 따라서 [§함수의 극한, ⁋명제 5](/ko/math/calculus/functions_and_limits#prop5){: data-lid="edoso" }에 의해 합은 $f'(a)g(a)+f(a)g'(a)$로 수렴한다.
 :::
 
-가장 널리 쓰이는 규칙은 합성함수의 미분이다.
+또 다른 유용한 결과 중 하나는 연쇄법칙으로, 이는 다음과 같이 합성함수를 미분하는 것에 대한 것이다.
 
 ::: 정리 4 (연쇄법칙)
 $f$가 $a$에서 미분가능하고 $g$가 $b=f(a)$에서 미분가능하면, 합성 $g \circ f$도 $a$에서 미분가능하고
@@ -91,17 +94,20 @@ $$(g \circ f)'(a)=g'(f(a)) f'(a)$$
 
 이다.
 :::
-
 ::: 증명
-$g$의 미분가능성을 보조함수
+함수
 
-$$\varphi(y)=\begin{cases} \frac{g(y)-g(b)}{y-b}, & y \neq b,\\[1mm] g'(b), & y=b \end{cases}$$
+$$G(y)=\begin{cases} \frac{g(y)-g(b)}{y-b}, & y \neq b,\\g'(b), & y=b \end{cases}$$
 
-로 옮긴다. 미분가능성의 정의에 의해 $\varphi$는 $b$에서 연속이고, 모든 $y$에 대해 $g(y)-g(b)=\varphi(y)(y-b)$가 성립한다. $y=f(a+h)$를 대입하면
+를 생각하자. 그럼 $g$가 미분가능하므로 $G$는 $b$에서 연속이고, 모든 $y$에 대하여 다음 등식
 
-$$\frac{g(f(a+h))-g(f(a))}{h}=\varphi(f(a+h)) \frac{f(a+h)-f(a)}{h}$$
+$$g(y)-g(b)=G(y)(y-b)$$
 
-이고, $h \rightarrow 0$일 때 $f$의 연속성으로 $\varphi(f(a+h)) \rightarrow \varphi(b)=g'(b)$이며 둘째 인자는 $f'(a)$로 수렴하므로, 극한은 $g'(f(a))f'(a)$이다.
+을 확인할 수 있다. 이제 이 식에 $y=f(a+h)$를 대입하고 양변을 $h$로 나누면
+
+$$\frac{g(f(a+h))-g(f(a))}{h}=G(f(a+h)) \frac{f(a+h)-f(a)}{h}$$
+
+이고, 이 등식에 $h \rightarrow 0$인 극한을 취하면 우변의 첫째 인자는 $f$의 연속성에 의하여 $G(f(a+h)) \rightarrow G(b)=g'(b)$로 수렴하고, 둘째 인자는 정의에 의해 $f'(a)$로 수렴하므로 그 극한은 $g'(f(a))f'(a)$이다. ([§함수의 극한, ⁋명제 5](/ko/math/calculus/functions_and_limits#prop5))
 :::
 
 이제 몫의 미분법은 곱의 미분법과 연쇄법칙의 따름정리로 따라온다.
@@ -115,19 +121,27 @@ $$\left(\frac{f}{g}\right)'(a)=\frac{f'(a) g(a)-f(a) g'(a)}{g(a)^2}$$
 :::
 
 ::: 증명
-함수 $h(t)=1/t$로 정의하면 $1/g =h \circ g$이고, [§미분과 도함수, ⁋예시 2](/ko/math/calculus/derivatives#ex2){: data-lid="1hzrt" }에 의해 $h'(t)=-1/t^2$이다. 따라서 [정리 4](#thm4){: data-lid="xpo63" }에 의해 $(1/g)'(a)=-g(a)^{-2}g'(a)$이다. 이제 $f/g=f\cdot(1/g)$에 곱의 미분법을 적용하면
+함수 $h(t)=1/t$로 정의하면 $1/g =h \circ g$이고, [§미분과 도함수, ⁋예시 2](/ko/math/calculus/derivatives#ex2){: data-lid="1hzrt" }에 의해 $h'(t)=-1/t^2$이다. 따라서 [정리 4](#thm4){: data-lid="xpo63" }에 의해 
+
+$$\left(\frac{1}{g}\right)'(a)=-\frac{g'(a)}{g(a)^2}$$
+
+이다. 이제 $f/g=f\cdot(1/g)$에 곱의 미분법을 적용하면
 
 $$\left(\frac{f}{g}\right)'(a)=\frac{f'(a)}{g(a)}-\frac{f(a)g'(a)}{g(a)^2}=\frac{f'(a)g(a)-f(a)g'(a)}{g(a)^2}$$
 
 을 얻는다.
 :::
 
-가령 $\tan x=\sin x/\cos x$에서 $(\tan x)'=(\cos^2 x+\sin^2 x)/\cos^2 x=\sec^2 x$이고, 같은 방법으로 $(\cot x)'=-\csc^2 x$이다.
+가령 $\tan x=\frac{\sin x}{\cos x}$이므로
 
-마지막으로, 함수가 단조이면 그 역함수의 도함수도 따로 계산할 필요 없이 곧바로 얻어진다.
+$$(\tan x)'=\frac{\cos^2 x+\sin^2 x}{\cos^2 x}=\sec^2 x$$
+
+이고, 같은 방법으로 $(\cot x)'=-\csc^2 x$이다.
+
+마지막으로, 함수가 순단조이면 그 역함수의 도함수도 따로 계산할 필요 없이 곧바로 얻어진다.
 
 ::: 명제 6 (역함수의 미분)
-$f$가 한 구간에서 연속인 단조함수로 역함수 $f^{-1}$를 가지고, $f$가 $a$에서 미분가능하며 $f'(a) \neq 0$이라 하자. 그러면 $f^{-1}$은 $b=f(a)$에서 미분가능하고
+$f$가 구간 $I$에서 연속인 순단조함수이고, $a \in I$에서 미분가능하며 $f'(a) \neq 0$이라 하자. 그러면 역함수 $f^{-1}$은 $b=f(a)$에서 미분가능하고
 
 $$(f^{-1})'(b)=\frac{1}{f'(a)}=\frac{1}{f'(f^{-1}(b))}$$
 
@@ -135,7 +149,7 @@ $$(f^{-1})'(b)=\frac{1}{f'(a)}=\frac{1}{f'(f^{-1}(b))}$$
 :::
 
 ::: 증명
-$f$가 정의된 구간을 $I$, 그 image를 $J=f(I)$라 하자. $f$는 단조이면서 역함수를 가져 단사이므로 순단조이고, 따라서 [§연속함수, ⁋명제 7](/ko/math/calculus/continuity#prop7){: data-lid="t16wr" }에 의해 $f^{-1} : J \rightarrow I$는 연속이다.
+$f$의 image를 $J=f(I)$라 하자. [§연속함수, ⁋명제 7](/ko/math/calculus/continuity#prop7){: data-lid="t16wr" }에 의해 $J$도 구간이며 역함수 $f^{-1} : J \rightarrow I$가 존재하고 연속이다. 특히 $f$가 $a$에서 미분가능하므로 $a$는 $I$의 내부에 있고, $f$의 순단조성과 $J$가 구간이라는 사실로부터 $b=f(a)$의 근방도 $J$에 포함되므로 $y \rightarrow b$인 극한을 생각할 수 있다.
 
 이제 $y \in J$가 $y \neq b$이면 $x=f^{-1}(y)$는 단사성에 의해 $a=f^{-1}(b)$와 다르므로, $f^{-1}$의 평균변화율을
 
