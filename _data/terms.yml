@@ -12837,6 +12837,13 @@ L:
   defs:
   - label: '[미적분학] §미분법'
     url: /ko/math/calculus/differentiation_rules
+- id: logarithmic_function
+  en: logarithmic function
+  ko: 로그함수
+  primary: ko
+  defs:
+  - label: '[미적분학] §미분법'
+    url: /ko/math/calculus/differentiation_rules
 - id: long_exact_sequence
   en: long exact sequence
   ko: 긴 완전열
