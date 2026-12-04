@@ -755,6 +755,16 @@ def sec_audit():
                 posts_with_issues=int(issues.group(1)) if issues else None)
 
 
+def sec_linkdeps():
+    """개요 타일의 링크 판정 대기 수. 판정 화면 자체는 /api/linkdeps 를 따로 읽는다."""
+    if _linkdeps is None:
+        return None
+    try:
+        return _linkdeps.waiting()
+    except Exception:
+        return None
+
+
 def sec_gsc():
     p = f"{ROOT}/scripts/index-monitor/state-com.json"
     try:
@@ -1149,6 +1159,7 @@ def build_summary():
         translation=translation,
         comment_prs=sec_comment_prs(),
         audit=audit,
+        linkdeps=sec_linkdeps(),
         gsc=gsc,
         git=sec_git(),
         system=sec_system(),
