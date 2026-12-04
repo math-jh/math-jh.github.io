@@ -28,11 +28,11 @@ $$f'(x)=\sum_{n=1}^\infty n c_n x^{n-1}$$
 이며, 이 급수의 수렴반경도 $R$이다.
 :::
 
-이 명제의 증명 또한 (지금 할 수는 있지만) 해석학의 범위에 속하므로 여기서는 사실로 받아들이고 넘어가기로 한다. 도함수 급수의 수렴반경이 여전히 $R$이므로 이 명제를 반복 적용하면 멱급수가 $\lvert x\rvert<R$에서 무한번 미분가능함도 바로 따라온다. 다만 경계점 $\lvert x\rvert=R$에서의 수렴 여부까지 미분으로 보존되는 것은 아니라는 것을 주의해야 하는데, 예를 들어 [§멱급수, ⁋정리 2](/ko/math/calculus/power_series#thm2) 직후에서 살펴본 급수 $\sum_{n=1}^\infty x^n/n$의 domain of convergence는 $[-1,1)$이지만, 이를 항별로 미분한 $\sum_{n=1}^\infty x^{n-1}$은 $x=-1$에서 발산하여 domain of convergence가 $(-1,1)$로 줄어든다.
+이 명제의 증명 또한 (지금 할 수는 있지만) 해석학의 범위에 속하므로 여기서는 사실로 받아들이고 넘어가기로 한다. 도함수 급수의 수렴반경이 여전히 $R$이므로 이 명제를 반복 적용하면 멱급수가 $\lvert x\rvert<R$에서 무한번 미분가능함도 바로 따라온다. 다만 경계점 $\lvert x\rvert=R$에서의 수렴 여부까지 미분으로 보존되는 것은 아니라는 것을 주의해야 하는데, 예를 들어 [§멱급수, ⁋정리 2](/ko/math/calculus/power_series#thm2){: data-lid="0vs7e" } 직후에서 살펴본 급수 $\sum_{n=1}^\infty x^n/n$의 domain of convergence는 $[-1,1)$이지만, 이를 항별로 미분한 $\sum_{n=1}^\infty x^{n-1}$은 $x=-1$에서 발산하여 domain of convergence가 $(-1,1)$로 줄어든다.
 
 ## 삼각함수와 지수함수의 도함수
 
-본격적으로 미분규칙들을 살펴보기 전에, 우리는 이미 살펴본 함수들의 도함수를 유도한다. 가장 단순한 것은 다항함수로, 우리는 [§미분과 도함수, ⁋명제 5](/ko/math/calculus/derivatives#prop5) 직후에서 이미 그 도함수를 구해 두었으며, 위의 [명제 1](#prop1)에서 멱급수 또한 항별로 미분이 가능하다는 것을 확인하였으므로 멱급수로 정의된 함수들 또한 미분을 해 줄 수 있다.
+본격적으로 미분규칙들을 살펴보기 전에, 우리는 이미 살펴본 함수들의 도함수를 유도한다. 가장 단순한 것은 다항함수로, 우리는 [§미분과 도함수, ⁋명제 5](/ko/math/calculus/derivatives#prop5){: data-lid="kpn80" } 직후에서 이미 그 도함수를 구해 두었으며, 위의 [명제 1](#prop1){: data-lid="d3yu1" }에서 멱급수 또한 항별로 미분이 가능하다는 것을 확인하였으므로 멱급수로 정의된 함수들 또한 미분을 해 줄 수 있다.
 
 우선 지수함수는 [§멱급수, ⁋예시 3](/ko/math/calculus/power_series#ex3){: data-lid="00w8x" }에서 $e^x=\sum_{n\geq 0} x^n/n!$로 정의하였다. 여기에 [명제 1](#prop1){: data-lid="z8pkw" }을 적용하면 그 미분은 항별 미분의 합
 
@@ -107,7 +107,7 @@ $$g(y)-g(b)=G(y)(y-b)$$
 
 $$\frac{g(f(a+h))-g(f(a))}{h}=G(f(a+h)) \frac{f(a+h)-f(a)}{h}$$
 
-이고, 이 등식에 $h \rightarrow 0$인 극한을 취하면 우변의 첫째 인자는 $f$의 연속성에 의하여 $G(f(a+h)) \rightarrow G(b)=g'(b)$로 수렴하고, 둘째 인자는 정의에 의해 $f'(a)$로 수렴하므로 그 극한은 $g'(f(a))f'(a)$이다. ([§함수의 극한, ⁋명제 5](/ko/math/calculus/functions_and_limits#prop5))
+이고, 이 등식에 $h \rightarrow 0$인 극한을 취하면 우변의 첫째 인자는 $f$의 연속성에 의하여 $G(f(a+h)) \rightarrow G(b)=g'(b)$로 수렴하고, 둘째 인자는 정의에 의해 $f'(a)$로 수렴하므로 그 극한은 $g'(f(a))f'(a)$이다. ([§함수의 극한, ⁋명제 5](/ko/math/calculus/functions_and_limits#prop5){: data-lid="gm0v4" })
 :::
 
 이제 몫의 미분법은 곱의 미분법과 연쇄법칙의 따름정리로 따라온다.
