@@ -692,6 +692,8 @@ function overview(d) {
      미발행은 발행 쪽 숫자를, 번역은 큐 숫자를 설명 줄에 싣는다. */
   var tq = (kt.queue || {}).buckets;
   var mem = /cur=(\S+).*max=(\S+)/.exec(sys.mem || '');
+  /* 감사 페이지 카드의 큰 숫자는 세 모델이 갈려 사람 판정을 기다리는 링크 수다(d.linkdeps). */
+  var ld = d.linkdeps;
   var mets = [
     { n: num(s.unpublished), l: '미발행 초안', to: 'drafts', accent: true,
       d: '발행 ' + num(s.published) + '편 · 영문 ' + pct(s.en, s.published) + '% · 30일 신규 ' + s.new30d +
@@ -702,8 +704,8 @@ function overview(d) {
             : '번역 큐 집계 중') },
     { n: num(g ? g.actionable : null), l: '색인 조치 대상', to: 'index', accent: true,
       d: 'Crawled·Discovered 이면서 미색인' },
-    { n: num(d.audit ? d.audit.posts_with_issues : null), l: '링크 이슈 글', to: 'audit',
-      d: d.audit ? d.audit.scanned + '편 검사 · ' + ago(d.audit.mtime) + ' 갱신' : 'audit-report.md 없음' },
+    { n: num(ld ? ld.human : null), l: '링크 판정 대기', to: 'audit',
+      d: ld ? '감사 표본 ' + num(ld.audit) + '건 · 판례 초안 ' + num(ld.drafts) + '건' : '판정 상태를 읽지 못했다' },
     { n: num(sys.dirty_count), l: '커밋 안 된 변경', to: 'activity',
       d: (sys.dirty_count ? '' : 'working tree clean · ') + '미push ' + num(sys.unpushed || 0) + '건' +
         ((d.comment_prs || {}).count ? ' · 승인 대기 댓글 PR ' + d.comment_prs.count + '건' : '') },

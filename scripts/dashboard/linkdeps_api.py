@@ -28,6 +28,7 @@ import linkdep_book as book
 import linkdep_prompts as sp
 import linkdep_report as report
 import linkdep_store as store
+import linkdep_tick as tick
 import linkdep_units as units
 
 LOCK_WAIT = 15
@@ -230,13 +231,24 @@ def _category(path: str | None) -> str:
     return parts[2] if len(parts) > 2 else ""
 
 
+def waiting() -> dict:
+    """개요 타일용 큐 길이. snapshot 은 글을 읽어 무거우므로 summary 에는 이것만 싣는다."""
+    queue = store.load_queue()
+    return {"human": len(queue["human"]), "audit": len(queue["audit"]), "drafts": len(queue["drafts"])}
+
+
 def snapshot() -> dict:
     state = store.load_state()
     queue = store.load_queue()
     cache = _Units()
     permalinks = _permalinks()
+    # 진행 집계의 모집단은 크론이 판정하는 글이다 — git 이 추적하지 않는 로컬 전용 글은
+    # 틱이 건너뛰므로(linkdep_tick.out_of_scope) 전체에도 단계별 수에도 넣지 않는다.
+    in_scope = set(cache.paths) - tick.out_of_scope(list(cache.paths.values()))
     stages: dict[str, int] = {}
-    for entry in state["units"].values():
+    for unit_key, entry in state["units"].items():
+        if unit_key not in in_scope:
+            continue
         key = entry.get("next") or "done"
         stages[key] = stages.get(key, 0) + 1
 
@@ -271,7 +283,7 @@ def snapshot() -> dict:
 
     stats = book.load_stats()
     return {
-        "progress": {"units": len(cache.paths), "stages": stages,
+        "progress": {"units": len(in_scope), "stages": stages,
                      "ledger": len(store.load_ledger()), "human": len(queue["human"]),
                      "audit": len(queue["audit"]), "digest": len(queue["digest"]),
                      "drafts": len(queue["drafts"]), "recheck": len(queue["recheck"]),
