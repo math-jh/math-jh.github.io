@@ -18601,6 +18601,13 @@ S:
   defs:
   - label: '[미적분학] §미분과 도함수'
     url: /ko/math/calculus/derivatives
+- id: second_derivative_test
+  en: second derivative test
+  ko: 이계도함수 판정
+  primary: en
+  defs:
+  - label: '[미적분학] §평균값 정리'
+    url: /ko/math/calculus/mean_value_theorem
 - id: second_fundamental_form
   en: second fundamental form
   ko: 제2기본형식
