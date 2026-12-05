@@ -3761,7 +3761,7 @@ C:
 - id: concave
   en: concave
   ko: 오목
-  primary: en
+  primary: ko
   defs:
   - label: '[미적분학] §평균값 정리'
     url: /ko/math/calculus/mean_value_theorem
@@ -4173,7 +4173,7 @@ C:
   ko: 볼록성
   alias: [볼록]
   alias_en: [convex]
-  primary: en
+  primary: ko
   defs:
   - label: '[미적분학] §평균값 정리'
     url: '/ko/math/calculus/mean_value_theorem'
@@ -20937,6 +20937,7 @@ T:
   en: Taylor series
   ko: 테일러 급수
   primary: en
+  note: 'Calculus 카테고리 글에서는 한글 ''테일러 급수'' 유지'
   defs:
   - label: '[미적분학] §테일러 정리'
     url: /ko/math/calculus/taylor_theorem
