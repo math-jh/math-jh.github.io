@@ -1,7 +1,7 @@
 ---
-title: "Differentiation"
-description: "We obtain the derivative of the exponential function through termwise differentiation of power series, and summarize the derivatives of trigonometric functions, the product and chain rules, the quotient rule, and the inverse function rule. This makes it possible to systematically differentiate functions composed of elementary functions."
-excerpt: "Termwise power series differentiation, elementary function derivatives, product, quotient, and chain rules"
+title: "Differentiation Rules"
+description: "We obtain the derivative of the exponential function through term-by-term differentiation of power series, and summarize the derivatives of trigonometric functions together with the product, chain, quotient, and inverse function rules. This makes it possible to systematically differentiate functions formed from elementary functions."
+excerpt: "Termwise differentiation of power series, elementary derivatives, product, quotient, and chain rules"
 
 categories: [Math / Calculus]
 permalink: /en/math/calculus/differentiation_rules
@@ -10,213 +10,235 @@ sidebar:
 
 date: 2026-06-22
 weight: 7
-translated_at: 2026-08-19T05:45:05+00:00
-translation_source: kimi-cli
-last_polished_at: 2026-09-29T07:15:05+00:00
-translation_polish_source: antigravity-gemini-3.8-flash-high
+translated_at: 2026-12-05T11:18:59+00:00
+translation_source: antigravity-gemini-3.8-flash-high
 ---
-We covered the definition of differentiation and its basic properties in [§Differentiation and Derivatives](/en/math/calculus/derivatives){: data-lid="65feo" }. In this post, we treat derivatives of concrete functions and differentiation rules applicable to general functions.
+In [§Differentiation and Derivatives](/en/math/calculus/derivatives){: data-lid="65feo" }, we covered the definition of the derivative and its basic properties. In this post, we study the derivatives of specific functions and the differentiation rules that apply to general functions.
 
-## Term-by-Term Differentiation of Power Series
+## Term-by-term differentiation of power series
 
-In [§Differentiation and Derivatives, ⁋Example 2](/en/math/calculus/derivatives#ex2){: data-lid="3xurj" } we saw that $(x^n)'=nx^{n-1}$ for positive integers $n$. Together with linearity from [§Differentiation and Derivatives, ⁋Proposition 5](/en/math/calculus/derivatives#prop5){: data-lid="4405y" }, this gives term-by-term differentiation for polynomials. The following proposition extends term-by-term differentiation to power series inside their radius of convergence.
+In [§Differentiation and Derivatives, ⁋Proposition 5](/en/math/calculus/derivatives#prop5){: data-lid="4405y" }, we saw that differentiation preserves addition. In general, however, differentiation does *not* behave well with infinite sums, so unlike for polynomials, the differentiation of power series does not follow directly from that proposition, and the following proposition is essential.
 
 ::: Proposition 1 (Term-by-term differentiation of power series)
-If the power series $f(x) = \sum_{n=0}^\infty c_n x^n$ has radius of convergence $R > 0$, then $f$ is differentiable for $\lvert x\rvert < R$ and
+If a power series $f(x)=\sum_{n=0}^\infty c_n x^n$ has radius of convergence $R>0$, then $f$ is differentiable on $\lvert x\rvert<R$ with
 
-$$f'(x) = \sum_{n=1}^\infty n c_n x^{n-1}$$
+$$f'(x)=\sum_{n=1}^\infty n c_n x^{n-1}$$
 
 and this series also has radius of convergence $R$.
 :::
 
-That the series on the right-hand side has radius of convergence $R$ itself follows from the fact that as $n\rightarrow \infty$, $n^{1/n}$ converges to $1$, but we lack the tools to rigorously justify that it actually equals $f'(x)$, so we shall accept this and move on.
+The proof of this proposition also belongs to the realm of analysis (even though we could do it now), so we will accept it as a fact and move on. Since the derived series still has radius of convergence $R$, applying this proposition repeatedly immediately shows that a power series is infinitely differentiable on $\lvert x\rvert<R$. However, we must note that convergence at the boundary points $\lvert x\rvert=R$ is not necessarily preserved under differentiation; for example, the series $\sum_{n=1}^\infty x^n/n$ considered right after [§Power Series, ⁋Theorem 2](/en/math/calculus/power_series#thm2){: data-lid="0vs7e" } has domain of convergence $[-1,1)$, whereas its term-by-term derivative $\sum_{n=1}^\infty x^{n-1}$ diverges at $x=-1$, shrinking the domain of convergence to $(-1,1)$.
 
-## Derivatives of Trigonometric and Exponential Functions
+## Derivatives of trigonometric and exponential functions
 
-Before examining differentiation rules in earnest, we derive the derivatives of various functions.
+Before examining the differentiation rules in earnest, we derive the derivatives of the functions we have already introduced. The simplest case is polynomials, whose derivatives we already computed right after [§Differentiation and Derivatives, ⁋Proposition 5](/en/math/calculus/derivatives#prop5){: data-lid="kpn80" }, and since we verified in [Proposition 1](#prop1){: data-lid="d3yu1" } above that power series can also be differentiated term by term, we can differentiate functions defined by power series as well.
 
-First, the exponential function was defined in [§Power Series, ⁋Example 3](/en/math/calculus/power_series#ex3){: data-lid="00w8x" } by $e^x = \sum_{n\geq 0} x^n/n!$. Applying [Proposition 1](#prop1){: data-lid="z8pkw" }, its derivative is the sum of term-by-term derivatives
+First, the exponential function was defined in [§Power Series, ⁋Example 3](/en/math/calculus/power_series#ex3){: data-lid="00w8x" } by $e^x=\sum_{n\geq 0} x^n/n!$. Applying [Proposition 1](#prop1){: data-lid="z8pkw" } gives its derivative as the sum of term-by-term derivatives
 
-$$(e^x)' = \sum_{n=1}^\infty n \frac{x^{n-1}}{n!} = \sum_{n=1}^\infty \frac{x^{n-1}}{(n-1)!} = \sum_{m=0}^\infty \frac{x^m}{m!} = e^x$$
+$$(e^x)'=\sum_{n=1}^\infty n \frac{x^{n-1}}{n!}=\sum_{n=1}^\infty \frac{x^{n-1}}{(n-1)!}=\sum_{m=0}^\infty \frac{x^m}{m!}=e^x$$
 
-so the exponential function is invariant under differentiation. In high school, it was from the limit
+so we see that the exponential function $e^x$ returns itself no matter how many times it is differentiated. In high school, this result was obtained from the following limit:
 
-$$\lim_{h\rightarrow 0}(e^h-1)/h = 1$$
+$$\lim_{h\rightarrow 0}(e^h-1)/h=1$$
 
-that this result was obtained.
+We will soon express the trigonometric functions as power series as well, but to do so we must first obtain their derivatives by a separate route. We already obtained the limit
 
-Trigonometric functions will also soon be written in power-series form, but for now, using the two limits
+$$\lim_{h \rightarrow 0} \frac{\sin h}{h}=1$$
 
-$$\lim_{h \rightarrow 0} \frac{\sin h}{h} = 1, \qquad \lim_{h \rightarrow 0} \frac{1 - \cos h}{h} = 0$$
+in [§Limits of Functions, ⁋Example 10](/en/math/calculus/functions_and_limits#ex10){: data-lid="gvxns" }, and from the inequality $\lvert 1-\cos h\rvert \leq h^2/2$ established in the same example we have $\lvert(1-\cos h)/h\rvert \leq \lvert h\rvert/2$, which gives us the analogous limit
 
-we obtain them. The first limit was obtained by the squeeze theorem in [§Limits of Functions, ⁋Example 10](/en/math/calculus/functions_and_limits#ex10){: data-lid="gvxns" }, and the second limit follows from the inequality $\lvert 1 - \cos h\rvert \leq h^2/2$ established in that same example, which yields $\lvert(1 - \cos h)/h\rvert \leq \lvert h\rvert/2$.
+$$\lim_{h \rightarrow 0} \frac{1-\cos h}{h}=0$$
+
+as well. Using these, we can prove the following.
 
 ::: Proposition 2 (Derivatives of trigonometric functions)
-At every point $(\sin x)' = \cos x$ and $(\cos x)' = -\sin x$.
+At every point, $(\sin x)'=\cos x$ and $(\cos x)'=-\sin x$.
 :::
 
 ::: Proof
-Splitting the difference quotient using the addition formula $\sin(x+h) = \sin x\cos h + \cos x \sin h$, we have
+By the addition formula $\sin(x+h)=\sin x\cos h+\cos x \sin h$, we have
 
-$$\frac{\sin(x+h) - \sin x}{h} = \sin x \cdot \frac{\cos h - 1}{h} + \cos x \cdot \frac{\sin h}{h}$$
+$$\frac{\sin(x+h)-\sin x}{h}=\sin x \cdot \frac{\cos h-1}{h}+\cos x \cdot \frac{\sin h}{h}$$
 
-and as $h \rightarrow 0$, by the two limits above this converges to $\sin x \cdot 0 + \cos x \cdot 1 = \cos x$. The derivative of $\cos x$ is obtained in the same way.
+and as $h \rightarrow 0$, this converges by the two limits above to $\sin x \cdot 0+\cos x \cdot 1=\cos x$. The derivative of $\cos x$ is obtained in the same way.
 :::
 
-## Various Differentiation Rules
+## Differentiation rules
 
-We now define differentiation rules applicable to general forms. In [§Differentiation and Derivatives, ⁋Proposition 5](/en/math/calculus/derivatives#prop5){: data-lid="ogd67" } we saw that differentiation behaves well with respect to constant multiples and addition, but it does not simply distribute over products.
+We now establish the differentiation rules that apply in general. In [§Differentiation and Derivatives, ⁋Proposition 5](/en/math/calculus/derivatives#prop5){: data-lid="ogd67" }, we saw that differentiation behaves well with respect to scalar multiplication and addition, but it does not simply distribute over products.
 
 ::: Proposition 3 (Product rule)
-If $f, g$ are differentiable at $a$, then $fg$ is also differentiable at $a$ and
+If $f, g$ are differentiable at $a$, then $fg$ is also differentiable at $a$ with
 
-$$(fg)'(a) = f'(a) g(a) + f(a) g'(a)$$
-
-holds.
+$$(fg)'(a)=f'(a) g(a)+f(a) g'(a)$$
 :::
-
 ::: Proof
-Adding and subtracting the same term in the difference quotient gives
+Adding and subtracting the same term in the difference quotient, we obtain
 
-$$\frac{f(a+h)g(a+h) - f(a)g(a)}{h} = \frac{f(a+h)-f(a)}{h} g(a+h) + f(a) \frac{g(a+h)-g(a)}{h}$$
+$$\frac{f(a+h)g(a+h)-f(a)g(a)}{h}=\frac{f(a+h)-f(a)}{h} g(a+h)+f(a) \frac{g(a+h)-g(a)}{h}$$
 
-As $h \rightarrow 0$, the difference quotient in the first term converges to $f'(a)$, $g(a+h)$ converges to $g(a)$ by the continuity of $g$ ([§Differentiation and Derivatives, ⁋Proposition 3](/en/math/calculus/derivatives#prop3){: data-lid="hzft9" }), and the difference quotient in the second term converges to $g'(a)$, so by [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="edoso" } the sum converges to $f'(a)g(a) + f(a)g'(a)$.
+As $h \rightarrow 0$, the difference quotient in the first term converges to $f'(a)$, and we know that $g(a+h)$ converges to $g(a)$ by the continuity of $g$ ([§Differentiation and Derivatives, ⁋Proposition 3](/en/math/calculus/derivatives#prop3){: data-lid="hzft9" }). Similarly, the difference quotient in the second term converges to $g'(a)$, and therefore by [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="edoso" }, the sum converges to $f'(a)g(a)+f(a)g'(a)$.
 :::
 
-The most widely used rule is the derivative of a composite function.
+Another useful result is the chain rule, which concerns differentiating composite functions as follows.
 
 ::: Theorem 4 (Chain rule)
-If $f$ is differentiable at $a$ and $g$ is differentiable at $b = f(a)$, then the composition $g \circ f$ is also differentiable at $a$ and
+If $f$ is differentiable at $a$ and $g$ is differentiable at $b=f(a)$, then the composition $g \circ f$ is also differentiable at $a$, and
 
-$$(g \circ f)'(a) = g'(f(a)) f'(a)$$
+$$(g \circ f)'(a)=g'(f(a)) f'(a)$$
 
 holds.
 :::
-
 ::: Proof
-We transfer the differentiability of $g$ to the auxiliary function
+Consider the function
 
-$$\varphi(y) = \begin{cases} \frac{g(y) - g(b)}{y - b}, & y \neq b,\\[1mm] g'(b), & y = b \end{cases}$$
+$$G(y)=\begin{cases} \frac{g(y)-g(b)}{y-b}, & y \neq b,\\g'(b), & y=b \end{cases}$$
 
-By definition of differentiability, $\varphi$ is continuous at $b$, and $g(y) - g(b) = \varphi(y)(y - b)$ holds for all $y$. Substituting $y = f(a+h)$ gives
+Since $g$ is differentiable, $G$ is continuous at $b$, and for all $y$ we can verify the identity
 
-$$\frac{g(f(a+h)) - g(f(a))}{h} = \varphi(f(a+h)) \frac{f(a+h) - f(a)}{h}$$
+$$g(y)-g(b)=G(y)(y-b)$$
 
-and as $h \rightarrow 0$, by the continuity of $f$ we have $\varphi(f(a+h)) \rightarrow \varphi(b) = g'(b)$, and the second factor converges to $f'(a)$, so the limit is $g'(f(a))f'(a)$.
+Now, substituting $y=f(a+h)$ into this equation and dividing both sides by $h$, we have
+
+$$\frac{g(f(a+h))-g(f(a))}{h}=G(f(a+h)) \frac{f(a+h)-f(a)}{h}$$
+
+Taking the limit as $h \rightarrow 0$, the first factor on the right-hand side converges to $G(f(a+h)) \rightarrow G(b)=g'(b)$ by the continuity of $f$, and the second factor converges to $f'(a)$ by definition, so the limit is $g'(f(a))f'(a)$. ([§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="gm0v4" })
 :::
 
-The quotient rule now follows as a corollary of the product rule and the chain rule.
+Now the quotient rule follows as a corollary of the product rule and the chain rule.
 
 ::: Corollary 5 (Quotient rule)
-If $f, g$ are differentiable at $a$ and $g(a) \neq 0$, then $f/g$ is also differentiable at $a$ and
+If $f, g$ are differentiable at $a$ and $g(a) \neq 0$, then $f/g$ is also differentiable at $a$, and
 
-$$\left(\frac{f}{g}\right)'(a) = \frac{f'(a) g(a) - f(a) g'(a)}{g(a)^2}$$
-
-holds.
-:::
-
-::: Proof
-Set $h(t)=1/t$, so that $1/g=h\circ g$. By [§Differentiation and Derivatives, ⁋Example 2](/en/math/calculus/derivatives#ex2){: data-lid="1hzrt" }, $h'(t)=-1/t^2$, so [Theorem 4](#thm4){: data-lid="xpo63" } gives $(1/g)'(a)=-g(a)^{-2}g'(a)$. Now applying the product rule to $f/g = f\cdot(1/g)$, we obtain
-
-$$\left(\frac{f}{g}\right)'(a) = \frac{f'(a)}{g(a)} - \frac{f(a)g'(a)}{g(a)^2} = \frac{f'(a)g(a) - f(a)g'(a)}{g(a)^2}$$
-:::
-
-For instance, from $\tan x = \sin x/\cos x$ we have $(\tan x)' = (\cos^2 x + \sin^2 x)/\cos^2 x = \sec^2 x$, and by the same method $(\cot x)' = -\csc^2 x$.
-
-Finally, if a function is monotone, the derivative of its inverse is also obtained immediately without separate computation.
-
-::: Proposition 6 (Derivative of an inverse function)
-Let $f$ be a continuous monotone function on an interval having an inverse $f^{-1}$, and suppose $f$ is differentiable at $a$ with $f'(a) \neq 0$. Then $f^{-1}$ is differentiable at $b = f(a)$ and
-
-$$(f^{-1})'(b) = \frac{1}{f'(a)} = \frac{1}{f'(f^{-1}(b))}$$
+$$\left(\frac{f}{g}\right)'(a)=\frac{f'(a) g(a)-f(a) g'(a)}{g(a)^2}$$
 
 holds.
 :::
-
 ::: Proof
-Let $f$ be defined on the interval $I$, and let its image be $J = f(I)$. Since $f$ is monotone and has an inverse, it is injective, hence strictly monotone, and therefore $f^{-1} : J \rightarrow I$ is continuous by [§Continuous Functions, ⁋Proposition 7](/en/math/calculus/continuity#prop7){: data-lid="t16wr" }.
+If we define the function $h(t)=1/t$, then $1/g =h \circ g$, and by [§Differentiation and Derivatives, ⁋Example 2](/en/math/calculus/derivatives#ex2){: data-lid="1hzrt" } we have $h'(t)=-1/t^2$. Thus, by [Theorem 4](#thm4){: data-lid="xpo63" },
 
-Now, if $y \in J$ satisfies $y \neq b$, then $x = f^{-1}(y)$ differs from $a = f^{-1}(b)$ by injectivity, so we can rewrite the difference quotient of $f^{-1}$ as
+$$\left(\frac{1}{g}\right)'(a)=-\frac{g'(a)}{g(a)^2}$$
 
-$$\frac{f^{-1}(y) - f^{-1}(b)}{y - b} = \frac{x - a}{f(x) - f(a)} = \left(\frac{f(x)-f(a)}{x-a}\right)^{-1}$$
+Applying the product rule to $f/g=f\cdot(1/g)$, we obtain
 
-As $y \rightarrow b$, the continuity of $f^{-1}$ gives $x \rightarrow a$, and the expression in parentheses on the right converges to $f'(a)$, so by $f'(a) \neq 0$ and part 4 of [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="bpd9d" }, the above difference quotient converges to $1/f'(a)$. That is, $f^{-1}$ is differentiable at $b$ and $(f^{-1})'(b) = 1/f'(a)$.
+$$\left(\frac{f}{g}\right)'(a)=\frac{f'(a)}{g(a)}-\frac{f(a)g'(a)}{g(a)^2}=\frac{f'(a)g(a)-f(a)g'(a)}{g(a)^2}$$
 :::
 
-With this, we can also proceed with differentiating the inverses of the functions examined above. For instance, for the inverse of $e^x$, namely $\ln$, since $(e^x)' = e^x$, we have $(\ln y)' = 1/e^{\ln y} = 1/y$, and for the inverse of $\sin$ restricted to $(-\pi/2, \pi/2)$, namely $\arcsin$, since $f'(x) = \cos x = \sqrt{1 - \sin^2 x} > 0$, we have
+For instance, since $\tan x=\frac{\sin x}{\cos x}$, we have
 
-$$(\arcsin y)' = \frac{1}{\sqrt{1 - y^2}} \qquad (\lvert y\rvert < 1)$$
+$$(\tan x)'=\frac{\cos^2 x+\sin^2 x}{\cos^2 x}=\sec^2 x$$
 
-and in the same manner, $(\arctan y)' = 1/(1 + y^2)$.
+and by the same method, $(\cot x)'=-\csc^2 x$.
 
-The derivative of the logarithm lets us extend the power rule to any real exponent $r$. For $x>0$ we have $x^r=e^{r\ln x}$, so by [Theorem 4](#thm4){: data-lid="9kebn" },
+Finally, if a function is strictly monotone, the derivative of its inverse function also follows directly without any separate computation.
 
-$$(x^r)'=e^{r\ln x}\cdot\frac{r}{x}=rx^{r-1}.$$
+::: Proposition 6 (Derivative of the inverse function)
+Let $f$ be a continuous, strictly monotone function on an interval $I$, and let $f^{-1}$ be its inverse function. If $f$ is differentiable at $a \in I$ with $f'(a) \neq 0$, then the inverse function $f^{-1}$ is also differentiable at $b=f(a)$, and
 
-For a base $b>0$, writing $b^x=e^{x\ln b}$ gives the derivative by the chain rule. If $b\neq 1$, the change-of-base formula $\log_b x=(\ln x)/(\ln b)$ gives the derivative of the logarithm for $x>0$. The two formulas are
+$$(f^{-1})'(b)=\frac{1}{f'(a)}=\frac{1}{f'(f^{-1}(b))}$$
 
-$$(b^x)'=b^x\ln b,\qquad (\log_b x)'=\frac{1}{x\ln b}.$$
+holds.
+:::
+::: Proof
+Let $J=f(I)$ be the image of the given function $f$. By [§Continuous Functions, ⁋Proposition 7](/en/math/calculus/continuity#prop7){: data-lid="t16wr" }, $J$ is also an interval and the inverse function $f^{-1} : J \rightarrow I$ exists and is continuous. In particular, since $f$ is differentiable at $a$, $a$ lies in the interior of $I$[^1], and from the fact that $f$ is strictly monotone and $J$ is an interval, a neighborhood of $b=f(a)$ is also contained in $J$, so the limit as $y \rightarrow b$ is well-defined.
 
-For example, $(2^x)'=2^x\ln 2$.
+Now, for any $y\in J$ with $y\neq b$, $x=f^{-1}(y)$ and $a=f^{-1}(b)$ are distinct, so we can rewrite the difference quotient of $f^{-1}$ as
 
-Successive multiplication by $x$ reduces the amplitude of an oscillating function near the origin and can change its differentiability there.
+$$\frac{f^{-1}(y)-f^{-1}(b)}{y-b}=\frac{x-a}{f(x)-f(a)}=\left(\frac{f(x)-f(a)}{x-a}\right)^{-1}$$
 
-::: Example 7 (Oscillation and differentiability)
-For $x\neq 0$, set
-
-$$f(x)=x\sin(1/x),\qquad g(x)=x^2\sin(1/x),$$
-
-and define $f(0)=g(0)=0$. By [§Limits of Functions, ⁋Example 11](/en/math/calculus/functions_and_limits#ex11){: data-lid="i73q8" }, $f$ is continuous at $0$. Since $g(x)=xf(x)$, $g$ is also continuous at $0$. Their difference quotients at $0$ are
-
-$$\frac{f(h)-f(0)}{h}=\sin(1/h),\qquad \frac{g(h)-g(0)}{h}=h\sin(1/h).$$
-
-As $h\rightarrow 0$, the first expression oscillates without a limit, so $f$ is not differentiable at $0$. The second expression tends to $0$, so $g'(0)=0$.
-
-For $x\neq 0$, the product rule and chain rule give
-
-$$f'(x)=\sin(1/x)-\frac{\cos(1/x)}{x},\qquad g'(x)=2x\sin(1/x)-\cos(1/x).$$
-
-As $x\rightarrow 0$, the first term of $g'(x)$ tends to $0$ and the second oscillates without a limit. Hence $g'$ is discontinuous at $0$. Thus $g$ is differentiable everywhere and fails the $C^1$ condition in [§Differentiation and Derivatives, ⁋Definition 6](/en/math/calculus/derivatives#def6){: data-lid="gd3pp" }.
+Then, by the continuity of $f^{-1}$, we have $x \rightarrow a$ as $y\rightarrow b$, and the expression inside the parentheses on the right-hand side converges to $f'(a)$. Hence, by the fourth result of [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="bpd9d" }, the difference quotient above converges to $1/f'(a)$. That is, $f^{-1}$ is differentiable at $b$ and $(f^{-1})'(b)=1/f'(a)$.
 :::
 
-By *Darboux's theorem*, a derivative takes every value between its values at any two points, so it cannot have a jump discontinuity. The discontinuity of $g'$ in [Example 7](#ex7){: data-lid="e0sir" } arises from oscillation.
+{% diagram Math/Calculus/Differentiation_Rules-1.svg width="22.48em" alt="Graph and tangent line of an inverse function" %}
 
-## Applications of Differentiation Rules
+With this, we can also differentiate the inverses of the functions we examined earlier. For example, for the *logarithmic function* $\ln x$, the inverse of $e^x$, we already verified that $(e^x)'=e^x$, so we can deduce that
 
-Finally, we conclude this post by examining how to apply the rules examined so far. First, although this direction somewhat puts the cart before the horse compared to the reason we introduced power series, [Proposition 1](#prop1){: data-lid="ms3m5" } can be used to evaluate series.
+$$(\ln y)'=\frac{1}{e^{\ln y}}=\frac{1}{y}$$
 
-::: Example 8 (Sum of an infinite series)
-Let us differentiate both sides of the geometric series ([§Infinite Series, ⁋Example 2](/en/math/calculus/series#ex2){: data-lid="we10a" }):
+Using this, we can extend the power rule to any real exponent $r$. Indeed, since $x^r=e^{r\ln x}$ for $x>0$, [Theorem 4](#thm4){: data-lid="9kebn" } gives
 
-$$\frac{1}{1-x} = \sum_{n=0}^\infty x^n \qquad (\lvert x\rvert < 1)$$
+$$(x^r)'=e^{r\ln x}\cdot\frac{r}{x}=rx^{r-1}$$
 
-By the chain rule, the left-hand side is
+Similarly, writing an exponential function with base $b>0$ as $b^x=e^{x\ln b}$ and differentiating via the chain rule, we can verify that
 
-$$\left(\frac{1}{1-x}\right)' = 1/(1-x)^2$$
+$$(b^x)'=b^x\ln b$$
 
-and applying [Proposition 1](#prop1){: data-lid="p7bvq" } to the right-hand side gives $\sum_{n\geq 1} n x^{n-1}$, so
+and for its inverse $\log_b x$, using either the inverse function rule directly or the change-of-base formula $\log_b x=(\ln x)/(\ln b)$, we obtain
 
-$$\sum_{n=1}^\infty n x^{n-1} = \frac{1}{(1-x)^2} \qquad (\lvert x\rvert < 1)$$
+$$(\log_b x)'=\frac{1}{x\ln b}$$
 
-and multiplying both sides by $x$, we obtain
+Meanwhile, for trigonometric functions, taking the whole real line as the domain prevents a function from being one-to-one, so we must restrict the domain appropriately. For example, for $\arcsin$, the inverse of $\sin$ restricted to $(-\pi/2, \pi/2)$, we have $f'(x)=\cos x$; since $\cos x$ is positive on this interval, we can write it as $\sqrt{1-\sin^2 x}$, which gives
 
-$$\sum_{n\geq 1} n x^n = \frac{x}{(1-x)^2}$$
+$$(\arcsin y)'=\frac{1}{\sqrt{1-y^2}} \qquad (\lvert y\rvert<1)$$
 
-For instance, substituting $x = 1/2$, we can also compute the sum of the series $\sum_{n\geq 1} n/2^n = 2$.
+Similarly, for $\arccos$, obtained by restricting the domain of $\cos x$ to $(0,\pi)$, using the fact that $\sin x=\sqrt{1-\cos^2 x}$ on this interval, we can show that
+
+$$(\arccos y)'=-\frac{1}{\sqrt{1-y^2}} \qquad (\lvert y\rvert<1)$$
+
+and for $\arctan$, obtained by restricting the domain of $\tan x$ to $(-\pi/2,\pi/2)$, we can show from the derivative above and the identity $1+\tan^2 x=\sec^2 x$ that
+
+$$(\arctan y)'=\frac{1}{1+y^2}$$
+
+The following counterexample readily clears up a common misconception about differentiability.
+
+::: Example 7
+Define a function $f$ for $x\neq 0$ by
+
+$$f(x)=x^2\sin\frac{1}{x}$$
+
+and set $f(0)=0$. Then the difference quotient at $0$ is
+
+$$\frac{f(h)-f(0)}{h}=h\sin\frac{1}{h}$$
+
+and by [§Limits of Functions, ⁋Example 11](/en/math/calculus/functions_and_limits#ex11){: data-lid="i73q8" }, this converges to $0$ as $h\rightarrow 0$, so $f'(0)=0$.
+
+However, for $x\neq 0$, by [Proposition 3](#prop3){: data-lid="y57o8" } and [Theorem 4](#thm4){: data-lid="fbtpr" }, we have
+
+$$f'(x)=2x\sin\frac{1}{x}-\cos\frac{1}{x}$$
+
+and hence, in the limit $x\rightarrow 0$, $f'(x)$ has no limit because of the second term on the right-hand side, so it is discontinuous at $0$. Thus $f$ is differentiable everywhere, yet its derivative is discontinuous at $0$, so it fails to be $C^1$. ([§Differentiation and Derivatives, ⁋Definition 6](/en/math/calculus/derivatives#def6){: data-lid="gd3pp" })
 :::
 
-The second application is a result that fits this category of calculus a bit better, telling us a rule for actually differentiating a given function.
+In other words, being differentiable at every point does not guarantee the continuity of the derivative, and therefore at a point $a$, the derivative $f'(a)$ need not agree with the limit as $x\rightarrow a$ of the derivative $f'(x)$.
 
-::: Example 9 (Various differentiation methods)
-When an equation defines $y$ as a function of $x$, finding an explicit expression of the form $y=...$ in order to find $y'$ is often inefficient, or taking such a form often does not yield a clean derivative. In this situation, viewing $y$ as a function of $x$, differentiating both sides, and then solving for $y'$ is called *implicit differentiation*. For instance, differentiating both sides for the unit circle $x^2 + y^2 = 1$ gives
+## Applications of Differentiation
 
-$$2x + 2y y' = 0$$
+Finally, we conclude this post by seeing how to apply the rules we have examined so far. First, [Proposition 1](#prop1){: data-lid="ms3m5" } can be used, somewhat in the reverse direction, to evaluate the sum of a series.
 
-so at points where $y \neq 0$, we obtain $y' = -x/y$, and thus can find the slope of the tangent line at such a point $(x_0,y_0)$.
+::: Example 8 (Sum of an Infinite Series)
+Let us differentiate both sides of the geometric series ([§Infinite Series, ⁋Example 2](/en/math/calculus/series#ex2){: data-lid="we10a" })
 
-For functions with a variable in the exponent, *logarithmic differentiation* (taking the logarithm of both sides and then differentiating) is convenient. For example, for $y = x^x$ ($x > 0$), differentiating both sides of $\ln y = x\ln x$ and using $(\ln y)' = y'/y$ together with the product rule gives
+$$\frac{1}{1-x}=\sum_{n=0}^\infty x^n \qquad (\lvert x\rvert<1)$$
 
-$$\frac{y'}{y} = \ln x + 1 \quad\implies\quad y' = x^x(\ln x + 1)$$
+By [Theorem 4](#thm4){: data-lid="jve2i" }, the left-hand side gives
+
+$$\left(\frac{1}{1-x}\right)'=1/(1-x)^2$$
+
+and applying [Proposition 1](#prop1){: data-lid="p7bvq" } to the right-hand side yields $\sum_{n\geq 1} n x^{n-1}$, so
+
+$$\sum_{n=1}^\infty n x^{n-1}=\frac{1}{(1-x)^2} \qquad (\lvert x\rvert<1)$$
+
+Multiplying both sides by $x$, we obtain
+
+$$\sum_{n\geq 1} n x^n=\frac{x}{(1-x)^2}$$
+
+For instance, substituting $x=1/2$, we can also compute the sum of the series $\sum_{n\geq 1} n/2^n=2$.
+:::
+
+The second application is a result somewhat better suited to this calculus category, giving practical rules for differentiating a given function.
+
+::: Example 9 (Various Differentiation Techniques)
+Consider finding the slope of the tangent line at a point on the unit circle $x^2+y^2=1$. To compute this directly without any trick, one would first have to set $y=\sqrt{1-x^2}$ or $y=-\sqrt{1-x^2}$ depending on the location of the given point, and then carry out the calculation using [Theorem 4](#thm4){: data-lid="bwzm5" }.
+
+What we can use in such a situation is *implicit differentiation*: without solving the equation relating $x$ and $y$ explicitly for $y$, we regard $y$ as a differentiable function of $x$ in a neighborhood of the point at which we want to differentiate, differentiate both sides with respect to $x$, and solve for $y'$. For example, when differentiating both sides of $x^2+y^2=1$ with respect to $x$, applying [Theorem 4](#thm4){: data-lid="1ba1e" } to $y^2$ gives
+
+$$2x+2y y'=0$$
+
+so at any point with $y \neq 0$ we obtain $y'=-x/y$, which allows us to find the slope of the tangent line at such a point $(x_0,y_0)$.
+
+On the other hand, for a function with a variable in the exponent, it is convenient to use *logarithmic differentiation*, in which we take the logarithm of both sides before differentiating. For example, for the function $y=x^x$ defined on $x>0$, taking logarithms gives $\ln y=x\ln x$; differentiating both sides using $(\ln y)'=y'/y$ and the product rule, we obtain
+
+$$\frac{y'}{y}=\ln x+1 \quad\implies\quad y'=x^x(\ln x+1)$$
 :::
 
 ---
@@ -225,3 +247,7 @@ $$\frac{y'}{y} = \ln x + 1 \quad\implies\quad y' = x^x(\ln x + 1)$$
 
 **[Ste]** J. Stewart, *Calculus*, 8th ed., Cengage Learning, 2016.  
 **[Kim]** 김홍종, *미적분학 1·2*, 제3개정판, 서울대학교출판문화원, 2020.
+
+---
+
+[^1]: Even when $a$ is an endpoint of $I$ so that only the right-hand or left-hand derivative from [§Differentiation and Derivatives, ⁋Definition 7](/en/math/calculus/derivatives#def7){: data-lid="ubge1" } exists (that is, when the function is differentiable only from one side), the exact same argument still holds. In that case, $b=f(a)$ becomes an endpoint of $J$, and we simply consider the corresponding one-sided derivative at that point.
