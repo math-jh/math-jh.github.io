@@ -135,7 +135,61 @@
 \end{scope}
 \end{tikzpicture}
 
-%%FIG xe^{-x}의 그래프 (Mean_Value_Theorem-6.svg)
+%%FIG 볼록함수와 오목함수 (Mean_Value_Theorem-6.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
+  leader/.style={black!50, dotted, line width=0.5pt},
+  curve/.style={accent1, line width=0.9pt},
+  chord/.style={accent2, line width=0.7pt},
+  dot/.style={fill=accent1, circle, inner sep=1.3pt},
+  cdot/.style={fill=accent2, circle, inner sep=1.3pt}
+}
+\def\xa{0.5}\def\xb{3.0}\def\xt{1.75}
+% 왼쪽: 볼록
+\begin{scope}
+\def\f(#1){0.35*(#1)*(#1)+0.2}
+\pgfmathsetmacro{\ya}{\f(\xa)}\pgfmathsetmacro{\yb}{\f(\xb)}\pgfmathsetmacro{\yt}{\f(\xt)}
+\pgfmathsetmacro{\lt}{\ya+(\yb-\ya)*(\xt-\xa)/(\xb-\xa)}
+\draw[axes] (-0.4,0) -- (3.6,0) node[right] {$x$};
+\draw[guide] (\xa,0) -- (\xa,\ya) (\xb,0) -- (\xb,\yb) (\xt,0) -- (\xt,\lt);
+\draw[leader] (\xt,\lt) -- (-0.5,\lt);
+\draw[leader] (\xt,\yt) -- (-0.5,\yt);
+\draw[curve, domain=-0.2:3.1, samples=100, smooth] plot (\x, {\f(\x)});
+\draw[chord] (\xa,\ya) -- (\xb,\yb);
+\node[dot] at (\xa,\ya) {};
+\node[dot] at (\xb,\yb) {};
+\node[dot] at (\xt,\yt) {};
+\node[cdot] at (\xt,\lt) {};
+\node[anchor=east, accent2] at (-0.5,\lt) {$(1-t)f(x_1)+tf(x_2)$};
+\node[anchor=east, accent1] at (-0.5,\yt) {$f\bigl((1-t)x_1+tx_2\bigr)$};
+\node[anchor=base] at (\xa,-0.45) {$x_1$};
+\node[anchor=base] at (\xb,-0.45) {$x_2$};
+\end{scope}
+% 오른쪽: 오목
+\begin{scope}[xshift=4.6cm]
+\def\g(#1){2.6-0.35*((#1)-2)*((#1)-2)}
+\pgfmathsetmacro{\ya}{\g(\xa)}\pgfmathsetmacro{\yb}{\g(\xb)}\pgfmathsetmacro{\yt}{\g(\xt)}
+\pgfmathsetmacro{\lt}{\ya+(\yb-\ya)*(\xt-\xa)/(\xb-\xa)}
+\draw[axes] (-0.4,0) -- (3.6,0) node[right] {$x$};
+\draw[guide] (\xa,0) -- (\xa,\ya) (\xb,0) -- (\xb,\yb) (\xt,0) -- (\xt,\yt);
+\draw[leader] (\xt,\yt) -- (3.5,\yt);
+\draw[leader] (\xt,\lt) -- (3.5,\lt);
+\draw[curve, domain=-0.2:3.1, samples=100, smooth] plot (\x, {\g(\x)});
+\draw[chord] (\xa,\ya) -- (\xb,\yb);
+\node[dot] at (\xa,\ya) {};
+\node[dot] at (\xb,\yb) {};
+\node[dot] at (\xt,\yt) {};
+\node[cdot] at (\xt,\lt) {};
+\node[anchor=west, accent1] at (3.5,\yt) {$f\bigl((1-t)x_1+tx_2\bigr)$};
+\node[anchor=west, accent2] at (3.5,\lt) {$(1-t)f(x_1)+tf(x_2)$};
+\node[anchor=base] at (\xa,-0.45) {$x_1$};
+\node[anchor=base] at (\xb,-0.45) {$x_2$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG xe^{-x}의 그래프 (Mean_Value_Theorem-7.svg)
 \begin{tikzpicture}
 \tikzset{
   axes/.style={->, black!50, line width=0.4pt},
