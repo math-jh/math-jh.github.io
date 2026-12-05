@@ -11644,6 +11644,13 @@ L:
   - label: 극값
     lang: ko
     id: extremum
+- id: lagrange_remainder
+  en: Lagrange remainder
+  ko: 라그랑주 나머지항
+  primary: en
+  defs:
+  - label: '[미적분학] §테일러 정리'
+    url: /ko/math/calculus/taylor_theorem
 - id: lagrangian
   en: Lagrangian
   ko: 라그랑지안
@@ -12959,6 +12966,13 @@ M:
   - label: 멱급수
     lang: ko
     id: power_series
+- id: maclaurin_series
+  en: Maclaurin series
+  ko: 매클로린 급수
+  primary: ko
+  defs:
+  - label: '[미적분학] §테일러 정리'
+    url: /ko/math/calculus/taylor_theorem
 - id: magma
   en: magma
   ko: 마그마
@@ -20926,6 +20940,13 @@ T:
     url: /ko/math/algebraic_topology/stiefel_whitney_classes
   - label: '[대수다양체] §선다발과 벡터다발'
     url: /ko/math/algebraic_varieties/line_bundles
+- id: taylor_expansion
+  en: Taylor expansion
+  ko: 테일러 전개
+  primary: en
+  defs:
+  - label: '[미적분학] §테일러 정리'
+    url: /ko/math/calculus/taylor_theorem
 - id: taylor_polynomial
   en: Taylor polynomial
   ko: $n$차 테일러 다항식
