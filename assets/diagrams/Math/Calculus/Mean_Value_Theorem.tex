@@ -52,13 +52,16 @@
 \begin{tikzpicture}
 \tikzset{
   axes/.style={->, black!50, line width=0.4pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
   curve/.style={accent1, line width=0.9pt},
   bound/.style={accent2, line width=0.9pt}
 }
-\draw[axes] (-0.3,0) -- (5.3,0) node[right] {$x$};
-\draw[axes] (0,-0.3) -- (0,2.9) node[above] {$y$};
-\draw[bound] (0,0) -- (2.5,2.5) node[right] {$y=x$};
-\draw[curve, domain=0:5, samples=100, smooth] plot (\x, {ln(1+\x)}) node[right] {$y=\ln(1+x)$};
+\draw[axes] (-2.0,0) -- (5.3,0) node[right] {$x$};
+\draw[axes] (0,-2.9) -- (0,2.9) node[above] {$y$};
+\draw[guide] (-1,-2.8) -- (-1,2.6);
+\node[below left, black!50] at (-1,0) {$-1$};
+\draw[bound] (-1.7,-1.7) -- (2.5,2.5) node[right] {$y=x$};
+\draw[curve, domain=-0.93:5, samples=200, smooth] plot (\x, {ln(1+\x)}) node[right] {$y=\ln(1+x)$};
 \end{tikzpicture}
 
 %%FIG 근의 분리를 위한 포물선과 접선 (Mean_Value_Theorem-3.svg)
@@ -74,6 +77,86 @@
 \draw[tangent] (-1,-1) -- (1,-1);
 \node[root] at (-1,0) {};
 \node[root] at (1,0) {};
+\end{tikzpicture}
+
+%%FIG x^3+x-1의 그래프 (Mean_Value_Theorem-4.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
+  curve/.style={accent1, line width=0.9pt},
+  dot/.style={fill=accent1, circle, inner sep=1.3pt},
+  root/.style={fill=accent2, circle, inner sep=1.3pt}
+}
+\begin{scope}[xscale=1.5, yscale=0.45]
+\draw[axes] (-1.9,0) -- (1.9,0) node[right] {$x$};
+\draw[axes] (0,-7.1) -- (0,4.6) node[above] {$y$};
+\draw[guide] (1,0) -- (1,1) -- (0,1);
+\draw[curve, domain=-1.6:1.48, samples=150, smooth] plot (\x, {\x*\x*\x+\x-1}) node[right] {$y=x^3+x-1$};
+\node[dot] at (0,-1) {};
+\node[dot] at (1,1) {};
+\node[root] at (0.6823,0) {};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,1) {$1$};
+\node[left] at (0,-1) {$-1$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG [-3/2,5/2]에서 x^3-3x의 최댓값과 최솟값 (Mean_Value_Theorem-5.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
+  curve/.style={accent1, line width=0.9pt},
+  outside/.style={black!50, line width=0.9pt},
+  cand/.style={fill=black!50, circle, inner sep=1.3pt},
+  maxdot/.style={fill=accent1, circle, inner sep=1.5pt},
+  mindot/.style={fill=accent2, circle, inner sep=1.5pt}
+}
+\begin{scope}[xscale=1.6, yscale=0.4]
+\draw[axes] (-2.0,0) -- (3.0,0) node[right] {$x$};
+\draw[axes] (0,-3.2) -- (0,10.6) node[above] {$y$};
+\draw[guide] (-1.5,0) -- (-1.5,1.125) (-1,0) -- (-1,2) (1,0) -- (1,-2) (2.5,0) -- (2.5,8.125);
+\draw[guide] (0,8.125) -- (2.5,8.125);
+\draw[guide] (0,-2) -- (1,-2);
+\draw[outside, domain=-1.7:-1.5, samples=30, smooth] plot (\x, {\x*\x*\x-3*\x});
+\draw[outside, domain=2.5:2.6, samples=30, smooth] plot (\x, {\x*\x*\x-3*\x});
+\draw[curve, domain=-1.5:2.5, samples=150, smooth] plot (\x, {\x*\x*\x-3*\x});
+\node[cand] at (-1.5,1.125) {};
+\node[cand] at (-1,2) {};
+\node[maxdot] at (2.5,8.125) {};
+\node[mindot] at (1,-2) {};
+\node[below] at (-1.5,0) {$-\frac{3}{2}$};
+\node[below] at (-1,0) {$-1$};
+\node[above] at (1,0) {$1$};
+\node[below] at (2.5,0) {$\frac{5}{2}$};
+\node[left] at (0,8.125) {$\frac{65}{8}$};
+\node[left] at (0,-2) {$-2$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG xe^{-x}의 그래프 (Mean_Value_Theorem-6.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
+  curve/.style={accent1, line width=0.9pt},
+  maxdot/.style={fill=accent1, circle, inner sep=1.3pt},
+  infl/.style={fill=accent2, circle, inner sep=1.3pt}
+}
+\begin{scope}[yscale=3]
+\draw[axes] (-0.8,0) -- (6.8,0) node[right] {$x$};
+\draw[axes] (0,-0.85) -- (0,0.62) node[above] {$y$};
+\draw[guide] (1,0) -- (1,{exp(-1)}) -- (0,{exp(-1)});
+\draw[guide] (2,0) -- (2,{2*exp(-2)});
+\draw[curve, domain=-0.5:6.5, samples=200, smooth] plot (\x, {\x*exp(-\x)});
+\node[above, accent1] at (4.3,{4.3*exp(-4.3)}) {$y=xe^{-x}$};
+\node[maxdot] at (1,{exp(-1)}) {};
+\node[infl] at (2,{2*exp(-2)}) {};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[left] at (0,{exp(-1)}) {$e^{-1}$};
+\end{scope}
 \end{tikzpicture}
 
 \end{document}
