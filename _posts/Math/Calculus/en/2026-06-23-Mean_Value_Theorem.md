@@ -137,7 +137,7 @@ and the middle term is $f(b) - f(a)$. The second claim follows by applying the s
 
 On the other hand, [Theorem 3](#thm3){: data-lid="crjto" } is also used to bound the number of roots of a function from above by the number of roots of its derivative. This is because between any two distinct roots of the function there must lie at least one root of the derivative.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-1.svg width="14.76em" alt="Parabola and tangent for root separation" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-3.svg width="14.76em" alt="Parabola and tangent for root separation" %}
 
 That is, intuitively, after a function has a root, in order to have the next root it must *turn* its direction of travel so that the function value returns to $0$, and this is accounted for as a point where the derivative becomes $0$. Writing this more clearly in mathematical terms, we have the following.
 
