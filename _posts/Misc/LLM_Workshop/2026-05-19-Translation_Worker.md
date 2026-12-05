@@ -93,7 +93,7 @@ args = [AGY_BIN, "--print", prompt,
 ```
 {: data-filename="scripts/translation/translate_worker.py · af2608452 시점, 일부 발췌"}
 
-`blog-translator` 에이전트는 `tools: []`라 도구를 하나도 못 쓴다. JSON 봉투의 `status`가 `SUCCESS`가 아니면 실패로 올리고, 본문은 `response`에서만 꺼낸다. 호출 하나의 제한은 60분이다.
+`blog-translator` 에이전트는 `tools: []`라 도구를 하나도 못 쓴다. JSON 봉투의 `status`가 `SUCCESS`가 아니면 실패로 올리고, 본문은 `response`에서만 꺼낸다. 호출 하나의 제한은 60분이다. custom agent로 도구를 막는 이 방식은 나중에 바뀌는데, 그 이야기는 [크론 워커의 agy 호출](/ko/llm_workshop/agy_headless)에 있다.
 
 본문은 8월 초까지 한 번에 번역했다. 8월 2일 `Sheaf_Cohomology_of_Schemes`(KO 본문 53,978자)를 단발로 넘겼더니 엔진이 형식을 잃고 "KO 원문 인용 → EN"을 문단마다 반복하는 대역 워크시트를 쓰다가 100,470자에서 끊겼고, 그날부터 KO 본문이 24,000자를 넘으면 조각내어 번역하고 이어 붙인다. 9월 6일에는 KO 22,793자인 `Differentials`가 출력 토큰 한도에 걸려 문턱이 한 번 내려가고, 9월 9일에 `FULL_CHUNK_THRESHOLD`가 4,000자가 된다.
 
