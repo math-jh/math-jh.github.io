@@ -1,7 +1,7 @@
 ---
 title: "Mean Value Theorem"
-description: "We prove Rolle's theorem, the mean value theorem, and Cauchy's mean value theorem, and from them develop key applications of derivatives including tests for monotonicity, extrema, and convexity, as well as L'Hospital's rule and optimization."
-excerpt: "Mean value theorem and applications: monotonicity, extrema, convexity tests, L'Hospital's rule, optimization"
+description: "We prove Rolle's theorem, the Mean Value Theorem, and Cauchy's mean value theorem, then develop key applications of the derivative including monotonicity, extrema, and convexity tests, L'Hôpital's rule, and optimization."
+excerpt: "Mean Value Theorem proof, monotonicity, extrema, convexity, L'Hôpital's rule, optimization"
 
 categories: [Math / Calculus]
 permalink: /en/math/calculus/mean_value_theorem
@@ -10,276 +10,314 @@ sidebar:
 
 date: 2026-06-23
 weight: 8
-translated_at: 2026-08-19T07:15:05+00:00
-translation_source: kimi-cli
-last_polished_at: 2026-09-29T23:15:06+00:00
-translation_polish_source: antigravity-gemini-3.8-flash-high
+translated_at: 2026-12-05T19:15:06+00:00
+translation_source: antigravity-gemini-3.8-flash-high
 ---
-In [§Differentiation and Derivatives](/en/math/calculus/derivatives){: data-lid="bt0mi" } we examined the definition of the derivative. Now we will examine what information the derivative carries about a function, and the first step is the mean value theorem.
+We know what the derivative of a function is, and we also know how to differentiate quite a variety of functions. We will now examine how the derivative obtained in this way encodes information about the original function.
 
 ## Rolle's Theorem and the Mean Value Theorem
 
+We begin with the following definition.
+
 ::: Definition 1
-A function $f$ is said to have a *local maximum* at a point $c$ if, for some open interval containing $c$, every $x$ satisfies $f(x) \leq f(c)$. A *local minimum* is defined symmetrically, and the two are collectively called *local extrema*.
+A function $f$ has a *local maximum* at a point $c$ if $f(x) \leq f(c)$ for all $x$ in some open interval containing $c$. A *local minimum* is defined symmetrically, and the two are collectively called a *local extremum*.
 :::
 
-That is, intuitively, saying that $c$ is a local maximum or minimum means that if we consider a sufficiently small neighborhood around $c$, the function value at the point $c$ appears to be the minimum or maximum in that neighborhood. The simplest statement about this is the following.
+Intuitively, saying that $c$ is a local maximum or local minimum means that if we consider a sufficiently small neighborhood around $c$, the value of the function at $c$ appears to be the minimum or maximum within that neighborhood. The simplest claim about this is as follows.
 
 ::: Theorem 2 (Fermat)
-If $f$ has a local extremum at an interior point $c$ and is differentiable at $c$, then $f'(c) = 0$.
+If a function $f$ defined on an interval $I$ has a local extremum at an interior point $c$ and is differentiable at $c$, then $f'(c)=0$.
 :::
-
 ::: Proof
-Consider the case where $f$ has a local maximum at $c$ (for a local minimum, consider $-f$). In a neighborhood of $c$, we have $f(x) \leq f(c)$, so the numerator of the difference quotient $(f(c+h)-f(c))/h$ is less than or equal to $0$. Therefore, on the side where $h > 0$, the difference quotient is less than or equal to $0$ and its limit is $f'(c) \leq 0$, while on the side where $h < 0$, the difference quotient is greater than or equal to $0$ and its limit is $f'(c) \geq 0$. Now, for $f$ to be differentiable at $c$, the two one-sided limits must be equal, so $f'(c) = 0$.
+Without loss of generality, it suffices to consider only the case where $f$ has a local maximum at $c$, since if $f$ has a local minimum at $c$, we can replace the function by $-f$ to turn it into a local maximum.
+
+First, since $f(x) \leq f(c)$ for all points $x$ in a neighborhood of $c$, choosing $h$ with sufficiently small absolute value ensures that the numerator of the difference quotient
+
+$$\frac{f(c+h)-f(c)}{h}$$
+
+is always less than or equal to $0$. Therefore, in this neighborhood, the difference quotient is at most $0$ for $h>0$ and at least $0$ for $h<0$, from which we know that $f'_+(c)\leq 0$ and $f'_-(c)\geq 0$. However, for the function to be differentiable, we must have
+
+$$f'(c)=f'_+(c)=f'_-(c)$$
+
+so the only possible case is $f'(c)=f'_+(c)=f'_-(c)=0$. ([§Differentiation and Derivatives, ⁋Definition 7](/en/math/calculus/derivatives#def7){: data-lid="o34dh" })
 :::
 
-A point where the derivative is $0$ or does not exist is called a *critical point*. Fermat's theorem states that an interior local extremum of a differentiable function must occur at a critical point. However, the converse is false. For example, for $f(x) = x^3$, at $x = 0$ we have $f'(0) = 0$, but it does not have a local extremum.
+A point where the derivative is $0$ or does not exist is called a *critical point*. Thus, what [Theorem 2](#thm2){: data-lid="v3cwz" } tells us is that the (interior) local extrema of a differentiable function occur at critical points. However, the converse is not true in general; for instance, $f(x)=x^3$ has $f'(0)=0$ at $x=0$, yet it does not have a local extremum there.
+
+Using this, we can prove the Mean Value Theorem, which is the goal of this post. First, we prove Rolle's theorem, a special case of (yet almost equivalent to) the Mean Value Theorem.
 
 ::: Theorem 3 (Rolle)
-If $f$ is continuous on the closed interval $[a,b]$, differentiable on the open interval $(a,b)$, and $f(a) = f(b)$, then $f'(c) = 0$ for some $c \in (a,b)$.
+If $f$ is continuous on the closed interval $[a,b]$, differentiable on the open interval $(a,b)$, and $f(a)=f(b)$, then there exists $c \in (a,b)$ such that $f'(c)=0$.
+:::
+::: Proof
+Since $f$ is continuous on $[a,b]$, it attains a maximum and a minimum on $[a,b]$ by [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="m699v" }. If both values occur only at the endpoints, then since $f(a)=f(b)$, the maximum and minimum are equal, so $f$ is constant and $f'=0$ at every interior point. Otherwise, at least one of the maximum or minimum occurs at an interior point $c$, so $f$ has a local extremum at $c$, and hence $f'(c)=0$ by [Theorem 2](#thm2){: data-lid="n724d" }.
 :::
 
-::: Proof
-Since $f$ is continuous on $[a,b]$, by [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="m699v" } it attains a maximum and a minimum on $[a,b]$. If both occur only at the endpoints, then since $f(a) = f(b)$, the maximum and minimum are equal, so $f$ is constant and $f' = 0$ at all interior points. Otherwise, at least one of the maximum or minimum occurs at an interior point $c$, and since $f$ has a local extremum at $c$, [Theorem 2](#thm2){: data-lid="n724d" } gives $f'(c) = 0$.
-:::
+The Mean Value Theorem drops the assumption in [Theorem 3](#thm3){: data-lid="z8bzb" } that the function values at the two endpoints of the interval must be equal; intuitively, it can be thought of as obtained by *tilting* the two endpoints, which originally lay on a flat line, along a straight line.
+
+{% diagram Math/Calculus/Mean_Value_Theorem-1.svg width="34.91em" alt="Rolle's theorem and the Mean Value Theorem" %}
+
+That is, in the figure on the right, the slope of the line connecting the two endpoints is $(f(b)-f(a))/(b-a)$, and the Mean Value Theorem states that there exists a point in the interior of the interval whose derivative equals this slope. From this intuition, it is also clear how to deduce the Mean Value Theorem from [Theorem 3](#thm3){: data-lid="517sj" }.
 
 ::: Theorem 4 (Mean Value Theorem)
-If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then
+If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then there exists $c \in (a,b)$ satisfying
 
-$$f'(c) = \frac{f(b) - f(a)}{b - a}$$
+$$f'(c)=\frac{f(b)-f(a)}{b-a}$$
 
-holds for some $c \in (a,b)$.
+.
 :::
-
 ::: Proof
-Subtract the line connecting the two endpoints and apply [Theorem 3](#thm3){: data-lid="2vsww" }. If we define the auxiliary function
+We subtract the line connecting the two endpoints and apply [Theorem 3](#thm3){: data-lid="2vsww" }. Setting the auxiliary function
 
-$$g(x) = f(x) - \left[ f(a) + \frac{f(b)-f(a)}{b-a}(x - a) \right]$$
+$$g(x)=f(x)-\left[ f(a)+\frac{f(b)-f(a)}{b-a}(x-a) \right]$$
 
-then $g$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $g(a) = g(b) = 0$. By [Theorem 3](#thm3){: data-lid="mzwsj" }, $g'(c) = 0$ for some $c \in (a,b)$, and since $g'(c) = f'(c) - (f(b)-f(a))/(b-a)$, the theorem follows.
+gives a function $g$ that is continuous on $[a,b]$, differentiable on $(a,b)$, and satisfies $g(a)=g(b)=0$. By [Theorem 3](#thm3){: data-lid="mzwsj" }, there exists $c \in (a,b)$ with $g'(c)=0$, and since $g'(c)=f'(c)-(f(b)-f(a))/(b-a)$, the theorem follows.
 :::
-
-The claim of [Theorem 4](#thm4){: data-lid="6xez9" } is that somewhere on the interval the instantaneous rate of change equals the average rate of change, connecting the endpoint information $f(a), f(b)$ with the derivative on the interior.
 
 ## Applications of the Mean Value Theorem
 
-Now let us examine in earnest how the shape of a function is determined by [Theorem 4](#thm4){: data-lid="1cmzw" }. First, as the simplest example, a function whose derivative is $0$ at all points is a constant function.
+Now let us examine in earnest how the shape of a function is determined by [Theorem 4](#thm4){: data-lid="1cmzw" }. As the simplest example, a function whose derivative is $0$ at every point is a constant function.
 
 ::: Corollary 5
-If $f$ is differentiable on an interval $I$ and $f'(x) = 0$ at every point, then $f$ is constant on $I$. Consequently, if $f' = g'$ then $f - g$ is constant.
+If $f$ is differentiable on an interval $I$ and $f'(x)=0$ at every point, then $f$ is constant on $I$. Consequently, if $f'=g'$, then $f-g$ is constant.
 :::
 
 ::: Proof
-For any two points in $I$ with $x_1 < x_2$, applying [Theorem 4](#thm4){: data-lid="5mly6" } to $[x_1, x_2]$ yields $f(x_2) - f(x_1) = f'(c)(x_2 - x_1) = 0$ for some $c$. Hence $f(x_1) = f(x_2)$ and $f$ is constant. The second claim follows because the derivative of $f - g$ is $0$.
+For any two points $x_1<x_2$ in $I$, applying [Theorem 4](#thm4){: data-lid="5mly6" } to $[x_1, x_2]$ gives some $c$ such that $f(x_2)-f(x_1)=f'(c)(x_2-x_1)=0$. Since $f'(c)=0$ by assumption, we have $f(x_1)=f(x_2)$, so $f$ is constant. The second claim follows immediately from the first because the derivative of $f-g$ is $0$.
 :::
 
-The following is a generalization of [Theorem 4](#thm4){: data-lid="ynuvk" }: whereas [Theorem 4](#thm4){: data-lid="gygau" } compared the growth of the function $f(x)$ with that of $g(x)=x$, the following theorem extends $g(x)$ to the general case. 
+Meanwhile, the next result generalizes [Theorem 4](#thm4){: data-lid="ynuvk" }: when we interpret the right-hand side of [Theorem 4](#thm4){: data-lid="gygau" } as the ratio of $f(b)-f(a)$, which captures how much the function $f$ grows, to $g(b)-g(a)=b-a$, which captures how much the function $g(x)=x$ grows, it extends $g(x)$ to the general case.
 
 ::: Theorem 6 (Cauchy)
-If $f, g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then
+If $f, g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then the equality
 
-$$\bigl(f(b) - f(a)\bigr)g'(c) = \bigl(g(b) - g(a)\bigr)f'(c)$$
+$$\bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c)$$
 
-holds for some $c \in (a,b)$. In particular, if $g(a) \neq g(b)$ and $g' \neq 0$, then $(f(b)-f(a))/(g(b)-g(a)) = f'(c)/g'(c)$.
+holds for some $c \in (a,b)$. In particular, if $g(a) \neq g(b)$ and $g' \neq 0$, then $(f(b)-f(a))/(g(b)-g(a))=f'(c)/g'(c)$.
 :::
-
 ::: Proof
-Setting the auxiliary function $h(x) = \bigl(f(b)-f(a)\bigr)g(x) - \bigl(g(b)-g(a)\bigr)f(x)$, we have $h(a) = h(b) = f(b)g(a) - f(a)g(b)$. By [Theorem 3](#thm3){: data-lid="dq0sk" }, $h'(c) = 0$ for some $c \in (a,b)$, which is precisely the claimed equality.
+Setting the auxiliary function to be $h(x)=\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x)$, we have $h(a)=h(b)=f(b)g(a)-f(a)g(b)$. By [Theorem 3](#thm3){: data-lid="dq0sk" }, the equation $h'(c)=0$ holds for some $c \in (a,b)$, which is precisely the desired identity.
 :::
 
-Setting $g(x) = x$ in [Theorem 6](#thm6){: data-lid="omdku" }, we have $g'(c) = 1$ and $g(b) - g(a) = b - a$, recovering [Theorem 4](#thm4){: data-lid="h1271" }. 
+In particular, setting $g(x)=x$ in [Theorem 6](#thm6){: data-lid="omdku" } gives $g'(c)=1$ and $g(b)-g(a)=b-a$, recovering [Theorem 4](#thm4){: data-lid="h1271" }.
 
-The most frequent application of theorems of this form is to determine the increase or decrease of a function from the sign of its derivative. This is because replacing the difference of function values $f(x_2) - f(x_1)$ by $f'(c)(x_2 - x_1)$, the sign of the derivative determines the sign of this quantity.
+The most frequent application of a theorem of this form is reading off whether a function increases or decreases from the sign of its derivative. Indeed, rewriting the difference of function values $f(x_2)-f(x_1)$ as $f'(c)(x_2-x_1)$ shows that the sign of the derivative immediately determines the sign of this difference.
 
 ::: Proposition 7
-Let $f$ be continuous on an interval $I$ and differentiable in the interior of $I$. If at every interior point of $I$, $f'(x) > 0$, then $f$ is strictly increasing on $I$; if $f'(x) < 0$, then strictly decreasing. More weakly, if $f'(x) \geq 0$ at every interior point, then $f$ is nondecreasing.
+Let $f$ be continuous on an interval $I$ and differentiable on the interior of $I$. If $f'(x)>0$ at every interior point of $I$, then $f$ is strictly increasing on $I$, and if $f'(x)<0$, it is strictly decreasing. More weakly, if $f'(x) \geq 0$ at every interior point, then $f$ is non-decreasing.
 :::
 
 ::: Proof
-If we choose any two points in $I$ with $x_1 < x_2$, then $[x_1, x_2]$ is contained in $I$ and $(x_1, x_2)$ lies in the interior of $I$, so applying [Theorem 4](#thm4){: data-lid="8h96y" } to $[x_1, x_2]$ yields
+Pick any two points in $I$ with $x_1<x_2$. Then $[x_1, x_2]$ is contained in $I$ and $(x_1, x_2)$ lies in the interior of $I$, so applying [Theorem 4](#thm4){: data-lid="8h96y" } to $[x_1, x_2]$ gives
 
-$$f(x_2) - f(x_1) = f'(c)(x_2 - x_1), \qquad c \in (x_1, x_2)$$
+$$f(x_2)-f(x_1)=f'(c)(x_2-x_1), \qquad c \in (x_1, x_2)$$
 
-for some $c$. Here, since $x_2 - x_1 > 0$, the sign of the right-hand side matches that of $f'(c)$. Therefore, if $f' > 0$ at all points, then $f(x_2) - f(x_1) > 0$, that is, $f(x_1) < f(x_2)$, so $f$ is strictly increasing; if $f' < 0$, strictly decreasing in the same manner; and if $f' \geq 0$, then $f(x_2) - f(x_1) \geq 0$, so $f$ is nondecreasing.
+for some $c$. Since $x_2-x_1>0$, the sign of the right-hand side coincides with that of $f'(c)$. Thus, if $f'>0$ everywhere, then $f(x_2)-f(x_1)>0$, i.e., $f(x_1)<f(x_2)$, so the function is strictly increasing; if $f'<0$, it is strictly decreasing in the same way; and if $f'\geq 0$, then $f(x_2)-f(x_1)\geq 0$, so it is non-decreasing.
 :::
 
-This test is the most practical form of the fact that the derivative controls the function. One must be careful, however, that strict increase does not force $f' > 0$ at every point. For example, $f(x) = x^3$ is strictly increasing on $\mathbb{R}$ but $f'(0) = 0$. That is, the first part of [Proposition 7](#prop7){: data-lid="x8cfq" } is only a sufficient condition, not a necessary one.
+This criterion is one of the most practical forms of the fact that the derivative controls the function. A point of caution here is that being strictly increasing does *not* force $f'>0$ at every point. For instance, $f(x)=x^3$ is strictly increasing on $\mathbb{R}$, yet $f'(0)=0$. That is, the first part of [Proposition 7](#prop7){: data-lid="x8cfq" } is a sufficient condition, not a necessary one.
 
 ::: Example 8
-Now, to see an example using this result, let us show that for all $x > 0$, $\ln(1 + x) < x$. First, setting $f(x) = x - \ln(1+x)$, we have $f(0) = 0$ and
+To see an example using the result above, let us show that on the domain $x>-1$ we always have $\ln(1+x)<x$. First, setting $f(x)=x-\ln(1+x)$, we have $f(0)=0$ and
 
-$$f'(x) = 1 - \frac{1}{1+x} = \frac{x}{1+x} > 0 \qquad (x > 0)$$
+$$f'(x)=1-\frac{1}{1+x}=\frac{x}{1+x}$$
 
-holds. By [Proposition 7](#prop7){: data-lid="11ha4" }, $f$ is strictly increasing on $[0, \infty)$, so if $x > 0$, then $f(x) > f(0) = 0$, that is, $x > \ln(1+x)$. Similarly, applying the same argument to $g(x) = \ln(1+x) - x/(1+x)$ gives $g(0) = 0$ and $g'(x) = x/(1+x)^2 > 0$, so $x/(1+x) < \ln(1+x)$ also follows; combining these, we see that
+so $f'$ is negative on $-1<x<0$ and positive on $x>0$. By [Proposition 7](#prop7){: data-lid="11ha4" }, $f$ is strictly decreasing on $(-1, 0]$ and strictly increasing on $[0, \infty)$, so if $-1<x<0$ then $f(x)>f(0)=0$, and if $x>0$ then $f(x)>f(0)=0$. Thus, in both cases, $x>\ln(1+x)$.
 
-$$\frac{x}{1+x} < \ln(1+x) < x \qquad (x > 0)$$
-
-holds.
+{% diagram Math/Calculus/Mean_Value_Theorem-2.svg width="28.57em" alt="Comparison of ln(1+x) and x" %}
 :::
 
-Meanwhile, by slightly shifting our viewpoint on the equality $f(b) - f(a) = f'(c)(b-a)$ in [Theorem 4](#thm4){: data-lid="0aups" }, we obtain a more quantitative result: on the interval $[a,b]$, the minimum and maximum of $f'(x)$ control the difference of function values.
+Meanwhile, slightly shifting our perspective on the identity $f(b)-f(a)=f'(c)(b-a)$ in [Theorem 4](#thm4){: data-lid="0aups" } yields a more quantitative result: the minimum and maximum values of $f'(x)$ on the interval $[a,b]$ control the difference in function values.
 
 ::: Proposition 9
-If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $m \leq f'(x) \leq M$ for all $x$, then
+If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and for all $x$ we have $m \leq f'(x) \leq M$, then
 
-$$m(b - a) \leq f(b) - f(a) \leq M(b - a)$$
+$$m(b-a) \leq f(b)-f(a) \leq M(b-a)$$
 
-holds. In particular, if $\lvert f'(x)\rvert \leq L$, then $\lvert f(b) - f(a)\rvert \leq L\lvert b - a\rvert$.
+In particular, if $\lvert f'(x)\rvert \leq L$, then $\lvert f(b)-f(a)\rvert \leq L\lvert b-a\rvert$.
 :::
-
 ::: Proof
-By [Theorem 4](#thm4){: data-lid="wcl4r" }, we pick a point satisfying $f(b) - f(a) = f'(c)(b-a)$ with $c \in (a,b)$. By assumption $m \leq f'(c) \leq M$ and $b - a > 0$, so multiplying through by $b - a$ gives
+By [Theorem 4](#thm4){: data-lid="wcl4r" }, the equation $f(b)-f(a)=f'(c)(b-a)$ holds for some $c \in (a,b)$. By assumption, $m \leq f'(c) \leq M$ and $b-a>0$, so multiplying all three parts by $b-a$ gives
 
 $$m(b-a) \leq f'(c)(b-a) \leq M(b-a)$$
 
-and the middle term is $f(b) - f(a)$. The second claim follows by applying the same inequality to $-L \leq f'(x) \leq L$ to obtain $\lvert f(b) - f(a)\rvert \leq L(b-a)$.
+and the middle term is $f(b)-f(a)$. The second claim follows by applying this to $m=-L$ and $M=L$.
 :::
 
-On the other hand, [Theorem 3](#thm3){: data-lid="crjto" } is also used to bound the number of roots of a function from above by the number of roots of its derivative. This is because between any two distinct roots of the function there must lie at least one root of the derivative.
+Meanwhile, [Theorem 3](#thm3){: data-lid="crjto" } is also used to bound the number of roots of a function from above by the number of roots of its derivative. This is because between any two distinct roots of a function, there must lie at least one root of its derivative.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-3.svg width="14.76em" alt="Parabola and tangent for root separation" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-3.svg width="14.76em" alt="Parabola and tangent lines for root separation" %}
 
-That is, intuitively, after a function has a root, in order to have the next root it must *turn* its direction of travel so that the function value returns to $0$, and this is accounted for as a point where the derivative becomes $0$. Writing this more clearly in mathematical terms, we have the following.
+Intuitively, after a function takes a root, in order to reach the next root it must *turn around* so that its value returns to $0$, and this turning point is detected as a point where the derivative equals $0$. Writing this more precisely in mathematical terms gives the following.
 
-::: Proposition 10 (Root separation)
-If $f$ is differentiable on an interval $I$ and $f'$ has on $I$ at most $k$ roots, then $f$ has on $I$ at most $k + 1$ roots.
+::: Proposition 10
+If a function $f$ is differentiable on an interval $I$ and $f'$ has at most $k$ roots in $I$, then $f$ has at most $k+1$ roots in $I$.
 :::
 
 ::: Proof
-Assume for contradiction that $f$ has in $I$ distinct roots $x_0 < x_1 < \cdots < x_k < x_{k+1}$, $k + 2$ in number. On each adjacent pair $[x_{i-1}, x_i]$, since $f(x_{i-1}) = f(x_i) = 0$, by [Theorem 3](#thm3){: data-lid="27rz2" }
+Suppose to the contrary that $f$ has distinct roots $x_0<x_1<\cdots<x_k<x_{k+1}$ in $I$, giving $k+2$ roots in total. On each adjacent interval $[x_{i-1}, x_i]$, we have $f(x_{i-1})=f(x_i)=0$, so by [Theorem 3](#thm3){: data-lid="27rz2" }, the equality
 
-$$f'(c_i) = 0, \qquad c_i \in (x_{i-1}, x_i)$$
+$$f'(c_i)=0, \qquad c_i \in (x_{i-1}, x_i)$$
 
-holds for some $c_i$. The points $c_1 < c_2 < \cdots < c_{k+1}$ obtained in this way are $k + 1$ distinct points, and since they are all roots of $f'$, this contradicts the assumption that $f'$ has at most $k$ roots. Therefore, $f$ has at most $k + 1$ roots.
+holds for some $c_i$. The resulting points $c_1<c_2<\cdots<c_{k+1}$ are $k+1$ distinct points, and all of them are roots of $f'$, contradicting the assumption that $f'$ has at most $k$ roots. Therefore, $f$ has at most $k+1$ roots.
 :::
 
-This principle is especially useful when dealing with the number of roots of non-polynomial functions, because for polynomials there generally exists a method (even if not always) to determine roots through the powerful tool of factorization, whereas for an arbitrary function this task is not so obvious. In the following example, we examine how this process works through a polynomial that does not factor.
+This principle is especially useful when counting the roots of non-polynomial functions: while low-degree polynomials often admit methods for finding roots via powerful tools such as factorization and radical formulas, the task is far from trivial for more complicated polynomials or, more generally, arbitrary functions. In the next example, we examine how this process works on a polynomial that does not factor.
 
 ::: Example 11
-Let us show that the equation $x^3 + x - 1 = 0$ has exactly one real root. If we set $f(x) = x^3 + x - 1$, then $f(0) = -1 < 0$ and $f(1) = 1 > 0$, so by [§Continuous Functions, ⁋Theorem 5](/en/math/calculus/continuity#thm5){: data-lid="f44rx" } there is at least one root in $(0, 1)$. On the other hand, since
+Let us show that the equation $x^3+x-1=0$ has exactly one real root. Setting $f(x)=x^3+x-1$, we have $f(0)=-1<0$ and $f(1)=1>0$, so by [§Continuous Functions, ⁋Theorem 5](/en/math/calculus/continuity#thm5){: data-lid="f44rx" }, there is at least one root in $(0, 1)$. On the other hand, since
 
-$$f'(x) = 3x^2 + 1 > 0$$
+$$f'(x)=3x^2+1>0$$
 
-$f'$ has no roots. In [Proposition 10](#prop10){: data-lid="v03on" }, if $k = 0$, then $f$ has at most one root. Since there is at least one and at most one, there is exactly one real root.
+$f'$ has no roots; hence taking $k=0$ in [Proposition 10](#prop10){: data-lid="v03on" } shows that $f$ has at most one root, so it has *exactly* one real root.
+
+{% diagram Math/Calculus/Mean_Value_Theorem-4.svg width="23.25em" alt="Graph of x^3+x-1" %}
 :::
 
-Recall from [Theorem 2](#thm2){: data-lid="nc9bw" } that extrema can only occur at critical points. Therefore, to find extrema we first locate critical points (which are relatively easy to find), and then determine which of them actually give extrema. The following proposition assists in this process.
+Recall from [Theorem 2](#thm2){: data-lid="nc9bw" } that local extrema occur only at critical points. To find the local extrema, we therefore first locate the critical points (which are relatively easy to find) and then determine which of them actually yield local extrema. The next proposition assists us in this process.
 
 ::: Proposition 12
-Let $f$ be continuous in a neighborhood of $c$ and differentiable in that neighborhood except at $c$. If to the left of $c$, $f' > 0$ and to the right $f' < 0$, then $f$ has a local maximum at $c$. If the signs are reversed, a local minimum; if there is no sign change, not an extremum.
+Suppose $f$ is continuous in a neighborhood of $c$ and differentiable in a neighborhood of $c$ except possibly at $c$. If $f'>0$ to the left of $c$ and $f'<0$ to the right of $c$, then $f$ has a local maximum at $c$. If the signs are reversed, it has a local minimum; if there is no sign change, it is not a local extremum.
 :::
-
 ::: Proof
-By [Proposition 7](#prop7){: data-lid="5uvtb" }, $f$ is increasing on the interval to the left of $c$ and decreasing on the interval to the right, so in a neighborhood of $c$, for all $x$ we have $f(x) \leq f(c)$. Hence $c$ is a local maximum. The remaining cases are similar.
+By [Proposition 7](#prop7){: data-lid="5uvtb" }, $f$ is increasing on an interval to the left of $c$ and decreasing on an interval to the right of $c$, so $f(x) \leq f(c)$ for all $x$ in a neighborhood of $c$. Thus $c$ gives a local maximum. The remaining cases follow similarly.
 :::
 
-This test is immediately useful in optimization problems. If the domain is an open interval, it suffices to identify extrema among critical points; if the domain is a closed interval $[a, b]$, the endpoints are also candidates. This is because a continuous function attains a maximum and minimum on a closed bounded interval ([§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="erg9y" }), and these values occur only at critical points or at the endpoints of the interval.
+This proposition covers not only differentiable functions, but also continuous functions that fail to be differentiable at a single point, such as $y=\lvert x\rvert$.
 
-::: Proposition 13 (Global extrema on a closed interval)
-If $f$ is continuous on a closed bounded interval $[a, b]$ and differentiable on $(a, b)$, then the maximum and minimum values of $f$ are attained in the candidate set consisting of the critical points in $(a, b)$ and the two endpoints $a, b$.
+By [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="erg9y" }, we know that a continuous function defined on a closed interval $[a, b]$ must attain a maximum and a minimum. Since every maximum and minimum is by definition a local extremum, we can get a rough idea of where the maximum and minimum of this function occur by examining its critical points. The following proposition shows that simply adding the two endpoints to these candidates yields the actual maximum and minimum.
+
+::: Proposition 13
+If a function $f$ is continuous on the closed interval $[a, b]$ and differentiable on $(a, b)$, then the maximum and minimum of $f$ occur at one of the critical points in $(a, b)$ or the two endpoints $a, b$.
 :::
-
 ::: Proof
-By [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="g687d" }, $f$ attains a maximum at some point $c \in [a, b]$. If $c$ is an endpoint, it is in the candidate set. If $c$ lies in the interior $(a, b)$, then $f$ has a global maximum at $c$ and hence in particular a local maximum, so by [Theorem 2](#thm2){: data-lid="ks0f0" }, $f'(c) = 0$, that is, a critical point. The minimum is treated the same way. Thus both extrema occur within the specified set.
+By [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="g687d" }, $f$ attains its maximum at some point $c \in [a, b]$. If $c$ lies in the interior $(a, b)$, then since $f$ has a maximum at $c$, it is in particular a local maximum there; hence $f'(c)=0$ by [Theorem 2](#thm2){: data-lid="ks0f0" }, so $c$ is a critical point. The same argument holds for the minimum, and therefore both extrema occur within the stated set.
 :::
 
-For example, optimizing $f(x) = x^3 - 3x$ on $[-2, 2]$, by comparing the critical points of $f'(x) = 3(x-1)(x+1)$, namely $x = \pm 1$, and the values at the two endpoints $f(-2) = -2$, $f(-1) = 2$, $f(1) = -2$, $f(2) = 2$, we obtain the maximum $2$ ($x = -1, 2$) and minimum $-2$ ($x = -2, 1$).
+::: Example 14
+Let us find the maximum and minimum of the function $f(x)=x^3-3x$ on $[-3/2, 5/2]$. Since $f'(x)=3x^2-3=3(x-1)(x+1)$, the critical points in $(-3/2, 5/2)$ are $x=\pm 1$. By [Proposition 13](#prop13){: data-lid="f23t1" }, the maximum and minimum occur among these two critical points and the two endpoints, so we only need to compare the four values
 
-The following is an example that brings together the criteria so far to analyze the entire graph of a function.
+$$f\left(-\frac{3}{2}\right)=\frac{9}{8}, \qquad f(-1)=2, \qquad f(1)=-2, \qquad f\left(\frac{5}{2}\right)=\frac{65}{8}$$
 
-::: Example 15 (Comprehensive graph analysis)
-Let the function $f(x) = x e^{-x}$ be given on $\mathbb{R}$. Its first and second derivatives are
+Thus the maximum is $65/8$ at the endpoint $x=5/2$, and the minimum is $-2$ at $x=1$. In particular, the local maximum $2$ at $x=-1$ is not the global maximum; omitting the endpoints from the candidates would miss the maximum.
 
-$$f'(x) = (1 - x)e^{-x}, \qquad f''(x) = (x - 2)e^{-x}$$
-
-Since $e^{-x} > 0$, the sign of $f'$ is determined by $1 - x$ and that of $f''$ by $x - 2$. Hence by [Proposition 7](#prop7){: data-lid="ixqid" }, the function is strictly increasing for $x < 1$ and strictly decreasing for $x > 1$. Also, by [Proposition 12](#prop12){: data-lid="n7l3e" }, from the change in sign of $f'$ at $x = 1$, it has the local maximum $f(1) = e^{-1}$. Finally, since $\lim_{x\rightarrow\infty} x e^{-x} = 0$ and $\lim_{x\rightarrow -\infty} x e^{-x} = -\infty$, the graph rises from negative infinity on the left, reaches at $x = 1$ the highest point $e^{-1}$, and then descends, asymptotically approaching the $x$-axis.
+{% diagram Math/Calculus/Mean_Value_Theorem-5.svg width="25.98em" alt="Maximum and minimum of x^3-3x on [-3/2,5/2]" %}
 :::
 
 ## Extrema and Convexity Tests
 
-While the first derivative carries information about extrema as above, the second derivative tells us the direction in which the graph bends.
+Whereas the first derivative contains information about local extrema as above, the second derivative tells us which way the graph bends.
 
-::: Definition 16
-A function $f$ is said to be *convex* on an interval $I$ if, for any two points in $I$, $x_1, x_2$, and any $0 \leq t \leq 1$,
+::: Definition 15
+A function $f$ is *convex* on an interval $I$ if for any two points $x_1, x_2$ in $I$ and $0 \leq t \leq 1$,
 
-$$f\bigl((1-t)x_1 + t x_2\bigr) \leq (1-t)f(x_1) + t f(x_2)$$
+$$f\bigl((1-t)x_1+t x_2\bigr) \leq (1-t)f(x_1)+t f(x_2)$$
 
-holds. That is, the graph lies below the chord joining the two points. If the inequality is reversed, it is called *concave*.
+holds. If the reverse inequality holds, it is said to be *concave*.
 :::
 
-::: Proposition 17
-Let $f$ be twice differentiable on an interval $I$. If on $I$ we have $f''(x) \geq 0$, then $f$ is convex, and if $f''(x) \leq 0$, concave.
+In other words, saying that $f$ is convex means that when we consider the line joining two points $(x_1, f(x_1))$ and $(x_2, f(x_2))$ on its graph, the graph of the function between these two points always lies below this line, while being concave means that it always lies above this line.
+
+{% diagram Math/Calculus/Mean_Value_Theorem-6.svg width="47.83em" alt="Convex and concave functions" %}
+
+However, since the inequality in the definition includes equality, a linear function is by definition both concave and convex.
+
+::: Proposition 16
+Suppose a function $f$ is twice differentiable on an interval $I$. If $f''(x) \geq 0$ on $I$, then $f$ is convex; if $f''(x) \leq 0$, then $f$ is concave.
+:::
+::: Proof
+Without loss of generality, it suffices to consider the case $f'' \geq 0$, since for $f'' \leq 0$ we can apply the same argument to $-f$.
+
+Since $f'$ is differentiable on $I$ and $(f')'=f'' \geq 0$, by [Proposition 7](#prop7){: data-lid="92e50" }, $f'$ is nondecreasing on $I$. Now let two points $x_1, x_2$ in $I$ and $0 \leq t \leq 1$ be given. If $x_1=x_2$ or $t=0, 1$, the inequality in [Definition 15](#def15){: data-lid="is9e5" } becomes an equality, so there is nothing to check; moreover, swapping the roles of $x_1$ and $x_2$ merely replaces $t$ with $1-t$, so we may assume $x_1<x_2$ and $0<t<1$. Setting $x=(1-t)x_1+tx_2$, we have $x_1<x<x_2$ and
+
+$$x-x_1=t(x_2-x_1), \qquad x_2-x=(1-t)(x_2-x_1).$$
+
+Applying [Theorem 4](#thm4){: data-lid="cviq7" } to the intervals $[x_1, x]$ and $[x, x_2]$, respectively, there exist $\xi_1, \xi_2$ with $x_1<\xi_1<x<\xi_2<x_2$ such that
+
+$$\frac{f(x)-f(x_1)}{x-x_1}=f'(\xi_1) \leq f'(\xi_2)=\frac{f(x_2)-f(x)}{x_2-x}.$$
+
+Substituting the two identities above and multiplying both sides by $t(1-t)(x_2-x_1)>0$ gives
+
+$$(1-t)\bigl(f(x)-f(x_1)\bigr) \leq t\bigl(f(x_2)-f(x)\bigr),$$
+
+and rearranging this for $f(x)$ yields $f(x) \leq (1-t)f(x_1)+tf(x_2)$.
+:::
+
+A point where convexity and concavity meet (that is, where the direction in which the graph bends changes) is called an *inflection point*. By [Proposition 16](#prop16){: data-lid="blg5g" }, if $f''>0$ on one side of $c$ and $f''<0$ on the other, then $f$ changes between convex and concave across $c$, so we can find inflection points by locating points where the second derivative changes sign.
+
+The second derivative is also used to classify critical points.
+
+::: Proposition 17 (Second derivative test)
+If $f'(c)=0$ and $f''(c)<0$, then $f$ has a local maximum at $c$; if $f''(c)>0$, then it has a local minimum.
 :::
 
 ::: Proof
-If $f'' \geq 0$, then by [Proposition 7](#prop7){: data-lid="92e50" }, $f'$ is nondecreasing. That convexity is equivalent to $f'$ being increasing is verified by the mean value theorem. For $x_1 < x < x_2$, applying [Theorem 4](#thm4){: data-lid="cviq7" } to $[x_1, x]$ and $[x, x_2]$ yields $\xi_1 < \xi_2$ for some $\xi_1, \xi_2$ such that
+Suppose $f''(c)<0$. Since $f'(c)=0$, we have
 
-$$\frac{f(x)-f(x_1)}{x - x_1} = f'(\xi_1) \leq f'(\xi_2) = \frac{f(x_2)-f(x)}{x_2 - x}$$
+$$f''(c)=\lim_{x\rightarrow c}\frac{f'(x)-f'(c)}{x-c}=\lim_{x\rightarrow c}\frac{f'(x)}{x-c}<0,$$
 
-and rearranging this gives the inequality of [Definition 16](#def16){: data-lid="is9e5" }. In the case $f'' \leq 0$, one can apply the same argument to $-f$.
+and therefore $f'(x)/(x-c)<0$ in a neighborhood of $c$. That is, to the left of $c$ ($x<c$) we have $f'(x)>0$, and to the right $f'(x)<0$, so by [Proposition 12](#prop12){: data-lid="hi5kp" }, $f$ has a local maximum at $c$.
 :::
 
-A point where convexity and concavity separate, that is, where the bending direction of the graph changes, is called an *inflection point*. For example, for the function $f$ of [Example 15](#ex15){: data-lid="ssc5c" }, for $x < 2$ we have $f'' < 0$, so the function is concave here, and for $x > 2$ we have $f'' > 0$, so the function is convex here. In this case, the inflection point is $x = 2$, and across this boundary the bending direction of the graph changes.
+The following example brings together all the tests developed so far to analyze the entire graph of a function.
 
-The second derivative is also used in testing critical points.
+::: Example 18 (Graph sketching)
+Consider the function $f(x)=x e^{-x}$ defined on all real numbers. Its first and second derivatives are
 
-::: Proposition 18 (Second derivative test)
-If $f'(c) = 0$ and $f''(c) < 0$, then $f$ has a local maximum at $c$, and if $f''(c) > 0$, a local minimum.
+$$f'(x)=(1-x)e^{-x}, \qquad f''(x)=(x-2)e^{-x}.$$
+
+Since $e^{-x}>0$ for every real number, the sign of $f'$ is determined by $1-x$ and the sign of $f''$ by $x-2$.
+
+First, by [Proposition 7](#prop7){: data-lid="ixqid" }, this function is strictly increasing on $x<1$ and strictly decreasing on $x>1$. Furthermore, by [Proposition 12](#prop12){: data-lid="n7l3e" }, it has a local maximum $f(1)=e^{-1}$ at $x=1$, where $f'$ changes sign; since $f'(1)=0$ and $f''(1)=-e^{-1}<0$, we can also confirm this by [Proposition 17](#prop17){: data-lid="v5f4a" }.
+
+Meanwhile, by [Proposition 16](#prop16){: data-lid="df5mp" }, we can also see that $f$ is concave on $x\leq 2$ and convex on $x\geq 2$, with $x=2$ as an inflection point.
+
+Finally, since $\lim_{x\rightarrow\infty} x e^{-x}=0$ and $\lim_{x\rightarrow -\infty} x e^{-x}=-\infty$, the graph rises from negative infinity on the left, reaches its highest point $e^{-1}$ at $x=1$, and then changes the direction of its bend at $x=2$ while descending arbitrarily close to the $x$-axis.
+
+{% diagram Math/Calculus/Mean_Value_Theorem-7.svg width="24.73em" alt="Graph of xe^{-x}" %}
 :::
-
-::: Proof
-Suppose $f''(c) < 0$. Since $f'(c) = 0$,
-
-$$f''(c) = \lim_{x\rightarrow c}\frac{f'(x) - f'(c)}{x - c} = \lim_{x\rightarrow c}\frac{f'(x)}{x - c} < 0$$
-
-and therefore in a neighborhood of $c$ we have $f'(x)/(x - c) < 0$. That is, to the left of $c$ ($x < c$) we have $f'(x) > 0$, and to the right, $f'(x) < 0$; by [Proposition 12](#prop12){: data-lid="hi5kp" }, $f$ has a local maximum at $c$.
-:::
-
-Indeed, for the function $f$ of [Example 15](#ex15){: data-lid="9js2y" }, the value of the second derivative at the critical point $x=1$ is $-e^{-1}<0$, and one can verify that $f$ has a local maximum at $x=1$.
 
 ## Indeterminate Limits and L'Hôpital's Rule
 
-Cauchy's mean value theorem converts indeterminate limits of the form $0/0$ into a ratio of derivatives.
+The final result we examine is L'Hôpital's rule, which is particularly useful when dealing with limits of functions.
 
 ::: Theorem 19 (L'Hôpital's rule)
-Let $f, g$ be differentiable in some punctured neighborhood of $a$, with $g' \neq 0$ in that neighborhood, and suppose
+Suppose $f, g$ are differentiable in some punctured neighborhood of $a$ with $g' \neq 0$ there, and suppose
 
-$$\lim_{x\rightarrow a} f(x) = \lim_{x\rightarrow a} g(x) = 0$$
+$$\lim_{x\rightarrow a} f(x)=\lim_{x\rightarrow a} g(x)=0.$$
 
-If the limit 
+If the limit
 
-$$\lim_{x\rightarrow a} f'(x)/g'(x) = L$$
+$$\lim_{x\rightarrow a} \frac{f'(x)}{g'(x)}=L$$
 
 exists, then
 
-$$\lim_{x \rightarrow a} \frac{f(x)}{g(x)} = L$$
-
+$$\lim_{x \rightarrow a} \frac{f(x)}{g(x)}=L.$$
 :::
-
 ::: Proof
-If we set $f(a) = g(a) = 0$ by (re)defining both functions at $a$, then both are continuous at $a$. Also, for $x$ in that neighborhood, if $g(x) = g(a)$, then by [Theorem 3](#thm3){: data-lid="42nuq" }, between $a$ and $x$ there would be a root of $g'$, contradicting the hypothesis; hence $g(x) \neq g(a) = 0$. Sufficiently close to $a$, for $x$, applying [Theorem 6](#thm6){: data-lid="wv4p9" } between $a$ and $x$ gives
+Since we can (re)define both functions at $a$ so that $f(a)=g(a)=0$, we may assume both are continuous at $a$. Moreover, if $g(t)=g(a)$ at some $t$ in that neighborhood, then by [Theorem 3](#thm3){: data-lid="42nuq" } there would be a zero of $g'$ between $a$ and $x$, contradicting the hypothesis; hence $g(x) \neq g(a)=0$. Now, for $x$ sufficiently close to $a$, applying [Theorem 6](#thm6){: data-lid="wv4p9" } between $a$ and $x$ yields a point $\xi_x$ between $a$ and $x$ such that
 
-$$\frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(\xi_x)}{g'(\xi_x)}$$
+$$\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(\xi_x)}{g'(\xi_x)}.$$
 
-there is $\xi_x$ between $a$ and $x$. As $x \rightarrow a$, we have $\xi_x \rightarrow a$, so the right-hand side converges to $L$.
+Now as $x \rightarrow a$, we have $\xi_x \rightarrow a$, so the right-hand side converges to $L$.
 :::
 
 For example,
 
-$$\lim_{x\rightarrow 0} (\sin x)/x$$
+$$\lim_{x\rightarrow 0} \frac{\sin x}{x}$$
 
-is of the form $0/0$, and the ratio of derivatives is $\cos x / 1 \rightarrow 1$, so the value is $1$. L'Hôpital's rule can be applied repeatedly if the resulting ratio is again indeterminate. Meanwhile, although the above theorem treated only the $0/0$ form at a finite point, the same Cauchy mean value theorem argument extends to cases involving infinity.
+is of the form $0/0$, and since the ratio of the derivatives satisfies $\cos x / 1 \rightarrow 1$, its value is $1$. L'Hôpital's rule can be applied repeatedly whenever the resulting ratio is again indeterminate. While the theorem above addresses only the $0/0$ form at a finite point, the same Cauchy mean value theorem argument extends to cases involving infinity as well.
 
 ::: Remark 20
 L'Hôpital's rule also holds in the following variants.
 
-1. For one-sided limits $x \rightarrow a^+$, $x \rightarrow a^-$, it holds unchanged by sending $x$ to $a$ from only one side in the proof.
-2. For $x \rightarrow \infty$, the $0/0$ form: if we substitute $t = 1/x$, then $F(t) = f(1/t)$ and $G(t) = g(1/t)$ become, as $t \rightarrow 0^+$, of the form $0/0$, and since by the chain rule $F'(t)/G'(t) = f'(1/t)/g'(1/t)$, this can be proved by applying 1.
-3. For the limit $x\rightarrow a$, the case of the $\infty/\infty$ form where both the denominator and the numerator diverge requires a slight additional argument. First, for a fixed $x_0$, and for any point between $a$ and $x_0$, say $x$, by [Theorem 6](#thm6){: data-lid="ff7ky" }
+1. For the one-sided limits $x \rightarrow a^+$ and $x \rightarrow a^-$, the rule holds verbatim by letting $x$ approach $a$ from one side only in the proof.
+2. For the $0/0$ indeterminate form as $x \rightarrow \infty$, substituting $t=1/x$ turns $F(t)=f(1/t)$ and $G(t)=g(1/t)$ into a $0/0$ form as $t \rightarrow 0^+$, and by the chain rule $F'(t)/G'(t)=f'(1/t)/g'(1/t)$; hence this follows by applying case 1.
+3. The $\infty/\infty$ form, where both the numerator and the denominator diverge as $x\rightarrow a$, requires a slight additional argument. First, for a fixed $x_0$, on the interval between $a$ and $x_0$, for any $x$ we have by [Theorem 6](#thm6){: data-lid="ff7ky" } that
     
     $$\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(\xi)}{g'(\xi)}$$
 
-    holds for some $\xi$ between $x$ and $x_0$. If we choose $x_0$ close to $a$, the intermediate $\xi$ lying between them also gets close to $a$, so from the fact that, as in the hypothesis of [Theorem 19](#thm19){: data-lid="i7nes" }, as $\xi\rightarrow a$ the right-hand side converges to $L$, by choosing $x_0$ sufficiently close to $a$ we can also make the ratio on the left-hand side as close to $L$ as desired. Finally, keeping this chosen $x_0$ fixed and sending $x\rightarrow a$, since $f(x), g(x)\rightarrow\infty$, the contribution of the two fixed terms $f(x_0), g(x_0)$ vanishes, so the difference between the left-hand side and $f(x)/g(x)$ goes to $0$. Therefore, by first choosing $x_0$ to trap the left-hand side near $L$, and then sending $x$ sufficiently close to $a$, $f(x)/g(x)$ also becomes as close to $L$ as desired, which means $\lim_{x\rightarrow a} f(x)/g(x)=L$.
+    for some $\xi$ between $x$ and $x_0$. Choosing $x_0$ close to $a$ forces $\xi$ (which lies between them) to be close to $a$ as well; hence, since as in the hypothesis of [Theorem 19](#thm19){: data-lid="i7nes" } the right-hand side converges as $\xi\rightarrow a$ to $L$, choosing $x_0$ sufficiently close to $a$ allows us to keep the ratio on the left-hand side as close to $L$ as desired. Finally, keeping this chosen $x_0$ fixed and letting $x\rightarrow a$, since $f(x), g(x)\rightarrow\infty$, the contribution of the two fixed terms $f(x_0), g(x_0)$ vanishes, so the difference between the left-hand side and $f(x)/g(x)$ tends to $0$. Thus, by first choosing $x_0$ to trap the left-hand side near $L$ and then taking $x$ sufficiently close to $a$, we also bring $f(x)/g(x)$ arbitrarily close to $L$, which means precisely that $\lim_{x\rightarrow a} f(x)/g(x)=L$.
 :::
 
 ---
