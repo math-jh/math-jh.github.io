@@ -114,7 +114,7 @@ $$\sin x=\sum_{k=0}^\infty \frac{(-1)^k x^{2k+1}}{(2k+1)!}, \qquad \cos x=\sum_{
 다음은 수렴반경이 무한대가 아닌 예시이다.
 
 ::: 예시 5
-$x>-1$에서 정의된 함수 $f(x)=\ln(1+x)$를 생각하자. [§미분법, ⁋명제 6](/ko/math/calculus/differentiation_rules#prop6)에 의해 $(\ln y)'=1/y$이므로 [§미분법, ⁋정리 4](/ko/math/calculus/differentiation_rules#thm4)에 의해 $f'(x)=(1+x)^{-1}$이고, 여기에 거듭제곱의 미분을 반복하면
+$x>-1$에서 정의된 함수 $f(x)=\ln(1+x)$를 생각하자. [§미분법, ⁋명제 6](/ko/math/calculus/differentiation_rules#prop6){: data-lid="dh53x" }에 의해 $(\ln y)'=1/y$이므로 [§미분법, ⁋정리 4](/ko/math/calculus/differentiation_rules#thm4){: data-lid="z5otu" }에 의해 $f'(x)=(1+x)^{-1}$이고, 여기에 거듭제곱의 미분을 반복하면
 
 $$f^{(k)}(x)=(-1)^{k-1}(k-1)!(1+x)^{-k} \qquad (k \geq 1)$$
 
@@ -128,7 +128,7 @@ $$\sum_{k=1}^\infty \frac{(-1)^{k-1}}{k} x^k$$
 
 $$g'(x)=\sum_{k=0}^\infty (-1)^{k}x^k=\frac{1}{1+x} \qquad (\lvert x\rvert<1)$$
 
-이다. ([§무한급수, ⁋예시 2](/ko/math/calculus/series#ex2)) 따라서 $(-1, 1)$에서 $g'=f'$이므로 [§평균값 정리, ⁋따름정리 5](/ko/math/calculus/mean_value_theorem#cor5)에 의해 $g-f$는 상수이고, $g(0)=f(0)=0$이므로 $g=f$이다. 남은 점 $x=1$에서는 [정리 2](#thm2)를 쓴다. $0$과 $1$ 사이의 어떤 $c$에 대하여
+이다. ([§무한급수, ⁋예시 2](/ko/math/calculus/series#ex2){: data-lid="1b83v" }) 따라서 $(-1, 1)$에서 $g'=f'$이므로 [§평균값 정리, ⁋따름정리 5](/ko/math/calculus/mean_value_theorem#cor5){: data-lid="6kuy3" }에 의해 $g-f$는 상수이고, $g(0)=f(0)=0$이므로 $g=f$이다. 남은 점 $x=1$에서는 [정리 2](#thm2){: data-lid="ywkw2" }를 쓴다. $0$과 $1$ 사이의 어떤 $c$에 대하여
 
 $$\lvert R_n(1)\rvert=\frac{\lvert f^{(n+1)}(c)\rvert}{(n+1)!}=\frac{1}{(n+1)(1+c)^{n+1}} \leq \frac{1}{n+1}$$
 
@@ -163,11 +163,11 @@ $$\lvert R_n(x)\rvert=\frac{\lvert f^{(n+1)}(c)\rvert}{(n+1)!}\lvert x-a\rvert^{
 한편, [정리 2](#thm2){: data-lid="12v03" }는 본질적으로 수치적인 것으로, 이를 사용하면 근삿값이 얼마나 정확한지를 손으로 평가할 수 있다.
 
 ::: 예시 7
-$\sin(0.1)$을 삼차근사다항식 $P_3(x)=x-x^3/6$을 이용하여 근사값을 구하자. $\sin$의 4계도함수는 다시 $\sin$이므로, [정리 2](#thm2)에 의해 $0$과 $0.1$ 사이의 어떤 $c$에 대하여
+$\sin(0.1)$을 삼차근사다항식 $P_3(x)=x-x^3/6$을 이용하여 근사값을 구하자. $\sin$의 4계도함수는 다시 $\sin$이므로, [정리 2](#thm2){: data-lid="pzeti" }에 의해 $0$과 $0.1$ 사이의 어떤 $c$에 대하여
 
 $$\lvert R_3(0.1)\rvert=\frac{\sin c}{4!}(0.1)^4 \leq \frac{c}{4!}(0.1)^4 < \frac{(0.1)^5}{4!} \approx 4.2\times 10^{-7}$$
 
-이고 ([§함수의 극한, ⁋예시 10](/ko/math/calculus/functions_and_limits#ex10)), 따라서 이 근삿값은 소수점 여섯째 자리까지 정확하다. 비슷하게, $e=\sum_k 1/k!$를 처음 $n+1$항에서 끊은 오차는 $0$과 $1$ 사이의 어떤 $c$에 대하여
+이고 ([§함수의 극한, ⁋예시 10](/ko/math/calculus/functions_and_limits#ex10){: data-lid="z9gr2" }), 따라서 이 근삿값은 소수점 여섯째 자리까지 정확하다. 비슷하게, $e=\sum_k 1/k!$를 처음 $n+1$항에서 끊은 오차는 $0$과 $1$ 사이의 어떤 $c$에 대하여
 
 $$\lvert R_n(1)\rvert=\frac{e^c}{(n+1)!} < \frac{3}{(n+1)!}$$
 
