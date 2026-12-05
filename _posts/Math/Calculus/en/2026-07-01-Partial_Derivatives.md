@@ -228,7 +228,7 @@ with equality when $\mathbf{u}$ points in the same direction as $\nabla f(\mathb
 
 ## Extrema and the Hessian Matrix
 
-Just as extrema in one variable occur at critical points, extrema of a differentiable multivariable function require each partial derivative to be $0$, and thus occur only at *critical points* where $\nabla f = 0$. For single-variable functions, we could determine whether a critical point is a local maximum or a local minimum using the second derivative ([§Mean Value Theorem, ⁋Proposition 17](/en/math/calculus/mean_value_theorem#prop17){: data-lid="zvi8i" }), and a similar situation arises for multivariable functions.
+Just as extrema in one variable occur at critical points, extrema of a differentiable multivariable function require each partial derivative to be $0$, and thus occur only at *critical points* where $\nabla f = 0$. For single-variable functions, we could determine whether a critical point is a local maximum or a local minimum using the second derivative ([§Mean Value Theorem, ⁋Proposition 18](/en/math/calculus/mean_value_theorem#prop18){: data-lid="zvi8i" }), and a similar situation arises for multivariable functions.
 
 One caveat, however, is that there are now multiple directions along which we can differentiate, so there may exist a point that is a local minimum in one direction and a local maximum in another. Such a point is called a *saddle point*. In this section, we will determine when a critical point is a local maximum, a local minimum, or a saddle point; for computational convenience, we restrict our attention to multivariable functions defined on $\mathbb{R}^2$.
 
