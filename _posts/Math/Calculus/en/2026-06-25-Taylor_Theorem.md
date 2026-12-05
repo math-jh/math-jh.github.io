@@ -141,7 +141,7 @@ Meanwhile, [Theorem 2](#thm2){: data-lid="12v03" } is essentially numerical, and
 
 As another example, since Taylor expansion does not merely retain the highest-degree or lowest-degree term, it can be used powerfully in computing limits of the form $0/0$.
 
-::: Example 7 (Limit)
+::: Example 8 (Limit)
 Let us find the limit $\lim_{x\rightarrow 0}(e^x - 1 - x)/x^2$. From [Example 3](#ex3){: data-lid="l8bo0" }, $e^x = 1 + x + x^2/2 + x^3/6 + \cdots$, so
 
 $$\frac{e^x - 1 - x}{x^2} = \frac{x^2/2 + x^3/6 + \cdots}{x^2} = \frac{1}{2} + \frac{x}{6} + \cdots \rightarrow \frac{1}{2}$$
