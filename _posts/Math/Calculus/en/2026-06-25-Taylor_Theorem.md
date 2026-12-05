@@ -146,7 +146,7 @@ Let us find the limit $\lim_{x\rightarrow 0}(e^x - 1 - x)/x^2$. From [Example 3]
 
 $$\frac{e^x - 1 - x}{x^2} = \frac{x^2/2 + x^3/6 + \cdots}{x^2} = \frac{1}{2} + \frac{x}{6} + \cdots \rightarrow \frac{1}{2}$$
 
-This is a result that can also be confirmed by applying [§Mean Value Theorem, ⁋Theorem 18](/en/math/calculus/mean_value_theorem#thm18){: data-lid="o1adk" } twice; because the Taylor expansion retains information up to higher-order terms, information still remains even after canceling from both the denominator and numerator.
+This is a result that can also be confirmed by applying [§Mean Value Theorem, ⁋Theorem 19](/en/math/calculus/mean_value_theorem#thm19){: data-lid="o1adk" } twice; because the Taylor expansion retains information up to higher-order terms, information still remains even after canceling from both the denominator and numerator.
 :::
 
 ---

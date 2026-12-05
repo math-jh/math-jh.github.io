@@ -187,7 +187,7 @@ For example, optimizing $f(x) = x^3 - 3x$ on $[-2, 2]$, by comparing the critica
 
 The following is an example that brings together the criteria so far to analyze the entire graph of a function.
 
-::: Example 14 (Comprehensive graph analysis)
+::: Example 15 (Comprehensive graph analysis)
 Let the function $f(x) = x e^{-x}$ be given on $\mathbb{R}$. Its first and second derivatives are
 
 $$f'(x) = (1 - x)e^{-x}, \qquad f''(x) = (x - 2)e^{-x}$$
@@ -199,7 +199,7 @@ Since $e^{-x} > 0$, the sign of $f'$ is determined by $1 - x$ and that of $f''$ 
 
 While the first derivative carries information about extrema as above, the second derivative tells us the direction in which the graph bends.
 
-::: Definition 15
+::: Definition 16
 A function $f$ is said to be *convex* on an interval $I$ if, for any two points in $I$, $x_1, x_2$, and any $0 \leq t \leq 1$,
 
 $$f\bigl((1-t)x_1 + t x_2\bigr) \leq (1-t)f(x_1) + t f(x_2)$$
@@ -207,7 +207,7 @@ $$f\bigl((1-t)x_1 + t x_2\bigr) \leq (1-t)f(x_1) + t f(x_2)$$
 holds. That is, the graph lies below the chord joining the two points. If the inequality is reversed, it is called *concave*.
 :::
 
-::: Proposition 16
+::: Proposition 17
 Let $f$ be twice differentiable on an interval $I$. If on $I$ we have $f''(x) \geq 0$, then $f$ is convex, and if $f''(x) \leq 0$, concave.
 :::
 
@@ -216,14 +216,14 @@ If $f'' \geq 0$, then by [Proposition 7](#prop7){: data-lid="92e50" }, $f'$ is n
 
 $$\frac{f(x)-f(x_1)}{x - x_1} = f'(\xi_1) \leq f'(\xi_2) = \frac{f(x_2)-f(x)}{x_2 - x}$$
 
-and rearranging this gives the inequality of [Definition 15](#def15){: data-lid="is9e5" }. In the case $f'' \leq 0$, one can apply the same argument to $-f$.
+and rearranging this gives the inequality of [Definition 16](#def16){: data-lid="is9e5" }. In the case $f'' \leq 0$, one can apply the same argument to $-f$.
 :::
 
-A point where convexity and concavity separate, that is, where the bending direction of the graph changes, is called an *inflection point*. For example, for the function $f$ of [Example 14](#ex14){: data-lid="ssc5c" }, for $x < 2$ we have $f'' < 0$, so the function is concave here, and for $x > 2$ we have $f'' > 0$, so the function is convex here. In this case, the inflection point is $x = 2$, and across this boundary the bending direction of the graph changes.
+A point where convexity and concavity separate, that is, where the bending direction of the graph changes, is called an *inflection point*. For example, for the function $f$ of [Example 15](#ex15){: data-lid="ssc5c" }, for $x < 2$ we have $f'' < 0$, so the function is concave here, and for $x > 2$ we have $f'' > 0$, so the function is convex here. In this case, the inflection point is $x = 2$, and across this boundary the bending direction of the graph changes.
 
 The second derivative is also used in testing critical points.
 
-::: Proposition 17 (Second derivative test)
+::: Proposition 18 (Second derivative test)
 If $f'(c) = 0$ and $f''(c) < 0$, then $f$ has a local maximum at $c$, and if $f''(c) > 0$, a local minimum.
 :::
 
@@ -235,13 +235,13 @@ $$f''(c) = \lim_{x\rightarrow c}\frac{f'(x) - f'(c)}{x - c} = \lim_{x\rightarrow
 and therefore in a neighborhood of $c$ we have $f'(x)/(x - c) < 0$. That is, to the left of $c$ ($x < c$) we have $f'(x) > 0$, and to the right, $f'(x) < 0$; by [Proposition 12](#prop12){: data-lid="hi5kp" }, $f$ has a local maximum at $c$.
 :::
 
-Indeed, for the function $f$ of [Example 14](#ex14){: data-lid="9js2y" }, the value of the second derivative at the critical point $x=1$ is $-e^{-1}<0$, and one can verify that $f$ has a local maximum at $x=1$.
+Indeed, for the function $f$ of [Example 15](#ex15){: data-lid="9js2y" }, the value of the second derivative at the critical point $x=1$ is $-e^{-1}<0$, and one can verify that $f$ has a local maximum at $x=1$.
 
 ## Indeterminate Limits and L'Hôpital's Rule
 
 Cauchy's mean value theorem converts indeterminate limits of the form $0/0$ into a ratio of derivatives.
 
-::: Theorem 18 (L'Hôpital's rule)
+::: Theorem 19 (L'Hôpital's rule)
 Let $f, g$ be differentiable in some punctured neighborhood of $a$, with $g' \neq 0$ in that neighborhood, and suppose
 
 $$\lim_{x\rightarrow a} f(x) = \lim_{x\rightarrow a} g(x) = 0$$
@@ -270,7 +270,7 @@ $$\lim_{x\rightarrow 0} (\sin x)/x$$
 
 is of the form $0/0$, and the ratio of derivatives is $\cos x / 1 \rightarrow 1$, so the value is $1$. L'Hôpital's rule can be applied repeatedly if the resulting ratio is again indeterminate. Meanwhile, although the above theorem treated only the $0/0$ form at a finite point, the same Cauchy mean value theorem argument extends to cases involving infinity.
 
-::: Remark 19
+::: Remark 20
 L'Hôpital's rule also holds in the following variants.
 
 1. For one-sided limits $x \rightarrow a^+$, $x \rightarrow a^-$, it holds unchanged by sending $x$ to $a$ from only one side in the proof.
@@ -279,7 +279,7 @@ L'Hôpital's rule also holds in the following variants.
     
     $$\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(\xi)}{g'(\xi)}$$
 
-    holds for some $\xi$ between $x$ and $x_0$. If we choose $x_0$ close to $a$, the intermediate $\xi$ lying between them also gets close to $a$, so from the fact that, as in the hypothesis of [Theorem 18](#thm18){: data-lid="i7nes" }, as $\xi\rightarrow a$ the right-hand side converges to $L$, by choosing $x_0$ sufficiently close to $a$ we can also make the ratio on the left-hand side as close to $L$ as desired. Finally, keeping this chosen $x_0$ fixed and sending $x\rightarrow a$, since $f(x), g(x)\rightarrow\infty$, the contribution of the two fixed terms $f(x_0), g(x_0)$ vanishes, so the difference between the left-hand side and $f(x)/g(x)$ goes to $0$. Therefore, by first choosing $x_0$ to trap the left-hand side near $L$, and then sending $x$ sufficiently close to $a$, $f(x)/g(x)$ also becomes as close to $L$ as desired, which means $\lim_{x\rightarrow a} f(x)/g(x)=L$.
+    holds for some $\xi$ between $x$ and $x_0$. If we choose $x_0$ close to $a$, the intermediate $\xi$ lying between them also gets close to $a$, so from the fact that, as in the hypothesis of [Theorem 19](#thm19){: data-lid="i7nes" }, as $\xi\rightarrow a$ the right-hand side converges to $L$, by choosing $x_0$ sufficiently close to $a$ we can also make the ratio on the left-hand side as close to $L$ as desired. Finally, keeping this chosen $x_0$ fixed and sending $x\rightarrow a$, since $f(x), g(x)\rightarrow\infty$, the contribution of the two fixed terms $f(x_0), g(x_0)$ vanishes, so the difference between the left-hand side and $f(x)/g(x)$ goes to $0$. Therefore, by first choosing $x_0$ to trap the left-hand side near $L$, and then sending $x$ sufficiently close to $a$, $f(x)/g(x)$ also becomes as close to $L$ as desired, which means $\lim_{x\rightarrow a} f(x)/g(x)=L$.
 :::
 
 ---

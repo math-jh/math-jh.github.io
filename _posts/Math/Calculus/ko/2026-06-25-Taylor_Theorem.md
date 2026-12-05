@@ -148,7 +148,7 @@ $$\lvert R_n(x)\rvert = \frac{\lvert f^{(n+1)}(c)\rvert}{(n+1)!}\lvert x-a\rvert
 
 $$\frac{e^x - 1 - x}{x^2} = \frac{x^2/2 + x^3/6 + \cdots}{x^2} = \frac{1}{2} + \frac{x}{6} + \cdots \rightarrow \frac{1}{2}$$
 
-이다. 이는 [§평균값 정리, ⁋정리 18](/ko/math/calculus/mean_value_theorem#thm18){: data-lid="o1adk" }을 두 번 적용하여도 확인할 수 있는 결과로, 테일러 전개가 고차식의 정보까지 기억하고 있으므로 이를 분모와 분자 양쪽에서 약분해도 여전히 정보가 남아있기 때문이다. 
+이다. 이는 [§평균값 정리, ⁋정리 19](/ko/math/calculus/mean_value_theorem#thm19){: data-lid="o1adk" }을 두 번 적용하여도 확인할 수 있는 결과로, 테일러 전개가 고차식의 정보까지 기억하고 있으므로 이를 분모와 분자 양쪽에서 약분해도 여전히 정보가 남아있기 때문이다. 
 :::
 
 ---
