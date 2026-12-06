@@ -120,7 +120,7 @@ for some $c$. Here, since $x_2-x_1>0$, the sign of the right-hand side coincides
 This criterion is one of the most practical forms of the fact that the derivative controls the function. A point of caution here is that being strictly increasing does *not* force $f'>0$ at every point. For instance, $f(x)=x^3$ is strictly increasing on $\mathbb{R}$, yet $f'(0)=0$. That is, the first part of [Proposition 7](#prop7){: data-lid="x8cfq" } is a sufficient condition, not a necessary one.
 
 ::: Example 8
-To see an example using the result above, let us show that on the domain $x>-1$ we always have $\ln(1+x)<x$. First, setting $f(x)=x-\ln(1+x)$, we have $f(0)=0$ and
+To see an example using the result above, let us show that on the domain $x>-1$ we always have $\ln(1+x)\leq x$. First, setting $f(x)=x-\ln(1+x)$, we have $f(0)=0$ and
 
 $$f'(x)=1-\frac{1}{1+x}=\frac{x}{1+x}$$
 
@@ -299,7 +299,7 @@ $$\lim_{x \rightarrow a} \frac{f(x)}{g(x)}=L$$
 holds.
 :::
 ::: Proof
-Since we can (re)define both functions at $a$ so that $f(a)=g(a)=0$, we may assume both are continuous at $a$. Moreover, if $g(t)=g(a)$ for some $t$ in that neighborhood, then by [Theorem 3](#thm3){: data-lid="42nuq" } there would be a zero of $g'$ between $a$ and $x$, contradicting the hypothesis; hence $g(x) \neq g(a)=0$. Now, for $x$ sufficiently close to $a$, applying [Theorem 6](#thm6){: data-lid="wv4p9" } between $a$ and $x$ gives
+Since we can (re)define both functions at $a$ so that $f(a)=g(a)=0$, we may assume both are continuous at $a$. Moreover, if $g(x)=g(a)$ for some $x \neq a$ in that neighborhood, then by [Theorem 3](#thm3){: data-lid="42nuq" } there would be a zero of $g'$ between $a$ and $x$, contradicting the hypothesis; hence $g(x) \neq g(a)=0$. Now, for $x$ sufficiently close to $a$, applying [Theorem 6](#thm6){: data-lid="wv4p9" } between $a$ and $x$ gives
 
 $$\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(\xi_x)}{g'(\xi_x)}$$
 
