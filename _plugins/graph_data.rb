@@ -15,9 +15,13 @@
 #
 # 렌더된 본문(doc.content, 레이아웃·사이드바 제외)만 스캔하므로 nav/사이드바의 글
 # 링크는 엣지로 잡히지 않는다. 전역 그래프(/dependencies)와 로컬 그래프(글별 2-hop)가 공유.
+#
+# git 이 무시하는 글(.gitignore · .git/info/exclude 에 걸린 로컬 전용 글)은 노드로도
+# 엣지로도 올리지 않는다 (local_only_posts).
 require "json"
 require "fileutils"
 require "digest"
+require "open3"
 
 module GraphData
   LANGS = %w[ko en].freeze
@@ -345,6 +349,21 @@ module GraphData
     }
   end
 
+  # git 이 무시하는 글의 repo 상대 경로. 로컬 전용 글(미발행 연구 스트림)이 여기에 든다.
+  # 무시 규칙에 걸려도 추적되는 글과, 아직 커밋하지 않았을 뿐 무시되지 않는 새 글은
+  # 들지 않는다. git 을 못 부르면 아무것도 숨기지 않는다.
+  def local_only_posts(site)
+    out, status = Open3.capture2(
+      "git", "-C", site.source, "ls-files", "--others", "--ignored",
+      "--exclude-standard", "-z", "--", "_posts", err: File::NULL
+    )
+    return {} unless status.success?
+
+    out.split("\0").to_h { |path| [path, true] }
+  rescue SystemCallError
+    {}
+  end
+
   # Semantic dependency data for /<lang>/dependencies only.
   #
   # Aggregation happens twice. First, all citations from A to B are collapsed and
@@ -354,7 +373,9 @@ module GraphData
     hmap = hue_map(site)
     fmap = family_map(site)
     model = dependency_model(site, lang)
-    docs = model[:docs]
+    local_only = local_only_posts(site)
+    docs = model[:docs].reject { |d| local_only[d.relative_path] }
+    drawn = docs.to_h { |d| [norm(d.url), true] }
 
     nodes = docs.map do |d|
       cat = category_of(d)
@@ -372,6 +393,8 @@ module GraphData
 
     directed = {}
     model[:cited_pairs].each do |(src, tgt), entry|
+      next unless drawn[src] && drawn[tgt]
+
       relation = entry[:relation]
       edge_key = relation == "forward" ? [src, tgt] : [tgt, src]
       edge = (directed[edge_key] ||= {
