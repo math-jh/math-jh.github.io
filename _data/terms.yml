@@ -3765,6 +3765,13 @@ C:
   defs:
   - label: '[미적분학] §평균값 정리'
     url: /ko/math/calculus/mean_value_theorem
+- id: concave_function
+  en: concave function
+  ko: 오목함수
+  primary: en
+  defs:
+  - label: '[미적분학] §평균값 정리'
+    url: /ko/math/calculus/mean_value_theorem
 - id: conditional_convergence
   en: conditional convergence
   ko: 조건수렴
