@@ -165,7 +165,7 @@ Similarly, writing an exponential function with base $b>0$ as $b^x=e^{x\ln b}$ a
 
 $$(b^x)'=b^x\ln b$$
 
-and for the inverse of $b^x$, namely $\log_b x$, (using the inverse function rule directly or) using the change-of-base formula $\log_b x=(\ln x)/(\ln b)$, we obtain
+and when $b\neq 1$, for the inverse of $b^x$, namely $\log_b x$, (using the inverse function rule directly or) using the change-of-base formula $\log_b x=(\ln x)/(\ln b)$, we obtain
 
 $$(\log_b x)'=\frac{1}{x\ln b}$$
 
