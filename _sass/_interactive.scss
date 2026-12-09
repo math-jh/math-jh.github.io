@@ -1,0 +1,229 @@
+// 인터랙티브 그림 ({% interactive %}, assets/js/interactive/core.js).
+// 그림 안의 색은 다이어그램 팔레트(_diagram-colors.scss)의 속성 선택자가 정한다 —
+// 엔진이 같은 속성 색(#000·#808080·#a56f14·#6b3a00·#3a1f0b·#fff)으로 그리기 때문이다.
+// 여기는 그림 밖의 조작부와 손잡이의 동작만.
+
+.ix {
+  margin: 0 auto 1em;
+
+  figure.diagram { margin-bottom: 0.4em; }
+}
+
+.ix-live figure.diagram {
+  position: relative; // 초기화 버튼(.ix-reset)의 기준
+  overflow: visible; // 살아 있는 그림은 폭에 맞춰 줄어든다 — 가로 스크롤이 끌기를 방해하지 않게
+}
+
+.ix-svg { display: block; }
+
+// 그림 속 글자 (draw 의 text). svg 와 같은 상자에 겹치고, 자리는 core.js 가 % 로 준다.
+// 색은 팔레트 파일(_diagram-colors.scss·main_dark.scss)의 .ix-label[data-style] 규칙.
+.ix-stage { position: relative; }
+.ix-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; // 손잡이를 가리지 않게
+}
+.ix-label {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 0.92em;
+  transform: translate(-50%, -50%);
+  $gap: 0.3em;
+  &[data-pos='above'] { transform: translate(-50%, calc(-100% - #{$gap})); }
+  &[data-pos='below'] { transform: translate(-50%, $gap); }
+  &[data-pos='left'] { transform: translate(calc(-100% - #{$gap}), -50%); }
+  &[data-pos='right'] { transform: translate($gap, -50%); }
+  &[data-pos='above left'] { transform: translate(calc(-100% - #{$gap * 0.7}), calc(-100% - #{$gap * 0.7})); }
+  &[data-pos='above right'] { transform: translate($gap * 0.7, calc(-100% - #{$gap * 0.7})); }
+  &[data-pos='below left'] { transform: translate(calc(-100% - #{$gap * 0.7}), $gap * 0.7); }
+  &[data-pos='below right'] { transform: translate($gap * 0.7, $gap * 0.7); }
+}
+
+// 범례 (draw 항목의 label). 그림 상자 안에 있으므로 figure.diagram svg 의 블록·100% 폭을 되돌린다.
+.ix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 1.4em;
+  margin-top: 0.35em;
+  font-size: 0.9em;
+}
+
+.ix-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.ix-legend-label { text-align: left; } // 폭은 core.js 가 가장 긴 값 기준으로 잡는다
+
+.ix-live figure.diagram svg.ix-swatch {
+  display: inline-block;
+  flex: none;
+  width: 1.8em;
+  height: 0.9em;
+}
+
+.ix-handle {
+  cursor: grab;
+  touch-action: none; // 손잡이 위에서만 스크롤 대신 끌기
+  outline: none;
+
+  &.ix-dragging { cursor: grabbing; }
+  &:focus-visible .ix-knob { stroke-width: 3; }
+  // 잡을 수 있다는 표시: 올리거나 끄는 동안 손잡이가 제 중심 기준으로 조금 커진다
+  .ix-knob { transition: transform 0.12s; transform-box: fill-box; transform-origin: center; }
+  &:hover .ix-knob, &.ix-dragging .ix-knob { transform: scale(1.3); }
+}
+
+// 조작부: 윗줄(readout, 한 줄에 하나)과 아랫줄(슬라이더)을 따로 가운데 정렬한다.
+// 길이가 변하는 것(readout·숫자)이 다른 요소를 밀지 않게 하는 것이 이 배치의 목적이다.
+.ix-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  font-size: 0.9em;
+}
+
+.ix-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em 1.2em;
+}
+
+// 고르기 (params 의 choice): 붙어 있는 단추 묶음. 라디오 입력은 보이지 않게 두고 키보드 초점만 받는다.
+.ix-choice-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.ix-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid mix($text-color, $background-color, 30%);
+  border-radius: 0.35em;
+  overflow: hidden;
+}
+
+.ix-choice-opt {
+  position: relative;
+  margin: 0;
+  padding: 0.12em 0.7em;
+  cursor: pointer;
+  color: mix($text-color, $background-color, 70%);
+  & + & { border-left: 1px solid mix($text-color, $background-color, 30%); }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+  &:hover { color: $text-color; }
+  &:has(input:checked) {
+    color: $text-color;
+    background: mix($diag-accent1, $background-color, 18%);
+  }
+  &:has(input:focus-visible) { outline: 2px solid $diag-accent1; outline-offset: -2px; }
+}
+
+.ix-readouts { text-align: center; }
+.ix-readout { min-height: 1.6em; }
+
+$ix-track: mix($text-color, $background-color, 25%);
+$ix-thumb: 0.8em;
+
+.ix-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  cursor: pointer;
+
+  input[type='range'] {
+    --ix-fill: 0%;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 8.5em;
+    height: 1.6em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none; // 테마의 일반 input 상자 꾸밈을 지운다
+    background: transparent;
+    cursor: pointer;
+
+    &:focus { outline: none; }
+
+    // WebKit/Blink: 채운 부분은 JS 가 넣는 --ix-fill 로 그린다.
+    // 테마마다 다른 값(트랙 색)과 var(--ix-fill)을 한 선언에 섞지 말 것 — theme.css 합본
+    // (_plugins/theme_css.rb)이 테마별로 다른 선언을 :root 의 변수로 옮기는데, 거기서는
+    // --ix-fill 이 정의돼 있지 않아 선언 전체가 무효가 된다(트랙이 사라진다).
+    &::-webkit-slider-runnable-track {
+      height: 2px;
+      border-radius: 1px;
+      background-color: $ix-track;
+      background-image: linear-gradient($diag-accent1, $diag-accent1); // accent1 은 두 테마 공통
+      background-size: var(--ix-fill) 100%;
+      background-repeat: no-repeat;
+    }
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: $ix-thumb;
+      height: $ix-thumb;
+      margin-top: calc((2px - #{$ix-thumb}) / 2);
+      border: 2px solid $background-color;
+      border-radius: 50%;
+      background: $diag-accent1;
+    }
+    // 바깥 원은 끄는 동안(과 키보드 초점일 때)만
+    &:active::-webkit-slider-thumb,
+    &:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px $diag-accent1; }
+
+    // Firefox
+    &::-moz-range-track { height: 2px; border-radius: 1px; background: $ix-track; }
+    &::-moz-range-progress { height: 2px; border-radius: 1px; background: $diag-accent1; }
+    &::-moz-range-thumb {
+      width: $ix-thumb;
+      height: $ix-thumb;
+      box-sizing: border-box;
+      border: 2px solid $background-color;
+      border-radius: 50%;
+      background: $diag-accent1;
+    }
+    &:active::-moz-range-thumb,
+    &:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px $diag-accent1; }
+  }
+}
+
+.ix-value {
+  font-family: KaTeX_Main, serif; // 옆의 KaTeX 이름·readout 과 같은 숫자 글꼴 (숫자 폭이 모두 같다)
+  text-align: left;
+  // 폭은 core.js 가 가장 긴 값 기준 ch 로 고정한다
+}
+
+.ix-reset {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.1em 0.3em;
+  border: 0;
+  border-radius: 0.3em;
+  background: transparent;
+  color: mix($text-color, $background-color, 55%);
+  font: inherit;
+  font-size: 1.1em;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover, &:focus-visible { color: $diag-accent1; }
+  &:focus-visible { outline: 2px solid mix($diag-accent1, $background-color, 45%); outline-offset: 0; }
+}

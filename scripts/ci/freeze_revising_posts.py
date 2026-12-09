@@ -24,6 +24,8 @@
 본문이 참조하는 자산 중 **내용이 바뀐 것만** 전용 사본으로 떠서 참조를 그쪽으로 돌린다:
 
     assets/images/frozen/<sha8>/<경로>      ({% diagram %} 참조)
+    assets/images/frozen/<sha8>/<이름>.yml + assets/images/frozen/<sha8>/<이름>.svg
+                                            ({% interactive %} 참조 — 스펙과 대체 그림을 함께)
     assets/frozen/<sha8>/<경로>             (/assets/... 직접 참조)
 
 frontmatter에는 `revising_snapshot`(판본 날짜, 글 상단 알림에 노출)과
@@ -59,6 +61,7 @@ LASTMOD_RE = re.compile(r"^last_modified_at:", re.M)
 
 # 본문 안의 자산 참조. (참조 문자열 전체, 자산의 repo 경로, 삽입 지점) 을 뽑는다.
 DIAGRAM_RE = re.compile(r"(\{%-?\s*diagram\s+)(\S+)")
+INTERACTIVE_RE = re.compile(r"(\{%-?\s*interactive\s+)(\S+)")
 MD_ASSET_RE = re.compile(r"\]\((/assets/[^)\s]+)\)")
 SRC_ASSET_RE = re.compile(r"""(?:src|href)=["'](/assets/[^"']+)["']""")
 
@@ -129,42 +132,63 @@ def set_fm_keys(text: str, keys: dict[str, str]) -> str:
 
 
 def asset_refs(text: str, sha8: str):
-    """(원본 참조 문자열, repo 상대 자산 경로, 사본 경로, 치환된 참조 문자열) 목록.
+    """(원본 참조 문자열, [(repo 상대 자산 경로, 사본 경로)…], 치환된 참조 문자열, 이름 경계 필요 여부) 목록.
 
     사본 경로와 치환 참조는 반드시 같은 규칙에서 나와야 한다. 참조 종류마다 기준
     디렉토리가 다르므로(diagram 태그는 `assets/images/` 기준, 나머지는 사이트 루트
     기준) 각각의 기준 바로 아래에 `frozen/<sha8>/`을 끼워 넣는다.
+
+    interactive 태그는 확장자 없는 이름 하나가 스펙(`assets/images/<이름>.yml`)과
+    대체 그림(`assets/images/<이름>.svg`) 두 파일을 가리킨다. 하나만 바뀌어도 둘 다
+    떠야 한다 — 태그는 두 파일을 같은 frozen 이름으로 찾기 때문이다. 이름에 확장자가
+    없어서 `X-1` 이 `X-10` 의 접두사가 되므로, 치환할 때 이름 끝 경계를 본다.
     """
     refs = []
     for m in DIAGRAM_RE.finditer(text):
         pre, p = m.group(1), m.group(2)
-        refs.append((m.group(0), f"assets/images/{p}", f"assets/images/frozen/{sha8}/{p}", f"{pre}frozen/{sha8}/{p}"))
+        refs.append((m.group(0), [(f"assets/images/{p}", f"assets/images/frozen/{sha8}/{p}")],
+                     f"{pre}frozen/{sha8}/{p}", False))
+    for m in INTERACTIVE_RE.finditer(text):
+        pre, n = m.group(1), m.group(2)
+        files = [(f"assets/images/{n}.yml", f"assets/images/frozen/{sha8}/{n}.yml"),
+                 (f"assets/images/{n}.svg", f"assets/images/frozen/{sha8}/{n}.svg")]
+        refs.append((m.group(0), files, f"{pre}frozen/{sha8}/{n}", True))
     for m in list(MD_ASSET_RE.finditer(text)) + list(SRC_ASSET_RE.finditer(text)):
         url, whole = m.group(1), m.group(0)
         rest = url[len("/assets/"):]
         frozen_url = f"/assets/frozen/{sha8}/{rest}"
-        refs.append((whole, f"assets/{rest}", f"assets/frozen/{sha8}/{rest}", whole.replace(url, frozen_url)))
+        refs.append((whole, [(f"assets/{rest}", f"assets/frozen/{sha8}/{rest}")],
+                     whole.replace(url, frozen_url), False))
     return refs
 
 
 def freeze_assets(text: str, sha: str, apply: bool, log: list[str]) -> str:
     """복원된 본문이 참조하는 자산 중 내용이 달라진 것만 전용 사본으로 뜬다."""
     sha8 = sha[:8]
-    for whole, repo_path, dest_rel, new_ref in asset_refs(text, sha8):
-        old = git("show", f"{sha}:{repo_path}", binary=True)
-        if old is None:
-            log.append(f"      ! 당시에도 없던 자산 참조: {repo_path}")
+    for whole, files, new_ref, bounded in asset_refs(text, sha8):
+        olds, missing, changed = [], False, False
+        for repo_path, dest_rel in files:
+            old = git("show", f"{sha}:{repo_path}", binary=True)
+            if old is None:
+                log.append(f"      ! 당시에도 없던 자산 참조: {repo_path}")
+                missing = True
+                break
+            cur_file = ROOT / repo_path
+            cur = cur_file.read_bytes() if cur_file.is_file() else None
+            changed |= cur != old
+            olds.append((repo_path, dest_rel, old, cur))
+        if missing or not changed:
             continue
-        cur_file = ROOT / repo_path
-        cur = cur_file.read_bytes() if cur_file.is_file() else None
-        if cur == old:
-            continue
-        log.append(f"      자산 고정: {repo_path} -> {dest_rel}" + ("  (현재 삭제됨)" if cur is None else ""))
-        if apply:
-            dest = ROOT / dest_rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(old)
-        text = text.replace(whole, new_ref)
+        for repo_path, dest_rel, old, cur in olds:
+            log.append(f"      자산 고정: {repo_path} -> {dest_rel}" + ("  (현재 삭제됨)" if cur is None else ""))
+            if apply:
+                dest = ROOT / dest_rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(old)
+        if bounded:
+            text = re.sub(re.escape(whole) + r"(?=\s|-?%\})", lambda _m: new_ref, text)
+        else:
+            text = text.replace(whole, new_ref)
     return text
 
 

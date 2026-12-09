@@ -39,42 +39,45 @@ module Jekyll
     end
 
     def render(context)
+      DiagramTag.figure_html(context, @path, @attrs)
+    end
+
+    # {% interactive %} 도 정적 대체 그림을 이 경로로 만든다 (같은 인라인·팔레트·동결 처리).
+    def self.figure_html(context, path, attrs)
       site = context.registers[:site]
-      file = File.join(site.source, 'assets/images', @path)
-      raise "diagram: 파일 없음 assets/images/#{@path}" unless File.file?(file)
+      file = File.join(site.source, 'assets/images', path)
+      raise "diagram: 파일 없음 assets/images/#{path}" unless File.file?(file)
 
-      width = @attrs['width']
+      width = attrs['width']
       style = width ? %( style="width:#{width}") : ''
-      alt = @attrs['alt'].to_s
+      alt = attrs['alt'].to_s
 
-      if @path.end_with?('.png') || EXCEPTIONS.include?(@path.sub(FROZEN_PREFIX, ''))
-        return %(<img src="/assets/images/#{@path}" alt="#{attr_escape(alt)}" class="invert align-center"#{style} />)
+      if path.end_with?('.png') || EXCEPTIONS.include?(path.sub(FROZEN_PREFIX, ''))
+        return %(<img src="/assets/images/#{path}" alt="#{attr_escape(alt)}" class="invert align-center"#{style} />)
       end
 
       svg = File.read(file, encoding: 'utf-8')
                 .sub(/\A<\?xml[^>]*\?>\s*/, '')
                 .gsub(/<!--.*?-->/m, '')
-      svg = namespace_ids(svg, id_prefix(context))
+      svg = namespace_ids(svg, id_prefix(context, path))
       svg = svg.sub('<svg ', %(<svg style="width:#{width || '100%'};height:auto" ))
       svg = svg.gsub(/\s*\n\s*/, ' ').strip
       label = alt.empty? ? '' : %( role="img" aria-label="#{attr_escape(alt)}")
       %(<figure class="diagram align-center"#{style}#{label}>#{svg}</figure>)
     end
 
-    private
-
-    def attr_escape(s)
+    def self.attr_escape(s)
       s.gsub('&', '&amp;').gsub('<', '&lt;').gsub('"', '&quot;')
     end
 
     # registers는 문서 렌더마다 새로 만들어지므로 순번은 페이지 단위로 결정적이다.
-    def id_prefix(context)
+    def self.id_prefix(context, path)
       seen = (context.registers[:diagram_seen] ||= Hash.new(0))
-      n = (seen[@path] += 1)
-      "d#{Digest::MD5.hexdigest(@path)[0, 6]}#{n > 1 ? "x#{n}" : ''}-"
+      n = (seen[path] += 1)
+      "d#{Digest::MD5.hexdigest(path)[0, 6]}#{n > 1 ? "x#{n}" : ''}-"
     end
 
-    def namespace_ids(svg, pre)
+    def self.namespace_ids(svg, pre)
       svg.gsub("id='", "id='#{pre}")
          .gsub("href='#", "href='##{pre}")
          .gsub('url(#', "url(##{pre}")

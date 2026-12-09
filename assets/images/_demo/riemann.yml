@@ -1,0 +1,24 @@
+# 기능 시험 (시험장 전용): 고르기(choice) · riemann · integrate · fill
+v: 1
+import: [plot, calculus]
+view:
+  x: [-0.3, 3.3]
+  y: [-0.4, 2.4]
+params:
+  n: { slider: [1, 40], step: 1, value: 6 }
+  r: { choice: [왼쪽, 오른쪽, 가운데, '$\inf$', '$\sup$'], value: 가운데 }
+let:
+  f: '1 + sin(2*x)/2 + x/4'
+  S: 'sum(i, 0, n - 1, f(if(r == 0, i, if(r == 1, i + 1, i + 0.5)) * 3/n)) * 3/n'
+draw:
+  - riemann: f
+    n: n
+    from: 0
+    to: 3
+    rule: r
+    label: '\text{리만 합}'
+  - graph: f
+    label: 'f'
+readout:
+  - '\int_0^3 f = \val{integrate(f, 0, 3)}'
+  - 'S_{\val{n}} = \val{if(r < 3, S, 0/0)}'

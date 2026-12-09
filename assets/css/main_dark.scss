@@ -37,6 +37,8 @@ figure.diagram {
   [fill='#6b3a00'] { fill: $diag-dark2; }
   [stroke='#3a1f0b'] { stroke: $diag-dark3; }
   [fill='#3a1f0b'] { fill: $diag-dark3; }
+  .ix-label[data-style='accent2'] { color: $diag-dark2; } // 인터랙티브 그림 속 글자
+  .ix-label[data-style='accent3'] { color: $diag-dark3; }
 
   // black-mix: accentN!K!black(잉크 쪽으로 눌린 강조) ↦ mix(다크 stop, $text, K%)
   [stroke='#1a0e05'] { stroke: mix($diag-dark2, $text-color, 24%); }
