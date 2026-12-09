@@ -381,11 +381,59 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
   &:hover .subj-card__go .material-icons { transform: translateX(3px); }
 }
 
-/* Home hero (splash) — bigger “About” band with eyebrow; overlay image kept. */
+/* Overlay hero with header.loop_video (home): the video fills the band under
+   the overlay_filter shade; the inline background (filter + overlay_image)
+   stays underneath as the poster and as the reduced-motion fallback. */
+.page__hero--video {
+  overflow: hidden;
+
+  .page__hero-bgvideo,
+  .page__hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .page__hero-bgvideo {
+    object-fit: cover;
+    object-position: 62% 50%;   // same anchor as the splash background-position
+  }
+
+  .wrapper { position: relative; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page__hero-bgvideo,
+    .page__hero-shade { display: none; }
+  }
+}
+
+/* Hero band height shared by the home hero and the About video: 44vh, but at
+   least 28vw, so on wide windows the 2.5:1 picture is not cropped into the
+   model (rings and lid stay inside the band). */
+$hero-band-height: max(44vh, 28vw);
+
+/* header.image + header.loop_video (About): a band as tall as the home hero,
+   cropped around the model at ~62% from the left. Block, so no baseline gap
+   opens under the video for the bottom-anchored caption. */
+video.page__hero-image {
+  display: block;
+  height: $hero-band-height;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+/* hero caption links (credits) are underlined */
+.page__hero-caption a { text-decoration: underline; }
+
+/* Home hero (splash) — bigger “About” band with eyebrow; overlay image kept.
+   The model in the hero image sits at ~62% from the left; the background is
+   anchored there so narrow (portrait) crops keep it in view. */
 .layout--splash {
   .page__hero--overlay {
-    min-height: 44vh;
+    min-height: $hero-band-height;
     padding: 3em 0;
+    background-position: 62% 50%;
     -webkit-box-align: center;
     align-items: center;
 

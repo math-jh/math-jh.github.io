@@ -5,8 +5,11 @@ breadcrumbs: false
 permalink: /en/about
 author_profile: true
 header:
-  image: /assets/images/Pages/Home/Main.gif
-  caption: "Mirror symmetry and Schrödinger's cat. <br/>From [*Horizon* $(2018,\text{ vol.}1)$](https://horizon.kias.re.kr/6469/)<br/>Photo by [**mareykrap**](https://notefolio.net/mareykrap/104880)"
+  image: /assets/images/Pages/Home/Hyperboloid.jpg
+  loop_video: /assets/images/Pages/Home/Hyperboloid_wind.mp4
+  scroll_wind: true
+  image_description: "String model of a hyperboloid of one sheet"
+  caption: "Rendered in [Blender](https://www.blender.org/)<br/>Scene scripted by Claude Opus 5.5"
 sidebar:
     nav: "category-en"
 ---
