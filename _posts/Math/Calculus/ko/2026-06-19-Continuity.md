@@ -102,7 +102,17 @@ $f$가 닫힌구간 $[a,b]$에서 연속이고 $f(a)\neq f(b)$이면, $f(a)$와 
 3. *Essential discontinuity<sub>본질적 불연속</sub>*: 한쪽 극한 중 적어도 하나가 존재하지 않는 (진동하거나 발산하는) 경우
 :::
 
-예를 들어 함수 $(x^2-1)/(x-1)$은 분모가 $0$이 되는 $x=1$에서는 정의되지 않는 함수이지만, $x=1$에서 이 함수의 함숫값을 새롭게 $2$로 <em-ko>정의</em-ko>해주면 이 함수의 불연속점이 해소되며, 이러한 함수가 첫째 종류를 이룬다. 둘째 종류의 예시는 [§함수의 극한, ⁋정의 12](/ko/math/calculus/functions_and_limits#def12){: data-lid="13sia" } 직후에 살펴본 $\lvert x\rvert/x$로, 이 함수는 $x=0$에서 정의되지 않는 것도 문제이지만, 더 큰 문제는 이 함수가 $x\rightarrow 0^+$일 때는 $1$, $x\rightarrow 0^-$일 때는 $-1$로 두 한쪽 극한이 다른 값을 준다는 것이다. 마지막 종류는 이 두 가지 분류에 속하지 않는 모든 종류의 극한을 모아둔 것으로, 예를 들어 $\sin(1/x)$가 원점에서 그러하다. 
+예를 들어 함수 $(x^2-1)/(x-1)$은 분모가 $0$이 되는 $x=1$에서는 정의되지 않는 함수이지만, $x=1$에서 이 함수의 함숫값을 새롭게 $2$로 <em-ko>정의</em-ko>해주면 이 함수의 불연속점이 해소되며, 이러한 함수가 첫째 종류를 이룬다.
+
+{% diagram Math/Calculus/Continuity-1.svg width="11.70em" alt="제거가능 불연속" %}
+
+둘째 종류의 예시는 [§함수의 극한, ⁋정의 12](/ko/math/calculus/functions_and_limits#def12){: data-lid="13sia" } 직후에 살펴본 $\lvert x\rvert/x$로, 이 함수는 $x=0$에서 정의되지 않는 것도 문제이지만, 더 큰 문제는 이 함수가 $x\rightarrow 0^+$일 때는 $1$, $x\rightarrow 0^-$일 때는 $-1$로 두 한쪽 극한이 다른 값을 준다는 것이다.
+
+{% diagram Math/Calculus/Continuity-2.svg width="11.33em" alt="도약 불연속" %}
+
+마지막 종류는 이 두 가지 분류에 속하지 않는 모든 종류의 불연속을 모아둔 것으로, 예를 들어 $\sin(1/x)$가 원점에서 그러하다. 
+
+{% diagram Math/Calculus/Continuity-3.svg width="14.15em" alt="본질적 불연속" %}
 
 ## 단조함수와 역함수
 

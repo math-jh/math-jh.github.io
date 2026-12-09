@@ -153,7 +153,7 @@ $$\int \sin^2 x \dd{x} = \frac{x}{2} - \frac{\sin 2x}{4} + C$$
 
 Repeated integration by parts yields recurrence relations that lower the degree one step at a time, systematically treating integrals involving mixed powers.
 
-::: Example 7 (Recurrence relation)
+::: Example 8 (Recurrence relation)
 For $I_n = \int x^n e^x \dd{x}$, integration by parts with $u = x^n$ and $v' = e^x$ gives
 
 $$I_n = x^n e^x - n I_{n-1}$$
@@ -174,7 +174,7 @@ Even with these techniques, some integrals cannot be expressed in terms of eleme
 
 The integration examined above is defined as the inverse operation of differentiation, but historically integration began in a different way, namely from the problem of finding the total amount when a quantity accumulates. For example, measuring the area under the curve $y = f(x)$ over the interval $[a,b]$ falls into this category. The idea of the following definition is to approximate this area by slicing it into thin rectangles and making the subdivision arbitrarily fine.
 
-::: Definition 8
+::: Definition 9
 A *partition* $P$ of the closed interval $[a, b]$ is a finite set of points $a = x_0 < x_1 < \cdots < x_n = b$. The length of each subinterval $[x_{i-1}, x_i]$ is denoted $\Delta x_i = x_i - x_{i-1}$, and the length of the longest subinterval is called the *mesh* $\lVert P\rVert = \max_i \Delta x_i$ of the partition. Choosing a sample point $c_i \in [x_{i-1}, x_i]$ in each subinterval, the sum
 
 $$S(P, f) = \sum_{i=1}^{n} f(c_i)\Delta x_i$$
@@ -182,11 +182,13 @@ $$S(P, f) = \sum_{i=1}^{n} f(c_i)\Delta x_i$$
 is called the *Riemann sum* of the function $f$.
 :::
 
-{% diagram Math/Calculus/Integration-1.svg width="24.05em" alt="Riemann sum" %}
+A Riemann sum is the area approximating the region under the curve by rectangles of width $\Delta x_i$ and height $f(c_i)$. Taking the sample points $c_i$ to be the left endpoint, the right endpoint, or points giving the minimum or maximum of the function on each subinterval yields, respectively, the left and right Riemann sums, and the lower and upper sums.
 
-A Riemann sum is the area approximating the region under the curve by rectangles of width $\Delta x_i$ and height $f(c_i)$. Taking the sample points $c_i$ to be the left endpoint, the right endpoint, or points giving the minimum or maximum of the function on each subinterval yields, respectively, the left and right Riemann sums, and the lower and upper sums. Intuitively, we expect that as the partition is made infinitely fine, this approximation converges to a single value independent of the choice of sample points.
+{% interactive Math/Calculus/Integration-1 width="26em" alt="Riemann sums by the number of subintervals and the sample points" %}
 
-::: Definition 9
+Intuitively, we expect that as the partition is made infinitely fine, this approximation converges to a single value independent of the choice of sample points.
+
+::: Definition 10
 If there exists a real number $S$ such that for every $\epsilon > 0$ there is a $\delta > 0$ such that $\lvert S(P, f) - S\rvert < \epsilon$ holds for all partitions with $\lVert P\rVert < \delta$ and all choices of sample points, then $f$ is said to be *integrable* on $[a,b]$ and $S$ is called the *definite integral*, written as
 
 $$\int_a^b f(x)\dd{x} = S$$
@@ -208,7 +210,7 @@ $$\int_0^1 x^2\dd{x} = \lim_{n\rightarrow\infty}\sum_{i=1}^n \frac{i^2}{n^3} = \
 
 In particular, the first result can also be trivially checked from the area formula for a triangle.
 
-::: Theorem 10
+::: Theorem 11
 A function continuous on $[a, b]$ is integrable.
 :::
 
@@ -222,7 +224,7 @@ The proof of this theorem also lies beyond our current scope, so we must accept 
 
 Meanwhile, since a Riemann sum is defined as a sum and a limit, the definite integral inherits the following properties.
 
-::: Proposition 11
+::: Proposition 12
 If $f, g$ are integrable on $[a,b]$, then the following hold.
 
 1. For constants $\alpha, \beta$, $\int_a^b (\alpha f(x) + \beta g(x))\dd{x} = \alpha\int_a^b f(x)\dd{x} + \beta\int_a^b g(x)\dd{x}$.
@@ -244,7 +246,7 @@ $$\left\lvert \int_a^b f(x)\dd{x}\right\rvert  \leq \int_a^b \lvert f(x)\rvert \
 
 Applying the first inequality to continuous functions, one can show that the integral value is attained exactly by the function value at some point.
 
-::: Proposition 12 (Mean Value Theorem for Integrals)
+::: Proposition 13 (Mean Value Theorem for Integrals)
 If $f$ is continuous on $[a,b]$, then 
 
 $$\int_a^b f(x)\dd{x} = f(c)(b-a)$$
@@ -264,14 +266,14 @@ Here
 
 $$\frac{1}{b-a}\int_a^b f(x)\dd{x}$$
 
-is called the *average value* of $f$ on $[a,b]$, and [Proposition 12](#prop12){: data-lid="t4k2u" } states that a continuous function actually attains its average value at least at one point.
+is called the *average value* of $f$ on $[a,b]$, and [Proposition 13](#prop13){: data-lid="t4k2u" } states that a continuous function actually attains its average value at least at one point.
 
 ## Area and Applications
 
 The definite integral is most intuitively understood as *signed* area. For instance, on an interval where $f < 0$, the terms $f(c_i)\Delta x_i$ of the Riemann sum are negative, so $\int_a^b f(x)\dd{x}$ attaches a minus sign to the region enclosed by the $x$-axis and $f$. This perspective becomes especially clear when the sign of the function changes over the interval of integration, and in distinguishing the case where a single integral cancels positive and negative areas to give $0$ from the case where the actual area requires absolute values, the integral version of the triangle inequality examined above appears as a strict inequality.
 
-::: Example 13
-The reason $\int_{-1}^{1} x\dd{x} = 0$ is that the negative area on $[-1,0]$ and the positive area on $[0,1]$ cancel exactly. Each piece is a right triangle with base and height $1$, so its area is $\frac{1}{2}$, and splitting using the second result of [Proposition 11](#prop11){: data-lid="p6uew" } gives
+::: Example 14
+The reason $\int_{-1}^{1} x\dd{x} = 0$ is that the negative area on $[-1,0]$ and the positive area on $[0,1]$ cancel exactly. Each piece is a right triangle with base and height $1$, so its area is $\frac{1}{2}$, and splitting using the second result of [Proposition 12](#prop12){: data-lid="p6uew" } gives
 
 $$\int_{-1}^{1} x\dd{x} = \int_{-1}^{0} x\dd{x} + \int_{0}^{1} x\dd{x} = -\frac{1}{2} + \frac{1}{2} = 0$$
 
@@ -284,7 +286,7 @@ This is a concrete instance where the integral version of the triangle inequalit
 
 Because the Mean Value Theorem replaces an integral by a function value at a single point, it is frequently used when dealing with inequalities or inferring average properties. For an integral multiplied by a weight as well, the same theorem holds as long as the sign of the weight is constant.
 
-::: Proposition 14 (Weighted Mean Value Theorem)
+::: Proposition 15 (Weighted Mean Value Theorem)
 If $f$ is continuous on $[a,b]$ and $\mu$ is integrable on $[a,b]$ with $\mu \geq 0$, then there exists $c \in [a,b]$ such that
 
 $$\int_a^b f(x)\mu(x)\dd{x} = f(c)\int_a^b \mu(x)\dd{x}$$
@@ -303,7 +305,7 @@ $$\frac{\int_a^b f(x)\mu(x) \dd{x}}{\int_a^b \mu(x)\dd{x}} \in [m, M]$$
 If this value equals $m$ or $M$, we choose $c$ to be a point attaining the minimum or maximum; otherwise, we apply [§Continuous Functions, ⁋Theorem 5](/en/math/calculus/continuity#thm5){: data-lid="ryo7o" } to the interval between the two points attaining the minimum and maximum to obtain $c$ taking this value. Therefore, multiplying both sides by $\int_a^b \mu(x)\dd{x}$ yields the claimed equality.
 :::
 
-If we set $\mu \equiv 1$, the Weighted Mean Value Theorem reduces to [Proposition 12](#prop12){: data-lid="2y8p5" }; thus [Proposition 14](#prop14){: data-lid="wvmxj" } can be thought of as a generalization of the Mean Value Theorem, adding a kind of density.
+If we set $\mu \equiv 1$, the Weighted Mean Value Theorem reduces to [Proposition 13](#prop13){: data-lid="2y8p5" }; thus [Proposition 15](#prop15){: data-lid="wvmxj" } can be thought of as a generalization of the Mean Value Theorem, adding a kind of density.
 
 ---
 

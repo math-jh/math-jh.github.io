@@ -1,0 +1,21 @@
+# sin x 와, a 에서 전개한 n 차 테일러 다항식 P_n (글의 정의 1 표기).
+# 슬라이더로 n 을, 곡선 위 점 (a, sin a) 를 좌우로 끌어 a 를 바꾼다.
+# 정적 대체 그림은 같은 이름의 TikZ 그림(assets/images/Math/Calculus/Taylor_Theorem-1.svg).
+v: 1
+import: [plot, calculus]
+view:
+  x: [-7, 7]
+  y: [-2.5, 2.5]
+params:
+  n: { slider: [0, 15], step: 1, value: 3 }
+  a: { drag: x-axis, range: [-6, 6], step: 0.01, value: 0, y: f(a), knob: dot }
+let:
+  f: sin(x)
+  P: sum(k, 0, n, D(f, k)(a) / k! * (x - a)^k)
+draw:
+  - graph: f
+    style: accent
+    label: '\sin x'
+  - graph: P
+    style: accent2
+    label: 'P_{\val{n}}(x)'

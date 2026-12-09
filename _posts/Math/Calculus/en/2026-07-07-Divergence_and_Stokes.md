@@ -60,7 +60,7 @@ Stokes' theorem is almost the same as Green's theorem; as this is in fact essent
 ::: Theorem 3 (Stokes)
 If $S$ is a piecewise smooth oriented surface, its boundary $\partial S$ is a piecewise smooth simple closed curve, and $\mathbf{F}$ on an open set containing $S$ is $C^1$, then when choosing $\partial S$ compatibly with the orientation of $S$ (with the surface to the left),
 
-$$\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S \curl \mathbf{F} \cdot d\mathbf{S}$$
+$$\int_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S \curl \mathbf{F} \cdot d\mathbf{S}$$
 
 holds.
 :::
@@ -68,13 +68,13 @@ holds.
 ::: Proof
 If we show the case where $S$ is the upward-oriented graph of a $C^2$ function $g$, $z = g(x,y)$, a general surface can then be handled by cutting it into such pieces and verifying that interior boundaries cancel. Therefore, let us treat only this special case. First, on the boundary, since $z = g(x,y)$, we have $\dd{z} = g_x\dd{x} + g_y\dd{y}$, so
 
-$$\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \oint_{\partial D} P\dd{x} + Q\dd{y} + R\dd{z} = \oint_{\partial D} (P + R g_x)\dd{x} + (Q + R g_y)\dd{y}$$
+$$\int_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \int_{\partial D} P\dd{x} + Q\dd{y} + R\dd{z} = \int_{\partial D} (P + R g_x)\dd{x} + (Q + R g_y)\dd{y}$$
 
 and applying [§Green's Theorem, ⁋Theorem 1](/en/math/calculus/greens_theorem#thm1){: data-lid="yxboh" } to the planar region $D$, this is equal to
 
 $$\iint_D \bigl[\partial_x(Q + R g_y) - \partial_y(P + R g_x)\bigr]\dd{A}$$
 
-Taking care only that $P, Q, R$ are evaluated at $(x, y, g(x,y))$ and differentiating by the chain rule, the terms $R g_{xy}$ and $R g_{yx}$ cancel by [§Functions of Several Variables and Partial Derivatives, ⁋Theorem 7](/en/math/calculus/partial_derivatives#thm7){: data-lid="f0u7b" }, and simplifying using this yields the integrand
+Taking care only that $P, Q, R$ are evaluated at $(x, y, g(x,y))$ and differentiating by the chain rule, the terms $R g_{xy}$ and $R g_{yx}$ cancel by [§Multivariable Functions and Partial Derivatives, ⁋Theorem 7](/en/math/calculus/partial_derivatives#thm7){: data-lid="f0u7b" }, and simplifying using this yields the integrand
 
 $$(Q_x - P_y) + (Q_z - R_y)g_x + (R_x - P_z)g_y$$
 
@@ -82,6 +82,8 @@ On the other hand, the upward normal of the graph is $\mathbf{N} = (-g_x, -g_y, 
 
 $$\iint_D \curl \mathbf{F}\cdot \mathbf{N}\dd{A} = \iint_S \curl \mathbf{F}\cdot d\mathbf{S}$$
 :::
+
+{% diagram Math/Calculus/Divergence_and_Stokes-1.svg width="25.39em" alt="Normals and boundary orientation on a disk and a hemisphere" %}
 
 As in the plane, the following also holds.
 
@@ -92,7 +94,7 @@ In a simply connected open region $D \subseteq \mathbb{R}^3$, if a $C^1$ vector 
 ::: Proof
 Since $D$ is simply connected, in $D$, any closed curve $C$ can be filled by a surface in $D$, $S$, as its boundary. By Stokes' theorem,
 
-$$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S \curl \mathbf{F}\cdot d\mathbf{S} = 0$$
+$$\int_C \mathbf{F}\cdot d\mathbf{r} = \iint_S \curl \mathbf{F}\cdot d\mathbf{S} = 0$$
 
 and since the integral over every closed curve is $0$, $\mathbf{F}$ is conservative by [§Line Integrals, ⁋Theorem 4](/en/math/calculus/line_integrals#thm4){: data-lid="r4tpr" }.
 :::
@@ -104,13 +106,13 @@ $$C\colon \mathbf{r}(t) = (\cos t, \sin t, 0)$$
 
 We have $\curl \mathbf{F} = (0, 0, 2)$, and if we choose, as a surface with boundary $C$, the unit disk in the $xy$-plane, $S$ (with upward normal $\mathbf{k}$), Stokes' theorem gives
 
-$$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S \curl \mathbf{F}\cdot d\mathbf{S} = \iint_S 2\dd{A} = 2\pi$$
+$$\int_C \mathbf{F}\cdot d\mathbf{r} = \iint_S \curl \mathbf{F}\cdot d\mathbf{S} = \iint_S 2\dd{A} = 2\pi$$
 
 Even calculating directly without using Stokes' theorem,
 
 $$\mathbf{F}(\mathbf{r}(t))\cdot \mathbf{r}'(t) = (-\sin t, \cos t, 0)\cdot(-\sin t, \cos t, 0) = 1$$
 
-so the value of the integral agrees at $\oint_C\mathbf{F}\cdot \dd{r} = \int_0^{2\pi} \dd{t} = 2\pi$, and one can also verify that choosing another surface sharing the boundary, say a hemisphere, does not change the value of the integral.
+so the value of the integral agrees at $\int_C\mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \dd{t} = 2\pi$, and one can also verify that choosing another surface sharing the boundary, say a hemisphere, does not change the value of the integral.
 :::
 
 ---

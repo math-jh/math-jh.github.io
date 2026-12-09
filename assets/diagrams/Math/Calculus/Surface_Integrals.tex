@@ -1,0 +1,89 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 매개변수 영역의 작은 직사각형과 곡면 위의 조각, 접평면 위의 평행사변형 (Surface_Integrals-1.svg)
+\begin{tikzpicture}[
+  declare function={
+    h(\u,\v)=0.5+0.5*sin(deg(0.9*\u))+0.35*sin(deg(0.9*\v));
+    hu(\u,\v)=0.45*cos(deg(0.9*\u));
+    hv(\u,\v)=0.315*cos(deg(0.9*\v));
+  }]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  grid/.style={black!25, line width=0.4pt},
+  edge/.style={black, line width=0.6pt},
+  patch/.style={fill=accent1!45},
+  vec/.style={->, accent2, line width=0.9pt},
+  nvec/.style={->, accent1, line width=0.9pt},
+  para/.style={dashed, black!50, line width=0.5pt},
+  brace/.style={decorate, decoration={brace, mirror, amplitude=3pt}, black!60, line width=0.4pt}
+}
+% 매개변수 영역 [0, 3.4] x [0, 3], 작은 직사각형 [u, u + du] x [v, v + dv]
+\def\uO{2.0}\def\vO{0.4}\def\du{0.8}\def\dv{0.7}
+% ---------- 왼쪽: 매개변수 영역 D ----------
+\begin{scope}[scale=0.75]
+  \draw[axes] (-0.3,0) -- (4.1,0) node[right, black] {$u$};
+  \draw[axes] (0,-0.3) -- (0,3.7) node[above, black] {$v$};
+  \begin{scope}[shift={(0.25,0.25)}]
+    \fill[accent1!10] (0,0) rectangle (3.4,3);
+    \foreach \k in {1,...,6} \draw[grid] ({0.5*\k},0) -- ({0.5*\k},3);
+    \foreach \k in {1,...,5} \draw[grid] (0,{0.5*\k}) -- (3.4,{0.5*\k});
+    \fill[patch] (\uO,\vO) rectangle ({\uO+\du},{\vO+\dv});
+    \draw[edge] (0,0) rectangle (3.4,3);
+    \fill (\uO,\vO) circle (1.4pt);
+    \node[left, fill=accent1!10, inner sep=1pt] at ({\uO-0.06},\vO) {$(u,v)$};
+    \draw[brace] (\uO,{\vO-0.1}) -- ({\uO+\du},{\vO-0.1})
+      node[midway, below=2pt, black, fill=accent1!10, inner sep=1pt] {$\Delta u$};
+    \draw[brace] ({\uO+\du+0.1},\vO) -- ({\uO+\du+0.1},{\vO+\dv})
+      node[midway, right=2pt, black, fill=accent1!10, inner sep=1pt] {$\Delta v$};
+    \node[fill=accent1!10, inner sep=1pt] at (0.6,2.5) {$D$};
+  \end{scope}
+\end{scope}
+% 사상 r
+\draw[->, black!70, line width=0.6pt] (3.25,1.65) to[bend left=25] node[above] {$\mathbf{r}$} (4.55,1.65);
+% ---------- 오른쪽: 곡면 r(D), r(u,v) = (u, v, h(u,v)) ----------
+\begin{scope}[xshift=4.95cm, yshift=0.25cm,
+    x={(1cm,-0.12cm)}, y={(0.5cm,0.5cm)}, z={(0cm,1cm)}]
+  \fill[accent1!10]
+    plot[domain=0:3.4, samples=30] (\x,0,{h(\x,0)})
+    -- plot[domain=0:3, samples=30] (3.4,\x,{h(3.4,\x)})
+    -- plot[domain=3.4:0, samples=30] (\x,3,{h(\x,3)})
+    -- plot[domain=3:0, samples=30] (0,\x,{h(0,\x)}) -- cycle;
+  \foreach \k in {1,...,6} \draw[grid] plot[domain=0:3, samples=25] ({0.5*\k},\x,{h(0.5*\k,\x)});
+  \foreach \k in {1,...,5} \draw[grid] plot[domain=0:3.4, samples=30] (\x,{0.5*\k},{h(\x,0.5*\k)});
+  % 작은 직사각형의 상
+  \fill[patch]
+    plot[domain=\uO:\uO+\du, samples=12] (\x,\vO,{h(\x,\vO)})
+    -- plot[domain=\vO:\vO+\dv, samples=12] (\uO+\du,\x,{h(\uO+\du,\x)})
+    -- plot[domain=\uO+\du:\uO, samples=12] (\x,\vO+\dv,{h(\x,\vO+\dv)})
+    -- plot[domain=\vO+\dv:\vO, samples=12] (\uO,\x,{h(\uO,\x)}) -- cycle;
+  % 곡면 테두리
+  \draw[edge]
+    plot[domain=0:3.4, samples=30] (\x,0,{h(\x,0)})
+    -- plot[domain=0:3, samples=30] (3.4,\x,{h(3.4,\x)})
+    -- plot[domain=3.4:0, samples=30] (\x,3,{h(\x,3)})
+    -- plot[domain=3:0, samples=30] (0,\x,{h(0,\x)}) -- cycle;
+  % 접평면 위의 평행사변형
+  \coordinate (P) at (\uO,\vO,{h(\uO,\vO)});
+  \coordinate (A) at ($(P) + (\du,0,{hu(\uO,\vO)*\du})$);
+  \coordinate (B) at ($(P) + (0,\dv,{hv(\uO,\vO)*\dv})$);
+  \coordinate (C) at ($(A) + (B) - (P)$);
+  \draw[para] (A) -- (C) -- (B);
+  \draw[vec] (P) -- (A);
+  \draw[vec] (P) -- (B);
+  % 법선 N = r_u x r_v = (-h_u, -h_v, 1) (방향 유지, 길이만 줄임)
+  \draw[nvec] (P) -- ++({-hu(\uO,\vO)*1.15},{-hv(\uO,\vO)*1.15},1.15) coordinate (Ntip);
+  \fill (P) circle (1.4pt);
+  \node[above] at (Ntip) {$\mathbf{N}$};
+  \node[below right=-2pt] at (A) {$\mathbf{r}_u\Delta u$};
+  \node[above right=-2pt] at (B) {$\mathbf{r}_v\Delta v$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

@@ -132,13 +132,15 @@ $$\sum_k \lVert \mathbf{r}(t_k) - \mathbf{r}(t_{k-1})\rVert$$
 
 and refines the partition to show that this converges to a Riemann sum of $\lVert \mathbf{r}'(t)\rVert$. Compressing this process yields the following definition.
 
+{% diagram Math/Calculus/Vector_Functions-1.svg width="24.28em" alt="Polygonal approximation of a curve" %}
+
 ::: Definition 5
 The *arc length* of a continuously differentiable curve $\mathbf{r}\colon [a, b] \rightarrow \mathbb{R}^n$ is
 
 $$L = \int_a^b \lVert \mathbf{r}'(t)\rVert \dd{t}$$
 :::
 
-The integrand $\lVert \mathbf{r}'(t)\rVert$ is continuous, hence integrable ([§Integration, ⁋Theorem 10](/en/math/calculus/integration#thm10){: data-lid="s9kqi" }). Now, we call
+The integrand $\lVert \mathbf{r}'(t)\rVert$ is continuous, hence integrable ([§Integration, ⁋Theorem 12](/en/math/calculus/integration#thm12){: data-lid="s9kqi" }). Now, we call
 
 $$s(t) = \int_a^t \lVert \mathbf{r}'(\tau)\rVert \dd{\tau}$$
 
@@ -211,6 +213,8 @@ Here $v = \lVert \mathbf{r}'\rVert$ is the speed.
 :::
 
 The tangential component $\dd{v}/\dd{t}$ indicates how much the speed changes, and the normal component $\kappa v^2$ indicates how much the direction bends. In uniform motion, $\dd{v}/\dd{t} = 0$, so the acceleration is purely in the normal direction (that is, centripetal acceleration alone), and its magnitude is $\kappa v^2$.
+
+{% interactive Math/Calculus/Vector_Functions-2 width="24em" alt="Decomposition of acceleration into tangential and normal components" %}
 
 ::: Example 10 (Helix)
 For the helix $\mathbf{r}(t) = (\cos t, \sin t, t)$, we have $\mathbf{r}'(t) = (-\sin t, \cos t, 1)$ and $\mathbf{r}''(t) = (-\cos t, -\sin t, 0)$. The cross product is

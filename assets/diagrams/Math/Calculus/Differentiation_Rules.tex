@@ -32,4 +32,41 @@
 \node[below right] at (\b,\a) {$(b,a)$};
 \end{tikzpicture}
 
+%%FIG x^2 sin(1/x)와 그 도함수 (Differentiation_Rules-2.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  bound/.style={black!50, dashed, line width=0.5pt},
+  curve/.style={accent1, line width=0.8pt},
+  thin curve/.style={accent1, line width=0.55pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
+  dot/.style={fill=accent2, circle, inner sep=1.6pt}
+}
+% left: f(x) = x^2 sin(1/x) between y = x^2 and y = -x^2 (f is odd; s = 1/|x|)
+\begin{scope}[x=4cm, y=6.5cm]
+  \draw[axes] (-0.56,0) -- (0.6,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.3) -- (0,0.32) node[above, black] {$y$};
+  \draw[bound] plot[domain=-0.52:0.52, samples=60, smooth] (\x,{\x*\x})
+    node[right, black] {$y=x^2$};
+  \draw[bound] plot[domain=-0.52:0.52, samples=60, smooth] (\x,{-\x*\x})
+    node[right, black] {$y=-x^2$};
+  \draw[curve] plot[domain=1.95:60, samples=2400, variable=\s] ({1/\s},{sin(\s r)/(\s*\s)});
+  \draw[curve] plot[domain=1.95:60, samples=2400, variable=\s] ({-1/\s},{-sin(\s r)/(\s*\s)});
+  \node at (0,-0.42) {$y=f(x)$};
+\end{scope}
+% right: f'(x) = 2x sin(1/x) - cos(1/x) for x != 0 (even), and f'(0) = 0
+\begin{scope}[xshift=6.6cm, x=4cm, y=1.2cm]
+  \draw[axes] (-0.56,0) -- (0.6,0) node[right, black] {$x$};
+  \draw[axes] (0,-1.6) -- (0,1.72) node[above, black] {$y$};
+  \draw[thin curve] plot[domain=1.95:160, samples=4000, variable=\s] ({1/\s},{2*sin(\s r)/\s-cos(\s r)});
+  \draw[thin curve] plot[domain=1.95:160, samples=4000, variable=\s] ({-1/\s},{2*sin(\s r)/\s-cos(\s r)});
+  \node[dot] at (0,0) {};
+  \draw[guide] (-0.58,1) -- (0.56,1);
+  \draw[guide] (-0.58,-1) -- (0.56,-1);
+  \node[left] at (-0.58,1) {$1$};
+  \node[left] at (-0.58,-1) {$-1$};
+  \node at (0,-2.27) {$y=f'(x)$};
+\end{scope}
+\end{tikzpicture}
+
 \end{document}

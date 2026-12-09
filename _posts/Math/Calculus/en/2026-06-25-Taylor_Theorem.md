@@ -39,7 +39,7 @@ In practice, since we can always shift any function to the origin, perform the c
 
 As claimed in the introduction, Taylor expansion is a way of approximating a given function by a polynomial of degree $n$.
 
-{% diagram Math/Calculus/Taylor_Theorem-1.svg width="23.68em" alt="The sin function and its Taylor polynomial approximations" %}
+{% interactive Math/Calculus/Taylor_Theorem-1 width="23.68em" alt="The sin function and its Taylor polynomial approximations" %}
 
 The graph above plots the first few Taylor expansions of the $\sin$ function, and from it we can see that this approximation indeed gets closer and closer to the $\sin$ function. However, to prove mathematically that this actually reduces the error, we need the following theorem.
 
@@ -96,6 +96,8 @@ $$\lvert R_n(x)\rvert \leq \frac{e^{\lvert x\rvert}\lvert x\rvert^{n+1}}{(n+1)!}
 $$e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!}$$
 
 In particular, setting $x=1$ gives $e=\sum_{k=0}^\infty 1/k!$.
+
+{% interactive Math/Calculus/Taylor_Theorem-2 width="24em" alt="e^x and its Taylor polynomials" %}
 :::
 
 Similarly, the following holds for the familiar trigonometric functions.
@@ -104,6 +106,8 @@ Similarly, the following holds for the familiar trigonometric functions.
 Since the derivatives of $\sin x$ cycle periodically through $\cos x, -\sin x, -\cos x, \sin x$, the values $f^{(k)}(0)$ repeat $0, 1, 0, -1$. Because all derivatives are bounded by $\lvert f^{(n+1)}\rvert \leq 1$, by the same argument as in [Example 3](#ex3){: data-lid="i8ddn" } above, we can show that the remainder tends to $0$, and hence for all $x$,
 
 $$\sin x=\sum_{k=0}^\infty \frac{(-1)^k x^{2k+1}}{(2k+1)!}, \qquad \cos x=\sum_{k=0}^\infty \frac{(-1)^k x^{2k}}{(2k)!}$$
+
+{% interactive Math/Calculus/Taylor_Theorem-3 width="24em" alt="sin x, cos x and their Taylor polynomials" %}
 :::
 
 The next example is one whose radius of convergence is not infinite.
@@ -130,6 +134,8 @@ $$\lvert R_n(1)\rvert=\frac{\lvert f^{(n+1)}(c)\rvert}{(n+1)!}=\frac{1}{(n+1)(1+
 so $R_n(1) \rightarrow 0$ as $n \rightarrow \infty$. Therefore,
 
 $$\ln(1+x)=\sum_{k=1}^\infty \frac{(-1)^{k-1}}{k} x^k \qquad (-1<x \leq 1)$$
+
+{% interactive Math/Calculus/Taylor_Theorem-4 width="24em" alt="ln(1+x) and its Taylor polynomials" %}
 
 Meanwhile, the formula $1/(1+x)=\sum_{k=0}^\infty (-1)^k x^k$ above is more generally the $\alpha=-1$ case of the following generalized binomial series defined for real $\alpha$,
 

@@ -55,6 +55,8 @@ The key issue is that while $\lvert x-2\rvert$ is controlled by $\epsilon$, the 
 $$0<\lvert x-2\rvert<\delta \implies \lvert x^2-4\rvert<5\delta\leq\epsilon$$
 
 holds.
+
+{% interactive Math/Calculus/functions_and_limits-1 width="24em" alt="Epsilon and delta for the limit of x^2" %}
 :::
 
 As seen above, the core of this definition is that we can essentially let $\delta$ be determined by $\epsilon$; continuing the intuition from above, finding a *rule* that, given any $\epsilon>0$, produces a $\delta>0$ satisfying this condition is precisely what we do when we prove the limit of a function.
@@ -201,7 +203,7 @@ $$\frac{1}{2}\sin x\leq\frac{1}{2}x\leq\frac{1}{2}\tan x$$
 
 that is, $\sin x\leq x\leq\tan x$.
 
-{% diagram Math/Calculus/functions_and_limits-1.svg width="33.66em" alt="Area comparison of a triangle, a circular sector, and a right triangle" %}
+{% diagram Math/Calculus/functions_and_limits-2.svg width="33.66em" alt="Area comparison of a triangle, a circular sector, and a right triangle" %}
 
 Now, dividing the inequality above by $\sin x>0$ and taking reciprocals, we see that
 
@@ -228,6 +230,8 @@ We have $\lim_{x\rightarrow 0} x\sin(1/x) = 0$. This holds because $\bigl\lvert 
 $$-\lvert x\rvert \leq x\sin\frac{1}{x} \leq \lvert x\rvert$$
 
 and both outer expressions tend to $0$. On the other hand, $\sin(1/x)$ itself has no limit as $x \rightarrow 0$, since as $x$ approaches $0$ it oscillates infinitely many times between $-1$ and $1$. The way the squeeze theorem works is that the factor $x$ damps this oscillation down to $0$.
+
+{% diagram Math/Calculus/functions_and_limits-3.svg width="25.67em" alt="x sin(1/x) squeezed between two lines" %}
 :::
 
 ## One-Sided Limits and Limits at Infinity

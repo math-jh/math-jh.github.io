@@ -1,0 +1,109 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\usepackage{tikz-3dplot}
+\begin{document}
+
+%%FIG 삼각형 영역의 세로 띠와 가로 띠 (Multiple_Integrals-1.svg)
+\begin{tikzpicture}[scale=3]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  region/.style={fill=accent1!18, draw=none},
+  edge/.style={black, line width=0.6pt},
+  strip/.style={fill=accent1!45, draw=accent1, line width=0.6pt},
+  sweep/.style={->, accent2, line width=0.7pt},
+}
+% ---- left: vertical strip, y from x to 1 ----
+\begin{scope}
+  \fill[region] (0,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[axes] (-0.08,0) -- (1.25,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.08) -- (0,1.25) node[above, black] {$y$};
+  \draw[edge] (0,0) -- (1,1) -- (0,1);
+  \draw[black!50, line width=0.4pt] (1,0.025) -- (1,-0.025) node[below, black] {$1$};
+  \node[left, black] at (0,1) {$1$};
+  \fill[strip] (0.40,0.40) -- (0.46,0.46) -- (0.46,1) -- (0.40,1) -- cycle;
+  \draw[strip] (0.40,0.40) -- (0.46,0.46) -- (0.46,1) -- (0.40,1) -- cycle;
+  \draw[black!50, line width=0.4pt, dashed] (0.43,0) -- (0.43,0.43);
+  \node[below, black] at (0.43,0) {$x$};
+  \draw[sweep] (0.55,0.58) -- (0.55,0.92);
+  \node[right, black] at (1,1) {$y=1$};
+  \node[right, black] at (0.80,0.70) {$y=x$};
+  \node[black] at (0.55,-0.32) {$\displaystyle\int_0^1\!\!\int_x^1 e^{y^2}\,dy\,dx$};
+\end{scope}
+% ---- right: horizontal strip, x from 0 to y ----
+\begin{scope}[xshift=1.9cm/3*3]
+  \fill[region] (0,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[axes] (-0.08,0) -- (1.25,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.08) -- (0,1.25) node[above, black] {$y$};
+  \draw[edge] (0,0) -- (1,1) -- (0,1);
+  \draw[black!50, line width=0.4pt] (1,0.025) -- (1,-0.025) node[below, black] {$1$};
+  \node[left, black] at (0,1) {$1$};
+  \fill[strip] (0,0.60) -- (0.60,0.60) -- (0.66,0.66) -- (0,0.66) -- cycle;
+  \draw[strip] (0,0.60) -- (0.60,0.60) -- (0.66,0.66) -- (0,0.66) -- cycle;
+  \node[left, black] at (0,0.63) {$y$};
+  \draw[sweep] (0.08,0.75) -- (0.52,0.75);
+  \node[right, black] at (0.80,0.70) {$x=y$};
+  \node[black] at (0.55,-0.32) {$\displaystyle\int_0^1\!\!\int_0^y e^{y^2}\,dx\,dy$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG 작은 직사각형과 그 상의 평행사변형 근사 (Multiple_Integrals-2.svg)
+\begin{tikzpicture}[scale=1.35,
+  declare function={
+    Tx(\u,\v) = \u - 0.25*\v*\v + 0.6;
+    Ty(\u,\v) = 0.35*\u + \v + 0.1*\u*\u - 0.5;
+  }]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  region/.style={fill=accent1!18, draw=accent1, line width=0.7pt},
+  vec/.style={->, accent2, line width=0.9pt},
+  par/.style={accent2, dashed, line width=0.5pt},
+  dot/.style={fill=accent1, circle, inner sep=1.3pt},
+}
+\def\uo{1.0} \def\vo{0.8} \def\du{1.1} \def\dv{0.8}
+% ---- (u, v) plane ----
+\begin{scope}
+  \draw[axes] (-0.1,0) -- (2.8,0) node[right, black] {$u$};
+  \draw[axes] (0,-0.1) -- (0,2.4) node[above, black] {$v$};
+  \draw[region] (\uo,\vo) rectangle (\uo+\du,\vo+\dv);
+  \node[dot] at (\uo,\vo) {};
+  \node[below left, black] at (\uo,\vo) {$\mathbf{u}$};
+  \node[below, black] at (\uo+0.5*\du,\vo) {$\Delta u$};
+  \node[right, black] at (\uo+\du,\vo+0.5*\dv) {$\Delta v$};
+\end{scope}
+% ---- the map ----
+\draw[->, black, line width=0.6pt] (2.75,1.55) to[bend left=25]
+  node[midway, above, black] {$\mathbf{T}$} (3.85,1.55);
+% ---- (x, y) plane ----
+\begin{scope}[xshift=4.1cm/1.35*1.35]
+  \draw[axes] (-0.1,0) -- (3.0,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.1) -- (0,2.6) node[above, black] {$y$};
+  % image of the rectangle under T (curved quadrilateral)
+  \draw[region]
+    plot[domain=\uo:\uo+\du, samples=30, variable=\t] ({Tx(\t,\vo)},{Ty(\t,\vo)})
+    -- plot[domain=\vo:\vo+\dv, samples=30, variable=\t] ({Tx(\uo+\du,\t)},{Ty(\uo+\du,\t)})
+    -- plot[domain=\uo+\du:\uo, samples=30, variable=\t] ({Tx(\t,\vo+\dv)},{Ty(\t,\vo+\dv)})
+    -- plot[domain=\vo+\dv:\vo, samples=30, variable=\t] ({Tx(\uo,\t)},{Ty(\uo,\t)})
+    -- cycle;
+  % tangent parallelogram spanned by T_u du and T_v dv at T(u)
+  \pgfmathsetmacro{\px}{Tx(\uo,\vo)}
+  \pgfmathsetmacro{\py}{Ty(\uo,\vo)}
+  \pgfmathsetmacro{\ax}{1*\du}
+  \pgfmathsetmacro{\ay}{(0.35+0.2*\uo)*\du}
+  \pgfmathsetmacro{\bx}{-0.5*\vo*\dv}
+  \pgfmathsetmacro{\by}{1*\dv}
+  \draw[par] (\px+\ax,\py+\ay) -- (\px+\ax+\bx,\py+\ay+\by) -- (\px+\bx,\py+\by);
+  \draw[vec] (\px,\py) -- (\px+\ax,\py+\ay)
+    node[pos=0.55, below right, black] {$\mathbf{T}_u\Delta u$};
+  \draw[vec] (\px,\py) -- (\px+\bx,\py+\by)
+    node[pos=0.55, left, black] {$\mathbf{T}_v\Delta v$};
+  \node[dot] at (\px,\py) {};
+  \node[below left, black] at (\px,\py) {$\mathbf{T}(\mathbf{u})$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

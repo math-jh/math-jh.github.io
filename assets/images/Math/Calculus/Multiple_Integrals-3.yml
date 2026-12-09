@@ -1,0 +1,76 @@
+# 예시 7 (원기둥 좌표계와 구면좌표계) 안, 원기둥좌표 문단과 구면좌표 문단 사이. 슬라이더 r, θ, z 로 점 (r, θ, z) 를 옮긴다.
+# 3 차원은 정사영 U, V 로 평면에 내린다 (tikz-3dplot 의 \tdplotsetmaincoords{62}{122} 와 같은 시점 — 예전 TikZ 그림과 같은 각도).
+# 원기둥 r = 상수 는 바닥(z = 0)과 점의 높이에서의 두 원, 그리고 그 둘을 잇는 옆선 두 개(화면에서 보이는 윤곽)로 그린다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.5, 2.7]
+  y: [-1.35, 3.05]
+  aspect: 1
+  axes: none
+params:
+  r: { slider: [0.3, 2], step: 0.01, value: 1.5 }
+  theta: { slider: [0, '2 * pi'], step: 0.01, value: 0.96 }
+  z: { slider: [0, 2], step: 0.01, value: 1.6 }
+let:
+  cp: cos(122 * pi / 180)
+  sp: sin(122 * pi / 180)
+  cq: cos(62 * pi / 180)
+  sq: sin(62 * pi / 180)
+  U(a, b, c): a * cp + b * sp
+  V(a, b, c): -a * cq * sp + b * cq * cp + c * sq
+  Qx: r * cos(theta)
+  Qy: r * sin(theta)
+  # 화면에서 원기둥 윤곽이 되는 방위각: 시선 방향과 수직인 두 방향
+  w: 122 * pi / 180
+draw:
+  - arrow: [[0, 0], ['U(2.4, 0, 0)', 'V(2.4, 0, 0)']]
+    style: muted
+  - arrow: [[0, 0], ['U(0, 2.4, 0)', 'V(0, 2.4, 0)']]
+    style: muted
+  - arrow: [[0, 0], ['U(0, 0, 2.6)', 'V(0, 0, 2.6)']]
+    style: muted
+  - text: 'x'
+    at: ['U(2.4, 0, 0)', 'V(2.4, 0, 0)']
+    pos: below left
+  - text: 'y'
+    at: ['U(0, 2.4, 0)', 'V(0, 2.4, 0)']
+    pos: right
+  - text: 'z'
+    at: ['U(0, 0, 2.6)', 'V(0, 0, 2.6)']
+    pos: above
+  - curve: ['U(r * cos(t), r * sin(t), 0)', 'V(r * cos(t), r * sin(t), 0)']
+    over: [t, 0, 2 * pi]
+    style: muted
+  - curve: ['U(r * cos(t), r * sin(t), z)', 'V(r * cos(t), r * sin(t), z)']
+    over: [t, 0, 2 * pi]
+    style: muted
+  - segment: [['U(r * cos(w), r * sin(w), 0)', 'V(r * cos(w), r * sin(w), 0)'], ['U(r * cos(w), r * sin(w), z)', 'V(r * cos(w), r * sin(w), z)']]
+    style: muted
+  - segment: [['U(-r * cos(w), -r * sin(w), 0)', 'V(-r * cos(w), -r * sin(w), 0)'], ['U(-r * cos(w), -r * sin(w), z)', 'V(-r * cos(w), -r * sin(w), z)']]
+    style: muted
+  - polygon: ['if(k == 0, 0, U(0.6 * cos(theta * (k - 1) / 39), 0.6 * sin(theta * (k - 1) / 39), 0))', 'if(k == 0, 0, V(0.6 * cos(theta * (k - 1) / 39), 0.6 * sin(theta * (k - 1) / 39), 0))']
+    over: [k, 0, 40]
+    style: accent
+    stroke: none
+  - curve: ['U(0.6 * cos(theta * t), 0.6 * sin(theta * t), 0)', 'V(0.6 * cos(theta * t), 0.6 * sin(theta * t), 0)']
+    over: [t, 0, 1]
+    style: accent
+  - segment: [[0, 0], ['U(Qx, Qy, 0)', 'V(Qx, Qy, 0)']]
+    style: accent2
+  - segment: [['U(Qx, Qy, 0)', 'V(Qx, Qy, 0)'], ['U(Qx, Qy, z)', 'V(Qx, Qy, z)']]
+    style: ink
+    stroke: dashed
+  - point: ['U(Qx, Qy, z)', 'V(Qx, Qy, z)']
+    style: accent
+  - text: '\theta'
+    at: ['U(0.85 * cos(theta / 2), 0.85 * sin(theta / 2), 0)', 'V(0.85 * cos(theta / 2), 0.85 * sin(theta / 2), 0)']
+  - text: 'r'
+    at: ['U(Qx / 2, Qy / 2, 0)', 'V(Qx / 2, Qy / 2, 0)']
+    pos: below
+  - text: 'z'
+    at: ['U(Qx, Qy, z / 2)', 'V(Qx, Qy, z / 2)']
+    pos: right
+  - text: '(r, \theta, z)'
+    at: ['U(Qx, Qy, z)', 'V(Qx, Qy, z)']
+    pos: above right

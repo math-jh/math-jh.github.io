@@ -1,0 +1,55 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 원판과 반구에서 법선과 경계의 방향 (Divergence_and_Stokes-1.svg)
+% 정사영: 화면 = (x, 0.35 y + 0.937 z). 단위구의 윤곽은 단위원, 적도는 (cos t, 0.35 sin t).
+\begin{tikzpicture}[scale=1.5, x={(1cm,0cm)}, y={(0cm,0.35cm)}, z={(0cm,0.937cm)}]
+\tikzset{
+  surf/.style={fill=accent1!15},
+  bd/.style={accent2, line width=0.9pt},
+  hid/.style={accent2, dashed, line width=0.6pt},
+  nvec/.style={->, accent1, line width=0.9pt},
+  mid arrow/.style={postaction={decorate, decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=6.5pt, width=5pt]}}}}}
+}
+% ---------- 왼쪽: 원판 (위쪽 법선) ----------
+\begin{scope}
+  \fill[surf] plot[domain=0:360, samples=73] ({cos(\x)},{sin(\x)},0) -- cycle;
+  % 경계원: 위에서 보아 반시계방향 (앞쪽에서는 오른쪽으로)
+  \draw[bd, mid arrow=0.25] plot[domain=0:180, samples=37] ({cos(\x)},{sin(\x)},0);
+  \draw[bd, mid arrow=0.5] plot[domain=180:360, samples=37] ({cos(\x)},{sin(\x)},0);
+  \draw[nvec] (0,0,0) -- (0,0,0.85) node[above, text=black] {$\mathbf{n}$};
+  \draw[nvec] (0.35,-0.5,0) -- (0.35,-0.5,0.85);
+  \draw[nvec] (-0.4,0.25,0) -- (-0.4,0.25,0.85);
+  \foreach \p in {(0,0,0), (0.35,-0.5,0), (-0.4,0.25,0)} \fill \p circle (0.9pt);
+  \node[right] at ({cos(-20)},{sin(-20)},0) {$\partial S$};
+  \node at (-0.6,-0.4,0) {$S$};
+\end{scope}
+% ---------- 오른쪽: 위쪽 반구 (바깥쪽 법선) ----------
+\begin{scope}[xshift=3.1cm]
+  % 보이는 부분: 윤곽(시선에 수직인 대원, 화면의 위 반원) + 앞쪽 적도
+  \fill[surf] plot[domain=0:180, samples=61] ({cos(\x)},{0.35*sin(\x)},{0.937*sin(\x)})
+    -- plot[domain=180:360, samples=61] ({cos(\x)},{sin(\x)},0) -- cycle;
+  \draw[black, line width=0.6pt] plot[domain=0:180, samples=61] ({cos(\x)},{0.35*sin(\x)},{0.937*sin(\x)});
+  % 뒤쪽 적도는 가려진다
+  \draw[hid, mid arrow=0.25] plot[domain=0:180, samples=37] ({cos(\x)},{sin(\x)},0);
+  \draw[bd, mid arrow=0.5] plot[domain=180:360, samples=37] ({cos(\x)},{sin(\x)},0);
+  % 바깥쪽 법선 n(p) = p
+  \foreach \th/\ph in {90/0, 300/40, 215/45} {
+    \draw[nvec] ({sin(\ph)*cos(\th)},{sin(\ph)*sin(\th)},{cos(\ph)})
+      -- ({1.5*sin(\ph)*cos(\th)},{1.5*sin(\ph)*sin(\th)},{1.5*cos(\ph)});
+    \fill ({sin(\ph)*cos(\th)},{sin(\ph)*sin(\th)},{cos(\ph)}) circle (0.9pt);
+  }
+  \node[above] at (0,0,1.5) {$\mathbf{n}$};
+  \node[right] at ({cos(-20)},{sin(-20)},0) {$\partial S$};
+  \node at (-0.12,-0.6,0.35) {$S$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

@@ -59,6 +59,8 @@ $$f(x,y)=\begin{cases}1&\text{if $y=x^2$,}\\ 0&\text{otherwise}\end{cases}$$
 
 then at the origin the limit along every straight-line direction is $0$, whereas along the curve $y=x^2$ approaching the origin the limit is $1$. We must pay particular attention to this caveat in the remainder of this post when we define partial derivatives and discuss the differentiation of multivariable functions.
 
+{% interactive Math/Calculus/Partial_Derivatives-1 width="22em" alt="Straight-line paths and the parabola approaching the origin" %}
+
 ## Differentiation of Multivariable Functions
 
 As promised, we now examine the case of multivariable functions, that is, functions that assign a value to each point of $\mathbb{R}^m$. In this case, a function can approach a point not only from the left or the right, but from all possible directions, so direction becomes important when defining differentiation.
@@ -226,6 +228,8 @@ with equality when $\mathbf{u}$ points in the same direction as $\nabla f(\mathb
 
 [Proposition 8](#prop8){: data-lid="x9iiy" } provides the geometric foundation for gradient descent, which finds minima by moving down along the gradient. Meanwhile, the gradient is perpendicular to the level surface $f = c$: for a curve $\mathbf{x}(t)$ on the level surface, $f(\mathbf{x}(t)) = c$ is constant, so the chain rule gives $\nabla f\cdot \mathbf{x}'(t) = 0$, meaning that the gradient is orthogonal to every tangent vector.
 
+{% interactive Math/Calculus/Partial_Derivatives-2 width="24em" alt="Gradient and tangent line at a point on a level curve" %}
+
 ## Extrema and the Hessian Matrix
 
 Just as extrema in one variable occur at critical points, extrema of a differentiable multivariable function require each partial derivative to be $0$, and thus occur only at *critical points* where $\nabla f = 0$. For single-variable functions, we could determine whether a critical point is a local maximum or a local minimum using the second derivative ([§Mean Value Theorem, ⁋Proposition 17](/en/math/calculus/mean_value_theorem#prop17){: data-lid="zvi8i" }), and a similar situation arises for multivariable functions.
@@ -273,7 +277,7 @@ A saddle point, which occurs when the discriminant is negative, can be regarded 
 ::: Example 10 (Saddle point)
 For $f(x,y) = x^2 - y^2$, the equation $\nabla f = (2x, -2y) = 0$ gives the critical point $(0,0)$. Its Hessian matrix is $\begin{pmatrix} 2 & 0 \\ 0 & -2\end{pmatrix}$, with $\det H = -4 < 0$, so it is a saddle point. Indeed, along the $x$-axis we have $f = x^2$ (a local minimum), while along the $y$-axis we have $f = -y^2$ (a local maximum), forming a saddle shape that rises and falls depending on the direction. The figure below shows this surface $z = x^2 - y^2$, where the origin (the black dot) is the saddle point.
 
-{% diagram Math/Calculus/Partial_Derivatives-1.svg width="21.37em" alt="saddle_surface" %}
+{% diagram Math/Calculus/Partial_Derivatives-3.svg width="21.37em" alt="saddle_surface" %}
 :::
 
 Note, however, that when $D=0$, the test above gives no information at all. In such cases, we must apply an appropriate method tailored to each situation.
@@ -304,6 +308,8 @@ x &= 2\lambda y
 \end{aligned}$$
 
 Multiplying the two equations gives $xy = 4\lambda^2 xy$, so either $xy = 0$ or $\lambda^2 = 1/4$. If $xy = 0$, the two equations force $x = y = 0$, which cannot satisfy the constraint, so this case is excluded. If $\lambda = \pm 1/2$, then $y = \pm x$, and the constraint $2x^2 = 1$ gives $x = \pm 1/\sqrt{2}$, so $f = xy = \pm 1/2$. Therefore, on the unit circle, the maximum value of $f = xy$ is $1/2$ and the minimum value is $-1/2$.
+
+{% interactive Math/Calculus/Partial_Derivatives-4 width="22em" alt="The unit circle and the level curve xy=c, with parallel gradients at tangency" %}
 :::
 
 ---

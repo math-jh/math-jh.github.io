@@ -1,0 +1,41 @@
+# 명제 10 (교대급수판정) 뒤. 교대조화급수의 부분합 s_n 을 n = 1, …, N 까지 점으로만 찍는다 (점 사이를 잇지 않는다).
+# 짝수 번째는 아래에서 올라가고 홀수 번째는 위에서 내려오며, 둘 사이에 합 S = ln 2 가 끼어 있다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-3.5, 42]
+  y: [0.4, 1.07]
+  aspect: 36
+  axes: y
+params:
+  N: { slider: [1, 40], step: 1, value: 8 }
+let:
+  s(n): sum(k, 1, n, (-1)^(k + 1) / k)
+draw:
+  - segment: [[0, log(2)], [42, log(2)]]
+    style: muted
+    stroke: dashed
+  - point: [2 * m, s(2 * m)]
+    for: [m, 1, floor(N / 2)]
+    size: 3.6
+    style: accent
+    label: 's_{2m}'
+  - point: [2 * m + 1, s(2 * m + 1)]
+    for: [m, 0, floor((N - 1) / 2)]
+    size: 3.6
+    style: accent2
+    label: 's_{2m+1}'
+  - text: '\ln 2'
+    at: [0, log(2)]
+    pos: left
+  - text: '1'
+    at: [0, 1]
+    pos: left
+  - text: '1/2'
+    at: [0, 0.5]
+    pos: left
+  - segment: [[-0.5, 0.5], [0, 0.5]]
+    style: muted
+  - segment: [[-0.5, 1], [0, 1]]
+    style: muted
+readout: 's_{\val{N}} = \val[5]{s(N)}'

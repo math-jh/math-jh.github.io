@@ -1,0 +1,29 @@
+# 예시 5. ln(1+x) 와 0 에서 전개한 n 차 테일러 다항식 Σ_{k=1}^n (-1)^(k-1) x^k / k.
+# 수렴반경이 1 이라 -1 < x ≤ 1 (칠한 띠) 에서는 n 을 키우면 붙어 가지만, x > 1 에서는 오히려 멀어진다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-1.6, 2.6]
+  y: [-2.5, 1.5]
+  aspect: 0.5
+params:
+  n: { slider: [1, 30], step: 1, value: 4 }
+let:
+  P: sum(k, 1, n, (-1)^(k - 1) * x^k / k)
+draw:
+  - fill: [-2.5, 1.5]
+    from: -1
+    to: 1
+    style: muted
+  - curve: [t, log(1 + t)]
+    over: [t, -0.95, 2.6]
+    style: accent
+  - graph: P
+    style: accent2
+    label: 'P_{\val{n}}(x)'
+  - text: '-1'
+    at: [-1, 0]
+    pos: below left
+  - text: '1'
+    at: [1, 0]
+    pos: below right

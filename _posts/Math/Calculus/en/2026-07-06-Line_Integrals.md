@@ -47,22 +47,22 @@ In particular, in the plane, if $\mathbf{F} = (P, Q)$ and $\mathbf{r}(t) = (x(t)
 
 $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C P\dd{x} + Q\dd{y}$$
 
-is also commonly used. In addition, $\oint$ is sometimes used to denote the result of integrating along a closed curve, but this is a matter of notation and adds essentially no new content.
+is also commonly used. In addition, $\oint$ is sometimes used to denote the result of integrating along a closed curve, but this is a matter of notation and we will not use it.
 
 ## Fundamental Theorem for Line Integrals
 
 Our key theorem is, as foreshadowed above, that the line integral of a conservative field reduces to the difference of the function values at the endpoints.
 
 ::: Theorem 3 (Fundamental theorem for line integrals)
-If $f$ is $C^1$ and $C$, from $\mathbf{r}(a) = \mathbf{A}$ to $\mathbf{r}(b) = \mathbf{B}$, is a $C^1$ curve, then
+If $f$ is $C^1$ and $C$, from $\mathbf{r}(a) = \mathbf{p}$ to $\mathbf{r}(b) = \mathbf{q}$, is a $C^1$ curve, then
 
-$$\int_C \nabla f \cdot d\mathbf{r} = f(\mathbf{B}) - f(\mathbf{A})$$
+$$\int_C \nabla f \cdot d\mathbf{r} = f(\mathbf{q}) - f(\mathbf{p})$$
 
 In particular, the line integral of a conservative field depends only on its endpoints.
 :::
 
 ::: Proof
-By [§Functions of Several Variables and Partial Derivatives, ⁋Theorem 6](/en/math/calculus/partial_derivatives#thm6){: data-lid="vuire" }, we have $\frac{d}{\dd{t}} f(\mathbf{r}(t)) = \nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$. Therefore, applying [§The Fundamental Theorem of Calculus, ⁋Theorem 4](/en/math/calculus/fundamental_theorem_of_calculus#thm4){: data-lid="59ek9" }, we obtain
+By [§Multivariable Functions and Partial Derivatives, ⁋Theorem 6](/en/math/calculus/partial_derivatives#thm6){: data-lid="vuire" }, we have $\frac{d}{\dd{t}} f(\mathbf{r}(t)) = \nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$. Therefore, applying [§The Fundamental Theorem of Calculus, ⁋Theorem 4](/en/math/calculus/fundamental_theorem_of_calculus#thm4){: data-lid="59ek9" }, we obtain
 
 $$\int_C \nabla f \cdot d\mathbf{r} = \int_a^b \nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\dd{t} = \int_a^b \frac{d}{\dd{t}} f(\mathbf{r}(t))\dd{t} = f(\mathbf{r}(b)) - f(\mathbf{r}(a))$$
 :::
@@ -73,7 +73,7 @@ $$\int_C \nabla f \cdot d\mathbf{r} = \int_a^b \nabla f(\mathbf{r}(t)) \cdot \ma
 When $\mathbf{F}$ is continuous on a connected open region $D$, the following are equivalent.
 
 1. $\mathbf{F}$ is a conservative field on $D$.
-2. In $D$, for every closed curve $C$, $\oint_C \mathbf{F} \cdot d\mathbf{r} = 0$.
+2. In $D$, for every closed curve $C$, $\int_C \mathbf{F} \cdot d\mathbf{r} = 0$.
 3. $\int_C \mathbf{F}\cdot d\mathbf{r}$ depends only on the endpoints of $C$ and is independent of the path.
 :::
 
@@ -112,7 +112,7 @@ $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_0^1 2t\dd{t} = 1$$
 
 :::
 
-Meanwhile, in [§Vector Fields, ⁋Proposition 6](/en/math/calculus/vector_fields#prop6){: data-lid="7o9p2" } we saw that a conservative field has the necessary condition of being irrotational. [Theorem 4](#thm4){: data-lid="oq6bx" } reveals why this is not a sufficient condition in the language of path independence. Since being a conservative field is equivalent to the integral over every closed curve being $0$, if there is even one example where the integral over a closed curve is not $0$ despite the field being irrotational, it is not a conservative field. Such examples actually arise when the domain has a hole, and the very next example is precisely that.
+Meanwhile, in [§Vector Fields, ⁋Proposition 7](/en/math/calculus/vector_fields#prop7){: data-lid="7o9p2" } we saw that a conservative field has the necessary condition of being irrotational. [Theorem 4](#thm4){: data-lid="oq6bx" } reveals why this is not a sufficient condition in the language of path independence. Since being a conservative field is equivalent to the integral over every closed curve being $0$, if there is even one example where the integral over a closed curve is not $0$ despite the field being irrotational, it is not a conservative field. Such examples actually arise when the domain has a hole, and the very next example is precisely that.
 
 ::: Example 6
 Consider the vector field defined on the plane with the origin removed, $\mathbb{R}^2 \setminus \{0\}$,
@@ -125,7 +125,7 @@ $$\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} = \frac{y^2 - x^
 
 so this vector field is irrotational. However, traversing the unit circle $\mathbf{r}(t) = (\cos t, \sin t)$ once, we have $\mathbf{F}(\mathbf{r}(t)) = (-\sin t, \cos t) = \mathbf{r}'(t)$, so
 
-$$\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\dd{t} = 2\pi \neq 0$$
+$$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\dd{t} = 2\pi \neq 0$$
 
 By [Theorem 4](#thm4){: data-lid="hqwyz" }, $\mathbf{F}$ is not a conservative field on this region. The reason is that although this vector field can locally be expressed as the gradient of the polar angle $\theta = \arctan(y/x)$, the polar angle increases by $2\pi$ upon encircling the origin and thus cannot be defined as a single-valued function.
 :::

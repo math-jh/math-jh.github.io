@@ -1,0 +1,56 @@
+# 정리 4 (평균값 정리) 의 증명 뒤. 양 끝점 (a, f(a)), (b, f(b)) 를 곡선을 따라 끌 수 있다. 할선과 기울기가 같은 접선을 (a, b) 안의 모든 c 에서 그린다:
+# 구간을 40 칸으로 나눠 f' - m 의 부호가 바뀌는 칸마다 근을 찾는다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-0.55, 4.6]
+  y: [-0.75, 3.45]
+  aspect: 1
+params:
+  a: { drag: x-axis, range: [0, 1.6], step: 0.01, value: 0, y: f(a), knob: dot }
+  b: { drag: x-axis, range: [2.4, 4], step: 0.01, value: 4, y: f(b), knob: dot }
+let:
+  f: 0.5 + 0.4 * x + 0.08 * (-x^3 + 2 * x^2 + 8 * x)
+  m: (f(b) - f(a)) / (b - a)
+  h: D(f, 1)(x) - m
+  u(k): a + k * (b - a) / 40
+  hit(k): sign(h(u(k))) != sign(h(u(k + 1)))
+  c(k): root(h, u(k), u(k + 1))
+  w: 0.8 / sqrt(1 + m^2)
+draw:
+  - graph: f
+    style: ink
+  - segment: [[a, f(a)], [b, f(b)]]
+    style: accent2
+    label: '\frac{f(b)-f(a)}{b-a}'
+  - segment: [[c(k) - w, 'f(c(k)) - w * m'], [c(k) + w, 'f(c(k)) + w * m']]
+    for: [k, 0, 39]
+    if: hit(k)
+    style: accent
+    label: "f'(c)"
+  - segment: [[c(k), 0], [c(k), f(c(k))]]
+    for: [k, 0, 39]
+    if: hit(k)
+    style: muted
+    stroke: dotted
+  - point: [c(k), f(c(k))]
+    for: [k, 0, 39]
+    if: hit(k)
+    style: accent
+  - text: 'c'
+    at: [c(k), 0]
+    for: [k, 0, 39]
+    if: hit(k)
+    pos: below
+  - segment: [[a, 0], [a, f(a)]]
+    style: muted
+    stroke: dotted
+  - segment: [[b, 0], [b, f(b)]]
+    style: muted
+    stroke: dotted
+  - text: 'a'
+    at: [a, 0]
+    pos: below
+  - text: 'b'
+    at: [b, 0]
+    pos: below
