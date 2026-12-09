@@ -1,0 +1,42 @@
+<script>
+/* Scroll-wound hero video (header.scroll_wind), placed right after its <video>.
+   The video loops on its own; scrolling while it is in view pauses it and
+   winds it forward (down) or back (up) by WIND seconds per hero height, then
+   playback resumes. The file is a ping-pong loop, so winding past either end
+   wraps around seamlessly. Short-GOP encoding keeps the seeks light. */
+(function () {
+  var v = document.currentScript.previousElementSibling;
+  if (!v || v.tagName !== "VIDEO") return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay");
+    v.pause();
+    return;
+  }
+  var WIND = 12;
+  var lastY = window.scrollY, target = null, idle = null;
+
+  function seek() {
+    if (target === null || v.seeking) return;
+    v.currentTime = target;
+    target = null;
+  }
+  function resume() {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  v.addEventListener("seeked", seek);
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, dy = y - lastY;
+    lastY = y;
+    var d = v.duration, r = v.getBoundingClientRect();
+    if (!d || !dy || r.bottom <= 0 || r.top >= window.innerHeight) return;
+    if (!v.paused) v.pause();
+    var base = target !== null ? target : v.currentTime;
+    target = ((base + dy / r.height * WIND) % d + d) % d;
+    seek();
+    clearTimeout(idle);
+    idle = setTimeout(resume, 250);
+  }, { passive: true });
+})();
+</script>

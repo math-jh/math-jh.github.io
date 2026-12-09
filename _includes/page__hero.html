@@ -24,10 +24,15 @@
 
 {% assign image_description = image_description | markdownify | strip_html | strip_newlines | escape_once %}
 
-<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
+<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}{% if page.header.loop_video and page.header.overlay_image %} page__hero--video{% endif %}"
   style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if page.header.overlay_image %}background-image: {% if overlay_filter %}{{ overlay_filter }}, {% endif %}url('{{ overlay_img_path }}');{% endif %}"
 >
   {% if page.header.overlay_color or page.header.overlay_image %}
+    {% if page.header.loop_video and page.header.overlay_image %}
+      {% comment %} overlay_image stays as the inline background: it shows before the video starts and under prefers-reduced-motion {% endcomment %}
+      <video class="page__hero-bgvideo" src="{{ page.header.loop_video | relative_url }}" poster="{{ overlay_img_path }}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      {% if overlay_filter %}<div class="page__hero-shade" style="background-image: {{ overlay_filter }};"></div>{% endif %}
+    {% endif %}
     <div class="wrapper">
       {% assign hero_cat = page.categories[0] %}
       {% if page.eyebrow %}
@@ -58,6 +63,9 @@
         {% endfor %}
       {% endif %}
     </div>
+  {% elsif page.header.loop_video %}
+    <video src="{{ page.header.loop_video | relative_url }}" poster="{{ page.header.image | relative_url }}" class="page__hero-image" autoplay muted loop playsinline preload="auto" aria-label="{{ image_description }}"></video>
+    {% if page.header.scroll_wind %}{% include hero-scroll-wind.html %}{% endif %}
   {% else %}
     <img src="{{ page.header.image | relative_url }}" alt="{{ image_description }}" class="page__hero-image">
   {% endif %}
