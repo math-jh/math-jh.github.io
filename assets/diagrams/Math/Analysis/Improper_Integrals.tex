@@ -1,0 +1,54 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 합과 적분을 비교하는 왼쪽·오른쪽 끝점 직사각형 (Improper_Integrals-1.svg)
+\begin{tikzpicture}[x=0.6cm, y=0.9cm, declare function={f(\t)=2.2/\t;}]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  upper/.style={draw=accent1, fill=accent1, fill opacity=0.2, line width=0.6pt},
+  lower/.style={draw=accent2, fill=accent2, fill opacity=0.3, line width=0.6pt},
+  panel/.pic={
+    \draw[axes] (0.4,0) -- (6.7,0);
+    \draw[axes] (0.6,-0.2) -- (0.6,2.6);
+    \draw[graph] plot[domain=0.95:6.3, samples=60, variable=\t] (\t, {f(\t)});
+    \node[below] at (1,0) {$1$};
+    \node[below] at (2,0) {$2$};
+    \node[below] at (6,0) {$N$};
+  },
+}
+\foreach \n in {1,...,5} { \draw[upper] (\n,0) rectangle (\n+1,{f(\n)}); }
+\pic at (0,0) {panel};
+\node[above] at (3.6,2.6) {$\int_1^N f \leq \sum_{n=1}^{N-1} f(n)$};
+\begin{scope}[xshift=5.4cm]
+  \foreach \n in {1,...,5} { \draw[lower] (\n,0) rectangle (\n+1,{f(\n+1)}); }
+  \pic at (0,0) {panel};
+  \node[above] at (3.6,2.6) {$\sum_{n=2}^{N} f(n) \leq \int_1^N f$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG 높이 1을 유지하며 좁아지는 삼각형 g_n (Improper_Integrals-2.svg)
+\begin{tikzpicture}[x=1cm, y=1.8cm]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  spike/.style={draw=accent1, fill=accent1, fill opacity=0.25, line width=0.6pt, line join=round},
+}
+\draw[black!50, dashed, line width=0.4pt] (0,1) -- (8.5,1);
+\foreach \n in {2,...,8} {
+  \pgfmathsetmacro{\w}{1/(\n*\n)}
+  \draw[spike] ({\n-\w},0) -- (\n,1) -- ({\n+\w},0) -- cycle;
+  \node[below] at (\n,0) {$\n$};
+}
+\draw[axes] (-0.2,0) -- (9,0);
+\draw[axes] (0,-0.15) -- (0,1.35);
+\node[left] at (0,1) {$1$};
+\node at (8.75,0.45) {$\cdots$};
+\end{tikzpicture}
+
+\end{document}

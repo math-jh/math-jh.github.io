@@ -1,0 +1,41 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 다섯 marked point를 갖는 nodal curve와 그 dual graph: vertex는 component(안의 수는 genus), edge는 node, half-edge는 marked point이며, special point가 둘뿐인 genus 0 component는 unstable이다 (Stable_Maps_Moduli-1.svg)
+\begin{tikzpicture}[mp/.style={circle, fill, inner sep=1.5pt}, vx/.style={circle, draw, thick, minimum size=0.5cm, inner sep=0pt}]
+	\begin{scope}
+		\draw[thick] (0,0) -- (4,0);
+		\draw[thick] (0.4,-1.0) -- (1.2,1.1);
+		\draw[thick] (2.0,1.1) -- (2.8,-1.0);
+		\draw[accent1, thick] (3.1,-1.0) -- (3.7,1.0);
+		\foreach \p in {(0.781,0),(2.419,0),(3.4,0)} \fill \p circle (1.6pt);
+		\node[mp, label=left:{$p_1$}] at (1.08,0.785) {};
+		\node[mp, label=below:{$p_2$}] at (1.6,0) {};
+		\node[mp, label=left:{$p_3$}] at (2.12,0.785) {};
+		\node[mp, label=left:{$p_4$}] at (2.68,-0.685) {};
+		\node[mp, accent1, label={[accent1]right:{$p_5$}}] at (3.61,0.7) {};
+		\node[black!50] at (1.05,-0.75) {$g=1$};
+	\end{scope}
+	\begin{scope}[xshift=6.0cm]
+		\node[vx] (v1) at (0,0) {$1$};
+		\node[vx] (v2) at (1.3,0) {$0$};
+		\node[vx] (v4) at (2.5,0.75) {$0$};
+		\node[vx, accent1] (v3) at (2.5,-0.75) {$0$};
+		\draw[thick] (v1) -- (v2);
+		\draw[thick] (v2) -- (v4);
+		\draw[thick, accent1] (v2) -- (v3);
+		\draw (v1) -- (-0.55,0.75) node[above] {$p_1$};
+		\draw (v2) -- (1.3,-0.95) node[below] {$p_2$};
+		\draw (v4) -- (3.3,1.3) node[right] {$p_3$};
+		\draw (v4) -- (3.4,0.45) node[right] {$p_4$};
+		\draw[accent1] (v3) -- (3.4,-1.1) node[right] {$p_5$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

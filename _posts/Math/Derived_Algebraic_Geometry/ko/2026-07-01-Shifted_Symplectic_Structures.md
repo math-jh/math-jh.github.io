@@ -64,6 +64,8 @@ $$\mathcal{A}^{p,\mathrm{cl}}(X,n)\rightarrow\mathcal{A}^p(X,n)$$
 
 이 정의의 핵심은 관계식 $d_{\dR}\omega_0=\dd{\omega_1}$이 읽히는 방식에 있다. 그것은 밑에 깔린 형식의 de Rham differential $d_{\dR}\omega_0$이 $0$과 *같다*는 성질이 아니라, $d_{\dR}\omega_0$을 $0$으로 축약하는 명시적 nullhomotopy $\omega_1$이 주어졌다는 *자료*이다. 나아가 $\omega_2,\omega_3,\ldots$은 이 nullhomotopy가 더 높은 weight에서도 정합적임을 보장하는 higher homotopy들이다. 따라서 closed $p$-형식은 밑에 깔린 형식 하나가 아니라, 그 형식을 닫는 무한한 정합 자료 전체를 나른다.
 
+{% diagram Math/Derived_Algebraic_Geometry/Shifted_Symplectic_Structures-1.svg width="31.87em" alt="closed p-form ω=(ω_0,ω_1,ω_2,…)의 계단: ω_i는 weight p+i, degree n−i에 있고, dω_0=0과 d_dR ω_i = dω_{i+1}이 지그재그로 맞물린다" %}
+
 ::: 참고 3
 망각 morphism $\mathcal{A}^{p,\mathrm{cl}}(X,n)\rightarrow\mathcal{A}^p(X,n)$은 일반적으로 동치가 아니며, 단사조차 아니다. 그 homotopy fiber가 "주어진 형식 $\omega_0$을 닫는 방법들의 공간"이고, 이 공간은 비어 있을 수도, 여러 connected component를 가질 수도 있다. 이것이 고전적 상황과 결정적으로 갈라지는 지점이다. Smooth 고전적 variety 위에서는 $L_X=\Omega_X$이 degree $0$에 집중되어 higher homotopy가 소멸하므로, $\omega_0$을 닫는 방법의 공간은 $d_{\dR}\omega_0=0$일 때 (본질적으로 유일하게) 존재하고 그렇지 않으면 비어 있다. 곧 이 경우에 한하여 닫힘은 다시 성질로 환원되어 고전적 개념과 일치한다. 그러나 stack이나 유도 두께가 있으면 닫힘은 참으로 자료가 되며, 서로 다른 닫힘을 준 두 형식은 밑에 깔린 형식이 같더라도 closed 형식으로서는 다르다. 이 때문에 우리는 처음부터 형식이 아니라 형식의 *공간*을 다루고, symplectic 구조를 하나의 점이 아니라 자료를 갖춘 대상으로 취급한다.
 :::
@@ -185,7 +187,7 @@ $$T_W\rightarrow \pi_1^\ast T_{L_1}\oplus\pi_2^\ast T_{L_2}\rightarrow T_X\vert_
 
 [정리 11](#thm11){: data-lid="hzk1o" }은 [정리 8](#thm8){: data-lid="yhp58" }을 특수한 경우로 포함한다. $U$이 매끄러우면 cotangent bundle $T^\ast U$은 $0$-shifted symplectic이고, 영절단 $0:U\rightarrow T^\ast U$과 임의의 closed $1$-형식의 graph는 모두 Lagrangian morphism이다. 특히 $\dd{f}$은 exact하므로 closed이고, 그 graph $\Gamma_{\dd{f}}$은 Lagrangian이다. 두 Lagrangian $0$과 $\Gamma_{\dd{f}}$의 유도 교차가 바로 $\Crit(f)$이므로, [정리 11](#thm11){: data-lid="piwmt" }이 $n=0$에서 $\Crit(f)$을 $(-1)$-shifted symplectic으로 만든다.
 
-{% diagram Math/Derived_Algebraic_Geometry/Shifted_Symplectic_Structures-1.svg width="9.20em" alt="Crit(f)를 두 Lagrangian의 유도 교차로 본 pullback 사각형" %}
+{% diagram Math/Derived_Algebraic_Geometry/Shifted_Symplectic_Structures-2.svg width="9.20em" alt="Crit(f)를 두 Lagrangian의 유도 교차로 본 pullback 사각형" %}
 
 두 번째 보편적 조작은 mapping stack이다. 물리학의 AKSZ 구성을 derived 기하로 옮긴 PTVV의 정리는, source가 적당한 "적분" 자료를 가지면 target의 shifted symplectic 구조가 mapping stack으로 옮겨지되 source의 차원만큼 shift가 내려감을 말한다.
 

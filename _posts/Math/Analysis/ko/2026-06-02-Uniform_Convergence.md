@@ -37,6 +37,8 @@ $$f_n \rightarrow f \text{ 균등수렴} \iff \lVert f_n - f\rVert_\infty \right
 $[0, \infty)$ 위에서 $f_n(x) = nx e^{-nx}$는 점별로 $0$에 수렴한다. $x = 0$에서는 모든 항이 $0$이고, $x > 0$에서는 $nx e^{-nx} \rightarrow 0$이다. 그러나 $f_n'(x) = n(1 - nx)e^{-nx}$이므로 $f_n$은 $x = 1/n$에서 최댓값 $f_n(1/n) = 1/e$를 가져 $\lVert f_n\rVert_\infty = 1/e$이고, 균등수렴하지 않는다. 최댓값의 위치 $1/n$이 $0$으로 움직이면서 높이는 줄어들지 않는 것이다.
 
 반면 $a > 0$이면 $[a, \infty)$ 위에서는 균등수렴한다. $f_n$은 $x \geq 1/n$에서 감소하므로 $n \geq 1/a$이면 $\lVert f_n\rVert_{\infty} = f_n(a) = na e^{-na}$이고, 이것이 $0$으로 가기 때문이다.
+
+{% interactive Math/Analysis/Uniform_Convergence-1 width="26em" alt="f_n(x) = nxe^{-nx}와 ε 띠, 왼쪽 끝 a" %}
 :::
 
 ## 균등 Cauchy 조건
@@ -169,6 +171,8 @@ $$\lvert \phi(t) - g(x)\rvert \leq \lvert\phi(t) - \phi_N(t)\rvert + \lvert\phi_
 (1) 도함수열의 균등수렴이 빠진 경우. $\mathbb{R}$ 위에서 $f_n(x) = \sin(nx)/\sqrt{n}$은 $\lVert f_n\rVert_\infty = 1/\sqrt{n} \rightarrow 0$이므로 $0$으로 균등수렴한다. 그러나 $f_n'(0) = \sqrt{n} \rightarrow \infty$이어서 $\lim f_n'(0) \neq 0 = (\lim f_n)'(0)$이다. $f_n$의 균등수렴만으로는 도함수열이 수렴하지도 않는다.
 
 (2) 균등수렴하는 $f_n$의 극한이 미분가능하지 않을 수도 있다. $f_n(x) = \sqrt{x^2 + 1/n^2}$는 매끄럽고 $0 \leq f_n(x) - \lvert x\rvert = (1/n^2)/(f_n(x) + \lvert x\rvert) \leq 1/n$이므로 $\lvert x\rvert$로 균등수렴하는데, $\lvert x\rvert$는 $0$에서 미분불가능하다. 이 경우 $f_n'(x) = x/\sqrt{x^2 + 1/n^2}$는 $x = 0$ 근처에서 균등수렴하지 않는다.
+
+{% diagram Math/Analysis/Uniform_Convergence-2.svg width="29.72em" alt="f_n(x) = √(x^2 + 1/n^2)의 균등수렴과 도함수 f_n′의 sgn x로의 수렴 (n = 1, 5)" %}
 
 (3) 한 점에서의 수렴이 빠진 경우. 상수함수 $f_n \equiv n$은 $f_n' \equiv 0$이 균등수렴하지만 $(f_n)$ 자체는 어느 점에서도 수렴하지 않는다.
 :::

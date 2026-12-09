@@ -1,0 +1,34 @@
+# 정리 7 증명 안, 구성 문단 다음. 교대조화급수 (P_k = 1/(2k-1), Q_k = 1/(2k)) 를 증명의 규칙대로 재배열한다:
+# P 단계는 합이 처음 s 를 넘을 때까지 P 를 더하고, Q 단계는 처음 s 아래로 내려갈 때까지 Q 를 뺀다 (첫 단계는 P).
+# 상태 x = 단계 × 10^6 + (쓴 P 의 수) × 1000 + (쓴 Q 의 수) 를 iterate 로 n 번 진행해 부분합 T_n 을 얻는다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [0, 54]
+  y: [-1.7, 3]
+  aspect: 4
+params:
+  s: { slider: [-1.5, 2.2], step: 0.01, value: 1.2 }
+let:
+  ph(x): floor(x / 1000000)
+  pp(x): floor(mod(x, 1000000) / 1000)
+  qq(x): mod(x, 1000)
+  H(a, b): sum(i, 1, a, 1 / (2 * i - 1)) - sum(j, 1, b, 1 / (2 * j))
+  F(x): if(ph(x) == 0, x + 1000 + 1000000 * (H(pp(x) + 1, qq(x)) > s), x + 1 - 1000000 * (H(pp(x), qq(x) + 1) < s))
+  X(k): iterate(F, k, 0)
+  T(k): H(pp(X(k)), qq(X(k)))
+draw:
+  - line: [[0, s], [1, s]]
+    style: accent
+    stroke: dashed
+  - path: [k, T(k)]
+    over: [k, 0, 50]
+    style: muted
+  - point: [k, T(k)]
+    for: [k, 1, 50]
+    size: 2.5
+    style: accent2
+  - text: 's'
+    at: [54, s]
+    pos: left
+readout: 'T_{50} = \val[4]{T(50)}'

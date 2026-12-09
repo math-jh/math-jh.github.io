@@ -1,0 +1,69 @@
+# 예시 7 상자 끝. 높이 h 를 바꾸면 운동량 사상 μ = h 의 fiber μ^{-1}(h) (위도원) 가 구면 위에서 움직인다.
+# 구는 조금 위에서 내려다본 정사영(시선 경사 0.35 rad): 점 (r cos θ, r sin θ, h) → (r cos θ, h cos ε + r sin θ sin ε).
+# 위도원의 보이는 쪽은 실선, 가려진 쪽은 점선. h = ±1 에서 fiber 는 고정점(극) 하나로 줄어든다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-1.4, 3.3]
+  y: [-1.35, 1.35]
+  aspect: 1
+  axes: none
+params:
+  h: { slider: [-1, 1], step: 0.01, value: 0.45 }
+let:
+  ce: cos(0.35)
+  se: sin(0.35)
+  r: 'sqrt(max(0, 1 - h^2))'
+  a0: 'asin(max(-1, min(1, h * se / ce / max(r, 0.0001))))'
+draw:
+  - circle: [0, 0]
+    r: 1
+    style: ink
+  - segment: [[0, 'ce'], [0, 1.3]]
+    style: muted
+  - segment: [[0, '-ce'], [0, -1.3]]
+    style: muted
+  - curve: ['r * cos(t)', 'h * ce + r * sin(t) * se']
+    over: [t, 'a0', 'pi - a0']
+    style: accent
+    stroke: dashed
+  - curve: ['r * cos(t)', 'h * ce + r * sin(t) * se']
+    over: [t, 'pi - a0', '2 * pi + a0']
+    style: accent
+  - arrow: [[0, 'h * ce - r * se'], ['0.55 * r', 'h * ce - r * se']]
+    style: accent2
+    if: 'r > 0.25'
+  - text: '\partial_\theta'
+    at: ['0.55 * r', 'h * ce - r * se']
+    pos: below right
+    style: accent2
+    if: 'r > 0.25'
+  - point: [0, 'ce']
+    style: ink
+    size: 3.4
+  - point: [0, '-ce']
+    style: hole
+    size: 3.4
+  - point: [0, 'h * ce']
+    style: accent
+    if: 'abs(h) > 0.995'
+  - arrow: [[1.25, 0], [2.05, 0]]
+    style: muted
+  - text: '\mu'
+    at: [1.65, 0]
+    pos: above
+  - segment: [[2.5, -1], [2.5, 1]]
+    style: ink
+  - point: [2.5, 'h']
+    style: accent
+  - text: '1'
+    at: [2.5, 1]
+    pos: right
+  - text: '-1'
+    at: [2.5, -1]
+    pos: right
+  - text: 'h'
+    at: [2.5, 'h']
+    pos: left
+    style: accent
+readout: '\mu^{-1}(h) \subseteq S^2, \quad \mu(S^2) = [-1, 1]'

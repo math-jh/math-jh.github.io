@@ -46,6 +46,8 @@ $$\length(\gamma)^2 = \left(\int_a^b \lVert \dot{\gamma}(t)\rVert_g \dd{t}\right
 를 얻는다. Cauchy-Schwarz 부등식의 등호 조건은 $f$와 $h$가 일차종속, 즉 $f$가 상수배 $h$인 것이므로, 여기서는 $\lVert \dot{\gamma}(t)\rVert_g$가 상수인 것과 동치이다.
 :::
 
+{% interactive Math/Riemannian_Geometry/Geodesics-1 width="24em" alt="반원을 t+c sin(πt)/π로 다시 매개화하면 점들의 간격과 속력이 c에 따라 바뀌지만 길이는 π로 그대로이고, 2(b−a)E는 c=0, 곧 속력이 일정할 때만 길이의 제곱과 같다" %}
+
 따라서 일정한 속력을 갖는 곡선들만 비교한다면 에너지를 최소화하는 것과 길이를 최소화하는 것이 일치한다. 임의의 곡선은 (속력이 $0$인 점이 없을 때) arc length로 reparametrize해 일정한 속력을 갖도록 만들 수 있으므로, 길이의 최소화 문제를 에너지의 최소화 문제로 옮겨 다루어도 일반성을 잃지 않는다. 이것이 우리가 다루기 쉬운 에너지를 통해 측지선을 정의하는 근거이다.
 
 ## 에너지의 제1변분
@@ -55,6 +57,8 @@ $$\length(\gamma)^2 = \left(\int_a^b \lVert \dot{\gamma}(t)\rVert_g \dd{t}\right
 $$V(t) := \left.\frac{\partial \Gamma}{\partial s}\right\vert_{s = 0}(t) \in T_{\gamma(t)} M$$
 
 을 그 변분의 *변분장<sub>variation field</sub>*이라 부른다. 끝점을 고정하는 변분, 즉 모든 $s$에 대해 $\Gamma(s, a) = \gamma(a)$와 $\Gamma(s, b) = \gamma(b)$를 만족하는 변분을 *고정변분<sub>proper variation</sub>*이라 부르며, 이 경우 $V(a) = V(b) = 0$이다.
+
+{% diagram Math/Riemannian_Geometry/Geodesics-2.svg width="20.38em" alt="끝점 γ(a), γ(b)를 고정한 변분 곡선족 γ_s(t)=Γ(s,t)와, γ 위의 속도벡터 γ̇(t) 및 양 끝에서 소멸하는 변분장 V(t)" %}
 
 이제 곡선을 따른 미분을 명시하기 위해, $\Gamma$를 따라 정의된 vector field $\partial_t \Gamma$와 $\partial_s \Gamma$를 생각한다. Levi-Civita connection $\nabla$는 곡선을 따른 covariant derivative $D_t, D_s$를 유도하며, $\Gamma$의 좌표성분에 대한 직접적인 계산으로부터 다음의 *대칭 보조정리*
 

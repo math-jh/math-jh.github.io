@@ -1,0 +1,36 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Bl_p P^2의 fan Σ'(σ_12를 새 ray v_3=e_1+e_2로 star subdivision)과, 대응하는 polytope인 꼭짓점을 잘라낸 사다리꼴: 새 변이 exceptional divisor E이다 (Toric_Intersection_Theory-1.svg)
+\begin{tikzpicture}[ev/.style={thick, ->}]
+	\begin{scope}
+		\foreach \i in {-2,...,2} \foreach \j in {-2,...,2} \fill[black!50] (\i,\j) circle (1.2pt);
+		\draw[ev] (0,0) -- (1,0) node[right] {$v_1$};
+		\draw[ev] (0,0) -- (0,1) node[above] {$v_2$};
+		\draw[ev] (0,0) -- (-1,-1) node[below left] {$v_0$};
+		\draw[ev, accent1] (0,0) -- (1,1) node[above right] {$v_3$};
+		\draw[black!50] (1,0) -- (2.2,0);
+		\draw[black!50] (0,1) -- (0,2.2);
+		\draw[black!50] (-1,-1) -- (-2.2,-2.2);
+		\draw[accent1] (1,1) -- (2.2,2.2);
+		\node at (0,-2.75) {$\Sigma'$};
+	\end{scope}
+	\begin{scope}[xshift=4.0cm, yshift=-1.6cm]
+		\foreach \i in {0,...,3} \foreach \j in {0,...,3} \fill[black!50] (\i,\j) circle (1.2pt);
+		\fill[black!50, opacity=0.14] (1,0) -- (3,0) -- (0,3) -- (0,1) -- cycle;
+		\draw[thick] (1,0) -- (3,0) -- (0,3) -- (0,1);
+		\draw[accent1, very thick] (0,1) -- (1,0);
+		\node[below] at (2,0) {$D_2$};
+		\node[left] at (0,2) {$D_1$};
+		\node[above right] at (1.5,1.5) {$D_0$};
+		\node[accent1, below left] at (0.5,0.5) {$E$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

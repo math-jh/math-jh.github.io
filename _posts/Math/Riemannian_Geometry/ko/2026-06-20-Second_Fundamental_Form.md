@@ -62,7 +62,11 @@ $$\mathrm{II}(X, Y) := (\bar{\nabla}_X Y)^\perp = \bar{\nabla}_X Y - \nabla_X Y$
 로 정의된다. 이는 $M$ 위의 normal bundle $NM$의 section에 값을 갖는다.
 :::
 
-기호 $\mathrm{II}$는 고전적인 곡면론에서 *제1기본형식*이라 부르는 restriction metric $g$에 이어 등장하는 두 번째 자료라는 데서 비롯한 표기이다. Gauss 공식은 이제 $\bar{\nabla}_X Y = \nabla_X Y + \mathrm{II}(X, Y)$로 다시 적힌다. 정의에서 $\mathrm{II}(X, Y)$는 $M$ 위에서 *법선 방향*만을 측정하므로, $M$이 $\bar{M}$ 안에서 얼마나 휘어 있는지를 나타내는 외재적 양이다. 다음 명제는 이 자료가 실제로는 $X, Y$에 대해 점별로 결정되는 대칭 텐서임을 보인다.
+기호 $\mathrm{II}$는 고전적인 곡면론에서 *제1기본형식*이라 부르는 restriction metric $g$에 이어 등장하는 두 번째 자료라는 데서 비롯한 표기이다. Gauss 공식은 이제 $\bar{\nabla}_X Y = \nabla_X Y + \mathrm{II}(X, Y)$로 다시 적힌다.
+
+{% diagram Math/Riemannian_Geometry/Second_Fundamental_Form-1.svg width="17.97em" alt="곡면 M 위의 곡선 γ와 X=γ̇에 대한 Gauss 공식: 주변 미분 ∇̄_X Y가 T_pM 안의 접성분 ∇_X Y와 N_pM 방향의 법성분 II(X,Y)로 직교분해된다" %}
+
+정의에서 $\mathrm{II}(X, Y)$는 $M$ 위에서 *법선 방향*만을 측정하므로, $M$이 $\bar{M}$ 안에서 얼마나 휘어 있는지를 나타내는 외재적 양이다. 다음 명제는 이 자료가 실제로는 $X, Y$에 대해 점별로 결정되는 대칭 텐서임을 보인다.
 
 ::: 명제 3
 [정의 2](#def2){: data-lid="kvrl7" }의 제2기본형식 $\mathrm{II}$는 다음 성질을 갖는다.

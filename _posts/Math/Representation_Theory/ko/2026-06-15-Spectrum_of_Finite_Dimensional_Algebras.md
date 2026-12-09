@@ -290,6 +290,8 @@ $$M_\sigma=\begin{pmatrix}0&0\\1&0\end{pmatrix}$$
 $$A\cong k\times k$$
 
 이고 character는 $\sigma\mapsto \sqrt{c}$와 $\sigma\mapsto -\sqrt{c}$ 둘이다. 이 경우 $A$는 reduced이고 $M_\sigma$는 고유값 $\pm\sqrt{c}$로 대각화된다.
+
+{% interactive Math/Representation_Theory/Spectrum_of_Finite_Dimensional_Algebras-1 width="24em" alt="c가 0으로 갈 때 합쳐지는 두 character와 두 고유직선" %}
 :::
 
 마지막으로 첫 두 글에서 다룬 유한군의 표현론과의 다리를 놓는 예시를 본다.

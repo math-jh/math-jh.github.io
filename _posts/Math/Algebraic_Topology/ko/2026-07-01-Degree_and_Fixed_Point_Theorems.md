@@ -136,6 +136,8 @@ $n\geq 0$에 대하여, 임의의 연속함수 $f:D^{n+1}\rightarrow D^{n+1}$은
 ::: 증명
 $f$가 fixed point를 갖지 않는다고 가정하자. 그럼 모든 $x\in D^{n+1}$에 대하여 $f(x)\neq x$이므로, $f(x)$에서 시작하여 $x$를 지나는 반직선을 그을 수 있다. 이 반직선이 boundary $S^n$과 만나는 점을 $r(x)$라 정의하자. 구체적으로 $r(x)=x+t(x)(x-f(x))$의 꼴이며, 여기에서 $t(x)\geq 0$은 $\lvert r(x)\rvert=1$이 되도록 정해지는 유일한 값이다. 이 $t(x)$는 이차방정식 $\lvert x+t(x-f(x))\rvert^2=1$의 음이 아닌 근으로 주어지며, $x-f(x)\neq 0$이므로 그 계수가 연속적으로 변하고 판별식이 양이어서 $t(x)$, 따라서 $r(x)$가 $x$에 대하여 연속이다.
 
+{% diagram Math/Algebraic_Topology/Degree_and_Fixed_Point_Theorems-1.svg width="14.99em" alt="f(x)에서 x를 지나는 ray가 boundary와 만나는 점 r(x)" %}
+
 이제 $x\in S^n$이면 $\lvert x\rvert=1$이므로 반직선이 boundary와 만나는 점은 $x$ 자신, 곧 $t(x)=0$이고 $r(x)=x$이다. 따라서 $r:D^{n+1}\rightarrow S^n$은 연속함수이면서 $S^n$ 위에서 항등사상이 되는 retraction이다. 이는 [보조정리 6](#lem6){: data-lid="t41iq" }에 모순이므로, $f$는 fixed point를 가져야 한다.
 :::
 
@@ -229,7 +231,11 @@ $$L(f)=(-1)^0\cdot 1=1\neq 0$$
 ::: 예시 12
 Degree와 Lefschetz 수의 상호작용을 구면 위에서 구체적으로 살펴본다.
 
-1. **degree의 실현.** $S^1$을 복소평면의 단위원 $\{z\in\mathbb{C}:\lvert z\rvert=1\}$으로 보면, 각 정수 $k$에 대하여 $f_k(z)=z^k$은 연속 자기사상이다. $H_1(S^1)\cong\mathbb{Z}$의 generator를 원을 한 바퀴 도는 loop로 볼 때 $f_k$은 이를 $k$바퀴 도는 loop로 보내므로 $\deg f_k=k$이다. 곧 $S^1$의 자기사상은 모든 정수 degree를 실현한다. 더 높은 차원에서도, $S^{n-1}$의 degree $k$ morphism을 $S^n$으로 매다는 suspension을 취하면 degree가 보존되어 ($\id$과 반사사상의 관계가 [명제 4](#prop4){: data-lid="o4f1f" }에서 한 차원씩 옮겨간 것과 같은 이유로) 모든 정수 degree의 $S^n$ 자기사상을 얻는다.
+1. **degree의 실현.** $S^1$을 복소평면의 단위원 $\{z\in\mathbb{C}:\lvert z\rvert=1\}$으로 보면, 각 정수 $k$에 대하여 $f_k(z)=z^k$은 연속 자기사상이다. $H_1(S^1)\cong\mathbb{Z}$의 generator를 원을 한 바퀴 도는 loop로 볼 때 $f_k$은 이를 $k$바퀴 도는 loop로 보내므로 $\deg f_k=k$이다. 곧 $S^1$의 자기사상은 모든 정수 degree를 실현한다.
+
+    {% interactive Math/Algebraic_Topology/Degree_and_Fixed_Point_Theorems-2 width="24em" alt="z가 원을 한 바퀴 돌 때 z^k가 도는 바퀴 수" %}
+
+    더 높은 차원에서도, $S^{n-1}$의 degree $k$ morphism을 $S^n$으로 매다는 suspension을 취하면 degree가 보존되어 ($\id$과 반사사상의 관계가 [명제 4](#prop4){: data-lid="o4f1f" }에서 한 차원씩 옮겨간 것과 같은 이유로) 모든 정수 degree의 $S^n$ 자기사상을 얻는다.
 
 2. **구면 위의 Lefschetz 수.** $n\geq 1$에 대하여 $f:S^n\rightarrow S^n$을 생각하자. [명제 1](#prop1){: data-lid="uy5hw" }에 의하여 $H_0(S^n;\mathbb{Q})\cong\mathbb{Q}$, $H_n(S^n;\mathbb{Q})\cong\mathbb{Q}$이고 그 밖의 homology는 $0$이다. $S^n$이 path-connected이므로 $f_\ast$는 $H_0$ 위에서 항등사상이어서 trace가 $1$이고, $H_n$ 위에서는 $\deg f$를 곱하는 morphism이어서 trace가 $\deg f$이다. 따라서
 

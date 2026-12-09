@@ -82,7 +82,11 @@ $$6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$$
 
 이다. $a^2 + 5b^2 = 2$와 $a^2 + 5b^2 = 3$은 정수해가 없으므로 노름이 $2$ 또는 $3$인 원소가 없다. 따라서 노름이 $4, 9, 6, 6$인 $2, 3, 1 \pm \sqrt{-5}$는 비단원으로 분해될 수 없어 모두 irreducible이다. 이 네 원소는 단원 $\pm 1$을 곱해서 서로 옮겨지지 않으므로 위의 두 분해는 다른 분해이고, unique factorization이 성립하지 않는다.
 
-[정리 3](#thm3){: data-lid="xwc1u" }의 증명이 여기서 실패하는 지점은 $1/4 + 1/4$이 있던 곳이다. 이 환에서 같은 방법으로 나눗셈을 하면 $(u - m)^2 + 5(v - n)^2$의 상한은 $1/4 + 5/4 = 3/2$이어서 $1$보다 작다는 결론을 얻지 못한다. 실제로 이 환은 Euclidean domain이 아니다.
+[정리 3](#thm3){: data-lid="xwc1u" }의 증명이 여기서 실패하는 지점은 $1/4 + 1/4$이 있던 곳이다. 이 환에서 같은 방법으로 나눗셈을 하면 $(u - m)^2 + 5(v - n)^2$의 상한은 $1/4 + 5/4 = 3/2$이어서 $1$보다 작다는 결론을 얻지 못한다.
+
+{% diagram Math/Number_Theory/Gaussian_Integers-1.svg width="23.37em" alt="두 lattice의 점을 중심으로 한 반지름 1인 원판" %}
+
+실제로 이 환은 Euclidean domain이 아니다.
 :::
 
 ## 가우스 소수의 분류
@@ -107,7 +111,11 @@ $p \equiv 1 \pmod{4}$라 하자. 이 경우 $-1$이 $\bmod\ p$의 제곱수이�
 이제 위 목록이 전부임을 보이자. $\pi'$가 임의의 Gaussian prime이면 어떤 유리소수 $p$를 나눈다. $p = 2$이면 $\pi' \mid -i(1 + i)^2$에서 $\pi' \mid 1 + i$이고, $1 + i$가 irreducible이므로 $\pi'$는 $1 + i$의 associate이다. $p \equiv 3 \pmod{4}$이면 $p = \pi'\gamma$에서 $p$가 irreducible이므로 $\gamma$가 단원이다. $p \equiv 1 \pmod{4}$이면 $\pi' \mid \pi\overline{\pi}$이므로 $\pi' \mid \pi$ 또는 $\pi' \mid \overline{\pi}$이고, 둘 다 irreducible이므로 $\pi'$는 $\pi$ 또는 $\overline{\pi}$의 associate이다.
 :::
 
-[정리 6](#thm6){: data-lid="68uwv" }은 $\mathbb{Z}[i]$에서의 소수 개념이 $\mathbb{Z}$에서와 어긋나는 지점을 정확히 알려준다. $2$는 소수가 아니고 단원 곱을 제외하고 $(1 + i)^2$이다. $5 = (2 + i)(2 - i)$, $13 = (3 + 2i)(3 - 2i)$처럼 $4k + 1$ 꼴의 소수는 서로 다른 두 Gaussian prime으로 쪼개진다. 반면 $3, 7, 11$ 같은 $4k + 3$ 꼴의 소수는 그대로 Gaussian prime으로 남는다. 노름이 소수인 원소는 항상 Gaussian prime이지만 역은 성립하지 않는다는 점도 보인다. $3$은 Gaussian prime이지만 노름이 $9$이다.
+[정리 6](#thm6){: data-lid="68uwv" }은 $\mathbb{Z}[i]$에서의 소수 개념이 $\mathbb{Z}$에서와 어긋나는 지점을 정확히 알려준다. $2$는 소수가 아니고 단원 곱을 제외하고 $(1 + i)^2$이다. $5 = (2 + i)(2 - i)$, $13 = (3 + 2i)(3 - 2i)$처럼 $4k + 1$ 꼴의 소수는 서로 다른 두 Gaussian prime으로 쪼개진다. 반면 $3, 7, 11$ 같은 $4k + 3$ 꼴의 소수는 그대로 Gaussian prime으로 남는다.
+
+{% diagram Math/Number_Theory/Gaussian_Integers-2.svg width="21.12em" alt="세 종류의 Gaussian prime과 원 x^2+y^2=N" %}
+
+노름이 소수인 원소는 항상 Gaussian prime이지만 역은 성립하지 않는다는 점도 보인다. $3$은 Gaussian prime이지만 노름이 $9$이다.
 
 가우스 정수의 소인수분해는 이 분류를 따라 노름을 길잡이로 삼아 계산한다.
 

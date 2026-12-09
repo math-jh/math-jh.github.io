@@ -103,7 +103,11 @@ $$B(x, r) = \{y \in X \mid d(x, y) < r\}$$
 을 중심 $x$, 반지름 $r$인 *열린공<sub>open ball</sub>*이라 한다.
 :::
 
-$\mathbb{R}$의 표준 거리에서 $B(x, r) = (x - r, x + r)$이고, $(\mathbb{R}^2, d_2)$에서는 원판, $d_\infty$에서는 변의 길이가 $2r$인 정사각형의 내부, $d_1$에서는 마름모의 내부이다. 같은 집합에 거리를 바꾸면 열린공의 모양이 달라진다. 이산거리에서는 $r \leq 1$이면 $B(x, r) = \{x\}$이고 $r > 1$이면 $B(x, r) = X$이다.
+$\mathbb{R}$의 표준 거리에서 $B(x, r) = (x - r, x + r)$이고, $(\mathbb{R}^2, d_2)$에서는 원판, $d_\infty$에서는 변의 길이가 $2r$인 정사각형의 내부, $d_1$에서는 마름모의 내부이다. 같은 집합에 거리를 바꾸면 열린공의 모양이 달라진다.
+
+{% diagram Math/Analysis/Metric_Spaces-1.svg width="14.56em" alt="d_1, d_2, d_∞에 대한 열린공 B(0, 1)" %}
+
+이산거리에서는 $r \leq 1$이면 $B(x, r) = \{x\}$이고 $r > 1$이면 $B(x, r) = X$이다.
 
 ::: 정의 6
 거리공간 $(X, d)$의 점열 $(x_n)$이 $x \in X$로 *수렴*한다는 것은 $d(x_n, x) \to 0$인 것이다. 곧 임의의 $\varepsilon > 0$에 대하여 $N$이 존재하여 $n \geq N$이면 $x_n \in B(x, \varepsilon)$이다.
@@ -293,6 +297,8 @@ Dense라는 것은 내부가 크다는 뜻이 아니다. $\mathbb{Q}$는 $\mathb
 ## Cantor 집합
 
 $C_0 = [0, 1]$에서 시작하여, $C_k$가 길이 $3^{-k}$인 $2^k$개의 서로소인 닫힌구간의 합집합일 때 각 구간 $[s, s + 3^{-k}]$에서 열린 가운데 삼분의 일 $(s + 3^{-k-1}, s + 2\cdot 3^{-k-1})$을 제거하여 $C_{k+1}$을 얻는다. 각 구간이 $[s, s + 3^{-k-1}]$과 $[s + 2\cdot 3^{-k-1}, s + 3^{-k}]$로 나뉘므로 $C_{k+1}$은 길이 $3^{-k-1}$인 $2^{k+1}$개의 서로소인 닫힌구간의 합집합이다. $C_0 \supseteq C_1 \supseteq C_2 \supseteq \cdots$이고, *Cantor 집합*은 $C = \bigcap_{k \geq 0} C_k$이다.
+
+{% diagram Math/Analysis/Metric_Spaces-2.svg width="27.54em" alt="Cantor 집합의 구성 C_0부터 C_3까지" %}
 
 ::: 명제 23
 $\mathbb{R}$의 Cantor 집합 $C$는 닫힌집합이고, 내부가 비어 있으며, 비가산집합이다.

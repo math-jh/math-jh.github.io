@@ -51,6 +51,8 @@ $$e^z=e^xe^{iy}=e^x(\cos y+i\sin y)$$
 
 [명제 2](#prop2){: data-lid="58ojm" }는 $e^z$가 $\mathbb{C}$ 전체에서는 단사가 아님을 말한다. 수평 띠 $\{a<\Img z\le a+2\pi\}$ 위로 제한하면 $e^z$는 $\mathbb{C}\setminus\{0\}$ 위로의 일대일대응이 되지만, 이 띠의 선택에는 $a$만큼의 자유가 있다. 이 자유가 아래 로그의 분지 선택에 그대로 대응한다. 실수축 위에서는 이런 현상이 없으므로, 실수에서 익숙한 지수법칙 중 역함수에 관련된 것은 모두 복소수에서 주의가 필요하다.
 
+{% diagram Math/Complex_Analysis/Elementary_Functions-1.svg width="26.14em" alt="지수함수가 수평 띠의 세로선을 동심원으로, 가로선을 원점에서 뻗는 ray로 보낸다" %}
+
 ## 삼각함수와 쌍곡함수
 
 $\cos z$는 우함수이고 $\sin z$는 기함수이므로 Euler 공식에 $-z$를 넣으면 $e^{-iz}=\cos z-i\sin z$이다. 이 식을 $e^{iz}=\cos z+i\sin z$와 더하고 빼면
@@ -164,7 +166,9 @@ $\Omega\subseteq\mathbb{C}\setminus\{0\}$이 어떤 원 $\{\lvert z\rvert=r\}$�
 $L$이 $\Omega$ 위의 분지라고 가정한다. $t\in[0,2\pi]$에 대하여 $e^{L(re^{it})}=re^{it}=e^{\ln r+it}$이므로 [명제 2](#prop2){: data-lid="qa09u" }에 의하여 $c(t)=L(re^{it})-\ln r-it\in 2\pi i\mathbb{Z}$이다. $c$는 연속이고 discrete set의 값을 가지므로, [\[해석학\] §연결성과 중간값 정리, ⁋정리 3](/ko/math/analysis/connectedness#thm3){: data-lid="cmq5j" }에 의하여 $c([0,2\pi])$가 연결집합이고 따라서 $c$는 상수 $2\pi ik$이다. 그런데 $re^{i0}=re^{2\pi i}$이므로 $L(re^{i0})=L(re^{2\pi i})$이어야 하지만, 위의 식에서 $L(re^{i0})=\ln r+2\pi ik$이고 $L(re^{2\pi i})=\ln r+2\pi i+2\pi ik$이다. 모순이다.
 :::
 
-[정리 9](#thm9){: data-lid="h00id" }는 원점 근방에서 $\log$를 연속적으로 정의하려는 시도가 모두 실패함을 말한다. 임의의 $z_0\ne 0$은 $0$을 포함하지 않는 작은 원판을 가지며, 그 원판은 원점에서 뻗는 어떤 ray과도 만나지 않도록 잡을 수 있어 분지가 존재한다. 그러나 $0$은 어떤 뚫린 원판 $\{0<\lvert z\rvert<\rho\}$ 위에서도 분지를 허락하지 않는다. 일반적으로 함수의 *분지점<sub>branch point</sub>*이란 어떤 뚫린 근방 위에서도 분지를 연속적으로 고를 수 없는 점을 가리키며, $\log$의 분지점은 $0$이다. 분지점은 임의의 다가함수가 가진 이 현상, 곧 점 주위를 한 바퀴 돌았을 때 값이 원래대로 돌아오지 않는 현상이 일어나는 점이다.
+{% interactive Math/Complex_Analysis/Elementary_Functions-2 width="28em" alt="단위원을 한 바퀴 도는 동안 연속으로 고른 편각은 2π까지 자라고 주치 편각은 음의 실수축에서 2π만큼 떨어진다" %}
+
+[정리 9](#thm9){: data-lid="h00id" }는 원점 근방에서 $\log$를 연속적으로 정의하려는 시도가 모두 실패함을 말한다. 임의의 $z_0\ne 0$은 $0$을 포함하지 않는 작은 원판을 가지며, 그 원판은 원점에서 뻗는 ray 중 하나와 만나지 않도록 잡을 수 있어 분지가 존재한다. 그러나 $0$은 어떤 뚫린 원판 $\{0<\lvert z\rvert<\rho\}$ 위에서도 분지를 허락하지 않는다. 일반적으로 함수의 *분지점<sub>branch point</sub>*이란 어떤 뚫린 근방 위에서도 분지를 연속적으로 고를 수 없는 점을 가리키며, $\log$의 분지점은 $0$이다. 분지점은 임의의 다가함수가 가진 이 현상, 곧 점 주위를 한 바퀴 돌았을 때 값이 원래대로 돌아오지 않는 현상이 일어나는 점이다.
 
 분지가 holomorphic이므로 분지에 holomorphic function을 합성하면 합성이 정의되는 영역에서 다시 holomorphic이다. 다만 정의역에 주의하여야 한다. 합성함수 $\operatorname{Log}(f(z))$는 $f(z)$가 분지절단과 만나는 점에서 불연속일 수 있다.
 
@@ -227,6 +231,8 @@ $\sqrt z=z^{1/2}$는 $z\ne 0$에서 서로 부호만 다른 두 값을 갖는다
 
 (ii) $s$가 있다고 하자. $q(t)=s(re^{it})/(\sqrt re^{it/2})$ ($t\in[0,2\pi]$)로 두면 $q(t)^2=re^{it}/(re^{it})=1$이므로 $q(t)\in\{1,-1\}$이고 $q$는 연속이므로 [\[해석학\] §연결성과 중간값 정리, ⁋정리 3](/ko/math/analysis/connectedness#thm3){: data-lid="mwh9b" }에 의하여 상수 $\varepsilon$이다. $t=0$에서 $s(r)=\varepsilon\sqrt r$인데 $t=2\pi$에서 $s(r)=\varepsilon\sqrt re^{i\pi}=-\varepsilon\sqrt r$이다. 모순이다. 뚫린 원판은 이런 원을 포함하므로 $0$이 분지점이다.
 :::
+
+{% diagram Math/Complex_Analysis/Elementary_Functions-3.svg width="26.18em" alt="주치 제곱근이 절단된 평면을 오른쪽 반평면으로 보내며 절단선의 위쪽과 아래쪽이 각각 양과 음의 허수축으로 간다" %}
 
 (i)의 불연속은 [정리 8](#thm8){: data-lid="l4jtv" }에서 $\operatorname{Log}$가 절단선을 가로지를 때 $2\pi i$만큼 튀는 것의 절반이 $\sqrt z$에서 부호 반전으로 나타난 것이다. 원점을 한 바퀴 돌면 $\log$의 값이 $2\pi i$ 바뀌므로 $\sqrt z$의 값은 $e^{\pi i}=-1$배가 되어 두 값이 서로 교환된다. 같은 이유로 $z^{p/q}$의 값은 원점을 $q$번 돌아야 원래대로 돌아오며, 지수가 유리수가 아니면 돌아오지 않는다.
 

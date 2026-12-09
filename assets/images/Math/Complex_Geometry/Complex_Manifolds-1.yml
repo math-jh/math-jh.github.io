@@ -1,0 +1,48 @@
+# 예시 7 (복소토러스) 상자 끝. 상반평면의 τ 를 끌면 lattice Λ = Z + Zτ 와 기본 평행사변형 0, 1, 1+τ, τ 가 바뀐다.
+# 점선은 Λ 의 평행이동으로 평면을 덮는 평행사변형들의 테이고, 반대변끼리 붙이면 T = C/Λ 이다.
+v: 1
+import: [plot, geom, complex]
+view:
+  x: [-2.2, 3.4]
+  y: [-1.2, 2.2]
+  aspect: 1
+  axes: none
+params:
+  '(u, v)': { drag: plane, value: [0.35, 0.95], range: [[-1.2, 1.4], [0.35, 1.6]], step: 0.01 }
+let:
+  tau: 'u + i*v'
+draw:
+  - arrow: [[-2.1, 0], [3.3, 0]]
+    style: muted
+  - arrow: [[0, -1.1], [0, 2.1]]
+    style: muted
+  - line: [['m', 0], ['m + u', 'v']]
+    for: [m, -6, 6]
+    style: muted
+    stroke: dotted
+  - line: [['n * u', 'n * v'], ['n * u + 1', 'n * v']]
+    for: [n, -3, 6]
+    style: muted
+    stroke: dotted
+  - polygon: [[0, 0], [1, 0], ['1 + u', 'v'], ['u', 'v']]
+    style: accent
+  - point: ['m + n * u', 'n * v']
+    for: [[m, -6, 6], [n, -3, 6]]
+    size: 2.6
+  - arrow: [[0, 0], [1, 0]]
+    style: accent2
+  - arrow: [[0, 0], ['u', 'v']]
+    style: accent2
+  - text: '0'
+    at: [0, 0]
+    pos: below left
+  - text: '1'
+    at: [1, 0]
+    pos: below
+  - text: '\tau'
+    at: ['u', 'v']
+    pos: above left
+  - text: '1 + \tau'
+    at: ['1 + u', 'v']
+    pos: above right
+readout: '\tau = \val[3]{tau}'

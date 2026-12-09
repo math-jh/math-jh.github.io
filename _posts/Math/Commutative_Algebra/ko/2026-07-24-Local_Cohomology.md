@@ -312,6 +312,8 @@ $\operatorname{depth}M=\dim M$이므로 [따름정리 11](#cor11){: data-lid="hr
 
 	와 같다. 또 어떤 유한한 선형결합 $\sum c_{ij}\x^{-i}\y^{-j}$ ($i,j\geq 1$)이 두 image의 합에 속한다면, $(-i,-j)$ 자리의 계수를 비교할 때 $A_\x$ 쪽 성분은 $-j<0$에서, $A_\y$ 쪽 성분은 $-i<0$에서 소멸하므로 $c_{ij}=0$이다. 따라서 class들 $[\x^{-i}\y^{-j}]$ ($i,j\geq 1$)은 $H_\mathfrak{m}^2(A)$의 $\mathbb{K}$-basis를 이룬다.
 
+	{% diagram Math/Commutative_Algebra/Local_Cohomology-1.svg width="15.38em" alt="지수 lattice에서 A_x와 A_y의 image가 덮지 못하는 셋째 사분면" %}
+
 	이 basis 위에서 module 구조는 지수의 이동으로 주어진다. $\x\cdot[\x^{-i}\y^{-j}]$는 $i\geq 2$일 때 $[\x^{-(i-1)}\y^{-j}]$이고 $i=1$일 때 $0$이다. $\x$-차수가 $0$ 이상이 되면 $A_\y$의 image에 흡수되기 때문이다. 그럼 $\x$가 소멸시키는 원소는 $i\geq 2$인 계수가 없는 것, $\y$가 소멸시키는 원소는 $j\geq 2$인 계수가 없는 것이므로, socle은
 
 	$$(0:_{H_\mathfrak{m}^2(A)}\mathfrak{m})=\mathbb{K}\cdot\bigl[\x^{-1}\y^{-1}\bigr]$$

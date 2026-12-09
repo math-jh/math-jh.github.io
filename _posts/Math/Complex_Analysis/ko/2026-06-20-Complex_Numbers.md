@@ -147,6 +147,8 @@ $$zw = (re^{i\theta})(se^{i\varphi}) = rs\, e^{i\theta}e^{i\varphi} = rs\, e^{i(
 
 [명제 6](#prop6){: data-lid="d2bgb" }은 복소수 $z$를 곱하는 변환 $w \mapsto zw$가 평면 위에서 *절댓값 $\lvert z\rvert$만큼의 확대와 각도 $\arg z$만큼의 회전*을 합성한 것임을 말한다. 특히 절댓값이 $1$인 복소수 $e^{i\theta}$를 곱하는 것은 원점을 중심으로 한 각도 $\theta$의 회전이고, $i = e^{i\pi/2}$를 곱하는 것은 반시계방향 $90^\circ$ 회전이다. 이로써 곱셈이라는 대수적 연산이 평면의 닮음변환이라는 기하적 대상과 정확히 대응함을 본다. 같은 사실을 반복 적용하면 거듭제곱과 거듭제곱근의 공식이 따라 나온다.
 
+{% interactive Math/Complex_Analysis/Complex_Numbers-1 width="20em" alt="z를 곱하면 0, 1, w를 꼭짓점으로 하는 삼각형이 0, z, zw를 꼭짓점으로 하는 닮은 삼각형으로 옮겨진다" %}
+
 ::: 명제 7 (de Moivre 공식)
 임의의 정수 $n$과 실수 $\theta$에 대하여
 
@@ -231,6 +233,8 @@ $\mathbb{C}$의 부분집합 $K$가 점렬컴팩트인 것은 $K$가 닫혀 있�
 $$\lvert z^n - 0\rvert = \lvert z\rvert^n \rightarrow 0$$
 
 이어서 $z^n \rightarrow 0$이다 ([\[해석학\] §무한급수와 수렴판정법](/ko/math/analysis/series){: data-lid="g1tyz" }에서 본 실수열 $\lvert z\rvert^n$의 수렴). 반대로 $\lvert z\rvert > 1$이면 $\lvert z^n\rvert \rightarrow \infty$이므로 $(z^n)$은 bounded가 아니어서 수렴하지 않는다. $\lvert z\rvert = 1$인 경계의 경우는 더 섬세하다. $z = 1$이면 $z^n = 1$로 일정하지만, 가령 $z = i$이면 $z^n$이 $i, -1, -i, 1$을 주기적으로 순환하여 ($\lvert z^n\rvert = 1$로 bounded이지만) 수렴하지 않는다. 후자는 [정리 11](#thm11){: data-lid="1sk0j" }이 보장하는 수렴 부분수열의 존재를 명시적으로 보여 주는 예이기도 하다. 점열 $(i^n)$은 네 개의 상수 부분수열로 쪼개지며, 각각은 $i, -1, -i, 1$로 수렴한다.
+
+{% interactive Math/Complex_Analysis/Complex_Numbers-2 width="16em" alt="점열 z^n이 절댓값에 따라 0으로 감겨 들거나 밖으로 풀리거나 단위원 위를 도는 모습" %}
 :::
 
 ## 확장복소평면과 Riemann 구면
@@ -241,11 +245,13 @@ Complex analysis에서는 함수가 무한대로 발산하는 양상을 한 점 
 복소평면에 형식적 기호 $\infty$를 하나 덧붙인 집합 $\widehat{\mathbb{C}} = \mathbb{C} \cup \{\infty\}$을 *확장복소평면<sub>extended complex plane</sub>* 혹은 *Riemann sphere<sub>리만 구면</sub>*라 한다.
 :::
 
-$\widehat{\mathbb{C}}$를 구면과 동일시하기 위해, 단위구면 $S^2 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1^2 + x_2^2 + x_3^2 = 1\}$과 그 위의 북극 $N = (0, 0, 1)$을 생각한다. 복소평면을 $\mathbb{R}^3$의 평면 $\{x_3 = 0\}$에 놓고, 점 $z = x + yi$를 $(x, y, 0)$과 동일시한다. *입체사영<sub>stereographic projection</sub>*은 북극 $N$과 평면 위의 점 $z$를 잇는 직선이 구면과 다시 만나는 점을 $z$에 대응시키는 morphism이다. 직선 $N + t\,(z - N)$이 $S^2$와 만나는 조건을 풀면, $z = x + yi$에 대응하는 구면 위의 점은
+$\widehat{\mathbb{C}}$를 구면과 동일시하기 위해, 단위구면 $S^2 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1^2 + x_2^2 + x_3^2 = 1\}$과 그 위의 북극 $N = (0, 0, 1)$을 생각한다. 복소평면을 $\mathbb{R}^3$의 평면 $\{x_3 = 0\}$에 놓고, 점 $z = x + yi$를 $(x, y, 0)$과 동일시한다. *입체사영<sub>stereographic projection</sub>*은 북극 $N$과 평면 위의 점 $z$를 잇는 직선이 구면과 다시 만나는 점을 $z$에 대응시키는 map이다. 직선 $N + t\,(z - N)$이 $S^2$와 만나는 조건을 풀면, $z = x + yi$에 대응하는 구면 위의 점은
 
 $$\sigma(z) = \left( \frac{2x}{\lvert z\rvert^2 + 1},\ \frac{2y}{\lvert z\rvert^2 + 1},\ \frac{\lvert z\rvert^2 - 1}{\lvert z\rvert^2 + 1} \right)$$
 
 이다. 이 대응은 평면 전체를 북극을 뺀 구면 $S^2 \setminus \{N\}$ 위로 일대일로 보내며, $\lvert z\rvert \rightarrow \infty$일 때 $\sigma(z) \rightarrow N$이므로 $\infty$를 북극 $N$에 대응시키면 $\widehat{\mathbb{C}}$ 전체가 구면 $S^2$와 일대일로 대응한다.
+
+{% diagram Math/Complex_Analysis/Complex_Numbers-3.svg width="25.42em" alt="북극 N과 평면 위의 점 z를 잇는 직선이 구면과 다시 만나는 점 σ(z)" %}
 
 구면과의 동일시는 $\widehat{\mathbb{C}}$에 자연스러운 거리를 부여한다. 구면 위 두 점 사이의 $\mathbb{R}^3$에서의 직선거리(현의 길이)를 평면으로 끌어내린 것이 *현거리<sub>chordal metric</sub>*이다.
 
@@ -275,7 +281,7 @@ $$\lvert z_n - z\rvert = \frac{\sqrt{1 + \lvert z_n\rvert^2}\,\sqrt{1 + \lvert z
 이다. 따라서 두 거리는 $\mathbb{C}$ 위에서 같은 수렴을 정의하며, 같은 위상을 준다.
 :::
 
-[명제 15](#prop15){: data-lid="q3mdq" }는 $\widehat{\mathbb{C}}$가 $\mathbb{C}$를 위상적으로 변형 없이 품으면서 무한대에 한 점을 더해 컴팩트하게 만든 공간임을 말한다. 실제로 $\widehat{\mathbb{C}}$는 구면 $S^2$와 등거리동형이고 $S^2$는 $\mathbb{R}^3$의 closed bounded set이므로, [\[해석학\] §컴팩트성, ⁋정리 7](/ko/math/analysis/compactness#thm7){: data-lid="y7w8x" }에 의해 $(\widehat{\mathbb{C}}, \chi)$는 컴팩트한 거리공간이다. 컴팩트하지 않은 $\mathbb{C}$에 점 하나를 더해 컴팩트한 공간을 얻는 이 구성은 위상수학의 *한 점 컴팩트화<sub>one-point compactification</sub>*의 가장 중요한 예이며, 무한대에서의 함수의 모습을 유한한 점에서의 모습과 동등하게 다룰 수 있게 해 준다. 유리형함수를 $\widehat{\mathbb{C}}$ 사이의 morphism으로 보는 관점이 여기서 출발한다.
+[명제 15](#prop15){: data-lid="q3mdq" }는 $\widehat{\mathbb{C}}$가 $\mathbb{C}$를 위상적으로 변형 없이 품으면서 무한대에 한 점을 더해 컴팩트하게 만든 공간임을 말한다. 실제로 $\widehat{\mathbb{C}}$는 구면 $S^2$와 등거리동형이고 $S^2$는 $\mathbb{R}^3$의 closed bounded set이므로, [\[해석학\] §컴팩트성, ⁋정리 7](/ko/math/analysis/compactness#thm7){: data-lid="y7w8x" }에 의해 $(\widehat{\mathbb{C}}, \chi)$는 컴팩트한 거리공간이다. 컴팩트하지 않은 $\mathbb{C}$에 점 하나를 더해 컴팩트한 공간을 얻는 이 구성은 위상수학의 *한 점 컴팩트화<sub>one-point compactification</sub>*의 가장 중요한 예이며, 무한대에서의 함수의 모습을 유한한 점에서의 모습과 동등하게 다룰 수 있게 해 준다. 유리형함수를 $\widehat{\mathbb{C}}$ 사이의 map으로 보는 관점이 여기서 출발한다.
 
 ---
 

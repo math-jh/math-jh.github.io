@@ -1,0 +1,25 @@
+# 예시 2 끝. [0, 1] 위의 f_n(x) = x^n 과 점별극한 f (x < 1 에서 0, x = 1 에서 1).
+# n 을 키우면 [0, 1) 에서는 0 으로 눌리지만 x = 1 에서만 1 에 매달린다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.05, 1.1]
+  y: [-0.08, 1.12]
+  aspect: 0.7
+params:
+  n: { slider: [1, 80], step: 1, value: 3 }
+draw:
+  - segment: [[0, 0], [1, 0]]
+    style: ink
+    width: 2.2
+  - point: [1, 0]
+    style: hole
+  - point: [1, 1]
+    style: ink
+  - curve: [t, t^n]
+    over: [t, 0, 1]
+    style: accent2
+  - text: 'f_{\val{n}}(x) = x^{\val{n}}'
+    at: [0.05, 1.05]
+    pos: right
+    style: accent2

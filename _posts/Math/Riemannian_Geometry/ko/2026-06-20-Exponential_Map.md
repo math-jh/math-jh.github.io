@@ -219,6 +219,8 @@ $$\langle \dot{\gamma}_v(1), (d\exp_p)_v(w) \rangle_q = \langle (d\exp_p)_v(v), 
 이다. 즉 $\dot{\gamma}_v(1)$는 측지구면의 모든 tangent vector에 수직이다.
 :::
 
+{% diagram Math/Riemannian_Geometry/Exponential_Map-1.svg width="30.18em" alt="Gauss lemma: exp_p는 T_pM의 동심원 S_r과 원점에서 나가는 ray를 측지구면 exp_p(S_r)과 방사 측지선으로 옮기며, v ⊥ w이면 q=exp_p(v)에서 γ̇_v(1)과 (d exp_p)_v(w)도 수직이다" %}
+
 Gauss lemma는 normal neighborhood 안에서 exponential map이 방사방향으로는 *등거리*임을 (방사 측지선의 arc length가 $T_p M$에서의 거리 $\lVert v \rVert$와 같음을) 함의하며, 이는 측지선이 충분히 짧은 구간에서 길이를 최소화함을 증명하는 출발점이 된다. 이 사실은 [§측지선, ⁋따름정리 5](/ko/math/riemannian_geometry/geodesics#cor5){: data-lid="15rgq" } 뒤에서 언급했던 "측지선이 충분히 짧은 구간에서 최단곡선"이라는 주장을 정당화한다.
 
 ## 예시

@@ -1,0 +1,72 @@
+# 명제 6 뒤 문단(곱셈 = 확대와 회전) 다음. z 와 w 를 끈다.
+# z 를 곱하는 사상은 1 ↦ z, w ↦ zw 이므로 삼각형 (0, 1, w) 를 삼각형 (0, z, zw) 로 옮긴다 (닮음, 비 |z|, 회전 arg z).
+# 두 각 표시는 같은 크기 arg w: 1 에서 w 까지, z 에서 zw 까지.
+v: 1
+import: [plot, geom, complex]
+view:
+  x: [-2.6, 2.6]
+  y: [-1.6, 2.4]
+  aspect: 1
+  axes: none
+params:
+  (a, b): { drag: plane, value: [1.05, 0.55], range: [[-1.6, 1.6], [-1.3, 1.6]], step: 0.01 }
+  (c, d): { drag: plane, value: [0.75, 0.95], range: [[-1.6, 1.6], [-1.3, 1.6]], step: 0.01 }
+let:
+  z: 'a + i*b'
+  w: 'c + i*d'
+  p: 'z*w'
+  up: 'd >= 0'
+draw:
+  - arrow: [[-2.5, 0], [2.5, 0]]
+    style: muted
+  - arrow: [[0, -1.5], [0, 2.3]]
+    style: muted
+  - circle: [0, 0]
+    r: 1
+    style: muted
+    stroke: dotted
+  - polygon: [[0, 0], [1, 0], 'w']
+    style: accent2
+  - polygon: [[0, 0], 'z', 'p']
+    style: accent
+  - angle: [[1, 0], [0, 0], 'w']
+    if: 'up'
+    size: 22
+    style: accent2
+  - angle: ['w', [0, 0], [1, 0]]
+    if: '1 - up'
+    size: 22
+    style: accent2
+  - angle: ['z', [0, 0], 'p']
+    if: 'up'
+    size: 34
+    style: accent
+  - angle: ['p', [0, 0], 'z']
+    if: '1 - up'
+    size: 34
+    style: accent
+  - point: [1, 0]
+    style: ink
+  - point: 'p'
+    style: accent
+  - point: 'z'
+    style: ink
+  - point: 'w'
+    style: accent2
+  - text: '1'
+    at: [1, 0]
+    pos: below right
+  - text: 'w'
+    at: 'w'
+    pos: above right
+    style: accent2
+  - text: 'z'
+    at: 'z'
+    pos: right
+  - text: 'zw'
+    at: 'p'
+    pos: above left
+    style: accent
+readout:
+  - 'zw = \val[3]{p}'
+  - '\lvert zw\rvert = \val[3]{abs(z)} \cdot \val[3]{abs(w)} = \val[3]{abs(p)}'

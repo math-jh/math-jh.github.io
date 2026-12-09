@@ -14,11 +14,11 @@ weight: 14
 published: false
 ---
 
-두 영역 사이에 holomorphic bijection이 존재하는지, 곧 두 영역이 conformal equivalence인지를 묻는 문제는 complex analysis의 한 중심에 놓인다. Holomorphic bijection은 도함수가 어디서도 소멸하지 않아 conformal map이 되므로 ([§등각사상과 Möbius 변환, ⁋명제 3](/ko/math/complex_analysis/conformal_maps#prop3){: data-lid="rba2w" }), 한 영역 위의 holomorphic 함수론 전체가 conformal isomorphism을 통해 다른 영역으로 고스란히 옮겨진다. 그런데 등각동형의 후보가 될 수 있는 영역은 놀랍도록 적다. Riemann 사상정리는 $\mathbb{C}$ 전체가 아닌 단순연결 열린집합이라면, 그 모양이 아무리 복잡하더라도 예외 없이 단위원판과 등각동형임을 단언한다. 곧 위상적 조건인 단순연결성 하나만으로 등각형 분류가 끝나며, $\mathbb{C}$와 그 진부분집합이라는 단 두 개의 등각동형류만 남는다. 이 글은 그 증명을 전개한다. 핵심 도구는 국소적으로 bounded인 holomorphic function 족이 정규족을 이룬다는 Montel 정리이며, 이를 써서 단위원판으로 가는 injective holomorphic morphism 가운데 한 점에서 도함수의 절댓값을 최대화하는 극값사상을 추출하고, 그 극값성이 사상을 전사로 강제함을 보인다. 단사성은 Hurwitz 정리가 보장한다.
+두 영역 사이에 holomorphic bijection이 존재하는지, 곧 두 영역이 conformal equivalence인지를 묻는 문제는 complex analysis의 한 중심에 놓인다. Holomorphic bijection은 도함수가 어디서도 소멸하지 않아 conformal map이 되므로 ([§등각사상과 Möbius 변환, ⁋명제 3](/ko/math/complex_analysis/conformal_maps#prop3){: data-lid="rba2w" }), 한 영역 위의 holomorphic 함수론 전체가 conformal isomorphism을 통해 다른 영역으로 고스란히 옮겨진다. 그런데 등각동형의 후보가 될 수 있는 영역은 놀랍도록 적다. Riemann 사상정리는 $\mathbb{C}$ 전체가 아닌 단순연결 열린집합이라면, 그 모양이 아무리 복잡하더라도 예외 없이 단위원판과 등각동형임을 단언한다. 곧 위상적 조건인 단순연결성 하나만으로 등각형 분류가 끝나며, $\mathbb{C}$와 그 진부분집합이라는 단 두 개의 등각동형류만 남는다. 이 글은 그 증명을 전개한다. 핵심 도구는 국소적으로 bounded인 holomorphic function 족이 정규족을 이룬다는 Montel 정리이며, 이를 써서 단위원판으로 가는 injective holomorphic map 가운데 한 점에서 도함수의 절댓값을 최대화하는 극값사상을 추출하고, 그 극값성이 사상을 전사로 강제함을 보인다. 단사성은 Hurwitz 정리가 보장한다.
 
 ## 정규족과 Montel 정리
 
-증명의 전략은 변분적이다. 단위원판으로 가는 적당한 holomorphic morphism들의 모임을 잡고 그 안에서 어떤 양을 최대화하는 원소를 찾는데, 이 최대화가 의미를 가지려면 최대화 수열의 극한이 다시 같은 모임 안에 머물러야 한다. 함수열의 극한을 다루는 콤팩트성의 언어가 정규족이다. 한 함수족이 정규족이라는 것은 그 안의 어떤 함수열에서든 콤팩트 집합 위에서 균등수렴하는 부분열을 뽑아낼 수 있다는 뜻이며, 이는 bounded 수열에서 수렴 부분열을 뽑는 [§복소수와 복소평면, ⁋정리 11](/ko/math/complex_analysis/complex_numbers#thm11){: data-lid="mo85m" }의 함수공간 판본에 해당한다.
+증명의 전략은 변분적이다. 단위원판으로 가는 적당한 holomorphic map들의 모임을 잡고 그 안에서 어떤 양을 최대화하는 원소를 찾는데, 이 최대화가 의미를 가지려면 최대화 수열의 극한이 다시 같은 모임 안에 머물러야 한다. 함수열의 극한을 다루는 콤팩트성의 언어가 정규족이다. 한 함수족이 정규족이라는 것은 그 안의 어떤 함수열에서든 콤팩트 집합 위에서 균등수렴하는 부분열을 뽑아낼 수 있다는 뜻이며, 이는 bounded 수열에서 수렴 부분열을 뽑는 [§복소수와 복소평면, ⁋정리 11](/ko/math/complex_analysis/complex_numbers#thm11){: data-lid="mo85m" }의 함수공간 판본에 해당한다.
 
 ::: 정의 1 (정규족)
 열린집합 $\Omega \subseteq \mathbb{C}$ 위의 holomorphic function들의 모임 $\mathcal{F}$가 *normal family<sub>정규족</sub>*라는 것은, $\mathcal{F}$의 임의의 함수열 $(f_n)$이 $\Omega$의 모든 콤팩트 부분집합 위에서 균등수렴하는 부분열 $(f_{n_k})$을 가지는 것을 뜻한다. 그 극한함수가 $\mathcal{F}$에 속할 것까지는 요구하지 않는다.
@@ -72,7 +72,7 @@ Montel 정리는 holomorphic function 족에 대한 콤팩트성 판정을 함�
 
 ## Hurwitz 정리
 
-정규족에서 뽑은 극한이 단사성을 잃지 않는지를 통제하려면, injective holomorphic function 열의 국소균등극한이 단사이거나 상수임을 알아야 한다. 이는 영점의 개수가 국소균등수렴 아래 안정적이라는 더 일반적인 사실의 특수한 경우이며, 그 안정성은 영점 수를 경계적분으로 세는 [§편각원리와 Rouché 정리, ⁋정리 3](/ko/math/complex_analysis/argument_principle#thm3){: data-lid="br48v" }에서 나온다. 함수열이 균등수렴하면 그 대수적 미분 $f_n'/f_n$도 균등수렴하므로, boundary 위의 적분이 극한과 어울려 영점 수가 보존된다.
+정규족에서 뽑은 극한이 단사성을 잃지 않는지를 통제하려면, injective holomorphic function 열의 국소균등극한이 단사이거나 상수임을 알아야 한다. 이는 영점의 개수가 국소균등수렴 아래 안정적이라는 더 일반적인 사실의 특수한 경우이며, 그 안정성은 영점 수를 경계적분으로 세는 [§편각원리와 Rouché 정리, ⁋정리 3](/ko/math/complex_analysis/argument_principle#thm3){: data-lid="br48v" }에서 나온다. 함수열이 국소균등수렴하면 도함수도 국소균등수렴하므로, 극한 $f$가 영점을 갖지 않는 boundary 위에서 logarithmic derivative $f_n'/f_n$도 $f'/f$로 균등수렴하고, boundary 위의 적분이 극한과 어울려 영점 수가 보존된다.
 
 ::: 정리 4 (Hurwitz)
 $\Omega \subseteq \mathbb{C}$가 connected open set이고 holomorphic function 열 $(f_n)$이 $\Omega$의 콤팩트 부분집합 위에서 holomorphic function $f$로 균등수렴한다고 하자. 만일 각 $f_n$이 $\Omega$에서 영점을 갖지 않으면, $f$은 $\Omega$에서 항등적으로 $0$이거나 영점을 갖지 않는다.
@@ -106,7 +106,7 @@ $$g(z) = f(z) - c$$
 로 균등수렴한다. 점 $a \in \Omega'$에서 $g(a) = f(a) - c = 0$이므로 $g$은 $\Omega'$에서 영점을 가진다. [정리 4](#thm4){: data-lid="vxzqw" }에 의해, $\Omega'$에서 영점을 갖지 않는 $g_n$들의 극한 $g$이 영점을 가지려면 $g$이 $\Omega'$에서 항등적으로 $0$이어야 한다. 곧 $\Omega'$에서 $f \equiv c$이고, 연속성에서 $\Omega$ 전체에서 $f \equiv c$이라 $f$이 상수이다. 이는 $f$이 상수가 아니라는 가정에 어긋난다. 따라서 $f$은 단사이다.
 :::
 
-[따름정리 5](#cor5){: data-lid="w9xq0" }는 극값사상을 추출할 때 그 극한이 단사성을 유지하도록 보장하는 마지막 부품이다. Injective holomorphic morphism들의 모임에서 콤팩트성으로 극한을 뽑으면, 그 극한은 상수가 아니기만 하면 다시 단사여서 같은 모임에 머문다. 이제 [정리 3](#thm3){: data-lid="rtyoj" }과 [따름정리 5](#cor5){: data-lid="mklth" }를 손에 쥐었으니, 이를 결합하여 Riemann 사상정리를 증명한다.
+[따름정리 5](#cor5){: data-lid="w9xq0" }는 극값사상을 추출할 때 그 극한이 단사성을 유지하도록 보장하는 마지막 부품이다. Injective holomorphic map들의 모임에서 콤팩트성으로 극한을 뽑으면, 그 극한은 상수가 아니기만 하면 다시 단사여서 같은 모임에 머문다. 이제 [정리 3](#thm3){: data-lid="rtyoj" }과 [따름정리 5](#cor5){: data-lid="mklth" }를 손에 쥐었으니, 이를 결합하여 Riemann 사상정리를 증명한다.
 
 ## Riemann 사상정리
 
@@ -128,11 +128,11 @@ $f, g : \Omega \rightarrow \mathbb{D}$이 모두 normalization 조건을 만족�
 이제 normalization의 둘째 조건을 쓴다. $g = h \circ f$이므로 [§복소정칙함수, ⁋명제 3](/ko/math/complex_analysis/holomorphic_functions#prop3){: data-lid="ajnuo" }의 연쇄법칙으로 $g'(z_0) = h'(f(z_0))f'(z_0) = h'(0)f'(z_0) = e^{i\theta}f'(z_0)$이다. 가정에서 $f'(z_0) > 0$과 $g'(z_0) > 0$이 모두 양의 실수이므로, $e^{i\theta} = g'(z_0)/f'(z_0)$도 양의 실수이고 절댓값이 $1$이라 $e^{i\theta} = 1$이다. 따라서 $h = \id$이고 $g = f$이다.
 :::
 
-유일성의 논증은 두 normalization 사상의 차이가 원점을 고정하는 automorphism, 곧 회전으로 환원되고, 도함수가 양의 실수라는 조건이 그 회전을 항등으로 못 박음을 보인다. Normalization 조건 $f'(z_0) > 0$은 사상을 회전의 자유도만큼 고정하는 위상고정 장치인 셈이다. 남은 것은 존재성이며, 이를 위해 단위원판으로 가는 injective holomorphic morphism들의 모임을 도입한다.
+유일성의 논증은 두 normalization 사상의 차이가 원점을 고정하는 automorphism, 곧 회전으로 환원되고, 도함수가 양의 실수라는 조건이 그 회전을 항등으로 못 박음을 보인다. Normalization 조건 $f'(z_0) > 0$은 사상을 회전의 자유도만큼 고정하는 위상고정 장치인 셈이다. 남은 것은 존재성이며, 이를 위해 단위원판으로 가는 injective holomorphic map들의 모임을 도입한다.
 
 ## 후보족의 비어 있지 않음
 
-존재성 증명의 무대는 다음 함수족이다. $z_0 \in \Omega$을 고정한 채, $\Omega$를 단위원판 안으로 단사로 보내며 $z_0$을 원점으로 옮기는 holomorphic morphism 전체를 모은다.
+존재성 증명의 무대는 다음 함수족이다. $z_0 \in \Omega$을 고정한 채, $\Omega$를 단위원판 안으로 단사로 보내며 $z_0$을 원점으로 옮기는 holomorphic map 전체를 모은다.
 
 $$\mathcal{F} = \{f : \Omega \rightarrow \mathbb{D} \mid f \text{ 정칙},\ f \text{ 단사},\ f(z_0) = 0\}.$$
 
@@ -147,7 +147,7 @@ $\Omega \neq \mathbb{C}$이므로 $a \notin \Omega$인 점 $a$을 택한다. 그
 
 $$\varphi(z)^2 = z - a \qquad (z \in \Omega)$$
 
-이다. 실제로 영점 없는 holomorphic function $g$의 대수적 미분 $g'/g$은 [§Cauchy 정리, ⁋따름정리 8](/ko/math/complex_analysis/cauchy_theorem#cor8){: data-lid="y69v4" }에 의해 단순연결 영역 $\Omega$에서 원시함수 $\ell$을 가지고, 이때 $(g e^{-\ell})' = e^{-\ell}(g' - g\ell') = 0$이라 $g e^{-\ell}$이 상수이므로 그 상수를 $\ell$에 흡수시키면 $g = e^{\ell}$이 된다. 곧 $\ell$이 $g$의 holomorphic 로그이며, $g = z - a$로 두고 $\varphi = \exp(\ell/2)$으로 제곱근을 얻는다.
+이다. 실제로 영점 없는 holomorphic function $g$의 logarithmic derivative $g'/g$은 [§Cauchy 정리, ⁋따름정리 8](/ko/math/complex_analysis/cauchy_theorem#cor8){: data-lid="y69v4" }에 의해 단순연결 영역 $\Omega$에서 원시함수 $\ell$을 가지고, 이때 $(g e^{-\ell})' = e^{-\ell}(g' - g\ell') = 0$이라 $g e^{-\ell}$이 상수이므로 그 상수를 $\ell$에 흡수시키면 $g = e^{\ell}$이 된다. 곧 $\ell$이 $g$의 holomorphic 로그이며, $g = z - a$로 두고 $\varphi = \exp(\ell/2)$으로 제곱근을 얻는다.
 
 먼저 $\varphi$이 단사임을 본다. $\varphi(z_1) = \varphi(z_2)$이면 양변을 제곱하여 $z_1 - a = z_2 - a$, 곧 $z_1 = z_2$이다. 또 $\varphi$은 더 강한 성질을 가진다. $\varphi(z_1) = -\varphi(z_2)$이어도 양변을 제곱하면 $z_1 = z_2$이 되어 $\varphi(z_1) = -\varphi(z_1)$, 곧 $\varphi(z_1) = 0$인데, $\varphi(z_1)^2 = z_1 - a \neq 0$이라 이는 불가능하다. 따라서 $\varphi$의 image $\varphi(\Omega)$은 어떤 점 $w$을 포함하면 $-w$은 포함하지 않는다.
 
@@ -161,6 +161,8 @@ $$\psi(z) = \frac{r}{2(\varphi(z) + w_0)}$$
 
 을 보면, 분모의 절댓값이 $r$ 이상이므로 $\lvert \psi(z)\rvert \leq r/(2r) = 1/2 < 1$이라 $\psi : \Omega \rightarrow \mathbb{D}$이다. 또 $\psi$은 단사인 $\varphi$에 [§등각사상과 Möbius 변환, ⁋정의 4](/ko/math/complex_analysis/conformal_maps#def4){: data-lid="2jrwa" }의 Möbius 변환을 합성한 것이라 단사이고 holomorphic이다.
 
+{% diagram Math/Complex_Analysis/Riemann_Mapping_Theorem-1.svg width="30.42em" alt="제곱근의 image는 한 원판을 품고 그 반대쪽 원판을 비껴가며, inversion으로 반지름 1/2인 원판 안에 들어간다" %}
+
 끝으로 $z_0$을 원점으로 옮기도록 보정한다. $b = \psi(z_0) \in \mathbb{D}$이라 두고, [§등각사상과 Möbius 변환, ⁋명제 11](/ko/math/complex_analysis/conformal_maps#prop11){: data-lid="udwq5" }의 단위원판 automorphism $\varphi_b(w) = (w - b)/(1 - \bar{b} w)$을 합성하여
 
 $$f = \varphi_b \circ \psi : \Omega \rightarrow \mathbb{D}$$
@@ -168,7 +170,7 @@ $$f = \varphi_b \circ \psi : \Omega \rightarrow \mathbb{D}$$
 을 정의하면, $f$은 holomorphic이고 단사이며 ($\varphi_b$이 $\mathbb{D}$의 automorphism이므로) $f(z_0) = \varphi_b(b) = 0$이다. 따라서 $f \in \mathcal{F}$이고 $\mathcal{F} \neq \emptyset$이다.
 :::
 
-[보조정리 7](#lem7){: data-lid="p7i6u" }은 단순연결성을 두 곳에서 쓴다. 하나는 영점 없는 holomorphic function $z - a$의 holomorphic 제곱근을 뽑는 데이고, 다른 하나는 그 제곱근이 image에서 한 원판을 통째로 비껴가게 만드는 데이다. 제곱근의 두 가지 $\pm\varphi$ 가운데 한쪽만 image에 나타난다는 사실이 핵심 장치로, 이 빈 원판을 inversion으로 단위원판 안에 가두어 $\mathcal{F}$의 첫 원소를 짓는다. Holomorphic 제곱근의 존재 자체가 단순연결성의 직접적 귀결이므로, 이 보조정리에서 정리의 위상적 가정이 본질적으로 소비된다. 이제 비어 있지 않은 $\mathcal{F}$ 위에서 극값사상을 추출한다.
+[보조정리 7](#lem7){: data-lid="p7i6u" }에서 단순연결성이 쓰이는 곳은 영점 없는 holomorphic function $z - a$의 holomorphic 제곱근을 뽑는 한 곳이고, 그 제곱근의 image가 한 원판을 통째로 비껴간다는 것은 $\varphi^2 = z - a$와 open mapping 정리에서 나온다. 제곱근의 두 가지 $\pm\varphi$ 가운데 한쪽만 image에 나타난다는 사실이 핵심 장치로, 이 빈 원판을 inversion으로 단위원판 안에 가두어 $\mathcal{F}$의 첫 원소를 짓는다. Holomorphic 제곱근의 존재는 단순연결성의 직접적 귀결이며, 정리의 위상적 가정은 이 보조정리와 뒤의 전사성 증명에서 영점 없는 holomorphic function의 holomorphic 제곱근을 뽑는 데에만 쓰인다. 이제 비어 있지 않은 $\mathcal{F}$ 위에서 극값사상을 추출한다.
 
 ## 극값사상의 추출과 전사성
 
@@ -191,7 +193,7 @@ $$\lvert f'(z_0)\rvert = \left\lvert\frac{1}{2\pi i}\oint_{\lvert z - z_0\rvert 
 
 이라 $M \leq 1/\rho < \infty$이다. Supremum의 정의에서 $\lvert f_n'(z_0)\rvert \rightarrow M$인 함수열 $(f_n) \subseteq \mathcal{F}$을 택한다. $\mathcal{F}$의 모든 함수가 절댓값 $1$로 bounded라 국소유계하므로 [정리 3](#thm3){: data-lid="f2dbe" }에 의해 $\mathcal{F}$은 정규족이고, $(f_n)$의 부분열이 $\Omega$의 콤팩트 부분집합 위에서 어떤 holomorphic function $f^\ast$로 균등수렴한다. 이 부분열을 다시 $(f_n)$이라 적는다.
 
-$f^\ast$이 $\mathcal{F}$에 속함을 확인한다. 국소균등수렴에서 도함수도 국소균등수렴하므로 $f^\ast{}'(z_0) = \lim_n f_n'(z_0)$이고 $\lvert f^\ast{}'(z_0)\rvert = M > 0$이라 $f^\ast$은 비상수이다. 각 $f_n$이 단사이므로 [따름정리 5](#cor5){: data-lid="3oo4p" }에 의해 그 극한 $f^\ast$은 단사이거나 상수인데, 방금 비상수임을 보았으니 단사이다. 또 각 $f_n$이 $\mathbb{D}$로 가므로 $\lvert f^\ast\rvert \leq 1$이고, $f^\ast$이 비상수 holomorphic morphism이라 open mapping이므로 ([§편각원리와 Rouché 정리, ⁋정리 8](/ko/math/complex_analysis/argument_principle#thm8){: data-lid="kddxu" }) 그 image가 열려 있어 boundary $\lvert w\rvert = 1$에 닿을 수 없다. 따라서 $\lvert f^\ast\rvert < 1$, 곧 $f^\ast : \Omega \rightarrow \mathbb{D}$이다. 끝으로 $f^\ast(z_0) = \lim_n f_n(z_0) = 0$이다. 그러므로 $f^\ast \in \mathcal{F}$이고 $\lvert f^\ast{}'(z_0)\rvert = M$이라 supremum이 달성된다.
+$f^\ast$이 $\mathcal{F}$에 속함을 확인한다. 국소균등수렴에서 도함수도 국소균등수렴하므로 $f^\ast{}'(z_0) = \lim_n f_n'(z_0)$이고 $\lvert f^\ast{}'(z_0)\rvert = M > 0$이라 $f^\ast$은 비상수이다. 각 $f_n$이 단사이므로 [따름정리 5](#cor5){: data-lid="3oo4p" }에 의해 그 극한 $f^\ast$은 단사이거나 상수인데, 방금 비상수임을 보았으니 단사이다. 또 각 $f_n$이 $\mathbb{D}$로 가므로 $\lvert f^\ast\rvert \leq 1$이고, $f^\ast$이 비상수 holomorphic map이라 open mapping이므로 ([§편각원리와 Rouché 정리, ⁋정리 8](/ko/math/complex_analysis/argument_principle#thm8){: data-lid="kddxu" }) 그 image가 열려 있어 boundary $\lvert w\rvert = 1$에 닿을 수 없다. 따라서 $\lvert f^\ast\rvert < 1$, 곧 $f^\ast : \Omega \rightarrow \mathbb{D}$이다. 끝으로 $f^\ast(z_0) = \lim_n f_n(z_0) = 0$이다. 그러므로 $f^\ast \in \mathcal{F}$이고 $\lvert f^\ast{}'(z_0)\rvert = M$이라 supremum이 달성된다.
 
 이제 $f^\ast$이 전사임을 보인다. 전사가 아니라고 가정하여, 어떤 $\alpha \in \mathbb{D}$이 $f^\ast$의 image에 들지 않는다고 하자. 곧 모든 $z \in \Omega$에서 $f^\ast(z) \neq \alpha$이다. 이때 $\lvert f^\ast{}'(z_0)\rvert$을 더 크게 만드는 $\mathcal{F}$의 원소를 짜내어 극값성에 모순을 일으킨다. [§등각사상과 Möbius 변환, ⁋명제 11](/ko/math/complex_analysis/conformal_maps#prop11){: data-lid="i2dg0" }의 단위원판 automorphism $\varphi_\alpha(w) = (w - \alpha)/(1 - \bar{\alpha} w)$을 합성한 함수
 
@@ -211,9 +213,9 @@ $$h(z) = \frac{G(z) - \beta}{1 - \bar{\beta} G(z)}$$
 
 $$f^\ast = \varphi_\alpha^{-1} \circ s \circ \varphi_\beta^{-1} \circ h =: \Phi \circ h, \qquad \Phi = \varphi_\alpha^{-1} \circ s \circ \varphi_\beta^{-1}$$
 
-이 성립한다 (실제로 $\varphi_\beta^{-1}(h) = G$, $s(G) = G^2 = F$, $\varphi_\alpha^{-1}(F) = f^\ast$). 여기서 $\Phi : \mathbb{D} \rightarrow \mathbb{D}$은 holomorphic이고 $\Phi(0) = \varphi_\alpha^{-1}(s(\varphi_\beta^{-1}(0))) = \varphi_\alpha^{-1}(s(\beta))$인데, $s(\beta) = \beta^2 = G(z_0)^2 = F(z_0) = \varphi_\alpha(f^\ast(z_0)) = \varphi_\alpha(0)$이므로 $\Phi(0) = \varphi_\alpha^{-1}(\varphi_\alpha(0)) = 0$이다. 곧 $\Phi$은 원점을 고정하는 $\mathbb{D} \rightarrow \mathbb{D}$ holomorphic morphism이다.
+이 성립한다 (실제로 $\varphi_\beta^{-1}(h) = G$, $s(G) = G^2 = F$, $\varphi_\alpha^{-1}(F) = f^\ast$). 여기서 $\Phi : \mathbb{D} \rightarrow \mathbb{D}$은 holomorphic이고 $\Phi(0) = \varphi_\alpha^{-1}(s(\varphi_\beta^{-1}(0))) = \varphi_\alpha^{-1}(s(\beta))$인데, $s(\beta) = \beta^2 = G(z_0)^2 = F(z_0) = \varphi_\alpha(f^\ast(z_0)) = \varphi_\alpha(0)$이므로 $\Phi(0) = \varphi_\alpha^{-1}(\varphi_\alpha(0)) = 0$이다. 곧 $\Phi$은 원점을 고정하는 $\mathbb{D} \rightarrow \mathbb{D}$ holomorphic map이다.
 
-$\Phi$은 automorphism이 아니다. Automorphism들의 합성 사이에 제곱사상 $s(w) = w^2$이 끼어 있는데, $s$은 $\mathbb{D}$ 위에서 단사가 아니라 ($\pm w$이 같은 값을 주므로) automorphism이 될 수 없고, 따라서 그 합성 $\Phi$도 단사가 아니어서 automorphism이 아니다. 그러므로 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="m34qi" }의 등호조건에서, 원점을 고정하지만 회전이 아닌 holomorphic morphism은 도함수의 절댓값이 엄격히 $1$ 미만이다. 곧
+$\Phi$은 automorphism이 아니다. Automorphism들의 합성 사이에 제곱사상 $s(w) = w^2$이 끼어 있는데, $s$은 $\mathbb{D}$ 위에서 단사가 아니라 ($\pm w$이 같은 값을 주므로) automorphism이 될 수 없고, 따라서 그 합성 $\Phi$도 단사가 아니어서 automorphism이 아니다. 그러므로 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="m34qi" }의 등호조건에서, 원점을 고정하지만 회전이 아닌 holomorphic map은 도함수의 절댓값이 엄격히 $1$ 미만이다. 곧
 
 $$\lvert \Phi'(0)\rvert < 1$$
 

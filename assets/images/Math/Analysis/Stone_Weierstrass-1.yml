@@ -1,0 +1,33 @@
+# 정리 2 (Weierstrass 근사정리) 증명 뒤. f(x) = |x - 1/2| 의 Bernstein polynomial B_n f.
+# 점은 표본값 (k/n, f(k/n)). n 을 키우면 꺾인 점 근처까지 [0, 1] 전체에서 균등하게 붙는다.
+# readout 의 상한노름은 [0, 1] 의 201 점 표본 (최대 오차는 x = 1/2 에서).
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-0.05, 1.05]
+  y: [-0.06, 0.6]
+  aspect: 1
+params:
+  n: { slider: [1, 60], step: 1, value: 4 }
+let:
+  f(x): abs(x - 0.5)
+  B(x): sum(k, 0, n, f(k / n) * choose(n, k) * x^k * (1 - x)^(n - k))
+draw:
+  - curve: [t, f(t)]
+    over: [t, 0, 1]
+    style: ink
+  - point: [k / n, f(k / n)]
+    for: [k, 0, n]
+    size: 2.5
+    style: muted
+  - curve: [t, B(t)]
+    over: [t, 0, 1]
+    style: accent2
+  - text: 'f'
+    at: [0.08, f(0.08)]
+    pos: above right
+  - text: 'B_{\val{n}} f'
+    at: [0.5, B(0.5)]
+    pos: above
+    style: accent2
+readout: '\lVert B_{\val{n}} f - f\rVert = \val[3]{maxof(j, 0, 200, abs(B(j / 200) - f(j / 200)))}'

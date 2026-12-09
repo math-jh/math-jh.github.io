@@ -1,0 +1,60 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 세워 둔 토러스의 height function h의 네 critical point(최고점 λ=2, 안쪽 위·아래 안장점 λ=1, 최저점 λ=0)와 각 점 근방의 등고선 모양 (Morse_Theory_and_Stationary_Phase-1.svg)
+\begin{tikzpicture}[lv/.style={black!50, thin}]
+	\fill[black!50, opacity=0.14, even odd rule] (0,0) circle (1.6) (0,0) circle (0.6);
+	\draw[thick] (0,0) circle (1.6);
+	\draw[thick] (0,0) circle (0.6);
+	\draw[->] (-2.3,-1.9) -- (-2.3,1.9) node[above] {$h$};
+	\foreach \y in {1.6,0.6,-0.6,-1.6} {
+		\fill[accent1] (0,\y) circle (2pt);
+		\draw[densely dotted, black!50] (0.15,\y) -- (2.75,\y);
+	}
+	\foreach \y in {1.6,-1.6} \foreach \r in {0.11,0.21,0.31} \draw[lv] (3.25,\y) circle (\r);
+	\foreach \y in {0.6,-0.6} {
+		\draw[lv] (2.95,\y-0.3) -- (3.55,\y+0.3);
+		\draw[lv] (2.95,\y+0.3) -- (3.55,\y-0.3);
+		\foreach \c in {0.012,0.05} {
+			\draw[lv, domain=-0.3:0.3, samples=25] plot ({3.25+sqrt(\x*\x+\c)}, {\y+\x});
+			\draw[lv, domain=-0.3:0.3, samples=25] plot ({3.25-sqrt(\x*\x+\c)}, {\y+\x});
+			\draw[lv, domain=-0.3:0.3, samples=25] plot ({3.25+\x}, {\y+sqrt(\x*\x+\c)});
+			\draw[lv, domain=-0.3:0.3, samples=25] plot ({3.25+\x}, {\y-sqrt(\x*\x+\c)});
+		}
+	}
+	\foreach \y in {1.6,0.6,-0.6,-1.6} \fill (3.25,\y) circle (1.4pt);
+	\node[right] at (3.75,1.6) {$\lambda=2$};
+	\node[right] at (3.75,0.6) {$\lambda=1$};
+	\node[right] at (3.75,-0.6) {$\lambda=1$};
+	\node[right] at (3.75,-1.6) {$\lambda=0$};
+	\node at (-1.25,1.45) {$T^2$};
+\end{tikzpicture}
+
+%%FIG W(z)=z^2/2의 Lefschetz thimble: h=−Re(W/ħ)의 등위선과 수렴 영역 Re(W/ħ)<0(음영), 그리고 −∇h의 흐름을 따라 critical point p로 들어가는 Γ_p (Morse_Theory_and_Stationary_Phase-3.svg)
+\begin{tikzpicture}[scale=1.1]
+	\fill[accent1, opacity=0.15] (0,0) -- (-2,2) -- (2,2) -- cycle;
+	\fill[accent1, opacity=0.15] (0,0) -- (-2,-2) -- (2,-2) -- cycle;
+	\begin{scope}
+		\clip (-2,-2) rectangle (2,2);
+		\foreach \c in {0.35,1.2,2.4} {
+			\draw[black!50, thin, domain=-2:2, samples=60] plot ({sqrt(\x*\x+\c)}, {\x});
+			\draw[black!50, thin, domain=-2:2, samples=60] plot ({-sqrt(\x*\x+\c)}, {\x});
+			\draw[black!50, thin, domain=-2:2, samples=60] plot ({\x}, {sqrt(\x*\x+\c)});
+			\draw[black!50, thin, domain=-2:2, samples=60] plot ({\x}, {-sqrt(\x*\x+\c)});
+		}
+	\end{scope}
+	\draw[black!50, densely dashed] (-2,-2) -- (2,2);
+	\draw[black!50, densely dashed] (-2,2) -- (2,-2);
+	\draw[densely dashed] (-2.2,0) -- (2.2,0);
+	\draw[accent1, very thick, decoration={markings, mark=at position 0.25 with {\arrow{>}}, mark=at position 0.78 with {\arrowreversed{>}}}, postaction={decorate}] (0,-2.2) -- (0,2.2) node[above] {$\Gamma_p$};
+	\fill (0,0) circle (2pt) node[below right] {$p$};
+	\node[fill=white, inner sep=1pt] at (1.15,1.7) {$\operatorname{Re}(W/\hbar)<0$};
+\end{tikzpicture}
+
+\end{document}

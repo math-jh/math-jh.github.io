@@ -38,7 +38,11 @@ $\mathbb{R}^n$의 convex polytope $\Delta$가 *Delzant polytope<sub>델잔트 �
 3. (*smooth*, 또는 *unimodular*) 각 꼭짓점에서 위 $v_1,\ldots,v_n$을 $\mathbb{Z}^n$의 $\mathbb{Z}$-basis가 되도록 택할 수 있다.
 :::
 
-세 조건은 점점 강해지는 정수론적 매끄러움의 단계이다. 조건 1은 꼭짓점이 $n$개의 facet의 횡단 교차로만 생김을 요구하여, 가령 정팔면체의 꼭짓점처럼 $n$개보다 많은 facet이 모이는 경우를 배제한다. 조건 3은 꼭짓점에서 나가는 $n$개의 모서리 방향이 lattice의 basis를 이룬다는 것으로, 동치로는 그 $n$개의 primitive 벡터를 열로 갖는 $n\times n$ 행렬의 행렬식이 $\pm1$이라는 조건이다. 이는 [§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="k2r9m" }에서 maximal cone의 generator들이 lattice의 basis일 때 toric variety가 smooth였던 조건과 정확히 같은 형태이며, 실제로 두 매끄러움은 같은 대응의 양면이다.
+세 조건은 점점 강해지는 정수론적 매끄러움의 단계이다. 조건 1은 꼭짓점이 $n$개의 facet의 횡단 교차로만 생김을 요구하여, 가령 정팔면체의 꼭짓점처럼 $n$개보다 많은 facet이 모이는 경우를 배제한다. 조건 3은 꼭짓점에서 나가는 $n$개의 모서리 방향이 lattice의 basis를 이룬다는 것으로, 동치로는 그 $n$개의 primitive 벡터를 열로 갖는 $n\times n$ 행렬의 행렬식이 $\pm1$이라는 조건이다.
+
+{% diagram Math/Toric_Geometry/Delzant_Construction-1.svg width="21.76em" alt="Delzant 조건 3의 의미: 꼭짓점의 두 모서리 벡터가 Z^2의 basis이면(det=1) 그 평행사변형에 다른 lattice point가 없고, det=2이면 그 안에 lattice point가 하나 더 있어 smooth가 아니다" %}
+
+이는 [§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="k2r9m" }에서 maximal cone의 generator들이 lattice의 basis일 때 toric variety가 smooth였던 조건과 정확히 같은 형태이며, 실제로 두 매끄러움은 같은 대응의 양면이다.
 
 ::: 참고 3
 조건 3은 각 꼭짓점 $p$에서의 국소 모형을 표준화한다. 꼭짓점 $p$에서 만나는 $n$개의 facet의 안쪽을 향하는 primitive 법선 벡터 $u_1,\ldots,u_n\in\mathbb{Z}^n$이 lattice의 basis를 이룰 때, 다면체는 $p$ 근방에서 표준 양사분면 $\mathbb{R}_{\geq0}^n$의 평행이동과 $\GL(n;\mathbb{Z})$ 변환으로 옮겨진다. 이 표준 모형이 아래 구성에서 각 꼭짓점에 대응하는 부분이 정확히 $\mathbb{C}^n$의 표준 toric chart가 되도록 보장하며, 그것이 결과 variety의 smoothness의 근원이다. Simple·rational만 만족하고 smooth가 깨지면 같은 구성이 smooth variety 대신 symplectic orbifold를 낳는다.
@@ -205,6 +209,8 @@ $$\Delta_a=\{x\in\mathbb{R}^2\mid x_1\geq0,\ x_2\geq0,\ x_1\leq1,\ x_2\leq h-a x
 을 생각하자 (여기서 $h>a$로 두어 다면체가 비지 않게 한다). 네 facet의 안쪽 법선은 $u_1=e_1$, $u_2=e_2$, $u_3=-e_1$, $u_4=(-a,-1)$이고, 위쪽 모서리의 기울기가 $-a$이다. 각 꼭짓점에서 만나는 두 법선의 행렬식을 보면, 가령 $(1,h-a)$에서 $\{-e_1,(-a,-1)\}$의 행렬식은 $\det\begin{pmatrix}-1&-a\\0&-1\end{pmatrix}=1$이고 나머지 꼭짓점에서도 $\pm1$이므로 $\Delta_a$은 Delzant polytope이다.
 
 이 다면체가 정의하는 symplectic toric manifold $M_{\Delta_a}$은 *Hirzebruch surface<sub>히르체브루흐 곡면</sub>* $\mathbb{F}_a=\mathbb{P}(\mathcal{O}_{\mathbb{P}^1}\oplus\mathcal{O}_{\mathbb{P}^1}(a))$이다. $a=0$이면 $\Delta_0$은 직사각형이 되어 [예시 9](#ex9){: data-lid="d7g0y" }의 $\mathbb{F}_0=\mathbb{CP}^1\times\mathbb{CP}^1$로 환원되고, $a$이 커질수록 사다리꼴이 기울어지며 위쪽 모서리의 법선 $(-a,-1)$이 비틀린다. $\beta:\mathbb{Z}^4\rightarrow\mathbb{Z}^2$은 네 법선 $e_1,e_2,-e_1,(-a,-1)$로 주어지고 그 kernel은 $\mathfrak{n}=\mathbb{Z}\cdot(1,0,1,0)\oplus\mathbb{Z}\cdot(0,1,-a,1)$이며, 대응하는 subtorus $N\subseteq\mathbb{T}^4$의 비대각 action이 $\mathbb{C}^4$을 비틀어 축약함으로써 $\mathbb{CP}^1$ 위의 비자명한 $\mathbb{CP}^1$-다발을 낳는다. 대수 쪽에서 $\Delta_a$의 normal fan은 ray $e_1,e_2,-e_1,(-a,-1)$이 생성하는 fan으로, 정확히 $\mathbb{F}_a$의 표준 fan이며 [명제 7](#prop7){: data-lid="g84gz" }이 다시 확인된다.
+
+{% interactive Math/Toric_Geometry/Delzant_Construction-2 width="24em" alt="a와 h를 바꾸면 Hirzebruch surface의 Delzant polytope Δ_a와 네 facet의 안쪽 법선 u_1, …, u_4가 변하고, 오른쪽의 normal fan에서 ray u_4=(−a,−1)이 함께 비틀린다" %}
 :::
 
 세 예시는 Delzant polytope의 조합론적 변형이 symplectic toric manifold의 위상적 변형으로 직접 번역됨을 보여 준다. 단체를 정사각형으로 바꾸면 $\mathbb{CP}^2$이 $\mathbb{CP}^1\times\mathbb{CP}^1$이 되고, 정사각형을 사다리꼴로 비틀면 Hirzebruch surface들의 족이 나온다. 다면체의 facet을 잘라내는 조작은 variety의 blow-up에, 모서리의 기울기를 바꾸는 조작은 다발 구조의 비틀림에 대응한다. 이렇게 Delzant 정리는 symplectic manifold의 분류 문제 하나를 lattice polytope의 조합론으로 온전히 옮겨 놓는다.

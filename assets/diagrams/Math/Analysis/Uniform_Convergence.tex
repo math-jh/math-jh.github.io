@@ -1,0 +1,39 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG f_n(x) = √(x^2 + 1/n^2)의 균등수렴과 도함수 f_n′의 sgn x로의 수렴 (n = 1, 5) (Uniform_Convergence-2.svg)
+\begin{tikzpicture}[x=1.2cm, y=1.2cm]
+\tikzset{axes/.style={->, black!50, line width=0.4pt}}
+\draw[axes] (-1.7,0) -- (1.8,0) node[right, black] {$x$};
+\draw[axes] (0,-0.2) -- (0,2.0);
+\draw[black, thick] (-1.6,1.6) -- (0,0) -- (1.6,1.6);
+\draw[accent1] plot[domain=-1.6:1.6, samples=120] (\x,{sqrt(\x*\x+1)});
+\draw[accent2] plot[domain=-1.6:1.6, samples=160] (\x,{sqrt(\x*\x+0.04)});
+\node[accent1, above left] at (0,1) {$f_1$};
+\draw[accent2, line width=0.4pt] (0.17,0.26) -- (0.5,0.14);
+\node[accent2, right] at (0.48,0.14) {$f_5$};
+\node[below right] at (1.15,1.15) {$\lvert x\rvert$};
+\begin{scope}[xshift=5.0cm, y=1.1cm]
+\draw[axes] (-1.7,0) -- (1.8,0) node[right, black] {$x$};
+\draw[axes] (0,-1.45) -- (0,1.6);
+\draw[black, thick] (-1.6,-1) -- (0,-1);
+\draw[black, thick] (0,1) -- (1.6,1);
+\draw[accent1] plot[domain=-1.6:1.6, samples=120] (\x,{\x/sqrt(\x*\x+1)});
+\draw[accent2] plot[domain=-1.6:1.6, samples=200] (\x,{\x/sqrt(\x*\x+0.04)});
+\fill[black] (0,0) circle (1.6pt);
+\draw[black, fill=white] (0,1) circle (1.6pt);
+\draw[black, fill=white] (0,-1) circle (1.6pt);
+\node[accent1, below right] at (1.2,0.77) {$f_1'$};
+\draw[accent2, line width=0.4pt] (0.1,0.45) -- (0.62,0.17);
+\node[accent2, right] at (0.6,0.17) {$f_5'$};
+\node[above] at (1.15,1) {$\operatorname{sgn} x$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

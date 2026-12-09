@@ -1,0 +1,36 @@
+# 명제 5 뒤. (-1, 0) 을 지나는 기울기 t = n/m 직선이 단위원과 다시 만나는 유리점.
+# 그 점의 좌표를 통분하면 (원시) 피타고라스 세 쌍이 나온다. 직각삼각형은 그 세 쌍을 1/c 로 줄인 것.
+v: 1
+import: [plot, geom]
+view:
+  x: [-1.35, 1.35]
+  y: [-1.25, 1.25]
+  aspect: 1
+  axes: xy
+params:
+  m: { slider: [1, 9], step: 1, value: 2 }
+  n: { slider: [-9, 9], step: 1, value: 1 }
+let:
+  t: n / m
+  px: (1 - t^2) / (1 + t^2)
+  py: 2 * t / (1 + t^2)
+  A: abs(m^2 - n^2)
+  B: abs(2 * m * n)
+  C: m^2 + n^2
+  g: gcd(gcd(A, B), C)
+draw:
+  - circle: [0, 0]
+    r: 1
+    style: muted
+  - polygon: [[0, 0], [px, 0], [px, py]]
+    style: accent2
+  - line: [[-1, 0], [px, py]]
+    style: accent
+  - point: [-1, 0]
+    style: ink
+  - point: [px, py]
+    size: 6
+    style: accent
+readout:
+  - 't = \frac{\val{n}}{\val{m}}, \quad (x, y) = \left(\frac{\val{m^2 - n^2}}{\val{C}}, \frac{\val{2 * m * n}}{\val{C}}\right)'
+  - '\val{A / g}^2 + \val{B / g}^2 = \val{C / g}^2'

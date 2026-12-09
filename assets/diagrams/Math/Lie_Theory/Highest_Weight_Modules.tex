@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG sl_3의 weight 평면에서 M(λ)의 weight가 놓인 cone과 L(λ)의 육각형 (Highest_Weight_Modules-1.svg)
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \clip (-2.8, -2.45) rectangle (2.3, 1.8);
+    \fill[accent1!10] (1, 1.1547) -- (-2.8, 1.1547) -- (-2.8, -2.45) -- (2.3, -2.45) -- (2.3, -1.0981) -- cycle;
+    \draw[accent1, line width=0.6pt] (-2.8, 1.1547) -- (1, 1.1547) -- (2.3, -1.0981);
+    \filldraw[fill=accent1!30, draw=accent1, line width=1.1pt]
+      (-0.5, -1.4434) -- (0.5, -1.4434) -- (1.5, 0.2887) -- (1, 1.1547) -- (-1, 1.1547) -- (-1.5, 0.2887) -- cycle;
+    \draw[black!50, dashed, line width=0.6pt] (2.3, 1.3279) -- (0, 0) -- (0, 1.8);
+    \foreach \p in {(2.0000,1.1547), (1.0000,1.1547), (1.5000,0.2887), (2.0000,-0.5774), (0.0000,1.1547), (0.5000,0.2887), (1.0000,-0.5774), (1.5000,-1.4434), (2.0000,-2.3094), (-1.0000,1.1547), (-0.5000,0.2887), (0.0000,-0.5774), (0.5000,-1.4434), (1.0000,-2.3094), (-2.0000,1.1547), (-1.5000,0.2887), (-1.0000,-0.5774), (-0.5000,-1.4434), (0.0000,-2.3094), (-2.5000,0.2887), (-2.0000,-0.5774), (-1.5000,-1.4434), (-1.0000,-2.3094), (-2.5000,-1.4434), (-2.0000,-2.3094)} \fill[black!50] \p circle (1.1pt);
+    \foreach \p in {(1.0000,1.1547), (1.5000,0.2887), (0.0000,1.1547), (0.5000,0.2887), (1.0000,-0.5774), (-1.0000,1.1547), (-0.5000,0.2887), (0.0000,-0.5774), (0.5000,-1.4434), (-1.5000,0.2887), (-1.0000,-0.5774), (-0.5000,-1.4434)} \fill[accent2] \p circle (2.2pt);
+  \end{scope}
+  \draw[->, line width=0.8pt] (0, 0) -- (1, 0) node[below, inner sep=2pt] {$\alpha_1$};
+  \draw[->, line width=0.8pt] (0, 0) -- (-0.5, 0.866) node[left, inner sep=2pt] {$\alpha_2$};
+  \fill (0, 0) circle (1.3pt);
+  \node[above right, inner sep=1.5pt] at (1, 1.1547) {$\lambda$};
+  \node at (-2.0, -1.9) {$M(\lambda)$};
+  \node at (0, -1.02) {$L(\lambda)$};
+\end{tikzpicture}
+
+\end{document}

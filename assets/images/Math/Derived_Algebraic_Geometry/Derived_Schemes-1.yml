@@ -1,0 +1,34 @@
+# 예시 17 상자 끝. f = x_1^2 x_2 를 f_t = x_1^2 x_2 + t(x_1^2 + x_2^2) 로 섭동한다.
+# ∂_1 f_t = 2 x_1 (x_2 + t) = 0 은 두 직선 x_1 = 0, x_2 = -t 이고, ∂_2 f_t = x_1^2 + 2t x_2 = 0 은 포물선 x_2 = -x_1^2/(2t).
+# t ≠ 0 이면 둘은 (0, 0), (±√2 t, -t) 세 점에서 횡단적으로 만나고, t = 0 이면 직선 x_1 = 0 을 공통 성분으로 가진다
+# (∂_2 f_0 = x_1^2 의 영점은 그 직선을 두 겹으로 센 것).
+v: 1
+import: [plot, geom]
+view:
+  x: [-1.6, 1.6]
+  y: [-1.2, 1.2]
+  aspect: 1
+params:
+  t: { slider: [-0.5, 0.5], step: 0.01, value: 0.3 }
+draw:
+  - line: [[0, -1], [0, 1]]
+    style: accent
+    label: '\partial_1 f_t = 0'
+  - line: [[-1, '-t'], [1, '-t']]
+    style: accent
+  - curve: ['s', '-s^2 / (2 * t)']
+    over: [s, -1.7, 1.7]
+    style: accent2
+    if: 'abs(t) > 0.005'
+    label: '\partial_2 f_t = 0'
+  - line: [[0, -1], [0, 1]]
+    style: accent2
+    stroke: dashed
+    if: 'abs(t) <= 0.005'
+  - point: [0, 0]
+    if: 'abs(t) > 0.005'
+  - point: ['sqrt(2) * t', '-t']
+    if: 'abs(t) > 0.005'
+  - point: ['-sqrt(2) * t', '-t']
+    if: 'abs(t) > 0.005'
+readout: 'f_t = \x_1^2\x_2 + t(\x_1^2 + \x_2^2)'

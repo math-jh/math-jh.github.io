@@ -1,0 +1,56 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 직사각형 R 안에서 기울기 ±M인 두 직선이 이루는 나비넥타이 영역과 해의 그래프 (Existence_Uniqueness_ODE-1.svg)
+\begin{tikzpicture}[x=1.2cm, y=1.2cm]
+\draw[black] (-3,-1.2) rectangle (3,1.2);
+\fill[accent1, opacity=0.2] (0,0) -- (1.5,1.2) -- (1.5,-1.2) -- cycle;
+\fill[accent1, opacity=0.2] (0,0) -- (-1.5,1.2) -- (-1.5,-1.2) -- cycle;
+\draw[accent1] (-1.5,-1.2) -- (1.5,1.2);
+\draw[accent1] (-1.5,1.2) -- (1.5,-1.2);
+\draw[accent1, densely dashed] (1.5,1.2) -- (2.25,1.8);
+\draw[accent1, densely dashed] (1.5,-1.2) -- (2.25,-1.8);
+\draw[accent1, densely dashed] (-1.5,1.2) -- (-2.25,1.8);
+\draw[accent1, densely dashed] (-1.5,-1.2) -- (-2.25,-1.8);
+\draw[black!50, densely dashed] (1.5,-1.2) -- (1.5,-1.55);
+\draw[black!50, densely dashed] (-1.5,-1.2) -- (-1.5,-1.55);
+\draw[accent2, thick] plot[domain=-1.5:1.5, samples=60] (\x,{0.6*sin(\x r)});
+\fill[black] (0,0) circle (1.6pt);
+\node[below] at (0,-0.08) {$(t_0, y_0)$};
+\node[below] at (-1.5,-1.55) {$t_0-\frac{b}{M}$};
+\node[below] at (1.5,-1.55) {$t_0+\frac{b}{M}$};
+\node[below right] at (-3,-1.2) {$t_0-a$};
+\node[below left] at (3,-1.2) {$t_0+a$};
+\node[right] at (3,1.2) {$y_0+b$};
+\node[right] at (3,-1.2) {$y_0-b$};
+\node[above left] at (3,-1.2) {$R$};
+\node[accent2, above] at (0.95,0.5) {$\varphi$};
+\node[accent1, above right] at (2.25,1.8) {$y_0+M(t-t_0)$};
+\end{tikzpicture}
+
+%%FIG y′ = 3y^{2/3}, y(0) = 0의 해들 (Existence_Uniqueness_ODE-2.svg)
+\begin{tikzpicture}[x=1.4cm, y=0.75cm]
+\tikzset{axes/.style={->, black!50, line width=0.4pt}}
+\draw[axes] (-2.6,0) -- (2.7,0) node[right, black] {$t$};
+\draw[axes] (0,-2.8) -- (0,2.9) node[above, black] {$y$};
+\begin{scope}
+\clip (-2.6,-2.6) rectangle (2.6,2.6);
+\foreach \c in {0, 0.6, 1.2} {
+  \draw[black!50] plot[domain=\c:2.6, samples=40] (\x,{(\x-\c)^3});
+  \draw[black!50] plot[domain=-2.6:-\c, samples=40] (\x,{(\x+\c)^3});
+}
+\draw[accent1, thick] plot[domain=-2.6:-1.2, samples=40] (\x,{(\x+1.2)^3}) -- (0.6,0) -- plot[domain=0.6:2.6, samples=40] (\x,{(\x-0.6)^3});
+\end{scope}
+\fill[black] (0,0) circle (1.6pt);
+\draw[black!50] (-1.2,0.08) -- (-1.2,-0.08) node[below, black] {$c_1$};
+\draw[black!50] (0.6,0.08) -- (0.6,-0.08) node[below, black] {$c_2$};
+\node[accent1, above] at (1.975,2.6) {$\varphi_{c_1, c_2}$};
+\end{tikzpicture}
+
+\end{document}

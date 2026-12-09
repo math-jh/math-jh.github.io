@@ -112,7 +112,11 @@ $$f:(I^n,\partial I^n,J^{n-1})\rightarrow(X,A,x_0),$$
 곧 $\partial I^n$을 $A$로, $J^{n-1}$을 $x_0$으로 보내는 연속함수들의 (같은 형태의 조건을 유지하는) homotopy equivalence class들의 집합을 쌍 $(X,A)$의 *relative homotopy group<sub>상대 호모토피 군</sub>* $\pi_n(X,A,x_0)$이라 부른다.
 :::
 
-정의에서 $f$는 남은 face $I^{n-1}$을 $A$로 보내지만 반드시 $x_0$으로 보내지는 않는다. $\pi_n(X,A,x_0)$은 $n\geq 2$에 대하여 [정의 1](#def1){: data-lid="c98vz" }에서와 같은 방식의 곱으로 group이 되며, $n\geq 3$이면 abelian group이다. $n=1$인 경우에는 일반적으로 base point를 가진 집합일 뿐이다. 특별히 $A=\{x_0\}$인 경우, 조건 "$\partial I^n$을 $A=\{x_0\}$으로 보낸다"는 [정의 1](#def1){: data-lid="9dztq" }의 조건과 같아지므로
+정의에서 $f$는 남은 face $I^{n-1}$을 $A$로 보내지만 반드시 $x_0$으로 보내지는 않는다.
+
+{% diagram Math/Algebraic_Topology/Fibrations-2.svg width="7.34em" alt="I^2의 아랫변은 A로, 나머지 세 변은 x_0으로" %}
+
+$\pi_n(X,A,x_0)$은 $n\geq 2$에 대하여 [정의 1](#def1){: data-lid="c98vz" }에서와 같은 방식의 곱으로 group이 되며, $n\geq 3$이면 abelian group이다. $n=1$인 경우에는 일반적으로 base point를 가진 집합일 뿐이다. 특별히 $A=\{x_0\}$인 경우, 조건 "$\partial I^n$을 $A=\{x_0\}$으로 보낸다"는 [정의 1](#def1){: data-lid="9dztq" }의 조건과 같아지므로
 
 $$\pi_n(X,\{x_0\},x_0)=\pi_n(X,x_0)$$
 

@@ -1,0 +1,36 @@
+# 보조정리 2 증명 뒤. [0, 3] 위의 f(x) = 1 + x/2 + sin(2x) 를 n 등분 (n = 1, 2, 4, …, 32 — 차례로 세분) 한
+# 분할의 상합·하합 직사각형. 세분할수록 상합은 줄고 하합은 늘며 U - L 이 0 으로 간다.
+# readout 의 sup·inf 는 칸마다 33 점 표본 (riemann 그리기와 같은 방식).
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-0.15, 3.2]
+  y: [-0.2, 3.3]
+  aspect: 0.7
+params:
+  r: { choice: ['$1$', '$2$', '$4$', '$8$', '$16$', '$32$'], value: '$2$', label: 'n' }
+let:
+  f(x): 1 + x / 2 + sin(2 * x)
+  n: 2^r
+  h: 3 / n
+  U: sum(i, 1, n, h * maxof(j, 0, 32, f((i - 1) * h + j * h / 32)))
+  L: sum(i, 1, n, h * minof(j, 0, 32, f((i - 1) * h + j * h / 32)))
+draw:
+  - riemann: f
+    n: n
+    from: 0
+    to: 3
+    rule: upper
+    style: accent
+    label: 'U(P, f)'
+  - riemann: f
+    n: n
+    from: 0
+    to: 3
+    rule: lower
+    style: accent2
+    label: 'L(P, f)'
+  - curve: [t, f(t)]
+    over: [t, 0, 3]
+    style: ink
+readout: 'U(P, f) - L(P, f) = \val[4]{U - L}'

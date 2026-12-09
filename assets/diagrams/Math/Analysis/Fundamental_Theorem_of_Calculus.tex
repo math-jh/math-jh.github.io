@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 높이 f(x_0) - ε과 f(x_0) + ε인 두 직사각형 사이에 끼인 띠 F(x_0 + h) - F(x_0) (Fundamental_Theorem_of_Calculus-1.svg)
+\begin{tikzpicture}[x=1.6cm, y=1.6cm]
+\tikzset{axes/.style={->, black!50, line width=0.4pt}}
+\fill[accent1, opacity=0.25] (1.4,0) -- plot[domain=1.4:2.3, samples=40] (\x,{1.5+0.4*sin(1.4*\x r)}) -- (2.3,0) -- cycle;
+\draw[accent2] (1.4,0) rectangle (2.3,1.42);
+\draw[accent2, densely dashed] (1.4,1.42) -- (1.4,2.32) -- (2.3,2.32) -- (2.3,1.42);
+\draw[black!50, densely dotted] (0,2.32) -- (1.4,2.32);
+\draw[black!50, densely dotted] (0,1.42) -- (1.4,1.42);
+\draw[black!50, densely dotted] (0,1.87) -- (1.4,1.87);
+\draw[black] plot[domain=0.2:3.4, samples=80] (\x,{1.5+0.4*sin(1.4*\x r)});
+\draw[axes] (-0.1,0) -- (3.6,0) node[right] {$t$};
+\draw[axes] (0,-0.1) -- (0,2.6);
+\node[below] at (1.4,0) {$x_0$};
+\node[below] at (2.3,0) {$x_0+h$};
+\node[left] at (0,2.32) {$f(x_0)+\varepsilon$};
+\node[left] at (0,1.87) {$f(x_0)$};
+\node[left] at (0,1.42) {$f(x_0)-\varepsilon$};
+\node[above] at (3.3,1.5) {$f$};
+\end{tikzpicture}
+
+\end{document}

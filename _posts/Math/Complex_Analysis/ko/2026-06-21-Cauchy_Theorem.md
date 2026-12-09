@@ -47,6 +47,8 @@ $$\mathrm{length}(\partial T^{(n)}) = \frac{L}{2^n}, \qquad \operatorname{diam}(
 
 이다. 삼각형들은 콤팩트이고 직경이 $0$으로 줄어드는 감소열이므로, [\[해석학\] §컴팩트성, ⁋정리 10](/ko/math/analysis/compactness#thm10){: data-lid="mo8y8" }에 의해 그 교집합은 단 한 점으로 이루어져 $\bigcap_n T^{(n)} = \{z_0\}$이며 $z_0 \in T \subseteq \Omega$이다.
 
+{% diagram Math/Complex_Analysis/Cauchy_Theorem-1.svg width="22.64em" alt="삼각형을 네 개로 나누면 내부 변의 적분은 서로 반대 방향이라 상쇄되고, 고른 삼각형들의 감소열은 한 점으로 줄어든다" %}
+
 **$z_0$에서의 일차 근사.** $f$가 $z_0$에서 복소미분가능하므로, 임의의 $\varepsilon > 0$에 대해 $\delta > 0$이 있어 $\lvert z - z_0\rvert < \delta$이면
 
 $$f(z) = f(z_0) + f'(z_0)(z - z_0) + r(z), \qquad \lvert r(z)\rvert \leq \varepsilon\lvert z - z_0\rvert$$
@@ -161,6 +163,8 @@ $$\int_{\Gamma_{j-1}} f\dd{z} = \int_{\Gamma_j} f\dd{z}$$
 
 이다. $j = 1, \ldots, m$에 대해 이를 이으면 $\int_{\Gamma_0} f\dd{z} = \int_{\Gamma_m} f\dd{z}$이다.
 
+{% diagram Math/Complex_Analysis/Cauchy_Theorem-2.svg width="20.56em" alt="homotopy의 격자에서 이웃한 다각선 사이의 사각형들은 공통 원판 안에 들고, 공유하는 세로변의 적분은 상쇄된다" %}
+
 끝으로 다각선 $\Gamma_0$과 곡선 $\gamma_0$의 적분이 같음을 본다. 각 $i$에 대해 호 $\gamma_0\vert_{[t_{i-1}, t_i]}$와 선분 $[w_{i-1,0}, w_{i,0}]$은 같은 끝점을 갖고 둘 다 공통 원판 $D_i$ 안에 있다. [정리 3](#thm3){: data-lid="s4dnz" }에 의해 이 원판 위에서 $f$가 원시함수를 가지므로 두 경로의 적분이 끝값의 차로 같아져 일치하며 ([§복소적분, ⁋따름정리 9](/ko/math/complex_analysis/complex_integration#cor9){: data-lid="k226f" }의 경로 독립), $i$에 대해 더하면 $\int_{\gamma_0} f\dd{z} = \int_{\Gamma_0} f\dd{z}$이다. 같은 논증으로 $\int_{\gamma_1} f\dd{z} = \int_{\Gamma_m} f\dd{z}$이므로, 위 결과와 합쳐 $\int_{\gamma_0} f\dd{z} = \int_{\gamma_1} f\dd{z}$를 얻는다.
 
 Null-homotopic한 closed 곡선의 경우, closed 곡선에 대한 homotopy를 같은 방식으로 다루면 ($H(a,s) = H(b,s)$이라 $w_{0,j} = w_{n,j}$이고, 양 끝 세로변이 길이 $0$인 대신 같은 선분을 서로 반대 방향으로 지나 상쇄됨) 그 적분이 상수 곡선의 적분과 같고, 상수 곡선의 적분은 $0$이다.
@@ -199,6 +203,8 @@ $$n(\gamma, z_0) = \frac{1}{2\pi i}\oint_\gamma \frac{\dd{z}}{z - z_0}$$
 
 으로 정의한다.
 :::
+
+{% interactive Math/Complex_Analysis/Cauchy_Theorem-3 width="22em" alt="스스로 교차하는 closed 곡선의 회전수가 점의 위치에 따라 2, 1, 0, -1로 바뀌는 모습" %}
 
 회전수는 closed path $\gamma$가 점 $z_0$의 둘레를 반시계방향으로 몇 바퀴 도는지를 세는 정수이다. 적분 $\oint_\gamma \dd{z}/(z - z_0)$의 피적분함수 $1/(z - z_0)$은 $z_0$을 중심으로 한 편각의 미소 변화를 재므로, 경로를 한 바퀴 돌며 그 편각의 총 변화량을 모은 것이 적분이고, 이를 $2\pi i$로 나누면 회전 횟수가 된다. 가령 $z_0$을 중심으로 반시계방향으로 한 번 도는 원에 대해서는 [§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="l3rjd" }의 계산에서 $n(\gamma, z_0) = 1$이고, 같은 원을 거꾸로 돌면 $-1$, $z_0$을 감지 않는 경로에 대해서는 $0$이다. 이 양이 항상 정수임을 보인다.
 

@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 삼각형의 변을 원으로 방사 projection한 세 호 (Borsuk_Ulam_Theorem-1.svg)
+\begin{tikzpicture}
+  \def\R{1.8}
+  \def\r{0.95}
+  \foreach \t in {90, 210, 330}
+    \draw[black!50, dashed, line width=0.5pt] (0, 0) -- (\t:\R);
+  \draw[accent1, line width=1.8pt] (210:\R) arc[start angle=210, end angle=330, radius=\R];
+  \draw[accent2, line width=1.8pt] (330:\R) arc[start angle=-30, end angle=90, radius=\R];
+  \draw[line width=1.8pt] (90:\R) arc[start angle=90, end angle=210, radius=\R];
+  \draw[accent1, line width=1.1pt] (210:\r) -- (330:\r);
+  \draw[accent2, line width=1.1pt] (330:\r) -- (90:\r);
+  \draw[line width=1.1pt] (90:\r) -- (210:\r);
+  \fill (0, 0) circle (1.4pt);
+  \node at (270:0.72) {$F_0$};
+  \node at (30:0.72) {$F_1$};
+  \node at (150:0.72) {$F_2$};
+  \node at (270:2.2) {$C_0$};
+  \node at (30:2.2) {$C_1$};
+  \node at (150:2.2) {$C_2$};
+\end{tikzpicture}
+
+\end{document}

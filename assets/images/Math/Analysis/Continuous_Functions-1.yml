@@ -1,0 +1,33 @@
+# 예시 7 의 1 (x^2, 정의역 R) 안. ε = 2 를 고정하고 a 를 끌면, (a - δ, a + δ) 에서 |x^2 - a^2| < ε 이 되는
+# 가장 큰 δ(a) = sqrt(a^2 + ε) - a 가 a 가 커질수록 0 으로 줄어든다 (오른쪽 끝이 먼저 띠를 벗어난다).
+v: 1
+import: [plot, geom]
+view:
+  x: [-1, 4.5]
+  y: [-1, 21]
+  aspect: 0.2
+params:
+  a: { drag: x-axis, range: [0, 4], step: 0.01, value: 1, knob: dot }
+let:
+  eps: 2
+  f(x): x^2
+  d: sqrt(a^2 + eps) - a
+draw:
+  - fill: ['a^2 - eps', 'a^2 + eps']
+    style: accent
+  - fill: ['-inf', 'inf']
+    from: a - d
+    to: a + d
+    style: accent2
+  - graph: f
+    style: ink
+  - segment: [[a, 0], [a, 'a^2']]
+    style: muted
+    stroke: dotted
+  - point: [a, 'a^2']
+    size: 3.5
+    style: ink
+  - point: ['a + d', 'a^2 + eps']
+    size: 3
+    style: hole
+readout: '\varepsilon = 2,\quad \delta(a) = \val[3]{d}'

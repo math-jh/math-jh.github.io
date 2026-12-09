@@ -1,0 +1,45 @@
+# 예시 12 의 1. 왼쪽 원 위의 z 를 1 에서부터 돌리면 오른쪽에서 z^k 가 k 배 빠르게 돈다.
+# 오른쪽 자취는 지나온 바퀴가 겹치지 않게 안쪽으로 조금씩 물려 그린 것(끝점 z^k 만 단위원 위).
+# z 가 한 바퀴 돌면 z^k 는 k 바퀴 — deg f_k = k.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.75, 2.75]
+  y: [-1.35, 1.42]
+  aspect: 1
+  axes: none
+params:
+  k: { slider: [-3, 3], step: 1, value: 2 }
+  s: { drag: curve, at: ['-1.38 + cos(s)', 'sin(s)'], range: [0, '2 * pi'], step: 0.01, value: 5.2 }
+let:
+  rho(t): 1 + 0.13 * abs(k) * (t - s) / (2 * pi)
+draw:
+  - circle: [-1.38, 0]
+    r: 1
+    style: muted
+  - circle: [1.38, 0]
+    r: 1
+    style: muted
+  - curve: ['-1.38 + cos(t)', 'sin(t)']
+    over: [t, 0, s]
+    style: accent
+  - curve: ['1.38 + rho(t) * cos(k * t)', 'rho(t) * sin(k * t)']
+    over: [t, 0, s]
+    samples: 800
+    style: accent
+  - point: [-0.38, 0]
+    style: ink
+  - point: [2.38, 0]
+    style: ink
+  - point: ['1.38 + cos(k * s)', 'sin(k * s)']
+    style: accent
+  - arrow: [[-0.25, 0], [0.25, 0]]
+    style: ink
+  - text: 'f_k'
+    at: [0, 0.05]
+    pos: above
+  - text: 'z'
+    at: ['-1.38 + 1.2 * cos(s)', '1.2 * sin(s)']
+  - text: 'z^{\val{k}}'
+    at: ['1.38 + 1.24 * cos(k * s)', '1.24 * sin(k * s)']
+readout: '\deg f_k = \val{k}'

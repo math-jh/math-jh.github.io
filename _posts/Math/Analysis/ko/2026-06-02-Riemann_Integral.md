@@ -15,7 +15,7 @@ published: false
 
 ---
 
-구간 $[a,b]$ 위의 bounded function $f$의 적분은 그래프 아래의 넓이를 직사각형 띠들로 근사하여 얻는다. [\[미적분학\] §적분, ⁋정의 9](/ko/math/calculus/integration#def9){: data-lid="pwj8v" }에서는 분할의 각 부분구간에서 임의로 고른 점의 함숫값을 높이로 하는 Riemann 합의 극한으로 이를 정의하였다. 이 글에서는 점을 고르는 대신 각 부분구간에서 $f$의 infimum과 supremum을 높이로 삼는 Darboux 합을 쓴다. 부분구간에서 고른 점의 함숫값은 infimum과 supremum 사이에 있으므로 어떤 Riemann 합도 같은 분할의 두 Darboux 합 사이에 놓이고, 두 Darboux 합이 같은 값으로 모이면 Riemann 합의 극한도 그 값이 된다. 이 방식의 적분가능성은 Riemann 합의 극한으로 정의한 적분가능성과 동치이며 적분값도 같다. 극한을 직접 다루는 대신 상합과 하합이라는 두 개의 실수만 비교하면 되므로 증명이 훨씬 간결해진다.
+구간 $[a,b]$ 위의 bounded function $f$의 적분은 그래프 아래의 넓이를 직사각형 띠들로 근사하여 얻는다. [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="pwj8v" }에서는 분할의 각 부분구간에서 임의로 고른 점의 함숫값을 높이로 하는 Riemann 합의 극한으로 이를 정의하였다. 이 글에서는 점을 고르는 대신 각 부분구간에서 $f$의 infimum과 supremum을 높이로 삼는 Darboux 합을 쓴다. 부분구간에서 고른 점의 함숫값은 infimum과 supremum 사이에 있으므로 어떤 Riemann 합도 같은 분할의 두 Darboux 합 사이에 놓이고, 두 Darboux 합이 같은 값으로 모이면 Riemann 합의 극한도 그 값이 된다. 이 방식의 적분가능성은 Riemann 합의 극한으로 정의한 적분가능성과 동치이며 적분값도 같다. 극한을 직접 다루는 대신 상합과 하합이라는 두 개의 실수만 비교하면 되므로 증명이 훨씬 간결해진다.
 
 ## 분할과 Darboux 합
 
@@ -47,6 +47,8 @@ m'(c - x_{j-1}) + m''(x_j - c) &\geq m_j (c - x_{j-1}) + m_j (x_j - c) \\
 
 이다. 따라서 $L(P', f) \geq L(P, f)$이다. 상합은 $U(P, f) = -L(P, -f)$이므로 하합의 경우에서 곧바로 따른다.
 :::
+
+{% interactive Math/Analysis/Riemann_Integral-1 width="26em" alt="세분할수록 가까워지는 상합과 하합" %}
 
 한 분할의 하합이 그 분할의 상합보다 작다는 것은 정의에서 바로 나오지만, 서로 다른 두 분할 $P, Q$에 대해서는 $L(P,f) \leq U(Q,f)$가 자명하지 않다. 두 분할을 모두 세분하는 $P \cup Q$를 거치면 된다.
 
@@ -122,7 +124,11 @@ U(P_n, f) - L(P_n, f) &= \frac{b-a}{n} \sum_{i=1}^n \bigl(f(x_i) - f(x_{i-1})\bi
 &= \frac{b-a}{n}\bigl(f(b) - f(a)\bigr)
 \end{aligned}$$
 
-이다. 둘째 등호는 합이 망원급수로 소거되기 때문이다. 우변은 $n \to \infty$일 때 $0$으로 가므로 주어진 $\varepsilon$보다 작게 하는 $n$이 있고, [정리 5](#thm5){: data-lid="vdpan" }에 의하여 $f$는 적분가능하다. 감소함수의 경우는 $m_i = f(x_i)$, $M_i = f(x_{i-1})$이 되어 같은 계산에서 $f(b) - f(a)$의 부호만 바뀐다.
+이다. 둘째 등호는 합이 망원급수로 소거되기 때문이다.
+
+{% diagram Math/Analysis/Riemann_Integral-2.svg width="25.92em" alt="상합과 하합의 차인 직사각형들을 한 기둥으로 모으기" %}
+
+우변은 $n \to \infty$일 때 $0$으로 가므로 주어진 $\varepsilon$보다 작게 하는 $n$이 있고, [정리 5](#thm5){: data-lid="vdpan" }에 의하여 $f$는 적분가능하다. 감소함수의 경우는 $m_i = f(x_i)$, $M_i = f(x_{i-1})$이 되어 같은 계산에서 $f(b) - f(a)$의 부호만 바뀐다.
 :::
 
 단조함수는 점프 불연속점을 가질 수 있고, 그 개수가 무한이어도 상관없다. 가령 $[0,1]$ 위에서

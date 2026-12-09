@@ -1,0 +1,29 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 곡면 M 위의 곡선 γ와 X=γ̇에 대한 Gauss 공식: 주변 미분 ∇̄_X Y가 T_pM 안의 접성분 ∇_X Y와 N_pM 방향의 법성분 II(X,Y)로 직교분해된다 (Second_Fundamental_Form-1.svg)
+\begin{tikzpicture}[scale=1.25]
+	\foreach \b in {-1,-0.5,0,0.5,1} \draw[black!50, thin, domain=-1.5:1.5, samples=40] plot ({\x + 0.5*\b}, {-0.3*(\x*\x + \b*\b) + 0.38*\b});
+	\foreach \a in {-1.5,-0.75,0,0.75,1.5} \draw[black!50, thin, domain=-1:1, samples=30] plot ({\a + 0.5*\x}, {-0.3*(\a*\a + \x*\x) + 0.38*\x});
+	\fill[black!50, opacity=0.16] (-2.3,-0.456) -- (1.1,-0.456) -- (2.3,0.456) -- (-1.1,0.456) -- cycle;
+	\draw[black!50] (-2.3,-0.456) -- (1.1,-0.456) -- (2.3,0.456) -- (-1.1,0.456) -- cycle;
+	\draw[densely dashed] (0,-1.75) -- (0,1.1) node[above] {$N_pM$};
+	\draw[thick, domain=-1.25:1.25, samples=50] plot ({\x + 0.175*\x*\x}, {-0.3*(\x*\x + 0.1225*\x*\x*\x*\x) + 0.133*\x*\x}) node[right] {$\gamma$};
+	\draw[densely dashed, black!50] (0.7,0.532) -- (0.7,-0.668);
+	\draw[densely dashed, black!50] (0,-1.2) -- (0.7,-0.668);
+	\draw[thick, ->] (0,0) -- (1.05,0) node[above right] {$X$};
+	\draw[accent2, thick, ->] (0,0) -- (0.7,0.532) node[above] {$\nabla_XY$};
+	\draw[accent2, thick, ->] (0,0) -- (0,-1.2) node[left] {$\mathrm{II}(X,Y)$};
+	\draw[accent1, thick, ->] (0,0) -- (0.7,-0.668) node[right] {$\bar{\nabla}_XY$};
+	\fill (0,0) circle (1.4pt) node[above left] {$p$};
+	\node[black!50] at (1.95,0.18) {$T_pM$};
+	\node[black!50] at (2.15,-0.85) {$M$};
+\end{tikzpicture}
+
+\end{document}

@@ -70,7 +70,9 @@ $$2M \sum_{\lvert k/n - x\rvert \geq \delta} w_{n,k}(x) \leq \frac{2M}{\delta^2}
 이하이다. $N$을 $M/(2N\delta^2) < \varepsilon/2$이도록 잡으면, $n \geq N$일 때 모든 $x \in [0,1]$에 대해 $\lvert B_nf(x) - f(x)\rvert < \varepsilon$이다. $\varepsilon/2$를 두 부류에 한 번씩 배분한 것이 이 선택의 이유이며, $N$은 $M$, $\delta$, $\varepsilon$에만 의존하므로 수렴은 균등하다.
 :::
 
-증명에서 $f$의 연속성은 균등연속성의 형태로, 그리고 $[0,1]$의 compactness는 그 균등연속성과 $M$의 유한성을 통해 쓰였다. 또 Bernstein polynomial은 $f$가 매끄러울 때에도 $f$의 도함수를 근사하는 것 이상을 보장하지 않는다. 위의 증명이 주는 것은 함수값의 균등근사뿐이다.
+{% interactive Math/Analysis/Stone_Weierstrass-1 width="26em" alt="꺾인 점이 있는 f에 균등하게 다가가는 Bernstein polynomial B_n f" %}
+
+증명에서 $f$의 연속성은 균등연속성의 형태로, 그리고 $[0,1]$의 compactness는 그 균등연속성과 $M$의 유한성을 통해 쓰였다. 또 $f'$이 존재하고 연속이면 $(B_nf)'$도 $f'$으로 균등수렴하지만, 위의 증명이 주는 것은 함수값의 균등근사뿐이다.
 
 ## 함수 대수
 

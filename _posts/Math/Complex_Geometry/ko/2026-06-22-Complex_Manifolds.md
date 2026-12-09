@@ -88,10 +88,10 @@ $$
 \psi \circ f \circ \varphi^{-1} : \varphi(U) \rightarrow \psi(V)
 $$
 
-이 [정의 2](#def2){: data-lid="qqoud" }의 의미로 holomorphic인 것이다. 특히 $N = \mathbb{C}$인 경우의 holomorphic morphism을 $M$ 위의 *holomorphic function<sub>정칙함수</sub>*이라 하고, 그 전체를 $\mathcal{O}(M)$으로 적는다. Holomorphic bijection $f : M \rightarrow N$으로 역사상도 holomorphic인 것을 *biholomorphism*이라 하며, 그러한 morphism이 존재하면 $M, N$은 *biholomorphic<sub>쌍정칙</sub>*하다 한다.
+이 [정의 2](#def2){: data-lid="qqoud" }의 의미로 holomorphic인 것이다. 특히 $N = \mathbb{C}$인 경우의 holomorphic map을 $M$ 위의 *holomorphic function<sub>정칙함수</sub>*이라 하고, 그 전체를 $\mathcal{O}(M)$으로 적는다. Holomorphic bijection $f : M \rightarrow N$으로 역사상도 holomorphic인 것을 *biholomorphism*이라 하며, 그러한 morphism이 존재하면 $M, N$은 *biholomorphic<sub>쌍정칙</sub>*하다 한다.
 :::
 
-이 정의는 차트의 선택에 무관하다. 다른 차트를 잡으면 두 국소 표현은 holomorphic인 transition function을 좌우에서 합성한 것만큼 차이가 나고, holomorphic morphism의 합성은 다시 holomorphic이기 때문이다. Holomorphic function 전체 $\mathcal{O}(M)$은 점별 덧셈과 곱셈에 대해 $\mathbb{C}$-대수를 이룬다. 미분다양체에서 smooth 함수의 대수 $C^\infty(M)$이 풍부했던 것과 달리, 콤팩트 complex manifold에서는 $\mathcal{O}(M)$이 상수함수밖에 없을 만큼 빈약해진다. 이 사실은 [정리 14](#thm14){: data-lid="en5yq" }에서 증명한다.
+이 정의는 차트의 선택에 무관하다. 다른 차트를 잡으면 두 국소 표현은 holomorphic인 transition function을 좌우에서 합성한 것만큼 차이가 나고, holomorphic map의 합성은 다시 holomorphic이기 때문이다. Holomorphic function 전체 $\mathcal{O}(M)$은 점별 덧셈과 곱셈에 대해 $\mathbb{C}$-대수를 이룬다. 미분다양체에서 smooth 함수의 대수 $C^\infty(M)$이 풍부했던 것과 달리, 콤팩트 complex manifold에서는 $\mathcal{O}(M)$이 상수함수밖에 없을 만큼 빈약해진다. 이 사실은 [정리 14](#thm14){: data-lid="en5yq" }에서 증명한다.
 
 ## 예시
 
@@ -143,6 +143,8 @@ T = \mathbb{C}^n / \Lambda
 $$
 
 에 quotient topology를 주면, $T$는 콤팩트 topological manifold이며 복소차원 $n$의 complex manifold 구조를 가진다.
+
+{% interactive Math/Complex_Geometry/Complex_Manifolds-1 width="22em" alt="n=1일 때 상반평면의 τ를 끌면 lattice Λ=Z+Zτ와 기본 평행사변형 0, 1, 1+τ, τ가 바뀌고, 그 평행이동들이 평면을 덮는다" %}
 :::
 
 복소구조는 다음과 같이 얻는다. Quotient map $\pi : \mathbb{C}^n \rightarrow T$는 국소 homeomorphism이다. 충분히 작은 열린집합 $V \subseteq \mathbb{C}^n$을 잡아 $\pi\vert_V$가 그 상 $U = \pi(V)$ 위로의 homeomorphism이 되게 하고, $\varphi = (\pi\vert_V)^{-1} : U \rightarrow V$를 차트로 삼는다. 이런 차트 둘 $\varphi, \varphi'$의 transition function을 보면, 두 국소 preimage는 같은 $T$의 점을 덮으므로 차이가 항상 $\Lambda$의 한 원소만큼의 평행이동
@@ -178,6 +180,8 @@ w = \frac{z_0}{z_1} = \frac{1}{z}, \qquad z \in \mathbb{C}^\ast
 $$
 
 이다. $\mathbb{C}^\ast$에서 $z \mapsto 1/z$는 holomorphic이므로 이는 holomorphic atlas이다. 위상적으로 $\mathbb{CP}^1$은 $\mathbb{C}$에 한 점 ($[0:1]$에 해당하는 $z = \infty$) 을 더한 것으로, $2$차원 구면 $S^2$와 homeomorphic이다. 이것이 확장복소평면 $\widehat{\mathbb{C}}$의 ([\[복소해석학\] §복소수와 복소평면, ⁋정의 13](/ko/math/complex_analysis/complex_numbers#def13){: data-lid="a1guo" }) complex manifold 구조이며, *Riemann sphere*라 부른다.
+
+{% interactive Math/Complex_Geometry/Complex_Manifolds-2 width="24em" alt="U_0의 좌표 z를 끌면 U_1의 좌표 w=1/z가 함께 움직이고, z 둘레의 작은 좌표 격자가 직각을 유지한 채 옮겨지며, 단위원 밖의 z는 단위원 안의 w로 간다" %}
 :::
 
 마지막으로, 가장 풍부한 예시의 출처는 projective algebraic geometry이다. $\mathbb{CP}^N$ 안의 smooth projective algebraic variety, 곧 homogeneous polynomial들의 공통 영점집합으로 정의되고 매끄러움 조건 (Jacobian의 최대 계수) 을 만족하는 부분집합은, 자연스럽게 complex manifold 구조를 물려받는다. 음함수 정리의 holomorphic 버전이 국소적으로 그러한 영점집합을 $\mathbb{C}^k$의 그래프로 펴주기 때문이다. 이렇게 얻는 complex manifold는 정의상 projective이며 따라서 algebraic하다. 앞서 본 복소토러스의 예와 합치면, 콤팩트 complex manifold의 세계는 projective인 것 (대수적) 과 non-projective인 것 (비대수적) 으로 갈린다. 어느 쪽인지를 가르는 기준을 추구하는 것이 복소기하학의 한 주된 동력이다.
@@ -255,7 +259,7 @@ $$
 \ell_v(\zeta) = a + \zeta v, \qquad v \in \mathbb{C}^n,\ \zeta \in \mathbb{C}
 $$
 
-을 생각하면, $\zeta$가 $0$ 근방에서 움직일 때 $g_v(\zeta) = f(a + \zeta v)$는 한 변수 holomorphic function이다 (holomorphic morphism $\zeta \mapsto a + \zeta v$와 $f$의 합성). $\lvert f \rvert$가 $a$에서 국소 최댓값을 가지므로, 공 $B(a, \varepsilon) \subseteq U$를 충분히 작게 잡아 그 위에서 $\lvert f \rvert \leq \lvert f(a) \rvert$가 되게 할 수 있다. 단위벡터 $v$ ($\lvert v \rvert = 1$) 에 대하여 $g_v(\zeta) = f(a + \zeta v)$는 원판 $\lvert \zeta \rvert < \varepsilon$에서 정의된 한 변수 holomorphic function이고, 그 위에서 $\lvert g_v(\zeta) \rvert \leq \lvert f(a) \rvert = \lvert g_v(0) \rvert$이므로 $\lvert g_v \rvert$가 interior point $\zeta = 0$에서 최댓값을 가진다. 한 변수 최대절대값 원리에 의해 $g_v$는 원판 $\lvert \zeta \rvert < \varepsilon$ 전체에서 상수 $f(a)$이다. 이제 임의의 $b \in B(a, \varepsilon)$에 대하여, $b \neq a$이면 $v = (b - a)/\lvert b - a \rvert$, $\zeta_0 = \lvert b - a \rvert < \varepsilon$로 두어 $f(b) = g_v(\zeta_0) = f(a)$이고 $b = a$이면 자명하므로, $f$는 공 $B(a, \varepsilon)$ 전체에서 상수값 $f(a)$를 가진다.
+을 생각하면, $\zeta$가 $0$ 근방에서 움직일 때 $g_v(\zeta) = f(a + \zeta v)$는 한 변수 holomorphic function이다 (holomorphic map $\zeta \mapsto a + \zeta v$와 $f$의 합성). $\lvert f \rvert$가 $a$에서 국소 최댓값을 가지므로, 공 $B(a, \varepsilon) \subseteq U$를 충분히 작게 잡아 그 위에서 $\lvert f \rvert \leq \lvert f(a) \rvert$가 되게 할 수 있다. 단위벡터 $v$ ($\lvert v \rvert = 1$) 에 대하여 $g_v(\zeta) = f(a + \zeta v)$는 원판 $\lvert \zeta \rvert < \varepsilon$에서 정의된 한 변수 holomorphic function이고, 그 위에서 $\lvert g_v(\zeta) \rvert \leq \lvert f(a) \rvert = \lvert g_v(0) \rvert$이므로 $\lvert g_v \rvert$가 interior point $\zeta = 0$에서 최댓값을 가진다. 한 변수 최대절대값 원리에 의해 $g_v$는 원판 $\lvert \zeta \rvert < \varepsilon$ 전체에서 상수 $f(a)$이다. 이제 임의의 $b \in B(a, \varepsilon)$에 대하여, $b \neq a$이면 $v = (b - a)/\lvert b - a \rvert$, $\zeta_0 = \lvert b - a \rvert < \varepsilon$로 두어 $f(b) = g_v(\zeta_0) = f(a)$이고 $b = a$이면 자명하므로, $f$는 공 $B(a, \varepsilon)$ 전체에서 상수값 $f(a)$를 가진다.
 
 이제 $f$가 $a$ 근방에서 상수이면 $U$ 전체에서 상수임을 보인다. 집합
 

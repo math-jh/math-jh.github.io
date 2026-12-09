@@ -1,0 +1,25 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG P^2의 moment polytope P의 각 꼭짓점에서 나가는 두 모서리의 primitive 벡터가 그 fixed point의 tangent space의 isotropy weight이다 (Atiyah_Bott_Localization-1.svg)
+\begin{tikzpicture}[ev/.style={accent1, very thick, ->}]
+	\foreach \i in {0,...,4} \foreach \j in {0,...,4} \fill[black!50] (\i,\j) circle (1.2pt);
+	\fill[black!50, opacity=0.14] (0,0) -- (4,0) -- (0,4) -- cycle;
+	\draw[black!50] (0,0) -- (4,0) -- (0,4) -- cycle;
+	\draw[ev] (0,0) -- (1,0) node[below] {$(1,0)$};
+	\draw[ev] (0,0) -- (0,1) node[left] {$(0,1)$};
+	\draw[ev] (4,0) -- (3,0) node[below] {$(-1,0)$};
+	\draw[ev] (4,0) -- (3,1) node[above right] {$(-1,1)$};
+	\draw[ev] (0,4) -- (0,3) node[left] {$(0,-1)$};
+	\draw[ev] (0,4) -- (1,3) node[above right] {$(1,-1)$};
+	\foreach \p in {(0,0),(4,0),(0,4)} \fill \p circle (2.4pt);
+	\node at (1.3,1.3) {$P$};
+\end{tikzpicture}
+
+\end{document}

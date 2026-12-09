@@ -155,6 +155,8 @@ $$\lvert\cos x-\cos y\rvert\le\sin1\cdot\lvert x-y\rvert$$
 이고, $\sin1<\sin(\pi/2)=1$이므로 $k=\sin1\approx0.8415$인 축소사상이다. [정리 5](#thm5){: data-lid="76m74" }에 의해 $\cos x=x$는 $[0,1]$에서 해가 정확히 하나이다. 이 해는 $\mathbb{R}$ 전체에서도 유일하다. $\lvert\cos x\rvert\le1$이므로 해는 $[-1,1]$에 있어야 하고, $x\in[-1,0)$이면 $\cos x>0>x$이므로 해가 될 수 없기 때문이다.
 
 $x_0=1$에서 시작하면 $x_1=\cos1\approx0.5403$, $x_2\approx0.8576$, $x_3\approx0.6543$, $x_4\approx0.7935$, $x_5\approx0.7014$이고, 이 수열은 $x^\ast\approx0.739085$로 진동하며 수렴한다. [정리 5](#thm5){: data-lid="c9egm" }의 첫째 추정에서 $d(x_1,x_0)=1-\cos1\approx0.4597$이므로 $\lvert x_n-x^\ast\rvert\le 2.90\cdot(0.8415)^n$이다. 이 추정으로 오차 $10^{-6}$ 이하를 보장하는 데 필요한 반복 횟수는 $n\ge87$이다. 실제 오차는 훨씬 빨리 줄어드는데, $x_5$에서 이미 $\lvert x_5-x^\ast\rvert\approx0.038$이고 둘째 추정은 $\lvert x_5-x^\ast\rvert\le\frac{k}{1-k}\lvert x_5-x_4\rvert\approx0.49$를 준다. 두 추정이 보수적인 것은 $k$가 $[0,1]$ 전체에서의 최악의 경우를 반영하기 때문이다.
+
+{% interactive Math/Analysis/Contraction_Mapping-1 width="22em" alt="cos x 반복의 cobweb" %}
 :::
 
 ## Baire 범주정리

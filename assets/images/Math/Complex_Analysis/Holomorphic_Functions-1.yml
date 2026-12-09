@@ -1,0 +1,60 @@
+# 예시 4 상자 끝. 왼쪽 판은 h 평면, 오른쪽 판은 차분비의 값. z_0 = 0.9 로 고정.
+# h = r e^{is} 의 방향 s 를 원 위에서 끌고, 크기 r 은 슬라이더.
+# 점선은 방향 s 를 한 바퀴 돌릴 때 차분비가 그리는 자취: z^2 은 2z_0 중심 반지름 r 인 원 (r → 0 이면 한 점),
+# \bar z 는 r 과 무관하게 단위원 (방향마다 값 e^{-2is} 가 다르다).
+v: 1
+import: [plot, geom, complex]
+view:
+  x: [-3.9, 3.9]
+  y: [-1.7, 1.7]
+  aspect: 1
+  axes: none
+params:
+  r: { slider: [0.05, 0.75], step: 0.01, value: 0.6, label: '\lvert h\rvert' }
+  s: { drag: curve, at: 'r*cis(s) - 2.25', range: ['-pi', 'pi'], step: 0, value: 0.6 }
+let:
+  z0: '0.9'
+  h: 'r*cis(s)'
+  L(q): 'q - 2.25'
+  R(q): 'q + 1'
+draw:
+  - arrow: [[-3.85, 0], [-0.65, 0]]
+    style: muted
+  - arrow: [[-2.25, -1.65], [-2.25, 1.65]]
+    style: muted
+  - arrow: [[-0.25, 0], [3.85, 0]]
+    style: muted
+  - arrow: [[1, -1.65], [1, 1.65]]
+    style: muted
+  - circle: 'L(0)'
+    r: r
+    style: muted
+    stroke: dotted
+  - segment: ['L(0)', 'L(h)']
+    style: ink
+  - curve: 'R(2*z0 + r*cis(t))'
+    over: [t, 0, '2*pi']
+    style: accent
+    stroke: dotted
+    label: 'f(z) = z^2'
+  - curve: 'R(cis(t))'
+    over: [t, 0, '2*pi']
+    style: accent2
+    stroke: dotted
+    label: 'f(z) = \bar z'
+  - point: 'R(2*z0)'
+    size: 2.5
+    style: ink
+  - point: 'R(2*z0 + h)'
+    style: accent
+  - point: 'R(conj(h)/h)'
+    style: accent2
+  - text: 'h'
+    at: 'L(h)'
+    pos: above right
+  - text: '2z_0'
+    at: 'R(2*z0)'
+    pos: below
+readout:
+  - 'f(z) = z^2: \quad 2z_0 + h = \val[3]{2*z0 + h}'
+  - 'f(z) = \bar z: \quad \bar h/h = \val[3]{conj(h)/h}'

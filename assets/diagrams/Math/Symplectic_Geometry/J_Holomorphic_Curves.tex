@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Gromov compactness의 bubbling: u_ν의 energy가 한 점에 모이며 neck이 좁아지고, 극한에서 P^1 bubble이 node로 붙은 nodal curve가 되어 β=β_1+β_2가 보존된다 (J_Holomorphic_Curves-1.svg)
+\begin{tikzpicture}
+	\begin{scope}
+		\fill[black!50, opacity=0.12, domain=0:360, samples=120] plot ({(0.9+0.32*exp(-((\x-45)/24)^2))*cos(\x)}, {(0.9+0.32*exp(-((\x-45)/24)^2))*sin(\x)}) -- cycle;
+		\draw[thick, domain=0:360, samples=120] plot ({(0.9+0.32*exp(-((\x-45)/24)^2))*cos(\x)}, {(0.9+0.32*exp(-((\x-45)/24)^2))*sin(\x)}) -- cycle;
+		\node at (-0.1,-0.1) {$\beta$};
+		\node at (0,-1.45) {$u_\nu$};
+	\end{scope}
+	\draw[->] (1.55,0) -- node[above] {$\nu\to\infty$} (2.75,0);
+	\begin{scope}[xshift=4.0cm]
+		\filldraw[thick, fill=black!50, fill opacity=0.12] (0.516,0.737) arc[start angle=55, end angle=395, radius=0.9] to[out=80, in=160] (0.881,0.630) arc[start angle=250, end angle=560, radius=0.42] to[out=290, in=10] (0.516,0.737) -- cycle;
+		\fill[accent1, opacity=0.25] (1.025,1.025) circle (0.4);
+		\node at (-0.1,-0.1) {$\beta$};
+		\node at (0,-1.45) {$u_\nu$};
+	\end{scope}
+	\draw[->] (5.55,0) -- node[above] {$\nu\to\infty$} (6.75,0);
+	\begin{scope}[xshift=8.0cm]
+		\fill[black!50, opacity=0.12] (0,0) circle (0.9);
+		\draw[thick] (0,0) circle (0.9);
+		\fill[accent1, opacity=0.25] (0.933,0.933) circle (0.42);
+		\draw[thick] (0.933,0.933) circle (0.42);
+		\fill (0.636,0.636) circle (1.8pt);
+		\node at (-0.1,-0.1) {$\beta_1$};
+		\node at (0.95,0.95) {$\beta_2$};
+		\node at (0.2,-1.45) {$\widehat{\Sigma}\rightarrow M$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

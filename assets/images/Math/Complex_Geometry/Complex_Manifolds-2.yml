@@ -1,0 +1,60 @@
+# 예시 9 (Riemann sphere) 상자 끝. 왼쪽은 U_0 의 좌표 z, 오른쪽은 U_1 의 좌표 w = 1/z.
+# z 를 끌면 그 둘레의 작은 좌표 격자와 그 상이 함께 움직인다. 두 격자선 묶음이 상에서도 직각으로 만나고(holomorphic),
+# 점선 단위원 밖의 z 는 단위원 안의 w 로 가므로 z → ∞ 가 w → 0 에 대응한다.
+v: 1
+import: [plot, geom, complex]
+view:
+  x: [-4.4, 4.4]
+  y: [-2, 2]
+  aspect: 1
+  axes: none
+params:
+  '(a, b)': { drag: plane, value: [-0.9, 0.6], range: [[-4.1, -0.3], [-1.9, 1.9]], step: 0.01 }
+let:
+  z: '(a + 2.2) + i*b'
+  w: '1/z'
+  L(q): 'q - 2.2'
+  R(q): 'q + 2.2'
+  ep: 0.12
+draw:
+  - arrow: [[-4.2, 0], [-0.2, 0]]
+    style: muted
+  - arrow: [[-2.2, -1.9], [-2.2, 1.9]]
+    style: muted
+  - arrow: [[0.2, 0], [4.2, 0]]
+    style: muted
+  - arrow: [[2.2, -1.9], [2.2, 1.9]]
+    style: muted
+  - curve: 'L(exp(i*t))'
+    over: [t, 0, '2*pi']
+    stroke: dotted
+    style: muted
+  - curve: 'R(exp(i*t))'
+    over: [t, 0, '2*pi']
+    stroke: dotted
+    style: muted
+  - segment: ['L(z + ep*(-2 + i*k))', 'L(z + ep*(2 + i*k))']
+    for: [k, -2, 2]
+    style: accent
+    clip: [[-4.4, 0], [-2, 2]]
+  - segment: ['L(z + ep*(k - 2*i))', 'L(z + ep*(k + 2*i))']
+    for: [k, -2, 2]
+    style: accent2
+    clip: [[-4.4, 0], [-2, 2]]
+  - curve: 'R(1/(z + ep*(s + i*k)))'
+    over: [s, -2, 2]
+    for: [k, -2, 2]
+    style: accent
+    clip: [[0, 4.4], [-2, 2]]
+  - curve: 'R(1/(z + ep*(k + i*s)))'
+    over: [s, -2, 2]
+    for: [k, -2, 2]
+    style: accent2
+    clip: [[0, 4.4], [-2, 2]]
+  - text: 'z \in U_0'
+    at: [-4.1, 1.75]
+    pos: right
+  - text: 'w \in U_1'
+    at: [0.3, 1.75]
+    pos: right
+readout: 'z = \val[3]{z}, \quad w = 1/z = \val[3]{w}'

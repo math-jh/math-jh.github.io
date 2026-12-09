@@ -1,0 +1,28 @@
+# 따름정리 18 뒤 cusp 문단. y^2 = x^3 과 원점을 지나는 직선 y = t x.
+# t != 0 이면 원점에서 이중으로 만나고 나머지 교점은 (t^2, t^3). t -> 0 이면 그 점이 원점으로 와서
+# 접선 y = 0 은 원점에서 삼중으로 만난다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.9, 1.9]
+  y: [-1.6, 1.6]
+  aspect: 1
+params:
+  t: { slider: [-1.1, 1.1], step: 0.01, value: 0.8 }
+draw:
+  - curve: ['s^2', 's^3']
+    over: [s, -1.3, 1.3]
+    style: ink
+  - line: [[0, 0], [1, t]]
+    style: accent
+  - point: ['t^2', 't^3']
+    if: abs(t) > 0.005
+    size: 6
+    style: accent2
+  - point: [0, 0]
+    size: 7
+    style: accent
+  - text: '\times \val{if(abs(t) < 0.005, 3, 2)}'
+    at: [-0.08, 0]
+    pos: left
+readout: '\x^2(\val[3]{t^2} - \x) = 0'

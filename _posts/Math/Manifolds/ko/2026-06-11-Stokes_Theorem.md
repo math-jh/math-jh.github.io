@@ -80,7 +80,11 @@ $$\int_0^\infty\frac{\partial f_m}{\partial r^m}\dd{r}^m=-f_m(r',0)$$
 
 $$\int_M\dd{\omega}=(-1)^{m-1}\int_{\mathbb{R}^{m-1}}\bigl(-f_m(r',0)\bigr)\dd{r}'=(-1)^m\int_{\mathbb{R}^{m-1}}f_m(r',0)\dd{r}'$$
 
-을 얻는다. 특히 $U$가 $\partial M$과 만나지 않는다면 $f_m(r',0)=0$이므로 $\int_M\dd{\omega}=0$이고, 이 경우 $\iota^\ast\omega=0$이므로 주장이 성립한다.
+을 얻는다.
+
+{% diagram Math/Manifolds/Stokes_Theorem-1.svg width="23.55em" alt="m=2일 때 스토크스 정리의 증명: supp η를 가로지르는 수평선 위의 적분은 양 끝이 supp η 밖이라 0이고, 수직선 위의 적분은 아래 끝이 ∂H^2에 닿아 경계항 −f_2(r^1,0)만 남는다" %}
+
+특히 $U$가 $\partial M$과 만나지 않는다면 $f_m(r',0)=0$이므로 $\int_M\dd{\omega}=0$이고, 이 경우 $\iota^\ast\omega=0$이므로 주장이 성립한다.
 
 이제 boundary 쪽을 계산하자. Inclusion $\partial\mathbb{H}^m\hookrightarrow\mathbb{H}^m$을 따라 pullback하면 $r^m$이 상수함수 $0$이 되므로 $\dd{r}^m$은 $0$으로 당겨지고, 따라서 $i<m$인 항들이 모두 사라져
 

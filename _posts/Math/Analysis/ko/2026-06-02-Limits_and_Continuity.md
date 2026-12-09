@@ -173,7 +173,11 @@ $$\delta = \min\{1, \lvert x_1 - a\rvert, \ldots, \lvert x_m - a\rvert\}$$
 $a$가 무리수이면 $T(a) = 0$이므로 극한값이 함숫값과 같아 $T$는 $a$에서 연속이다. $a$가 유리수이면 $T(a) > 0$이므로 극한값 $0$과 다르고, 좌극한과 우극한이 모두 $0$이므로 removable discontinuity이다.
 :::
 
-$\delta$를 잡을 때 쓴 것은 $\varepsilon$ 이상인 값을 갖는 점이 $a$ 가까이에 유한개뿐이라는 사실이다. 이것이 $\delta$를 $\varepsilon$에 따라 유한개의 점을 피하는 최솟값으로 잡는 이유이다. 또 Dirichlet function과 달리 $T$의 불연속점 집합 $\mathbb{Q}$는 $\mathbb{R}$에서 dense이다. 함수는 dense한 집합 위에서 불연속일 수 있고, 그러면서도 극한이 모든 점에서 존재할 수 있다.
+$\delta$를 잡을 때 쓴 것은 $\varepsilon$ 이상인 값을 갖는 점이 $a$ 가까이에 유한개뿐이라는 사실이다. 이것이 $\delta$를 $\varepsilon$에 따라 유한개의 점을 피하는 최솟값으로 잡는 이유이다.
+
+{% interactive Math/Analysis/Limits_and_Continuity-1 width="26em" alt="Thomae function에서 ε 이상인 점을 피하는 δ 구간" %}
+
+또 $T$의 불연속점 집합 $\mathbb{Q}$는 $\mathbb{R}$에서 dense이지만, Dirichlet function과 달리 $T$는 모든 무리수에서 연속이다. 함수는 dense한 집합 위에서 불연속일 수 있고, 그러면서도 극한이 모든 점에서 존재할 수 있다.
 
 ## 단조함수의 불연속점
 
@@ -193,6 +197,8 @@ $a$가 $I$의 왼쪽 끝점이 아니라 하고 $f(a-) = \sup\{f(x) \mid x < a\}
 $f$가 $a$에서 연속인 것은 $f(a-) = f(a) = f(a+)$인 것이고, 부등식 $f(a-) \leq f(a) \leq f(a+)$에 의하여 이는 $f(a-) = f(a+)$와 동치이다. 따라서 $a$가 불연속점이면 $f(a-) < f(a+)$이다. $a$가 interior point이면 두 한쪽 극한이 존재하고 서로 다르므로 [정의 8](#def8){: data-lid="6sm5o" }의 (ii)에 해당하는 jump discontinuity이다.
 
 불연속점 $a$마다 열린 구간 $J_a = (f(a-), f(a+))$를 대응시킨다. $f(a-) < f(a+)$이므로 $J_a$는 공집합이 아니다. $a < b$가 모두 불연속점이면 $I$가 구간이므로 $a < x < b$인 $x \in I$가 있고, $f(a+) \leq f(x) \leq f(b-)$이므로 $J_a$와 $J_b$는 서로소이다. 각 $J_a$에서 [§실수의 완비성, ⁋정리 8](/ko/math/analysis/completeness_of_reals#thm8){: data-lid="e0jif" }에 의하여 유리수 $r_a$를 하나 고르면 서로 다른 불연속점에 대하여 $r_a$도 서로 다르므로, $a \mapsto r_a$는 불연속점의 집합에서 $\mathbb{Q}$로 가는 단사함수이다. 따라서 불연속점의 집합은 countable이다.
+
+{% diagram Math/Analysis/Limits_and_Continuity-2.svg width="20.20em" alt="단조함수의 불연속점마다 서로소인 구간 J_a와 유리수 r_a" %}
 :::
 
 증명에서 쓴 것은 $\mathbb{R}$의 공집합이 아닌 열린 구간이 모두 유리수를 포함하므로, 서로소인 열린 구간들의 모임은 countable이라는 사실이다. 단조함수는 essential discontinuity를 갖지 않으며 jump의 크기는 서로소 구간으로 쌓여 그 개수가 제한된다.

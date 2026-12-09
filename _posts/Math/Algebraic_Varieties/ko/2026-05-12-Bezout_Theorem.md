@@ -24,7 +24,11 @@ $$\deg(H_1 \cap \cdots \cap H_n) = d_1 \cdots d_n$$
 이 성립한다. 여기서 intersection은 multiplicity를 고려한 것이다. 
 :::
 
-특히 $\mathbb{P}^2$ 안에서 degree $m,n$인 두 곡선은 중복도를 고려하면 $mn$개의 점에서 만난다. 다소 주의할 것은 이들이 공통 성분을 가지면 안된다는 것으로, 가령 서로 같은 두 곡선은 이를 통해 교집합을 계산할 수 없다. 
+특히 $\mathbb{P}^2$ 안에서 degree $m,n$인 두 곡선은 중복도를 고려하면 $mn$개의 점에서 만난다.
+
+{% interactive Math/Algebraic_Varieties/Bezout_Theorem-1 width="16em" alt="포물선과 수평선의 교점이 접점에서 합쳐진 뒤 사라지는 모습" %}
+
+다소 주의할 것은 이들이 공통 성분을 가지면 안된다는 것으로, 가령 서로 같은 두 곡선은 이를 통해 교집합을 계산할 수 없다. 
 
 ::: 예시 2 (두 이차곡선)
 $\mathbb{P}^2$ 안의 두 이차곡선
@@ -200,6 +204,8 @@ $X \cap Y$는 $A, B, C, D, E, F$와 $P, Q, R$을 모두 포함하므로 적어�
 
 만일 $R \in \Gamma$라면 $R = \overline{CD} \cap \overline{FA} \in \Gamma$이어야 한다. 그러나 $\overline{CD}$와 $\Gamma$는 Bézout의 정리에 의해 최대 2점에서 만나며, 이미 $C, D \in \Gamma$이므로 $\overline{CD} \cap \Gamma = \{C, D\}$이다. 마찬가지로 $\overline{FA} \cap \Gamma = \{F, A\}$이므로 $R \in \Gamma$일 수 없다. 결론적으로 $R \in \overline{PQ}$이며, 즉 $P, Q, R$은 공선형이다.
 :::
+
+{% interactive Math/Algebraic_Varieties/Bezout_Theorem-2 width="22em" alt="타원 위 여섯 점이 만드는 Pascal 직선" %}
 
 ### 이중점의 최대 개수
 

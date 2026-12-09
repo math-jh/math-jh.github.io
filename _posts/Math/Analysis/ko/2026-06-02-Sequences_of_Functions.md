@@ -41,6 +41,8 @@ $$n \ln x < \ln \varepsilon \iff n > \frac{\ln \varepsilon}{\ln x}$$
 $$f(x) = \begin{cases} 0, & 0 \leq x < 1,\\ 1, & x = 1 \end{cases}$$
 
 이고, 이는 $x = 1$에서 불연속이다.
+
+{% interactive Math/Analysis/Sequences_of_Functions-1 width="24em" alt="x^n과 x = 1에서 불연속인 점별극한" %}
 :::
 
 위에서 고른 $N = N(x, \varepsilon)$은 $x \to 1^-$일 때 $\ln x \to 0^-$이므로 한없이 커진다. 실제로 $\varepsilon$을 고정하면 어떤 $N$도 모든 $x \in [0,1)$에 대해 동시에 통하지 않는다. $x = \varepsilon^{1/N}$으로 두면 $x < 1$이고 $x^N = \varepsilon$이어서 $x^N < \varepsilon$이 깨지기 때문이다. 수렴 속도가 점마다 달라지는 이 현상이 극한함수의 불연속을 만든다.
@@ -57,6 +59,8 @@ $$0 \leq f_n(x) = \frac{n^2 x}{e^{nx}} \leq \frac{6 n^2 x}{n^3 x^3} = \frac{6}{n
 $$\int_0^1 f_n(x)\dd{x} = F_n(1) - F_n(0) = 1 - (n+1)e^{-n}$$
 
 이다. 따라서 $\lim_{n} \int_0^1 f_n = 1$이지만 $\int_0^1 \lim_{n} f_n = 0$이다.
+
+{% interactive Math/Analysis/Sequences_of_Functions-2 width="24em" alt="n^2 x e^{-nx}의 봉우리와 넓이 ∫_0^1 f_n" %}
 :::
 
 $f_n$은 $x = 1/n$에서 최댓값 $n/e$를 갖는다. 봉우리가 원점으로 다가가면서 높아지고, 고정된 $\delta > 0$에 대해
@@ -87,7 +91,7 @@ $$\lim_{n\to\infty}\Bigl(\lim_{x\to a} f_n(x)\Bigr) = f(a), \qquad \lim_{x\to a}
 
 이다. 따라서 $f$가 $a$에서 연속인 것은 이 두 반복극한이 같은 것과 동치이다. [예시 2](#ex2){: data-lid="e7tag" }에서 $a = 1$이면 첫째 값은 $1$이고, 둘째 값은 $\lim_{x\to 1^-} 0 = 0$이다.
 
-적분은 Riemann 합의 극한이다. 구간 $[a,b]$의 표본점 달린 분할 $P$에 대한 Riemann 합을 $S(P, g)$라 하면, [\[미적분학\] §적분, ⁋정의 9](/ko/math/calculus/integration#def9){: data-lid="8m219" }에서 보았듯 $\int_a^b g = \lim_{\lVert P\rVert \to 0} S(P, g)$이다. 합은 유한합이므로 고정된 $P$에서 $S(P, f_n) \to S(P, f)$이고, 따라서 $f_n$과 $f$가 모두 적분가능할 때
+적분은 Riemann 합의 극한이다. 구간 $[a,b]$의 표본점 달린 분할 $P$에 대한 Riemann 합을 $S(P, g)$라 하면, [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="8m219" }에서 보았듯 $\int_a^b g = \lim_{\lVert P\rVert \to 0} S(P, g)$이다. 합은 유한합이므로 고정된 $P$에서 $S(P, f_n) \to S(P, f)$이고, 따라서 $f_n$과 $f$가 모두 적분가능할 때
 
 $$\int_a^b f = \lim_{\lVert P\rVert \to 0}\Bigl(\lim_{n\to\infty} S(P, f_n)\Bigr), \qquad \lim_{n\to\infty}\int_a^b f_n = \lim_{n\to\infty}\Bigl(\lim_{\lVert P\rVert \to 0} S(P, f_n)\Bigr)$$
 

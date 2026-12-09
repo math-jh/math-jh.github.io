@@ -1,0 +1,42 @@
+# 예시 3 끝. 1/(1-x) 와 부분합 s_N(x) = Σ_{n≤N} x^n. 회색 띠는 [-r, r], 칠한 부분은 두 그래프 사이 (오차 x^{N+1}/(1-x)).
+# readout 은 sup_{|x|≤r} |f - s_N| = r^{N+1}/(1-r) (= ε_N). [-r, r] 밖, 특히 x → 1 쪽에서는 N 을 키워도 오차가 남는다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-1.08, 1.08]
+  y: [-2.5, 25]
+  aspect: 0.055
+params:
+  N: { slider: [0, 40], step: 1, value: 4 }
+  r: { slider: [0.2, 0.95], step: 0.01, value: 0.7 }
+let:
+  s(x): sum(k, 0, N, x^k)
+draw:
+  - fill: ['-inf', 'inf']
+    from: '-r'
+    to: r
+    style: muted
+  - fill: [s(x), 1 / (1 - x)]
+    from: -1
+    to: 0.999
+    style: accent
+  - curve: [t, 1 / (1 - t)]
+    over: [t, -1, 0.999]
+    style: ink
+  - curve: [t, s(t)]
+    over: [t, -1, 1]
+    style: accent2
+  - text: '\frac{1}{1-x}'
+    at: [0.93, 1 / (1 - 0.93)]
+    pos: left
+  - text: 's_{\val{N}}'
+    at: [-1, s(-1)]
+    pos: above right
+    style: accent2
+  - text: '-r'
+    at: ['-r', -2.5]
+    pos: above left
+  - text: 'r'
+    at: [r, -2.5]
+    pos: above right
+readout: '\sup_{\lvert x\rvert \leq r}\lvert f - s_{\val{N}}\rvert = \frac{r^{N+1}}{1-r} = \val[3]{r^(N + 1) / (1 - r)}'

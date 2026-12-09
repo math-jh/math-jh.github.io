@@ -53,7 +53,7 @@ $$\langle 1, \tau_{a_1}(\alpha_1), \ldots, \tau_{a_n}(\alpha_n) \rangle_{0, n+1,
 :::
 
 ::: 증명
-$1 \in H^0(X)$를 evaluate하는 marked point는 기하학적 제약을 주지 않으므로, $\overline{\mathcal{M}}_{0, n+1}(X, \beta) \rightarrow \overline{\mathcal{M}}_{0, n}(X, \beta)$의 forgetful map의 fiber 위에서 적분하면 cotangent line의 *비교 공식* (comparison)에 의해 $\psi$ class가 한 단계 내려간다. 자세한 계산은 [KM]의 string axiom 또는 [HKKPTVVZ Chapter 26]를 참조하라.
+$1 \in H^0(X)$를 evaluate하는 marked point는 기하학적 제약을 주지 않으므로, $\overline{\mathcal{M}}_{0, n+1}(X, \beta) \rightarrow \overline{\mathcal{M}}_{0, n}(X, \beta)$의 forgetful map의 fiber 위에서 적분하면 cotangent line의 *비교 공식* (comparison)에 의해 $\psi$ class가 한 단계 내려간다.
 :::
 
 ::: 명제 4 (Divisor equation)
@@ -75,7 +75,7 @@ $$\langle \tau_1(1), \tau_{a_1}(\alpha_1), \ldots, \tau_{a_n}(\alpha_n) \rangle_
 :::
 
 ::: 증명
-마찬가지로 forgetful map의 fiber 위에서 $\tau_1(1) = \psi^1 \cdot 1$ class를 적분한다. $\psi$의 fiber 적분은 genus $g$의 $n$-pointed curve에 대해 $2g - 2 + n$, 즉 그 Euler characteristic $2 - 2g - n$의 부호를 뒤집은 값이 되며, genus $0$에서는 $n - 2$이다. [KM] 또는 [HKKPTVVZ]의 dilaton axiom 참조.
+마찬가지로 forgetful map의 fiber 위에서 $\tau_1(1) = \psi^1 \cdot 1$ class를 적분한다. $\psi$의 fiber 적분은 genus $g$의 $n$-pointed curve에 대해 $2g - 2 + n$, 즉 그 Euler characteristic $2 - 2g - n$의 부호를 뒤집은 값이 되며, genus $0$에서는 $n - 2$이다.
 :::
 
 ## Splitting axiom과 WDVV equation
@@ -95,8 +95,10 @@ $$\sum_{e, f} \partial_a \partial_b \partial_e F\, \eta^{ef}\, \partial_f \parti
 :::
 
 ::: 증명
-증명은 moduli space $\overline{\mathcal{M}}_{0, 4}(X, \beta)$의 두 boundary divisor (각각 $\{a, b\} \vert \{c, d\}$ splitting과 $\{a, c\} \vert \{b, d\}$ splitting에 대응)의 cohomology class가 동일한 *forgetful image* 아래에서 같음에서 출발한다. 두 splitting에 대해 virtual class의 splitting axiom을 적용하면 두 가지 4-point invariant 합 표현이 얻어지고, 두 합이 같아야 함이 WDVV equation이 된다. 자세한 계산은 [KM Section 5], [RT Section 7] 참조.
+증명은 map을 잊고 domain을 안정화하는 forgetful map $\pi : \overline{\mathcal{M}}_{0, 4}(X, \beta) \rightarrow \overline{\mathcal{M}}_{0, 4} \cong \mathbb{P}^1$에서 출발한다. $\{a, b\} \vert \{c, d\}$ splitting과 $\{a, c\} \vert \{b, d\}$ splitting에 대응하는 $\overline{\mathcal{M}}_{0, 4}$의 두 boundary point는 $\mathbb{P}^1$의 두 점이므로 linearly equivalent하고, 따라서 그 $\pi$에 의한 pullback인 $\overline{\mathcal{M}}_{0, 4}(X, \beta)$의 두 boundary divisor도 linearly equivalent하여 같은 cohomology class를 갖는다. 두 splitting에 대해 virtual class의 splitting axiom을 적용하면 두 가지 4-point invariant 합 표현이 얻어지고, 두 합이 같아야 함이 WDVV equation이 된다.
 :::
+
+{% diagram Math/Symplectic_Geometry/Gromov_Witten_Invariants-1.svg width="35.12em" alt="WDVV equation의 기하적 출처: M̄_{0,4}(X,β)의 두 boundary divisor {a,b}|{c,d}와 {a,c}|{b,d}에서 곡선은 node 하나로 만나는 두 P^1이고 degree가 β_1+β_2=β로 나뉜다" %}
 
 WDVV equation의 의미는 다음과 같다. $F$의 세 번째 도함수가 정의하는 곱셈 $\circ$가 associative하다는 statement와 WDVV equation은 정확히 동치이다. 즉 WDVV는 곧 *quantum product의 결합법칙*이다.
 

@@ -1,0 +1,29 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG degree i와 cohomology sheaf의 support 차원에서 support 조건이 허용하는 삼각형 (Perverse_Sheaves-1.svg)
+\begin{tikzpicture}[scale=0.8]
+  \fill[accent1!10] (-4, 0) rectangle (0, 4.3);
+  \fill[accent1!30] (-4, 0) -- (-4, 4) -- (0, 0) -- cycle;
+  \draw[accent1, line width=1pt] (-4, 4) -- (0, 0);
+  \draw[->, black!50, line width=0.5pt] (-4.6, 0) -- (1.2, 0) node[right] {$i$};
+  \draw[->, black!50, line width=0.5pt] (0, -0.3) -- (0, 4.8) node[above] {$\dim\operatorname{supp}\mathcal{H}^i$};
+  \draw[black!50, dashed, line width=0.5pt] (-4, 0) -- (-4, 4) -- (0, 4);
+  \draw[black!50, dashed, line width=0.5pt] (-2, 0) -- (-2, 2) -- (0, 2);
+  \node[below] at (-4, 0) {$-n$};
+  \node[below] at (-2, 0) {$-d$};
+  \node[below right, inner sep=2pt] at (0, 0) {$0$};
+  \node[right] at (0, 2) {$d$};
+  \node[right] at (0, 4) {$n$};
+  \fill[accent2] (-4, 4) circle (2.6pt) node[above left, inner sep=2pt] {$L[n]$};
+  \node at (-1.1, 3.2) {$D^{\leq 0}$};
+  \node at (-3.1, 1.1) {${}^{p}D^{\leq 0}$};
+\end{tikzpicture}
+
+\end{document}

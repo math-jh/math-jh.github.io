@@ -97,7 +97,11 @@ $$\ddot{J}^i(t) + \sum_{j} a^i_j(t) J^j(t) = 0, \qquad a^i_j(t) = \langle R(E_j,
 측지선 $\gamma : [a, b] \rightarrow M$ 위의 두 점 $\gamma(t_0)$, $\gamma(t_1)$ ($t_0 < t_1$)에 대해, $J(t_0) = 0$이고 $J(t_1) = 0$이면서 $J \not\equiv 0$인 Jacobi field $J$가 존재하면, $\gamma(t_1)$을 $\gamma$를 따른 $\gamma(t_0)$의 *conjugate point<sub>켤레점</sub>*라 부른다.
 :::
 
-$J(t_0) = 0$인 Jacobi field는 정확히 $\gamma(t_0)$에서 출발하는 측지선들의 변분의 변분장이며, 이런 $J$가 $t_1$에서 다시 소멸한다는 것은 $\gamma(t_0)$에서 나온 측지선 다발이 무한소적으로 $\gamma(t_1)$에서 재초점됨을 뜻한다. Conjugate point는 또한 exponential map의 critical point와 정확히 대응한다. $\gamma(t) = \exp_p(t v)$ ($p = \gamma(0)$, $v = \dot{\gamma}(0)$) 꼴로 쓰면, $J(0) = 0$인 Jacobi field는 $J(t) = (d\exp_p)_{tv}(t w)$ 형태이고 ([§지수사상, ⁋보조정리 8](/ko/math/riemannian_geometry/exponential_map#lem8){: data-lid="2jsmd" }의 변분장 계산과 같은 형태이다), 따라서 $\gamma(t_1)$이 conjugate point인 것은 $(d\exp_p)_{t_1 v}$가 비가역, 즉 $t_1 v$가 $\exp_p$의 critical point인 것과 동치이다. 이 동치성이 Cartan–Hadamard 증명에서 결정적으로 쓰인다.
+$J(t_0) = 0$인 Jacobi field는 정확히 $\gamma(t_0)$에서 출발하는 측지선들의 변분의 변분장이며, 이런 $J$가 $t_1$에서 다시 소멸한다는 것은 $\gamma(t_0)$에서 나온 측지선 다발이 무한소적으로 $\gamma(t_1)$에서 재초점됨을 뜻한다.
+
+{% interactive Math/Riemannian_Geometry/Comparison_Theorems-1 width="22em" alt="sectional curvature가 상수 K인 경우 J(0)=0, 길이 1의 J'(0)을 갖는 수직 Jacobi field의 크기: K>0이면 sin꼴로 진동해 t=π/√K에서 다시 0이 되어 conjugate point가 생기고, K=0이면 t, K<0이면 sinh꼴로 지수적으로 벌어진다" %}
+
+Conjugate point는 또한 exponential map의 critical point와 정확히 대응한다. $\gamma(t) = \exp_p(t v)$ ($p = \gamma(0)$, $v = \dot{\gamma}(0)$) 꼴로 쓰면, $J(0) = 0$인 Jacobi field는 $J(t) = (d\exp_p)_{tv}(t w)$ 형태이고 ([§지수사상, ⁋보조정리 8](/ko/math/riemannian_geometry/exponential_map#lem8){: data-lid="2jsmd" }의 변분장 계산과 같은 형태이다), 따라서 $\gamma(t_1)$이 conjugate point인 것은 $(d\exp_p)_{t_1 v}$가 비가역, 즉 $t_1 v$가 $\exp_p$의 critical point인 것과 동치이다. 이 동치성이 Cartan–Hadamard 증명에서 결정적으로 쓰인다.
 
 ## Index form과 에너지의 제2변분
 

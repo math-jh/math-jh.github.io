@@ -53,6 +53,8 @@ $$\left\lvert\frac{f(x) - f(0)}{x - 0}\right\rvert = \lvert x \sin(1/x)\rvert \l
 $$f'(x) = 2x \sin\frac{1}{x} - \cos\frac{1}{x}$$
 
 이다. 따라서 $f$는 $\mathbb{R}$ 전체에서 미분가능하다. 그런데 $x_n = 1/(2\pi n)$이면 $f'(x_n) = -1$이고 $y_n = 1/((2n+1)\pi)$이면 $f'(y_n) = 1$이다. 두 수열 모두 $0$으로 수렴하지만 $f'$의 값은 서로 다른 수로 가므로 [§함수의 극한과 연속, ⁋정리 2](/ko/math/analysis/limits_and_continuity#thm2){: data-lid="k3r36" }에 의하여 $x \to 0$에서 $f'(x)$의 극한이 존재하지 않고, 특히 $f'$는 $0$에서 연속이 아니다.
+
+{% diagram Math/Analysis/Differentiation-1.svg width="35.02em" alt="f(x) = x^2 sin(1/x)와 그 도함수 f′" %}
 :::
 
 이 함수는 한 가지 사실을 더 보여 준다. $f(1/(n\pi)) = 0$이므로 $f$는 $f(0) = 0$과 같은 값을 $0$의 어느 근방에서도 $0$이 아닌 점에서 취한다. 다음 절의 연쇄법칙 증명은 바로 이 현상 때문에 흔한 형태로는 틀린다.

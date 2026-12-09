@@ -1,0 +1,67 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 지수함수가 수평 띠의 세로선을 동심원으로, 가로선을 원점에서 뻗는 ray로 보낸다 (Elementary_Functions-1.svg)
+\begin{tikzpicture}
+	% 왼쪽 z 평면 (축척 0.55cm), 띠 0 <= Im z < 2 pi. 세로선 Re z = -5/4, -3/4, -1/4, 1/4 와 가로선 Im z = pi/4 + k pi/2 (주기 2 pi 로 되풀이)
+	% 오른쪽 w 평면 (축척 0.9cm): 원 반지름 e^{-5/4}, e^{-3/4}, e^{-1/4}, e^{1/4} 와 각 pi/4 + k pi/2 의 ray
+	\begin{scope}[scale=0.55]
+		\fill[black!50, opacity=0.12] (-2.2,0) rectangle (1.6,6.2832);
+		\draw[->, black!50] (-2.4,0) -- (1.9,0);
+		\draw[->, black!50] (0,-1.9) -- (0,8.3);
+		\foreach \x in {-1.25,-0.75,-0.25,0.25} \draw[accent1] (\x,-1.6) -- (\x,8);
+		\foreach \k in {-1,0,1,2,3,4} \draw[accent2] (-2.2,{pi/4+\k*pi/2}) -- (1.6,{pi/4+\k*pi/2});
+		\draw[densely dashed] (-2.2,6.2832) -- (1.6,6.2832);
+		\node[anchor=west] at (1.6,6.2832) {$2\pi i$};
+	\end{scope}
+	\draw[->] (1.9,1.9) -- node[above] {$e^z$} (3.1,1.9);
+	\begin{scope}[shift={(5.0,1.9)}, scale=0.9]
+		\fill[black!50, opacity=0.12] (-2.1,-2.1) rectangle (2.1,2.1);
+		\draw[->, black!50] (-2.2,0) -- (2.3,0);
+		\draw[->, black!50] (0,-2.2) -- (0,2.3);
+		\foreach \r in {0.2865,0.4724,0.7788,1.2840} \draw[accent1] (0,0) circle[radius=\r];
+		\foreach \a in {45,135,225,315} \draw[accent2] (0,0) -- (\a:2.5);
+		\fill[white] (0,0) circle[radius=2pt];
+		\draw (0,0) circle[radius=2pt];
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG 주치 제곱근이 절단된 평면을 오른쪽 반평면으로 보내며 절단선의 위쪽과 아래쪽이 각각 양과 음의 허수축으로 간다 (Elementary_Functions-3.svg)
+\begin{tikzpicture}
+	% 왼쪽 z 평면, 절단선 (-inf, 0]. x = -1.5 에서 위로 접근하면 i sqrt(1.5) = 1.225 i, 아래로 접근하면 -1.225 i.
+	\begin{scope}
+		\fill[accent2, opacity=0.12] (-2.0,0) rectangle (1.3,1.7);
+		\fill[accent1, opacity=0.12] (-2.0,-1.7) rectangle (1.3,0);
+		\draw[->, black!50] (-2.1,0) -- (1.5,0);
+		\draw[->, black!50] (0,-1.8) -- (0,1.9);
+		\draw[accent2, very thick] (-2.0,0.07) -- (0,0.07);
+		\draw[accent1, very thick] (-2.0,-0.07) -- (0,-0.07);
+		\draw[accent2, ->] (-1.5,0.85) -- (-1.5,0.2);
+		\draw[accent1, ->] (-1.5,-0.85) -- (-1.5,-0.2);
+		\fill (-1.5,0) circle[radius=1.6pt];
+		\node[anchor=south east, fill=white, inner sep=1pt] at (-1.55,0.1) {$x$};
+		\fill[white] (0,0) circle[radius=2pt];
+		\draw (0,0) circle[radius=2pt];
+	\end{scope}
+	\draw[->] (1.8,0.3) -- node[above] {$\sqrt{z}$} (3.0,0.3);
+	\begin{scope}[shift={(4.1,0)}]
+		\fill[accent2, opacity=0.12] (0,0) rectangle (2.0,1.7);
+		\fill[accent1, opacity=0.12] (0,-1.7) rectangle (2.0,0);
+		\draw[->, black!50] (-0.8,0) -- (2.2,0);
+		\draw[->, black!50] (0,-1.8) -- (0,1.9);
+		\draw[accent2, very thick] (0,0) -- (0,1.7);
+		\draw[accent1, very thick] (0,0) -- (0,-1.7);
+		\fill (0,1.225) circle[radius=1.6pt] node[left] {$i\sqrt{\lvert x\rvert}$};
+		\fill (0,-1.225) circle[radius=1.6pt] node[left] {$-i\sqrt{\lvert x\rvert}$};
+		\fill[white] (0,0) circle[radius=2pt];
+		\draw (0,0) circle[radius=2pt];
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

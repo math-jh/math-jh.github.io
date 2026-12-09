@@ -69,6 +69,8 @@ $$\begin{aligned}
 \end{aligned}$$
 
 이하이다. 따라서 $h \rightarrow 0$일 때 difference quotient는 $f(x_0)$로 수렴한다.
+
+{% diagram Math/Analysis/Fundamental_Theorem_of_Calculus-1.svg width="23.61em" alt="높이 f(x_0) - ε과 f(x_0) + ε인 두 직사각형 사이에 끼인 띠 F(x_0 + h) - F(x_0)" %}
 :::
 
 증명에서 보듯 $F'(x_0)$는 $x_0$ 근방에서 $f$의 평균값의 극한이다. 연속성은 이 평균이 $f(x_0)$로 모이게 하는 조건이고, 그것이 빠지면 결론도 무너진다.

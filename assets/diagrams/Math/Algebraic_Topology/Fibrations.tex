@@ -13,4 +13,16 @@ X\times\{0\} \arrow[r, "\widetilde{g}_0"] \arrow[d, hook] & E \arrow[d, "p"] \\
 X\times I \arrow[r, "g"'] \arrow[ur, dashed, "\widetilde{G}"] & B
 \end{tikzcd}
 
+%%FIG I^2의 아랫변은 A로, 나머지 세 변은 x_0으로 (Fibrations-2.svg)
+\begin{tikzpicture}
+  \fill[accent1!10] (0, 0) rectangle (2.2, 2.2);
+  \node at (1.1, 1.1) {$I^2$};
+  \draw[accent2, line width=1.6pt] (0, 0) -- (0, 2.2) -- (2.2, 2.2) -- (2.2, 0);
+  \draw[accent1, line width=1.6pt] (0, 0) -- (2.2, 0);
+  \fill[accent2] (0, 0) circle (2.2pt);
+  \fill[accent2] (2.2, 0) circle (2.2pt);
+  \node[below] at (1.1, -0.05) {$f(I^1) \subseteq A$};
+  \node[above] at (1.1, 2.25) {$f(J^1) = x_0$};
+\end{tikzpicture}
+
 \end{document}

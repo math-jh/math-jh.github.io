@@ -61,18 +61,20 @@ $$f(z) = \sum_{n=0}^{\infty}\frac{f^{(n)}(z_0)}{n!}\,(z - z_0)^n$$
 전개가 성립하는 반지름에 관해서는 [정리 1](#thm1){: data-lid="ds0mi" }이 이미 다음을 함의한다. $f$가 $D(z_0, R)$ 전체에서 holomorphic이기만 하면 Taylor series가 그 원판 전체에서 수렴하므로, 멱급수의 수렴반지름은 $R$ 이상이다. 이를 singular point의 언어로 다시 적으면 수렴반지름의 기하학적 의미가 드러난다.
 
 ::: 따름정리 2 (수렴반지름과 singular point)
-$f$가 점 $z_0$에서 holomorphic이라 하고, $f$의 $z_0$에서의 Taylor series의 수렴반지름을 $\rho$라 하자. 그러면 $\rho$은 $z_0$을 중심으로 하여 $f$가 holomorphic하게 확장되는 가장 큰 열린 원판의 반지름과 같다. 특히 $f$가 $D(z_0, R)$에서 holomorphic이면 $\rho \geq R$이고, 곧 $\rho$은 $z_0$에서 $f$의 가장 가까운 singular point까지의 거리 이상이다.
+$f$가 점 $z_0$에서 holomorphic이라 하고, $f$의 $z_0$에서의 Taylor series의 수렴반지름을 $\rho$라 하자. 그러면 $\rho$은 $D(z_0, r)$ 위의 holomorphic function 가운데 $z_0$ 근방에서 $f$와 일치하는 것이 존재하는 $r$의 상한과 같다. 특히 $f$가 $D(z_0, R)$에서 holomorphic이면 $\rho \geq R$이고, 곧 $f$가 $z_0$을 품는 열린집합 $\Omega$에서 holomorphic이면 $\rho$은 $z_0$에서 $\mathbb{C} \setminus \Omega$까지의 거리 이상이다.
 :::
 
 ::: 증명
-$f$가 holomorphic하게 확장되는 가장 큰 열린 원판의 반지름을 $R_\ast \in (0, \infty]$이라 하자. 곧 $f$는 $D(z_0, R_\ast)$에서 holomorphic이지만 그보다 큰 어떤 중심 $z_0$의 원판으로도 holomorphic하게 확장되지 않는다. [정리 1](#thm1){: data-lid="jte4n" }을 $D(z_0, R_\ast)$에 적용하면 Taylor series가 이 원판 전체에서 수렴하므로 수렴반지름은 $\rho \geq R_\ast$이다.
+$D(z_0, r)$ 위의 holomorphic function 가운데 $z_0$ 근방에서 $f$와 일치하는 것이 존재하는 $r$의 상한을 $R_\ast \in (0, \infty]$이라 하자. $r < R_\ast$이면 그러한 함수 $g_r$이 있고, [정리 1](#thm1){: data-lid="jte4n" }을 $D(z_0, r)$ 위의 $g_r$에 적용하면 $g_r$의 Taylor series가 이 원판 전체에서 수렴한다. $g_r$은 $z_0$ 근방에서 $f$와 일치하므로 그 Taylor series는 $f$의 Taylor series와 같고, 따라서 $\rho \geq r$이다. $r < R_\ast$이 임의였으므로 $\rho \geq R_\ast$이다.
 
-반대로 $\rho > R_\ast$이라 가정하면, 멱급수 $\sum_n \frac{f^{(n)}(z_0)}{n!}(z - z_0)^n$가 $D(z_0, \rho)$에서 수렴하고, 수렴 멱급수의 합은 그 수렴원판에서 holomorphic이므로 ([§복소정칙함수, ⁋정리 9](/ko/math/complex_analysis/holomorphic_functions#thm9){: data-lid="es4wd" }) 이 급수는 $D(z_0, \rho) \supsetneq D(z_0, R_\ast)$에서 holomorphic인 함수 $g$를 정의한다. $g$는 $D(z_0, R_\ast)$에서 $f$와 일치하므로 $f$를 더 큰 원판 $D(z_0, \rho)$로 holomorphic하게 확장한 것이 되어, $R_\ast$이 그러한 원판의 최대 반지름이라는 정의에 어긋난다. 따라서 $\rho = R_\ast$이다.
+반대로 $\rho > R_\ast$이라 가정하면, 멱급수 $\sum_n \frac{f^{(n)}(z_0)}{n!}(z - z_0)^n$가 $D(z_0, \rho)$에서 수렴하고, 수렴 멱급수의 합은 그 수렴원판에서 holomorphic이므로 ([§복소정칙함수, ⁋정리 9](/ko/math/complex_analysis/holomorphic_functions#thm9){: data-lid="es4wd" }) 이 급수는 $D(z_0, \rho)$에서 holomorphic인 함수 $g$를 정의한다. $f$는 $z_0$ 근방에서 자신의 Taylor series와 같으므로 $g$는 $z_0$ 근방에서 $f$와 일치하고, $R_\ast$의 정의에 의해 $\rho \leq R_\ast$이 되어 가정에 어긋난다. 따라서 $\rho = R_\ast$이다.
 
-마지막 진술은 $f$가 $D(z_0, R)$에서 holomorphic이면 정의상 $R_\ast \geq R$이므로 $\rho \geq R$이라는 데서 나온다. 가장 가까운 singular point까지의 거리란 $f$가 holomorphic하게 확장되지 못하게 막는 점까지의 거리이므로, $\rho = R_\ast$은 그 거리와 같다 (singular point가 없으면 $\rho = \infty$).
+마지막 진술은 $f$가 $D(z_0, R)$에서 holomorphic이면 정의상 $R_\ast \geq R$이므로 $\rho \geq R$이라는 데서 나온다. $z_0$에서 $\mathbb{C} \setminus \Omega$까지의 거리를 $d$라 하면 ($\Omega = \mathbb{C}$이면 $d = \infty$) $D(z_0, d) \subseteq \Omega$이므로, $R = d$로 두면 $\rho \geq d$이다.
 :::
 
 [따름정리 2](#cor2){: data-lid="oi67a" }는 멱급수의 수렴반지름이라는 순전히 해석적인 양이 실은 함수의 singular point라는 기하학적 자료에 의해 결정됨을 보여 준다. 가령 $1/(1 + z^2)$는 실축 위에서는 매끄럽고 bounded이지만 $z = \pm i$에서 분모가 소멸하므로, 원점에서의 Taylor series $\sum_n (-1)^n z^{2n}$의 수렴반지름은 가장 가까운 singular point $\pm i$까지의 거리인 $1$이다. 실변수만 보아서는 왜 하필 반지름이 $1$인지 설명할 길이 없던 현상이, 복소평면으로 올라가 허축 위의 singular point를 보면 곧장 해명된다.
+
+{% interactive Math/Complex_Analysis/Power_Series_and_Analyticity-1 width="20em" alt="1/(1+z^2)의 Taylor series의 수렴원판이 중심을 옮겨도 가장 가까운 singular point ±i까지 자라는 모습" %}
 
 ## Holomorphicity와 해석성의 동치
 

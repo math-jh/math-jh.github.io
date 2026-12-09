@@ -7,10 +7,35 @@
 \usepackage{diagram-style}
 \begin{document}
 
-%%FIG Crit(f)를 두 Lagrangian의 유도 교차로 본 pullback 사각형 (Shifted_Symplectic_Structures-1.svg)
+%%FIG Crit(f)를 두 Lagrangian의 유도 교차로 본 pullback 사각형 (Shifted_Symplectic_Structures-2.svg)
 \begin{tikzcd}
 \operatorname{Crit}(f) \arrow[r] \arrow[d] & U \arrow[d, "0"] \\
 U \arrow[r, "df"'] & T^{*}U
 \end{tikzcd}
+
+%%FIG closed p-form ω=(ω_0,ω_1,ω_2,…)의 계단: ω_i는 weight p+i, degree n−i에 있고, dω_0=0과 d_dR ω_i = dω_{i+1}이 지그재그로 맞물린다 (Shifted_Symplectic_Structures-1.svg)
+\begin{tikzpicture}[x=2.3cm, y=1.35cm]
+	\foreach \i in {0,1,2,3} \foreach \j in {-3,-2,-1,0,1} \fill[black!50] (\i,\j) circle (1.2pt);
+	\node (w0) at (0,0) {$\omega_0$};
+	\node (w1) at (1,-1) {$\omega_1$};
+	\node (w2) at (2,-2) {$\omega_2$};
+	\node (w3) at (3,-3) {$\omega_3$};
+	\node (z) at (0,1) {$0$};
+	\node[accent1] (j1) at (1,0) {$\bullet$};
+	\node[accent1] (j2) at (2,-1) {$\bullet$};
+	\node[accent1] (j3) at (3,-2) {$\bullet$};
+	\draw[->] (w0) -- node[left] {$d$} (z);
+	\draw[->, accent2] (w0) -- node[above] {$d_{\mathrm{dR}}$} (j1);
+	\draw[->] (w1) -- node[right] {$d$} (j1);
+	\draw[->, accent2] (w1) -- node[above] {$d_{\mathrm{dR}}$} (j2);
+	\draw[->] (w2) -- node[right] {$d$} (j2);
+	\draw[->, accent2] (w2) -- node[above] {$d_{\mathrm{dR}}$} (j3);
+	\draw[->] (w3) -- node[right] {$d$} (j3);
+	\node at (3.45,-3.35) {$\cdots$};
+	\foreach \i/\l in {0/p,1/p+1,2/p+2,3/p+3} \node[black!50] at (\i,-3.75) {$\l$};
+	\foreach \j/\l in {1/n+1,0/n,-1/n-1,-2/n-2,-3/n-3} \node[black!50, left] at (-0.25,\j) {$\l$};
+	\node[black!50] at (1.5,-4.25) {weight};
+	\node[black!50, rotate=90] at (-0.85,-1) {degree};
+\end{tikzpicture}
 
 \end{document}

@@ -115,6 +115,8 @@ $$ef\cdot v_j=(j+1)e\cdot v_{j+1}=(j+1)(n-j)v_j,\qquad fe\cdot v_j=(n-j+1)f\cdot
 
 이고 그 차는 $\bigl((j+1)(n-j)-j(n-j+1)\bigr)v_j=(n-2j)v_j=h\cdot v_j$이다. 나머지 두 관계식도 같은 방식으로 확인된다. $V(n)$의 weight들은 $n,n-2,\dots,-n$이며 각각 multiplicity $1$을 갖는다.
 
+{% diagram Math/Lie_Theory/Representations_of_sl2-1.svg width="31.64em" alt="V(n)의 weight vector와 e, f의 작용" %}
+
 ::: 명제 6
 각 정수 $n\geq 0$에 대하여 $V(n)$은 기약이다. 또한 임의의 유한차원 기약 $\sl_2$-representation은 어떤 $n\geq 0$에 대한 $V(n)$과 isomorphic하며, $V(m)\cong V(n)$이면 $m=n$이다.
 :::
@@ -193,6 +195,8 @@ $$V(m)\otimes V(n)\cong\bigoplus_{k=0}^{\min(m,n)}V(m+n-2k)$$
 $V(m)$의 weight은 $m,m-2,\dots,-m$이고 $V(n)$의 weight은 $n,n-2,\dots,-n$이며 모두 multiplicity $1$이다. Tensor product 위에서 $h$의 작용이 $h\otimes\id+\id\otimes h$이므로, weight space의 기저 $\{v_i\otimes w_j\}$에 대하여 $v_i\otimes w_j$의 weight은 두 인자의 weight의 합이다. 따라서 $V(m)\otimes V(n)$의 weight $\lambda$의 multiplicity $d_\lambda$는 $a\in\{m,m-2,\dots,-m\}$과 $b\in\{n,n-2,\dots,-n\}$ 중 $a+b=\lambda$인 쌍 $(a,b)$의 개수와 같다.
 
 이제 $m\geq n$이라 두어도 일반성을 잃지 않는다. 가능한 weight들은 $m+n$부터 $-(m+n)$까지 $2$씩 줄어드는 값들이며, multiplicity $d_\lambda$는 $\lambda=m+n$에서 $1$로 시작하여 $\lambda$가 $2$씩 줄어들 때마다 $1$씩 늘다가, $\lambda=m-n$에서 최댓값 $n+1$에 이른 뒤 $\lvert\lambda\rvert\leq m-n$인 구간에서 $n+1$로 일정하고, 다시 $\lambda<-(m-n)$에서 $1$씩 줄어 $\lambda=-(m+n)$에서 $1$이 된다. 곧 $d_\lambda$는 $\lambda$에 대해 우함수이며 정점이 평평한 사다리꼴 모양이다.
+
+{% interactive Math/Lie_Theory/Representations_of_sl2-2 width="26em" alt="V(m)⊗V(n)의 weight multiplicity가 이루는 사다리꼴과 그 층" %}
 
 한편 분해 $\bigoplus_r V(r)^{\oplus c_r}$에서 $V(r)$은 weight $r,r-2,\dots,-r$에 각각 $1$씩 기여하므로, weight $\lambda$의 총 multiplicity는 $d_\lambda=\sum_{r\geq\lvert\lambda\rvert,r\equiv\lambda\pmod{2}}c_r$이다. 이로부터 $c_r=d_r-d_{r+2}$를 얻는다. 위에서 구한 $d_\lambda$를 대입하면, $r$이 $m+n,m+n-2,\dots,m-n$ 중 하나일 때 $d_r-d_{r+2}=1$이고 그 밖의 $r$에 대해서는 $0$이다. 따라서
 

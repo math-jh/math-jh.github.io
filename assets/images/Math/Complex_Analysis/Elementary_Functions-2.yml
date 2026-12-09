@@ -1,0 +1,101 @@
+# 정리 9 증명 뒤. 왼쪽 판: 단위원 위를 z = e^{it} 로 한 바퀴 (굵은 회색 선은 Log 의 분지절단 (-∞, 0]).
+# 오른쪽 판: 가로축 t, 세로축은 로그 값의 허수부. 경로를 따라 연속으로 고른 값은 t (끝에서 2π, 처음 값 0 과 다르다),
+# 주치값 Arg e^{it} 는 t = π 에서 2π 만큼 떨어진다.
+# 오른쪽 판 좌표: X = -0.4 + 0.68 t, Y = 0.45 θ.
+v: 1
+import: [plot, geom, complex]
+view:
+  x: [-4.2, 4.2]
+  y: [-1.7, 3.1]
+  aspect: 1
+  axes: none
+params:
+  t: { slider: [0, '2*pi'], step: 0.01, value: 4.4 }
+let:
+  c: '-2.5 + 0.7*i'
+  X(q): '-0.4 + 0.68*q'
+  Y(q): '0.45*q'
+  p: 'arg(cis(t))'
+draw:
+  - arrow: [[-3.95, 0.7], [-1.05, 0.7]]
+    style: muted
+  - arrow: [[-2.5, -0.75], [-2.5, 2.15]]
+    style: muted
+  - segment: [[-3.9, 0.7], [-2.5, 0.7]]
+    width: 4
+    style: muted
+  - circle: 'c'
+    r: 1.25
+    style: muted
+    stroke: dotted
+  - curve: 'c + 1.25*cis(q)'
+    over: [q, 0, t]
+    style: accent
+  - point: 'c + 1.25'
+    size: 3
+    style: ink
+  - point: 'c + 1.25*cis(t)'
+    style: accent
+  - text: 'z'
+    at: 'c + 1.25*cis(t)'
+    pos: above right
+  - text: '1'
+    at: 'c + 1.25'
+    pos: below right
+  - arrow: [[-0.5, 0], [4.1, 0]]
+    style: muted
+  - arrow: [[-0.4, -1.6], [-0.4, 3.05]]
+    style: muted
+  - segment: [[-0.4, 'Y(pi)'], [4, 'Y(pi)']]
+    style: muted
+    stroke: dotted
+  - segment: [[-0.4, 'Y(2*pi)'], [4, 'Y(2*pi)']]
+    style: muted
+    stroke: dotted
+  - segment: [[-0.4, 'Y(-pi)'], [4, 'Y(-pi)']]
+    style: muted
+    stroke: dotted
+  - segment: [['X(pi)', -1.6], ['X(pi)', 3.0]]
+    style: muted
+    stroke: dotted
+  - text: '\pi'
+    at: [-0.4, 'Y(pi)']
+    pos: left
+  - text: '2\pi'
+    at: [-0.4, 'Y(2*pi)']
+    pos: left
+  - text: '-\pi'
+    at: [-0.4, 'Y(-pi)']
+    pos: left
+  - text: '\pi'
+    at: ['X(pi)', 0]
+    pos: below right
+  - text: '2\pi'
+    at: ['X(2*pi)', 0]
+    pos: below
+  - text: 't'
+    at: [4.1, 0]
+    pos: above
+  - curve: ['X(q)', 'Y(q)']
+    over: [q, 0, t]
+    style: accent
+    label: 't'
+  - curve: ['X(q)', 'Y(q)']
+    over: [q, 0, 'min(t, pi)']
+    style: accent2
+    stroke: dashed
+    label: '\operatorname{Arg} e^{it}'
+  - curve: ['X(q)', 'Y(q - 2*pi)']
+    over: [q, 'pi', t]
+    if: 't > pi'
+    style: accent2
+    stroke: dashed
+  - point: ['X(pi)', 'Y(-pi)']
+    if: 't > pi'
+    size: 3
+    style: hole
+  - point: ['X(t)', 'Y(t)']
+    style: accent
+  - point: ['X(t)', 'Y(p)']
+    style: accent2
+readout: 'z = e^{it}, \quad t = \val[3]{t}, \quad \operatorname{Arg} z = \val[3]{p}'

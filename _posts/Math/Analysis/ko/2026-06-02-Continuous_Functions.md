@@ -114,6 +114,8 @@ Heine–Cantor 정리의 가정 중 어느 하나라도 빠지면 균등연속�
 ::: 예시 7 (연속이지만 균등연속이 아닌 함수)
 1. $f(x) = x^2$, 정의역 $\mathbb{R}$. $x_n = n + 1/n$, $x_n' = n$이면 $\lvert x_n - x_n' \rvert = 1/n \rightarrow 0$이지만 $\lvert f(x_n) - f(x_n') \rvert = (n + 1/n)^2 - n^2 = 2 + 1/n^2 \geq 2$이다. 따라서 $\varepsilon = 2$에 대해 균등연속이 아니다. 정의역이 bounded가 아니어서 기울기 $2x$가 한없이 커진다.
 
+   {% interactive Math/Analysis/Continuous_Functions-1 width="24em" alt="x^2에서 점 a를 옮길 때 줄어드는 δ(a)" %}
+
 2. $f(x) = 1/x$, 정의역 $(0,1)$. $x_n = 1/n$, $x_n' = 1/(n+1)$ ($n \geq 2$)이면 $\lvert x_n - x_n' \rvert = 1/(n(n+1)) \rightarrow 0$이지만 $\lvert f(x_n) - f(x_n') \rvert = 1$이다. 정의역은 bounded이지만 닫혀 있지 않고, 함수는 $0$ 근처에서 bounded가 아니다.
 
 3. $f(x) = \sin(1/x)$, 정의역 $(0,1)$. 이 함수는 bounded이므로 앞의 두 예와 이유가 다르다. $x_n = 1/(2\pi n)$, $x_n' = 1/(2\pi n + \pi/2)$로 두면 $\lvert x_n - x_n' \rvert = (\pi/2)/(2\pi n(2\pi n + \pi/2)) \rightarrow 0$이지만 $f(x_n) = 0$, $f(x_n') = 1$이므로 $\lvert f(x_n) - f(x_n') \rvert = 1$이다. $0$ 근처에서 함수가 $-1$과 $1$ 사이를 무한히 빠르게 진동하기 때문에 공통의 $\delta$가 없다.
