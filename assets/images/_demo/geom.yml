@@ -1,0 +1,35 @@
+# 기능 시험 (시험장 전용): 평면 끌기 · geom · 그림 속 글자 · fill 띠 · curve
+v: 1
+import: [plot, geom]
+view:
+  x: [-3, 3]
+  y: [-2, 2]
+params:
+  (u, v): { drag: plane, value: [1.2, 0.9], range: [[-2.8, 2.8], [-1.8, 1.8]] }
+  eps: { slider: [0.1, 1], step: 0.05, value: 0.4 }
+draw:
+  - fill: ['v - eps', 'v + eps']
+    style: accent
+    label: 'v \pm \varepsilon'
+  - curve: ['cos(t)', 'sin(t)']
+    over: [t, 0, '2*pi']
+    stroke: dashed
+    style: muted
+  - polygon: [[0, 0], [1, 0], [u, v]]
+    style: accent2
+  - arrow: [[0, 0], [u, v]]
+    style: accent
+  - angle: [[1, 0], [0, 0], [u, v]]
+    size: 22
+  - line: [[0, 0], ['-v', u]]
+    stroke: dotted
+  - text: 'z = (\val[3]{u}, \val[3]{v})'
+    at: [u, v]
+    pos: above right
+  - text: '\theta'
+    at: ['0.45*cos(atan2(v, u)/2)', '0.45*sin(atan2(v, u)/2)']
+  - text: 'O'
+    at: [0, 0]
+    pos: below left
+    style: muted
+readout: '\lvert z\rvert = \val{sqrt(u^2 + v^2)}'

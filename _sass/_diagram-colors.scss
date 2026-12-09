@@ -26,8 +26,18 @@ figure.diagram {
     fill: currentColor; // 글리프(fill 무속성)가 본문 글자색을 상속
   }
 
+  // 그림 속 KaTeX(인터랙티브 그림의 글자·범례)가 근호·늘어나는 화살표를 그리는 svg 는 KaTeX 자신의
+  // height: inherit 을 되돌려야 한다 — 위 height: auto 가 이기면 높이가 0 이 되어 근호가 사라진다.
+  .katex svg { height: inherit; }
+
   // 잉크 선화
   [stroke='#000'] { stroke: currentColor; }
+
+  // 인터랙티브 그림 속 글자 (HTML, core.js 의 .ix-label) — 같은 style 이름의 선 색과 맞춘다
+  .ix-label[data-style='muted'] { color: mix($text-color, $background-color, 50%); }
+  .ix-label[data-style='accent'] { color: $diag-accent1; }
+  .ix-label[data-style='accent2'] { color: $diag-accent2; }
+  .ix-label[data-style='accent3'] { color: $diag-accent3; }
 
   // 회색 = 잉크 틴트 (tex의 black!N). p = (255-g)/255
   [stroke='#333'] { stroke: mix($text-color, $background-color, 80%); }

@@ -1,0 +1,33 @@
+# 기능 시험 (시험장 전용): implicit 등위선 · for/if 점열 · curve 끌기 · gcd
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.2, 2.2]
+  y: [-1.6, 1.6]
+params:
+  n: { slider: [2, 24], step: 1, value: 12 }
+  s: { drag: curve, at: ['cos(s)', 'sin(s)'], range: [0, '2*pi'], value: 0.8 }
+draw:
+  - implicit: 'x^2 - y^2'
+    levels: [-1, -0.5, 0.5, 1]
+    style: muted
+  - circle: [0, 0]
+    r: 1
+  - point: ['cos(2*pi*k/n)', 'sin(2*pi*k/n)']
+    for: [k, 0, 'n - 1']
+    size: 3
+    style: muted
+  - point: ['cos(2*pi*k/n)', 'sin(2*pi*k/n)']
+    for: [k, 1, n]
+    if: 'gcd(k, n) == 1'
+    size: 3.5
+    style: accent
+    label: '\gcd(k, n) = 1'
+  - text: '\val[2]{k}'
+    at: ['1.18*cos(2*pi*k/n)', '1.18*sin(2*pi*k/n)']
+    for: [k, 1, n]
+    if: 'gcd(k, n) == 1'
+    style: accent
+  - segment: [[0, 0], ['cos(s)', 'sin(s)']]
+    style: accent2
+readout: 'x^2 - y^2 = \val{cos(s)^2 - sin(s)^2}'
