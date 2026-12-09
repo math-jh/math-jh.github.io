@@ -111,7 +111,7 @@ $$AQ=(Av_1\mid\cdots\mid Av_n)=(\lambda_1v_1\mid\cdots\mid\lambda_nv_n)=QD$$
 이고, 여기서 $D=\diag(\lambda_1,\ldots,\lambda_n)$이다. 양변에 오른쪽에서 $Q^t=Q^{-1}$을 곱하면 $A=QDQ^t$를 얻는다. 
 :::
 
-[따름정리 6](#cor6)을 기하적으로 읽자. $Q^t$는 좌표를 orthonormal basis $\{v_1,\ldots,v_n\}$에 대한 좌표로 바꾸고, $D$는 각 좌표를 $\lambda_i$배 하며, $Q$는 이를 다시 원래의 좌표로 되돌린다. 즉 $A$는 서로 직교하는 방향 $v_1,\ldots,v_n$으로 각각 $\lambda_i$배 늘이는 것으로 생각할 수 있으며, 이 그림에서 $v_i$들이 $A$의 고유벡터들, $\lambda_i$들이 그에 해당하는 고윳값들이 된다. 특히 모든 $i$에 대하여 $\lambda_i\neq 0$이라면 이 변환을 단위공에 적용한 것 또한 같은 차원의 타원체가 되며, 이 때 고윳값들의 곱이 $\det A$에 해당하는 (부호 있는) 부피의 변화량이 된다. 
+[따름정리 6](#cor6){: data-lid="a719k" }을 기하적으로 읽자. $Q^t$는 좌표를 orthonormal basis $\{v_1,\ldots,v_n\}$에 대한 좌표로 바꾸고, $D$는 각 좌표를 $\lambda_i$배 하며, $Q$는 이를 다시 원래의 좌표로 되돌린다. 즉 $A$는 서로 직교하는 방향 $v_1,\ldots,v_n$으로 각각 $\lambda_i$배 늘이는 것으로 생각할 수 있으며, 이 그림에서 $v_i$들이 $A$의 고유벡터들, $\lambda_i$들이 그에 해당하는 고윳값들이 된다. 특히 모든 $i$에 대하여 $\lambda_i\neq 0$이라면 이 변환을 단위공에 적용한 것 또한 같은 차원의 타원체가 되며, 이 때 고윳값들의 곱이 $\det A$에 해당하는 (부호 있는) 부피의 변화량이 된다. 
 
 {% interactive Math/Linear_Algebra/Spectral_Theorem-1 width="18em" alt="단위원이 옮겨진 타원과 직교하는 두 반축" %}
 

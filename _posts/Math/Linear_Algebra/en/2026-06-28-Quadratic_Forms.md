@@ -117,7 +117,7 @@ For an $\mathbb{R}$-vector space $V$ and a symmetric bilinear form $\langle-,-\r
 
 In the signature, $p+q$ is the rank of the Gram matrix, and $r$ is the degree of degeneracy of $\langle-,-\rangle$, that is, the dimension of the subspace formed by vectors orthogonal to all vectors. In particular, $\langle-,-\rangle$ being non-degenerate is equivalent to $r=0$.
 
-Geometrically, a symmetric bilinear form on $\mathbb{R}^2$ can be pictured through the level sets $Q(v)=\pm1$ of its quadratic form. Since a change of basis is a linear operation, it can stretch or rotate an ellipse but cannot turn it into a hyperbola, so from this point of view [Theorem 3](#thm3) means that the type of this curve is determined by the signature, which does not depend on the basis. For example, the figure below shows the case $Q(x,y)=x^2+2bxy+y^2$, whose Gram matrix is $\begin{pmatrix}1&b\\b&1\end{pmatrix}$. In this case
+Geometrically, a symmetric bilinear form on $\mathbb{R}^2$ can be pictured through the level sets $Q(v)=\pm1$ of its quadratic form. Since a change of basis is a linear operation, it can stretch or rotate an ellipse but cannot turn it into a hyperbola, so from this point of view [Theorem 3](#thm3){: data-lid="0rrqa" } means that the type of this curve is determined by the signature, which does not depend on the basis. For example, the figure below shows the case $Q(x,y)=x^2+2bxy+y^2$, whose Gram matrix is $\begin{pmatrix}1&b\\b&1\end{pmatrix}$. In this case
 
 $$Q(x,y)=(x+by)^2+(1-b^2)y^2$$
 

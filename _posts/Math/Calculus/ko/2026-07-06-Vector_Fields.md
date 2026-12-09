@@ -89,7 +89,7 @@ $$\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=(R_{yx}-R_{xy})+(P
 로 묶이고, 각 괄호에 다시 [§다변수함수와 편미분, ⁋정리 7](/ko/math/calculus/partial_derivatives#thm7){: data-lid="o06o9" }을 적용하여 $0$임을 보일 수 있다.
 :::
 
-첫 항등식은 보존장 판정의 필요조건을 준다. 만일 $C^1$ 벡터장 $\mathbf{F}$가 $\mathbf{F}=\nabla f$이면 잠재함수 $f$의 일계편미분이 모두 $C^1$, 즉 $f$가 $C^2$이므로 [명제 6](#prop6)에 의해 $\curl \mathbf{F}=\curl(\nabla f)=0$이다. 따라서 회전이 $0$이 아닌 벡터장은 결코 보존장이 될 수 없다. 이로부터 다음이 성립한다. 
+첫 항등식은 보존장 판정의 필요조건을 준다. 만일 $C^1$ 벡터장 $\mathbf{F}$가 $\mathbf{F}=\nabla f$이면 잠재함수 $f$의 일계편미분이 모두 $C^1$, 즉 $f$가 $C^2$이므로 [명제 6](#prop6){: data-lid="sf1fu" }에 의해 $\curl \mathbf{F}=\curl(\nabla f)=0$이다. 따라서 회전이 $0$이 아닌 벡터장은 결코 보존장이 될 수 없다. 이로부터 다음이 성립한다. 
 
 ::: 명제 7
 보존장은 무회전이다. 즉 $C^1$ 벡터장 $\mathbf{F}$가 보존장이면 $\curl \mathbf{F}=0$이다. 평면벡터장 $\mathbf{F}=(P, Q)$의 경우 이는 $\partial Q/\partial x=\partial P/\partial y$와 같다.

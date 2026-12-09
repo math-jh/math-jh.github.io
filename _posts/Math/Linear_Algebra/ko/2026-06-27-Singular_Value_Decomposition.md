@@ -70,7 +70,7 @@ $$Av_i=\sigma_iu_i$$
 이고 $U\Sigma$의 $i$번째 열 또한 $\sigma_iu_i$이며, $i>r$에 대해서는 $Av_i=0$이고 $\Sigma$의 $i$번째 열이 $0$이므로 $U\Sigma$의 $i$번째 열도 $0$이다. 따라서 $AV=U\Sigma$이고, $V$가 orthogonal이므로 양변에 오른쪽에서 $V^t=V^{-1}$을 곱하면 $A=U\Sigma V^t$를 얻는다.
 :::
 
-[§스펙트럼 정리, ⁋따름정리 6](/ko/math/linear_algebra/spectral_theorem#cor6)을 기하적으로 읽으면, symmetric matrix는 서로 직교하는 고유벡터의 방향마다 그 고윳값을 배율로 늘이는 것이었고, 따라서 단위공을 타원체로 보내는 것으로 생각할 수 있었다. 특이값 분해 $A=U\Sigma V^t$은 이 그림을 임의의 행렬로 넓힌 것으로, 기하학적으로 임의의 linear map $A$가 orthonormal basis에 대한 회전 혹은 반사, 각 축으로의 $\sigma_i$배 확대, 그리고 또 다른 회전 혹은 반사의 합성으로 분해됨을 의미한다. 차이는 symmetric matrix의 경우와 달리 늘이는 방향이 정의역과 공역에서 서로 다르며, 정의역 쪽의 방향은 $V$의 열 $v_i$, 공역 쪽의 방향은 $U$의 열 $u_i$가 된다는 것이다. 이들을 각각 *오른쪽 특이벡터*, *왼쪽 특이벡터*라 부르며, 이들은 각각 $A^tA$과 $AA^t$의 고유벡터이다.
+[§스펙트럼 정리, ⁋따름정리 6](/ko/math/linear_algebra/spectral_theorem#cor6){: data-lid="t2h1o" }을 기하적으로 읽으면, symmetric matrix는 서로 직교하는 고유벡터의 방향마다 그 고윳값을 배율로 늘이는 것이었고, 따라서 단위공을 타원체로 보내는 것으로 생각할 수 있었다. 특이값 분해 $A=U\Sigma V^t$은 이 그림을 임의의 행렬로 넓힌 것으로, 기하학적으로 임의의 linear map $A$가 orthonormal basis에 대한 회전 혹은 반사, 각 축으로의 $\sigma_i$배 확대, 그리고 또 다른 회전 혹은 반사의 합성으로 분해됨을 의미한다. 차이는 symmetric matrix의 경우와 달리 늘이는 방향이 정의역과 공역에서 서로 다르며, 정의역 쪽의 방향은 $V$의 열 $v_i$, 공역 쪽의 방향은 $U$의 열 $u_i$가 된다는 것이다. 이들을 각각 *오른쪽 특이벡터*, *왼쪽 특이벡터*라 부르며, 이들은 각각 $A^tA$과 $AA^t$의 고유벡터이다.
 
 {% diagram Math/Linear_Algebra/Singular_Value_Decomposition-1.svg width="41.82em" alt="V^t, Σ, U를 차례로 거치는 단위원" %}
 

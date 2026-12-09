@@ -126,7 +126,7 @@ and this computation can be completed because an antiderivative of $e^{-r^2} r$ 
 Using the example above, we can find the value of the Gaussian integral, which could not be solved with a single variable.
 
 ::: Example 6 (Gaussian integral)
-Let us find the value of the integral $I = \int_{-\infty}^{\infty} e^{-x^2} \dd{x}$. First, by [§Improper Integrals, ⁋Example 6](/en/math/calculus/improper_integrals#ex6), both $\int_0^\infty e^{-x^2} \dd{x}$ and $\int_{-\infty}^0 e^{-x^2} \dd{x}$ converge, so this improper integral converges. Now, on the square $Q_t = [-t,t]\times[-t,t]$ the integrand separates variables, so by [Theorem 2](#thm2){: data-lid="oqhw3" }
+Let us find the value of the integral $I = \int_{-\infty}^{\infty} e^{-x^2} \dd{x}$. First, by [§Improper Integrals, ⁋Example 6](/en/math/calculus/improper_integrals#ex6){: data-lid="x5by4" }, both $\int_0^\infty e^{-x^2} \dd{x}$ and $\int_{-\infty}^0 e^{-x^2} \dd{x}$ converge, so this improper integral converges. Now, on the square $Q_t = [-t,t]\times[-t,t]$ the integrand separates variables, so by [Theorem 2](#thm2){: data-lid="oqhw3" }
 
 $$\left(\int_{-t}^{t} e^{-x^2} \dd{x}\right)^2 = \left(\int_{-t}^{t} e^{-x^2} \dd{x}\right)\left(\int_{-t}^{t} e^{-y^2} \dd{y}\right) = \iint_{Q_t} e^{-(x^2+y^2)} \dd{A}$$
 

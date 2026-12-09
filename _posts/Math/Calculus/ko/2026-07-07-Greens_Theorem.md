@@ -88,7 +88,7 @@ $$\int_C -y\dd{x}=\area(D)$$
 
 $$x\dd{y}-y\dd{x}=ab(\cos^2 t+\sin^2 t)\dd{t}=ab\dd{t}$$
 
-이고, 따라서 [따름정리 2](#cor2)에 의해 타원의 넓이는
+이고, 따라서 [따름정리 2](#cor2){: data-lid="o4w6l" }에 의해 타원의 넓이는
 
 $$\area(D)=\frac{1}{2}\int_C (x\dd{y}-y\dd{x})=\frac{1}{2}\int_0^{2\pi} ab\dd{t}=ab\pi$$
 

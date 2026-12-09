@@ -196,7 +196,7 @@ $$\frac{d}{\dd{t}} f(\mathbf{x}(t))=\nabla f(\mathbf{x}(t)) \cdot \mathbf{x}'(t)
 
 $$\varepsilon(\mathbf{h})=\begin{cases}\frac{f(\mathbf{a}+\mathbf{h})-f(\mathbf{a})-\nabla f(\mathbf{a})\cdot\mathbf{h}}{\lVert\mathbf{h}\rVert}&\text{if $\mathbf{h}\neq 0$,}\\ 0&\text{if $\mathbf{h}=0$}\end{cases}$$
 
-으로 두면, [정의 3](#def3){: data-lid="u9it2" }과 [명제 4](#prop4)에 의해 $\mathbf{h}\rightarrow 0$일 때 $\varepsilon(\mathbf{h})\rightarrow 0$이다. 이제 $\Delta\mathbf{x}=\mathbf{x}(t+\Delta t)-\mathbf{x}(t)$라 두면 $\Delta\mathbf{x}=0$인 경우를 포함해 항상
+으로 두면, [정의 3](#def3){: data-lid="u9it2" }과 [명제 4](#prop4){: data-lid="82fgy" }에 의해 $\mathbf{h}\rightarrow 0$일 때 $\varepsilon(\mathbf{h})\rightarrow 0$이다. 이제 $\Delta\mathbf{x}=\mathbf{x}(t+\Delta t)-\mathbf{x}(t)$라 두면 $\Delta\mathbf{x}=0$인 경우를 포함해 항상
 
 $$f(\mathbf{x}(t+\Delta t))-f(\mathbf{x}(t))=\nabla f(\mathbf{x}(t))\cdot\Delta\mathbf{x}+\varepsilon(\Delta\mathbf{x})\lVert\Delta\mathbf{x}\rVert$$
 
@@ -242,7 +242,7 @@ $$D_{\mathbf{u}} f(\mathbf{a})=\nabla f(\mathbf{a})\cdot \mathbf{u}=\lVert\nabla
 이다. $-1 \leq \cos\theta \leq 1$이므로 이 값은 $\cos\theta=1$, 즉 $\mathbf{u}$가 $\nabla f(\mathbf{a})$와 같은 방향인 $\mathbf{u}=\nabla f(\mathbf{a})/\lVert\nabla f(\mathbf{a})\rVert$일 때 최댓값 $\lVert\nabla f(\mathbf{a})\rVert$를 가진다. 마찬가지로 $\cos\theta=-1$인 반대 방향에서 최솟값 $-\lVert\nabla f(\mathbf{a})\rVert$를 가지므로, $-\nabla f$는 가장 가파른 감소 방향이다.
 :::
 
-[명제 8](#prop8){: data-lid="x9iiy" }은 기울기를 따라 내려가며 최솟값을 찾는 경사하강법의 기하학적 근거가 된다. 한편 기울기는 등위면 $f(\mathbf{x})=c$에 수직이다. 등위면 위의 곡선 $\mathbf{x}(t)$에 대해 $f(\mathbf{x}(t))=c$가 상수이므로, [정리 6](#thm6)으로 $\nabla f\cdot \mathbf{x}'(t)=0$이 되어 기울기가 모든 접벡터와 직교하기 때문이다. 따라서 등위면 위 한 점 $\mathbf{a}$에서의 접평면 방정식은 $\nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a})=0$으로 주어진다.
+[명제 8](#prop8){: data-lid="x9iiy" }은 기울기를 따라 내려가며 최솟값을 찾는 경사하강법의 기하학적 근거가 된다. 한편 기울기는 등위면 $f(\mathbf{x})=c$에 수직이다. 등위면 위의 곡선 $\mathbf{x}(t)$에 대해 $f(\mathbf{x}(t))=c$가 상수이므로, [정리 6](#thm6){: data-lid="a6tup" }으로 $\nabla f\cdot \mathbf{x}'(t)=0$이 되어 기울기가 모든 접벡터와 직교하기 때문이다. 따라서 등위면 위 한 점 $\mathbf{a}$에서의 접평면 방정식은 $\nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a})=0$으로 주어진다.
 
 {% interactive Math/Calculus/Partial_Derivatives-2 width="24em" alt="등위선 위의 점에서 기울기와 접선" %}
 
@@ -260,7 +260,7 @@ $$f(\mathbf{a}+\mathbf{h}) \approx f(\mathbf{a}) + \frac{1}{2}\bigl(f_{xx}(\math
 
 $$H=\begin{pmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy}\end{pmatrix}$$
 
-으로 주어지며, [정리 7](#thm7)에 의해 $f_{xy}=f_{yx}$이므로 $\det H=f_{xx}f_{yy}-f_{xy}^2$이다. 임계점의 증감은 이 이차형식의 부호가 정하며, 이를 우리 상황에 맞추어 판별식의 언어로 풀어 설명하면 다음과 같다. 
+으로 주어지며, [정리 7](#thm7){: data-lid="j7mtv" }에 의해 $f_{xy}=f_{yx}$이므로 $\det H=f_{xx}f_{yy}-f_{xy}^2$이다. 임계점의 증감은 이 이차형식의 부호가 정하며, 이를 우리 상황에 맞추어 판별식의 언어로 풀어 설명하면 다음과 같다. 
 
 ::: 명제 9 (이계도함수 판정)
 $f$가 $C^2$급이고 $\mathbf{a}$가 임계점($\nabla f(\mathbf{a})=0$)이라 하고, 위 헤세 행렬의 판별식 $D=f_{xx}f_{yy}-f_{xy}^2=\det H$을 생각하자.

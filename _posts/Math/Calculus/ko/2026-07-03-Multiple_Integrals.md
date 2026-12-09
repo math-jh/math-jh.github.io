@@ -133,7 +133,7 @@ $$\iint_D e^{-(x^2+y^2)} \dd{A}=\int_0^{2\pi} \int_0^1 e^{-r^2} r \dd{r}\dd{\the
 위의 예시를 이용하면, 우리는 하나의 변수로 풀리지 않던 가우스 적분의 값을 구할 수 있다.
 
 ::: 예시 6 (가우스 적분)
-적분 $I=\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$의 값을 구하자. 먼저 [§이상적분, ⁋예시 6](/ko/math/calculus/improper_integrals#ex6)에 의하여 $\int_0^\infty e^{-x^2} \dd{x}$와 $\int_{-\infty}^0 e^{-x^2} \dd{x}$가 모두 수렴하므로 이 이상적분은 수렴한다. 또, 정사각형 $Q_t=[-t,t]\times[-t,t]$ 위에서는 [정리 2](#thm2){: data-lid="oqhw3" }에 의하여
+적분 $I=\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$의 값을 구하자. 먼저 [§이상적분, ⁋예시 6](/ko/math/calculus/improper_integrals#ex6){: data-lid="x5by4" }에 의하여 $\int_0^\infty e^{-x^2} \dd{x}$와 $\int_{-\infty}^0 e^{-x^2} \dd{x}$가 모두 수렴하므로 이 이상적분은 수렴한다. 또, 정사각형 $Q_t=[-t,t]\times[-t,t]$ 위에서는 [정리 2](#thm2){: data-lid="oqhw3" }에 의하여
 
 $$\left(\int_{-t}^{t} e^{-x^2} \dd{x}\right)^2=\left(\int_{-t}^{t} e^{-x^2} \dd{x}\right)\left(\int_{-t}^{t} e^{-y^2} \dd{y}\right)=\iint_{Q_t} e^{-(x^2+y^2)} \dd{A}$$
 
