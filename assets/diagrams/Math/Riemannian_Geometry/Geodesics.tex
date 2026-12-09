@@ -1,0 +1,24 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 끝점 γ(a), γ(b)를 고정한 변분 곡선족 γ_s(t)=Γ(s,t)와, γ 위의 속도벡터 γ̇(t) 및 양 끝에서 소멸하는 변분장 V(t) (Geodesics-2.svg)
+\begin{tikzpicture}
+	\draw[black!50] (0,0) .. controls (1.5,1.9) and (3.5,2.0) .. (5,0.4) node[pos=0.62, above] {$\gamma_s$};
+	\draw[black!50] (0,0) .. controls (1.5,0.5) and (3.5,0.6) .. (5,0.4);
+	\draw[very thick] (0,0) .. controls (1.5,1.2) and (3.5,1.3) .. (5,0.4);
+	\node[below] at (3.0,0.85) {$\gamma=\gamma_0$};
+	\draw[accent1, thick, ->] (1.203,0.695) -- (1.203,1.05);
+	\draw[accent1, thick, ->] (2.5,0.9875) -- (2.5,1.45) node[above left] {$V(t)$};
+	\draw[accent1, thick, ->] (3.797,0.886) -- (3.797,1.24);
+	\draw[accent2, thick, ->] (2.5,0.9875) -- (3.4,1.051) node[pos=0.72, above] {$\dot{\gamma}(t)$};
+	\fill (0,0) circle (1.8pt) node[below left] {$\gamma(a)$};
+	\fill (5,0.4) circle (1.8pt) node[below right] {$\gamma(b)$};
+\end{tikzpicture}
+
+\end{document}

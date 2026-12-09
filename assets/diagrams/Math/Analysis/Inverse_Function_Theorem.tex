@@ -1,0 +1,72 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG f(x, y) = (e^x cos y, e^x sin y)가 보내는 띠의 격자와 극좌표 격자 (Inverse_Function_Theorem-1.svg)
+\begin{tikzpicture}[x=1.3cm, y=0.42cm]
+\fill[accent1, opacity=0.15] (-1,-pi) rectangle (1,pi);
+\fill[accent2, opacity=0.15] (-1,pi) rectangle (1,3*pi);
+\foreach \k in {-3,...,11} {
+  \draw[black!50, line width=0.4pt] (-1,{\k*pi/4}) -- (1,{\k*pi/4});
+}
+\foreach \x in {-1,-0.5,0,0.5,1} {
+  \draw[black!50, line width=0.4pt] (\x,-pi) -- (\x,3*pi);
+}
+\draw[black, densely dashed] (-1,-pi) -- (1,-pi);
+\draw[black, densely dashed] (-1,pi) -- (1,pi);
+\draw[black, densely dashed] (-1,3*pi) -- (1,3*pi);
+\node[left] at (-1,-pi) {$-\pi$};
+\node[left] at (-1,pi) {$\pi$};
+\node[left] at (-1,3*pi) {$3\pi$};
+\node[left] at (-1,0) {$0$};
+\node[below right, inner xsep=0pt] at (-1,-pi) {$-1$};
+\node[below left, inner xsep=0pt] at (1,-pi) {$1$};
+\fill[accent1] (0.5,{pi/4}) circle (2pt) node[right, black] {$(x_1, y_1)$};
+\fill[accent2] (0.5,{pi/4+2*pi}) circle (2pt) node[right, black] {$(x_1, y_1+2\pi)$};
+\draw[->] (2.55,{1.5*pi}) -- (3.35,{1.5*pi}) node[midway, above] {$f$};
+\begin{scope}[xshift=6.5cm, yshift=1.32cm, x=0.7cm, y=0.7cm]
+\foreach \r in {0.3679, 0.6065, 1, 1.6487, 2.7183} {
+  \draw[black!50, line width=0.4pt] (0,0) circle (\r);
+}
+\foreach \k in {0,...,7} {
+  \draw[black!50, line width=0.4pt] ({0.3679*cos(\k*45)},{0.3679*sin(\k*45)}) -- ({2.7183*cos(\k*45)},{2.7183*sin(\k*45)});
+}
+\draw[black, densely dashed] (-0.3679,0) -- (-2.7183,0);
+\draw[black, fill=white] (0,0) circle (1.6pt);
+\fill[black] ({1.6487*cos(45)},{1.6487*sin(45)}) circle (2pt) node[above right] {$f(x_1, y_1)$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG 단위원 위의 점 (a, b)에서는 y = g(x)로 풀리고 (±1, 0)에서는 풀리지 않는 근방 (Inverse_Function_Theorem-2.svg)
+\begin{tikzpicture}[x=2.2cm, y=2.2cm]
+\tikzset{axes/.style={->, black!50, line width=0.4pt}}
+\draw[axes] (-1.45,0) -- (1.5,0) node[right, black] {$x$};
+\draw[axes] (0,-1.25) -- (0,1.3) node[above, black] {$y$};
+\draw[black] (0,0) circle (1);
+\draw[accent1] (0.25,0.62) rectangle (0.75,1.12);
+\draw[accent1, very thick] ({cos(41.41)},{sin(41.41)}) arc[start angle=41.41, end angle=75.52, radius=1];
+\fill[accent1] (0.5,0.866) circle (1.8pt);
+\node[accent1, above right] at (0.75,1.12) {$W\times W'$};
+\node[accent1, right] at (0.75,0.95) {$y=g(x)$};
+\node[below left, black] at (0.5,0.866) {$(a,b)$};
+\draw[accent2] (0.85,-0.3) rectangle (1.15,0.3);
+\draw[accent2] (-1.15,-0.3) rectangle (-0.85,0.3);
+\draw[accent2, very thick] ({cos(17.46)},{-sin(17.46)}) arc[start angle=-17.46, end angle=17.46, radius=1];
+\draw[accent2, very thick] ({-cos(17.46)},{sin(17.46)}) arc[start angle=162.54, end angle=197.46, radius=1];
+\draw[black!50, densely dashed] (1,-0.45) -- (1,0.45);
+\draw[black!50, densely dashed] (-1,-0.45) -- (-1,0.45);
+\fill[accent2] (1,0) circle (1.8pt);
+\fill[accent2] (-1,0) circle (1.8pt);
+\draw[black!50, densely dotted] (0.97,-0.3) -- (0.97,0.3);
+\fill[black] (0.97,0.2431) circle (1.4pt);
+\fill[black] (0.97,-0.2431) circle (1.4pt);
+\node[accent2, above right] at (1.15,0.3) {$(1,0)$};
+\node[accent2, above left] at (-1.15,0.3) {$(-1,0)$};
+\end{tikzpicture}
+
+\end{document}

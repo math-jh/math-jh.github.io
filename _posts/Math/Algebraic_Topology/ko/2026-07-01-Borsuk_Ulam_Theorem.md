@@ -202,6 +202,8 @@ $$\pi:\partial\Delta\rightarrow S^n;\qquad\pi(y)=\frac{y}{\lvert y\rvert}$$
 
 은 homeomorphism이다. 각 $C_j=\pi(F_j)$은 닫힌집합이고 $S^n$을 덮는다.
 
+{% diagram Math/Algebraic_Topology/Borsuk_Ulam_Theorem-1.svg width="13.10em" alt="삼각형의 변을 원으로 방사 projection한 세 호" %}
+
 이제 각 $C_j$이 대척쌍을 포함하지 않음을 보인다. 원점이 $\Delta$의 interior에 있으므로 각 facet $F_j$은 원점을 지나지 않는 affine hyperplane $\{y\mid\langle a_j,y\rangle=1\}$에 놓이며, $\Delta$의 interior는 $\langle a_j,\cdot\rangle<1$ 쪽에 있다. 만일 $v$와 $-v$이 둘 다 $C_j$에 속한다면, 어떤 양수 $s,t>0$에 대하여 $sv,-tv\in F_j$이므로 $\langle a_j,sv\rangle=1$과 $\langle a_j,-tv\rangle=1$이 성립한다. 앞의 식은 $\langle a_j,v\rangle=1/s>0$을, 뒤의 식은 $\langle a_j,v\rangle=-1/t<0$을 주어 서로 모순이다. 그러므로 어떤 $C_j$도 대척쌍을 담지 않으며, $n+2$개의 조각으로는 antipode를 완전히 피할 수 있다. 이로써 [정리 9](#thm9){: data-lid="5gxlc" }의 $n+1$이 최적임이 확인된다.
 :::
 

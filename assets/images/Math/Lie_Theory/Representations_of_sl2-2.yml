@@ -1,0 +1,40 @@
+# 정리 10 (Clebsch–Gordan) 증명 뒤. V(m) ⊗ V(n) 의 weight λ 마다 multiplicity d_λ 만큼 칸을 쌓으면 사다리꼴.
+# 아래에서 k 번째 줄은 |λ| <= m + n - 2k 를 덮는 V(m + n - 2k) 하나 — c_r = d_r - d_{r+2}.
+v: 1
+import: [plot, geom]
+view:
+  x: [-11, 14.5]
+  y: [-1.1, 6.4]
+  aspect: 2
+  axes: none
+params:
+  m: { slider: [0, 5], step: 1, value: 4 }
+  n: { slider: [0, 5], step: 1, value: 2 }
+let:
+  N: m + n
+  K: min(m, n)
+  L(k, j): -(N - 2 * k) + 2 * j
+draw:
+  - segment: [['-N - 1.2', 0], ['N + 1.2', 0]]
+    style: muted
+  - polygon: [['L(k, j) - 0.88', 'k + 0.06'], ['L(k, j) + 0.88', 'k + 0.06'], ['L(k, j) + 0.88', 'k + 0.94'], ['L(k, j) - 0.88', 'k + 0.94']]
+    for: [[k, 0, 5], [j, 0, 10]]
+    if: (k <= K) * (j <= N - 2 * k) * (mod(k, 2) == 0)
+    opacity: 0.3
+    style: accent
+  - polygon: [['L(k, j) - 0.88', 'k + 0.06'], ['L(k, j) + 0.88', 'k + 0.06'], ['L(k, j) + 0.88', 'k + 0.94'], ['L(k, j) - 0.88', 'k + 0.94']]
+    for: [[k, 0, 5], [j, 0, 10]]
+    if: (k <= K) * (j <= N - 2 * k) * (mod(k, 2) == 1)
+    opacity: 0.3
+    style: accent2
+  - text: 'V(\val{N - 2 * k})'
+    at: ['N - 2 * k + 1.1', 'k + 0.5']
+    pos: right
+    for: [k, 0, 5]
+    if: k <= K
+  - text: '\val{L(0, j)}'
+    at: ['L(0, j)', -0.5]
+    for: [j, 0, 10]
+    if: j <= N
+    style: muted
+readout: 'V(\val{m}) \otimes V(\val{n}) \cong \bigoplus_{k = 0}^{\val{K}} V(\val{N} - 2k)'

@@ -48,6 +48,8 @@ $$\arg (f \circ \gamma_2)'(t_0) - \arg (f \circ \gamma_1)'(t_0) = \arg \gamma_2'
 역으로 $f'(z_0) = 0$이라 하자. 그러면 위의 tangent vector 공식에서 모든 smooth 곡선에 대해 $(f \circ \gamma)'(t_0) = f'(z_0)\gamma'(t_0) = 0$이 되어, 상곡선의 일차 tangent vector가 소멸한다. 이때 상곡선이 $f(z_0)$에서 향하는 방향은 일차항이 아니라 처음으로 살아남는 고차항으로 결정되는데, 가령 $f(z) = z^m$ ($m \geq 2$) 을 $z_0 = 0$에서 보면 $\arg f(z) = m \arg z$이므로 원점에서 만나는 두 방향이 이루는 각이 $f$에 의해 $m$배로 늘어난다. 따라서 각이 보존되지 않아 $f$는 $z_0$에서 등각이 아니다.
 :::
 
+{% diagram Math/Complex_Analysis/Conformal_Maps-1.svg width="25.71em" alt="z^2은 도함수가 0이 아닌 점 1에서 두 곡선의 각을 보존하지만 원점에서는 각을 두 배로 늘린다" %}
+
 [명제 2](#prop2){: data-lid="61m84" }는 등각성이라는 기하적 성질이 "holomorphic이고 도함수가 $0$이 아니다"라는 해석적 조건과 완전히 같음을 말한다. 도함수가 소멸하는 점, 곧 $f'(z_0) = 0$인 점은 *critical point<sub>임계점</sub>*라 부르며, 그 점에서는 order에 따라 각이 정수배로 확대되어 등각성이 깨진다. 영역 전체에서 도함수가 결코 $0$이 되지 않는 holomorphic function은 따라서 각 점에서 무한소적으로 닮음변환처럼 행동하며, 작은 도형을 형태를 유지한 채 회전·확대해 옮긴다. Holomorphic인 전단사사상은 항상 이런 등각사상이 되는데, 이는 단엽 holomorphic function의 도함수가 어디서도 $0$이 아니라는 사실의 귀결이다.
 
 ::: 명제 3
@@ -141,6 +143,8 @@ $$A + \overline{B}\,\bar{w} + B\,w + C\,\lvert w\rvert^2 = 0, \qquad \text{곧}\
 :::
 
 [정리 7](#thm7){: data-lid="qudxd" }은 원과 직선을 한데 묶어 다루는 관점이 Möbius 변환에 본질적임을 보여 준다. $\widehat{\mathbb{C}}$에서는 직선이 $\infty$를 지나는 "원"으로 자연스럽게 편입되므로, 원-직선이란 곧 Riemann sphere 위의 (stereographic projection을 통한) 진짜 원에 대응한다. Inversion이 직선을 원으로 또는 원을 직선으로 바꿀 수 있음에 유의해야 한다. 가령 원점을 지나는 직선은 $A = C = 0$인 경우인데, inversion 후 방정식에서 $\lvert w\rvert^2$의 계수가 $C = 0$으로 남아 여전히 직선이지만, 원점을 지나지 않는 직선 ($A = 0$, $C \neq 0$) 은 inversion 후 $C\lvert w\rvert^2$ 항이 살아나 원이 된다.
+
+{% diagram Math/Complex_Analysis/Conformal_Maps-2.svg width="24.93em" alt="inversion은 원점을 지나지 않는 직선을 원점을 지나는 원으로, 원점을 지나는 직선을 직선으로, 원점을 지나지 않는 원을 원으로 보낸다" %}
 
 ## 교차비와 세 점 결정
 
@@ -246,7 +250,9 @@ $$f = g \circ \varphi_a, \qquad f(z) = e^{i\theta}\,\varphi_a(z) = e^{i\theta}\,
 역으로 $f(z) = e^{i\theta}\varphi_a(z)$ 꼴이면, $\varphi_a$이 $\mathbb{D}$의 automorphism이고 ([명제 11](#prop11){: data-lid="v8are" }) 회전 $z \mapsto e^{i\theta}z$도 그러하므로, 그 합성인 $f$도 $\mathbb{D}$의 holomorphic automorphism이다.
 :::
 
-[정리 12](#thm12){: data-lid="5vh8r" }는 단위원판의 holomorphic automorphism 전체가 두 매개변수, 곧 $a \in \mathbb{D}$와 회전각 $\theta$로 매개됨을 말한다. 이 automorphism들은 모두 Möbius 변환이므로 단위원판의 automorphism group은 $\mathrm{PSL}(2, \mathbb{C})$의 한 subgroup이며, 그 안에서 단위원을 보존하는 변환들로 이루어진다. 같은 분류는 단위원판 위의 holomorphic morphism이 자연스러운 거리를 늘리지 않는다는 정량적 결과로 이어지는데, 이것이 Schwarz–Pick 정리이다.
+{% interactive Math/Complex_Analysis/Conformal_Maps-3 width="26em" alt="단위원판의 극좌표 격자가 automorphism에 의해 원과 원호의 격자로 옮겨지고 a가 0으로 간다" %}
+
+[정리 12](#thm12){: data-lid="5vh8r" }는 단위원판의 holomorphic automorphism 전체가 두 매개변수, 곧 $a \in \mathbb{D}$와 회전각 $\theta$로 매개됨을 말한다. 이 automorphism들은 모두 Möbius 변환이므로 단위원판의 automorphism group은 $\mathrm{PSL}(2, \mathbb{C})$의 한 subgroup이며, 그 안에서 단위원을 보존하는 변환들로 이루어진다. 같은 분류는 단위원판 위의 holomorphic map이 자연스러운 거리를 늘리지 않는다는 정량적 결과로 이어지는데, 이것이 Schwarz–Pick 정리이다.
 
 ::: 정리 13 (Schwarz–Pick)
 $f : \mathbb{D} \rightarrow \mathbb{D}$가 holomorphic이라 하자. 그러면 모든 $z, w \in \mathbb{D}$에 대하여
@@ -269,7 +275,7 @@ $$F = \varphi_{f(w)} \circ f \circ \varphi_{-w} = \varphi_{f(w)} \circ f \circ \
 
 $$F(0) = \varphi_{f(w)}(f(\varphi_{-w}(0))) = \varphi_{f(w)}(f(w)) = 0$$
 
-이다 ($\varphi_{f(w)}$이 $f(w)$를 $0$으로 보내므로). 곧 $F$는 원점을 고정하는 $\mathbb{D} \rightarrow \mathbb{D}$ holomorphic morphism이라, [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="zsgw7" }에 의해 모든 $\zeta \in \mathbb{D}$에서 $\lvert F(\zeta)\rvert \leq \lvert \zeta\rvert$이고 $\lvert F'(0)\rvert \leq 1$이다.
+이다 ($\varphi_{f(w)}$이 $f(w)$를 $0$으로 보내므로). 곧 $F$는 원점을 고정하는 $\mathbb{D} \rightarrow \mathbb{D}$ holomorphic map이라, [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="zsgw7" }에 의해 모든 $\zeta \in \mathbb{D}$에서 $\lvert F(\zeta)\rvert \leq \lvert \zeta\rvert$이고 $\lvert F'(0)\rvert \leq 1$이다.
 
 이제 $\zeta = \varphi_w(z)$를 대입한다. 정의상 $\zeta = (z - w)/(1 - \bar{w} z)$이고, $\varphi_{-w} = \varphi_w^{-1}$이므로 $\varphi_{-w}(\zeta) = z$, 따라서
 
@@ -292,7 +298,7 @@ Schwarz–Pick 정리는 [§영점과 일치정리, ⁋정리 7](/ko/math/comple
 
 $$\rho(z, w) = \left\lvert \frac{z - w}{1 - \bar{w} z} \right\rvert$$
 
-은 단위원판 위의 두 점 사이의 *pseudo-hyperbolic distance<sub>유사쌍곡거리</sub>*라 불리며, [정리 13](#thm13){: data-lid="24aqw" }의 첫 부등식은 임의의 holomorphic morphism $f : \mathbb{D} \rightarrow \mathbb{D}$이 이 거리를 늘리지 않음을 뜻한다. 미분형은 같은 사실을 무한소 수준에서 적은 것으로, 단위원판에 $\dd{s} = \lvert \dd{z}\rvert/(1 - \lvert z\rvert^2)$ 꼴의 거리 (쌍곡거리) 를 줄 때 holomorphic morphism이 그 거리를 늘리지 않으며, automorphism일 때만 정확히 보존한다는 진술이다. 등호가 automorphism에서만 성립한다는 사실은 단위원판의 automorphism group이 이 쌍곡거리의 등거리변환 가운데 방향을 보존하는 것들과 정확히 일치함을 시사한다.
+은 단위원판 위의 두 점 사이의 *pseudo-hyperbolic distance<sub>유사쌍곡거리</sub>*라 불리며, [정리 13](#thm13){: data-lid="24aqw" }의 첫 부등식은 임의의 holomorphic map $f : \mathbb{D} \rightarrow \mathbb{D}$이 이 거리를 늘리지 않음을 뜻한다. 미분형은 같은 사실을 무한소 수준에서 적은 것으로, 단위원판에 $\dd{s} = \lvert \dd{z}\rvert/(1 - \lvert z\rvert^2)$ 꼴의 거리 (쌍곡거리) 를 줄 때 holomorphic map이 그 거리를 늘리지 않으며, automorphism일 때만 정확히 보존한다는 진술이다. 등호가 automorphism에서만 성립한다는 사실은 단위원판의 automorphism group이 이 쌍곡거리의 등거리변환 가운데 방향을 보존하는 것들과 정확히 일치함을 시사한다.
 
 ## 상반평면과 Cayley 변환
 
@@ -323,6 +329,8 @@ $$z = \frac{-i(1 + w)}{w - 1} = \frac{i(1 + w)}{1 - w} = i\,\frac{1 + w}{1 - w}$
 
 이다. 이것이 $C^{-1}$이며 다시 Möbius 변환이다. $C$가 $\mathbb{H}$를 $\mathbb{D}$ 안으로 보내고 $C^{-1}$이 그 역을 주므로 ($C^{-1}(C(z)) = z$), $C$는 $\mathbb{H}$와 $\mathbb{D}$ 사이의 전단사이고, $C^{-1}(\mathbb{D}) \subseteq \mathbb{H}$임도 같은 거리 논법으로 ($\lvert w\rvert < 1$이 $\Img C^{-1}(w) > 0$과 동치임을 확인하여) 따라 나온다. Möbius 변환은 그 holomorphic한 영역에서 등각이므로 ([명제 2](#prop2){: data-lid="wz6to" }), $C$는 $\mathbb{H}$와 $\mathbb{D}$ 사이의 conformal isomorphism이다.
 :::
+
+{% diagram Math/Complex_Analysis/Conformal_Maps-4.svg width="24.66em" alt="Cayley 변환이 상반평면의 가로선을 1에서 접하는 원으로, 세로선을 1로 모이는 원호로 보내고 i를 0으로 보낸다" %}
 
 Cayley 변환은 상반평면 위의 문제를 단위원판 위의 문제로, 또는 그 역으로 옮기는 사전 역할을 한다. 가령 [정리 12](#thm12){: data-lid="1uzd9" }의 단위원판 automorphism 분류를 $C$로 옮기면, 상반평면의 holomorphic automorphism이 정확히 실계수 Möbius 변환
 

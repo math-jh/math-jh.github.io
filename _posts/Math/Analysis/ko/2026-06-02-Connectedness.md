@@ -151,6 +151,8 @@ $S = A \cup B$가 서로소인 비어 있지 않은 relatively open set으로의
 ::: 예시 11 (topologist's sine curve)
 $\mathbb{R}^2$에서 $G = \{(x, \sin(1/x)) \mid 0 < x \leq 1\}$, $L = \{0\} \times [-1, 1]$, $S = G \cup L$이라 하자. 그럼 $S$는 connected이지만 path-connected가 아니다.
 
+{% diagram Math/Analysis/Connectedness-1.svg width="25.83em" alt="topologist's sine curve S = G ∪ L" %}
+
 *Connected임.* $G$는 구간 $(0, 1]$의 연속함수 $x \mapsto (x, \sin(1/x))$에 의한 image이므로 [정리 2](#thm2){: data-lid="7qv76" }, [정리 3](#thm3){: data-lid="r2whd" }에 의해 connected이다. $G \subseteq S$이므로 $S \subseteq \overline{G}$만 보이면 [보조정리 10](#lem10){: data-lid="bvcb7" }이 적용된다. $(0, y) \in L$에 대해 $\theta = \arcsin y \in [-\pi/2, \pi/2]$로 두고 $x_k = 1/(\theta + 2\pi k)$ ($k \geq 1$)로 놓자. $\theta + 2\pi k \geq 3\pi/2 > 1$이므로 $x_k \in (0, 1]$이고 $\sin(1/x_k) = \sin\theta = y$이다. $x_k \rightarrow 0$이므로 $(x_k, y) \in G$가 $(0, y)$로 수렴하여 $(0, y) \in \overline{G}$이다.
 
 *Path-connected가 아님.* $\gamma = (\gamma_1, \gamma_2) : [0,1] \rightarrow S$가 연속이고 $\gamma(0) = (0, 0) \in L$, $\gamma(1) = (1, \sin 1) \in G$라 하자. 집합 $\{t \mid \gamma_1(t) = 0\}$은 닫혀 있고 $0$을 포함하며 $1$을 포함하지 않으므로, 그 상한 $t^\ast$는 이 집합에 속하고 $t^\ast < 1$이다. $\gamma_1(t^\ast) = 0$이므로 $\gamma(t^\ast) \in L$이고 $y_0 = \gamma_2(t^\ast)$로 놓는다. $t > t^\ast$이면 $\gamma_1(t) > 0$이므로 $\gamma(t) \in G$, 곧 $\gamma_2(t) = \sin(1/\gamma_1(t))$이다.

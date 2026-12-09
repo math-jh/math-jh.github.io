@@ -1,0 +1,82 @@
+# 명제 9 (Pascal) 뒤. 타원 위의 여섯 점을 끌면 P = AB∩DE, Q = BC∩EF, R = CD∩FA 가 늘 한 직선 위에 있다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-3.3, 3.3]
+  y: [-2.3, 2.3]
+  aspect: 1
+  axes: none
+params:
+  pa: { drag: curve, at: ['2 * cos(pa)', '1.25 * sin(pa)'], range: [0, '2 * pi'], step: 0.005, value: 0.262 }
+  pb: { drag: curve, at: ['2 * cos(pb)', '1.25 * sin(pb)'], range: [0, '2 * pi'], step: 0.005, value: 1.92 }
+  pc: { drag: curve, at: ['2 * cos(pc)', '1.25 * sin(pc)'], range: [0, '2 * pi'], step: 0.005, value: 5.847 }
+  pd: { drag: curve, at: ['2 * cos(pd)', '1.25 * sin(pd)'], range: [0, '2 * pi'], step: 0.005, value: 4.102 }
+  pe: { drag: curve, at: ['2 * cos(pe)', '1.25 * sin(pe)'], range: [0, '2 * pi'], step: 0.005, value: 2.793 }
+  pf: { drag: curve, at: ['2 * cos(pf)', '1.25 * sin(pf)'], range: [0, '2 * pi'], step: 0.005, value: 0.785 }
+let:
+  X(s): 2 * cos(s)
+  Y(s): 1.25 * sin(s)
+  # 두 점 (s1), (s2) 를 지나는 직선과 (s3), (s4) 를 지나는 직선의 교점
+  den(s1, s2, s3, s4): (X(s1) - X(s2)) * (Y(s3) - Y(s4)) - (Y(s1) - Y(s2)) * (X(s3) - X(s4))
+  cr(s1, s2): X(s1) * Y(s2) - Y(s1) * X(s2)
+  IX(s1, s2, s3, s4): (cr(s1, s2) * (X(s3) - X(s4)) - (X(s1) - X(s2)) * cr(s3, s4)) / den(s1, s2, s3, s4)
+  IY(s1, s2, s3, s4): (cr(s1, s2) * (Y(s3) - Y(s4)) - (Y(s1) - Y(s2)) * cr(s3, s4)) / den(s1, s2, s3, s4)
+  px: IX(pa, pb, pd, pe)
+  py: IY(pa, pb, pd, pe)
+  qx: IX(pb, pc, pe, pf)
+  qy: IY(pb, pc, pe, pf)
+  rx: IX(pc, pd, pf, pa)
+  ry: IY(pc, pd, pf, pa)
+draw:
+  - curve: ['2 * cos(t)', '1.25 * sin(t)']
+    over: [t, 0, '2 * pi']
+    style: muted
+  - line: [['X(pa)', 'Y(pa)'], ['X(pb)', 'Y(pb)']]
+    style: muted
+    stroke: dotted
+  - line: [['X(pb)', 'Y(pb)'], ['X(pc)', 'Y(pc)']]
+    style: muted
+    stroke: dotted
+  - line: [['X(pc)', 'Y(pc)'], ['X(pd)', 'Y(pd)']]
+    style: muted
+    stroke: dotted
+  - line: [['X(pd)', 'Y(pd)'], ['X(pe)', 'Y(pe)']]
+    style: muted
+    stroke: dotted
+  - line: [['X(pe)', 'Y(pe)'], ['X(pf)', 'Y(pf)']]
+    style: muted
+    stroke: dotted
+  - line: [['X(pf)', 'Y(pf)'], ['X(pa)', 'Y(pa)']]
+    style: muted
+    stroke: dotted
+  - path: [['X(pa)', 'Y(pa)'], ['X(pb)', 'Y(pb)'], ['X(pc)', 'Y(pc)'], ['X(pd)', 'Y(pd)'], ['X(pe)', 'Y(pe)'], ['X(pf)', 'Y(pf)'], ['X(pa)', 'Y(pa)']]
+    style: ink
+  - line: [[px, py], [qx, qy]]
+    style: accent
+  - point: [px, py]
+    style: accent2
+  - point: [qx, qy]
+    style: accent2
+  - point: [rx, ry]
+    style: accent2
+  - text: 'P'
+    at: [px, py]
+    pos: above left
+  - text: 'Q'
+    at: [qx, qy]
+    pos: above left
+  - text: 'R'
+    at: [rx, ry]
+    pos: above left
+  - text: 'A'
+    at: ['1.2 * X(pa)', '1.25 * Y(pa)']
+  - text: 'B'
+    at: ['1.2 * X(pb)', '1.25 * Y(pb)']
+  - text: 'C'
+    at: ['1.2 * X(pc)', '1.25 * Y(pc)']
+  - text: 'D'
+    at: ['1.2 * X(pd)', '1.25 * Y(pd)']
+  - text: 'E'
+    at: ['1.2 * X(pe)', '1.25 * Y(pe)']
+  - text: 'F'
+    at: ['1.2 * X(pf)', '1.25 * Y(pf)']

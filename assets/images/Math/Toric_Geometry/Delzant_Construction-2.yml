@@ -1,0 +1,81 @@
+# 예시 10 상자 끝. Hirzebruch surface F_a 의 Delzant polytope Δ_a = {x_1 ≥ 0, x_2 ≥ 0, x_1 ≤ 1, x_2 ≤ h - a x_1}.
+# 왼쪽은 Δ_a (원래 크기) 와 네 facet 의 안쪽 법선 u_1 = e_1, u_2 = e_2, u_3 = -e_1, u_4 = (-a, -1) (길이 0.25 로 정규화),
+# 오른쪽은 그 normal fan (generator 는 0.55배, 점은 격자). 슬라이더는 h > a 를 지키도록 h - a 를 움직인다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-3.3, 3.5]
+  y: [-2.75, 2.55]
+  aspect: 1
+  axes: none
+params:
+  a: { choice: ['$a=0$', '$a=1$', '$a=2$', '$a=3$'], value: '$a=1$' }
+  w: { slider: [0.8, 1.5], step: 0.05, value: 1, label: 'h - a' }
+let:
+  X(p): '-2.4 + p'
+  Y(q): '-2.35 + q'
+  n4: 'sqrt(a^2 + 1)'
+  fx: 1.55
+  fy: 0
+  g: 0.55
+draw:
+  - polygon: [['X(0)', 'Y(0)'], ['X(1)', 'Y(0)'], ['X(1)', 'Y(w)'], ['X(0)', 'Y(a + w)']]
+    style: accent
+  - arrow: [['X(0)', 'Y((a + w) / 2)'], ['X(0) + 0.25', 'Y((a + w) / 2)']]
+    style: accent2
+  - arrow: [['X(0.5)', 'Y(0)'], ['X(0.5)', 'Y(0) + 0.25']]
+    style: accent2
+  - arrow: [['X(1)', 'Y(w / 2)'], ['X(1) - 0.25', 'Y(w / 2)']]
+    style: accent2
+  - arrow: [['X(0.5)', 'Y(w + a / 2)'], ['X(0.5) - 0.25 * a / n4', 'Y(w + a / 2) - 0.25 / n4']]
+    style: accent2
+  - text: 'u_1'
+    at: ['X(0)', 'Y((a + w) / 2)']
+    pos: left
+  - text: 'u_2'
+    at: ['X(0.5)', 'Y(0)']
+    pos: below
+  - text: 'u_3'
+    at: ['X(1)', 'Y(w / 2)']
+    pos: right
+  - text: 'u_4'
+    at: ['X(0.5)', 'Y(w + a / 2)']
+    pos: above right
+  - text: '\Delta_a'
+    at: ['X(0)', 'Y(a + w)']
+    pos: above left
+  - point: ['fx + g * i', 'fy + g * j']
+    for: [[i, -3, 3], [j, -3, 3]]
+    style: muted
+    size: 2
+  - segment: [['fx', 'fy'], ['fx + 1.8', 'fy']]
+    style: muted
+  - segment: [['fx', 'fy'], ['fx', 'fy + 1.8']]
+    style: muted
+  - segment: [['fx', 'fy'], ['fx - 1.8', 'fy']]
+    style: muted
+  - segment: [['fx', 'fy'], ['fx - 1.8 * a / n4', 'fy - 1.8 / n4']]
+    style: muted
+  - arrow: [['fx', 'fy'], ['fx + g', 'fy']]
+    style: accent2
+  - arrow: [['fx', 'fy'], ['fx', 'fy + g']]
+    style: accent2
+  - arrow: [['fx', 'fy'], ['fx - g', 'fy']]
+    style: accent2
+  - arrow: [['fx', 'fy'], ['fx - g * a', 'fy - g']]
+    style: accent2
+  - text: 'u_1'
+    at: ['fx + g', 'fy']
+    pos: above right
+  - text: 'u_2'
+    at: ['fx', 'fy + g']
+    pos: above right
+  - text: 'u_3'
+    at: ['fx - g', 'fy']
+    pos: above left
+  - text: 'u_4'
+    at: ['fx - g * a', 'fy - g']
+    pos: below
+  - text: '\Sigma_{\Delta_a}'
+    at: [3.0, 2.2]
+readout: 'h = \val[3]{a + w}, \quad u_4 = (\val{0 - a}, -1)'

@@ -208,7 +208,11 @@ $$\operatorname{PV}\int_{-\infty}^{\infty}f(x)e^{iax}\dd{x}=2\pi i\sum_{\Img z_j
 :::
 
 ::: 증명
-$R$을 크게, $\varepsilon$을 작게 잡아 $Q$의 상반평면 영점이 모두 $\lvert z\rvert<R$ 안에 있고 $c_l$ 둘레의 반지름 $\varepsilon$인 닫힌 반원판들이 서로 만나지 않으며 다른 극을 포함하지 않게 한다. 경로 $\Gamma_{\varepsilon,R}$를 다음과 같이 만든다. 실축 위에서 $-R$부터 $R$까지 각 $c_l$ 근방 $(c_l-\varepsilon,c_l+\varepsilon)$를 건너뛰며 가고, 건너뛴 곳에서는 상반평면 쪽 반원 $c_l+\varepsilon e^{i\theta}$를 $\theta=\pi$에서 $0$으로 시계방향으로 돈 다음, 마지막에 $C_R$을 따라 $R$에서 $-R$로 돌아온다. 이 경로의 내부에는 $f e^{iaz}$의 실축 위 극이 없고 상반평면의 극이 각각 회전수 $1$로 들어 있으므로 [§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="wmcaw" }에 의하여
+$R$을 크게, $\varepsilon$을 작게 잡아 $Q$의 상반평면 영점이 모두 $\lvert z\rvert<R$ 안에 있고 $c_l$ 둘레의 반지름 $\varepsilon$인 닫힌 반원판들이 서로 만나지 않으며 다른 극을 포함하지 않게 한다. 경로 $\Gamma_{\varepsilon,R}$를 다음과 같이 만든다. 실축 위에서 $-R$부터 $R$까지 각 $c_l$ 근방 $(c_l-\varepsilon,c_l+\varepsilon)$를 건너뛰며 가고, 건너뛴 곳에서는 상반평면 쪽 반원 $c_l+\varepsilon e^{i\theta}$를 $\theta=\pi$에서 $0$으로 시계방향으로 돈 다음, 마지막에 $C_R$을 따라 $R$에서 $-R$로 돌아온다.
+
+{% diagram Math/Complex_Analysis/Residue_Integrals-1.svg width="19.63em" alt="실축 위의 극을 작은 반원으로 시계방향으로 우회하고 큰 반원으로 닫는 경로" %}
+
+이 경로의 내부에는 $f e^{iaz}$의 실축 위 극이 없고 상반평면의 극이 각각 회전수 $1$로 들어 있으므로 [§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="wmcaw" }에 의하여
 
 $$\int_{[-R,R]\setminus\bigcup(c_l-\varepsilon,c_l+\varepsilon)}f(x)e^{iax}\dd{x}+\sum_l\int_{\gamma_{l,\varepsilon}}fe^{iaz}\dd{z}+\int_{C_R}fe^{iaz}\dd{z}=2\pi i\sum_{\Img z_j>0}\operatorname{Res}\bigl(fe^{iaz}\bigr)$$
 
@@ -241,6 +245,8 @@ $$\int_0^{\infty}\frac{x^{a-1}}{1+x}\dd{x}=\frac{\pi}{\sin\pi a}$$
 수렴부터 확인한다. $0<x\le1$에서 $x^{a-1}/(1+x)\le x^{a-1}$이고 $\int_0^1x^{a-1}\dd{x}$는 $a>0$에서 수렴한다. $x\ge1$에서 $x^{a-1}/(1+x)\le x^{a-2}$이고 $\int_1^\infty x^{a-2}\dd{x}$는 $a<1$에서 수렴한다. [\[미적분학\] §이상적분, ⁋명제 3](/ko/math/calculus/improper_integrals#prop3){: data-lid="1kvm9" }에 의하여 구하는 적분은 수렴한다.
 
 $\log z=\ln\lvert z\rvert+i\arg z$ ($0<\arg z<2\pi$)로 $z^{a-1}=e^{(a-1)\log z}$를 정의하면 $f(z)=z^{a-1}/(1+z)$는 $\mathbb{C}\setminus[0,\infty)$에서 $z=-1$을 제외하고 holomorphic이다. $0<\varepsilon<1<R$에 대해 경로 $\Gamma$를 네 조각으로 만든다. 위 둑 $\Gamma_1$은 $\varepsilon$에서 $R$까지, 큰 원 $C_R$은 반지름 $R$인 원을 반시계방향으로, 아래 둑 $\Gamma_2$는 $R$에서 $\varepsilon$까지, 작은 원 $c_\varepsilon$은 반지름 $\varepsilon$인 원을 시계방향으로 돈다. 경로는 절단에서 각 $\delta$만큼 띄워 잡고 $\delta\to0$으로 보내며, $f$가 각 둑까지 연속으로 확장되므로 극한은 둑 위의 적분이다.
+
+{% diagram Math/Complex_Analysis/Residue_Integrals-2.svg width="23.14em" alt="양의 실축을 절단선으로 하는 열쇠구멍 경로와 두 둑 위의 편각" %}
 
 경로 안의 극은 $z=-1=e^{i\pi}$ 하나이고 $(-1)^{a-1}=e^{(a-1)i\pi}=-e^{i\pi a}$이므로 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="i428j" }에 의하여 $\operatorname{Res}_{z=-1}f=-e^{i\pi a}$이다. 둑 위의 적분은, 위 둑에서 $z=x$이고 아래 둑에서 $z=xe^{2\pi i}$라 $z^{a-1}=x^{a-1}e^{2\pi i(a-1)}=x^{a-1}e^{2\pi ia}$이므로
 

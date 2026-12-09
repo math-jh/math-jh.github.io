@@ -145,7 +145,11 @@ $$
 이 분해로부터 cohomology와의 동형을 끌어낸다. 닫힌 $k$-형식 $\alpha$를 위 분해로 $\alpha = h + \dd{\eta} + d^\ast\zeta$로 쓰면, $\dd{\alpha} = 0$이고 $\dd{h} = 0$ (조화는 닫힘), $\dd{(\dd{\eta})} = 0$이므로 $\dd{(d^\ast\zeta)} = 0$이다. 그러면 $0 = (d d^\ast\zeta, \zeta) = (d^\ast\zeta, d^\ast\zeta) = \lVert d^\ast\zeta \rVert^2$이 되어 $d^\ast\zeta = 0$이다. 따라서 닫힌형식은 $\alpha = h + \dd{\eta}$ 꼴, 곧 조화 부분과 완전 부분의 합으로만 쓰인다. 이는 cohomology class $[\alpha] = [h]$가 유일한 조화 대표 $h$를 가짐을 뜻한다. 존재는 방금 보인 분해가 주고, 유일성은 두 조화형식이 cohomology에서 같으면 그 차 $h_1 - h_2 = \dd{\beta}$가 조화이자 완전형식인데, 조화형식이므로 [명제 5](#prop5){: data-lid="d9o1u" }에 의해 $d^\ast(\dd{\beta}) = 0$이고, 따라서 $(\dd{\beta}, \dd{\beta}) = (\beta, d^\ast \dd{\beta}) = 0$, 곧 $\dd{\beta} = 0$이 되어 두 대표가 같음에서 나온다. 따라서 $[\alpha] \mapsto h$가 잘 정의된 선형동형 $H^k_{\mathrm{dR}}(M, \mathbb{R}) \cong \mathcal{H}^k(M)$을 준다.
 :::
 
-Hodge 정리는 위상적 불변량인 de Rham cohomology를 해석적·계량적 대상인 조화형식으로 실현한다. Cohomology class라는 형식들의 infinite-dimensional affine 공간이, 계량을 하나 정하는 순간 유한차원의 유일한 점 $\mathcal{H}^k$로 응축되는 것이다. 이 정리는 임의의 콤팩트 지향 Riemannian manifold에서 성립하며, 복소구조나 Kähler 조건을 전혀 요구하지 않는다. Complex manifold에서는 같은 논법이 $\bar{\partial}$에 대해서도 작동하여, $\Delta_{\bar{\partial}} = \bar{\partial}\bar{\partial}^\ast + \bar{\partial}^\ast\bar{\partial}$의 kernel $\mathcal{H}^{p,q}_{\bar{\partial}}$가 Dolbeault cohomology를 실현한다. 곧 콤팩트 Hermitian manifold에서 $H^{p,q}_{\bar{\partial}}(X) \cong \mathcal{H}^{p,q}_{\bar{\partial}}(X)$가 성립한다. 여기서 $\Delta_d$와 $\Delta_{\bar{\partial}}$는 서로 무관한 작용소이며, 이 둘을 묶는 것이 바로 Kähler 조건이다.
+Hodge 정리는 위상적 불변량인 de Rham cohomology를 해석적·계량적 대상인 조화형식으로 실현한다. Cohomology class라는 형식들의 infinite-dimensional affine 공간이, 계량을 하나 정하는 순간 그 안의 유일한 조화형식이라는 한 점으로 응축되고, 이 점들이 유한차원 공간 $\mathcal{H}^k$를 이루는 것이다.
+
+{% diagram Math/Complex_Geometry/Hodge_Theory-1.svg width="24.38em" alt="닫힌형식의 공간 H^k ⊕ dΩ^{k-1} 안에서 cohomology class h + dΩ^{k-1}은 dΩ^{k-1} 방향의 직선이고, 원점에서 이 직선에 내린 수선의 발이 조화 대표 h이다" %}
+
+이 정리는 임의의 콤팩트 지향 Riemannian manifold에서 성립하며, 복소구조나 Kähler 조건을 전혀 요구하지 않는다. Complex manifold에서는 같은 논법이 $\bar{\partial}$에 대해서도 작동하여, $\Delta_{\bar{\partial}} = \bar{\partial}\bar{\partial}^\ast + \bar{\partial}^\ast\bar{\partial}$의 kernel $\mathcal{H}^{p,q}_{\bar{\partial}}$가 Dolbeault cohomology를 실현한다. 곧 콤팩트 Hermitian manifold에서 $H^{p,q}_{\bar{\partial}}(X) \cong \mathcal{H}^{p,q}_{\bar{\partial}}(X)$가 성립한다. 여기서 $\Delta_d$와 $\Delta_{\bar{\partial}}$는 서로 무관한 작용소이며, 이 둘을 묶는 것이 바로 Kähler 조건이다.
 
 ## Kähler 조건과 Laplace 작용소
 
@@ -273,7 +277,7 @@ $$
 
 Hodge 수들을 degree에 따라 마름모꼴로 배열한 것을 Hodge 다이아몬드라 부르며, 이는 한 콤팩트 Kähler manifold의 cohomology 구조를 한눈에 담는다. $h^{p,q}$를 $(p,q)$ 위치에 두고 위에서 아래로 $k = p + q$가 커지도록 쌓으면, Hodge symmetry는 수직축에 대한 좌우 대칭으로, 복소차원 $n$의 [\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋정리 11](/ko/math/algebraic_topology/Poincare_duality#thm11){: data-lid="okc75" }에서 오는 $h^{p,q} = h^{n-p, n-q}$는 중심에 대한 점대칭으로 나타난다. 아래 그림은 복소곡면($n = 2$)의 Hodge diamond를 보여준다.
 
-{% diagram Math/Complex_Geometry/Hodge_Theory-1.svg width="22.97em" alt="복소곡면 n=2의 Hodge 다이아몬드: h^{p,q}를 마름모꼴로 배열, 수직축 좌우대칭이 Hodge symmetry" %}
+{% diagram Math/Complex_Geometry/Hodge_Theory-2.svg width="22.97em" alt="복소곡면 n=2의 Hodge 다이아몬드: h^{p,q}를 마름모꼴로 배열, 수직축 좌우대칭이 Hodge symmetry" %}
 
 복소곡면의 경우 $h^{0,0} = h^{2,2} = 1$ (연결성과 Poincaré 쌍대), $h^{1,0} = h^{0,1} = h^{2,1} = h^{1,2}$ (Hodge symmetry와 Poincaré 쌍대로 모두 같은 값 $q$, 곧 irregularity), $h^{2,0} = h^{0,2}$ (geometric genus $p_g$), 그리고 가운데 $h^{1,1}$이 자리한다. 이로부터 $b_0 = b_4 = 1$, $b_1 = b_3 = 2q$, $b_2 = 2p_g + h^{1,1}$로 모든 Betti 수가 Hodge 수로 표현된다.
 

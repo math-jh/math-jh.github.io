@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[\[미적분학\] §적분, ⁋정의 9](/ko/math/calculus/integration#def9){: data-lid="vqxgg" }의 Riemann 합 $\sum f(t_i)\Delta x_i$에서 각 부분구간 $[x_{i-1}, x_i]$는 길이 $\Delta x_i$만큼의 비중으로 기여한다. 비중을 길이가 아닌 다른 양으로 바꾸면 적분의 용도가 크게 넓어진다. 막대 $[a,b]$ 위에 질량이 분포해 있고 $\alpha(x)$가 $[a,x]$에 놓인 질량이라 하자. 부분구간 $[x_{i-1}, x_i]$의 질량은 $\alpha(x_i) - \alpha(x_{i-1})$이므로, 위치 $x$의 함수 $f(x)$를 질량으로 가중해 모두 더한 양은 $\sum f(t_i)(\alpha(x_i) - \alpha(x_{i-1}))$로 근사된다. 질량이 밀도 함수로 주어지면 이 합은 Riemann 합과 다르지 않다. 그러나 한 점에 질량이 몰려 있으면 그 점의 밀도는 존재하지 않고, $\alpha$는 그 점에서 값이 점프한다. 길이 대신 $\alpha$의 증분을 쓰는 적분은 이런 경우까지 한 식으로 다룬다. 확률분포의 기댓값이 같은 구조를 갖는다.
+[\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="vqxgg" }의 Riemann 합 $\sum f(t_i)\Delta x_i$에서 각 부분구간 $[x_{i-1}, x_i]$는 길이 $\Delta x_i$만큼의 비중으로 기여한다. 비중을 길이가 아닌 다른 양으로 바꾸면 적분의 용도가 크게 넓어진다. 막대 $[a,b]$ 위에 질량이 분포해 있고 $\alpha(x)$가 $[a,x]$에 놓인 질량이라 하자. 부분구간 $[x_{i-1}, x_i]$의 질량은 $\alpha(x_i) - \alpha(x_{i-1})$이므로, 위치 $x$의 함수 $f(x)$를 질량으로 가중해 모두 더한 양은 $\sum f(t_i)(\alpha(x_i) - \alpha(x_{i-1}))$로 근사된다. 질량이 밀도 함수로 주어지면 이 합은 Riemann 합과 다르지 않다. 그러나 한 점에 질량이 몰려 있으면 그 점의 밀도는 존재하지 않고, $\alpha$는 그 점에서 값이 점프한다. 길이 대신 $\alpha$의 증분을 쓰는 적분은 이런 경우까지 한 식으로 다룬다. 확률분포의 기댓값이 같은 구조를 갖는다.
 
 ## 정의와 상합·하합
 
@@ -191,7 +191,11 @@ $$\int_a^b f\dd{\alpha} + \int_a^b \alpha\dd{f} = f(b)\alpha(b) - f(a)\alpha(a)$
 
 $$f(x_i)(\alpha(x_i) - \alpha(x_{i-1})) + \alpha(x_{i-1})(f(x_i) - f(x_{i-1})) = f(x_i)\alpha(x_i) - f(x_{i-1})\alpha(x_{i-1})$$
 
-이므로 합하면 $U(P, f, \alpha) + L(P, \alpha, f) = f(b)\alpha(b) - f(a)\alpha(a) =: B$이다. 같은 방식으로 $L(P, f, \alpha) + U(P, \alpha, f) = B$이다. 두 등식을 빼면
+이므로 합하면 $U(P, f, \alpha) + L(P, \alpha, f) = f(b)\alpha(b) - f(a)\alpha(a) =: B$이다.
+
+{% diagram Math/Analysis/Riemann_Stieltjes_Integral-1.svg width="21.50em" alt="곡선 (f(x), α(x))가 나누는 두 합의 띠" %}
+
+같은 방식으로 $L(P, f, \alpha) + U(P, \alpha, f) = B$이다. 두 등식을 빼면
 
 $$U(P, \alpha, f) - L(P, \alpha, f) = U(P, f, \alpha) - L(P, f, \alpha)$$
 

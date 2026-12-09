@@ -14,7 +14,7 @@ weight: 12
 published: false
 ---
 
-Holomorphic function의 영점은 고립되어 finite order를 가지며 ([§영점과 일치정리, ⁋명제 2](/ko/math/complex_analysis/zeros_and_identity_theorem#prop2){: data-lid="a904x" }), 유리형함수의 극 역시 finite order를 가진다 ([§고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6){: data-lid="628ph" }). 한 영역 안에서 이러한 영점과 극이 각각 몇 개나 있는지를 세는 일은 함수의 성질을 파악하는 데 핵심적이지만, 영점과 극의 위치를 일일이 찾지 않고 그 개수만을 알아내는 길이 있다면 훨씬 강력하다. 편각원리는 바로 그 길을 연다. 대수적 미분 $f'/f$을 closed path를 따라 적분하면, 그 값이 경로 안의 영점 수에서 극 수를 뺀 것을 정확히 세어 준다. 이 양은 동시에 상곡선 $f \circ \gamma$이 원점을 감는 횟수, 곧 편각의 총 증가량으로도 읽히므로 위상적 의미를 가진다. 편각원리는 그 자체로 영점·극의 계수를 주는 동시에, 함수를 작게 섭동해도 영점 수가 변하지 않는다는 Rouché 정리를 낳고, 거기서 다시 비상수 holomorphic function이 열린집합을 열린집합으로 보낸다는 open mapping 정리와 injective holomorphic function의 역의 holomorphicity가 흘러나온다. 이 글은 유수정리를 출발점으로 삼아 이 일련의 결과를 차례로 확립한다.
+Holomorphic function의 영점은 고립되어 finite order를 가지며 ([§영점과 일치정리, ⁋명제 2](/ko/math/complex_analysis/zeros_and_identity_theorem#prop2){: data-lid="a904x" }), 유리형함수의 극 역시 finite order를 가진다 ([§고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6){: data-lid="628ph" }). 한 영역 안에서 이러한 영점과 극이 각각 몇 개나 있는지를 세는 일은 함수의 성질을 파악하는 데 핵심적이지만, 영점과 극의 위치를 일일이 찾지 않고 그 개수만을 알아내는 길이 있다면 훨씬 강력하다. 편각원리는 바로 그 길을 연다. Logarithmic derivative $f'/f$을 closed path를 따라 적분하면, 그 값이 경로 안의 영점 수에서 극 수를 뺀 것을 정확히 세어 준다. 이 양은 동시에 상곡선 $f \circ \gamma$이 원점을 감는 횟수, 곧 편각의 총 증가량으로도 읽히므로 위상적 의미를 가진다. 편각원리는 그 자체로 영점·극의 계수를 주는 동시에, 함수를 작게 섭동해도 영점 수가 변하지 않는다는 Rouché 정리를 낳고, 거기서 다시 비상수 holomorphic function이 열린집합을 열린집합으로 보낸다는 open mapping 정리와 injective holomorphic function의 역의 holomorphicity가 흘러나온다. 이 글은 유수정리를 출발점으로 삼아 이 일련의 결과를 차례로 확립한다.
 
 ## 유리형함수와 편각원리
 
@@ -26,7 +26,7 @@ Holomorphic function의 영점은 고립되어 finite order를 가지며 ([§영
 
 극집합 $P$이 $\Omega$ 안에 집적점을 갖지 않는다는 조건은 극이 서로 떨어져 흩어져 있음을 보장하며, 따라서 $\Omega$의 임의의 콤팩트 부분집합 안에는 유한개의 극만 들어 있다. 유리형함수의 영점 역시 항등적으로 $0$이 아닌 한 고립되어 있으므로 ([§영점과 일치정리, ⁋명제 2](/ko/math/complex_analysis/zeros_and_identity_theorem#prop2){: data-lid="59a9y" }), 영점과 극은 모두 콤팩트 영역 안에서 유한하다. 영점 $z_0$ 근방에서는 order $m \geq 1$에 대해 $f(z) = (z - z_0)^m g(z)$ ($g(z_0) \neq 0$, $g$ holomorphic) 이고 ([§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="locp9" }), 극 $z_0$ 근방에서는 order $m \geq 1$에 대해 $f(z) = (z - z_0)^{-m} h(z)$ ($h(z_0) \neq 0$, $h$ holomorphic) 이다 ([§고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6){: data-lid="q4w2h" }). 두 경우를 통일하여, 영점에서는 양의 정수, 극에서는 음의 정수, 그 밖에서는 $0$인 부호 있는 order를 도입하면 다음 보조정리가 $f'/f$의 국소적 형태를 결정한다.
 
-::: 보조정리 2 (대수적 미분의 유수)
+::: 보조정리 2 (logarithmic derivative의 유수)
 $f$가 $z_0$의 한 근방에서 유리형이고 $z_0$에서 항등적으로 $0$이 아니라 하자. $z_0$이 $f$의 order $m$인 영점이면 $f'/f$은 $z_0$에서 유수 $m$인 단순극을 가지고, $z_0$이 order $m$인 극이면 $f'/f$은 $z_0$에서 유수 $-m$인 단순극을 가진다. 곧 어느 경우든
 
 $$\operatorname{Res}_{z = z_0}\frac{f'}{f} = \ord_{z_0} f$$
@@ -39,7 +39,7 @@ $z_0$이 order $m$인 영점인 경우와 order $m$인 극인 경우를 한꺼�
 
 $$f(z) = (z - z_0)^k\varphi(z)$$
 
-이다. 영점의 경우는 [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="hewf9" }의 인수분해에서 $\varphi = g$이고, 극의 경우는 [§고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6){: data-lid="hwr0s" }의 극의 특징에서 $\varphi = h$이다. 양변에 로그미분을 적용한다. 곱의 미분으로
+이다. 영점의 경우는 [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="hewf9" }의 인수분해에서 $\varphi = g$이고, 극의 경우는 [§고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6){: data-lid="hwr0s" }의 극의 특징에서 $\varphi = h$이다. 양변의 logarithmic derivative를 취한다. 곱의 미분으로
 
 $$f'(z) = k(z - z_0)^{k-1}\varphi(z) + (z - z_0)^k\varphi'(z)$$
 
@@ -50,7 +50,7 @@ $$\frac{f'(z)}{f(z)} = \frac{k}{z - z_0} + \frac{\varphi'(z)}{\varphi(z)}$$
 이다. $\varphi$이 $z_0$에서 holomorphic이고 $\varphi(z_0) \neq 0$이므로 $\varphi'/\varphi$은 $z_0$에서 holomorphic이고, 따라서 위 식의 둘째 항은 $z_0$에서 holomorphic이다. 그러므로 $f'/f$의 $z_0$에서의 주부는 $k/(z - z_0)$뿐이며, 이는 $f'/f$이 $z_0$에서 유수 $k$인 단순극을 가짐을 뜻한다 ([§유수정리, ⁋정의 1](/ko/math/complex_analysis/residue_theorem#def1){: data-lid="ghhbb" }). 곧 $\operatorname{Res}_{z = z_0}(f'/f) = k = \ord_{z_0} f$이다.
 :::
 
-[보조정리 2](#lem2){: data-lid="pceze" }의 핵심은 로그미분 $f'/f = (\log f)'$이 multiplicative 구조를 덧셈적 구조로 바꾼다는 데 있다. 인수 $(z - z_0)^k$은 $f'/f$에 $k/(z - z_0)$이라는 항을 내놓고, $0$이 아닌 인수 $\varphi$은 holomorphic한 기여만 하므로 흔적을 남기지 않는다. 그 결과 $f'/f$의 유수가 정확히 부호 있는 order를 읽어 낸다. 영점은 양의 유수로, 극은 음의 유수로 나타나므로, 이를 한 경로 안에서 합하면 영점 수와 극 수의 차가 나온다. 이것이 편각원리이다.
+[보조정리 2](#lem2){: data-lid="pceze" }의 핵심은 logarithmic derivative $f'/f = (\log f)'$이 multiplicative 구조를 덧셈적 구조로 바꾼다는 데 있다. 인수 $(z - z_0)^k$은 $f'/f$에 $k/(z - z_0)$이라는 항을 내놓고, $0$이 아닌 인수 $\varphi$은 holomorphic한 기여만 하므로 흔적을 남기지 않는다. 그 결과 $f'/f$의 유수가 정확히 부호 있는 order를 읽어 낸다. 영점은 양의 유수로, 극은 음의 유수로 나타나므로, 이를 한 경로 안에서 합하면 영점 수와 극 수의 차가 나온다. 이것이 편각원리이다.
 
 ::: 정리 3 (편각원리)
 $\Omega \subseteq \mathbb{C}$가 단순연결 영역이고 $f$가 $\Omega$에서 유리형이며 항등적으로 $0$이 아니라 하자. $\gamma$이 $\Omega$ 안의 양의 방향 simple closed 곡선이고 그 자취 위에 $f$의 영점도 극도 없다고 하자. 그러면
@@ -83,6 +83,8 @@ $$\frac{1}{2\pi i}\oint_\gamma\frac{f'(z)}{f(z)}\dd{z} = n(f \circ \gamma, 0)$$
 :::
 
 [정리 3](#thm3){: data-lid="rza26" }의 이름은 그 마지막 등식에서 온다. $\oint_\gamma f'/f\dd{z}$은 곧 $\oint_\sigma \dd{w}/w = \oint_\sigma \dd{(\log w)}$이고, $\log w = \log\lvert w\rvert + i\arg w$의 실수부는 closed 곡선을 한 바퀴 돌면 제자리로 돌아와 기여가 $0$이므로, 살아남는 것은 편각 $\arg w$의 총 변화량이다. 곧 적분의 값은 $z$이 $\gamma$을 한 바퀴 도는 동안 $f(z)$의 편각이 $2\pi$의 몇 배만큼 증가했는가를 센다. 이 편각의 총 증가량이 상곡선이 원점을 감는 횟수이고, 동시에 그것이 안쪽 영점 수에서 극 수를 뺀 값과 같다는 것이 편각원리의 내용이다. Holomorphic function의 경우 극이 없어 $P = 0$이므로, 적분은 곧 안쪽 영점의 개수를 order까지 세어 준다.
+
+{% interactive Math/Complex_Analysis/Argument_Principle-1 width="28em" alt="원 γ의 반지름을 키워 영점과 극을 차례로 삼키면 상곡선이 원점을 감는 횟수가 Z-P를 따라 바뀐다" %}
 
 ::: 예시 4 (다항식의 영점 수)
 $p(z) = z^4 - 5z + 1$의 영점 가운데 단위원판 $\lvert z\rvert < 1$ 안에 있는 것의 개수를 편각원리로 센다. $p$은 다항식이라 entire function이고 극이 없으므로 ($P = 0$), 단위원 $\gamma(\theta) = e^{i\theta}$ ($0 \leq \theta \leq 2\pi$) 위에 영점이 없는 한 안쪽 영점 수 $Z$은 상곡선 $p \circ \gamma$의 원점에 대한 회전수와 같다. 먼저 단위원 위에 영점이 없음을 확인한다. $\lvert z\rvert = 1$이면 삼각부등식으로
@@ -140,6 +142,8 @@ $$n\bigl((f+g)\circ\gamma, 0\bigr) = n(f\circ\gamma, 0) + n(h\circ\gamma, 0) = n
 $$\lvert g(z)\rvert = \lvert z^4 + 1\rvert \leq \lvert z\rvert^4 + 1 = 2 < 5 = \lvert {-5z}\rvert = \lvert f(z)\rvert$$
 
 이므로 [명제 5](#prop5){: data-lid="f2rpu" }의 가정이 엄격하게 성립한다. $f(z) = -5z$은 $\lvert z\rvert < 1$ 안에서 $z = 0$이라는 단순영점 하나만 가지므로, $p = f + g$ 역시 단위원판 안에서 order를 세어 정확히 한 개의 영점을 가진다.
+
+{% interactive Math/Complex_Analysis/Argument_Principle-2 width="18em" alt="f에서 f+g로 옮겨 가는 동안 상곡선이 반지름 3인 원 안으로 들어오지 않아 원점을 한 번 감는 상태가 유지된다" %}
 
 나머지 세 영점의 위치도 같은 방식으로 좁힐 수 있다. 반지름을 키워 $\lvert z\rvert = 2$ 위에서 보면 $\lvert z^4\rvert = 16$이고 $\lvert {-5z} + 1\rvert \leq 11 < 16$이므로, 이번에는 $f(z) = z^4$, $g(z) = -5z + 1$으로 갈라 [명제 5](#prop5){: data-lid="cjt2q" }를 적용하면 $p$은 $\lvert z\rvert < 2$ 안에서 $z^4$과 같은 $4$개의 영점을 가진다. 곧 네 영점이 모두 $\lvert z\rvert < 2$ 안에 있고, 그 가운데 정확히 하나만 단위원판 안에 있으므로 나머지 셋은 환형 영역 $1 < \lvert z\rvert < 2$에 놓인다. 이렇게 Rouché 정리를 여러 반지름에 거듭 적용하면 영점의 분포를 환형 영역 단위로 가둘 수 있다.
 :::

@@ -1,0 +1,35 @@
+# 정리 10 직전. 1차원 oscillating integral I(ħ) = ∫ e^{iφ/ħ} a dx, φ(x) = x^3/3 - x, a(x) = e^{-x^2}.
+# a 는 짝수, φ 는 홀수라 I 는 실수이고 피적분함수의 실수부 cos(φ/ħ) a 를 그린다(점선은 ±a). ħ 가 작아지면
+# critical point x = ±1 밖에서는 빠르게 진동해 상쇄되고, I(ħ) 는 정리 10 의 두 항 합
+# 2√(πħ) e^{-1} cos(2/(3ħ) - π/4) 에 다가간다 (φ''(±1) = ±2, σ = ±1). a 는 compact support 는 아니지만 |x| > 2.6 에서 무시할 만하다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-3, 3]
+  y: [-1.3, 1.3]
+  aspect: 1
+params:
+  hb: { slider: [0.05, 1], step: 0.005, value: 0.2, label: '\hbar' }
+let:
+  ph: 'x^3 / 3 - x'
+  am: 'exp(-x^2)'
+  g: 'cos(ph(x) / hb) * am(x)'
+  I: 'integrate(g, -2.6, 2.6)'
+  Isp: '2 * sqrt(pi * hb) * exp(-1) * cos(2 / (3 * hb) - pi / 4)'
+draw:
+  - graph: 'am(x)'
+    style: muted
+    stroke: dashed
+  - graph: '-am(x)'
+    style: muted
+    stroke: dashed
+  - graph: 'g'
+    style: accent
+  - point: [1, 0]
+    style: accent2
+  - point: [-1, 0]
+    style: accent2
+readout:
+  - '\phi(x) = x^3/3 - x, \quad a(x) = e^{-x^2}'
+  - 'I(\hbar) = \val[4]{I}'
+  - '2\sqrt{\pi\hbar}e^{-1}\cos(2/(3\hbar) - \pi/4) = \val[4]{Isp}'

@@ -7,7 +7,7 @@
 \usepackage{diagram-style}
 \begin{document}
 
-%%FIG 복소곡면 n=2의 Hodge 다이아몬드: h^{p,q}를 마름모꼴로 배열, 수직축 좌우대칭이 Hodge 대칭 (Hodge_Theory-1.svg)
+%%FIG 복소곡면 n=2의 Hodge 다이아몬드: h^{p,q}를 마름모꼴로 배열, 수직축 좌우대칭이 Hodge symmetry (Hodge_Theory-2.svg)
 \begin{tikzpicture}
 	\draw[densely dashed, black!50] (0,-0.7) -- (0,4.7);
 	\node (a) at (0,4) {$h^{0,0}$};
@@ -19,6 +19,22 @@
 	\node (g) at (-1.7,1) {$h^{2,1}$};
 	\node (h) at (1.7,1) {$h^{1,2}$};
 	\node (i) at (0,0) {$h^{2,2}$};
+\end{tikzpicture}
+
+%%FIG 닫힌형식의 공간 H^k ⊕ dΩ^{k-1} 안에서 cohomology class h + dΩ^{k-1}은 dΩ^{k-1} 방향의 직선이고, 원점에서 이 직선에 내린 수선의 발이 조화 대표 h이다 (Hodge_Theory-1.svg)
+\begin{tikzpicture}
+	\draw[->] (-0.6,0) -- (4.6,0) node[right] {$d\Omega^{k-1}$};
+	\draw[->] (0,-0.4) -- (0,2.7) node[above] {$\mathcal{H}^k$};
+	\draw[accent1, thick] (-0.8,1.6) -- (4.4,1.6) node[right] {$[\alpha]=h+d\Omega^{k-1}$};
+	\draw[densely dashed, black!50] (0,0) -- (2.8,1.6);
+	\draw[black!50] (0,1.42) -- (0.18,1.42) -- (0.18,1.6);
+	\draw[accent2, thick, ->] (0,1.6) -- (2.8,1.6);
+	\node[accent2, below] at (1.6,1.6) {$d\eta$};
+	\fill[accent1] (0,1.6) circle (2pt);
+	\fill (2.8,1.6) circle (2pt);
+	\node[left] at (0,1.6) {$h$};
+	\node[above] at (2.8,1.6) {$\alpha$};
+	\node[below left] at (0,0) {$0$};
 \end{tikzpicture}
 
 \end{document}

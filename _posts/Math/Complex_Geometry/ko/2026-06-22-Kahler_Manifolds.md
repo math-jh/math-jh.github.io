@@ -244,7 +244,11 @@ $$
 $[\omega^k] \neq 0$이면 $H^{2k}(X, \mathbb{R}) \neq 0$이므로 $b_{2k}(X) = \dim_{\mathbb{R}} H^{2k}(X, \mathbb{R}) \geq 1$이다. $k = 1$로 두면 $b_2(X) \geq 1$이다.
 :::
 
-이 명제는 콤팩트 Kähler manifold에 대한 가장 기본적이고 강력한 위상적 장애를 준다. $b_2 = 0$인 콤팩트 complex manifold는 결코 Kähler 계량을 가질 수 없으며, 더 일반적으로 짝수 degree Betti 수가 모두 양수여야 한다는 제약이 따른다. 예컨대 Hopf 곡면 $S^1 \times S^3$는 콤팩트 complex manifold이지만 $b_2 = 0$이므로 Kähler 계량을 전혀 갖지 못한다. 짝수 degree뿐 아니라 홀수 degree Betti 수에 대해서도 콤팩트 Kähler manifold는 강한 제약을 받으며, 그 정밀한 형태는 계량과 cohomology를 잇는 별도의 이론에서 드러난다.
+이 명제는 콤팩트 Kähler manifold에 대한 가장 기본적이고 강력한 위상적 장애를 준다. $b_2 = 0$인 콤팩트 complex manifold는 결코 Kähler 계량을 가질 수 없으며, 더 일반적으로 짝수 degree Betti 수가 모두 양수여야 한다는 제약이 따른다. 예컨대 Hopf 곡면 $S^1 \times S^3$는 콤팩트 complex manifold이지만 $b_2 = 0$이므로 Kähler 계량을 전혀 갖지 못한다.
+
+{% diagram Math/Complex_Geometry/Kahler_Manifolds-1.svg width="35.59em" alt="콤팩트 manifold의 부류: complex와 symplectic의 교집합 안에 Kähler, 그 안에 projective가 있고, Hopf 곡면 S^1×S^3은 complex만, Kodaira–Thurston manifold는 symplectic만 만족한다" %}
+
+짝수 degree뿐 아니라 홀수 degree Betti 수에 대해서도 콤팩트 Kähler manifold는 강한 제약을 받으며, 그 정밀한 형태는 계량과 cohomology를 잇는 별도의 이론에서 드러난다.
 
 ## Kähler 항등식
 

@@ -1,0 +1,45 @@
+# 예시 3 안, 첫 문단 다음. a_k = (-1)^k (1 + 1/k). 시작 번호 n 을 밀면 앞쪽 항은 흐려지고
+# 꼬리의 상한 u_n = 1 + 1/m (m 은 n 이상의 첫 짝수) 과 하한 l_n = -(1 + 1/m') (m' 은 n 이상의 첫 홀수) 이
+# 점선 ±1 (상극한·하극한) 로 조여 든다.
+v: 1
+import: [plot, geom]
+view:
+  x: [0, 33]
+  y: [-2.3, 2]
+  aspect: 3
+params:
+  n: { slider: [1, 25], step: 1, value: 1 }
+let:
+  a(k): (-1)^k * (1 + 1 / k)
+  m: n + mod(n, 2)
+  mo: n + 1 - mod(n, 2)
+  u: 1 + 1 / m
+  l: -(1 + 1 / mo)
+draw:
+  - line: [[0, 1], [1, 1]]
+    style: muted
+    stroke: dotted
+  - line: [[0, -1], [1, -1]]
+    style: muted
+    stroke: dotted
+  - segment: [[n, u], [31, u]]
+    style: accent
+  - segment: [[n, l], [31, l]]
+    style: accent
+  - point: [k, a(k)]
+    for: [k, 1, 30]
+    if: k < n
+    size: 3
+    style: muted
+  - point: [k, a(k)]
+    for: [k, 1, 30]
+    if: k >= n
+    size: 3
+    style: accent2
+  - text: 'u_n'
+    at: [31, u]
+    pos: right
+  - text: 'l_n'
+    at: [31, l]
+    pos: right
+readout: 'u_{\val{n}} = \val[4]{u},\quad l_{\val{n}} = \val[4]{l}'

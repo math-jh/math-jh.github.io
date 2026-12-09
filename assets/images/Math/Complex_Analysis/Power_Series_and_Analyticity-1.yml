@@ -1,0 +1,51 @@
+# 따름정리 2 뒤 문단(1/(1+z^2) 의 예) 다음. z_0 을 끈다. 속 빈 점은 singular point ±i.
+# 원판은 z_0 에서의 Taylor series 의 수렴원판: 반지름 ρ = 가까운 singular point 까지의 거리.
+# 굵은 선분은 수렴원판이 실축과 겹치는 구간 (실변수만 보면 이 구간 밖에서 급수가 발산하는 까닭이 보이지 않는다).
+v: 1
+import: [plot, geom, complex]
+view:
+  x: [-3, 3]
+  y: [-2.2, 2.2]
+  aspect: 1
+  axes: none
+params:
+  (a, b): { drag: plane, value: [0.8, 0.3], range: [[-2.8, 2.8], [-2, 2]], step: 0.01 }
+let:
+  z0: 'a + i*b'
+  d1: 'abs(z0 - i)'
+  d2: 'abs(z0 + i)'
+  rho: 'min(d1, d2)'
+  near: 'if(d1 <= d2, i, -i)'
+  hw: 'sqrt(max(rho^2 - b^2, 0))'
+draw:
+  - arrow: [[-2.9, 0], [2.9, 0]]
+    style: muted
+  - arrow: [[0, -2.1], [0, 2.1]]
+    style: muted
+  - circle: 'z0'
+    r: rho
+    opacity: 0.14
+    style: accent
+  - segment: [['a - hw', 0], ['a + hw', 0]]
+    if: 'abs(b) < rho'
+    width: 4
+    style: accent
+  - segment: ['z0', 'near']
+    style: accent
+    stroke: dashed
+  - point: 'i'
+    style: hole
+  - point: '-i'
+    style: hole
+  - point: 'z0'
+    style: ink
+  - text: 'i'
+    at: 'i'
+    pos: left
+  - text: '-i'
+    at: '-i'
+    pos: left
+  - text: 'z_0'
+    at: 'z0'
+    pos: below right
+readout: '\rho = \min(\lvert z_0 - i\rvert, \lvert z_0 + i\rvert) = \val[3]{rho}'

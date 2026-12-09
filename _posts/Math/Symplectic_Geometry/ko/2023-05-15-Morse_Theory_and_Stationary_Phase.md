@@ -130,14 +130,16 @@ $f$의 non-degenerate critical point는 고립되어 있다. 특히 compact mani
 :::
 
 ::: 예시 9
-$\mathbb{R}^3$에 표준적으로 들어가 있는 토러스 $T^2$ 위의 *height function* $h:T^2\rightarrow\mathbb{R}$, $h(x,y,z)=z$를 생각하자. 토러스를 도넛 모양으로 세워두면 $h$는 정확히 네 개의 critical point를 가진다: 최고점($\lambda=2$), 안쪽 위 안장점($\lambda=1$), 안쪽 아래 안장점($\lambda=1$), 최저점($\lambda=0$). Hessian 계산으로 이들이 모두 nondegenerate함을 확인할 수 있으므로 $h$는 Morse function이며, Morse 부등식
+$\mathbb{R}^3$에 표준적으로 들어가 있는 토러스 $T^2$ 위의 *height function* $h:T^2\rightarrow\mathbb{R}$, $h(x,y,z)=z$를 생각하자. 토러스를 도넛 모양으로 세워두면 $h$는 정확히 네 개의 critical point를 가진다: 최고점($\lambda=2$), 안쪽 위 안장점($\lambda=1$), 안쪽 아래 안장점($\lambda=1$), 최저점($\lambda=0$). Hessian 계산으로 이들이 모두 nondegenerate함을 확인할 수 있으므로 $h$는 Morse function이며, Morse 부등식으로부터 얻어지는 Euler characteristic의 등식
 
 $$\sum_p (-1)^{\lambda_p} = \chi(T^2) = 0$$
 
 이 $1 - 2 + 1 = 0$으로 성립함을 즉시 확인할 수 있다.
+
+{% diagram Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-1.svg width="22.22em" alt="세워 둔 토러스의 height function h의 네 critical point(최고점 λ=2, 안쪽 위·아래 안장점 λ=1, 최저점 λ=0)와 각 점 근방의 등고선 모양" %}
 :::
 
-[예시 9](#ex9){: data-lid="qqqnp" }는 Morse 이론이 단순한 국소 표준화를 넘어 manifold의 *전역적인* 위상 정보 (Euler characteristic, Betti number 등)를 critical point 데이터로부터 복원하는 도구임을 시사하지만, 본 글의 목적상 우리는 국소적 측면만 사용한다. 전역 Morse 이론의 본격적인 전개는 **[Mil]** 또는 **[AD]**를 참조한다.
+[예시 9](#ex9){: data-lid="qqqnp" }는 Morse 이론이 단순한 국소 표준화를 넘어 manifold의 *전역적인* 위상 정보 (Euler characteristic, Betti number 등)를 critical point 데이터로부터 복원하는 도구임을 시사하지만, 본 글의 목적상 우리는 국소적 측면만 사용한다.
 
 ## Stationary phase 근사
 
@@ -145,7 +147,11 @@ Morse lemma의 첫 번째 응용은 oscillating integral의 점근전개이다. 
 
 $$I(\hbar) = \int_M e^{i\phi(x)/\hbar}\,a(x)\dd{x}$$
 
-의 $\hbar\rightarrow 0^+$ 점근 행동을 구하고자 한다. 여기서 $\dd{x}$는 manifold 위의 고정된 (예컨대 Riemannian) volume form이며, support condition은 $a$의 compact support로 보장된다. 직관적으로 $\hbar\rightarrow 0$인 극한에서 phase $\phi/\hbar$가 빠르게 진동하므로 적분의 기여는 phase의 미분이 $0$이 되는 점, 즉 $\phi$의 critical point 근방에서만 살아남는다. 이를 정량화하는 것이 다음 정리이다.
+의 $\hbar\rightarrow 0^+$ 점근 행동을 구하고자 한다. 여기서 $\dd{x}$는 manifold 위의 고정된 (예컨대 Riemannian) volume form이며, support condition은 $a$의 compact support로 보장된다. 직관적으로 $\hbar\rightarrow 0$인 극한에서 phase $\phi/\hbar$가 빠르게 진동하므로 적분의 기여는 phase의 미분이 $0$이 되는 점, 즉 $\phi$의 critical point 근방에서만 살아남는다.
+
+{% interactive Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-2 width="24em" alt="φ(x)=x^3/3−x, a(x)=e^{−x^2}일 때 피적분함수 cos(φ/ħ)a의 그래프: ħ를 줄이면 critical point x=±1 밖에서 빠르게 진동해 상쇄되고, 적분값이 두 critical point의 stationary phase 기여의 합에 다가간다" %}
+
+이를 정량화하는 것이 다음 정리이다.
 
 ::: 정리 10 (stationary phase formula)
 $\phi:M\rightarrow\mathbb{R}$이 $\operatorname{supp}(a)$ 위에서 유한 개의 non-degenerate critical point만을 가진다고 하자. $n=\dim M$이라 할 때, $\hbar\rightarrow 0^+$에서 다음의 점근전개가 성립한다.
@@ -257,6 +263,8 @@ $$\frac{\dd{x}}{\dd{t}} = -\nabla h(x)$$
 의 $p$에서의 stable manifold, 즉 $t\rightarrow+\infty$일 때 $p$로 수렴하는 점들의 집합이다.
 :::
 
+{% diagram Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-3.svg width="15.14em" alt="W(z)=z^2/2의 Lefschetz thimble: h=−Re(W/ħ)의 등위선과 수렴 영역 Re(W/ħ)<0(음영), 그리고 −∇h의 흐름을 따라 critical point p로 들어가는 Γ_p" %}
+
 이 thimble의 차원이 항상 $\dim_\mathbb{C} X$임은 holomorphic이라는 가정의 직접적 결과이며, 다음 명제로 정리한다.
 
 ::: 명제 15
@@ -285,7 +293,7 @@ $$\mathcal{I}_p(\hbar) = \int_{\Gamma_p} e^{W(x)/\hbar}\,\omega$$
 
 가 absolutely convergent이다.
 
-이렇게 정의된 thimble들 $\{\Gamma_p\}_{p\in\operatorname{Crit}(W)}$는 rapid decay relative cohomology의 기저를 이루며, 임의의 적분 contour의 deformation을 thimble들의 정수계수 선형결합으로 분해할 수 있다. 이는 *Picard–Lefschetz 공식*의 출발점이며, 자세한 내용은 **[AGV]**의 II장 또는 **[Pha]**를 참조한다.
+이렇게 정의된 thimble들 $\{\Gamma_p\}_{p\in\operatorname{Crit}(W)}$는 rapid decay relative cohomology의 기저를 이루며, 임의의 적분 contour의 deformation을 thimble들의 정수계수 선형결합으로 분해할 수 있다. 이는 *Picard–Lefschetz 공식*의 출발점이다.
 
 각 thimble $\Gamma_p$ 위에서 $\hbar\rightarrow 0$ 점근을 계산하면 [정리 10](#thm10){: data-lid="phzid" }을 holomorphic 세팅으로 확장한 다음의 진술을 얻는다.
 
@@ -306,7 +314,7 @@ $$W(z) = W(p) + \frac{1}{2}\sum_{i=1}^n z_i^2$$
 
 $$e^{W(p)/\hbar}\,\alpha(p)\,\prod_{i=1}^n \int_{\mathbb{R}} e^{e^{2i\theta_i}t_i^2/(2\hbar)}\dd{t_i}$$
 
-으로 환원되며, 각 1차원 적분은 [정리 10](#thm10){: data-lid="mx33s" }의 증명 3단계와 동일한 방식으로 $\sqrt{2\pi\hbar/(-e^{2i\theta_i})}=\sqrt{2\pi\hbar}/\sqrt{-e^{2i\theta_i}}$를 준다. 이를 모두 곱하면 $(2\pi\hbar)^{n/2}/\sqrt{\det\operatorname{Hess}_p(W)}$가 나오며, square root의 branch는 thimble의 orientation $\{e^{i\theta_i}\}$에 의해 결정된다. 자세한 부호 추적은 **[Pha]** §5를 참조한다.
+으로 환원되며, 각 1차원 적분은 [정리 10](#thm10){: data-lid="mx33s" }의 증명 3단계와 동일한 방식으로 $\sqrt{2\pi\hbar/(-e^{2i\theta_i})}=\sqrt{2\pi\hbar}/\sqrt{-e^{2i\theta_i}}$를 준다. 이를 모두 곱하면 $(2\pi\hbar)^{n/2}/\sqrt{\det\operatorname{Hess}_p(W)}$가 나오며, square root의 branch는 thimble의 orientation $\{e^{i\theta_i}\}$에 의해 결정된다.
 :::
 
 [명제 16](#prop16){: data-lid="pq0ot" }는 위의 [정리 10](#thm10){: data-lid="k8pk3" }을 holomorphic 세팅으로 확장한 것이며, holomorphic superpotential에 대한 oscillating integral의 thimble별 점근 분해의 표준적인 출발점이다. 일반적으로 critical point가 매개변수에 따라 이동할 때, thimble들의 monodromy는 Picard–Lefschetz 변환을 통해 적분의 분해를 통제한다.

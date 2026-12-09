@@ -108,7 +108,9 @@ $f(x,y)=(e^x\cos y, e^x\sin y)$는 복소지수함수 $z\mapsto e^z$를 $\mathbb
 
 $$Df(x,y)=e^x\begin{pmatrix}\cos y&-\sin y\\ \sin y&\cos y\end{pmatrix},\qquad\det Df(x,y)=e^{2x}>0$$
 
-이므로 모든 점에서 가역이다. [정리 1](#thm1){: data-lid="v8o49" }에 의해 모든 점이 $f$가 단사인 근방을 갖는다. 그러나 $f(x,y+2\pi)=f(x,y)$이므로 $f$는 $\mathbb{R}^2$ 전체에서 단사가 아니다. 점 $(x_0,y_0)$ 근방의 역사상은 $\mathbb{R}\times(y_0-\pi,y_0+\pi)$ 위에서 극좌표의 각을 $(y_0-\pi,y_0+\pi)$에서 고른 것에 해당하며, 근방을 $y$ 방향으로 $2\pi$ 이상 늘리면 역사상이 존재하지 않는다.
+이므로 모든 점에서 가역이다. [정리 1](#thm1){: data-lid="v8o49" }에 의해 모든 점이 $f$가 단사인 근방을 갖는다. 그러나 $f(x,y+2\pi)=f(x,y)$이므로 $f$는 $\mathbb{R}^2$ 전체에서 단사가 아니다. 점 $(x_0,y_0)$ 근방의 역사상은 $\mathbb{R}\times(y_0-\pi,y_0+\pi)$ 위에서 극좌표의 각을 $(y_0-\pi,y_0+\pi)$에서 고른 것에 해당하며, 근방을 $y$ 방향으로 $2\pi$보다 길게 늘리면 역사상이 존재하지 않는다.
+
+{% diagram Math/Analysis/Inverse_Function_Theorem-1.svg width="33.30em" alt="f(x, y) = (e^x cos y, e^x sin y)가 보내는 띠의 격자와 극좌표 격자" %}
 :::
 
 다음은 $C^1$ 가정을 미분가능성으로 약화할 수 없음을 보이는 한 변수 반례이다. $f'(a)\neq 0$이라는 조건만으로는 부족하고, $f'$이 $a$에서 연속이어야 한다.
@@ -152,6 +154,8 @@ $\mathcal{U}$는 열린집합이므로 $W_0\times W'\subseteq\mathcal{U}$인 열
 미분 공식은 한 변수에서 친숙한 음함수 미분 $\dd{y}/\dd{x}=-F_x/F_y$의 다변수 꼴이다. 방정식을 명시적으로 풀지 않고도 $g$의 미분을 얻는다는 점이 이 정리의 실용성이다.
 
 단위원 $F(x,y)=x^2+y^2-1$에서 $D_yF=2y$이다. $b\neq 0$인 점 $(a,b)$ 근방에서 원은 $y=g(x)$의 그래프이고 $g'(x)=-x/g(x)$이다. $b=0$인 점 $(\pm 1,0)$에서는 가정이 깨지고 실제로 원이 수직 접선을 가져, 어떤 근방에서도 $y$를 $x$의 함수로 쓸 수 없다. 그런데 이 점에서 $D_xF=2x\neq 0$이므로 역할을 바꾼 [정리 5](#thm5){: data-lid="787pd" }에 의해 $x$를 $y$의 함수로 쓸 수 있다.
+
+{% diagram Math/Analysis/Inverse_Function_Theorem-2.svg width="22.87em" alt="단위원 위의 점 (a, b)에서는 y = g(x)로 풀리고 (±1, 0)에서는 풀리지 않는 근방" %}
 
 가정 $D_yF(a,b)$의 가역성은 충분조건이지 필요조건이 아니다. $F(x,y)=y^3-x$는 $(0,0)$에서 $D_yF=0$이지만 $y=x^{1/3}$으로 풀린다. 다만 이 해는 $0$에서 미분가능하지 않으므로, [정리 5](#thm5){: data-lid="vwf8b" }가 보장하는 $C^1$ 해는 가정이 성립할 때에 한한다.
 

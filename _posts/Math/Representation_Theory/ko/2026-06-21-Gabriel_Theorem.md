@@ -47,7 +47,11 @@ $$(e_i,e_j)=-\bigl(\#\{\alpha:i\rightarrow j\}+\#\{\alpha:j\rightarrow i\}\bigr)
 
 이다. 여기서 $m_{ij}$는 underlying graph에서 vertex $i$와 $j$를 잇는 edge의 개수이다. 따라서 행렬 $\bigl((e_i,e_j)\bigr)_{i,j}$은 대각이 $2$이고 비대각이 $-m_{ij}$인 대칭행렬, 곧 underlying graph의 *generalized Cartan matrix*의 대칭화이며, 이것이 $2q$의 Gram 행렬이다. 그러므로 $q$가 positive definite인 것은 이 대칭행렬이 positive definite인 것과 동치이다.
 
-이제 어떤 그래프의 generalized Cartan matrix가 positive definite인가를 묻는 문제는 root system 이론에서 완전히 해결되어 있다. 위와 같은 대각 $2$, 비대각 $\leq 0$, 대칭인 행렬이 positive definite인 connected 그래프는 정확히 simply-laced ADE Dynkin diagram, 곧 $A_n$ ($n\geq 1$), $D_n$ ($n\geq 4$), $E_6,E_7,E_8$뿐이다. 이 분류의 핵심은 다음과 같다. 그래프가 cycle을 포함하거나, 한 vertex의 degree가 너무 크거나, 가지의 길이가 허용 한계를 넘으면 어떤 $0\neq d$에 대하여 $q(d)\leq 0$이 되는 벡터가 나타난다. 가장 작은 그러한 그래프들이 extended Dynkin diagram $\widetilde{A}_n,\widetilde{D}_n,\widetilde{E}_6,\widetilde{E}_7,\widetilde{E}_8$이며, 이들 위에서는 모든 좌표가 양인 *null vector* $\delta$가 존재하여 $q(\delta)=0$이 된다. 따라서 어떤 그래프 위에서 $q$가 positive definite이면 그 그래프는 어떤 extended Dynkin diagram도 부분그래프로 포함하지 않으며, 이로부터 그래프가 ADE Dynkin diagram임이 따라온다. 역으로 ADE Dynkin diagram 위에서 대칭화 $(-,-)$은 정확히 해당 simply-laced root system의 Cartan form이고, 이 root system은 positive definite inner product space 위에 놓이므로 ([\[리 이론\] §근계, ⁋정의 9](/ko/math/lie_theory/root_systems#def9){: data-lid="oyihv" }) $q$ 또한 positive definite이다.
+이제 어떤 그래프의 generalized Cartan matrix가 positive definite인가를 묻는 문제는 root system 이론에서 완전히 해결되어 있다. 위와 같은 대각 $2$, 비대각 $\leq 0$, 대칭인 행렬이 positive definite인 connected 그래프는 정확히 simply-laced ADE Dynkin diagram, 곧 $A_n$ ($n\geq 1$), $D_n$ ($n\geq 4$), $E_6,E_7,E_8$뿐이다. 이 분류의 핵심은 다음과 같다. 그래프가 cycle을 포함하거나, 한 vertex의 degree가 너무 크거나, 가지의 길이가 허용 한계를 넘으면 어떤 $0\neq d$에 대하여 $q(d)\leq 0$이 되는 벡터가 나타난다. 가장 작은 그러한 그래프들이 extended Dynkin diagram $\widetilde{A}_n,\widetilde{D}_n,\widetilde{E}_6,\widetilde{E}_7,\widetilde{E}_8$이며, 이들 위에서는 모든 좌표가 양인 *null vector* $\delta$가 존재하여 $q(\delta)=0$이 된다.
+
+{% diagram Math/Representation_Theory/Gabriel_Theorem-1.svg width="21.29em" alt="extended Dynkin diagram 위의 null vector δ" %}
+
+따라서 어떤 그래프 위에서 $q$가 positive definite이면 그 그래프는 어떤 extended Dynkin diagram도 부분그래프로 포함하지 않으며, 이로부터 그래프가 ADE Dynkin diagram임이 따라온다. 역으로 ADE Dynkin diagram 위에서 대칭화 $(-,-)$은 정확히 해당 simply-laced root system의 Cartan form이고, 이 root system은 positive definite inner product space 위에 놓이므로 ([\[리 이론\] §근계, ⁋정의 9](/ko/math/lie_theory/root_systems#def9){: data-lid="oyihv" }) $q$ 또한 positive definite이다.
 
 마지막으로 $q$가 positive definite인 ADE의 경우 $\{d\in\mathbb{Z}^n\mid q(d)=1\}$이 root 전체와 일치함을 본다. $q(d)=(d,d)/2$이므로 $q(d)=1$은 $(d,d)=2$와 같다. Simply-laced root system에서는 모든 root $\alpha$가 $(\alpha,\alpha)=2$를 만족하고, 거꾸로 root lattice $\bigoplus_k\mathbb{Z}e_k$ 안에서 길이의 제곱이 $2$인 벡터는 정확히 root뿐이다 (positive definite lattice에서 norm $2$인 벡터가 유한개이고, 각 root에 대한 reflection으로 생성되는 Weyl group의 orbit이 이들을 모두 채운다). 따라서 $q(d)=1$인 정수 벡터의 집합은 root 전체와 일치한다.
 :::
@@ -111,7 +115,11 @@ $$V\mapsto\underline{\dim} V$$
 역으로 $Q$의 underlying graph가 ADE Dynkin diagram이 아니라 하자. 그럼 $q$는 positive definite가 아니며 ([명제 2](#prop2){: data-lid="b2f1c" }), 그 underlying graph는 어떤 extended Dynkin diagram을 부분그래프로 포함한다. Extended Dynkin diagram 위에서는 모든 좌표가 양인 null vector $\delta$가 존재하여 $q(\delta)=0$이고, 따라서 $q(m\delta)=m^2 q(\delta)=0$이 모든 $m\geq 1$에서 성립한다. Tame 또는 wild quiver의 표현론에서, 이러한 isotropic 또는 부정부호 방향을 따라 무한히 많은 indecomposable이 실현됨이 알려져 있다. 가장 단순한 증거는 Kronecker quiver $1\rightrightarrows 2$ ([§Quiver와 경로대수, ⁋예시 8](/ko/math/representation_theory/path_algebras#ex8){: data-lid="vg94c" }) 로, 이는 extended Dynkin diagram $\widetilde{A}_1$ 위의 quiver이며 차원벡터 $(1,1)$을 가지는 indecomposable이 $\mathbb{P}^1(k)$로 매개되는 무한족을 이룬다. 일반적으로 underlying graph가 ADE가 아닌 connected quiver는 그 안에 이러한 무한족을 품으므로 representation-finite가 아니다. 완전한 논증은 [ASS, Chapter VII]과 [Br, §5]를 따른다.
 :::
 
-정리 5는 quiver의 representation 이론과 finite root system의 분류가 정확히 포개진다는 것을 말한다. 한 vertex에서의 reflection functor가 차원벡터 위에서 simple reflection으로 작용한다는 사실이 ([§반사 함자, ⁋명제 7](/ko/math/representation_theory/reflection_functors#prop7){: data-lid="dv4j9" }), indecomposable의 분류를 root system의 조합론으로 옮겨 주는 다리이다. 각 indecomposable에 하나의 positive root가 대응하고, 그 root는 Weyl group의 action으로 simple root까지 환원되며, 그 환원의 매 단계가 곧 하나의 reflection functor이다. 이 그림에서 $q$가 positive definite인 경우, 곧 ADE인 경우에만 root가 유한하고 따라서 indecomposable도 유한하다. 다음 절에서 가장 작은 비자명한 예인 $A_3$에서 이 대응을 구체적으로 본다.
+정리 5는 quiver의 representation 이론과 finite root system의 분류가 정확히 포개진다는 것을 말한다. 한 vertex에서의 reflection functor가 차원벡터 위에서 simple reflection으로 작용한다는 사실이 ([§반사 함자, ⁋명제 7](/ko/math/representation_theory/reflection_functors#prop7){: data-lid="dv4j9" }), indecomposable의 분류를 root system의 조합론으로 옮겨 주는 다리이다. 각 indecomposable에 하나의 positive root가 대응하고, 그 root는 Weyl group의 action으로 simple root까지 환원되며, 그 환원의 매 단계가 곧 하나의 reflection functor이다. 이 그림에서 $q$가 positive definite인 경우, 곧 ADE인 경우에만 root가 유한하고 따라서 indecomposable도 유한하다.
+
+{% diagram Math/Representation_Theory/Gabriel_Theorem-2.svg width="28.22em" alt="두 vertex와 m개의 arrow를 갖는 quiver의 Tits form" %}
+
+다음 절에서 가장 작은 비자명한 예인 $A_3$에서 이 대응을 구체적으로 본다.
 
 ## $A_3$의 경우
 

@@ -77,6 +77,8 @@ $$h = \min\Bigl(a, \frac{b}{M}, \frac{1}{2L}\Bigr)$$
 
 로 두고($M = 0$ 또는 $L = 0$이면 해당 항은 제외한다), $I_h = [t_0 - h, t_0 + h]$라 하자.
 
+{% diagram Math/Analysis/Existence_Uniqueness_ODE-1.svg width="27.08em" alt="직사각형 R 안에서 기울기 ±M인 두 직선이 이루는 나비넥타이 영역과 해의 그래프" %}
+
 ::: 정리 4 (Picard–Lindelöf)
 위의 가정 아래 (IVP)는 $I_h$ 위에서 그래프가 $R$ 안에 놓이는 해를 정확히 하나 가지며, Picard iteration $\varphi_n$은 이 해로 $I_h$ 위에서 균등수렴한다.
 :::
@@ -119,6 +121,8 @@ $$\frac{\lvert f(t, y) - f(t, 0)\rvert}{\lvert y - 0\rvert} = \frac{3}{\lvert y\
 $$\varphi_{c_1, c_2}(t) = \begin{cases} (t - c_1)^3, & t < c_1 \\ 0, & c_1 \leq t \leq c_2 \\ (t - c_2)^3, & t > c_2 \end{cases}$$
 
 도 해이다. 이음점에서 양쪽 도함수가 모두 $0$이므로 $C^1$이고, 각 조각에서는 위의 계산이 그대로 적용된다. 따라서 초기값 문제는 $c_1, c_2$로 매개화되는 해를 무수히 가진다. 이 방정식에서 $\varphi_0 \equiv 0$으로 출발한 Picard iteration은 $T0 = 0$이어서 영원히 $0$에 머문다. 반복은 수렴하지만 그 극한은 해들 중 하나일 뿐이고, $T$는 어떤 구간에서도 축소사상이 아니다.
+
+{% diagram Math/Analysis/Existence_Uniqueness_ODE-2.svg width="23.94em" alt="y′ = 3y^{2/3}, y(0) = 0의 해들" %}
 :::
 
 ## Grönwall 부등식
@@ -194,7 +198,9 @@ $$\varphi(t) = \frac{1}{1 - t}, \qquad t \in (-\infty, 1)$$
 
 이다. 실제로 $\varphi'(t) = (1 - t)^{-2} = \varphi(t)^2$이다. 이 해는 $t \rightarrow 1^-$에서 $+\infty$로 발산한다. 다른 해 $\psi$가 $1$을 정의역에 포함하면, [명제 7](#prop7){: data-lid="l7d74" }에 의하여 $[0, 1)$에서 $\psi = \varphi$이고 $\psi$가 $t = 1$에서 연속이어야 하는데 $\varphi$는 $1$ 근방에서 유계가 아니므로 모순이다. 따라서 최대 해 구간은 $(-\infty, 1)$이다.
 
-초기값을 $y(0) = y_0 > 0$으로 두면 해는 $y_0/(1 - y_0 t)$이고 폭발 시각은 $1/y_0$이다. 초기값이 클수록 폭발이 빨라진다. $y(0) = 0$이면 해가 $y \equiv 0$이어서 전 구간에서 존재한다. 방정식은 모든 $(t, y)$에서 매끄럽지만 정의역이 전체인 것이 해의 정의역이 전체임을 뜻하지 않는다. Lipschitz constant가 $y$와 함께 $2\lvert y\rvert$로 자라므로, [정리 4](#thm4){: data-lid="mb6k9" }의 $h$가 해가 커질수록 줄어들어 구간을 이어 붙여도 $1$을 넘지 못한다.
+초기값을 $y(0) = y_0 > 0$으로 두면 해는 $y_0/(1 - y_0 t)$이고 폭발 시각은 $1/y_0$이다. 초기값이 클수록 폭발이 빨라진다. $y(0) = 0$이면 해가 $y \equiv 0$이어서 전 구간에서 존재한다. 방정식은 모든 $(t, y)$에서 매끄럽지만 정의역이 전체인 것이 해의 정의역이 전체임을 뜻하지 않는다. Lipschitz constant가 $y$와 함께 $2\lvert y\rvert$로 자라므로, [정리 4](#thm4){: data-lid="mb6k9" }의 $h$가 해가 커질수록 줄어들어 구간을 이어 붙여도 폭발 시각 $1/y_0$을 넘지 못한다.
+
+{% interactive Math/Analysis/Existence_Uniqueness_ODE-3 width="24em" alt="y′ = y^2의 해 y_0/(1 - y_0 t)와 폭발 시각 1/y_0" %}
 :::
 
 반대로 [예시 5](#ex5){: data-lid="1qyjg" }의 방정식은 해가 무수히 많지만 모든 해가 $\mathbb{R}$ 전체에서 정의된다. 따라서 유일성의 실패와 폭발은 서로 다른 현상이다.

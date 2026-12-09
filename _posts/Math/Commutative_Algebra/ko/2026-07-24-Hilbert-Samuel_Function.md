@@ -368,7 +368,11 @@ $$\chi_{\mathfrak{m},A}(n+1)=\chi_{\mathfrak{m},A}(n)+\binom{n+d-1}{d-1}=\binom{
 이므로 귀납이 완성된다. 마지막으로 $\binom{n+d-1}{d}$는 $n$에 대한 degree $d$의 다항식으로 leading coefficient가 $1/d!$이므로 $e(A)=d!\cdot(1/d!)=1$이다.
 :::
 
-[예시 10](#ex10){: data-lid="234yl" }의 cusp로 돌아가자. 그 곳에서 계산한 $\chi_{\mathfrak{m},A}(n)=2n-1$과 $\dim A=1$로부터 $e(A)=1!\cdot 2=2$이다. 기하적으로 이 값은 원점을 지나는 일반적인 직선이 곡선 $\y^2=\x^3$과 원점에서 이중으로 만난다는 사실을 반영한다. 실제로 직선 $\y=t\x$를 대입하면 $\x^2(t^2-\x)=0$이 되어 교점의 방정식이 원점에서 정확히 이중근을 갖는다. 특히 $e(A)=2\neq 1$이므로 [따름정리 18](#cor18){: data-lid="js2cc" }에 의하여 $A$는 regular local ring이 아니며, 이는 원점이 이 곡선의 singular point라는 사실과 부합한다.
+[예시 10](#ex10){: data-lid="234yl" }의 cusp로 돌아가자. 그 곳에서 계산한 $\chi_{\mathfrak{m},A}(n)=2n-1$과 $\dim A=1$로부터 $e(A)=1!\cdot 2=2$이다. 기하적으로 이 값은 원점을 지나는 일반적인 직선이 곡선 $\y^2=\x^3$과 원점에서 이중으로 만난다는 사실을 반영한다. 실제로 직선 $\y=t\x$를 대입하면 $\x^2(t^2-\x)=0$이 되어 교점의 방정식이 원점에서 정확히 이중근을 갖는다.
+
+{% interactive Math/Commutative_Algebra/Hilbert-Samuel_Function-1 width="16em" alt="cusp와 원점을 지나는 직선의 교점" %}
+
+특히 $e(A)=2\neq 1$이므로 [따름정리 18](#cor18){: data-lid="js2cc" }에 의하여 $A$는 regular local ring이 아니며, 이는 원점이 이 곡선의 singular point라는 사실과 부합한다.
 
 ---
 

@@ -76,6 +76,8 @@ $$\left(\frac{q}{p}\right) = (-1)^{M_1}, \quad M_1 = \sum_{x=1}^{(p-1)/2}\left\l
 
 직사각형 안의 lattice point 집합 $R = \{(x, y) \in \mathbb{Z}^2 : 1 \le x \le (p-1)/2,\ 1 \le y \le (q-1)/2\}$를 생각하면 $R$의 원소 수는 $\frac{p-1}{2}\cdot\frac{q-1}{2}$이다. $R$의 점 $(x, y)$에 대하여 $qx = py$일 수 없다. 그렇다면 $p \mid qx$이고 $p \ne q$가 소수이므로 [§소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="0g1lx" }에 의하여 $p \mid x$인데, $1 \le x < p$이기 때문이다. 따라서 $R$은 $qx > py$인 점들의 집합 $R_1$과 $qx < py$인 점들의 집합 $R_2$의 서로소 합집합이다.
 
+{% diagram Math/Number_Theory/Quadratic_Reciprocity-1.svg width="14.27em" alt="p=7, q=11일 때 직사각형 안의 lattice point와 대각선" %}
+
 $M_1 = \lvert R_1\rvert$임을 보이자. 고정된 $x$에 대하여 $1 \le y < qx/p$인 정수 $y$는 $\lfloor qx/p\rfloor$개이다. 이 $y$들은 모두 $R$ 안에 있다. 실제로 $y < qx/p \le q(p-1)/(2p) < q/2$이고 $y$가 정수이므로 $y \le (q-1)/2$이기 때문이다. 이것이 $x$와 $y$의 범위를 모두 절반 $\{1, \ldots, (p-1)/2\}$, $\{1, \ldots, (q-1)/2\}$로 잡는 이유이다. 가우스 보조정리의 $S$와 같은 구간이어서 [보조정리 2](#lem2){: data-lid="h2e0s" }를 쓸 수 있고, 동시에 quotient $\lfloor qx/p\rfloor$가 $y$의 상한을 넘지 않아 quotient의 합이 $R$ 안의 점 개수와 정확히 일치한다. 따라서 $x = 1, \ldots, (p-1)/2$에 대하여 더하면 $M_1 = \lvert R_1\rvert$이다. $p$와 $q$의 역할을 바꾸어 같은 논증을 적용하면 $M_2$는 $1 \le x < py/q$, 곧 $qx < py$인 $R$의 점의 개수 $\lvert R_2\rvert$이다. 그러므로
 
 $$M_1 + M_2 = \lvert R_1\rvert + \lvert R_2\rvert = \lvert R\rvert = \frac{p-1}{2}\cdot\frac{q-1}{2}$$

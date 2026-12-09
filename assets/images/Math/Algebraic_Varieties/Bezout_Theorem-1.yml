@@ -1,0 +1,39 @@
+# 명제 1 뒤 "중복도를 고려하면" 문장 옆. 포물선 y = x^2 과 수평선 y = t.
+# t > 0 이면 두 점, t = 0 이면 접해서 한 점이 중복도 2, t < 0 이면 실수 교점이 사라지고 x = ±i sqrt(-t).
+v: 1
+import: [plot, geom]
+view:
+  x: [-2, 2]
+  y: [-1.1, 2.5]
+  aspect: 1
+params:
+  t: { slider: [-1, 2], step: 0.01, value: 1 }
+draw:
+  - graph: x^2
+    style: ink
+  - line: [[0, t], [1, t]]
+    style: accent
+  - point: ['sqrt(t)', t]
+    if: t > 0.005
+    size: 7
+    style: accent
+  - point: ['-sqrt(t)', t]
+    if: t > 0.005
+    size: 7
+    style: accent
+  - point: [0, 0]
+    if: abs(t) < 0.005
+    size: 7
+    style: accent
+  - text: 'x = \pm \val[3]{sqrt(t)}'
+    at: [-1.9, 2.3]
+    pos: right
+    if: t > 0.005
+  - text: 'i_{(0, 0)} = 2'
+    at: [-1.9, 2.3]
+    pos: right
+    if: abs(t) < 0.005
+  - text: 'x = \pm \val[3]{sqrt(-t)} i'
+    at: [-1.9, 2.3]
+    pos: right
+    if: t < -0.005

@@ -1,0 +1,44 @@
+# 예시 2 끝. [0, ∞) 위의 f_n(x) = nx e^{-nx} 와 0 둘레의 ε 띠 (ε = 0.1 고정).
+# 왼쪽 끝 a 를 바꾸면 [a, ∞) 부분만 실선으로 그린다. a = 0 이면 봉우리 (1/n, 1/e) 가 늘 띠 밖이고,
+# a > 0 이면 n ≥ 1/a 부터 sup = na e^{-na} 가 0 으로 가서 그래프 전체가 띠 안에 들어온다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.05, 3]
+  y: [-0.16, 0.44]
+  aspect: 3
+params:
+  n: { slider: [1, 40], step: 1, value: 3 }
+  a: { slider: [0, 1.5], step: 0.01, value: 0 }
+let:
+  f(x): n * x * exp(-n * x)
+  S: if(n * a >= 1, f(a), exp(-1))
+draw:
+  - fill: [-0.1, 0.1]
+    from: a
+    to: 3
+    style: accent
+  - curve: [t, f(t)]
+    over: [t, 0, a]
+    if: a > 0
+    style: muted
+    stroke: dotted
+  - curve: [t, f(t)]
+    over: [t, a, 3]
+    style: accent2
+  - segment: [[a, -0.16], [a, 0.44]]
+    if: a > 0
+    style: muted
+    stroke: dashed
+  - text: 'a'
+    at: [a, -0.16]
+    pos: above right
+    if: a > 0
+  - text: '\varepsilon'
+    at: [3, 0.1]
+    pos: above left
+  - text: 'f_{\val{n}}'
+    at: ['1 / n', exp(-1)]
+    pos: above right
+    style: accent2
+readout: '\sup_{x \geq a}\lvert f_{\val{n}}(x)\rvert = \val[3]{S}'

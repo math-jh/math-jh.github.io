@@ -1,0 +1,36 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 일반적인 실미분은 정사각형을 평행사변형으로, Cauchy–Riemann 꼴의 미분은 회전·확대된 정사각형으로 보낸다 (Holomorphic_Functions-2.svg)
+\begin{tikzpicture}[scale=1.6]
+	% 왼쪽: J = (1.25 0.55; 0.3 0.95), 오른쪽: a = 0.95, b = 0.5
+	\begin{scope}
+		\draw[->, black!50] (-0.3,0) -- (1.95,0);
+		\draw[->, black!50] (0,-0.3) -- (0,1.55);
+		\draw[densely dashed, black!50] (1,0) -- (1,1) -- (0,1);
+		\fill[accent1, opacity=0.15] (0,0) -- (1.25,0.3) -- (1.8,1.25) -- (0.55,0.95) -- cycle;
+		\draw[accent1] (1.25,0.3) -- (1.8,1.25) -- (0.55,0.95);
+		\draw[accent1, thick, ->] (0,0) -- (1.25,0.3);
+		\draw[accent1, thick, ->] (0,0) -- (0.55,0.95);
+		\node at (0.9,-0.75) {$\begin{pmatrix} u_x & u_y \\ v_x & v_y \end{pmatrix}$};
+	\end{scope}
+	\begin{scope}[xshift=3.2cm]
+		\draw[->, black!50] (-0.8,0) -- (1.45,0);
+		\draw[->, black!50] (0,-0.3) -- (0,1.55);
+		\draw[densely dashed, black!50] (1,0) -- (1,1) -- (0,1);
+		\fill[accent2, opacity=0.15] (0,0) -- (0.95,0.5) -- (0.45,1.45) -- (-0.5,0.95) -- cycle;
+		\draw[accent2] (0.95,0.5) -- (0.45,1.45) -- (-0.5,0.95);
+		\draw[accent2, thick, ->] (0,0) -- (0.95,0.5);
+		\draw[accent2, thick, ->] (0,0) -- (-0.5,0.95);
+		\draw[accent2] (0.1275,0.0671) -- (0.0604,0.1946) -- (-0.0671,0.1275);
+		\node at (0.35,-0.75) {$\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

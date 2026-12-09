@@ -1,0 +1,119 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG extended Dynkin diagram 위의 null vector δ (Gabriel_Theorem-1.svg)
+\begin{tikzpicture}[x=0.78cm, y=0.78cm,
+    v/.style={circle, fill, inner sep=0pt, minimum size=4.6pt},
+    w/.style={circle, fill=accent1, inner sep=0pt, minimum size=6.4pt},
+    c/.style={inner sep=3.2pt}]
+  % A_n tilde
+  \begin{scope}[yshift=0cm]
+    \node at (-1.3, 0.3) {$\widetilde{A}_n$};
+    \draw (0, 0) -- (1, 0) (2, 0) -- (3, 0) (0, 0) -- (1.5, 0.8) -- (3, 0);
+    \node at (1.5, 0) {$\cdots$};
+    \foreach \x in {0, 1, 2, 3} \node[v] at (\x, 0) {};
+    \foreach \x in {0, 1, 2, 3} \node[c, below] at (\x, 0) {$1$};
+    \node[w] at (1.5, 0.8) {};
+    \node[c, right] at (1.6, 0.8) {$1$};
+  \end{scope}
+  % D_n tilde
+  \begin{scope}[yshift=-1.9cm]
+    \node at (-1.3, 0) {$\widetilde{D}_n$};
+    \draw (0, 0.5) -- (0.8, 0) -- (0, -0.5) (0.8, 0) -- (1.6, 0) (2.6, 0) -- (3.4, 0) -- (4.2, 0.5) (3.4, 0) -- (4.2, -0.5);
+    \node at (2.1, 0) {$\cdots$};
+    \foreach \p in {(0, -0.5), (0.8, 0), (1.6, 0), (2.6, 0), (3.4, 0), (4.2, 0.5), (4.2, -0.5)} \node[v] at \p {};
+    \node[w] at (0, 0.5) {};
+    \node[c, left] at (0, 0.5) {$1$};
+    \node[c, left] at (0, -0.5) {$1$};
+    \node[c, right] at (4.2, 0.5) {$1$};
+    \node[c, right] at (4.2, -0.5) {$1$};
+    \foreach \x in {0.8, 1.6, 2.6, 3.4} \node[c, below] at (\x, 0) {$2$};
+  \end{scope}
+  % E6 tilde
+  \begin{scope}[yshift=-4.1cm]
+    \node at (-1.3, 0.5) {$\widetilde{E}_6$};
+    \draw (0, 0) -- (4, 0) (2, 0) -- (2, 1.6);
+    \foreach \x in {0, 1, 2, 3, 4} \node[v] at (\x, 0) {};
+    \node[v] at (2, 0.8) {};
+    \node[w] at (2, 1.6) {};
+    \foreach \x/\d in {0/1, 1/2, 2/3, 3/2, 4/1} \node[c, below] at (\x, 0) {$\d$};
+    \node[c, right] at (2, 0.8) {$2$};
+    \node[c, right] at (2, 1.6) {$1$};
+  \end{scope}
+  % E7 tilde
+  \begin{scope}[yshift=-5.9cm]
+    \node at (-1.3, 0.3) {$\widetilde{E}_7$};
+    \draw (0, 0) -- (6, 0) (3, 0) -- (3, 0.8);
+    \foreach \x in {1, 2, 3, 4, 5, 6} \node[v] at (\x, 0) {};
+    \node[w] at (0, 0) {};
+    \node[v] at (3, 0.8) {};
+    \foreach \x/\d in {0/1, 1/2, 2/3, 3/4, 4/3, 5/2, 6/1} \node[c, below] at (\x, 0) {$\d$};
+    \node[c, right] at (3, 0.8) {$2$};
+  \end{scope}
+  % E8 tilde
+  \begin{scope}[yshift=-7.6cm]
+    \node at (-1.3, 0.3) {$\widetilde{E}_8$};
+    \draw (0, 0) -- (7, 0) (2, 0) -- (2, 0.8);
+    \foreach \x in {0, 1, 2, 3, 4, 5, 6} \node[v] at (\x, 0) {};
+    \node[w] at (7, 0) {};
+    \node[v] at (2, 0.8) {};
+    \foreach \x/\d in {0/2, 1/4, 2/6, 3/5, 4/4, 5/3, 6/2, 7/1} \node[c, below] at (\x, 0) {$\d$};
+    \node[c, right] at (2, 0.8) {$3$};
+  \end{scope}
+\end{tikzpicture}
+
+%%FIG 두 vertex와 m개의 arrow를 갖는 quiver의 Tits form (Gabriel_Theorem-2.svg)
+\begin{tikzpicture}[scale=0.36]
+  \foreach \m/\sh in {1/0, 2/8.6, 3/17.2} {
+    \begin{scope}[xshift=\sh cm]
+      \begin{scope}
+        \clip (-3.3, -3.3) rectangle (3.3, 3.3);
+        \ifnum\m=3
+          \fill[accent1!10] (0, 0) -- (1.2605, 3.3) -- (3.3, 3.3) -- (3.3, 1.2605) -- cycle;
+          \fill[accent1!10] (0, 0) -- (-1.2605, -3.3) -- (-3.3, -3.3) -- (-3.3, -1.2605) -- cycle;
+          \draw[black!50, dashed, line width=0.5pt] (-3.3, -2.6180*3.3) -- (3.3, 2.6180*3.3);
+          \draw[black!50, dashed, line width=0.5pt] (-3.3, -0.3820*3.3) -- (3.3, 0.3820*3.3);
+          \draw[accent1, line width=1pt] (-1.731,-4.775) -- (-1.669,-4.620) -- (-1.606,-4.465) -- (-1.544,-4.311) -- (-1.481,-4.157) -- (-1.419,-4.003) -- (-1.355,-3.849) -- (-1.292,-3.695) -- (-1.229,-3.542) -- (-1.165,-3.389) -- (-1.101,-3.236) -- (-1.036,-3.084) -- (-0.971,-2.932) -- (-0.905,-2.781) -- (-0.839,-2.630) -- (-0.773,-2.480) -- (-0.705,-2.331) -- (-0.637,-2.182) -- (-0.567,-2.035) -- (-0.497,-1.889) -- (-0.425,-1.744) -- (-0.351,-1.601) -- (-0.275,-1.459) -- (-0.198,-1.320) -- (-0.117,-1.184) -- (-0.033,-1.051) -- (0.054,-0.921) -- (0.145,-0.796) -- (0.241,-0.674) -- (0.341,-0.558) -- (0.447,-0.447) -- (0.558,-0.341) -- (0.674,-0.241) -- (0.796,-0.145) -- (0.921,-0.054) -- (1.051,0.033) -- (1.184,0.117) -- (1.320,0.198) -- (1.459,0.275) -- (1.601,0.351) -- (1.744,0.425) -- (1.889,0.497) -- (2.035,0.567) -- (2.182,0.637) -- (2.331,0.705) -- (2.480,0.773) -- (2.630,0.839) -- (2.781,0.905) -- (2.932,0.971) -- (3.084,1.036) -- (3.236,1.101) -- (3.389,1.165) -- (3.542,1.229) -- (3.695,1.292) -- (3.849,1.355) -- (4.003,1.419) -- (4.157,1.481) -- (4.311,1.544) -- (4.465,1.606) -- (4.620,1.669) -- (4.775,1.731);
+          \draw[accent1, line width=1pt] (-4.775,-1.731) -- (-4.620,-1.669) -- (-4.465,-1.606) -- (-4.311,-1.544) -- (-4.157,-1.481) -- (-4.003,-1.419) -- (-3.849,-1.355) -- (-3.695,-1.292) -- (-3.542,-1.229) -- (-3.389,-1.165) -- (-3.236,-1.101) -- (-3.084,-1.036) -- (-2.932,-0.971) -- (-2.781,-0.905) -- (-2.630,-0.839) -- (-2.480,-0.773) -- (-2.331,-0.705) -- (-2.182,-0.637) -- (-2.035,-0.567) -- (-1.889,-0.497) -- (-1.744,-0.425) -- (-1.601,-0.351) -- (-1.459,-0.275) -- (-1.320,-0.198) -- (-1.184,-0.117) -- (-1.051,-0.033) -- (-0.921,0.054) -- (-0.796,0.145) -- (-0.674,0.241) -- (-0.558,0.341) -- (-0.447,0.447) -- (-0.341,0.558) -- (-0.241,0.674) -- (-0.145,0.796) -- (-0.054,0.921) -- (0.033,1.051) -- (0.117,1.184) -- (0.198,1.320) -- (0.275,1.459) -- (0.351,1.601) -- (0.425,1.744) -- (0.497,1.889) -- (0.567,2.035) -- (0.637,2.182) -- (0.705,2.331) -- (0.773,2.480) -- (0.839,2.630) -- (0.905,2.781) -- (0.971,2.932) -- (1.036,3.084) -- (1.101,3.236) -- (1.165,3.389) -- (1.229,3.542) -- (1.292,3.695) -- (1.355,3.849) -- (1.419,4.003) -- (1.481,4.157) -- (1.544,4.311) -- (1.606,4.465) -- (1.669,4.620) -- (1.731,4.775);
+        \fi
+        \ifnum\m=2
+          \draw[black!50, dashed, line width=0.5pt] (-3.3, -3.3) -- (3.3, 3.3);
+          \draw[accent1, line width=1pt] (-3.3, -2.3) -- (2.3, 3.3);
+          \draw[accent1, line width=1pt] (-2.3, -3.3) -- (3.3, 2.3);
+        \fi
+        \ifnum\m=1
+          \draw[accent1, line width=1pt, rotate=45] (0, 0) ellipse ({sqrt(2)} and {sqrt(2/3)});
+        \fi
+      \end{scope}
+      \draw[->, black!50, line width=0.5pt] (-3.3, 0) -- (3.6, 0) node[right, inner sep=1pt] {$d_1$};
+      \draw[->, black!50, line width=0.5pt] (0, -3.3) -- (0, 3.6) node[above, inner sep=1pt] {$d_2$};
+      \foreach \a in {-3, ..., 3} \foreach \b in {-3, ..., 3} {
+        \pgfmathtruncatemacro{\q}{\a*\a + \b*\b - \m*\a*\b}
+        \ifnum\q=1
+          \fill[accent2] (\a, \b) circle (3.2pt);
+        \else
+          \ifnum\q=0
+            \ifnum\a=0 \ifnum\b=0 \fill[black!50] (\a, \b) circle (1.5pt); \fi \else
+              \draw[accent2, line width=0.8pt] (\a, \b) circle (3.2pt); \fi
+          \else
+            \fill[black!50] (\a, \b) circle (1.5pt);
+          \fi
+        \fi
+      }
+      \node at (0, -4.6) {$m = \m$};
+    \end{scope}
+  }
+  \node at (8.6, -7.2) {$q(d) = d_1^2 + d_2^2 - m d_1 d_2$};
+  \fill[accent2] (3.2, -9.6) circle (3.2pt);
+  \node[right] at (3.6, -9.6) {$q(d) = 1$};
+  \draw[accent2, line width=0.8pt] (10.4, -9.6) circle (3.2pt);
+  \node[right] at (10.8, -9.6) {$q(d) = 0$};
+\end{tikzpicture}
+
+\end{document}

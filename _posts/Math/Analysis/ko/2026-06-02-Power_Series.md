@@ -65,6 +65,8 @@ $\sum x^n$의 수렴반경은 $1$이고 합은 $1/(1-x)$이다. 부분합은 $s_
 $$\frac{1}{1-x}-s_N(x)=\frac{x^{N+1}}{1-x}$$
 
 이다. 고정된 $N$에 대하여 $x\to1^-$이면 분자는 $1$로, 분모는 $0$으로 가므로 이 차이는 $(-1,1)$에서 유계가 아니다. 따라서 $\sup_{\lvert x\rvert<1}\lvert f-s_N\rvert=\infty$이고 $(-1,1)$ 위의 균등수렴은 일어나지 않는다. 반면 $[-r,r]$ ($r<1$)에서는 $\varepsilon_N=r^{N+1}/(1-r)\to0$이다.
+
+{% interactive Math/Analysis/Power_Series-1 width="26em" alt="부분합 s_N과 1/(1 - x), 구간 [-r, r]" %}
 :::
 
 ## 항별 미분과 항별 적분

@@ -1,0 +1,29 @@
+# 예시 9 끝. y' = y^2, y(0) = y_0 ≥ 0 의 해 y_0/(1 - y_0 t). y 축 위의 점 y_0 을 끈다.
+# y_0 > 0 이면 t = 1/y_0 에서 폭발 (점선 점근선), y_0 = 0 이면 전역해 y ≡ 0.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2, 3]
+  y: [-0.4, 5]
+  aspect: 0.6
+params:
+  y0: { drag: curve, at: [0, y0], range: [0, 3], step: 0.05, value: 1, knob: dot }
+let:
+  phi(t): y0 / (1 - y0 * t)
+  T: if(y0 > 0, 1 / y0, 10)
+draw:
+  - curve: [t, phi(t)]
+    over: [t, -2, 'min(3, T - 0.002)']
+    style: accent2
+  - segment: [[T, -0.4], [T, 5]]
+    if: (y0 > 0) * (T < 3)
+    style: muted
+    stroke: dashed
+  - text: 't = 1/y_0'
+    at: [T, 5]
+    pos: below right
+    if: (y0 > 0) * (T < 2.4)
+  - text: 'y_0'
+    at: [0, y0]
+    pos: left
+readout: 'y(t) = \frac{y_0}{1 - y_0 t}'

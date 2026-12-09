@@ -1,0 +1,41 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 상합과 하합의 차인 직사각형들을 한 기둥으로 모으기 (Riemann_Integral-2.svg)
+\begin{tikzpicture}[x=1.1cm, y=1.1cm, declare function={f(\t)=0.3+0.15*\t+0.12*\t*\t;}]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  low/.style={draw=black!50, fill=black!50, fill opacity=0.18, line width=0.4pt},
+  diff/.style={draw=accent1, fill=accent1, fill opacity=0.25, line width=0.6pt},
+  guide/.style={black!50, dotted, line width=0.5pt},
+}
+\draw[axes] (-0.2,0) -- (6.4,0);
+\draw[axes] (0,-0.2) -- (0,3.4);
+\foreach \i in {1,...,5} {
+  \pgfmathsetmacro{\xl}{(\i-1)*0.8}
+  \pgfmathsetmacro{\xr}{\i*0.8}
+  \pgfmathsetmacro{\yl}{f(\xl)}
+  \pgfmathsetmacro{\yr}{f(\xr)}
+  \draw[low] (\xl,0) rectangle (\xr,\yl);
+  \draw[diff] (\xl,\yl) rectangle (\xr,\yr);
+  \draw[guide] (\xr,\yr) -- (4.6,\yr);
+  \draw[diff] (4.6,\yl) rectangle (5.4,\yr);
+}
+\draw[guide] (0,{f(0)}) -- (4.6,{f(0)});
+\draw[graph] plot[domain=0:4, samples=60, variable=\t] (\t, {f(\t)});
+\node[below] at (0,0) {$a$};
+\node[below] at (4,0) {$b$};
+\draw[decorate, decoration={brace, amplitude=4pt}, line width=0.5pt] (5.5,{f(4)}) -- (5.5,{f(0)})
+  node[midway, right=5pt] {$f(b)-f(a)$};
+\draw[decorate, decoration={brace, amplitude=4pt}, line width=0.5pt] (4.6,{f(4)+0.08}) -- (5.4,{f(4)+0.08})
+  node[midway, above=5pt] {$\frac{b-a}{n}$};
+\end{tikzpicture}
+
+\end{document}

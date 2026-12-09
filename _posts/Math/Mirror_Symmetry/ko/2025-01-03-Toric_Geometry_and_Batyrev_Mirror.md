@@ -66,7 +66,7 @@ $$\sigma_1 = \operatorname{Cone}(v_2, v_3), \qquad \sigma_2 = \operatorname{Cone
 이며, 각각 $\mathbb{C}^2$에 해당하는 affine chart를 준다. 이들은 $\mathbb{P}^2$의 표준적인 좌표차트 $U_i = \{[x_0:x_1:x_2] \mid x_i \neq 0\}$와 일치한다.
 :::
 
-$\mathbb{P}^2$의 fan $\Sigma$는 어떤 lattice polytope의 normal fan인가? $N_{\mathbb{R}}$에서 $\Delta^\circ = \operatorname{Conv}\{(1,0), (0,1), (-1,-1)\}$라 하자. 이 polytope의 각 face에 대응하는 inner normal 벡터를 계산하면 다음과 같다.
+$N_{\mathbb{R}}$에서 $\Sigma$의 ray generator들의 convex hull을 $\Delta^\circ = \operatorname{Conv}\{(1,0), (0,1), (-1,-1)\}$라 하자. $\Sigma$의 cone들은 원점에서 $\Delta^\circ$의 proper face들 위로 세운 cone들이며, 아래에서 보듯 $\Sigma$는 $\Delta^\circ$의 dual polytope $\Delta$의 normal fan이다. 먼저 $\Delta^\circ$의 각 face에 대응하는 inner normal 벡터를 계산하면 다음과 같다.
 
 Facet $\Theta_1 = \operatorname{Conv}\{(0,1), (-1,-1)\}$를 생각하자. 이 edge를 포함하는 직선은 $y = 2x + 1$, 즉 $2x - y = -1$이다. 임의의 $(x,y) \in \Delta^\circ$에 대해 $2x - y \ge -1$를 확인할 수 있는데, $(1,0)$에서 $2 > -1$이고 $(0,1), (-1,-1)$에서는 등호가 성립한다. 따라서 $\langle (2,-1), (x,y) \rangle = 2x - y = -1$이 되며, 정수 벡터 $(2,-1) \in M$에 의해 $\Theta_1$가 정의된다.
 
@@ -95,6 +95,8 @@ $\Delta$의 꼭짓점은 이들 직선의 교점들이므로 $(-1,-1), (2,-1), (
 - $u_1 = 2$: $u_2 = -1$ (1점)
 
 따라서 $l(\Delta) = 10$이다. 한편 $\Delta^\circ$의 lattice points는 꼭짓점 $(1,0), (0,1), (-1,-1)$과 원점 $(0,0)$뿐이므로 $l(\Delta^\circ) = 4$이다.
+
+{% diagram Math/Mirror_Symmetry/Toric_Geometry_and_Batyrev_Mirror-1.svg width="32.59em" alt="reflexive polytope Δ°⊆N_R(lattice point 4개)와 그 dual polytope Δ⊆M_R(lattice point 10개). Δ°의 세 facet의 inner normal이 Δ의 세 꼭짓점이다" %}
 
 $\Delta$의 facets는 $u_1 = -1$, $u_2 = -1$, $u_1 + u_2 = 1$이며, 이들의 primitive inner normal 벡터들은 각각 $(1,0), (0,1), (-1,-1)$이다. 따라서 $\Delta$의 normal fan은 ray generator들이 $(1,0), (0,1), (-1,-1)$인 fan으로, 이는 $\mathbb{P}^2$의 standard fan이다. 즉 ambient $X_\Delta \cong \mathbb{P}^2$. 반면 $\Delta^\circ$의 normal fan을 계산하면 ray들이 $(2,-1), (-1,2), (-1,-1)$이 되어 ($\mathbb{P}^2$의 fan과 lattice-isomorphic이 아니며, 인접 두 ray의 determinant가 $\pm 3$이다), $X_{\Delta^\circ}$는 세 점에 $\mathbb{Z}/3$ singular point를 갖는 singular Gorenstein Fano surface가 된다. ([\[토릭 기하학\] §파노 다양체, ⁋예시 6](/ko/math/toric_geometry/reflexive_polytope_fano#ex6){: data-lid="5n4ul" }에서 같은 reflexive pair를 다룬다.)
 

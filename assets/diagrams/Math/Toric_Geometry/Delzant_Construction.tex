@@ -1,0 +1,35 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Delzant 조건 3의 의미: 꼭짓점의 두 모서리 벡터가 Z^2의 basis이면(det=1) 그 평행사변형에 다른 lattice point가 없고, det=2이면 그 안에 lattice point가 하나 더 있어 smooth가 아니다 (Delzant_Construction-1.svg)
+\begin{tikzpicture}[ev/.style={accent1, very thick, ->}]
+	\begin{scope}
+		\fill[black!50, opacity=0.12] (0,0) -- (2.7,0) -- (2.7,2.7) -- (0,2.7) -- cycle;
+		\draw[black!50] (2.7,0) -- (0,0) -- (0,2.7);
+		\foreach \i in {0,...,2} \foreach \j in {0,...,2} \fill[black!50] (\i,\j) circle (1.3pt);
+		\fill[accent1, opacity=0.25] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+		\draw[ev] (0,0) -- (1,0);
+		\draw[ev] (0,0) -- (0,1);
+		\fill (0,0) circle (2pt);
+		\node at (1.35,-0.55) {$\det=1$};
+	\end{scope}
+	\begin{scope}[xshift=4.2cm]
+		\fill[black!50, opacity=0.12] (0,0) -- (2.7,0) -- (2.7,2.7) -- (1.35,2.7) -- cycle;
+		\draw[black!50] (2.7,0) -- (0,0) -- (1.35,2.7);
+		\foreach \i in {0,...,2} \foreach \j in {0,...,2} \fill[black!50] (\i,\j) circle (1.3pt);
+		\fill[accent1, opacity=0.25] (0,0) -- (1,0) -- (2,2) -- (1,2) -- cycle;
+		\draw[ev] (0,0) -- (1,0);
+		\draw[ev] (0,0) -- (1,2);
+		\fill[accent2] (1,1) circle (2.6pt);
+		\fill (0,0) circle (2pt);
+		\node at (1.35,-0.55) {$\det=2$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

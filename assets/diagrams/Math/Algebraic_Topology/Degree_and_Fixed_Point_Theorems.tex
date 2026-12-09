@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG f(x)에서 x를 지나는 ray가 boundary와 만나는 점 r(x) (Degree_and_Fixed_Point_Theorems-1.svg)
+\begin{tikzpicture}
+  \fill[accent1!10] (0, 0) circle (1.7);
+  \draw (0, 0) circle (1.7);
+  % 내부의 점 x
+  \draw[accent1, ->] (-0.6, -0.4) -- (1.2326, 1.1708);
+  \fill[accent1] (1.2326, 1.1708) circle (1.8pt);
+  \fill (-0.6, -0.4) circle (1.6pt) node[left, inner sep=2pt] {$f(x)$};
+  \fill (0.1, 0.2) circle (1.6pt) node[above left, inner sep=1.5pt] {$x$};
+  \node[above right, inner sep=1.5pt] at (1.2326, 1.1708) {$r(x)$};
+  % 경계의 점 x'
+  \draw[accent2, ->] (-0.15, -0.75) -- (-1.302, -1.093);
+  \fill (-0.15, -0.75) circle (1.6pt) node[right, inner sep=2pt] {$f(x')$};
+  \fill[accent2] (-1.302, -1.093) circle (1.8pt);
+  \node[below left, inner sep=1.5pt] at (-1.302, -1.093) {$x' = r(x')$};
+\end{tikzpicture}
+
+\end{document}

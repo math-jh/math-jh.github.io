@@ -1,0 +1,68 @@
+# 정리 3 뒤 문단(편각원리의 이름) 다음. 왼쪽 판: 원 γ: |z| = r 과 f 의 영점 (점) 두 개, 극 (속 빈 점) 하나.
+# f(z) = (z - z_1)(z - z_2)/(z - p), z_1 = 0.45 - 0.25i (|z_1| ≈ 0.51), p = 0.35 + 0.9i (|p| ≈ 0.97), z_2 = -1.05 + 1.05i (|z_2| ≈ 1.48).
+# 오른쪽 판: 상곡선 f∘γ 를 0.45 배로 줄여 그림 (눈금 1 이 w = 1). r 을 키우면 Z - P 가 0, 1, 0, 1 로 바뀌고 회전수가 따라간다.
+# 회전수는 360 칸 편각 증분의 합.
+v: 1
+import: [plot, geom, complex, calculus]
+view:
+  x: [-4.6, 4.6]
+  y: [-2.2, 2.2]
+  aspect: 1
+  axes: none
+params:
+  r: { slider: [0.2, 1.95], step: 0.01, value: 0.75 }
+let:
+  z1: '0.45 - 0.25*i'
+  z2: '-1.05 + 1.05*i'
+  p: '0.35 + 0.9*i'
+  f(q): '(q - z1)*(q - z2)/(q - p)'
+  L(q): 'q - 2.3'
+  R(q): '2.3 + 0.45*q'
+  G(k): 'f(r*cis(2*pi*k/360))'
+  wind: 'sum(k, 0, 359, arg(G(k + 1)/G(k)))/(2*pi)'
+  zp: '(abs(z1) < r) + (abs(z2) < r) - (abs(p) < r)'
+draw:
+  - arrow: [[-4.5, 0], [-0.1, 0]]
+    style: muted
+  - arrow: [[-2.3, -2.15], [-2.3, 2.15]]
+    style: muted
+  - arrow: [[0.1, 0], [4.5, 0]]
+    style: muted
+  - arrow: [[2.3, -2.15], [2.3, 2.15]]
+    style: muted
+  - curve: 'L(r*cis(t))'
+    over: [t, 0, '2*pi']
+    style: accent
+    clip: [[-4.6, -0.05], [-2.2, 2.2]]
+  - polygon: ['L(r*cis(-0.75)) + 0.08*i*cis(-0.75)', 'L(r*cis(-0.75)) - 0.06*i*cis(-0.75) + 0.05*cis(-0.75)', 'L(r*cis(-0.75)) - 0.06*i*cis(-0.75) - 0.05*cis(-0.75)']
+    opacity: 1
+    style: accent
+  - point: 'L(z1)'
+    style: accent2
+    label: 'f(z) = 0'
+  - point: 'L(z2)'
+    style: accent2
+  - point: 'L(p)'
+    style: hole
+    label: 'f(z) = \infty'
+  - curve: 'R(f(r*cis(t)))'
+    over: [t, 0, '2*pi']
+    samples: 800
+    style: accent
+    clip: [[0.05, 4.6], [-2.2, 2.2]]
+  - point: 'R(0)'
+    size: 3
+    style: ink
+  - point: 'R(1)'
+    size: 2.5
+    style: muted
+  - text: '\gamma'
+    at: 'L(r*cis(-0.75))'
+    pos: below right
+  - text: '1'
+    at: 'R(1)'
+    pos: below
+  - text: 'f \circ \gamma'
+    at: [0.2, 2.1]
+    pos: below right
+readout: 'Z - P = \val{zp}, \quad n(f \circ \gamma, 0) = \val{round(wind) + 0}'

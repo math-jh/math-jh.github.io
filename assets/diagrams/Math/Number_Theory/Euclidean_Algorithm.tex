@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 1071×462 직사각형을 정사각형으로 채우기 (Euclidean_Algorithm-1.svg)
+\begin{tikzpicture}[x=0.00625cm, y=0.00625cm]
+  % 큰 정사각형 둘
+  \foreach \a in {0, 462} {
+    \filldraw[fill=accent1!20, draw=black] (\a, 0) rectangle ++(462, 462);
+    \node at (\a + 231, 231) {$462$};
+  }
+  % 147 정사각형 셋
+  \foreach \b in {0, 147, 294} {
+    \filldraw[fill=accent2!25, draw=black] (924, \b) rectangle ++(147, 147);
+    \node at (997.5, \b + 73.5) {$147$};
+  }
+  % 21 정사각형 일곱 (맨 위 띠)
+  \foreach \k in {0, ..., 6} {
+    \filldraw[fill=accent1!40, draw=black, line width=0.35pt] (924 + 21*\k, 441) rectangle ++(21, 21);
+  }
+  % 확대한 띠
+  \draw[black!50, dashed, line width=0.5pt] (924, 462) -- (336, 540);
+  \draw[black!50, dashed, line width=0.5pt] (1071, 462) -- (1071, 540);
+  \foreach \k in {0, ..., 6} {
+    \filldraw[fill=accent1!40, draw=black] (336 + 105*\k, 540) rectangle ++(105, 105);
+    \node at (388.5 + 105*\k, 592.5) {$21$};
+  }
+  % 치수
+  \draw[|-|, line width=0.5pt] (0, -45) -- (1071, -45) node[midway, below] {$1071$};
+  \draw[|-|, line width=0.5pt] (-45, 0) -- (-45, 462) node[midway, left] {$462$};
+\end{tikzpicture}
+
+\end{document}

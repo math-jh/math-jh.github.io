@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Gauss lemma: exp_p는 T_pM의 동심원 S_r과 원점에서 나가는 ray를 측지구면 exp_p(S_r)과 방사 측지선으로 옮기며, v ⊥ w이면 q=exp_p(v)에서 γ̇_v(1)과 (d exp_p)_v(w)도 수직이다 (Exponential_Map-1.svg)
+\begin{tikzpicture}
+	\begin{scope}
+		\foreach \r in {0.6,1.2,1.8} \draw[black!50] (0,0) circle (\r);
+		\foreach \t in {0,45,...,315} \draw[black!50] (0,0) -- (\t:2.0);
+		\draw[accent1, thick, ->] (0,0) -- (0.919,0.771) node[pos=0.55, above left] {$v$};
+		\draw[accent2, thick, ->] (0.919,0.771) -- ($(0.919,0.771)+(-0.386,0.460)$) node[above] {$w$};
+		\draw (1.034,0.867) -- (0.938,0.982) -- (0.823,0.886);
+		\fill (0,0) circle (1.6pt) node[below left] {$0$};
+		\node[black!50] at (1.55,-1.55) {$S_r$};
+		\node at (-1.6,1.75) {$T_pM$};
+	\end{scope}
+	\draw[->] (2.2,0.2) to[bend left=20] node[above] {$\exp_p$} (3.5,0.2);
+	\begin{scope}[xshift=5.0cm]
+		\foreach \r in {0.6,1.2,1.8} \draw[black!50, domain=0:360, samples=90] plot ({\r*cos(\x) + 0.15*\r*\r*cos(2*\x)}, {\r*sin(\x) + 0.15*\r*\r*sin(2*\x)});
+		\foreach \t in {0,45,...,315} \draw[black!50, domain=0:2.0, samples=30] plot ({\x*cos(\t) + 0.15*\x*\x*cos(2*\t)}, {\x*sin(\t) + 0.15*\x*\x*sin(2*\t)});
+		\draw[accent1, thick, domain=0:1.2, samples=30] plot ({\x*cos(40) + 0.15*\x*\x*cos(80)}, {\x*sin(40) + 0.15*\x*\x*sin(80)});
+		\node[accent1, left] at (0.35,0.62) {$\gamma_v$};
+		\draw[accent1, thick, ->] (0.957,0.984) -- ($(0.957,0.984)+(0.447,0.538)$) node[right] {$\dot{\gamma}_v(1)$};
+		\draw[accent2, thick, ->] (0.957,0.984) -- ($(0.957,0.984)+(-0.384,0.320)$) node[above left] {$(d\exp_p)_v(w)$};
+		\draw (1.053,1.099) -- (0.938,1.195) -- (0.842,1.080);
+		\fill (0.957,0.984) circle (1.6pt) node[below right] {$q$};
+		\fill (0,0) circle (1.6pt) node[below left] {$p$};
+		\node[black!50] at (2.0,-1.75) {$\exp_p(S_r)$};
+		\node at (2.1,1.95) {$M$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

@@ -29,6 +29,8 @@ published: false
 
 가령 $a_n = 1/n$은 $0$으로 수렴한다. $\varepsilon>0$이 주어지면 [§실수의 완비성, ⁋정리 6](/ko/math/analysis/completeness_of_reals#thm6){: data-lid="l69i4" }에 의하여 $N>1/\varepsilon$인 자연수 $N$이 있고, $n\ge N$에서 $\lvert 1/n - 0\rvert = 1/n \le 1/N < \varepsilon$이다. 조금 더 일반적으로 $a_n = (3n+1)/(n+2)$는 $3$으로 수렴한다. $\lvert a_n - 3\rvert = 5/(n+2) < 5/n$이므로 $N > 5/\varepsilon$으로 고르면 $n\ge N$에서 $\lvert a_n - 3\rvert < 5/n \le 5/N<\varepsilon$이다. 여기서 $N$을 $5/\varepsilon$ 이상으로 잡은 것은 $\lvert a_n-3\rvert$를 $n$만의 간단한 식 $5/n$으로 위에서 누르고, 그 식이 $\varepsilon$ 아래로 내려가는 지점을 역으로 푼 결과이다. $N$은 최소일 필요가 없고, 존재만 하면 된다.
 
+{% interactive Math/Analysis/Convergence_of_Sequences-1 width="26em" alt="a_n = (3n+1)/(n+2)의 ε 띠와 N(ε)" %}
+
 ### 한정사의 순서와 부정
 
 정의는 한정사의 순서를 포함하여 다음과 같이 적힌다.

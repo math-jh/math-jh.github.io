@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG m=2일 때 스토크스 정리의 증명: supp η를 가로지르는 수평선 위의 적분은 양 끝이 supp η 밖이라 0이고, 수직선 위의 적분은 아래 끝이 ∂H^2에 닿아 경계항 −f_2(r^1,0)만 남는다 (Stokes_Theorem-1.svg)
+\begin{tikzpicture}
+	\fill[black!50, opacity=0.10] (-2.6,0) rectangle (3.0,2.5);
+	\begin{scope}
+		\clip (-2.6,0) rectangle (3.0,2.5);
+		\fill[accent1, opacity=0.22] (0.2,0.15) ellipse (1.55 and 1.25);
+		\draw[accent1] (0.2,0.15) ellipse (1.55 and 1.25);
+	\end{scope}
+	\draw[->] (-2.6,0) -- (3.3,0) node[right] {$r^1$};
+	\draw[->] (-2.2,-0.2) -- (-2.2,2.8) node[above] {$r^2$};
+	\node[accent1] at (1.25,1.15) {$\operatorname{supp}\eta$};
+	\draw[accent2, thick, densely dashed] (-2.0,0.65) -- (2.8,0.65);
+	\fill[accent2] (-2.0,0.65) circle (1.8pt);
+	\fill[accent2] (2.8,0.65) circle (1.8pt);
+	\node[accent2, right] at (2.85,0.65) {$\int\frac{\partial f_1}{\partial r^1}dr^1=0$};
+	\draw[thick, densely dashed] (-0.3,0) -- (-0.3,2.3);
+	\fill (-0.3,0) circle (1.8pt) node[below] {$(r^1,0)$};
+	\fill (-0.3,2.3) circle (1.8pt);
+	\node[right] at (-0.25,2.3) {$\int_0^\infty\frac{\partial f_2}{\partial r^2}dr^2=-f_2(r^1,0)$};
+\end{tikzpicture}
+
+\end{document}

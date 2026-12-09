@@ -275,6 +275,8 @@ $$\operatorname{Crit}(f)=Z(\dd{f})=U\times_{\Omega_U}^hU$$
 $$\mathcal{O}_{\operatorname{Crit}(f)}=\operatorname{Kos}\bigl(k[\x_1,\ldots,\x_n];\partial_1f,\ldots,\partial_nf\bigr)$$
 
 이다. $t_0(\operatorname{Crit}(f))=\Spec k[\x]/(\partial_1f,\ldots,\partial_nf)$은 고전적 critical point scheme, 곧 Jacobian ring의 spectrum이다. 편미분들이 regular sequence를 이루면 (가령 isolated 비축퇴 critical point) Koszul complex가 $\pi_0$에 집중되어 유도 구조가 고전적 구조와 같지만, regular sequence가 아니면 higher homotopy가 살아난다. 예컨대 $n=2$, $f=\x_1^2\x_2$이면 $\partial_1f=2\x_1\x_2$, $\partial_2f=\x_1^2$이 공통 인수 $\x_1$을 가져 regular sequence가 아니므로, Koszul homology $\pi_1\mathcal{O}_{\operatorname{Crit}(f)}\neq0$이 critical point 자리의 비축소성을 유도적으로 검출한다. $\operatorname{Crit}(f)$의 접복합체 $T_{\operatorname{Crit}(f)}$은 Hessian이 대칭이라는 사실 때문에 여접 복합체와 자기쌍대적이며, 이 self-duality가 derived critical locus 위의 $(-1)$-shifted symplectic 구조로 정착된다.
+
+{% interactive Math/Derived_Algebraic_Geometry/Derived_Schemes-1 width="18em" alt="f=x_1^2 x_2를 f_t=x_1^2 x_2+t(x_1^2+x_2^2)로 섭동하면, t가 0이 아닐 때 두 편미분의 영점 곡선이 세 점에서 횡단적으로 만나고, t=0이면 직선 x_1=0을 공통 성분으로 가진다" %}
 :::
 
 ::: 예시 18 (평면 위 두 곡선의 비횡단 교차)
@@ -293,6 +295,8 @@ $$\pi_0=k[\x]/(\x^2)\quad(\text{length }2),\qquad \pi_n=0\quad(n\geq1)$$
 $$\pi_0=k[\x]=\mathcal{O}_V,\qquad \pi_1=k[\x]\cong N_{V/\mathbb{A}^2}\quad(\text{자명 normal bundle}),\qquad \pi_{\geq2}=0$$
 
 을 준다. 이제 $t_0=V$은 차원 $1$이라 virtual dimension $1+1-2=0$을 초과하며, 그 초과 차원 $1$이 $\pi_1=\mathcal{O}_V$으로 정확히 기록된다. Virtual class는 $[V\times_{\mathbb{A}^2}^hV]^{\mathrm{vir}}=e(N_{V/\mathbb{A}^2})\cap[V]$, 곧 normal bundle의 Euler class인데, $\mathbb{A}^2$ 안에서 $V$의 normal bundle이 자명하여 $e(N_{V/\mathbb{A}^2})=0$이므로 $V\cdot V=0$이다. 이는 곡선이 affine 평면 안에서 자기 자신으로부터 자유롭게 이동할 수 있어 self-intersection number가 $0$이라는 고전적 사실의 유도적 실현이며, [예시 5](#ex5){: data-lid="fjorx" }의 점 차원 현상이 곡선 차원에서 반복된 것이다.
+
+{% diagram Math/Derived_Algebraic_Geometry/Derived_Schemes-2.svg width="31.36em" alt="평면 위 두 곡선의 유도 교차: 접하는 V={y=0}와 W={y=x^2}는 π_0의 길이 2 nilpotent 두께로, 자기교차 V×V는 π_1 = N_{V/A^2}의 초과 차원으로 나타난다" %}
 :::
 
 이 세 예시는 유도 올곱이 세 가지 초과 현상을 하나의 언어로 붙듦을 보여준다. [예시 5](#ex5){: data-lid="xfqo2" }의 낮은 차원에서의 음의 virtual dimension, [예시 17](#ex17){: data-lid="88iuh" }의 regular sequence 실패가 낳는 higher homotopy, 그리고 [예시 18](#ex18){: data-lid="o6njd" }의 자기교차의 초과 차원이 그것이다. 고전적 올곱이 $\pi_0$만 보아 이 정보들을 잃던 자리에서, animated ring을 이어붙여 세운 derived scheme과 그 위의 유도 올곱은 virtual 차원과 virtual class를 통해 교차의 참된 기하를 복원한다. 이것이 derived algebraic geometry가 고전 intersection theory에 주는 가장 직접적인 기여이다.

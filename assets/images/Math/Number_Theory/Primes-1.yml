@@ -1,0 +1,53 @@
+# 명제 8 뒤 체 설명 안. 1 부터 50 까지 열 칸씩. p = 2, 3, 5, 7 단계를 고르면
+# 이전 단계까지 지워진 수는 흐리게, 이번 단계에 새로 지워지는 수는 accent2 로 긋는다.
+# 이번 단계에 처음 지워지는 수가 p^2 (테두리). 확정된 소수는 accent 원.
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.55, 9.55]
+  y: [-4.55, 0.95]
+  aspect: 1
+  axes: none
+params:
+  c: { choice: ['$2$', '$3$', '$5$', '$7$'], value: '$2$', label: 'p' }
+let:
+  P: if(c == 0, 2, if(c == 1, 3, if(c == 2, 5, 7)))
+  gx(k): mod(k - 1, 10)
+  gy(k): -floor((k - 1) / 10)
+  R(k, q): (mod(k, q) == 0) * (k > q)
+  old(k): max(R(k, 2) * (c >= 1), max(R(k, 3) * (c >= 2), R(k, 5) * (c >= 3)))
+  nw(k): R(k, P) * (old(k) == 0)
+  pr(k): ((k == 2) + (k == 3) + (k == 5) + (k == 7)) * (k <= P)
+draw:
+  - circle: ['gx(k)', 'gy(k)']
+    r: 0.4
+    for: [k, 2, 7]
+    if: pr(k)
+    style: accent
+  - polygon: [['gx(P^2) - 0.45', 'gy(P^2) - 0.4'], ['gx(P^2) + 0.45', 'gy(P^2) - 0.4'], ['gx(P^2) + 0.45', 'gy(P^2) + 0.4'], ['gx(P^2) - 0.45', 'gy(P^2) + 0.4']]
+    style: accent2
+  - segment: [['gx(k) - 0.32', 'gy(k) - 0.26'], ['gx(k) + 0.32', 'gy(k) + 0.26']]
+    for: [k, 2, 50]
+    if: old(k)
+    style: muted
+  - segment: [['gx(k) - 0.32', 'gy(k) - 0.26'], ['gx(k) + 0.32', 'gy(k) + 0.26']]
+    for: [k, 2, 50]
+    if: nw(k)
+    style: accent2
+  - text: '1'
+    at: [0, 0]
+    style: muted
+  - text: '\val{k}'
+    at: ['gx(k)', 'gy(k)']
+    for: [k, 2, 50]
+    if: old(k)
+    style: muted
+  - text: '\val{k}'
+    at: ['gx(k)', 'gy(k)']
+    for: [k, 2, 50]
+    if: nw(k)
+    style: accent2
+  - text: '\val{k}'
+    at: ['gx(k)', 'gy(k)']
+    for: [k, 2, 50]
+    if: (old(k) + nw(k)) == 0

@@ -153,6 +153,8 @@ Oriented manifold with boundary $M$ ($m\geq 2$)에 대하여, $\partial M$의 *i
 $m=1$인 경우 $\partial M$은 $0$차원 manifold, 즉 점들의 모임이고, 이 때 orientation은 각 점에 부호 $\pm1$을 주는 것으로 정의한다. Induced orientation은 outward vector가 $T_pM$의 orientation에 대해 positively oriented인 점 $p$에 $+1$을, 그렇지 않은 점에 $-1$을 주는 것이다.
 :::
 
+{% diagram Math/Manifolds/Manifolds_with_Boundary-1.svg width="34.89em" alt="induced orientation의 outward-first 규약: ∂H^2에서 (ν, v_1)이 positively oriented가 되는 v_1은 오른쪽, 원판의 경계에서는 반시계 방향이며, [0,1]의 끝점은 1에 +1, 0에 −1을 받는다" %}
+
 ::: 참고 10
 $\partial M$은 $M$이 connected이더라도 connected일 필요가 없다. 가령 $\partial[0,1]=\{0,1\}$은 두 점이다. [§향](/ko/math/manifolds/orientation){: data-lid="bcqq0" }에서는 편의상 connected manifold에 대해 orientation을 정의했지만, 위에서와 같이 positively oriented atlas의 언어로 정의하면 connected 가정 없이도 의미를 가지며, 이는 각 connected component마다 orientation을 골라주는 것과 같다.
 :::

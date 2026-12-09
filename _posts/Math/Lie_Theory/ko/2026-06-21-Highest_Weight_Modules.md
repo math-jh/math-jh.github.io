@@ -212,7 +212,11 @@ $$e_i\cdot\bigl(f_i^{\,n_i+1}\cdot v\bigr)=(n_i+1)\,(n_i-n_i)\,f_i^{\,n_i}\cdot 
 (3) 단사성과 전사성을 정리한다. (1)에서 모든 $0$이 아닌 유한차원 irreducible representation이 어떤 dominant integral $\lambda$에 대한 $L(\lambda)$와 isomorphic임을 보였으므로 대응 $\lambda\mapsto L(\lambda)$는 전사이다. (2)에서 dominant integral $\lambda$마다 $L(\lambda)$가 실제로 유한차원 irreducible representation임을 보였으므로 이 대응은 잘 정의된다. 단사성은 [명제 10](#prop10){: data-lid="kuwqb" }에서 $L(\mu)\cong L(\lambda)$이면 $\mu=\lambda$임을 이미 보였으므로 성립한다. 따라서 대응은 전단사이다.
 :::
 
-증명의 핵심은 각 simple root 방향에서 representation을 $\sl_{2,\alpha_i}$-module로 잘라 $\sl_2$의 표현론을 적용하는 데에 있다. Dominant integral 조건 $\lambda(h_i)\in\mathbb{Z}_{\geq 0}$은 각 방향의 highest weight string이 $\sl_2$에서처럼 음이 아닌 정수 단계에서 닫히도록 강제하며, 이것이 무한차원이던 $M(\lambda)$의 irreducible quotient $L(\lambda)$를 유한차원으로 떨어뜨린다. Weyl group 대칭이 이렇게 잘린 finite weight 집합을 하나로 묶어 representation 전체의 유한차원성을 보장한다. 
+증명의 핵심은 각 simple root 방향에서 representation을 $\sl_{2,\alpha_i}$-module로 잘라 $\sl_2$의 표현론을 적용하는 데에 있다. Dominant integral 조건 $\lambda(h_i)\in\mathbb{Z}_{\geq 0}$은 각 방향의 highest weight string이 $\sl_2$에서처럼 음이 아닌 정수 단계에서 닫히도록 강제하며, 이것이 무한차원이던 $M(\lambda)$의 irreducible quotient $L(\lambda)$를 유한차원으로 떨어뜨린다.
+
+{% diagram Math/Lie_Theory/Highest_Weight_Modules-1.svg width="18.29em" alt="sl_3의 weight 평면에서 M(λ)의 weight가 놓인 cone과 L(λ)의 육각형" %}
+
+Weyl group 대칭이 이렇게 잘린 finite weight 집합을 하나로 묶어 representation 전체의 유한차원성을 보장한다. 
 
 이 정리로 semisimple Lie algebra의 유한차원 표현론은 완결된 그림을 얻는다. [§Weyl 완전가약성 정리, ⁋정리 7](/ko/math/lie_theory/weyl_complete_reducibility#thm7){: data-lid="t0b1a" }에 의해 임의의 유한차원 representation은 irreducible representation들의 direct sum이고, 그 irreducible 인자들은 정리 12에 의해 dominant integral weight들로 색인된다. 따라서 임의의 유한차원 representation은 각 dominant integral weight $\lambda$에 대한 $L(\lambda)$의 multiplicity로 완전히 결정되며, 표현론의 모든 질문은 이 multiplicity를 계산하는 문제로 환원된다. $\sl_2$에서 모든 irreducible representation이 음이 아닌 정수 $n$으로 색인되고 $L(n)=V(n)$이었던 것이 이 일반적 그림의 가장 단순한 경우이다. ([§sl₂의 표현론, ⁋정의 5](/ko/math/lie_theory/representations_of_sl2#def5){: data-lid="qttsi" })
 

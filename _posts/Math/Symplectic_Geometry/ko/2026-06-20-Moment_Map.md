@@ -128,6 +128,8 @@ $S^1$의 Lie algebra $\mathfrak{g}=\mathbb{R}$의 표준 generator $X=1$의 fund
 $$\mu(\theta,h)=h$$
 
 로 두면 $\dd{\mu}^X=\dd{h}=\iota_{X_{S^2}}\omega$가 성립한다. $S^1$이 abelian이므로 coadjoint action은 자명하고 equivariance는 자동이다. 따라서 운동량 사상은 곧 *height function*이며, 그 image $\mu(S^2)=[-1,1]$은 두 fixed point $h=\pm1$ (북극과 남극)의 image $\{-1,1\}$의 convex hull이다.
+
+{% interactive Math/Symplectic_Geometry/Moment_Map-1 width="20em" alt="높이 h를 바꾸면 운동량 사상 μ의 fiber μ^{-1}(h)인 위도원이 구면 위에서 움직이고, h=±1에서는 fixed point인 극 하나로 줄어든다" %}
 :::
 
 다음 예시는 $\mathbb{C}^n$ 위의 표준 torus action으로, toric 기하의 출발점이다.
@@ -152,7 +154,11 @@ $$\mu(\mathbb{C}^n)=\mathbb{R}_{\leq0}^n=\{(a_1,\ldots,a_n)\mid a_j\leq0\}$$
 이며, 이것이 affine toric manifold $\mathbb{C}^n$에 대응하는 운동량 다면체이다.
 :::
 
-위 action을 $\mathbb{CP}^n$으로 내리면 운동량 사상의 image가 유계인 단체가 된다. $S^{2n+1}\subseteq\mathbb{C}^{n+1}$ 위에서 $\sum_j\lvert z_j\rvert^2=1$이라는 제약을 가하고 대각 $S^1$로 나누면 $\mathbb{CP}^n$을 얻는데, 남은 $T^n=T^{n+1}/S^1$ action의 운동량 사상은 상수배 후 $\bigl(\lvert z_1\rvert^2,\ldots,\lvert z_n\rvert^2\bigr)$이 되어 그 image는 단체 $\{a_j\geq0,\ \sum_j a_j\leq1\}$이다. 이 절차가 reduction의 한 사례이며, 그 결과 얻어지는 단체가 $\mathbb{CP}^n$의 Fubini-Study 운동량 다면체이다. 일반적으로 compact toric manifold는 그 운동량 다면체에 의해 완전히 결정되는데, 이것이 [정리 10](#thm10){: data-lid="hn8tz" } 뒤에서 언급할 Delzant 대응이다.
+위 action을 $\mathbb{CP}^n$으로 내리면 운동량 사상의 image가 유계인 단체가 된다. $S^{2n+1}\subseteq\mathbb{C}^{n+1}$ 위에서 $\sum_j\lvert z_j\rvert^2=1$이라는 제약을 가하고 대각 $S^1$로 나누면 $\mathbb{CP}^n$을 얻는데, 남은 $T^n=T^{n+1}/S^1$ action의 운동량 사상은 상수배 후 $\bigl(\lvert z_1\rvert^2,\ldots,\lvert z_n\rvert^2\bigr)$이 되어 그 image는 단체 $\{a_j\geq0,\ \sum_j a_j\leq1\}$이다. 이 절차가 reduction의 한 사례이며, 그 결과 얻어지는 단체가 $\mathbb{CP}^n$의 Fubini-Study 운동량 다면체이다.
+
+{% diagram Math/Symplectic_Geometry/Moment_Map-2.svg width="25.14em" alt="C^2의 moment polytope(음의 사분면)와 CP^2의 moment polytope(삼각형): 꼭짓점의 fiber는 점, 변의 fiber는 S^1, 내부의 fiber는 T^2이다" %}
+
+일반적으로 compact toric manifold는 그 운동량 다면체에 의해 완전히 결정되는데, 이것이 [정리 10](#thm10){: data-lid="hn8tz" } 뒤에서 언급할 Delzant 대응이다.
 
 마지막으로 cotangent bundle 위의 action은 운동량 사상이 고전적 운동량과 일치하는 가장 직접적인 예시이다.
 

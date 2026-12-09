@@ -1,0 +1,21 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG V(n)의 weight vector와 e, f의 작용 (Representations_of_sl2-1.svg)
+\begin{tikzcd}[column sep=2.3em, row sep=1.1em]
+0 & v_n \arrow[l, "f"', color=accent2] \arrow[r, bend left=35, "1", color=accent1]
+  & v_{n-1} \arrow[l, bend left=35, "n", color=accent2] \arrow[r, bend left=35, "2", color=accent1]
+  & \cdots \arrow[l, bend left=35, "n-1", color=accent2] \arrow[r, bend left=35, "n-1", color=accent1]
+  & v_1 \arrow[l, bend left=35, "2", color=accent2] \arrow[r, bend left=35, "n", color=accent1]
+  & v_0 \arrow[l, bend left=35, "1", color=accent2] \arrow[r, "e", color=accent1]
+  & 0 \\
+  & |[black!50]| -n & |[black!50]| -n+2 & & |[black!50]| n-2 & |[black!50]| n &
+\end{tikzcd}
+
+\end{document}

@@ -1,0 +1,38 @@
+# 정의 9 직후. 스스로 교차하는 closed 곡선 γ (화살표가 방향) 와 끄는 점 z_0.
+# 화살촉 (작은 삼각형) 이 방향. γ(t) = -i(-1.05 e^{2it} + 0.5 e^{-3it} + 0.4 e^{-it} - 0.51 e^{3it}), 0 ≤ t ≤ 2π. 영역에 따라 회전수가 2, 1, 0, -1.
+# 회전수는 400 칸 편각 증분의 합 (적분 정의의 이산 근사, 정수로 반올림).
+v: 1
+import: [plot, geom, complex, calculus]
+view:
+  x: [-2.6, 2.6]
+  y: [-1.5, 1.9]
+  aspect: 1
+  axes: none
+params:
+  (a, b): { drag: plane, value: [1.4, 0.1], range: [[-2.5, 2.5], [-1.4, 1.8]], step: 0.01 }
+let:
+  z0: 'a + i*b'
+  g(t): '-i*(-1.05*cis(2*t) + 0.5*cis(-3*t) + 0.4*cis(-t) - 0.51*cis(3*t))'
+  G(k): 'g(2*pi*k/400) - z0'
+  wind: 'sum(k, 0, 399, arg(G(k + 1)/G(k)))/(2*pi)'
+  T(k): '2*pi*k/7 + 0.2'
+  U(t): '(g(t + 0.01) - g(t - 0.01))/abs(g(t + 0.01) - g(t - 0.01))'
+draw:
+  - curve: 'g(t)'
+    over: [t, 0, '2*pi']
+    samples: 600
+    style: accent
+  - polygon: ['g(T(k)) + 0.08*U(T(k))', 'g(T(k)) - 0.06*U(T(k)) + 0.05*i*U(T(k))', 'g(T(k)) - 0.06*U(T(k)) - 0.05*i*U(T(k))']
+    for: [k, 0, 6]
+    opacity: 1
+    style: accent
+  - point: 'z0'
+    style: ink
+  - text: 'z_0'
+    at: 'z0'
+    pos: below right
+  - text: '\gamma'
+    at: 'g(0.35)'
+    pos: above right
+    style: accent
+readout: 'n(\gamma, z_0) = \val{round(wind) + 0}'
