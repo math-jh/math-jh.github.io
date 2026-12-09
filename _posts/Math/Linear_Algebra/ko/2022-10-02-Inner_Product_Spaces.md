@@ -140,7 +140,11 @@ $$\hat{x}_1:=x_1$$
 
 $$\hat{x}_k:=x_k-\sum_{i=1}^{k-1}\frac{\langle \hat{x}_i,x_k\rangle}{\langle \hat{x}_i,\hat{x}_i\rangle}\hat{x}_i$$
 
-으로 정의하면, 이 과정 끝에 얻어지는 집합 $\{\hat{x}_1,\ldots, \hat{x}_n\}$이 orthogonal basis가 된다는 것을 확인할 수 있다. 이렇게 임의의 basis로부터 orthogonal basis를 얻어내는 방법을 *Gram-Schmidt 과정*이라 부른다. 때때로 우리는 이렇게 얻어진 basis의 각 원소들의 크기가 1이기를 바랄 때도 있는데, 이를 위해서는 각 벡터를 자기 자신의 크기로 나누어주면 된다. 이러한 성질을 만족하는 basis를 *orthonormal basis*라 부른다. 만일 $\mathcal{B}=\{x_1, \ldots, x_n\}$이 orthonormal basis라면, 임의의 $v\in V$에 대하여
+으로 정의하면, 이 과정 끝에 얻어지는 집합 $\{\hat{x}_1,\ldots, \hat{x}_n\}$이 orthogonal basis가 된다는 것을 확인할 수 있다. 이렇게 임의의 basis로부터 orthogonal basis를 얻어내는 방법을 *Gram-Schmidt 과정*이라 부른다.
+
+{% diagram Math/Linear_Algebra/Inner_Product_Spaces-1.svg width="15.08em" alt="x_2에서 정사영을 빼서 얻는 x̂_2" %}
+
+때때로 우리는 이렇게 얻어진 basis의 각 원소들의 크기가 1이기를 바랄 때도 있는데, 이를 위해서는 각 벡터를 자기 자신의 크기로 나누어주면 된다. 이러한 성질을 만족하는 basis를 *orthonormal basis*라 부른다. 만일 $\mathcal{B}=\{x_1, \ldots, x_n\}$이 orthonormal basis라면, 임의의 $v\in V$에 대하여
 
 $$v=v_1x_1+\cdots+v_nx_n$$
 
@@ -265,6 +269,8 @@ $$\proj_Uv=\sum_{i=1}^k v_ix_i=\sum_{i=1}^k w_ix_i=w$$
 
 이므로 원하는 결론을 얻는다.
 :::
+
+{% interactive Math/Linear_Algebra/Inner_Product_Spaces-2 width="20em" alt="v와 U 위의 점 사이의 거리" %}
 
 뿐만 아니라, $\proj_Uv$의 정의에 의하여 $v-\proj_Uv$는 $U$에 수직인 벡터가 되는 것이 자명하다. 이 사실은 다음 글에서 유용하게 사용한다.
 

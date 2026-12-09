@@ -49,6 +49,8 @@ For an arbitrary matrix $A\in\Mat_{m\times n}(\mathbb{R})$ and $y\in\mathbb{R}^m
 $$A^tAx=A^ty$$
 :::
 
+{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.01em" alt="y and its orthogonal projection ŷ" %}
+
 The example discussed in the introduction can be solved in the following way.
 
 ::: Example 2
@@ -74,7 +76,7 @@ $$\begin{pmatrix}a\\ b\end{pmatrix}=(A^tA)^{-1}A^ty=\frac{1}{6}\begin{pmatrix}3&
 
 That is, the straight line that best represents the given three points in the least-squares sense is $y=\frac{3}{2}\x+\frac{7}{6}$.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="11.95em" alt="linear least squares fit" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="17.66em" alt="linear least squares fit" %}
 :::
 
 More generally, even if we choose the inner product $\langle-,-\rangle$ to be, for instance, an $L^2$-inner product on a space of functions instead of the dot product, we can repeat a similar example.
@@ -96,7 +98,7 @@ $$\begin{pmatrix}34&10\\ 10&4\end{pmatrix}\begin{pmatrix}a\\ c\end{pmatrix}=\beg
 
 The determinant of this coefficient matrix is $34\cdot 4-10\cdot 10=36$, so it is invertible, and solving gives $a=1$, $c=\frac{1}{2}$. Therefore the parabola that best represents these four points in the least-squares sense is $y=\x^2-\frac{3}{10}\x+\frac{1}{2}$.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="19.74em" alt="quadratic least squares fit" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-3.svg width="19.74em" alt="quadratic least squares fit" %}
 :::
 
 Looking back at the derivation of [Proposition 1](#prop1){: data-lid="afcib" }, for the least-squares solution $x$, the resulting vector $Ax$ was exactly equal to the orthogonal projection of $y$ onto $\im A$, the vector $\proj_{\im A}y$, and this was originally the starting point that led to the equation $A^tAx=A^ty$. That is, the approximation $\hat{y}=Ax$ is the foot of the perpendicular from $y$ to $\im A$, and the error $y-\hat{y}$ is perpendicular to $\im A$. In particular, if $A$ has full column rank so that $A^tA$ is invertible, then since $x=(A^tA)^{-1}A^ty$, the approximation is given by
@@ -127,7 +129,11 @@ This time, conversely, we consider the case where $m< n$ for a matrix $A\in\Mat_
 
 First, suppose an arbitrary $A\in\Mat_{m\times n}(\mathbb{R})$ and $y\in\im(A)$ are given, and assume $A$ is not injective. Then there exist non-zero vectors $u$ satisfying $Au=0$, and therefore if a vector $x$ satisfying $Ax=y$ is given, we can see that the $x+u$ are also solutions. Now let us find among these the solution with the smallest norm and call it the *minimum-norm solution*. That is, the entire set of solutions of $Ax=y$ is of the form $x_0+\ker A$ for a particular solution $x_0$, and we seek the point on this affine subspace that minimizes the norm.
 
-This is exactly the situation treated by the projection theorem in [§Inner Product Spaces, ⁋Theorem 9](/en/math/linear_algebra/inner_product_spaces#thm9){: data-lid="gqqxl" }. The point that minimizes the distance from the origin to the affine subspace $x_0+\ker A$ is unique, and the vector drawn from the origin to this point is perpendicular to $\ker A$. Therefore the minimum-norm solution is the unique solution lying in $(\ker A)^\perp$. On the other hand, by [§Bilinear Forms, ⁋Proposition 10](/en/math/linear_algebra/bilinear_form#prop10){: data-lid="ijhkt" }, $(\ker A)^\perp=\im A^t$ holds. We summarize this as follows.
+This is exactly the situation treated by the projection theorem in [§Inner Product Spaces, ⁋Theorem 9](/en/math/linear_algebra/inner_product_spaces#thm9){: data-lid="gqqxl" }. The point that minimizes the distance from the origin to the affine subspace $x_0+\ker A$ is unique, and the vector drawn from the origin to this point is perpendicular to $\ker A$. Therefore the minimum-norm solution is the unique solution lying in $(\ker A)^\perp$.
+
+{% diagram Math/Linear_Algebra/Least_Squares_Method-4.svg width="19.68em" alt="The solution set x_0+ker A and the minimum-norm solution" %}
+
+On the other hand, by [§Bilinear Forms, ⁋Proposition 10](/en/math/linear_algebra/bilinear_form#prop10){: data-lid="ijhkt" }, $(\ker A)^\perp=\im A^t$ holds. We summarize this as follows.
 
 ::: Proposition 5
 For an arbitrary matrix $A\in\Mat_{m\times n}(\mathbb{R})$ and $y\in\im A$, among the solutions of the equation $Ax=y$, there exists a unique solution that minimizes the norm, and this is the unique solution belonging to $\im A^t$.

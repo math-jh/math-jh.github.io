@@ -1,0 +1,45 @@
+# 정리 9 (projection theorem) 증명 바로 뒤, v - proj_U v ⊥ U 를 말하는 마지막 문단 앞.
+# 직선 U 위의 w 를 끌면 거리 ‖v - w‖ 가 바뀌고, w = proj_U v 에서 가장 작다. v 도 끌 수 있다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.4, 3.2]
+  y: [-1.4, 2.6]
+  aspect: 1
+  axes: none
+let:
+  th: 0.35
+  ux: cos(th)
+  uy: sin(th)
+  wx: t * ux
+  wy: t * uy
+  pr: p * ux + q * uy
+  px: pr * ux
+  py: pr * uy
+  dist: sqrt((p - wx)^2 + (q - wy)^2)
+params:
+  (p, q): { drag: plane, value: [0.6, 1.8] }
+  t: { drag: curve, at: ['t * cos(0.35)', 't * sin(0.35)'], range: [-2.5, 3], step: 0.01, value: -0.6 }
+draw:
+  - line: [[0, 0], [ux, uy]]
+    style: ink
+  - segment: [[p, q], [px, py]]
+    style: muted
+    stroke: dotted
+  - point: [px, py]
+    style: hole
+  - segment: [[p, q], [wx, wy]]
+    style: accent
+  - text: 'v'
+    at: [p, q]
+    pos: above right
+  - text: 'w'
+    at: [wx, wy]
+    pos: above left
+  - text: '\proj_U v'
+    at: [px, py]
+    pos: below right
+  - text: 'U'
+    at: ['2.9 * ux', '2.9 * uy']
+    pos: below
+readout: '\lVert v - w\rVert = \val[3]{dist}'

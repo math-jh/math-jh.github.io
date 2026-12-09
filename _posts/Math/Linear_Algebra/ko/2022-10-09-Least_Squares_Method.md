@@ -51,6 +51,8 @@ $$A^tAx=A^ty$$
 이 성립하는 것과 동치이다.
 :::
 
+{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.01em" alt="y와 그 정사영 ŷ" %}
+
 도입부에서 다룬 예시는 다음과 같은 방식으로 풀 수 있다.
 
 ::: 예시 2
@@ -76,7 +78,7 @@ $$\begin{pmatrix}a\\ b\end{pmatrix}=(A^tA)^{-1}A^ty=\frac{1}{6}\begin{pmatrix}3&
 
 을 얻는다. 즉, 주어진 세 점을 최소제곱의 의미에서 가장 잘 표현하는 직선은 $y=\frac{3}{2}\x+\frac{7}{6}$이다.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="11.95em" alt="linear least squares fit" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="17.66em" alt="linear least squares fit" %}
 :::
 
 더 일반적으로, 내적 $\langle-,-\rangle$을 dot product 대신 함수들의 공간에서의 $L^2$-내적 등으로 택하여도 이와 비슷한 예시를 반복할 수 있다. 
@@ -98,7 +100,7 @@ $$\begin{pmatrix}34&10\\ 10&4\end{pmatrix}\begin{pmatrix}a\\ c\end{pmatrix}=\beg
 
 을 푼다. 이 계수행렬의 행렬식은 $34\cdot 4-10\cdot 10=36$이므로 가역이고, 풀면 $a=1$, $c=\frac{1}{2}$을 얻는다. 따라서 최소제곱의 의미에서 이들 네 점을 가장 잘 표현하는 포물선은 $y=\x^2-\frac{3}{10}\x+\frac{1}{2}$이다.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="19.74em" alt="quadratic least squares fit" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-3.svg width="19.74em" alt="quadratic least squares fit" %}
 :::
 
 [명제 1](#prop1){: data-lid="afcib" }의 유도과정을 돌이켜보면, least-squares solution $x$가 만드는 $Ax$는 $y$를 $\im A$로 정사영한 벡터 $\proj_{\im A}y$와 정확히 같았으며, 이것이 애초에 방정식 $A^tAx=A^ty$을 이끌어낸 출발점이었다. 즉 근사값 $\hat{y}=Ax$는 $y$에서 $\im A$로 내린 수선의 발이고, 오차 $y-\hat{y}$는 $\im A$에 수직이다. 특히 $A$가 full column rank여서 $A^tA$이 가역이라면 $x=(A^tA)^{-1}A^ty$이므로 근사값은 
@@ -129,7 +131,11 @@ $$0\cdot\left(-\frac{1}{6}\right)+1\cdot\frac{1}{3}+2\cdot\left(-\frac{1}{6}\rig
 
 우선 임의의 $A\in\Mat_{m\times n}(\mathbb{R})$과 $y\in\im(A)$가 주어졌다 하고, $A$가 단사가 아니라 하자. 그럼 $Au=0$을 만족하는 영이 아닌 벡터 $u$들이 존재하며, 따라서 $Ax=y$를 만족하는 벡터 $x$가 하나 주어진다면, $x+u$들 또한 해가 된다는 것을 알 수 있다. 이제 이들 중 가장 작은 norm을 갖는 해를 찾아 이를 *최소노름해<sub>minimum-norm solution</sub>*라 부르자. 즉, $Ax=y$의 해 전체는 한 특수해 $x_0$에 대하여 $x_0+\ker A$의 꼴을 이루며, 우리는 이 affine 부분공간 위에서 norm을 최소로 만드는 점을 찾는다.
 
-이는 [§내적공간, ⁋정리 9](/ko/math/linear_algebra/inner_product_spaces#thm9){: data-lid="gqqxl" }의 projection theorem이 다루는 상황과 정확히 같다. 원점에서 affine 부분공간 $x_0+\ker A$까지의 거리를 최소로 만드는 점은 유일하며, 원점에서 이 점으로 그은 벡터는 $\ker A$에 수직이다. 따라서 최소노름해는 $(\ker A)^\perp$에 놓인 유일한 해이다. 한편 [§쌍선형형식, ⁋명제 10](/ko/math/linear_algebra/bilinear_form#prop10){: data-lid="ijhkt" }에 의하여 $(\ker A)^\perp=\im A^t$이 성립한다. 이를 정리하면 다음과 같다.
+이는 [§내적공간, ⁋정리 9](/ko/math/linear_algebra/inner_product_spaces#thm9){: data-lid="gqqxl" }의 projection theorem이 다루는 상황과 정확히 같다. 원점에서 affine 부분공간 $x_0+\ker A$까지의 거리를 최소로 만드는 점은 유일하며, 원점에서 이 점으로 그은 벡터는 $\ker A$에 수직이다. 따라서 최소노름해는 $(\ker A)^\perp$에 놓인 유일한 해이다.
+
+{% diagram Math/Linear_Algebra/Least_Squares_Method-4.svg width="19.68em" alt="해집합 x_0+ker A와 최소노름해" %}
+
+한편 [§쌍선형형식, ⁋명제 10](/ko/math/linear_algebra/bilinear_form#prop10){: data-lid="ijhkt" }에 의하여 $(\ker A)^\perp=\im A^t$이 성립한다. 이를 정리하면 다음과 같다.
 
 ::: 명제 5
 임의의 행렬 $A\in\Mat_{m\times n}(\mathbb{R})$과 $y\in\im A$에 대하여, 방정식 $Ax=y$의 해들 중 norm을 최소로 하는 해는 유일하게 존재하며, 이는 $\im A^t$에 속하는 유일한 해이다.

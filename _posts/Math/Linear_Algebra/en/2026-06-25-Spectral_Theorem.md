@@ -112,7 +112,11 @@ $$AQ=(Av_1\mid\cdots\mid Av_n)=(\lambda_1v_1\mid\cdots\mid\lambda_nv_n)=QD$$
 where $D=\diag(\lambda_1,\ldots,\lambda_n)$. Multiplying both sides on the right by $Q^t=Q^{-1}$, we obtain $A=QDQ^t$. 
 :::
 
-The spectral theorem also shows that eigenspaces corresponding to distinct eigenvalues are automatically orthogonal. 
+Let us read [Corollary 6](#cor6) geometrically. $Q^t$ changes coordinates into the coordinates with respect to the orthonormal basis $\{v_1,\ldots,v_n\}$, $D$ multiplies each coordinate by $\lambda_i$, and $Q$ turns these back into the original coordinates. That is, $A$ can be thought of as stretching by a factor of $\lambda_i$ in each of the mutually orthogonal directions $v_1,\ldots,v_n$, and in this picture the $v_i$ are the eigenvectors of $A$ and the $\lambda_i$ are the corresponding eigenvalues. In particular, if $\lambda_i\neq 0$ for all $i$, applying this transformation to the unit ball also yields an ellipsoid of the same dimension, and the product of the eigenvalues becomes the (signed) change of volume, namely $\det A$. 
+
+{% interactive Math/Linear_Algebra/Spectral_Theorem-1 width="18em" alt="The ellipse to which a symmetric matrix sends the unit circle" %}
+
+In the figure above, the two axes always remain orthogonal however we change $b$, and this is no coincidence. 
 
 ::: Corollary 7
 On an $\mathbb{R}$-inner product space $V$, for a self-adjoint operator $L$, two distinct eigenvalues $\lambda\neq\mu$, and corresponding eigenvectors $v,w$, we have $\langle v,w\rangle=0$. Therefore, $V$ decomposes into an orthogonal direct sum of eigenspaces. 

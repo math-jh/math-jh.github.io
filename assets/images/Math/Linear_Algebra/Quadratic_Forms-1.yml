@@ -1,0 +1,22 @@
+# 정의 4 (signature) 뒤 풀이 문단 다음. Q(x, y) = x^2 + 2bxy + y^2, Gram matrix [[1, b], [b, 1]] 의 고윳값 1 ± b.
+# |b| < 1 이면 Q = 1 이 타원 (signature (2, 0, 0)), |b| = 1 이면 평행한 두 직선 (1, 0, 1),
+# |b| > 1 이면 쌍곡선 (1, 1, 0). 고윳값의 합이 2 라 Q = 1 은 늘 비어 있지 않으므로 Q = 1 만 그린다.
+v: 1
+import: [plot]
+view:
+  x: [-3, 3]
+  y: [-3, 3]
+  aspect: 1
+params:
+  b: { slider: [-2, 2], step: 0.05, value: 0.5 }
+let:
+  F(x, y): x^2 + 2 * b * x * y + y^2
+  np: (1 + b > 0.000001) + (1 - b > 0.000001)
+  nq: (1 + b < -0.000001) + (1 - b < -0.000001)
+draw:
+  - implicit: F(x, y)
+    levels: [1]
+    style: accent
+readout:
+  - 'Q(x, y) = x^2 + 2bxy + y^2'
+  - '(p, q, r) = (\val{np}, \val{nq}, \val{2 - np - nq})'

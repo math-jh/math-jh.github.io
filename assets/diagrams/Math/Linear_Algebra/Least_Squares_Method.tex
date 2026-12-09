@@ -7,19 +7,19 @@
 \usepackage{diagram-style}
 \begin{document}
 
-%%FIG linear least squares fit (Least_Squares_Method-1.svg)
-\begin{tikzpicture}
-  \draw[->] (-0.5,0) -- (3,0) node[right] {$x$};
-  \draw[->] (0,-0.3) -- (0,5) node[above] {$y$};
-  \foreach \x in {1,2} \draw (\x,0.08) -- (\x,-0.08);
-  \foreach \y in {1,2,3,4} \draw (0.08,\y) -- (-0.08,\y);
-  \fill[accent1] (0,1) circle (2pt);
-  \fill[accent1] (1,3) circle (2pt);
-  \fill[accent1] (2,4) circle (2pt);
-  \draw[accent2, thick, domain=-0.3:2.5, samples=2] plot (\x, {1.5*\x + 7/6});
+%%FIG linear least squares fit (Least_Squares_Method-2.svg)
+% 예시 2: 세 점 (0,1), (1,3), (2,4) 와 최소제곱 직선 y = 3/2 x + 7/6, 굵은 세로 선분은 잔차.
+\begin{tikzpicture}[x=1.3cm, y=1cm]
+  \draw[->] (-0.4,0) -- (3,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,5.2) node[above] {$y$};
+  \foreach \x in {1,2} \draw (\x,0.08) -- (\x,-0.08) node[below] {$\x$};
+  \foreach \y in {1,2,3,4} \draw (0.06,\y) -- (-0.06,\y) node[left] {$\y$};
+  \draw[accent2, thick, domain=-0.25:2.55, samples=2] plot (\x, {1.5*\x + 7/6}) node[right] {$y=\frac{3}{2}x+\frac{7}{6}$};
+  \foreach \x/\y in {0/1, 1/3, 2/4} \draw[accent1, line width=1.3pt] (\x,\y) -- (\x,{1.5*\x + 7/6});
+  \foreach \x/\y in {0/1, 1/3, 2/4} \fill[accent1] (\x,\y) circle (2pt);
 \end{tikzpicture}
 
-%%FIG quadratic least squares fit (Least_Squares_Method-2.svg)
+%%FIG quadratic least squares fit (Least_Squares_Method-3.svg)
 \begin{tikzpicture}
   \draw[->] (-3,0) -- (3,0) node[right] {$x$};
   \draw[->] (0,-0.3) -- (0,6) node[above] {$y$};
@@ -30,6 +30,38 @@
   \fill[accent1] (1,1) circle (2pt);
   \fill[accent1] (2,4) circle (2pt);
   \draw[accent2, thick, domain=-2.4:2.4, samples=50, smooth] plot (\x, {\x*\x - 0.3*\x + 0.5});
+\end{tikzpicture}
+
+%%FIG y와 그 정사영 ŷ (Least_Squares_Method-1.svg)
+\begin{tikzpicture}
+	% 평면 im A 를 비스듬히 본 그림. 원점 O, \hat{y} = O + (2.0, 0.55), y 는 \hat{y} 바로 위
+	\coordinate (O) at (0,0);
+	\coordinate (H) at (2.0,0.55);
+	\coordinate (Y) at (2.0,2.3);
+	\fill[black!50, opacity=0.15] (-1.2,-0.7) -- (2.6,-0.7) -- (3.6,1.1) -- (-0.2,1.1) -- cycle;
+	\draw[black!50] (-1.2,-0.7) -- (2.6,-0.7) -- (3.6,1.1) -- (-0.2,1.1) -- cycle;
+	\node[black!50] at (-0.6,-0.45) {$\operatorname{im}A$};
+	\draw[densely dashed, accent1] (H) -- (Y) node[pos=0.5, right] {$y-\hat{y}$};
+	\draw[black!50] (1.807,0.497) -- (1.807,0.697) -- (2.0,0.75);
+	\draw[-{Stealth}] (O) -- (Y) node[above] {$y$};
+	\draw[accent2, thick, -{Stealth}] (O) -- (H) node[below right] {$\hat{y}$};
+	\fill (O) circle (1.2pt) node[below] {$0$};
+\end{tikzpicture}
+
+%%FIG 해집합 x_0+ker A와 최소노름해 (Least_Squares_Method-4.svg)
+\begin{tikzpicture}
+	% ker A 는 기울기 -1/2 인 직선, x_0+ker A 는 이를 (0.6, 1.2) 만큼 옮긴 것. 원점에서 내린 수선의 발 (0.6, 1.2)
+	\coordinate (O) at (0,0);
+	\coordinate (P) at (0.6,1.2);
+	\coordinate (X0) at (2.2,0.4);
+	\draw[black!50, dashed] (-0.5,-1) -- (1.15,2.3) node[above] {$(\ker A)^\perp$};
+	\draw (-1.6,0.8) -- (2.8,-1.4) node[right] {$\ker A$};
+	\draw (-1.4,2.2) -- (3.0,0.0) node[right] {$x_0+\ker A$};
+	\draw[black!50] (0.524,1.048) -- (0.676,0.972) -- (0.752,1.124);
+	\draw[black!50, -{Stealth}] (O) -- (X0) node[below right, black] {$x_0$};
+	\draw[accent1, thick, -{Stealth}] (O) -- (P);
+	\fill[accent1] (P) circle (1.5pt);
+	\fill (O) circle (1.2pt) node[below] {$0$};
 \end{tikzpicture}
 
 \end{document}

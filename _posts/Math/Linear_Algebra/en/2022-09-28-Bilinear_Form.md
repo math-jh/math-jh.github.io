@@ -238,6 +238,8 @@ $$V=\ker L\oplus(\ker L)^\perp,\qquad W=\im L\oplus(\im L)^\perp$$
 
 and in particular, if $\langle-,-\rangle$ is positive-definite, then every subspace is non-degenerate, so this decomposition always holds.
 
+{% diagram Math/Linear_Algebra/Bilinear_Form-2.svg width="25.66em" alt="The four fundamental subspaces and the maps L, L*" %}
+
 ## Orthogonal Basis
 
 Now consider a $\mathbb{K}$-vector space $V$ equipped with a symmetric non-degenerate bilinear form. Then a subset of $V$, $\{v_1,\ldots, v_n\}$, is said to be an *orthogonal set* if whenever $i\neq j$, $\langle v_i,v_j\rangle=0$ holds. If a basis of $V$, $\mathcal{B}$, is also an orthogonal set, we call it an *orthogonal basis*.
