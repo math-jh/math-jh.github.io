@@ -7284,6 +7284,7 @@
 "svy74": {relation: weak, reviewed: true}
 "sw2of": {relation: weak, reviewed: true}
 "sw2pg": {relation: required, reviewed: true}
+"sw3lr": {relation: required, reviewed: true}
 "sw802": {relation: required, reviewed: true}
 "swaxp": {relation: required, reviewed: true}
 "swg2j": {relation: weak, reviewed: true}
