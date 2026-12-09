@@ -71,6 +71,10 @@ $$Av_i=\sigma_iu_i$$
 and for $U\Sigma$, the $i$-th column is also $\sigma_iu_i$, while for $i>r$, we have $Av_i=0$, and since in $\Sigma$ the $i$-th column is $0$, in $U\Sigma$ the $i$-th column is also $0$. Therefore $AV=U\Sigma$, and since $V$ is orthogonal, multiplying both sides on the right by $V^t=V^{-1}$ yields $A=U\Sigma V^t$.
 :::
 
+Reading [§Spectral Theorem, ⁋Corollary 6](/en/math/linear_algebra/spectral_theorem#cor6) geometrically, a symmetric matrix stretches along mutually orthogonal eigenvector directions, each by the corresponding eigenvalue, and so it could be thought of as sending the unit ball to an ellipsoid. The singular value decomposition $A=U\Sigma V^t$ extends this picture to arbitrary matrices, and geometrically it means that an arbitrary linear map $A$ decomposes as a composition of a rotation or reflection with respect to an orthonormal basis, a scaling by $\sigma_i$ along each axis, and another rotation or reflection. The difference is that, unlike the symmetric case, the stretching directions in the domain and in the codomain are different, the directions in the domain being the columns $v_i$ of $V$ and those in the codomain being the columns $u_i$ of $U$. These are called the *right singular vectors* and the *left singular vectors*, respectively, and they are the eigenvectors of $A^tA$ and $AA^t$, respectively.
+
+{% diagram Math/Linear_Algebra/Singular_Value_Decomposition-1.svg width="41.82em" alt="The unit circle passing through V^t, Σ, U in turn" %}
+
 The singular value decomposition re-expresses the rank of a matrix in the language of singular values. 
 
 ::: Corollary 4
@@ -118,8 +122,6 @@ Now, since we saw in [§Least Squares Method, ⁋Definition 7](/en/math/linear_a
 $$\bigl((A^tA)^{-1}A^t\bigr)A=I_n,\qquad A\bigl((A^tA)^{-1}A^t\bigr)=A(A^tA)^{-1}A^t$$
 
 that the matrix $(A^tA)^{-1}A^t$ satisfies all four conditions above. Here, since $A^tA$ is symmetric, $\bigl((A^tA)^{-1}\bigr)^t=(A^tA)^{-1}$, and thus $A(A^tA)^{-1}A^t$ is also symmetric.
-
-Geometrically, the singular value decomposition $A=U\Sigma V^t$ means that an arbitrary linear map $A$ decomposes as a composition of a rotation or reflection with respect to an orthonormal basis, a scaling by $\sigma_i$ along each axis, and another rotation or reflection. The columns $v_i$ of $V$ are called the *right singular vectors*, and the columns $u_i$ of $U$ are called the *left singular vectors*; these are the eigenvectors of $A^tA$ and $AA^t$, respectively.
 
 ---
 

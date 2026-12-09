@@ -118,6 +118,14 @@ $\mathbb{R}$-벡터공간 $V$ 위에 정의된 symmetric bilinear form $\langle-
 
 Signature에서 $p+q$는 Gram matrix의 rank이고, $r$은 $\langle-,-\rangle$이 퇴화하는 정도, 즉 모든 벡터와 직교하는 벡터들이 이루는 부분공간의 차원이다. 특히 $\langle-,-\rangle$이 non-degenerate인 것은 $r=0$인 것과 동치이다. 
 
+기하적으로, $\mathbb{R}^2$ 위의 symmetric bilinear form은 그 이차형식의 등위선 $Q(v)=\pm1$로 그려서 볼 수 있다. Basis를 바꾸는 것은 linear operation이므로, 타원을 늘이거나 돌릴 수는 있어도 쌍곡선으로 바꿀 수는 없으며, 따라서 이러한 관점에서 [정리 3](#thm3)은 이 곡선의 종류가 basis와 무관한 signature로 정해진다는 의미이다. 가령 아래 그림은 Gram matrix가 $\begin{pmatrix}1&b\\b&1\end{pmatrix}$인 $Q(x,y)=x^2+2bxy+y^2$의 경우이다. 이 때
+
+$$Q(x,y)=(x+by)^2+(1-b^2)y^2$$
+
+이므로 signature는 $1-b^2$의 부호로 정해진다. 즉, $\lvert b\rvert<1$이면 signature는 $(2,0,0)$이고 $Q=1$은 타원이고,  $\lvert b\rvert>1$이면 signature는 $(1,1,0)$이고 $Q=1$은 쌍곡선이 된다. 사이에 있는 $\lvert b\rvert=1$인 경우는 $Q=(x+by)^2$이며 signature는 $(1,0,1)$이고, $Q=1$은 평행한 두 직선 $x+by=\pm1$으로 degenerate한다.
+
+{% interactive Math/Linear_Algebra/Quadratic_Forms-1 width="16em" alt="이차형식의 등위선" %}
+
 Sylvester's law는 곧바로 real symmetric matrix의 합동에 의한 완전한 분류를 준다.
 
 ::: 따름정리 5

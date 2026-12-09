@@ -1,0 +1,47 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG V^t, Σ, U를 차례로 거치는 단위원 (Singular_Value_Decomposition-1.svg)
+% A = UΣV^t, V = R(0.5 rad), Σ = diag(1.8, 0.6), U = R(-0.6 rad). 반지름 1 을 0.7cm 로 그린다.
+% v_1 → e_1 → σ_1e_1 → σ_1u_1 은 accent1, v_2 쪽은 accent2 로 따라간다.
+\begin{tikzpicture}[>={Stealth}]
+	\def\r{0.7}
+	\def\a{28.65}   % v_1 의 각 (0.5 rad)
+	\def\b{-34.38}  % u_1 의 각 (-0.6 rad)
+	% x
+	\begin{scope}[shift={(0,0)}]
+		\draw (0,0) circle (\r);
+		\draw[->, accent1, thick] (0,0) -- (\a:\r) node[above right=-2pt] {$v_1$};
+		\draw[->, accent2, thick] (0,0) -- ({\a+90}:\r) node[above left=-2pt] {$v_2$};
+	\end{scope}
+	\draw[->] (1.15,0) -- node[above] {$V^t$} (2.05,0);
+	% V^t x
+	\begin{scope}[shift={(3.2,0)}]
+		\draw (0,0) circle (\r);
+		\draw[->, accent1, thick] (0,0) -- (0:\r) node[below right=-2pt] {$e_1$};
+		\draw[->, accent2, thick] (0,0) -- (90:\r) node[above right=-2pt] {$e_2$};
+	\end{scope}
+	\draw[->] (4.5,0) -- node[above] {$\Sigma$} (5.4,0);
+	% Σ V^t x
+	\begin{scope}[shift={(7.11,0)}]
+		\draw (0,0) ellipse ({1.8*\r} and {0.6*\r});
+		\draw[->, accent1, thick] (0,0) -- ({1.8*\r},0);
+		\node[accent1, anchor=north] at ({0.9*\r},{-0.68*\r}) {$\sigma_1e_1$};
+		\draw[->, accent2, thick] (0,0) -- (0,{0.6*\r}) node[above=1pt] {$\sigma_2e_2$};
+	\end{scope}
+	\draw[->] (8.8,0) -- node[above] {$U$} (9.7,0);
+	% U Σ V^t x
+	\begin{scope}[shift={(10.82,0)}]
+		\draw[rotate=\b] (0,0) ellipse ({1.8*\r} and {0.6*\r});
+		\draw[->, accent1, thick] (0,0) -- (\b:{1.8*\r}) node[below right=-1pt] {$\sigma_1u_1$};
+		\draw[->, accent2, thick] (0,0) -- ({\b+90}:{0.6*\r}) node[above right=4pt] {$\sigma_2u_2$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

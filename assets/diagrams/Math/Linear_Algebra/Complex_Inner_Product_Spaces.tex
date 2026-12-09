@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG x를 y로 보내는 Householder reflection (Complex_Inner_Product_Spaces-1.svg)
+\begin{tikzpicture}
+	% |x| = |y| = 2.2 at angles 30 and -30 degrees; mirror v^perp is the horizontal line
+	\coordinate (O) at (0,0);
+	\coordinate (X) at (30:2.2);
+	\coordinate (Y) at (-30:2.2);
+	\coordinate (M) at ({2.2*cos(30)},0);
+	\draw[black!50] (-0.7,0) -- (3.2,0) node[right, black] {$v^\perp$};
+	\draw[densely dashed, black!50] (X) -- (Y);
+	\draw[black!50] ($(M)+(180:0.16)$) -- ++(90:0.16) -- ++(0:0.16);
+	\draw[accent1, -{Stealth}] (O) -- ($(X)-(Y)$) node[above] {$v=x-y$};
+	\draw[-{Stealth}] (O) -- (X) node[above right] {$x$};
+	\draw[-{Stealth}] (O) -- (Y) node[below right] {$y$};
+	\draw[black!30, -{Stealth}, shorten <=4pt, shorten >=4pt] (X) to[bend left=40] node[pos=0.2, right, black!50] {$H_v$} (Y);
+	\fill (O) circle (1.2pt) node[below left] {$0$};
+\end{tikzpicture}
+
+\end{document}

@@ -239,6 +239,8 @@ $$V=\ker L\oplus(\ker L)^\perp,\qquad W=\im L\oplus(\im L)^\perp$$
 
 로 직교분해되며, 특히 $\langle-,-\rangle$이 positive-definite이면 모든 부분공간이 non-degenerate이라 이 분해가 언제나 성립한다.
 
+{% diagram Math/Linear_Algebra/Bilinear_Form-2.svg width="25.66em" alt="네 개의 기본공간들 사이의 L과 L*" %}
+
 ## 직교기저
 
 이제 symmetric non-degenerate bilinear form이 주어진 $\mathbb{K}$-벡터공간 $V$를 생각하자. 그럼 $V$의 부분집합 $\{v_1,\ldots, v_n\}$이 *orthogonal set*이라는 것은 $i\neq j$일 때마다 $\langle v_i,v_j\rangle=0$이 성립하는 것이다. 만일 $V$의 basis $\mathcal{B}$가 orthogonal set이기도 하다면, 이를 *orthogonal basis*라 부른다.

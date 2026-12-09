@@ -1,0 +1,36 @@
+# 따름정리 6 증명 뒤, 단위구가 반축 λ_i v_i 인 타원체로 간다는 문단 다음 (따름정리 7 앞). 실수 대칭행렬 A = [[2, b], [b, 1]] 의 b 를 바꾼다.
+# 점선은 단위원, 실선은 그 상 A(S^1). 화살표는 λ_1 v_1, λ_2 v_2 로, 타원의 두 반축이며 b 와 무관하게 늘 직교한다.
+# 고윳값 3/2 ± sqrt(1/4 + b^2), 첫 고유벡터의 각은 atan2(2b, 1)/2. |b| > √2 면 λ_2 < 0 이라 화살표가 뒤집힌다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-3.3, 3.3]
+  y: [-3.3, 3.3]
+  aspect: 1
+  axes: none
+params:
+  b: { slider: [-1.5, 1.5], step: 0.01, value: 0.8 }
+let:
+  dd: sqrt(0.25 + b^2)
+  l1: 1.5 + dd
+  l2: 1.5 - dd
+  ph: atan2(2 * b, 1) / 2
+  c1: cos(ph)
+  s1: sin(ph)
+draw:
+  - circle: [0, 0]
+    r: 1
+    style: muted
+    stroke: dotted
+  - curve: ['2 * cos(t) + b * sin(t)', 'b * cos(t) + sin(t)']
+    over: [t, 0, '2 * pi']
+    style: accent
+  - arrow: [[0, 0], ['l1 * c1', 'l1 * s1']]
+    style: accent2
+  - arrow: [[0, 0], ['-l2 * s1', 'l2 * c1']]
+    style: accent2
+  - text: '\lambda_1 v_1'
+    at: ['(l1 + 0.35) * c1', '(l1 + 0.35) * s1']
+  - text: '\lambda_2 v_2'
+    at: ['-(l2 + 0.35 * sign(l2 + 0.0001)) * s1', '(l2 + 0.35 * sign(l2 + 0.0001)) * c1']
+readout: 'A = \begin{pmatrix}2 & \val[2]{b}\\ \val[2]{b} & 1\end{pmatrix}'

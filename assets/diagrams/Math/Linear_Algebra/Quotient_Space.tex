@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 잘 정의되는 coset의 덧셈 (Quotient_Space-1.svg)
+\begin{tikzpicture}[scale=0.95]
+	% cosets c + W, W = span{(1, 0.3)}: points (t, c + 0.3t)
+	\foreach \c/\lab in {1.6/{v+W}, 0.9/{(v+v')+W}, -0.7/{v'+W}} {
+		\draw[black!50] (-2.6, \c-0.78) -- (3.7, \c+1.11) node[right] {$\lab$};
+	}
+	\draw (-2.6, -0.78) -- (3.7, 1.11) node[right] {$W$};
+	\fill (0,0) circle (1.2pt) node[below right] {$0$};
+	% first choice of representatives
+	\draw[densely dashed, black!50] (-1.6, 1.12) -- (-1.8, 0.36) -- (-0.2, -0.76);
+	\draw[-{Stealth}] (0,0) -- (-1.6, 1.12) node[above left] {$v$};
+	\draw[-{Stealth}] (0,0) -- (-0.2, -0.76) node[below right] {$v'$};
+	\fill (-1.8, 0.36) circle (1.5pt) node[above left] {$v+v'$};
+	% second choice of representatives
+	\draw[densely dashed, accent1!70] (0.6, 1.78) -- (2.0, 1.5) -- (1.4, -0.28);
+	\draw[accent1, -{Stealth}] (0,0) -- (0.6, 1.78) node[above left] {$v_1$};
+	\draw[accent1, -{Stealth}] (0,0) -- (1.4, -0.28) node[below right] {$v_1'$};
+	\fill[accent1] (2.0, 1.5) circle (1.5pt) node[below right] {$v_1+v_1'$};
+\end{tikzpicture}
+
+\end{document}
