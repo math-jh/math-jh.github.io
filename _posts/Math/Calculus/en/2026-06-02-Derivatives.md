@@ -29,6 +29,8 @@ $$\lim_{x\rightarrow a} \frac{f(x)-f(a)}{x-a}=\lim_{h\rightarrow 0} \frac{f(a+h)
 exists. In this case, this value is called the *derivative* of $f$ at $a$ and is denoted by $f'(a)$. If $f$ is differentiable at every point in its domain, the function $f'$ defined by $x \mapsto f'(x)$ is called the *derivative function* of $f$.
 :::
 
+{% interactive Math/Calculus/Derivatives-1 width="22em" alt="Secant lines approaching the tangent line" %}
+
 The two expressions in the definition are, of course, the same upon setting $x=a+h$, and by the preceding discussion of the average rate of change, the derivative $f'(a)$ has the geometric meaning of being the slope of the tangent line to the graph at the point $(a, f(a))$. Meanwhile, any line is completely determined by its slope and a point on it; in particular, since it is already given that this tangent line passes through $(a,f(a))$, the tangent line to a function differentiable at $a$ is given by
 
 $$y=f(a)+f'(a)(x-a)$$
@@ -92,7 +94,7 @@ Therefore, $f$ is continuous at $a$.
 
 In other words, differentiability is a stronger condition than continuity. The converse, however, does not hold. A standard example is $f(x)=\lvert x\rvert$, which is continuous at $0$ but not differentiable there.
 
-{% diagram Math/Calculus/Derivatives-1.svg width="11.21em" alt="Graph of the absolute value function" %}
+{% diagram Math/Calculus/Derivatives-2.svg width="11.21em" alt="Graph of the absolute value function" %}
 
 Indeed, since
 
@@ -100,11 +102,11 @@ $$\frac{f(h)-f(0)}{h}=\frac{\lvert h\rvert}{h}=\begin{cases}1&\text{if $h>0$}\\-
 
 for the difference quotient of this function, the limit as $h \rightarrow 0^+$ is $1$ and the limit as $h \rightarrow 0^-$ is $-1$; since these differ, the limit does not exist. In the terminology of [§Continuous Functions, ⁋Definition 6](/en/math/calculus/continuity#def6){: data-lid="yv82t" }, this corresponds to the derivative having a jump discontinuity at the origin. To see a case where the derivative has an essential singularity, consider $f(x)=\sqrt[3]{x}$. At $0$, this function has a *vertical tangent* where the difference quotient diverges as $h^{-2/3} \rightarrow \infty$, so the value of the derivative does not exist in the limit $x\rightarrow 0$.
 
-{% diagram Math/Calculus/Derivatives-2.svg width="12.46em" alt="Vertical tangent of the cube root function" %}
+{% diagram Math/Calculus/Derivatives-3.svg width="12.46em" alt="Vertical tangent of the cube root function" %}
 
 Similarly, $f(x)=x^{2/3}$ forms a *cusp* at $0$, where the left- and right-hand difference quotients diverge to $\mp\infty$.
 
-{% diagram Math/Calculus/Derivatives-3.svg width="13.17em" alt="Cusp of the 2/3-power function" %}
+{% diagram Math/Calculus/Derivatives-4.svg width="13.17em" alt="Cusp of the 2/3-power function" %}
 
 While these are examples that fail to be differentiable at only one or two points, nondifferentiability can be far more severe: there even exist functions that are continuous everywhere on $\mathbb{R}$ yet have no tangent line at any point ([Weierstrass function](https://en.wikipedia.org/wiki/Weierstrass_function)).
 

@@ -57,9 +57,9 @@ Since $f$ is continuous on $[a,b]$, it attains a maximum and a minimum on $[a,b]
 
 The Mean Value Theorem drops the assumption in [Theorem 3](#thm3){: data-lid="z8bzb" } that the function values at the two endpoints of the interval must be equal; intuitively, it can be thought of as obtained by *tilting* the two endpoints, which lay on a flat line, along a straight line.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-1.svg width="34.91em" alt="Rolle's theorem and the Mean Value Theorem" %}
+{% interactive Math/Calculus/Mean_Value_Theorem-1 width="24em" alt="Tangent line parallel to the secant" %}
 
-That is, in the figure on the right, the slope of the line connecting the two endpoints is $(f(b)-f(a))/(b-a)$, and the Mean Value Theorem states that there exists a point in the interior of the interval whose derivative equals this slope. Then, from this intuition, it is also clear how to deduce the Mean Value Theorem from [Theorem 3](#thm3){: data-lid="517sj" }.
+That is, in the figure above, the slope of the line connecting the two endpoints is $(f(b)-f(a))/(b-a)$, and the Mean Value Theorem states that there exists a point in the interior of the interval whose derivative equals this slope. Then, from this intuition, it is also clear how to deduce the Mean Value Theorem from [Theorem 3](#thm3){: data-lid="517sj" }.
 
 ::: Theorem 4 (Mean Value Theorem)
 If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then

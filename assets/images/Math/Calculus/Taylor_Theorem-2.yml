@@ -1,0 +1,17 @@
+# 예시 3 끝. e^x 와 0 에서 전개한 n 차 테일러 다항식 P_n(x) = Σ x^k/k!. 슬라이더로 n 을 바꾼다.
+v: 1
+import: [plot, calculus]
+view:
+  x: [-5, 3]
+  y: [-2, 10]
+  aspect: 0.3
+params:
+  n: { slider: [0, 12], step: 1, value: 2 }
+let:
+  P: sum(k, 0, n, x^k / k!)
+draw:
+  - graph: exp(x)
+    style: accent
+  - graph: P
+    style: accent2
+    label: 'P_{\val{n}}(x)'

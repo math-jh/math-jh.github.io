@@ -15,7 +15,7 @@ translation_source: kimi-cli
 last_polished_at: 2026-09-30T23:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-We defined multivariable functions and examined their derivatives in [§Functions of Several Variables and Partial Derivatives](/en/math/calculus/partial_derivatives){: data-lid="c1cbt" }. Now we turn to integration.
+We defined multivariable functions and examined their derivatives in [§Multivariable Functions and Partial Derivatives](/en/math/calculus/partial_derivatives){: data-lid="c1cbt" }. Now we turn to integration.
 
 ## Multiple Integrals
 
@@ -69,13 +69,13 @@ then
 
 $$\iint_D f \dd{A} = \int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y) \dd{y} \dd{x}$$
 
-and the limits of the inner integral become functions of the outer variable. Hence, to integrate the same region in the opposite order, we must describe the region in terms of $y$ instead. For instance, the triangle with vertices $(0,0), (1,0), (1,1)$ can be written as
+and the limits of the inner integral become functions of the outer variable. Hence, to integrate the same region in the opposite order, we must describe the region in terms of $y$ instead. For instance, the triangle with vertices $(0,0), (0,1), (1,1)$ can be written as
 
-$$0 \leq x \leq 1,\quad 0 \leq y \leq x$$
+$$0 \leq x \leq 1,\quad x \leq y \leq 1$$
 
 but to switch the order, it can also be written as
 
-$$0 \leq y \leq 1,\quad y \leq x \leq 1$$
+$$0 \leq y \leq 1,\quad 0 \leq x \leq y$$
 
 How one chooses the order does not change the answer, but it is common that the inner integral evaluates to an elementary function in one order while failing to do so in the other.
 
@@ -87,6 +87,8 @@ $$\int_0^1 \int_x^1 e^{y^2} \dd{y} \dd{x}$$
 cannot be evaluated from the inside because the antiderivative of $e^{y^2}$ is not an elementary function. However, the region of integration is $\{0 \leq x \leq y \leq 1\}$, so switching the order brings the outer variable into the limits of the region and introduces a new factor $y$, so it evaluates as
 
 $$\int_0^1 \int_0^y e^{y^2} \dd{x} \dd{y} = \int_0^1 y e^{y^2} \dd{y} = \frac{1}{2}(e - 1)$$
+
+{% diagram Math/Calculus/Multiple_Integrals-1.svg width="31.42em" alt="Vertical and horizontal strips of a triangular region" %}
 :::
 
 ## Change of Variables
@@ -103,7 +105,9 @@ Here $J_{\mathbf{T}}$ is the *Jacobi matrix* collecting the partial derivatives 
 $$J_{\mathbf{T}}=\begin{pmatrix} \partial x_1/\partial u_1 & \cdots & \partial x_1/\partial u_n \\ \vdots & \ddots & \vdots \\ \partial x_n/\partial u_1 & \cdots & \partial x_n/\partial u_n\end{pmatrix}$$
 :::
 
-Again, since we have agreed to treat linear algebra as a black box, we defer the proof to analysis. In any case, what matters is the intuition: the Jacobian determinant $\lvert\det J_{\mathbf{T}}\rvert$ is the local scaling factor by which $\mathbf{T}$ expands volume. That is, a small box in $\mathbf{u}$-space is carried by $\mathbf{T}$ to a small parallelepiped in $\mathbf{x}$-space whose volume is the original box's volume multiplied by $\lvert\det J_{\mathbf{T}}\rvert$, so the volume element transforms as $\dd{V} = \lvert\det J_{\mathbf{T}}(\mathbf{u})\rvert \dd{V'}$. For $n=2$ the parallelepiped becomes a parallelogram, and the area formed by the two edges $\mathbf{T}_u \Delta u$ and $\mathbf{T}_v \Delta v$ (where $\mathbf{T}_u, \mathbf{T}_v$ are the partial derivative vectors of $\mathbf{T}$) is exactly $\lvert\det J_{\mathbf{T}}\rvert \Delta u \Delta v$. Substituting this into the Riemann sum and taking the limit yields [Theorem 4](#thm4){: data-lid="mx10j" }; the reason for taking the absolute value is that volume is always positive.
+Again, since we have agreed to treat linear algebra as a black box, we defer the proof to analysis. In any case, what matters is the intuition: the absolute value of the Jacobian determinant $\lvert\det J_{\mathbf{T}}\rvert$ is the local scaling factor by which $\mathbf{T}$ expands volume. That is, a small box in $\mathbf{u}$-space is carried by $\mathbf{T}$ to a small parallelepiped in $\mathbf{x}$-space whose volume is the original box's volume multiplied by $\lvert\det J_{\mathbf{T}}\rvert$, so the volume element transforms as $\dd{V} = \lvert\det J_{\mathbf{T}}(\mathbf{u})\rvert \dd{V'}$. For $n=2$ the parallelepiped becomes a parallelogram, and the area formed by the two edges $\mathbf{T}_u \Delta u$ and $\mathbf{T}_v \Delta v$ (where $\mathbf{T}_u, \mathbf{T}_v$ are the partial derivative vectors of $\mathbf{T}$) is exactly $\lvert\det J_{\mathbf{T}}\rvert \Delta u \Delta v$. Substituting this into the Riemann sum and taking the limit yields [Theorem 4](#thm4){: data-lid="mx10j" }; the reason for taking the absolute value is that volume is always positive.
+
+{% diagram Math/Calculus/Multiple_Integrals-2.svg width="31.34em" alt="A small rectangle and the parallelogram approximating its image" %}
 
 The most common use of change of variables is to change coordinate systems, and since we have only introduced determinants of $2\times 2$ and $3\times 3$ matrices, these are all of our examples.
 
@@ -122,7 +126,7 @@ and this computation can be completed because an antiderivative of $e^{-r^2} r$ 
 Using the example above, we can find the value of the Gaussian integral, which could not be solved with a single variable.
 
 ::: Example 6 (Gaussian integral)
-Let us find the value of the integral $I = \int_{-\infty}^{\infty} e^{-x^2} \dd{x}$. For $x \geq 1$, we have $e^{-x^2} \leq e^{-x}$, and since $\int_1^\infty e^{-x} \dd{x}$ converges, by [§Improper Integrals, ⁋Proposition 3](/en/math/calculus/improper_integrals#prop3){: data-lid="ne3gh" } the integral $\int_0^\infty e^{-x^2} \dd{x}$ converges; since $e^{-x^2}$ takes the same value at $x$ and $-x$, $\int_{-\infty}^0 e^{-x^2} \dd{x}$ also converges. Hence this improper integral converges. Now, on the square $Q_t = [-t,t]\times[-t,t]$ the integrand separates variables, so by [Theorem 2](#thm2){: data-lid="oqhw3" }
+Let us find the value of the integral $I = \int_{-\infty}^{\infty} e^{-x^2} \dd{x}$. First, by [§Improper Integrals, ⁋Example 6](/en/math/calculus/improper_integrals#ex6), both $\int_0^\infty e^{-x^2} \dd{x}$ and $\int_{-\infty}^0 e^{-x^2} \dd{x}$ converge, so this improper integral converges. Now, on the square $Q_t = [-t,t]\times[-t,t]$ the integrand separates variables, so by [Theorem 2](#thm2){: data-lid="oqhw3" }
 
 $$\left(\int_{-t}^{t} e^{-x^2} \dd{x}\right)^2 = \left(\int_{-t}^{t} e^{-x^2} \dd{x}\right)\left(\int_{-t}^{t} e^{-y^2} \dd{y}\right) = \iint_{Q_t} e^{-(x^2+y^2)} \dd{A}$$
 
@@ -150,6 +154,8 @@ $$\det J = \det\begin{pmatrix}\cos\theta & -r\sin\theta & 0 \\ \sin\theta & r\co
 
 so $\dd{V} = r \dd{r} \dd{\theta} \dd{z}$.
 
+{% interactive Math/Calculus/Multiple_Integrals-3 width="22em" alt="Cylindrical coordinates" %}
+
 For *spherical coordinates* $(\rho, \phi, \theta)$, a point is represented by the distance $\rho$ from the origin, the angle with the positive $z$-axis $\phi$, and the azimuthal angle $\theta$:
 
 $$x = \rho\sin\phi\cos\theta, \quad y = \rho\sin\phi\sin\theta, \quad z = \rho\cos\phi$$
@@ -161,6 +167,8 @@ $$\det J = \det\begin{pmatrix} \sin\phi\cos\theta & \rho\cos\phi\cos\theta & -\r
 so $\dd{V} = \rho^2\sin\phi \dd{\rho} \dd{\phi} \dd{\theta}$. For example, the volume of a ball of radius $R$ can be derived in spherical coordinates because the three variables separate:
 
 $$\iiint_{B_R} \dd{V} = \left(\int_0^{2\pi} \dd{\theta}\right)\left(\int_0^\pi \sin\phi \dd{\phi}\right)\left(\int_0^R \rho^2 \dd{\rho}\right) = 2\pi\cdot 2\cdot \frac{R^3}{3} = \frac{4\pi R^3}{3}$$
+
+{% interactive Math/Calculus/Multiple_Integrals-4 width="22em" alt="Spherical coordinates" %}
 :::
 
 ---

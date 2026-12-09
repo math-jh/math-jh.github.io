@@ -1,0 +1,47 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 띠의 넓이를 두 직사각형으로 끼우기 (Fundamental_Theorem_of_Calculus-1.svg)
+\begin{tikzpicture}[x=1.25cm, y=1.25cm]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  guide/.style={black!50, dashed, line width=0.4pt},
+  curve/.style={accent1, line width=0.9pt},
+  strip/.style={fill=accent1!20, draw=none},
+  rect/.style={accent2, line width=0.7pt},
+}
+% f(t) = 0.6 + 2.2 sin(0.6 (t - 0.8)); on [x, x+h] = [2.4, 4.0]
+% the minimum m_h = f(2.4) = 2.402 is at the left end, the maximum M_h = 2.8 at t = 3.418
+\def\fx{0.6+2.2*sin(0.6*(\x-0.8) r)}
+\def\mh{2.402}
+\def\Mh{2.8}
+% strip under the curve
+\fill[strip] (2.4,0) -- plot[domain=2.4:4.0, samples=60, smooth] (\x,{\fx}) -- (4.0,0) -- cycle;
+% the two rectangles: height M_h (outline) and height m_h (top edge)
+\draw[rect] (2.4,0) rectangle (4.0,\Mh);
+\draw[rect] (2.4,\mh) -- (4.0,\mh);
+% guides to the y-axis
+\draw[guide] (0,\Mh) -- (2.4,\Mh);
+\draw[guide] (0,\mh) -- (2.4,\mh);
+\node[left] at (0,\Mh+0.06) {$M_h$};
+\node[left] at (0,\mh-0.06) {$m_h$};
+% axes
+\draw[axes] (-0.2,0) -- (5.9,0) node[right, black] {$t$};
+\draw[axes] (0,-0.2) -- (0,3.6) node[above, black] {$y$};
+% curve
+\draw[curve] plot[domain=0.7:5.45, samples=120, smooth] (\x,{\fx})
+  node[right, black] {$y=f(t)$};
+% ticks
+\draw[black!50] (2.4,0.06) -- (2.4,-0.06);
+\draw[black!50] (4.0,0.06) -- (4.0,-0.06);
+\node[below] at (2.4,0) {$x$};
+\node[below] at (4.0,0) {$x+h$};
+\end{tikzpicture}
+
+\end{document}

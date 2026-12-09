@@ -27,6 +27,8 @@ $$\lim_{x\rightarrow a} \frac{f(x)-f(a)}{x-a}=\lim_{h\rightarrow 0} \frac{f(a+h)
 이 존재하는 것이다. 이러한 상황에서 그 값을 $f$의 $a$에서의 *미분계수<sub>derivative</sub>*라 부르고 $f'(a)$로 표기한다. $f$가 정의역의 모든 점에서 미분가능하면, $x \mapsto f'(x)$로 정의되는 함수 $f'$를 $f$의 *도함수<sub>derivative function</sub>*라 한다.
 :::
 
+{% interactive Math/Calculus/Derivatives-1 width="22em" alt="할선이 접선으로 다가가는 모습" %}
+
 정의의 두 표현은, 당연히, $x=a+h$로 두면 같은 것이며, 위의 평균변화율에 대한 논의에 의해 미분계수 $f'(a)$는 점 $(a, f(a))$에서 그래프에 그은 접선의 기울기라는 기하학적 의미를 갖는다. 한편 임의의 직선은 기울기와 그 위의 한 점에 의해 완벽하게 결정되며, 특히 이 접선은 $(a,f(a))$를 지난다는 것이 이미 주어진 것이므로 점 $a$에서 미분가능한 함수의 접선은
 
 $$y=f(a)+f'(a)(x-a)$$
@@ -90,7 +92,7 @@ $$\lim_{x\rightarrow a}\bigl(f(x)-f(a)\bigr)=f'(a)\cdot 0=0$$
 
 즉, 미분가능성이 연속성보다 강한 조건이다. 그러나 그 역은 성립하지 않는다. 대표적인 예가 $f(x)=\lvert x\rvert$로, 이 함수는 $0$에서 연속이지만 미분가능하지 않다. 
 
-{% diagram Math/Calculus/Derivatives-1.svg width="11.21em" alt="절댓값함수의 그래프" %}
+{% diagram Math/Calculus/Derivatives-2.svg width="11.21em" alt="절댓값함수의 그래프" %}
 
 실제로 
 
@@ -98,11 +100,11 @@ $$\frac{f(h)-f(0)}{h}=\frac{\lvert h\rvert}{h}=\begin{cases}1&\text{if $h>0$}\\-
 
 이므로, 이 함수의 평균변화율의 극한은 $h \rightarrow 0^+$일 때 $1$, $h \rightarrow 0^-$일 때 $-1$로 서로 달라 극한이 존재하지 않는다. 이 경우는 [§연속함수, ⁋정의 6](/ko/math/calculus/continuity#def6){: data-lid="yv82t" }의 용어를 빌리자면 도함수가 원점에서 jump discontinuity를 갖는 경우에 해당한다. 도함수가 essential singularity를 갖는 경우를 보기 위해서는 $f(x)=\sqrt[3]{x}$를 보면 된다. 이 함수는 $0$에서 평균변화율이 $h^{-2/3} \rightarrow \infty$로 발산하는 *수직접선<sub>vertical tangent</sub>*을 가지므로, 도함수의 값이 $x\rightarrow 0$인 극한에서 존재하지 않는다.
 
-{% diagram Math/Calculus/Derivatives-2.svg width="12.46em" alt="세제곱근함수의 수직접선" %}
+{% diagram Math/Calculus/Derivatives-3.svg width="12.46em" alt="세제곱근함수의 수직접선" %}
 
 비슷하게 $f(x)=x^{2/3}$는 $0$에서 좌우 평균변화율이 $\mp\infty$로 갈라지는 *첨점<sub>cusp</sub>*을 이룬다.
 
-{% diagram Math/Calculus/Derivatives-3.svg width="13.17em" alt="2/3제곱함수의 첨점" %}
+{% diagram Math/Calculus/Derivatives-4.svg width="13.17em" alt="2/3제곱함수의 첨점" %}
 
 이들은 한두 점에서만 미분불가능한 예이지만, 미분불가능성은 훨씬 더 심할 수도 있어서 $\mathbb{R}$ 전체에서 연속이면서 어느 점에서도 접선을 갖지 않는 함수마저 존재한다. ([바이어슈트라스 함수](https://ko.wikipedia.org/wiki/바이어슈트라스_함수))
 

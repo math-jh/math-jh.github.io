@@ -48,7 +48,7 @@ Then:
 
 ## Properties of Limits
 
-For a sequence $(a_n)$, if the condition that for all $n$ we have $\lvert a_n\rvert \leq M$ holds for some positive number $M$, we say that $(a_n)$ is *bounded*. Since a convergent sequence always clusters near the point to which it converges except for finitely many initial terms, it is bounded.
+For a sequence $(a_n)$, if there exists a real number $M$ such that $a_n \leq M$ for all $n$, we say that $(a_n)$ is *bounded above*, and if there exists a real number $m$ such that $m \leq a_n$ for all $n$, we say that it is *bounded below*. If $(a_n)$ is both bounded above and bounded below, we say that $(a_n)$ is *bounded*. Equivalently, $(a_n)$ is bounded if and only if there exists a positive number $M$ such that $\lvert a_n\rvert \leq M$ for all $n$. Since a convergent sequence always clusters near the point to which it converges except for finitely many initial terms, it is bounded.
 
 ::: Proposition 3
 Every convergent sequence is bounded.

@@ -1,0 +1,42 @@
+# 예시 3 의 g(x) = x^2, a = 2, L = 4. 슬라이더로 epsilon 을 바꾸면 y 축 위의 구간 (4 - eps, 4 + eps) 와,
+# 글의 규칙 delta = min(1, eps/5) 로 잡은 x 축 위의 구간 (2 - delta, 2 + delta) 가 함께 줄어든다.
+# x 축 구간 위의 그래프(진한 부분)는 언제나 y 축 구간의 높이 안에 있다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.45, 3.6]
+  y: [-0.9, 10.5]
+  aspect: 0.3
+params:
+  epsilon: { slider: [0.1, 6], step: 0.01, value: 3 }
+let:
+  g: x^2
+  delta: min(1, epsilon / 5)
+draw:
+  - graph: g
+    style: muted
+  - segment: [[0, 4 - epsilon], [0, 4 + epsilon]]
+    width: 5
+    style: accent2
+    label: '\lvert y - 4\rvert < \epsilon'
+  - segment: [[2 - delta, 0], [2 + delta, 0]]
+    width: 5
+    style: accent
+    label: '\lvert x - 2\rvert < \delta = \val[3]{delta}'
+  - curve: [t, t^2]
+    over: [t, 2 - delta, 2 + delta]
+    style: accent
+  - segment: [[2, 0], [2, 4]]
+    style: muted
+    stroke: dotted
+  - segment: [[0, 4], [2, 4]]
+    style: muted
+    stroke: dotted
+  - point: [2, 4]
+    style: accent
+  - text: '2'
+    at: [2, 0]
+    pos: below
+  - text: '4'
+    at: [-0.05, 4]
+    pos: left

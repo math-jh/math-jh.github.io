@@ -55,6 +55,8 @@ $$\lvert g(x)-4\rvert=\lvert x^2-4\rvert=\lvert x-2\rvert \lvert x+2\rvert$$
 $$0<\lvert x-2\rvert<\delta \implies \lvert x^2-4\rvert<5\delta\leq\epsilon$$
 
 이 성립한다.
+
+{% interactive Math/Calculus/functions_and_limits-1 width="24em" alt="x^2의 극한에서 epsilon과 delta" %}
 :::
 
 위와 같이, 본질적으로 우리가 $\delta$를 $\epsilon$에 의해 결정되는 것으로 둘 수 있다는 것이 이 정의의 핵심으로, 위에서의 직관을 이어가자면 어떠한 $\epsilon>0$을 가져오더라도 이 조건을 만족할 수 있는 $\delta>0$를 찾는 <em-ko>규칙</em-ko>이 바로 우리가 함수의 극한을 증명할 때 하는 일이다. 
@@ -205,7 +207,7 @@ $$\frac{1}{2}\sin x\leq\frac{1}{2}x\leq\frac{1}{2}\tan x$$
 
 를 얻는다. 즉 $\sin x\leq x\leq\tan x$이다.
 
-{% diagram Math/Calculus/functions_and_limits-1.svg width="33.66em" alt="삼각형-부채꼴-직각삼각형 넓이 비교" %}
+{% diagram Math/Calculus/functions_and_limits-2.svg width="33.66em" alt="삼각형-부채꼴-직각삼각형 넓이 비교" %}
 
 이제 위 부등식의 양변을 $\sin x>0$으로 나누고 역수를 취하면
 
@@ -232,6 +234,8 @@ $\lim_{x\rightarrow 0} x\sin(1/x) = 0$이다. 이는 $\bigl\lvert x\sin(1/x)\big
 $$-\lvert x\rvert \leq x\sin\frac{1}{x} \leq \lvert x\rvert$$
 
 이고, 양 끝이 $0$으로 가기 때문이다. 반면 $\sin(1/x)$ 자체는 $x \rightarrow 0$에서 극한을 갖지 않는데, $x$가 $0$에 다가가는 동안 $-1$과 $1$ 사이를 무한히 진동하기 때문이다. 인자 $x$가 이 진동을 $0$으로 눌러 주는 것이 조임정리가 작동하는 방식이다.
+
+{% diagram Math/Calculus/functions_and_limits-3.svg width="25.67em" alt="x sin(1/x)를 조이는 두 직선" %}
 :::
 
 ## 한쪽 극한과 무한대에서의 극한

@@ -199,6 +199,8 @@ However, for $x\neq 0$, by [Proposition 3](#prop3){: data-lid="y57o8" } and [The
 $$f'(x)=2x\sin\frac{1}{x}-\cos\frac{1}{x}$$
 
 and hence, in the limit $x\rightarrow 0$, $f'(x)$ has no limit because of the second term on the right-hand side, so it is discontinuous at $0$. Thus $f$ is differentiable everywhere, yet its derivative is discontinuous at $0$, so it is not $C^1$. ([§Differentiation and Derivatives, ⁋Definition 6](/en/math/calculus/derivatives#def6){: data-lid="gd3pp" })
+
+{% diagram Math/Calculus/Differentiation_Rules-2.svg width="36.08em" alt="x^2 sin(1/x) and its derivative" %}
 :::
 
 In other words, being differentiable at every point does not guarantee the continuity of the derivative, and therefore the derivative $f'(a)$ at a point $a$ and the limit of the derivative $f'(x)$ as $x\rightarrow a$ may differ.

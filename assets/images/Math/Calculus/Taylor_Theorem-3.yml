@@ -1,0 +1,19 @@
+# 예시 4 끝. sin x 또는 cos x (고르기) 와 0 에서 전개한 n 차 테일러 다항식.
+# f(x) = sin(x + rπ/2) 로 두면 r = 0 이 sin, r = 1 이 cos 이고 f^(k)(0) = sin((r + k)π/2) 이다.
+v: 1
+import: [plot, calculus]
+view:
+  x: [-9, 9]
+  y: [-2.5, 2.5]
+params:
+  n: { slider: [0, 21], step: 1, value: 5 }
+  r: { choice: ['$\sin x$', '$\cos x$'], value: '$\sin x$' }
+let:
+  f: sin(x + r * pi / 2)
+  P: sum(k, 0, n, round(sin((r + k) * pi / 2)) / k! * x^k)
+draw:
+  - graph: f
+    style: accent
+  - graph: P
+    style: accent2
+    label: 'P_{\val{n}}(x)'

@@ -37,7 +37,7 @@ $$P_n(x)=\sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\frac{f''(a
 
 도입부에서 주장한 것과 같이, 테일러 전개는 주어진 함수를 $n$차다항식으로 근사하는 방식이다. 
 
-{% diagram Math/Calculus/Taylor_Theorem-1.svg width="23.68em" alt="sin 함수와 그 테일러 다항식 근사" %}
+{% interactive Math/Calculus/Taylor_Theorem-1 width="23.68em" alt="sin 함수와 그 테일러 다항식 근사" %}
 
 위의 그래프는 $\sin$함수의 처음 몇 개의 테일러 전개를 그린 것으로, 이를 보면 실제로 이 근사가 점점 $\sin$ 함수에 가까워지는 것을 확인할 수 있다. 그러나 이것이 실제로 오차를 줄여나간다는 것을 수학적으로 증명하기 위해서는 다음 정리가 필요하다. 
 
@@ -98,6 +98,8 @@ $$\lvert R_n(x)\rvert \leq \frac{e^{\lvert x\rvert}\lvert x\rvert^{n+1}}{(n+1)!}
 $$e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!}$$
 
 이 성립한다. 특히 $x=1$이면 $e=\sum_{k=0}^\infty 1/k!$이다.
+
+{% interactive Math/Calculus/Taylor_Theorem-2 width="24em" alt="e^x와 그 테일러 다항식" %}
 :::
 
 비슷하게, 우리가 알고 있는 삼각함수에서도 다음이 성립한다. 
@@ -108,6 +110,8 @@ $\sin x$는 도함수가 $\cos x, -\sin x, -\cos x, \sin x$로 주기적이므�
 $$\sin x=\sum_{k=0}^\infty \frac{(-1)^k x^{2k+1}}{(2k+1)!}, \qquad \cos x=\sum_{k=0}^\infty \frac{(-1)^k x^{2k}}{(2k)!}$$
 
 이다.
+
+{% interactive Math/Calculus/Taylor_Theorem-3 width="24em" alt="sin x, cos x와 그 테일러 다항식" %}
 :::
 
 다음은 수렴반경이 무한대가 아닌 예시이다.
@@ -135,7 +139,11 @@ $$\lvert R_n(1)\rvert=\frac{\lvert f^{(n+1)}(c)\rvert}{(n+1)!}=\frac{1}{(n+1)(1+
 
 $$\ln(1+x)=\sum_{k=1}^\infty \frac{(-1)^{k-1}}{k} x^k \qquad (-1<x \leq 1)$$
 
-이다. 한편 위의 식 $1/(1+x)=\sum_{k=0}^\infty (-1)^k x^k$는 더 일반적으로, 실수 $\alpha$에 대해 정의된 다음의 일반화된 이항급수
+이다.
+
+{% interactive Math/Calculus/Taylor_Theorem-4 width="24em" alt="ln(1+x)와 그 테일러 다항식" %}
+
+한편 위의 식 $1/(1+x)=\sum_{k=0}^\infty (-1)^k x^k$는 더 일반적으로, 실수 $\alpha$에 대해 정의된 다음의 일반화된 이항급수
 
 $$(1+x)^\alpha=\sum_{k=0}^\infty \binom{\alpha}{k} x^k, \qquad \binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!} \qquad (\lvert x\rvert<1)$$
 

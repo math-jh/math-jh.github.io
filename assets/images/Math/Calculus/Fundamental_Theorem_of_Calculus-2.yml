@@ -1,0 +1,73 @@
+# 정리 1 (미적분의 기본정리) 증명 뒤, "넓이가 쌓이는 속도가 곧 높이" 문단 다음.
+# 두 판을 나란히: 왼쪽은 y = f(t) 와 [a, x] 위의 (부호 있는) 넓이, 오른쪽은 y = F(t) = ∫_a^t f 와
+# (x, F(x)) 에서 기울기 f(x) 인 접선. 위끝 x 를 왼쪽 판의 x 축 위에서 끌면 두 판이 함께 움직인다.
+# 오른쪽 판은 x 방향으로 7.9 옮겨 그린다 (R). 비율 1 이라 접선의 기울기가 왼쪽 판의 높이와 눈으로도 같다.
+# 범례: 두 그래프의 선과, 칠한 넓이가 곧 F(x) 임을 보이는 면 견본. 손잡이·점은 그림이 넓어 커 보이므로 줄였다.
+# x 는 식의 자유변수라 매개변수 이름은 u 로 두고, 그림 속 글자로 x 라 적는다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-0.3, 14.6]
+  y: [-1.15, 3.45]
+  aspect: 1
+  axes: none
+params:
+  u: { drag: x-axis, range: [0.6, 6.4], step: 0.01, value: 2.3, size: 4.4 }
+let:
+  f: 1.2 * sin(x) + 0.3
+  G: -1.2 * cos(x) + 0.3 * x
+  F: G(x) - G(0.6)
+  w: 0.7 / sqrt(1 + f(u)^2)
+  R(q): q + 7.9
+draw:
+  # 축
+  - arrow: [[-0.2, 0], [6.7, 0]]
+    style: muted
+  - arrow: [[0, -1.1], [0, 1.95]]
+    style: muted
+  - arrow: [[7.7, 0], [14.55, 0]]
+    style: muted
+  - arrow: [[7.9, -1.1], [7.9, 3.4]]
+    style: muted
+  # 왼쪽 판: f 와 쌓이는 넓이
+  - fill: [0, 'max(f(x), 0)']
+    from: 0.6
+    to: u
+    style: accent
+    label: 'F(x) = \int_a^x f(t)\dd{t}'
+  - fill: ['min(f(x), 0)', 0]
+    from: 0.6
+    to: u
+    style: accent2
+  - graph: f
+    style: accent
+    clip: [[-0.3, 6.7], [-1.15, 3.45]]
+    label: 'y = f(t)'
+  - point: [u, f(u)]
+    style: accent
+    size: 3
+  - text: 'a'
+    at: [0.6, 0]
+    pos: below
+  - text: 'x'
+    at: [u, 0]
+    pos: below right
+  # 오른쪽 판: F 와 접선
+  - graph: 'F(x - 7.9)'
+    style: ink
+    clip: [[7.6, 14.6], [-1.15, 3.45]]
+    label: 'y = F(t)'
+  - segment: [[R(u) - w, 'F(u) - w * f(u)'], [R(u) + w, 'F(u) + w * f(u)']]
+    style: accent2
+  - segment: [[R(u), 0], [R(u), F(u)]]
+    style: muted
+    stroke: dotted
+  - point: [R(u), F(u)]
+    style: ink
+    size: 3
+  - text: 'a'
+    at: [R(0.6), 0]
+    pos: below
+  - text: 'x'
+    at: [R(u), 0]
+    pos: below right

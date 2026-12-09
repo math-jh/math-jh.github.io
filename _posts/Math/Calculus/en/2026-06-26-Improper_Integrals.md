@@ -96,7 +96,7 @@ Suppose $f$ is integrable on the interval $[a,t]$ for every $t>a$, and that $0 \
 :::
 
 ::: Proof
-Since $f \geq 0$, $F(t) = \int_a^t f(x) \dd{x}$ is increasing in $t$, and by the monotonicity in [§Integration, ⁋Proposition 11](/en/math/calculus/integration#prop11){: data-lid="uz0b9" }, we have
+Since $f \geq 0$, $F(t) = \int_a^t f(x) \dd{x}$ is increasing in $t$, and by the monotonicity in [§Integration, ⁋Proposition 13](/en/math/calculus/integration#prop13){: data-lid="uz0b9" }, we have
 
 $$F(t) \leq \int_a^t g(x) \dd{x} \leq \int_a^\infty g(x) \dd{x}$$
 
@@ -136,7 +136,7 @@ $$\int_1^\infty x^{-p} \dd{x} = \frac{1}{p - 1} \quad (p > 1), \qquad \int_0^1 x
 
 respectively. Intuitively, on an infinite interval a larger $p$ gives faster decay and helps convergence, whereas near the singularity a larger $p$ causes faster growth and leads to divergence; this can be seen clearly in the following figure plotting $1/x$ and $1/x^2$.
 
-{% diagram Math/Calculus/Improper_Integrals-1.svg width="12.69em" alt="Graphs of 1/x and 1/x²" %}
+{% interactive Math/Calculus/Improper_Integrals-1 width="24em" alt="Convergence and divergence of the two p-integrals as p varies" %}
 :::
 
 However, this boundary $p = 1$ is somewhat subtle. Since integration by substitution applies directly to improper integrals as well, setting $u = \ln x$ gives
@@ -145,9 +145,21 @@ $$\int_2^\infty \frac{\dd{x}}{x(\ln x)^p} = \int_{\ln 2}^\infty u^{-p} \dd{u}$$
 
 which converges for $p > 1$. That is, although $p = 1$ gives $1/x$, which itself diverges, attaching a logarithmic factor raised to a power greater than one shifts the boundary back toward convergence. In other words, considering powers alone, $p = 1$ is the exact boundary, but inserting logarithmic factors splits it more finely; this is why we described this boundary above as *almost* sharp.
 
+::: Example 6 (Convergence of the Gaussian integral)
+Although the antiderivative of $e^{-x^2}$ from [§The Fundamental Theorem of Calculus, ⁋Example 3](/en/math/calculus/fundamental_theorem_of_calculus#ex3) cannot be written as an elementary function, the convergence of the improper integral
+
+$$\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$$
+
+follows easily from the comparison test. For $x \geq 1$ we have $x^2 \geq x$, so $0 < e^{-x^2} \leq e^{-x}$, and since
+
+$$\int_1^\infty e^{-x} \dd{x} = \lim_{t\rightarrow\infty}\bigl[-e^{-x}\bigr]_1^t = e^{-1}$$
+
+converges, [Proposition 3](#prop3) shows that $\int_1^\infty e^{-x^2} \dd{x}$ converges. Because the integral over the finite interval $[0,1]$ is finite, $\int_0^\infty e^{-x^2} \dd{x}$ converges, and since $e^{-x^2}$ takes the same value at $x$ and $-x$, $\int_{-\infty}^0 e^{-x^2} \dd{x}$ also converges. By [Definition 1](#def1), $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$ converges.
+:::
+
 Meanwhile, convergent improper integrals are used to define new functions.
 
-::: Example 6 (Gamma function)
+::: Example 7 (Gamma function)
 The function defined by the improper integral
 
 $$\Gamma(s) = \int_0^\infty x^{s-1}e^{-x} \dd{x}$$

@@ -1,0 +1,46 @@
+# 명제 9 (가속도의 분해) 뒤 해설 문단 다음. 타원 r(t) = (2 cos t, sin t) 는 속력이 변하므로 두 성분이 다 보인다.
+# 곡선 위 점을 끌면 그 점의 가속도 r'' 와 그 분해 (dv/dt) T + κ v^2 N (점선은 평행사변형) 이 따라온다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-3.3, 3.3]
+  y: [-1.65, 1.65]
+  aspect: 1
+params:
+  s: { drag: curve, at: ['2 * cos(s)', 'sin(s)'], range: [0, '2 * pi'], step: 0.01, value: 0.7 }
+let:
+  X(t): 2 * cos(t)
+  Y(t): sin(t)
+  dx: D(X, 1)(s)
+  dy: D(Y, 1)(s)
+  ddx: D(X, 2)(s)
+  ddy: D(Y, 2)(s)
+  sp: sqrt(dx^2 + dy^2)
+  Tx: dx / sp
+  Ty: dy / sp
+  k: (dx * ddy - dy * ddx) / sp^3
+  Nx: -sign(k) * Ty
+  Ny: sign(k) * Tx
+  aT: ddx * Tx + ddy * Ty
+  aN: ddx * Nx + ddy * Ny
+  Px: X(s)
+  Py: Y(s)
+draw:
+  - curve: [X(t), Y(t)]
+    over: [t, 0, 2 * pi]
+    style: muted
+  - segment: [[Px + aT * Tx, Py + aT * Ty], [Px + ddx, Py + ddy]]
+    style: muted
+    stroke: dotted
+  - segment: [[Px + aN * Nx, Py + aN * Ny], [Px + ddx, Py + ddy]]
+    style: muted
+    stroke: dotted
+  - arrow: [[Px, Py], [Px + aT * Tx, Py + aT * Ty]]
+    style: accent
+    label: '\frac{\dd{v}}{\dd{t}}\mathbf T'
+  - arrow: [[Px, Py], [Px + aN * Nx, Py + aN * Ny]]
+    style: accent2
+    label: '\kappa v^2\mathbf N'
+  - arrow: [[Px, Py], [Px + ddx, Py + ddy]]
+    style: ink
+    label: "\\mathbf r''"

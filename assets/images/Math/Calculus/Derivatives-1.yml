@@ -1,0 +1,42 @@
+# 정의 1 직후. 곡선 위 P = (a, f(a)) 와 Q = (a + h, f(a + h)) 를 잇는 할선, 그리고 P 에서의 접선.
+# h 를 0 으로 보내면 할선의 기울기 (f(a+h) - f(a))/h 가 f'(a) 로 간다. P 는 곡선을 따라 끌 수 있다.
+v: 1
+import: [plot, geom, calculus]
+view:
+  x: [-1.6, 5.2]
+  y: [-0.4, 3.8]
+  aspect: 1
+params:
+  h: { slider: [-1.5, 2], step: 0.01, value: 1.5 }
+  a: { drag: x-axis, range: [0.2, 2.8], step: 0.01, value: 1, y: f(a), knob: dot }
+let:
+  f: 0.13 * x^2 + 0.6
+  m: if(abs(h) > 0.000001, (f(a + h) - f(a)) / h, D(f, 1)(a))
+draw:
+  - graph: f
+    style: ink
+  - line: [[a, f(a)], [a + 1, 'f(a) + D(f, 1)(a)']]
+    style: accent
+    label: "f'(a) = \\val{D(f, 1)(a)}"
+  - line: [[a, f(a)], [a + 1, f(a) + m]]
+    if: abs(h) > 0.000001
+    style: accent2
+    label: '\frac{f(a+h)-f(a)}{h} = \val{m}'
+  - segment: [[a, f(a)], [a + h, f(a)]]
+    style: muted
+    stroke: dotted
+  - segment: [[a + h, f(a)], [a + h, f(a + h)]]
+    style: muted
+    stroke: dotted
+  - segment: [[a, 0], [a, f(a)]]
+    style: muted
+    stroke: dotted
+  - point: [a + h, f(a + h)]
+    style: accent2
+  - text: 'a'
+    at: [a, 0]
+    pos: below
+  - text: 'h'
+    at: [a + h / 2, f(a)]
+    pos: below
+    if: abs(h) > 0.6

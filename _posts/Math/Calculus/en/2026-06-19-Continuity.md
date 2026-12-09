@@ -104,7 +104,17 @@ Suppose that a function $f$ is defined on some deleted neighborhood of $a$, and 
 3. *Essential discontinuity*: at least one of the one-sided limits does not exist (oscillating or diverging).
 :::
 
-For example, the function $(x^2-1)/(x-1)$ is undefined where the denominator is $0$, namely at $x=1$; however, if we newly *define* its value at $x=1$ to be $2$, the discontinuity of this function is removed, and such functions form the first type. An example of the second type is $\lvert x\rvert/x$, which we examined right after [§Limits of Functions, ⁋Definition 12](/en/math/calculus/functions_and_limits#def12){: data-lid="13sia" }: while being undefined at $x=0$ is already a problem for this function, the bigger problem is that as $x\rightarrow 0^+$ it gives $1$ and as $x\rightarrow 0^-$ it gives $-1$, so the two one-sided limits yield different values. The final type collects all kinds of limits not belonging to these two categories; for example, $\sin(1/x)$ is of this kind at the origin.
+For example, the function $(x^2-1)/(x-1)$ is undefined where the denominator is $0$, namely at $x=1$; however, if we newly *define* its value at $x=1$ to be $2$, the discontinuity of this function is removed, and such functions form the first type.
+
+{% diagram Math/Calculus/Continuity-1.svg width="11.70em" alt="Removable discontinuity" %}
+
+An example of the second type is $\lvert x\rvert/x$, which we examined right after [§Limits of Functions, ⁋Definition 12](/en/math/calculus/functions_and_limits#def12){: data-lid="13sia" }: while being undefined at $x=0$ is already a problem for this function, the bigger problem is that as $x\rightarrow 0^+$ it gives $1$ and as $x\rightarrow 0^-$ it gives $-1$, so the two one-sided limits yield different values.
+
+{% diagram Math/Calculus/Continuity-2.svg width="11.33em" alt="Jump discontinuity" %}
+
+The final type collects all kinds of discontinuities not belonging to these two categories; for example, $\sin(1/x)$ is of this kind at the origin.
+
+{% diagram Math/Calculus/Continuity-3.svg width="14.15em" alt="Essential discontinuity" %}
 
 ## Monotone Functions and Inverse Functions
 

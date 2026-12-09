@@ -7,7 +7,7 @@
 \usepackage{diagram-style}
 \begin{document}
 
-%%FIG 삼각형-부채꼴-직각삼각형 넓이 비교 (functions_and_limits-1.svg)
+%%FIG 삼각형-부채꼴-직각삼각형 넓이 비교 (functions_and_limits-2.svg)
 \begin{tikzpicture}
 \tikzset{
   axes/.style={->, black!50, line width=0.4pt},
@@ -73,6 +73,29 @@
   \node at (0.72,0.22) {$x$};
   \node[below] at (0.7,-0.55) {$\frac{1}{2}\tan x$};
 \end{scope}
+\end{tikzpicture}
+
+%%FIG x sin(1/x)를 조이는 두 직선 (functions_and_limits-3.svg)
+\begin{tikzpicture}[x=4cm, y=4cm]
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  curve/.style={accent1, line width=0.8pt},
+  bound/.style={black!50, line width=0.5pt},
+  leader/.style={black!50, line width=0.4pt}
+}
+% axes
+\draw[axes] (-0.9,0) -- (0.95,0) node[right, black] {$x$};
+\draw[axes] (0,-0.88) -- (0,0.92) node[above, black] {$y$};
+% squeezing lines y = |x|, y = -|x|
+\draw[bound] (-0.8,0.8) -- (0,0) -- (0.8,0.8) node[above right=-1pt, black] {$y=\lvert x\rvert$};
+\draw[bound] (-0.8,-0.8) -- (0,0) -- (0.8,-0.8) node[below right=-1pt, black] {$y=-\lvert x\rvert$};
+% y = x sin(1/x), parametrised by s = 1/|x| (the function is even)
+\draw[curve] plot[domain=1.25:110, samples=2600, variable=\s] ({1/\s},{sin(\s r)/\s});
+\draw[curve] plot[domain=1.25:110, samples=2600, variable=\s] ({-1/\s},{sin(\s r)/\s});
+\fill[accent1] (0,0) circle[radius=0.4pt];
+% label for the curve
+\draw[leader] (0.475,0.155) -- (0.423,0.282);
+\node[right=0pt, black] at (0.46,0.12) {$y=x\sin\frac{1}{x}$};
 \end{tikzpicture}
 
 \end{document}

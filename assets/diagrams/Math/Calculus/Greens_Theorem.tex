@@ -1,0 +1,86 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG y에 대해 단순한 영역의 양의 방향 경계 (Greens_Theorem-1.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  drop/.style={dashed, black!50, line width=0.4pt},
+  region/.style={fill=accent1!15},
+  bd/.style={accent1, line width=0.9pt},
+  cut/.style={accent2, line width=0.8pt},
+  mid arrow/.style={postaction={decorate, decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=6.5pt, width=5pt]}}}}}
+}
+% 왼쪽: y 에 대해 단순한 영역 D
+\begin{scope}
+  \draw[axes] (-0.3,0) -- (4.6,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.3) -- (0,3.9) node[above, black] {$y$};
+  % g1(x) = 1.25 + 0.35 sin(1.6x), g2(x) = 2.85 + 0.3 sin(1.2(x - 0.7)) on [0.7, 3.9]
+  \fill[region]
+    plot[domain=0.7:3.9, samples=80, smooth] (\x, {1.25 + 0.35*sin(deg(1.6*\x))})
+    -- plot[domain=3.9:0.7, samples=80, smooth] (\x, {2.85 + 0.3*sin(deg(1.2*(\x - 0.7)))})
+    -- cycle;
+  % 아래 곡선 a -> b
+  \draw[bd, mid arrow=0.55]
+    plot[domain=0.7:3.9, samples=40] (\x, {1.25 + 0.35*sin(deg(1.6*\x))});
+  % 위 곡선 b -> a
+  \draw[bd, mid arrow=0.5]
+    plot[domain=3.9:0.7, samples=40] (\x, {2.85 + 0.3*sin(deg(1.2*(\x - 0.7)))});
+  % 양 옆 수직변 (dx = 0)
+  \draw[bd, mid arrow=0.6] (3.9, {1.25 + 0.35*sin(deg(1.6*3.9))}) -- (3.9, {2.85 + 0.3*sin(deg(1.2*(3.9 - 0.7)))});
+  \draw[bd, mid arrow=0.6] (0.7, {2.85 + 0.3*sin(deg(1.2*(0.7 - 0.7)))}) -- (0.7, {1.25 + 0.35*sin(deg(1.6*0.7))});
+  \draw[drop] (0.7, {1.25 + 0.35*sin(deg(1.6*0.7))}) -- (0.7,0) node[below, black] {$a$};
+  \draw[drop] (3.9, {1.25 + 0.35*sin(deg(1.6*3.9))}) -- (3.9,0) node[below, black] {$b$};
+  \node at (2.3,2.05) {$D$};
+  \node[below] at (2.95,{1.25 + 0.35*sin(deg(1.6*2.95))}) {$y=g_1(x)$};
+  \node[above] at (2.0,{2.85 + 0.3*sin(deg(1.2*(2.0 - 0.7)))}) {$y=g_2(x)$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG 두 조각으로 자른 영역에서 내부 경계의 상쇄 (Greens_Theorem-2.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={->, black!50, line width=0.4pt},
+  drop/.style={dashed, black!50, line width=0.4pt},
+  region/.style={fill=accent1!15},
+  bd/.style={accent1, line width=0.9pt},
+  cut/.style={accent2, line width=0.8pt},
+  mid arrow/.style={postaction={decorate, decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=6.5pt, width=5pt]}}}}}
+}
+% 영역을 두 조각으로 자르기
+\begin{scope}
+  \path[name path=blob]
+    plot[smooth cycle, tension=0.8] coordinates
+      {(0.2,1.2) (0.9,0.25) (2.0,0.55) (3.2,0.2) (3.9,1.1) (3.5,2.6) (2.3,2.2) (1.1,3.0) (0.3,2.3)};
+  % 잘린 경계 두 가닥: x = 2.05 의 양옆 평행선을 각각 경계와 만나는 점까지 긋는다 (P 아래, Q 위)
+  \path[name path=cutL] (1.96,-1) -- (1.96,4);
+  \path[name path=cutR] (2.14,-1) -- (2.14,4);
+  \path[name intersections={of=blob and cutL, by={PL,QL}, sort by=cutL}];
+  \path[name intersections={of=blob and cutR, by={PR,QR}, sort by=cutR}];
+  \fill[region]
+    plot[smooth cycle, tension=0.8] coordinates
+      {(0.2,1.2) (0.9,0.25) (2.0,0.55) (3.2,0.2) (3.9,1.1) (3.5,2.6) (2.3,2.2) (1.1,3.0) (0.3,2.3)};
+  % 왼쪽 조각은 위로, 오른쪽 조각은 아래로 지난다 (경계선을 위에 그려 이음매를 덮는다)
+  \draw[cut, mid arrow=0.55] (PL) -- (QL);
+  \draw[cut, mid arrow=0.55] (QR) -- (PR);
+  \draw[bd, postaction={decorate, decoration={markings,
+      mark=at position 0.06 with {\arrow{Stealth[length=6.5pt, width=5pt]}},
+      mark=at position 0.30 with {\arrow{Stealth[length=6.5pt, width=5pt]}},
+      mark=at position 0.56 with {\arrow{Stealth[length=6.5pt, width=5pt]}},
+      mark=at position 0.82 with {\arrow{Stealth[length=6.5pt, width=5pt]}}}}]
+    plot[smooth cycle, tension=0.8] coordinates
+      {(0.2,1.2) (0.9,0.25) (2.0,0.55) (3.2,0.2) (3.9,1.1) (3.5,2.6) (2.3,2.2) (1.1,3.0) (0.3,2.3)};
+  \node at (1.05,1.6) {$D_1$};
+  \node at (3.0,1.25) {$D_2$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

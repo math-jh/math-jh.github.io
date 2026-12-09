@@ -1,0 +1,32 @@
+# 정의 1 뒤 해설 문단 다음. f 는 y = x^2 위에서 1, 그 밖에서 0.
+# 슬라이더로 직선 y = mx 의 기울기 m 을 바꾼다. 직선은 포물선과 원점 말고는 (m, m^2) 에서만 만나므로,
+# 원점 가까이에서 직선 위의 f 는 0 이고 직선 방향의 극한은 0 이다. 포물선을 따라 오면 극한은 1 이다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2, 2.1]
+  y: [-1.1, 2.8]
+  aspect: 1
+params:
+  m: { slider: [-1.5, 1.5], step: 0.01, value: 0.7 }
+let:
+  xr: if(abs(m) < 0.01, 1.4, min(1.4, 0.6 / abs(m)))
+draw:
+  - curve: [t, t^2]
+    over: [t, -1.62, 1.62]
+    style: accent
+  - line: [[0, 0], [1, m]]
+    style: accent2
+  - point: [0, 0]
+    style: ink
+  - text: 'y = x^2'
+    at: [-1.5, 2.55]
+    pos: right
+  - text: 'y = mx'
+    at: [xr, m * xr]
+    pos: below right
+    if: m < 0
+  - text: 'y = mx'
+    at: [-xr, -m * xr]
+    pos: left
+    if: m >= 0

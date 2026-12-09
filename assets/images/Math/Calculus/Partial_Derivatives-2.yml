@@ -1,0 +1,45 @@
+# 명제 8 (최대 경사 방향) 뒤 해설 문단 다음. f(x, y) = (x^2 + 2y^2)/2 의 등위선 가운데 f = 1/2 인 타원
+# x^2 + 2y^2 = 1 위에서 점 a 를 끈다. 그 점의 기울기 ∇f(a) = (x, 2y) 와, 그에 수직인 접벡터 (∇f 를 90° 돌린 것,
+# 본문의 x'(t)), 접선 ∇f(a)·(x − a) = 0 (점선) 이 따라온다. 다른 등위선은 흐리게 깔아 둔다.
+# 벡터 이름은 범례 대신 화살표 끝에서 그 방향으로 조금 더 나간 자리에 둔다 (x'(t) 는 점선을 피해 바깥쪽으로 조금 비켜).
+# 타원을 f = 1/2 로 잡은 것은 ∇f(a) 끝 (2x, 3y) 와 그 이름이 어느 점에서도 보이는 영역 안에 들게 하려는 것.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.7, 2.7]
+  y: [-2.7, 2.7]
+  aspect: 1
+params:
+  s: { drag: curve, at: ['cos(s)', 'sin(s) / sqrt(2)'], range: [0, '2 * pi'], step: 0.01, value: 0.9 }
+let:
+  Px: cos(s)
+  Py: sin(s) / sqrt(2)
+  gx: Px
+  gy: 2 * Py
+  ng: sqrt(gx^2 + gy^2)
+  ux: gx / ng
+  uy: gy / ng
+draw:
+  - implicit: (x^2 + 2 * y^2) / 2
+    levels: [0.2, 1.1, 2]
+    style: muted
+  - curve: [cos(t), sin(t) / sqrt(2)]
+    over: [t, 0, 2 * pi]
+    style: accent
+  - line: [[Px, Py], [Px - gy, Py + gx]]
+    style: muted
+    stroke: dashed
+  - arrow: [[Px, Py], [Px + gx, Py + gy]]
+    style: accent2
+  - arrow: [[Px, Py], [Px - gy, Py + gx]]
+    style: accent
+  - point: [Px, Py]
+    style: ink
+  - text: '\nabla f(\mathbf a)'
+    at: ['Px + gx + 0.32 * ux', 'Py + gy + 0.32 * uy']
+    style: accent2
+  - text: "\\mathbf x'(t)"
+    at: ['Px - gy - 0.3 * uy + 0.16 * ux', 'Py + gx + 0.3 * ux + 0.16 * uy']
+    style: accent
+  - text: '\mathbf a'
+    at: ['Px - 0.22 * ux', 'Py - 0.22 * uy']
