@@ -102,7 +102,7 @@ $F(t)=\int_a^t f(x) \dd{x}$는 $f \geq 0$이므로 $t$에 대해 증가하고, [
 
 $$F(t) \leq \int_a^t g(x) \dd{x} \leq \int_a^\infty g(x) \dd{x}$$
 
-이 성립한다. 이제 위로 유계인 증가함수는 [§수열의 극한, ⁋명제 7](/ko/math/calculus/sequences#prop7)과 마찬가지로 $t \rightarrow \infty$일 때 극한이 존재하므로 $\int_a^\infty f(x) \dd{x}$가 수렴한다. 둘째 주장은 대우이다.
+이 성립한다. 이제 위로 유계인 증가함수는 [§수열의 극한, ⁋명제 7](/ko/math/calculus/sequences#prop7){: data-lid="502ov" }과 마찬가지로 $t \rightarrow \infty$일 때 극한이 존재하므로 $\int_a^\infty f(x) \dd{x}$가 수렴한다. 둘째 주장은 대우이다.
 :::
 
 직접 부등식 $0 \leq f \leq g$를 세우기 어려울 때는 급수에서처럼 극한비교판정법을 사용하면 된다. 즉, $f(x)>0, g(x)>0$인 두 함수의 비율 $f(x)/g(x)$이 $0$이 아닌 유한한 값으로 수렴한다면 [§무한급수, ⁋명제 7](/ko/math/calculus/series#prop7){: data-lid="hpcql" }과 같은 논증으로 두 적분이 함께 수렴하거나 함께 발산하므로, 피적분함수가 $x \rightarrow \infty$에서 어떤 함수처럼 행동하는지만 알면 판정이 끝난다.
@@ -147,7 +147,7 @@ $$\int_2^\infty \frac{\dd{x}}{x(\ln x)^p}=\int_{\ln 2}^\infty u^{-p} \dd{u}$$
 가 되어 이 값은 $p>1$일 때 수렴하게 된다. 즉 $p=1$인 $1/x$ 자체는 발산하지만 로그를 한 제곱보다 크게 붙이면 경계가 다시 수렴 쪽으로 옮겨 간다. 다시 말해 거듭제곱만 놓고 보면 $p=1$이 정확한 경계이지만 로그 인자를 끼우면 더 미세하게 갈라지며, 이 때문에 우리는 앞에서 이 경계가 <em-ko>거의</em-ko> sharp하다고 말하였다. 
 
 ::: 예시 6 (가우스 적분의 수렴)
-[§미적분의 기본정리, ⁋예시 3](/ko/math/calculus/fundamental_theorem_of_calculus#ex3)에서 본 $e^{-x^2}$의 이상적분
+[§미적분의 기본정리, ⁋예시 3](/ko/math/calculus/fundamental_theorem_of_calculus#ex3){: data-lid="r9b91" }에서 본 $e^{-x^2}$의 이상적분
 
 $$\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$$
 
@@ -155,7 +155,7 @@ $$\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$$
 
 $$\int_1^\infty e^{-x} \dd{x}=\lim_{t\rightarrow\infty}\bigl[-e^{-x}\bigr]_1^t=e^{-1}$$
 
-이 수렴하므로 [명제 3](#prop3)에 의하여 $\int_1^\infty e^{-x^2} \dd{x}$가 수렴한다. 한편 유한구간 $[0,1]$에서의 적분 $\int_0^1 e^{-x^2} \dd{x}$ 또한 유한하므로 $\int_0^\infty e^{-x^2} \dd{x}$가 수렴하고, $e^{-x^2}$은 $x$와 $-x$에서 같은 값을 가지므로 $\int_{-\infty}^0 e^{-x^2} \dd{x}$도 수렴한다. 따라서 [정의 1](#def1)에 따라 $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$는 수렴한다.
+이 수렴하므로 [명제 3](#prop3){: data-lid="fz5hb" }에 의하여 $\int_1^\infty e^{-x^2} \dd{x}$가 수렴한다. 한편 유한구간 $[0,1]$에서의 적분 $\int_0^1 e^{-x^2} \dd{x}$ 또한 유한하므로 $\int_0^\infty e^{-x^2} \dd{x}$가 수렴하고, $e^{-x^2}$은 $x$와 $-x$에서 같은 값을 가지므로 $\int_{-\infty}^0 e^{-x^2} \dd{x}$도 수렴한다. 따라서 [정의 1](#def1){: data-lid="trsvw" }에 따라 $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$는 수렴한다.
 :::
 
 한편, 수렴하는 이상적분은 새로운 함수를 정의하는 데에도 사용할 수 있다.

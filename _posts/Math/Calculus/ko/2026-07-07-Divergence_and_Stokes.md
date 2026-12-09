@@ -48,7 +48,7 @@ $$\iiint_E \frac{\partial R}{\partial z}\dd{V}=\iint_D \bigl(R(x,y,u_2)-R(x,y,u_
 발산정리는 닫힌곡면을 통해 흘러나가는 양이 내부에서 솟아나는 양 $\divergence \mathbf{F}$를 모두 모은 것과 같다는 뜻이다. 이로써 발산이 <em-ko>단위부피당 흘러나가는 양</em-ko>이라는 직관이 정리로 확정된다. 이는 닫힌곡면 위의 선속을, 곡면을 직접 적분하는 대신 부피적분으로 바꾸어 계산할 수 있다는 점에서 실용적이기도 하다.
 
 ::: 예시 2 (선속의 부피적분 환원)
-[§면적분과 선속, ⁋예시 6](/ko/math/calculus/surface_integrals#ex6){: data-lid="1di1u" }에서 반지름 $R$인 구를 통한 $\mathbf{F}=(x,y,z)$의 선속을 곡면적분으로 직접 계산해 $4\pi R^3$을 얻었다. [정리 1](#thm1)로는 $\divergence \mathbf{F}=3$이라
+[§면적분과 선속, ⁋예시 6](/ko/math/calculus/surface_integrals#ex6){: data-lid="1di1u" }에서 반지름 $R$인 구를 통한 $\mathbf{F}=(x,y,z)$의 선속을 곡면적분으로 직접 계산해 $4\pi R^3$을 얻었다. [정리 1](#thm1){: data-lid="bogun" }로는 $\divergence \mathbf{F}=3$이라
 
 $$\iint_{\partial E} \mathbf{F}\cdot d\mathbf{S}=\iiint_E 3\dd{V}=3\cdot\frac{4}{3}\pi R^3=4\pi R^3$$
 
@@ -89,14 +89,14 @@ $$\iint_D \curl \mathbf{F}\cdot \mathbf{N}\dd{A}=\iint_S \curl \mathbf{F}\cdot d
 이다.
 :::
 
-평면에서의 [§그린 정리, ⁋따름정리 5](/ko/math/calculus/greens_theorem#cor5)와 마찬가지로 다음도 성립한다. 
+평면에서의 [§그린 정리, ⁋따름정리 5](/ko/math/calculus/greens_theorem#cor5){: data-lid="2h94c" }와 마찬가지로 다음도 성립한다. 
 
 ::: 따름정리 4
 단순연결 열린 영역 $D \subseteq \mathbb{R}^3$에서 $C^1$ 벡터장 $\mathbf{F}$가 무회전이면 $\mathbf{F}$는 보존장이다.
 :::
 
 ::: 증명
-$D$가 단순연결이므로 $D$ 안의 임의의 닫힌곡선 $C$는 $D$ 안에 놓인 곡면 $S$의 경계로 채울 수 있다. [정리 3](#thm3)으로 
+$D$가 단순연결이므로 $D$ 안의 임의의 닫힌곡선 $C$는 $D$ 안에 놓인 곡면 $S$의 경계로 채울 수 있다. [정리 3](#thm3){: data-lid="1xzkf" }으로 
 
 $$\int_C \mathbf{F}\cdot d\mathbf{r}=\iint_S \curl \mathbf{F}\cdot d\mathbf{S}=0$$
 
@@ -108,13 +108,13 @@ $$\int_C \mathbf{F}\cdot d\mathbf{r}=\iint_S \curl \mathbf{F}\cdot d\mathbf{S}=0
 
 $$C\colon \mathbf{r}(t)=(\cos t, \sin t, 0)$$
 
-위에서 선적분해 보자. $\curl \mathbf{F}=(0, 0, 2)$이고, $C$를 경계로 갖는 곡면으로 $xy$평면의 단위원판 $S$, 위쪽 방향 법선 $\mathbf{e}_3$을 택하면 [정리 3](#thm3)으로
+위에서 선적분해 보자. $\curl \mathbf{F}=(0, 0, 2)$이고, $C$를 경계로 갖는 곡면으로 $xy$평면의 단위원판 $S$, 위쪽 방향 법선 $\mathbf{e}_3$을 택하면 [정리 3](#thm3){: data-lid="g3x2e" }으로
 
 $$\int_C \mathbf{F}\cdot d\mathbf{r}=\iint_S \curl \mathbf{F}\cdot d\mathbf{S}=\iint_S 2\dd{A}=2\pi$$
 
 이다. 
 
-[정리 3](#thm3)을 사용하지 않고 직접 계산해도 
+[정리 3](#thm3){: data-lid="55g6c" }을 사용하지 않고 직접 계산해도 
 
 $$\mathbf{F}(\mathbf{r}(t))\cdot \mathbf{r}'(t)=(-\sin t, \cos t, 0)\cdot(-\sin t, \cos t, 0)=1$$
 

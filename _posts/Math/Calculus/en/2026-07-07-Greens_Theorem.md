@@ -87,7 +87,7 @@ Parametrize the boundary $C$ of the ellipse $D=\{(x,y)\mid x^2/a^2+y^2/b^2\leq 1
 
 $$x\dd{y}-y\dd{x}=ab(\cos^2 t+\sin^2 t)\dd{t}=ab\dd{t}.$$
 
-Therefore, by [Corollary 2](#cor2), the area of the ellipse is
+Therefore, by [Corollary 2](#cor2){: data-lid="o4w6l" }, the area of the ellipse is
 
 $$\area(D)=\frac{1}{2}\int_C (x\dd{y}-y\dd{x})=\frac{1}{2}\int_0^{2\pi} ab\dd{t}=\pi ab.$$
 :::

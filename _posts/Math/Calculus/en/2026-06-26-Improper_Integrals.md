@@ -146,7 +146,7 @@ $$\int_2^\infty \frac{\dd{x}}{x(\ln x)^p} = \int_{\ln 2}^\infty u^{-p} \dd{u}$$
 which converges for $p > 1$. That is, although $p = 1$ gives $1/x$, which itself diverges, attaching a logarithmic factor raised to a power greater than one shifts the boundary back toward convergence. In other words, considering powers alone, $p = 1$ is the exact boundary, but inserting logarithmic factors splits it more finely; this is why we described this boundary above as *almost* sharp.
 
 ::: Example 6 (Convergence of the Gaussian integral)
-Although the antiderivative of $e^{-x^2}$ from [§The Fundamental Theorem of Calculus, ⁋Example 3](/en/math/calculus/fundamental_theorem_of_calculus#ex3) cannot be written as an elementary function, the convergence of the improper integral
+Although the antiderivative of $e^{-x^2}$ from [§The Fundamental Theorem of Calculus, ⁋Example 3](/en/math/calculus/fundamental_theorem_of_calculus#ex3){: data-lid="r9b91" } cannot be written as an elementary function, the convergence of the improper integral
 
 $$\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$$
 
@@ -154,7 +154,7 @@ follows easily from the comparison test. For $x \geq 1$ we have $x^2 \geq x$, so
 
 $$\int_1^\infty e^{-x} \dd{x} = \lim_{t\rightarrow\infty}\bigl[-e^{-x}\bigr]_1^t = e^{-1}$$
 
-converges, [Proposition 3](#prop3) shows that $\int_1^\infty e^{-x^2} \dd{x}$ converges. Because the integral over the finite interval $[0,1]$ is finite, $\int_0^\infty e^{-x^2} \dd{x}$ converges, and since $e^{-x^2}$ takes the same value at $x$ and $-x$, $\int_{-\infty}^0 e^{-x^2} \dd{x}$ also converges. By [Definition 1](#def1), $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$ converges.
+converges, [Proposition 3](#prop3){: data-lid="fz5hb" } shows that $\int_1^\infty e^{-x^2} \dd{x}$ converges. Because the integral over the finite interval $[0,1]$ is finite, $\int_0^\infty e^{-x^2} \dd{x}$ converges, and since $e^{-x^2}$ takes the same value at $x$ and $-x$, $\int_{-\infty}^0 e^{-x^2} \dd{x}$ also converges. By [Definition 1](#def1){: data-lid="trsvw" }, $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$ converges.
 :::
 
 Meanwhile, convergent improper integrals are used to define new functions.

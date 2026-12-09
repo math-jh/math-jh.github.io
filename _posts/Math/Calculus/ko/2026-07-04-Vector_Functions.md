@@ -140,7 +140,7 @@ $$L=\int_a^b \lVert \mathbf{r}'(t)\rVert \dd{t}$$
 이다.
 :::
 
-피적분함수 $\lVert \mathbf{r}'(t)\rVert$는 연속이므로 적분가능하다 ([§적분, ⁋정리 12](/ko/math/calculus/integration#thm12){: data-lid="s9kqi" }). 또한 $\varphi(\alpha)=a$, $\varphi(\beta)=b$이고 $\varphi'>0$인 일급함수 $\varphi\colon [\alpha, \beta]\rightarrow [a, b]$로 같은 곡선을 다시 매개화하여 $\tilde{\mathbf{r}}(\tau)=\mathbf{r}(\varphi(\tau))$라 두더라도, [명제 3](#prop3)과 치환적분에 의해
+피적분함수 $\lVert \mathbf{r}'(t)\rVert$는 연속이므로 적분가능하다 ([§적분, ⁋정리 12](/ko/math/calculus/integration#thm12){: data-lid="s9kqi" }). 또한 $\varphi(\alpha)=a$, $\varphi(\beta)=b$이고 $\varphi'>0$인 일급함수 $\varphi\colon [\alpha, \beta]\rightarrow [a, b]$로 같은 곡선을 다시 매개화하여 $\tilde{\mathbf{r}}(\tau)=\mathbf{r}(\varphi(\tau))$라 두더라도, [명제 3](#prop3){: data-lid="eqmtb" }과 치환적분에 의해
 
 $$\int_\alpha^\beta \lVert \tilde{\mathbf{r}}'(\tau)\rVert \dd{\tau}=\int_\alpha^\beta \lVert \mathbf{r}'(\varphi(\tau))\rVert\varphi'(\tau) \dd{\tau}=\int_a^b \lVert \mathbf{r}'(t)\rVert \dd{t}$$
 
@@ -148,7 +148,7 @@ $$\int_\alpha^\beta \lVert \tilde{\mathbf{r}}'(\tau)\rVert \dd{\tau}=\int_\alpha
 
 $$s(t)=\int_a^t \lVert \mathbf{r}'(\tau)\rVert \dd{\tau}$$
 
-를 생각하면, [§미적분의 기본정리, ⁋정리 1](/ko/math/calculus/fundamental_theorem_of_calculus#thm1)과 조건 $\mathbf{r}'(t)\neq 0$에 의해 $s'(t)=\lVert \mathbf{r}'(t)\rVert>0$이므로 $s$는 증가함수이고, $t$를 $s$로 풀어 곡선을 arc length로 다시 매개화할 수 있다.
+를 생각하면, [§미적분의 기본정리, ⁋정리 1](/ko/math/calculus/fundamental_theorem_of_calculus#thm1){: data-lid="w1d38" }과 조건 $\mathbf{r}'(t)\neq 0$에 의해 $s'(t)=\lVert \mathbf{r}'(t)\rVert>0$이므로 $s$는 증가함수이고, $t$를 $s$로 풀어 곡선을 arc length로 다시 매개화할 수 있다.
 
 ::: 명제 6
 곡선을 arc length $s$로 매개화하면 단위속력이다. 즉 $\lVert d\mathbf{r}/\dd{s}\rVert=1$이다.

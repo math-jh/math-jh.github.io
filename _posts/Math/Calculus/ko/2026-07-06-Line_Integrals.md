@@ -25,7 +25,7 @@ $$\int_C f\dd{s}=\int_a^b f(\mathbf{r}(t))\lVert \mathbf{r}'(t)\rVert \dd{t}$$
 이다. 여기서 $\dd{s}=\lVert \mathbf{r}'(t)\rVert \dd{t}$는 arc length 원소이다.
 :::
 
-위의 적분은 $C^1$ 매개화를 바꾸어도 치환적분에 의해 값이 보존되므로 곡선의 매개화에 의존하지 않는다. 특수한 경우로 $f \equiv 1$이면 $\int_C \dd{s}$가 곡선의 길이를 주게 된다. ([§곡선과 벡터함수, ⁋정의 5](/ko/math/calculus/vector_functions#def5)) 
+위의 적분은 $C^1$ 매개화를 바꾸어도 치환적분에 의해 값이 보존되므로 곡선의 매개화에 의존하지 않는다. 특수한 경우로 $f \equiv 1$이면 $\int_C \dd{s}$가 곡선의 길이를 주게 된다. ([§곡선과 벡터함수, ⁋정의 5](/ko/math/calculus/vector_functions#def5){: data-lid="12a7g" }) 
 
 이제 이를 벡터함수의 적분으로 올려주기 위해서는 곡선의 방향을 고려하여 다음과 같이 정의해야 한다. 
 
