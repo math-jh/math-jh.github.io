@@ -1771,6 +1771,8 @@ B:
   defs:
   - label: '[집합론] §순서집합의 원소들'
     url: /ko/math/set_theory/elements_in_ordered_set
+  - label: '[미적분학] §수열의 극한'
+    url: /ko/math/calculus/sequences
 - id: bounded_below
   en: bounded below
   ko: 아래로 유계
@@ -1779,6 +1781,8 @@ B:
   defs:
   - label: '[집합론] §순서집합의 원소들'
     url: /ko/math/set_theory/elements_in_ordered_set
+  - label: '[미적분학] §수열의 극한'
+    url: /ko/math/calculus/sequences
 - id: bounded_function
   en: bounded function
   ko: 유계함수
