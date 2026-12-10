@@ -114,7 +114,7 @@ For a binary relation $R$, the set $R(\{x\})$ is called the *section* at $x$ of 
 
 As if it were the value at $x$ of $R$, this set is also written as $R(x)$. This *value* is not unique, and therefore $R(x)$ may also contain more than one element.
 
-{% diagram Math/Set_Theory/Binary_Relation-1.svg width="33.48em" alt="Projection, image, and section of R inside A×B" %}
+{% interactive Math/Set_Theory/Binary_Relation-1 width="18.56em" alt="Projection, image, and section of R inside A×B" %}
 
 ---
 **References**

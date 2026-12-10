@@ -1,0 +1,161 @@
+# 정의 6 뒤 문단 끝. A×B 안의 R (중심 (2.1, 1.65), 반지름 1.45·0.62, 38도 회전한 타원).
+# 처음 상태는 pr_1 R · pr_2 R. 고르기를 바꾸면 그 두 막대만 옅게 남고, 그 위에
+# A' = [0.95, 1.55] 의 R(A') = [0.632, 1.998] 과 x = 2.95 의 단면 R(x) = [1.609, 2.667] 이 그려진다.
+# 타원의 끝점: 왼쪽 (0.895, 0.958), 오른쪽 (3.305, 2.342), 아래 (1.281, 0.632), 위 (2.919, 2.668).
+# view 는 정적 대체 그림(assets/diagrams/Math/Set_Theory/Binary_Relation.tex)의 테두리와 같다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-1.15, 5.1]
+  y: [-0.5, 3.75]
+  aspect: 1
+  axes: none
+params:
+  m: { choice: ['$\pr_1R$, $\pr_2R$', "$R(A')$, $R(x)$"], value: '$\pr_1R$, $\pr_2R$' }
+let:
+  c: cos(38 * pi / 180)
+  s: sin(38 * pi / 180)
+  ex(t): 2.1 + 1.45 * cos(t) * c - 0.62 * sin(t) * s
+  ey(t): 1.65 + 1.45 * cos(t) * s + 0.62 * sin(t) * c
+  h: 0.035
+draw:
+  - polygon: [[0, 0], [4.2, 0], [4.2, 3.3], [0, 3.3]]
+    style: ink
+    opacity: 0
+  - text: 'A'
+    at: [4.2, 0]
+    pos: right
+  - text: 'B'
+    at: [0, 3.3]
+    pos: above
+  - polygon: ['ex(2 * pi * k / 120)', 'ey(2 * pi * k / 120)']
+    over: [k, 0, 119]
+    style: accent
+    stroke: none
+  - polygon: ['ex(2 * pi * k / 120)', 'ey(2 * pi * k / 120)']
+    over: [k, 0, 119]
+    style: accent
+    stroke: none
+    opacity: 0.3
+    clip: [[0.95, 1.55], [0, 3.3]]
+    if: 'm == 1'
+  - polygon: ['ex(2 * pi * k / 120)', 'ey(2 * pi * k / 120)']
+    over: [k, 0, 119]
+    style: ink
+    opacity: 0
+  - text: 'R'
+    at: [2.3, 1.8]
+
+  # pr_1 R, pr_2 R
+  - segment: [[0.895, 0.958], [0.895, 0]]
+    style: muted
+    stroke: dashed
+    if: 'm == 0'
+  - segment: [[3.305, 2.342], [3.305, 0]]
+    style: muted
+    stroke: dashed
+    if: 'm == 0'
+  - segment: [[1.281, 0.632], [0, 0.632]]
+    style: muted
+    stroke: dashed
+    if: 'm == 0'
+  - segment: [[2.919, 2.668], [0, 2.668]]
+    style: muted
+    stroke: dashed
+    if: 'm == 0'
+  - segment: [[0.895, 0], [3.305, 0]]
+    style: accent
+    width: 3
+    if: 'm == 0'
+  - segment: [[0, 0.632], [0, 2.668]]
+    style: accent
+    width: 3
+    if: 'm == 0'
+  - text: '\pr_1R'
+    at: [2.1, 0]
+    pos: below
+    if: 'm == 0'
+  - text: '\pr_2R'
+    at: [0, 1.65]
+    pos: left
+    if: 'm == 0'
+
+  # 옅게 남는 pr_1 R, pr_2 R
+  - polygon: [[0.895, '-h'], [3.305, '-h'], [3.305, h], [0.895, h]]
+    style: accent
+    stroke: none
+    opacity: 0.75
+    if: 'm == 1'
+  - polygon: [['-h', 0.632], [h, 0.632], [h, 2.668], ['-h', 2.668]]
+    style: accent
+    stroke: none
+    opacity: 0.75
+    if: 'm == 1'
+
+  # R(A')
+  - segment: [[0.95, 0], [0.95, 3.3]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[1.55, 0], [1.55, 3.3]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[1.281, 0.632], [0, 0.632]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[1.55, 1.998], [0, 1.998]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[0.95, 0], [1.55, 0]]
+    style: ink
+    width: 3
+    if: 'm == 1'
+  - text: "A'"
+    at: [1.25, 0]
+    pos: below
+    if: 'm == 1'
+  - segment: [[0, 0.632], [0, 1.998]]
+    style: ink
+    width: 3
+    if: 'm == 1'
+  - text: "R(A')"
+    at: [0, 1.315]
+    pos: left
+    if: 'm == 1'
+
+  # R(x)
+  - segment: [[2.95, 0], [2.95, 1.609]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[2.95, 1.609], [4.2, 1.609]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[2.95, 2.667], [4.2, 2.667]]
+    style: muted
+    stroke: dashed
+    if: 'm == 1'
+  - segment: [[2.95, 1.609], [2.95, 2.667]]
+    style: ink
+    width: 3
+    if: 'm == 1'
+  - point: [2.95, 0]
+    style: ink
+    size: 3.5
+    if: 'm == 1'
+  - text: 'x'
+    at: [2.95, 0]
+    pos: below
+    if: 'm == 1'
+  - segment: [[4.2, 1.609], [4.2, 2.667]]
+    style: ink
+    width: 3
+    if: 'm == 1'
+  - text: 'R(x)'
+    at: [4.2, 2.138]
+    pos: right
+    if: 'm == 1'

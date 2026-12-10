@@ -41,6 +41,8 @@ $$\uparrow x=\{y\in A\mid y\geq x\}$$
 는 $A$의 filter가 되며 이러한 filter를 *principal filter*라 부른다.
 :::
 
+아래 그림은 $\subseteq$로 순서를 준 $\mathcal{P}(\{a,b,c\})$의 Hasse diagram 위에 $\downarrow\{a,b\}$와 $\uparrow\{c\}$를 표시한 것이다.
+
 {% diagram Math/Set_Theory/Filter_and_Ideal-1.svg width="22.90em" alt="P({a,b,c})의 principal ideal과 principal filter" %}
 
 우리는 대부분 $A$가 lattice인 경우에 관심이 있다. 이 때, ([§유향집합, ⁋정의 4](/ko/math/set_theory/directed_set#def4){: data-lid="hmj9a" })

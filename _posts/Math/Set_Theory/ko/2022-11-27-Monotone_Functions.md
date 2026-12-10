@@ -80,17 +80,17 @@ Preorder $R,R'$가 주어진 집합 $A$와 $A'$를 생각하자. 함수 $f:A\rig
 Strict order $S,S'$가 주어진 집합 $A$와 $A'$를 생각하자. 함수 $f:A\rightarrow A'$가 *순증가함수<sub>strictly increasing function</sub>*라는 것은 $x <_{\tiny S} y\implies f(x) <_{\tiny S'} f(y)$가 항상 참인 것이고, *순감소함수<sub>strictly decreasing function</sub>*라는 것은 $x <_{\tiny S} y\implies f(y)<_{\tiny S'}f(x)$가 항상 성립하는 것이다. 순증가함수, 순감소함수들을 통틀어 *순단조함수<sub>strictly monotone function</sub>*라 한다.
 :::
 
-::: 참고 6
+::: remark 참고 {#rmk-strict}
 정의에 의해 단조인 단사함수는 항상 순단조함수다. 그러나 이 역 또한 항상 성립하는 것은 아니다. 예컨대, $\mathbb{N}$ 위에 strict order $\prec$을 다음의 식
 
 $$m\prec n\iff ((n-m\text{ is even}) \wedge (m<n))$$
 
 으로 정의하고, 이 집합을 $A$라 하자. 즉, $A$에서는 짝수는 짝수끼리, 홀수는 홀수끼리 크기 비교가 가능하지만 짝수와 홀수의 크기 비교는 불가능하다. 또, 자연수 집합 $\mathbb{N}$에 일상적인 strict order $<$를 부여한 ordered set을 $B$라 하자. 그럼 $A$에서 $B$로의 함수 $m\mapsto \lfloor m/2\rfloor$은 순증가지만 단사함수는 아니다.
 
-{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="17.04em" alt="두 chain을 하나로 포개는 순증가함수" %}
+{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="12.88em" alt="두 chain을 하나로 포개는 순증가함수" %}
 :::
 
-::: 명제 7
+::: 명제 6
 $A$, $A'$가 ordered set이고 $u:A\rightarrow A'$, $v:A'\rightarrow A$가 감소함수이며, $v(u(x))\geq x$와 $u(v(x'))\geq x'$이 모든 $x\in A$, $x'\in A'$에 대해 성립한다고 하자. 그럼 $u\circ v\circ u=u$ 이고 $v\circ u\circ v=v$이다.
 :::
 

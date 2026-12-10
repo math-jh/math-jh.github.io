@@ -8,51 +8,25 @@
 \begin{document}
 
 %%FIG A×B 속 R의 projection, image, section (Binary_Relation-1.svg)
+% 인터랙티브 그림 Binary_Relation-1.yml 의 처음 상태 (pr_1 R, pr_2 R).
 % R: center (2.1, 1.65), semi-axes 1.45, 0.62, rotated 38 degrees.
 % extreme points: left (0.895, 0.958), right (3.305, 2.342), bottom (1.281, 0.632), top (2.919, 2.668)
-% A' = [0.95, 1.55] gives R(A') = [0.632, 1.998]; x = 2.95 gives R(x) = [1.609, 2.667]
-\begin{tikzpicture}[scale=0.85]
+% 테두리는 스펙의 view (x [-1.15, 5.1], y [-0.5, 3.75]) 와 같다.
+\begin{tikzpicture}[scale=1.1]
 	\tikzset{R/.style={rotate around={38:(2.1,1.65)}}}
-	% projections
-	\begin{scope}
-		\draw (0,0) rectangle (4.2,3.3);
-		\node[right] at (4.2,0) {$A$};
-		\node[above] at (0,3.3) {$B$};
-		\fill[accent1!20, R] (2.1,1.65) ellipse (1.45 and 0.62);
-		\draw[R] (2.1,1.65) ellipse (1.45 and 0.62);
-		\node at (2.1,1.65) {$R$};
-		\draw[densely dashed, black!50] (0.895,0.958) -- (0.895,0) (3.305,2.342) -- (3.305,0);
-		\draw[densely dashed, black!50] (1.281,0.632) -- (0,0.632) (2.919,2.668) -- (0,2.668);
-		\draw[accent1, line width=1.6pt] (0.895,0) -- (3.305,0);
-		\draw[accent1, line width=1.6pt] (0,0.632) -- (0,2.668);
-		\node[below] at (2.1,0) {$\pr_1R$};
-		\node[left] at (0,1.65) {$\pr_2R$};
-	\end{scope}
-	% image and section
-	\begin{scope}[xshift=6.3cm]
-		\draw (0,0) rectangle (4.2,3.3);
-		\node[right] at (4.2,0) {$A$};
-		\node[above] at (0,3.3) {$B$};
-		\fill[accent1!20, R] (2.1,1.65) ellipse (1.45 and 0.62);
-		\begin{scope}
-			\clip (0.95,0) rectangle (1.55,3.3);
-			\fill[accent1!45, R] (2.1,1.65) ellipse (1.45 and 0.62);
-		\end{scope}
-		\draw[R] (2.1,1.65) ellipse (1.45 and 0.62);
-		\node at (2.35,1.75) {$R$};
-		\draw[densely dashed, black!50] (0.95,0) -- (0.95,3.3) (1.55,0) -- (1.55,3.3);
-		\draw[densely dashed, black!50] (1.281,0.632) -- (0,0.632) (1.55,1.998) -- (0,1.998);
-		\draw[line width=1.6pt] (0.95,0) -- (1.55,0);
-		\node[below] at (1.25,0) {$A'$};
-		\draw[accent1, line width=1.6pt] (0,0.632) -- (0,1.998);
-		\node[left] at (0,1.315) {$R(A')$};
-		\draw[densely dashed, black!50] (2.95,0) -- (2.95,1.609);
-		\draw[densely dashed, black!50] (2.95,1.609) -- (4.2,1.609) (2.95,2.667) -- (4.2,2.667);
-		\draw[accent1, line width=1.6pt] (2.95,1.609) -- (2.95,2.667);
-		\fill (2.95,0) circle (1.6pt) node[below] {$x$};
-		\draw[accent1, line width=1.6pt] (4.2,1.609) -- (4.2,2.667);
-		\node[right] at (4.2,2.138) {$R(x)$};
-	\end{scope}
+	\useasboundingbox (-1.15,-0.5) rectangle (5.1,3.75);
+	\draw (0,0) rectangle (4.2,3.3);
+	\node[right] at (4.2,0) {$A$};
+	\node[above] at (0,3.3) {$B$};
+	\fill[accent1!20, R] (2.1,1.65) ellipse (1.45 and 0.62);
+	\draw[R] (2.1,1.65) ellipse (1.45 and 0.62);
+	\node at (2.3,1.8) {$R$};
+	\draw[densely dashed, black!50] (0.895,0.958) -- (0.895,0) (3.305,2.342) -- (3.305,0);
+	\draw[densely dashed, black!50] (1.281,0.632) -- (0,0.632) (2.919,2.668) -- (0,2.668);
+	\draw[accent1, line width=1.6pt] (0.895,0) -- (3.305,0);
+	\draw[accent1, line width=1.6pt] (0,0.632) -- (0,2.668);
+	\node[below] at (2.1,0) {$\pr_1R$};
+	\node[left] at (0,1.65) {$\pr_2R$};
 \end{tikzpicture}
 
 \end{document}
