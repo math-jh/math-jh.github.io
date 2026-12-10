@@ -58,7 +58,7 @@ $$(aF+bG)'=aF'+bG'=af+bg$$
 
 이제 [§미분법](/ko/math/calculus/differentiation_rules){: data-lid="drxbj" }에서의 여러 함수들의 도함수 공식을 뒤집으면 다음의 기본 공식들을 얻는다. 즉, 각 공식의 우변을 미분하면 피적분함수가 된다.
 
-$$\int x^r\dd{x}=\frac{x^{r+1}}{r+1}+C\ (r \neq -1), \qquad \int \frac{1}{x}\dd{x}=\ln\lvert x\rvert+C,$$
+$$\int x^r\dd{x}=\frac{x^{r+1}}{r+1}+C \quad (r \neq -1), \qquad \int \frac{1}{x}\dd{x}=\ln\lvert x\rvert+C,$$
 
 $$\int e^x\dd{x}=e^x+C, \qquad \int \cos x\dd{x}=\sin x+C, \qquad \int \sin x\dd{x}=-\cos x+C,\qquad \int \sec^2 x\dd{x}=\tan x+C,$$
 
