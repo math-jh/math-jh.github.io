@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\usetikzlibrary{matrix, backgrounds}
+\begin{document}
+
+%%FIG Cantor의 diagonal argument를 나타낸 표 (Operation_of_Cardinals-1.svg)
+% entry in row f(x_i), column x_j is 1 if x_j is in f(x_i) and 0 otherwise.
+% the row X flips the diagonal.
+\begin{tikzpicture}
+	\matrix (m) [matrix of math nodes, nodes in empty cells, nodes={minimum width=2.4em, minimum height=1.7em, anchor=center}] {
+		       & x_1 & x_2 & x_3 & x_4 & \cdots \\
+		f(x_1) & 1 & 0 & 1 & 1 & \cdots \\
+		f(x_2) & 0 & 0 & 1 & 0 & \cdots \\
+		f(x_3) & 1 & 1 & 1 & 0 & \cdots \\
+		f(x_4) & 0 & 1 & 0 & 0 & \cdots \\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \ddots \\
+		|[text=accent1]| X & |[text=accent1]| 0 & |[text=accent1]| 1 & |[text=accent1]| 0 & |[text=accent1]| 1 & |[text=accent1]| \cdots \\
+	};
+	\begin{scope}[on background layer]
+		\foreach \i in {2,...,5} {
+			\fill[accent1!20] (m-\i-\i.south west) rectangle (m-\i-\i.north east);
+		}
+	\end{scope}
+	\draw (m-1-1.south west) -- (m-1-6.south east);
+	\draw (m-1-1.north east) -- (m-7-1.south east);
+	\draw (m-6-1.south west) -- (m-6-6.south east);
+\end{tikzpicture}
+
+\end{document}

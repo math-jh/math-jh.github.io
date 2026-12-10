@@ -1,0 +1,43 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG P({a,b,c})의 principal ideal과 principal filter (Filter_and_Ideal-1.svg)
+\begin{tikzpicture}[x=1cm, y=1.3cm]
+	\coordinate (0) at (0,0);
+	\coordinate (a) at (-2,1);
+	\coordinate (b) at (0,1);
+	\coordinate (c) at (2,1);
+	\coordinate (ab) at (-2,2);
+	\coordinate (ac) at (0,2);
+	\coordinate (bc) at (2,2);
+	\coordinate (abc) at (0,3);
+	% hulls: a thick bevel-joined stroke pads each polygon and a disc at every vertex
+	% rounds the corners (dvisvgm writes round joins as bevel)
+	\filldraw[fill=accent1!20, draw=accent1!20, line width=0.84cm, line join=bevel]
+		(0) -- (a) -- (ab) -- (b) -- cycle;
+	\foreach \p in {0,a,ab,b} { \fill[accent1!20] (\p) circle (0.42cm); }
+	\filldraw[fill=accent2!25, draw=accent2!25, line width=0.84cm, line join=bevel]
+		(c) -- (bc) -- (abc) -- (ac) -- cycle;
+	\foreach \p in {c,bc,abc,ac} { \fill[accent2!25] (\p) circle (0.42cm); }
+	\node (n0) at (0) {$\emptyset$};
+	\node (na) at (a) {$\{a\}$};
+	\node (nb) at (b) {$\{b\}$};
+	\node (nc) at (c) {$\{c\}$};
+	\node (nab) at (ab) {$\{a,b\}$};
+	\node (nac) at (ac) {$\{a,c\}$};
+	\node (nbc) at (bc) {$\{b,c\}$};
+	\node (nabc) at (abc) {$\{a,b,c\}$};
+	\draw (n0) -- (na) (n0) -- (nb) (n0) -- (nc);
+	\draw (na) -- (nab) (na) -- (nac) (nb) -- (nab) (nb) -- (nbc) (nc) -- (nac) (nc) -- (nbc);
+	\draw (nab) -- (nabc) (nac) -- (nabc) (nbc) -- (nabc);
+	\node[left] at (-2.6,1.5) {$\downarrow\{a,b\}$};
+	\node[right] at (2.6,1.5) {$\uparrow\{c\}$};
+\end{tikzpicture}
+
+\end{document}

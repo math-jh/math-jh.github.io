@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG N×N의 대각선 열거 (Natural_Numbers-1.svg)
+% the point (a, b) sits at x = a, y = b; the path runs along a + b = d for d = 0, 1, 2, 3
+% (dashed arrows jump from (d, 0) to (0, d + 1)).
+\begin{tikzpicture}[scale=0.95]
+	\foreach \i in {0,...,4} {
+		\node[below=2pt] at (\i,-0.2) {$\i$};
+		\node[left=2pt] at (-0.2,\i) {$\i$};
+		\foreach \j in {0,...,4} {
+			\pgfmathtruncatemacro\d{\i+\j}
+			\ifnum\d<4
+				\fill (\i,\j) circle (1.8pt);
+			\else
+				\fill[black!50] (\i,\j) circle (1.8pt);
+			\fi
+		}
+	}
+	\fill (0,4) circle (1.8pt);
+	\foreach \d in {1,2,3} {
+		\pgfmathtruncatemacro\dm{\d-1}
+		\foreach \i in {0,...,\dm} {
+			\draw[->, accent1, shorten >=3pt, shorten <=3pt] (\i,\d-\i) -- (\i+1,\d-\i-1);
+		}
+	}
+	\foreach \d in {0,...,3} {
+		\draw[->, densely dashed, black!50, shorten >=3pt, shorten <=3pt] (\d,0) -- (0,\d+1);
+	}
+\end{tikzpicture}
+
+\end{document}

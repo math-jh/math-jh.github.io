@@ -43,6 +43,8 @@ $$\uparrow x=\{y\in A\mid y\geq x\}$$
 is a filter of $A$, and such a filter is called a *principal filter*.
 :::
 
+{% diagram Math/Set_Theory/Filter_and_Ideal-1.svg width="22.90em" alt="A principal ideal and a principal filter of P({a,b,c})" %}
+
 We are mostly interested in the case where $A$ is a lattice. In this case, ([§Directed Sets, ⁋Definition 4](/en/math/set_theory/directed_set#def4){: data-lid="hmj9a" })
 
 - A nonempty lower set $I$ is an ideal if and only if $x\vee y\in I$ for all $x,y\in I$.

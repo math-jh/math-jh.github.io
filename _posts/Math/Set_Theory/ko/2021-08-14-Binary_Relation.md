@@ -113,6 +113,8 @@ $$R(A)=\pr_2\{z\in R\mid\text{$\pr_1z\in A$}\}\subseteq\pr_2R$$
 
 이 집합을 마치 $x$에서의 $R$의 함숫값처럼 $R(x)$로 적기도 한다. 이 <em-ko>함숫값</em-ko>은 유일하지 않으며, 따라서 $R(x)$ 또한 여러 개의 원소를 가질 수 있다.
 
+{% diagram Math/Set_Theory/Binary_Relation-1.svg width="33.48em" alt="A×B 속 R의 projection, image, section" %}
+
 ---
 **참고문헌**
 
