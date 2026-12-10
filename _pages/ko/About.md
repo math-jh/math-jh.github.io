@@ -10,7 +10,7 @@ header:
   loop_video: /assets/images/Pages/Home/Hyperboloid_wind.mp4
   scroll_wind: true
   image_description: "일엽쌍곡면 실 모형"
-  caption: "Rendered in [Blender](https://www.blender.org/)<br/>Scene scripted by Claude Opus 5.5"
+  caption: "Scene scripted by Claude Opus 5.5<br/>Rendered in [Blender](https://www.blender.org/)"
 sidebar: 
     nav: "category-ko"
 

@@ -7,7 +7,7 @@ header:
   overlay_image: /assets/images/Pages/Home/Hyperboloid.jpg
   loop_video: /assets/images/Pages/Home/Hyperboloid.mp4
   overlay_filter: 0.75
-  caption: "Rendered in [Blender](https://www.blender.org/)<br/>Scene scripted by Claude Opus 5.5"
+  caption: "Scene scripted by Claude Opus 5.5<br/>Rendered in [Blender](https://www.blender.org/)"
   actions:
     - label: "<span class='material-icons md-18' style='vertical-align:-.2em'>article_person</span>  About"
       url: "/en/about"
