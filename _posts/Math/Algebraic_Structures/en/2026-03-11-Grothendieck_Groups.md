@@ -189,6 +189,8 @@ In this way, we have obtained the abelian group $K(S)$ we wanted. In particular,
 For the monoid $(\mathbb{N},+)$, the abelian group obtained through the above process is written as $(\mathbb{Z},+)$.
 :::
 
+{% interactive Math/Algebraic_Structures/Grothendieck_Groups-5 width="16em" alt="The equivalence class in N×N representing an integer k" %}
+
 ## Monoid of fractions
 
 In the discussion above, we obtained $K(S)$ by adding inverses of all elements of $S$. Meanwhile, looking at [Definition 6](#def6){: data-lid="q8wgx" }, what we actually do is add inverses only for the elements of the subset $\mathbb{N}\setminus\{0\}$ of $\mathbb{N}$. This can also be obtained by slightly modifying the discussions above; we omit the proofs and examine only the process.

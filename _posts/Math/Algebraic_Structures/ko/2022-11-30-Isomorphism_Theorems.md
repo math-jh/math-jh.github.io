@@ -95,6 +95,12 @@ $$nkN=kn'N=kN=\pi(k)=\pi(\iota(k))\in\im(\pi\iota)$$
 을 만족하므로 원하는 결과를 얻는다.
 :::
 
+정리 5에 등장하는 네 subgroup을 inclusion에 따라 아래에서 위로 그리면 다음 그림
+
+{% diagram Math/Algebraic_Structures/Isomorphism_Theorems-1.svg width="13.62em" alt="second isomorphism theorem의 네 subgroup" %}
+
+과 같으며, 정리 5는 마주보는 두 변에 해당하는 quotient $K/(N\cap K)$와 $NK/N$이 isomorphic하다는 것이다.
+
 ## The third isomorphism theorem
 
 ::: 정리 6 (The third isomorphism theorem)

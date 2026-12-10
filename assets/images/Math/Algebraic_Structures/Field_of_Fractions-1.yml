@@ -1,0 +1,40 @@
+# Q 도입 문단 뒤. 고른 유리수 A/P 를 나타내는 equivalence class, 즉 Z×(Z∖{0}) 의 원소 (b, q) 중 Aq = bP 인 것들만 칠하고,
+# 그 점들을 지나는 원점 직선을 옅은 띠로 깐다. 가로축이 분모 p, 세로축이 분자 a 라서 (Grothendieck 군 글 정의 7 의 (a, p))
+# (b, q) 는 점 (q, b) 에 찍히고 직선의 기울기가 곧 그 유리수다 (u = (P, A) 방향 단위벡터, 띠 = 직선에서 법선 방향으로 ±w).
+# 단추 순서와 (A, P) 의 대응은 아래 if 사슬이 정한다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-4.8, 4.8]
+  y: [-4.8, 4.8]
+params:
+  r: { choice: ['$-1$', '$-1/2$', '$0$', '$1/3$', '$1/2$', '$1$', '$2$'], value: '$1/2$' }
+let:
+  A: if(r == 0, -1, if(r == 1, -1, if(r == 2, 0, if(r == 6, 2, 1))))
+  P: if(r == 1, 2, if(r == 3, 3, if(r == 4, 2, 1)))
+  ux: P / sqrt(A^2 + P^2)
+  uy: A / sqrt(A^2 + P^2)
+  L: 9
+  w: 0.17
+draw:
+  - polygon: [['L * ux - w * uy', 'L * uy + w * ux'], ['L * ux + w * uy', 'L * uy - w * ux'], ['-L * ux + w * uy', '-L * uy - w * ux'], ['-L * ux - w * uy', '-L * uy + w * ux']]
+    stroke: none
+    opacity: 0.3
+    clip: [[-4.8, 4.8], [-4.8, 4.8]]
+    style: accent
+  - point: [q, b]
+    for: [[b, -4, 4], [q, -4, 4]]
+    if: (q != 0) * (A * q != b * P)
+    size: 6
+    style: muted
+  - point: [q, b]
+    for: [[b, -4, 4], [q, -4, 4]]
+    if: (q != 0) * (A * q == b * P)
+    size: 9
+    style: accent
+  - text: 'p'
+    at: [4.8, 0]
+    pos: above left
+  - text: 'a'
+    at: [0, 4.8]
+    pos: below right

@@ -1,0 +1,35 @@
+# 정의 6 뒤. N×N 의 점 (a, b) 중 a - b = k 인 것, 즉 정수 k 를 나타내는 equivalence class 의 원소들만 칠하고,
+# 그 점들을 지나는 직선 a - b = k 를 옅은 띠로 깐다 (띠 = 직선에서 법선 (1, -1) 방향으로 ±w 만큼 벌린 사각형).
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.7, 6.9]
+  y: [-0.7, 6.9]
+params:
+  k: { slider: [-5, 5], step: 1, value: 2 }
+let:
+  L: 12
+  w: 0.17
+draw:
+  - polygon: [['k + L + w', 'L - w'], ['k + L - w', 'L + w'], ['k - L - w', '-L + w'], ['k - L + w', '-L - w']]
+    stroke: none
+    opacity: 0.3
+    clip: [[-0.35, 6.9], [-0.35, 6.9]]
+    style: accent
+  - point: [i, j]
+    for: [[i, 0, 6], [j, 0, 6]]
+    if: i - j != k
+    size: 6
+    style: muted
+  - point: [i, j]
+    for: [[i, 0, 6], [j, 0, 6]]
+    if: i - j == k
+    size: 9
+    style: accent
+  - text: 'a'
+    at: [6.9, 0]
+    pos: above left
+  - text: 'b'
+    at: [0, 6.9]
+    pos: below right
+readout: 'a - b = \val{k}'
