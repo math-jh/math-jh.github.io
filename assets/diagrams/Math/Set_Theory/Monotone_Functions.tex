@@ -1,0 +1,35 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 두 chain을 하나로 포개는 순증가함수 (Monotone_Functions-1.svg)
+% left column: even part of A, right column: odd part of A, middle: B = (N, <)
+\begin{tikzpicture}[x=1.3cm, y=0.95cm]
+	\foreach \k in {0,...,3} {
+		\pgfmathtruncatemacro\e{2*\k}
+		\pgfmathtruncatemacro\o{2*\k+1}
+		\node (e\k) at (0,\k) {$\e$};
+		\node (o\k) at (4,\k) {$\o$};
+		\node (b\k) at (2,\k) {$\k$};
+	}
+	\foreach \col in {e,o,b} {
+		\draw (\col0) -- (\col1) -- (\col2) -- (\col3);
+	}
+	\node at (0,3.9) {$\vdots$};
+	\node at (2,3.9) {$\vdots$};
+	\node at (4,3.9) {$\vdots$};
+	\foreach \k in {0,...,3} {
+		\draw[->, accent1, shorten >=2pt, shorten <=2pt] (e\k) -- (b\k);
+		\draw[->, accent1, shorten >=2pt, shorten <=2pt] (o\k) -- (b\k);
+	}
+	\node at (0,-0.9) {$A$};
+	\node at (2,-0.9) {$B$};
+	\node at (4,-0.9) {$A$};
+\end{tikzpicture}
+
+\end{document}

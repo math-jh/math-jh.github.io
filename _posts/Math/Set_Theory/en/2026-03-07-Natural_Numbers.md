@@ -167,6 +167,8 @@ From the following sequence,
 $$(0,0),\quad (0,1),(1,0),\quad (0,2),(1,1),(2,0),\quad \cdots$$
 
 this is clear.
+
+{% diagram Math/Set_Theory/Natural_Numbers-1.svg width="13.87em" alt="Diagonal enumeration of N×N" %}
 :::
 
 ::: Proof (Proposition 13)

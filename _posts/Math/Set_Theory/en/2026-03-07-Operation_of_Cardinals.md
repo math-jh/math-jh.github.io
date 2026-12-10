@@ -126,6 +126,8 @@ Since $x\mapsto \{x\}$ is an injection from $\mathfrak{a}$ into the power set, $
 Let $X$ be the set of elements satisfying $x\not\in f(x)$ among all $x\in\mathfrak{a}$. If $x\in X$, then $x\not\in f(x)$, so $f(x)\neq X$; conversely, if $x\not\in X$, then $x\in f(x)$, so again $f(x)\neq X$. Therefore $X\not\in f(\mathfrak{a})$, and the proof is complete.
 :::
 
+{% diagram Math/Set_Theory/Operation_of_Cardinals-1.svg width="16.23em" alt="Table for Cantor's diagonal argument" %}
+
 If $\mathfrak{a}$ is a finite set and $\mathfrak{a}\geq\mathbf{2}$, there always exists some cardinal between $\mathfrak{a}$ and $\mathbf{2}^\mathfrak{a}$. However, in the infinite case, this is not so obvious. For example, while it is obvious from the above proposition that the size of the power set of $\mathbb{N}$ is larger than the size of the set of natural numbers $\mathbb{N}$, it is not easy to predict whether any cardinal lies between the two.
 
 To write more rigorously, we defined $\aleph_0,\aleph_1,\ldots$ as initial ordinals. If we construct a new sequence of cardinals by the equation

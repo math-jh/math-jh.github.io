@@ -1,0 +1,41 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG ω²까지의 ordinal을 나타낸 성냥개비 그림 (Ordinals-1.svg)
+% block k (the ordinals omega*k + n) occupies [S_k, S_{k+1}], S_k = W(1 - 2^{-k});
+% inside a block the n-th stick sits at S_k + L_k(1 - q^n), L_k = S_{k+1} - S_k.
+% \N = number of successor sticks drawn in block k (until the gaps get too thin).
+\begin{tikzpicture}
+	\def\W{9.5}
+	\def\q{0.6}
+	\foreach \k/\N in {0/6, 1/5, 2/4, 3/2, 4/1} {
+		\pgfmathsetmacro\S{\W*(1-0.5^\k)}
+		\pgfmathsetmacro\L{\W*0.5^(\k+1)}
+		\foreach \n in {1,...,\N} {
+			\pgfmathsetmacro\x{\S+\L*(1-\q^\n)}
+			\pgfmathsetmacro\h{0.9*0.9^\n*0.92^\k}
+			\draw (\x,0) -- (\x,\h);
+		}
+	}
+	\draw (0,0) -- (0,0.9);
+	\foreach \k in {1,...,6} {
+		\pgfmathsetmacro\S{\W*(1-0.5^\k)}
+		\pgfmathsetmacro\h{1.35*0.94^\k}
+		\draw[accent1] (\S,0) -- (\S,\h);
+	}
+	\draw[accent1] (\W,0) -- (\W,1.75);
+	\pgfmathsetmacro\xa{\W*0.5*(1-\q)}
+	\pgfmathsetmacro\xb{\W*0.5*(1-\q^2)}
+	\pgfmathsetmacro\xc{\W*0.5+\W*0.25*(1-\q)}
+	\foreach \x/\lab in {0/0, \xa/1, \xb/2, {\W*0.5}/\omega, \xc/\omega+1, {\W*0.75}/\omega\cdot 2, {\W*0.875}/\omega\cdot 3, \W/\omega^2} {
+		\node[anchor=base] at (\x,-0.5) {$\lab$};
+	}
+\end{tikzpicture}
+
+\end{document}
