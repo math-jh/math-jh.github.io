@@ -1,0 +1,24 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Q(∛2, ω)의 subextension과 S_3의 subgroup의 대응 (Fundamental_Theorem_of_Galois_Theory-1.svg)
+\begin{tikzpicture}[every node/.style={inner sep=2.5pt, align=center}]
+	% 칸마다 위에 subextension, 아래에 그에 대응하는 subgroup. 높이는 Q 위의 degree.
+	% 선은 아래에서 위로 읽으면 field 의 포함, 위에서 아래로 읽으면 group 의 포함.
+	% 세 해 α, ωα, ω^2α 를 차례로 1, 2, 3 으로 보고 S_3 의 원소를 cycle 로 적는다.
+	\node (L)  at (2,5.4)   {$\mathbb{L}$\\ \textcolor{accent2}{$1$}};
+	\node (F1) at (0,2.7)   {$\mathbb{Q}(\alpha)$\\ \textcolor{accent2}{$\langle(2~3)\rangle$}};
+	\node (F2) at (2,2.7)   {$\mathbb{Q}(\omega\alpha)$\\ \textcolor{accent2}{$\langle(1~3)\rangle$}};
+	\node (F3) at (4,2.7)   {$\mathbb{Q}(\omega^2\alpha)$\\ \textcolor{accent2}{$\langle(1~2)\rangle$}};
+	\node (Fw) at (6.1,1.8) {$\mathbb{Q}(\omega)$\\ \textcolor{accent2}{$A_3$}};
+	\node (Q)  at (2,0)     {$\mathbb{Q}$\\ \textcolor{accent2}{$S_3$}};
+	\foreach \f in {F1,F2,F3,Fw} { \draw (Q) -- (\f); \draw (\f) -- (L); }
+\end{tikzpicture}
+
+\end{document}
