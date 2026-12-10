@@ -76,6 +76,12 @@ $$\coim(f)=\coker(\ker(f))$$
 
 으로 정의한다.
 
+$f\circ i=0$이므로 $f$는 $i$의 cokernel $A\rightarrow\coim f$를 거쳐 가고, $p\circ f=0$이고 cokernel은 epimorphism이므로 이렇게 얻은 $\coim f\rightarrow B$에 $p$를 합성한 것도 $0$이다. 따라서 이는 다시 $p$의 kernel $\im f=\ker(\coker f)$를 거쳐 가고, 다음의 diagram
+
+{% diagram Math/Category_Theory/Abelian_Categories-1.svg width="24.13em" alt="f의 kernel, coimage, image, cokernel" %}
+
+을 얻는다.
+
 일반적인 abelian category에서, monomorphism $f:A\rightarrow B$가 주어진다면 $\coker f$를 *quotient object*라 부르고 $B\rightarrow B/A$, 혹은 더 간단히 $B/A$라 표기한다. 
 
 ## 사슬 복합체
