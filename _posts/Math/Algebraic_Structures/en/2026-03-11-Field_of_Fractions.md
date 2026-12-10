@@ -21,6 +21,8 @@ The monoid of natural numbers $\mathbb{N}$ defined in [\[Set Theory\] §Natural 
 
 If we forget the additive structure of $\mathbb{Z}$ and remember only the multiplicative structure, then $(\mathbb{Z},\cdot,1)$ is a commutative monoid. What we need to do is add reciprocals, and since $1/0$ is undefined, if we set $S=\mathbb{Z}\setminus\{0\}$ and consider the monoid of fractions from [§Grothendieck Group, ⁋Definition 7](/en/math/algebraic_structures/Grothendieck_groups#def7){: data-lid="48cpl" }, we obtain the multiplicative monoid $\mathbb{Q}$.
 
+{% interactive Math/Algebraic_Structures/Field_of_Fractions-1 width="18em" alt="The equivalence class in Z×(Z∖{0}) representing a rational number" %}
+
 In general, this process is made possible by the following theorem.
 
 ::: Theorem 1

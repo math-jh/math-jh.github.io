@@ -95,6 +95,12 @@ $$nkN=kn'N=kN=\pi(k)=\pi(\iota(k))\in\im(\pi\iota)$$
 which yields the desired result.
 :::
 
+Drawing the four subgroups appearing in Theorem 5 from bottom to top according to inclusion gives the following figure,
+
+{% diagram Math/Algebraic_Structures/Isomorphism_Theorems-1.svg width="13.62em" alt="The four subgroups of the second isomorphism theorem" %}
+
+and Theorem 5 says that the quotients $K/(N\cap K)$ and $NK/N$ corresponding to the two opposite edges are isomorphic.
+
 ## The third isomorphism theorem
 
 ::: Theorem 6 (The third isomorphism theorem)

@@ -187,6 +187,8 @@ $$\begin{aligned}\bar{f}\left([(a_1,b_1)]+[(a_2, b_2)]\right)&=\bar{f}\left([(a_
 Monoid $(\mathbb{N},+)$에 대하여, 위의 과정을 통해 얻어지는 abelian group을 $(\mathbb{Z},+)$으로 적는다.
 :::
 
+{% interactive Math/Algebraic_Structures/Grothendieck_Groups-5 width="16em" alt="N×N에서 정수 k를 나타내는 equivalence class" %}
+
 ## Monoid of fractions
 
 위의 논의에서 우리는 $S$의 모든 원소들의 역원을 추가하여 $K(S)$를 얻었다. 한편 [정의 6](#def6){: data-lid="q8wgx" }을 살펴보면 우리가 실제로 하는 것은 $\mathbb{N}$의 부분집합 $\mathbb{N}\setminus\{0\}$의 원소들의 역원만 추가하는 것이다. 이 또한 위의 논의들을 약간 수정하면 얻어질 수 있는데, 증명은 생략하고 과정들만 살펴보자.
