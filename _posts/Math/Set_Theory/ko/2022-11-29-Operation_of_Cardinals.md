@@ -131,9 +131,11 @@ $x\mapsto \{x\}$가 $\mathfrak{a}$에서 멱집합으로의 단사함수이므�
 $X$가 $x\not\in f(x)$를 만족하는 모든 $x\in\mathfrak{a}$들의 집합이라 하자. 만일 $x\in X$라면, $x\not\in f(x)$이고 따라서 $f(x)\neq X$이며, 반대로 $x\not\in X$라면 $x\in f(x)$이므로 다시 $f(x)\neq X$이다. 따라서 $X\not\in f(\mathfrak{a})$이므로 증명이 완료되었다. 
 :::
 
-$\mathfrak{a}$의 원소 $x_1,x_2,\ldots$를 행과 열에 놓고, $f(x_i)$의 행과 $x_j$의 열이 만나는 칸에 $x_j\in f(x_i)$이면 $1$, 아니면 $0$을 적자. 그럼 $X$의 행은 이 표의 대각선을 뒤집은 것이므로, 모든 $i$에 대하여 $i$번째 칸에서 $f(x_i)$의 행과 다르다.
+위 증명의 $f:\mathfrak{a}\rightarrow\mathcal{P}(\mathfrak{a})$에 대하여, $\mathfrak{a}$의 원소 $x_1,x_2,\ldots$를 행과 열에 놓고, $f(x_i)$의 행과 $x_j$의 열이 만나는 칸에 $x_j\in f(x_i)$이면 $1$, 아니면 $0$을 적자. 그럼 $X$의 행은 이 표의 대각선을 뒤집은 것이므로, 모든 $i$에 대하여 $i$번째 칸에서 $f(x_i)$의 행과 다르다.
 
 {% diagram Math/Set_Theory/Operation_of_Cardinals-1.svg width="16.23em" alt="Cantor의 diagonal argument를 나타낸 표" %}
+
+편의상 $\mathfrak{a}$의 원소를 $x_1,x_2,\ldots$로 나열했지만, $\mathfrak{a}$가 uncountable이어도 행과 열을 $\mathfrak{a}$의 원소 전체로 두면 $X$는 같은 방식으로 정의되고, 위의 증명은 정확히 이를 적은 것이다.
 
 만약 $\mathfrak{a}$가 유한집합이고 $\mathfrak{a}\geq\mathbf{2}$라면, $\mathfrak{a}$와 $\mathbf{2}^\mathfrak{a}$ 사이에는 항상 어떤 cardinal이 존재한다. 그런데 무한대인 경우에는 이것이 그렇게 자명하지 않다. 예를 들어, 자연수집합 $\mathbb{N}$의 크기보다, $\mathbb{N}$의 멱집합의 크기가 더 큰 것은 위의 명제에 의해 자명하지만 그 둘 사이에 어떠한 cardinal이 있을것인지는 쉽게 예측할 수 없다.
 

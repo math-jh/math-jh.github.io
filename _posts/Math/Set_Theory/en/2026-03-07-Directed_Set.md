@@ -75,7 +75,7 @@ From a totally ordered set $A$ to an ordered set $B$, every strictly monotone fu
 Let $f$ be a strictly monotone function. Then for any $x\neq y$, we have $x > y$ or $x < y$, so $f(x) > f(y)$ or $f(x) < f(y)$, and thus $f(x)\neq f(y)$, so that $f$ is injective. In particular, if $f$ is strictly increasing, we must show $f(x)\leq f(y)\implies x\leq y$, whose contrapositive is obvious.
 :::
 
-The proposition above also did not hold for general ordered sets. ([§Monotone Functions, ⁋Remark 6](/en/math/set_theory/monotone_functions#rmk6){: data-lid="5iy57" })
+The proposition above also did not hold for general ordered sets. ([§Monotone Functions, ⁋Remark](/en/math/set_theory/monotone_functions#rmk-strict){: data-lid="5iy57" })
 
 ::: Proposition 7
 Let $A$ be a totally ordered set and let $X$ be a subset of it. Then $b\in A$ is the supremum of $X$ if and only if $b$ is an upper bound of $X$ and, for every $c < b$ with $c\in A$, there exists $x\in X$ such that $c < x\leq b$.

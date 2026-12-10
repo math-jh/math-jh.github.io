@@ -79,17 +79,17 @@ And replacing $\leq$ with $<$, we obtain the following definition.
 Given strict orders $S,S'$, consider sets $A$ and $A'$. A function $f:A\rightarrow A'$ is a *strictly increasing function* if $x <_{\tiny S} y\implies f(x) <_{\tiny S'} f(y)$ is always true, and a *strictly decreasing function* if $x <_{\tiny S} y\implies f(y)<_{\tiny S'}f(x)$ always holds. Strictly increasing and strictly decreasing functions are collectively called *strictly monotone functions*.
 :::
 
-::: Remark 6
+::: remark Remark {#rmk-strict}
 By definition, an injective monotone function is always strictly monotone. However, the converse does not always hold. For example, on $\mathbb{N}$, define a strict order $\prec$ by
 
 $$m\prec n\iff ((n-m\text{ is even}) \wedge (m<n))$$
 
 and let this set be $A$. That is, in $A$, even numbers can be compared with even numbers and odd numbers with odd numbers, but no comparison is possible between even and odd numbers. Also, let the ordered set obtained by endowing the set of natural numbers $\mathbb{N}$ with the usual strict order $<$ be $B$. Then the function from $A$ to $B$ given by $m\mapsto \lfloor m/2\rfloor$ is strictly increasing but not injective.
 
-{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="17.04em" alt="A strictly increasing function folding two chains onto one" %}
+{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="12.88em" alt="A strictly increasing function folding two chains onto one" %}
 :::
 
-::: Proposition 7
+::: Proposition 6
 Let $A$ and $A'$ be ordered sets, let $u:A\rightarrow A'$ and $v:A'\rightarrow A$ be decreasing functions, and suppose that $v(u(x))\geq x$ and $u(v(x'))\geq x'$ hold for all $x\in A$ and $x'\in A'$. Then $u\circ v\circ u=u$ and $v\circ u\circ v=v$.
 :::
 

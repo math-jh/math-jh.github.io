@@ -126,7 +126,11 @@ Since $x\mapsto \{x\}$ is an injection from $\mathfrak{a}$ into the power set, $
 Let $X$ be the set of elements satisfying $x\not\in f(x)$ among all $x\in\mathfrak{a}$. If $x\in X$, then $x\not\in f(x)$, so $f(x)\neq X$; conversely, if $x\not\in X$, then $x\in f(x)$, so again $f(x)\neq X$. Therefore $X\not\in f(\mathfrak{a})$, and the proof is complete.
 :::
 
+For the $f:\mathfrak{a}\rightarrow\mathcal{P}(\mathfrak{a})$ of the proof above, place the elements $x_1,x_2,\ldots$ of $\mathfrak{a}$ along the rows and the columns, and in the cell where the row of $f(x_i)$ meets the column of $x_j$, write $1$ if $x_j\in f(x_i)$ and $0$ otherwise. Then the row of $X$ is the diagonal of this table with every entry flipped, so for every $i$ it differs from the row of $f(x_i)$ in the $i$-th cell.
+
 {% diagram Math/Set_Theory/Operation_of_Cardinals-1.svg width="16.23em" alt="Table for Cantor's diagonal argument" %}
+
+We listed the elements of $\mathfrak{a}$ as $x_1,x_2,\ldots$ only for convenience; even if $\mathfrak{a}$ is uncountable, taking all elements of $\mathfrak{a}$ as the rows and columns defines $X$ in the same way, and the proof above is exactly this.
 
 If $\mathfrak{a}$ is a finite set and $\mathfrak{a}\geq\mathbf{2}$, there always exists some cardinal between $\mathfrak{a}$ and $\mathbf{2}^\mathfrak{a}$. However, in the infinite case, this is not so obvious. For example, while it is obvious from the above proposition that the size of the power set of $\mathbb{N}$ is larger than the size of the set of natural numbers $\mathbb{N}$, it is not easy to predict whether any cardinal lies between the two.
 
