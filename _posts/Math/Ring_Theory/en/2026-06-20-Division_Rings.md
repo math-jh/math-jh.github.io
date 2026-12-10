@@ -93,6 +93,10 @@ and therefore
 
 $$\lvert q-\zeta^m\rvert^2-(q-1)^2=q^2-2q\cos m\theta+1-(q^2-2q+1)=2q(1-\cos m\theta)\geq 0$$
 
+This says that the circle with center $q$ and radius $q-1$ is tangent to the unit circle at $1$, so that all other points of the unit circle lie outside this circle. For instance, if $q=2$ and $n=8$, this is as in the following figure.
+
+{% diagram Math/Ring_Theory/Division_Rings-1.svg width="22.03em" alt="The unit circle and the circle with center q and radius q-1" %}
+
 For every primitive root $\zeta^m$, we have $\lvert q-\zeta^m\rvert\geq q-1\geq 1$, and in particular
 
 $$\lvert\Phi_n(q)\rvert=\prod_{\substack{1\leq m\leq n\\ \gcd(m,n)=1}}\lvert q-\zeta^m\rvert\geq\lvert q-\zeta\rvert\geq q-1$$
