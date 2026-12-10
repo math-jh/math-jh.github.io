@@ -1769,20 +1769,20 @@ B:
   primary: en
   note: 'Calculus 카테고리 글에서는 한글 ''위로 유계'' 유지'
   defs:
-  - label: '[집합론] §순서집합의 원소들'
-    url: /ko/math/set_theory/elements_in_ordered_set
   - label: '[미적분학] §수열의 극한'
     url: /ko/math/calculus/sequences
+  - label: '[집합론] §순서집합의 원소들'
+    url: /ko/math/set_theory/elements_in_ordered_set
 - id: bounded_below
   en: bounded below
   ko: 아래로 유계
   primary: en
   note: 'Calculus 카테고리 글에서는 한글 ''아래로 유계'' 유지'
   defs:
-  - label: '[집합론] §순서집합의 원소들'
-    url: /ko/math/set_theory/elements_in_ordered_set
   - label: '[미적분학] §수열의 극한'
     url: /ko/math/calculus/sequences
+  - label: '[집합론] §순서집합의 원소들'
+    url: /ko/math/set_theory/elements_in_ordered_set
 - id: bounded_function
   en: bounded function
   ko: 유계함수
