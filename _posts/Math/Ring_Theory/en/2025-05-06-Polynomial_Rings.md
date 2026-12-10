@@ -228,8 +228,6 @@ is the unique polynomial that satisfies, for each $i$, $u(a_i)=b_i$ and has degr
 Uniqueness is trivial by the above argument, and it remains only to verify that evaluating $u$ at each $a_i$ yields the value $b_i$. If $j\neq i$, the numerator of $u_j$ contains the factor $\x-a_i$, so $u_j(a_i)=0$; and since $u_i(a_i)=1$, we obtain $u(a_i)=b_i$. 
 :::
 
-The fact seen above, that a polynomial of degree $n$ over an integral domain has at most $n$ roots, is also used in number theory. For a prime number $p$, $\mathbb{Z}/p\mathbb{Z}$ is a field ([§Units and Zero Divisors, ⁋Example 7](/en/math/ring_theory/units_and_zero_divisors#ex7){: data-lid="zj4hz" }), so for a polynomial with integer coefficients whose leading coefficient is not divisible by $p$, of degree $n$, $f$, the congruence $f(x)\equiv 0\pmod{p}$ has, modulo $p$, at most $n$ solutions.
-
 On the other hand, a useful method for finding multiple roots is to differentiate the given polynomial. We can define algebraically what a derivation is ([\[Multilinear Algebra\] §Derivations](/en/math/multilinear_algebra/derivations){: data-lid="dhqm2" }), but in this category, without such discussion, we choose to define $D: A[\x] \rightarrow A[\x]$ by the following formula:
 
 $$D:\left(u(\x)=\sum_{i=0}^n a_i\x^i\right)\mapsto \left((Du)(\x)=\sum_{i=1}^n i.a_i\x^{i-1}\right)\tag{$\ast$}$$

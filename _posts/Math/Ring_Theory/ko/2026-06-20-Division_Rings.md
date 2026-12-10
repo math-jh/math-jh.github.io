@@ -84,7 +84,7 @@ Cyclotomic polynomial에 $q$를 대입하면 [정의 3](#def3){: data-lid="oxsio
 
 $$\Phi_n(q)=\prod_{\substack{1\leq m\leq n\\ \gcd(m,n)=1}}(q-\zeta^m)$$
 
-이다. 각 인수의 절댓값을 아래에서 평가한다. $\zeta=\cos\theta+i\sin\theta$ ($\theta\neq 0$)이라 하면
+이다. 우리 주장은 각 인수의 절댓값이 $q-1$ 이상이고 따라서 원하는 부등식이 성립한다는 것이다. 이를 계산하기 위해 $\zeta=\cos\theta+i\sin\theta$이라 하면
 
 $$\lvert q-\zeta^m\rvert^2=(q-\cos m\theta)^2+\sin^2 m\theta=q^2-2q\cos m\theta+1$$
 
@@ -92,13 +92,11 @@ $$\lvert q-\zeta^m\rvert^2=(q-\cos m\theta)^2+\sin^2 m\theta=q^2-2q\cos m\theta+
 
 $$\lvert q-\zeta^m\rvert^2-(q-1)^2=q^2-2q\cos m\theta+1-(q^2-2q+1)=2q(1-\cos m\theta)\geq 0$$
 
-이다. 이는 중심이 $q$이고 반지름이 $q-1$인 원이 단위원과 $1$에서 접하여, 단위원 위의 다른 점들이 모두 이 원의 바깥에 놓인다는 것이다. 가령 $q=2$, $n=8$이면 다음 그림
+이다. 기하적으로 이는 중심이 $q$이고 반지름이 $q-1$인 원이 단위원과 $1$에서 접하여, 단위원 위의 다른 점들이 모두 이 원의 바깥에 놓인다는 것이다. 
 
-{% diagram Math/Ring_Theory/Division_Rings-1.svg width="22.03em" alt="단위원과 중심이 q이고 반지름이 q-1인 원" %}
+{% diagram Math/Ring_Theory/Division_Rings-1.svg width="24.07em" alt="단위원과 중심이 q이고 반지름이 q-1인 원" %}
 
-과 같다.
-
-모든 primitive root $\zeta^m$에 대해 $\lvert q-\zeta^m\rvert\geq q-1\geq 1$이고, 특히
+이제 모든 primitive root $\zeta^m$에 대해 $\lvert q-\zeta^m\rvert\geq q-1\geq 1$이고, 특히
 
 $$\lvert\Phi_n(q)\rvert=\prod_{\substack{1\leq m\leq n\\ \gcd(m,n)=1}}\lvert q-\zeta^m\rvert\geq\lvert q-\zeta\rvert\geq q-1$$
 
