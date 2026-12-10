@@ -402,19 +402,23 @@ The denominator is the Vandermonde determinant $\prod_{i < j} (\x_i - \x_j)$, an
 For example, if $\lambda = (0, \ldots, 0)$, then $s_\lambda = 1$, and when there are $n = 2$ variables and $\lambda = (2,1)$, dividing the numerator $\det\begin{pmatrix} \x_1^3 & \x_1 \\ \x_2^3 & \x_2 \end{pmatrix} = \x_1 \x_2 (\x_1^2 - \x_2^2)$ by the Vandermonde $\x_1 - \x_2$ yields $s_{(2,1)} = \x_1 \x_2 (\x_1 + \x_2)$.
 
 ::: Remark 17
-Schur polynomials are described in several equivalent ways. First, by the *Jacobi–Trudi identity* using $h_k$ from [Definition 15](#def15){: data-lid="vmzkl" },
+Schur polynomials are described in several equivalent ways. First, it is written by the *Jacobi–Trudi identity* using $h_k$ from [Definition 15](#def15){: data-lid="vmzkl" } as
 
 $$s_\lambda = \det\bigl(h_{\lambda_i - i + j}\bigr)_{1 \leq i, j \leq \ell}$$
 
-(where $\ell$ is the number of parts of $\lambda$ not equal to $0$). Second, viewing $\lambda$ as a *Young diagram* with, in the $i$-th row, $\lambda_i$ boxes stacked left-aligned, and filling those boxes with values from $\{1, \ldots, n\}$ so that they are weakly increasing along each row and strictly increasing along each column, one also writes, over all *semistandard Young tableaux* $T$,
+Here $\ell$ is the number of parts of $\lambda$ not equal to $0$. Second, viewing $\lambda$ as a *Young diagram* with, in the $i$-th row, $\lambda_i$ boxes stacked left-aligned, and calling a filling of those boxes with values from $\{1, \ldots, n\}$ that is weakly increasing along each row and strictly increasing along each column a *Young tableau*, one also writes, over all such Young tableaux $T$,
 
-$$s_\lambda = \sum_T \x_1^{m_1(T)} \cdots \x_n^{m_n(T)}$$
+$$s_\lambda = \sum_T \x^T,\qquad \x^T=\x_1^{m_1(T)} \cdots \x_n^{m_n(T)}$$
 
-(where $m_i(T)$ is the number of cells in $T$ filled with the value $i$). As special cases, for a single row $\lambda = (k)$ we have $s_{(k)} = h_k$, and for a single column $\lambda = (1^k)$ we have $s_{(1^k)} = e_k$. Furthermore, for $\ell(\lambda) \leq n$, the collection of all $s_\lambda$ forms an $A$-basis of the ring of symmetric polynomials, and expanding their product in this basis as
+Here $m_i(T)$ is the number of cells in $T$ filled with the value $i$. For instance, if $n=2$ and $\lambda=(2,1)$, the Young tableaux are only the two below, and the sum of their monomials is $s_{(2,1)}=\x_1\x_2(\x_1+\x_2)$ computed above.
+
+{% diagram Math/Multilinear_Algebra/Symmetric_Tensors-1.svg width="13.58em" alt="The Young tableaux for n=2, λ=(2,1)" %}
+
+As special cases, for a single row $\lambda = (k)$ we have $s_{(k)} = h_k$, and for a single column $\lambda = (1^k)$ we have $s_{(1^k)} = e_k$. Furthermore, for $\ell(\lambda) \leq n$, the collection of all $s_\lambda$ forms an $A$-basis of the ring of symmetric polynomials, and expanding their product in this basis as
 
 $$s_\lambda s_\mu = \sum_\nu c_{\lambda\mu}^\nu s_\nu$$
 
-the structure constants $c_{\lambda\mu}^\nu$ are called *Littlewood–Richardson numbers*. For proofs of these equivalences and the basis and multiplication rules, see Macdonald, *Symmetric Functions and Hall Polynomials* (Chapter I) or Fulton, *Young Tableaux*.
+the structure constants $c_{\lambda\mu}^\nu$ are called *Littlewood–Richardson numbers*.
 :::
 
 ---

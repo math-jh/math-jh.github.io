@@ -414,15 +414,19 @@ Schur polynomial은 여러 동치인 방식으로 기술된다. 첫째, [정의 
 
 $$s_\lambda = \det\bigl(h_{\lambda_i - i + j}\bigr)_{1 \leq i, j \leq \ell}$$
 
-($\ell$은 $\lambda$의 $0$이 아닌 항의 개수) 으로 적힌다. 둘째, $\lambda$를 $i$번째 행에 칸 $\lambda_i$개를 왼쪽 정렬로 쌓은 *Young diagram*으로 보고, 그 칸들을 $\{1, \ldots, n\}$의 값으로 각 행을 따라 weakly increasing, 각 열을 따라 strictly increasing 하도록 채운 *semistandard Young tableau* $T$ 전체에 대해
+으로 적힌다. 여기서 $\ell$은 $\lambda$의 $0$이 아닌 항의 개수이다. 둘째, $\lambda$를 $i$번째 행에 칸 $\lambda_i$개를 왼쪽 정렬로 쌓은 *Young diagram*으로 보고, 그 칸들을 $\{1, \ldots, n\}$의 값으로 각 행을 따라 weakly increasing, 각 열을 따라 strictly increasing 하도록 채운 것을 *Young tableau*라 부르면, 이러한 Young tableau $T$ 전체에 대해
 
-$$s_\lambda = \sum_T \x_1^{m_1(T)} \cdots \x_n^{m_n(T)}$$
+$$s_\lambda = \sum_T \x^T,\qquad \x^T=\x_1^{m_1(T)} \cdots \x_n^{m_n(T)}$$
 
-로도 쓴다 (여기서 $m_i(T)$는 $T$에 채워진 값 $i$의 개수이다). 특수한 경우로 한 행짜리 $\lambda = (k)$이면 $s_{(k)} = h_k$, 한 열짜리 $\lambda = (1^k)$이면 $s_{(1^k)} = e_k$이다. 나아가 $\ell(\lambda) \leq n$인 $s_\lambda$ 전체가 대칭다항식 ring의 $A$-기저를 이루며, 그 곱을 이 기저로 전개한 structure constant
+로도 쓴다. 여기서 $m_i(T)$는 $T$에 채워진 값 $i$의 개수이다. 가령 $n=2$, $\lambda=(2,1)$이면 Young tableau는 아래의 두 개뿐이고, 그 monomial들의 합이 앞서 계산한 $s_{(2,1)}=\x_1\x_2(\x_1+\x_2)$이다.
+
+{% diagram Math/Multilinear_Algebra/Symmetric_Tensors-1.svg width="13.58em" alt="n=2, λ=(2,1)의 Young tableau" %}
+
+특수한 경우로 한 행짜리 $\lambda = (k)$이면 $s_{(k)} = h_k$, 한 열짜리 $\lambda = (1^k)$이면 $s_{(1^k)} = e_k$이다. 나아가 $\ell(\lambda) \leq n$인 $s_\lambda$ 전체가 대칭다항식 ring의 $A$-기저를 이루며, 그 곱을 이 기저로 전개한 structure constant
 
 $$s_\lambda\, s_\mu = \sum_\nu c_{\lambda\mu}^\nu\, s_\nu$$
 
-의 $c_{\lambda\mu}^\nu$를 *Littlewood–Richardson 수*라 부른다. 이 동치성들과 기저·곱셈 규칙의 증명은 Macdonald, *Symmetric Functions and Hall Polynomials* (I장) 또는 Fulton, *Young Tableaux* 를 참조하라.
+의 $c_{\lambda\mu}^\nu$를 *Littlewood–Richardson 수*라 부른다.
 :::
 
 ---
