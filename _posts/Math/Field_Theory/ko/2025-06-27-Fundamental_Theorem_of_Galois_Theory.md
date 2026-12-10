@@ -75,13 +75,15 @@ $$\alpha\mapsto\omega\alpha\mapsto\omega^2\alpha\mapsto\alpha$$
 
 $$\sigma(\omega)=\frac{\sigma(\omega\alpha)}{\sigma(\alpha)}=\frac{\omega^2\alpha}{(\omega\alpha)}=\omega$$
 
-이므로 $\sigma$는 $\omega$를 고정한다. 반면 order $2$인 원소는 두 해를 맞바꾸고 나머지 하나를 고정하는데, 가령 복소수의 켤레를 취하는 automorphism은 실수인 $\alpha$를 고정하고 $\omega\alpha$와 $\omega^2\alpha$를 맞바꾼다. 따라서 $S_3$의 자명하지 않은 proper subgroup은 order $3$인 원소들이 이루는 $A_3$ 하나와, 각각의 $i$마다 $\omega^i\alpha$를 고정하는 order $2$의 subgroup 셋으루 이루어지며 이는 우리가 이미 알고 있는 $S_3$의 구조와 일치한다.
+이므로 $\sigma$는 $\omega$를 고정한다. 반면 order $2$인 원소는 두 해를 맞바꾸고 나머지 하나를 고정하는데, 가령 복소수의 켤레를 취하는 automorphism은 실수인 $\alpha$를 고정하고 $\omega\alpha$와 $\omega^2\alpha$를 맞바꾼다. 따라서 $S_3$의 자명하지 않은 proper subgroup은 order $3$인 원소들이 이루는 $A_3$ 하나와, 각각의 $i$마다 $\omega^i\alpha$를 고정하는 order $2$의 subgroup 셋으로 이루어지며 이는 우리가 이미 알고 있는 $S_3$의 구조와 일치한다.
 
 [정리 1](#thm1){: data-lid="q4jwg" }의 주장은 이 네 subgroup이 $\mathbb{L}$의 자명하지 않은 subextension 전부와 대응한다는 것이다. 각각의 subgroup $H$에 대하여 $\mathbb{L}/k(H)$는 Galois extension이고 그 Galois group이 $H$이므로 ([보조정리 7](#lem7){: data-lid="myd7x" }) [명제 2](#prop2){: data-lid="mun85" }에 의하여 $[\mathbb{L}:k(H)]=\lvert H\rvert$이고, 따라서 $A_3$에는 degree $2$인 subextension이, 나머지 셋에는 degree $3$인 subextension이 대응한다.
 
 뿐만 아니라, 위에서 확인한 고정원소로부터 이들이 구체적으로 어떤 extension인지도 구할 수 있다. $A_3$의 원소들이 $\omega$를 고정하므로 $k(A_3)$는 $\mathbb{Q}(\omega)$를 포함하는데, $\omega$의 minimal polynomial이 $\x^2+\x+1$이라 양쪽 모두 $\mathbb{Q}$ 위에서 degree $2$이고 따라서 이들은 같다. 마찬가지로 $\omega^i\alpha$를 고정하는 order $2$의 subgroup의 fixed field는 $\mathbb{Q}(\omega^i\alpha)$를 포함하며, $\omega^i\alpha$가 irreducible polynomial $\x^3-2$의 해이므로 양쪽 모두 degree $3$이 되어 이들도 같다.
 
 한편 $\x^3-2$의 서로 다른 두 해를 함께 포함하는 field는 그 비인 $\omega$, 혹은 $\omega^2$를 포함하며, 따라서 어느 쪽이든 $\omega$를 포함하게 되어 $\mathbb{L}$ 전체가 된다. 따라서 위에서 구한 degree $3$짜리 세 field $\mathbb{Q}(\omega^i\alpha)$들은 서로 다르며 각각 $\x^3-2$의 해를 하나씩만 포함한다.
+
+{% diagram Math/Field_Theory/Fundamental_Theorem_of_Galois_Theory-1.svg width="21.82em" alt="Q(∛2, ω)의 subextension과 S_3의 subgroup의 대응" %}
 :::
 
 이제 [정리 1](#thm1){: data-lid="tkhm2" }의 서술에 등장하는 closed 조건이 왜 필요한지를 보여주는 예시를 살펴보자. Galois group이 무한할 때에는 subgroup 전체가 아니라 그중 closed인 것만이 subextension과 대응한다.
