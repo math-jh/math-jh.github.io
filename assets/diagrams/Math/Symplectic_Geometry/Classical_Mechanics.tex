@@ -7,27 +7,27 @@
 \usepackage{diagram-style}
 \begin{document}
 
-%%FIG Phase space (Classical_Mechanics-1.svg)
+%%FIG phase_space (Classical_Mechanics-1.svg)
 \begin{tikzpicture}
 	\draw[->] (-.5,0)--(2,0) node[right]{position};
 	\draw[->] (0,-.5)--(0,2) node[above]{momentum};
 \end{tikzpicture}
 
-%%FIG Kinetic energy (Classical_Mechanics-2.svg)
+%%FIG kinetic_energy (Classical_Mechanics-2.svg)
 \begin{tikzpicture}
 	\draw[->] (-.5,0)--(2,0) node[right]{position};
 	\draw[->] (0,-.5)--(0,2) node[above]{momentum};
 	\draw[accent1] (-.4,0)--(1.9,0);
 \end{tikzpicture}
 
-%%FIG Mechanical energy (Classical_Mechanics-3.svg)
+%%FIG mechanical_energy (Classical_Mechanics-3.svg)
 \begin{tikzpicture}
 	\draw[->] (-1.5,0)--(1,0) node[right]{position};
 	\draw[->] (0,-1)--(0,1.5) node[above]{momentum};
   	\draw[scale=0.5, domain=-2:2, smooth, variable=\y, accent1]  plot ({1.5-\y*\y}, {\y});
 \end{tikzpicture}
 
-%%FIG Harmonic oscillator (Classical_Mechanics-4.svg)
+%%FIG harmonic_oscillator (Classical_Mechanics-4.svg)
 \begin{tikzpicture}
 	\draw[->] (-2.5,0)--(2.5,0) node[right]{position};
 	\draw[->] (0,-1.5)--(0,1.5) node[above]{momentum};
