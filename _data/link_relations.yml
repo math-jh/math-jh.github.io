@@ -7170,6 +7170,7 @@
 "seq16": {relation: weak, reviewed: true}
 "sexci": {relation: required, reviewed: true}
 "seyr7": {relation: required, reviewed: true}
+"sf1fu": {relation: required, reviewed: true}
 "sf3zi": {relation: required, reviewed: true}
 "sfadq": {relation: weak, reviewed: true}
 "sfc1c": {relation: required, reviewed: true}
