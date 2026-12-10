@@ -130,7 +130,7 @@ $(A_i)_{i\in I}$가 집합들의 family이고 $u:K\rightarrow I$가 전단사라
 ::: 증명
 다음의 diagram을 생각하자.
 
-{% diagram frozen/635a8f80/Math/Set_Theory/Product_of_Sets-3.svg width="13.03em" alt="induced_bijection" %}
+{% diagram Math/Set_Theory/Product_of_Sets-3.svg width="12.79em" alt="induced_bijection" %}
 
 이는 앞서 $\tilde{f}=v\circ f\circ u$를 정의한 diagram에서 $A'=K$, $A=I$, $B=B'=\bigcup_{i\in I}A_i$로 두고 $v$를 항등함수로 택한 것이다. 그럼 $u$와 $v$가 모두 전단사이므로 위의 [명제 2](#prop2){: data-lid="8lx5z" }에 의하여 $F\mapsto F\circ u$는 $\Fun(I,\bigcup_{i\in I}A_i)$에서 $\Fun(K,\bigcup_{k\in K}A_{u(k)})$로의 전단사함수이다. 한편 $u$가 전단사이므로 모든 $i\in I$에 대해 $F(i)\in A_i$인 것과 모든 $k\in K$에 대해 $(F\circ u)(k)\in A_{u(k)}$인 것은 동치이고, 따라서 이 전단사함수는 $\prod_{i\in I}A_i$와 $\prod_{k\in K}A_{u(k)}$ 사이의 전단사함수로 제한된다.
 :::

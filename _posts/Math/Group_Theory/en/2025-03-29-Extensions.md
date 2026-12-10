@@ -76,7 +76,7 @@ Of course, here retraction and section mean group homomorphisms, not merely func
 ::: Proof (Proposition 4)
 First, assume the first condition and consider the following diagram:
 
-{% diagram frozen/a212f2a0/Math/Group_Theory/Extensions-2.svg width="11.92em" alt="retraction_and_section" %}
+{% diagram Math/Group_Theory/Extensions-2.svg width="11.92em" alt="retraction_and_section" %}
 
 Then from this, we may define the retraction $r:E \rightarrow F$ as $\pr_1\circ u$, and $s:G \rightarrow E$ as $u^{-1}\circ\iota_2$.
 
@@ -133,7 +133,7 @@ $$N\rtimes_\rho H \rightarrow G;\qquad (x,y)\mapsto xy$$
 is an isomorphism.
 :::
 ::: Proof
-It suffices to construct an inverse. To do this, for an arbitrary element $g$ of $G$, we must find $x\in N$ and $y\in H$ satisfying $g=xy$; such $x, y$ exist by the condition $NH=G$, and they are unique by the condition $N\cap H=\{e_G\}. The rest is a straightforward computation.
+It suffices to construct an inverse. To do this, for an arbitrary element $g$ of $G$, we must find $x\in N$ and $y\in H$ satisfying $g=xy$; such $x, y$ exist by the condition $NH=G$, and they are unique by the condition $N\cap H=\{e_G\}$. The rest is a straightforward computation.
 :::
 
 In this case we say that $G$ is the (internal) semi-direct product of $N$ and $H$. The difference between the external semi-direct product and the internal semi-direct product is merely where we started from, and is not important.

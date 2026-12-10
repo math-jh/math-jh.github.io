@@ -73,7 +73,7 @@ First, since $\mathcal{A}$ has enough projectives, we can choose a suitable surj
 
 Continuing in this way, whenever $\epsilon_n:P_n \rightarrow M_{n-1}$ is given, we set $M_n=\ker \epsilon_n$ to obtain the following commutative diagram
 
-{% diagram frozen/635a8f80/Math/Homological_Algebra/Resolutions-6.svg width="39.85em" alt="splicing-2" %}
+{% diagram Math/Homological_Algebra/Resolutions-6.svg width="39.85em" alt="splicing-2" %}
 
 Then looking at
 
@@ -168,7 +168,7 @@ Now from the condition that $P_0''$ is projective, we can define $P_0'' \rightar
 
 and in particular the following diagram
 
-{% diagram frozen/635a8f80/Math/Homological_Algebra/Resolutions-11.svg width="21.61em" alt="horseshoe-finish" %}
+{% diagram Math/Homological_Algebra/Resolutions-11.svg width="21.61em" alt="horseshoe-finish" %}
 
 Repeating this process, we obtain $P_\bullet$.
 :::

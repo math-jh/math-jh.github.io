@@ -86,7 +86,7 @@ $$S(f)^{-1}A\cong S_f^{-1}A$$
 
 Moreover, if $S(g)\subseteq S(f)$, then the following diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-1.svg width="10.55em" alt="localizations" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-1.svg width="10.55em" alt="localizations" %}
 
 commutes.
 :::
@@ -223,7 +223,7 @@ $$\mathcal{O}_{\Spec A, \mathfrak{p}}=\varinjlim_{D(f)\ni\mathfrak{p}} \mathcal{
 
 holds. On the other hand, since $\mathfrak{p}\in D(f)\iff f\not\in \mathfrak{p}$, we obtain the following diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-8.svg width="37.01em" alt="stalk_and_localization-2" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-8.svg width="37.01em" alt="stalk_and_localization-2" %}
 
 and thus showing the given isomorphism is simply equivalent to showing the following algebraic isomorphism
 
@@ -313,7 +313,7 @@ $$(\Spec \phi)(\mathfrak{q})=\phi^{-1}(\mathfrak{q})=\varphi(\mathfrak{q})$$
 
 Setting $f=1$ in [Lemma 8](#lem8){: data-lid="e4iwn" }, we obtain the following diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-9.svg width="39.41em" alt="faithful" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-9.svg width="39.41em" alt="faithful" %}
 
 In this diagram, the vertical maps are all isomorphisms, and we know that all faces except the following one
 
@@ -352,7 +352,7 @@ Here, $\varphi^\sharp(Y)$ is a morphism in $\cRing$ from $\Gamma(Y)$ to $\Gamma(
 
 Meanwhile, a notable fact from the proof of [Proposition 11](#prop11){: data-lid="efulx" } is that the assumption that $(X, \mathcal{O}_X)$ is an affine scheme is not needed. That is, even if we drop the assumption $(X, \mathcal{O}_X)\cong(\Spec B, \mathcal{O}_{\Spec B})$ and use the following diagram instead of the diagram in [Proposition 11](#prop11){: data-lid="fxs17" }
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-11.svg width="34.92em" alt="adjoint" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-11.svg width="34.92em" alt="adjoint" %}
 
 we can carry out a similar argument, in which case $B$ in the conclusion is replaced by $\Gamma(X, \mathcal{O}_X)$. Since $\mathcal{O}_X$ is data determined by $X$ anyway, if we simply denote this by $\Gamma(X)$, from this we obtain the following theorem.
 
