@@ -11162,6 +11162,8 @@ J:
   defs:
   - label: '[미분다양체] §미분사상'
     url: /ko/math/manifolds/differentials
+  - label: '[미적분학] §다중적분'
+    url: /ko/math/calculus/multiple_integrals
 - id: jacobian_criterion
   en: Jacobian criterion
   ko: 야코비 판정법
