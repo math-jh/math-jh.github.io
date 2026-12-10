@@ -1,0 +1,29 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG transposition (2 5)의 inversion과 선분의 교차 (Symmetric_Groups-1.svg)
+\begin{tikzpicture}[x=1.1cm, y=1cm]
+	% 위 줄 i, 아래 줄 σ(i). i 를 σ(i) 와 잇는다.
+	\foreach \i in {1,3,4,6} \draw (\i,2) -- (\i,0);
+	\draw[accent1, thick] (2,2) -- (5,0);
+	\draw[accent1, thick] (5,2) -- (2,0);
+	\foreach \i in {1,...,6} {
+		\fill (\i,2) circle (1.6pt);
+		\fill (\i,0) circle (1.6pt);
+		\node[above] at (\i,2) {$\i$};
+		\node[below] at (\i,0) {$\i$};
+	}
+	\node[left] at (0.4,2) {$i$};
+	\node[left] at (0.4,0) {$\sigma(i)$};
+	% 교차점 다섯 개
+	\foreach \p in {(3,4/3), (4,2/3), (4,4/3), (3,2/3), (3.5,1)}
+		\fill[accent2] \p circle (2.2pt);
+\end{tikzpicture}
+
+\end{document}
