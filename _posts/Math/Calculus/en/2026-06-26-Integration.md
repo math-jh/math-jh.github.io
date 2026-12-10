@@ -57,7 +57,7 @@ so $aF+bG$ is an antiderivative of $af+bg$.
 
 Now, reversing the derivative formulas for various functions from [§Differentiation Rules](/en/math/calculus/differentiation_rules){: data-lid="drxbj" }, we obtain the following basic formulas. That is, differentiating the right-hand side of each formula yields the integrand.
 
-$$\int x^r\dd{x}=\frac{x^{r+1}}{r+1}+C\ (r \neq -1), \qquad \int \frac{1}{x}\dd{x}=\ln\lvert x\rvert+C,$$
+$$\int x^r\dd{x}=\frac{x^{r+1}}{r+1}+C \quad (r \neq -1), \qquad \int \frac{1}{x}\dd{x}=\ln\lvert x\rvert+C,$$
 
 $$\int e^x\dd{x}=e^x+C, \qquad \int \cos x\dd{x}=\sin x+C, \qquad \int \sin x\dd{x}=-\cos x+C,\qquad \int \sec^2 x\dd{x}=\tan x+C,$$
 
