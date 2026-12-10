@@ -76,7 +76,7 @@ Extension $\mathcal{E}:F \rightarrow E \rightarrow G$에 대하여, 다음이 �
 ::: 증명 (명제 4)
 우선 첫째 조건을 가정하고 다음의 diagram
 
-{% diagram frozen/a212f2a0/Math/Group_Theory/Extensions-2.svg width="11.92em" alt="retraction_and_section" %}
+{% diagram Math/Group_Theory/Extensions-2.svg width="11.92em" alt="retraction_and_section" %}
 
 를 생각하자. 그럼 이로부터 retraction $r:E \rightarrow F$를 $\pr_1\circ u$로, $s:G \rightarrow E$를 $u^{-1}\circ\iota_2$로 정의하면 된다.
 

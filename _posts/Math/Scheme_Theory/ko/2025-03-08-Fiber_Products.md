@@ -73,15 +73,15 @@ Affine scheme들 $X, Y, Z$가 주어졌다 하고, $Y$의 open subscheme $Y'\hoo
 ::: 증명
 우선 [보조정리 2](#lem2){: data-lid="qjfbm" }로부터 다음의 fiber diagram 
 
-{% diagram frozen/635a8f80/Math/Scheme_Theory/Fiber_Products-4.svg width="9.32em" alt="open_fiber_product-1" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-4.svg width="9.39em" alt="open_fiber_product-1" %}
 
 이 존재하는 것을 안다. 이제 다음의 데이터
 
-{% diagram frozen/635a8f80/Math/Scheme_Theory/Fiber_Products-5.svg width="8.55em" alt="open_fiber_product-2" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-5.svg width="8.62em" alt="open_fiber_product-2" %}
 
 를 생각하면, 우리는 [보조정리 3](#lem3){: data-lid="oi087" }으로부터 $X\times_ZY$의 open subscheme $\rho_Y^{-1}(Y')$가 fiber product가 되는 것을 확인할 수 있다. 이제 일반적으로 다음의 diagram
 
-{% diagram frozen/635a8f80/Math/Scheme_Theory/Fiber_Products-6.svg width="8.55em" alt="magic_square" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-6.svg width="8.62em" alt="magic_square" %}
 
 에서 작은 두 사각형이 fiber diagram이라면 외곽의 큰 사각형도 fiber diagram이므로 원하는 결과를 얻는다. 
 :::

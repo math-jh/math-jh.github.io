@@ -75,15 +75,15 @@ Suppose we are given affine schemes $X, Y, Z$ and an open subscheme of $Y$, $Y'\
 ::: Proof
 First, from [Lemma 2](#lem2){: data-lid="qjfbm" }, we know that the following fiber diagram 
 
-{% diagram frozen/635a8f80/Math/Scheme_Theory/Fiber_Products-4.svg width="9.32em" alt="open_fiber_product-1" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-4.svg width="9.39em" alt="open_fiber_product-1" %}
 
 exists. Now, considering the following data
 
-{% diagram frozen/635a8f80/Math/Scheme_Theory/Fiber_Products-5.svg width="8.55em" alt="open_fiber_product-2" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-5.svg width="8.62em" alt="open_fiber_product-2" %}
 
 we can verify from [Lemma 3](#lem3){: data-lid="oi087" } that the open subscheme of $X\times_ZY$, $\rho_Y^{-1}(Y')$, is a fiber product. Now, in general, in the following diagram
 
-{% diagram frozen/635a8f80/Math/Scheme_Theory/Fiber_Products-6.svg width="8.55em" alt="magic_square" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-6.svg width="8.62em" alt="magic_square" %}
 
 if the two smaller squares are fiber diagrams, then the outer large square is also a fiber diagram, so we obtain the desired result. 
 :::

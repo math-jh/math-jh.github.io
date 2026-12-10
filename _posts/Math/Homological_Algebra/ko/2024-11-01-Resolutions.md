@@ -72,7 +72,7 @@ Abelian category $\mathcal{A}$가 enough projective를 갖는다면, $\mathcal{A
 
 이러한 방식으로, $\epsilon_n:P_n \rightarrow M_{n-1}$이 주어질 때마다 $M_n=\ker \epsilon_n$으로 잡아 다음과 같은 commutative diagram
 
-{% diagram frozen/635a8f80/Math/Homological_Algebra/Resolutions-6.svg width="39.85em" alt="splicing-2" %}
+{% diagram Math/Homological_Algebra/Resolutions-6.svg width="39.85em" alt="splicing-2" %}
 
 을 얻는다. 그럼 가운데에서 얻어지는 
 
@@ -167,7 +167,7 @@ $$0 \rightarrow P' \rightarrow P \rightarrow P'' \rightarrow 0$$
 
 을 얻고, 특히 다음의 diagram
 
-{% diagram frozen/635a8f80/Math/Homological_Algebra/Resolutions-11.svg width="21.61em" alt="horseshoe-finish" %}
+{% diagram Math/Homological_Algebra/Resolutions-11.svg width="21.61em" alt="horseshoe-finish" %}
 
 을 얻게 된다. 이 과정을 반복하여 $P_\bullet$을 얻는다.
 :::

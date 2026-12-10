@@ -75,7 +75,7 @@ A set having a lower bound (resp. upper bound) is called *bounded below* (resp. 
 
 Consider the following ordered set $A=\{a,b,c,d,e\}$.
 
-{% diagram frozen/635a8f80/Math/Set_Theory/Elements_in_Ordered_Set-3.svg width="20.75em" alt="upper_and_lower_bounds" %}
+{% diagram Math/Set_Theory/Elements_in_Ordered_Set-3.svg width="6.77em" alt="upper_and_lower_bounds" %}
 
 Then $a$ is an upper bound of the set $X=\left\{c,d,e\right\}$, but $b$ is not. If we consider the set $X'=\left\{d,e\right\}$, both $a$ and $b$ are upper bounds of this set. From the example above, a lower bound of the set $X$ need not be contained in $X$, but if this holds, that element is a least element of $X$.
 

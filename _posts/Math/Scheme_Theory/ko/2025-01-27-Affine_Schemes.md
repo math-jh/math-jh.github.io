@@ -85,7 +85,7 @@ $$S(f)^{-1}A\cong S_f^{-1}A$$
 
 이 존재한다. 뿐만 아니라, 만일 $S(g)\subseteq S(f)$라면 다음의 diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-1.svg width="10.55em" alt="localizations" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-1.svg width="10.55em" alt="localizations" %}
 
 이 commute한다.
 :::
@@ -224,7 +224,7 @@ $$\mathcal{O}_{\Spec A, \mathfrak{p}}=\varinjlim_{D(f)\ni\mathfrak{p}} \mathcal{
 
 이 성립한다. 한편 $\mathfrak{p}\in D(f)\iff f\not\in \mathfrak{p}$이므로, 우리는 다음의 diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-8.svg width="37.01em" alt="stalk_and_localization-2" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-8.svg width="37.01em" alt="stalk_and_localization-2" %}
 
 을 얻고, 따라서 주어진 isomorphism을 보이는 것은 단순히 다음의 대수적인 isomorphism
 
@@ -314,7 +314,7 @@ $$(\Spec \phi)(\mathfrak{q})=\phi^{-1}(\mathfrak{q})=\varphi(\mathfrak{q})$$
 
 임을 보이자. 우선 [보조정리 8](#lem8){: data-lid="e4iwn" }에서 $f=1$로 두면 우리는 다음의 diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-9.svg width="39.41em" alt="faithful" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-9.svg width="39.41em" alt="faithful" %}
 
 을 얻는다. 이 diagram에서 수직방향 함수들은 모두 isomorphism들이고, 다음의 면
 
@@ -353,7 +353,7 @@ $$\Gamma(\varphi,\varphi^\sharp)=\varphi^\sharp(Y):\Gamma(Y, \mathcal{O}_Y) \rig
 
 한편 [명제 11](#prop11){: data-lid="efulx" }의 증명에서 주목할 만한 사실은 $(X, \mathcal{O}_X)$가 affine scheme이라는 가정은 필요가 없다는 사실이다. 즉, $(X, \mathcal{O}_X)\cong(\Spec B, \mathcal{O}_{\Spec B})$라는 가정을 버리고 [명제 11](#prop11){: data-lid="fxs17" }의 diagram 대신 다음의 diagram
 
-{% diagram frozen/a212f2a0/Math/Scheme_Theory/Affine_Schemes-11.svg width="34.92em" alt="adjoint" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-11.svg width="34.92em" alt="adjoint" %}
 
 을 사용하여도 비슷한 논증을 해 나갈 수 있으며, 이 때 결론의 $B$는 $\Gamma(X, \mathcal{O}_X)$로 바뀌게 된다. 어차피 $\mathcal{O}_X$는 $X$에 의해 결정되는 데이터이므로, 이를 간략히 $\Gamma(X)$로만 표기하면 이로부터 다음의 정리를 얻는다.
 

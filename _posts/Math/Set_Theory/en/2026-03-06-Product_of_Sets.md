@@ -132,7 +132,7 @@ Let $(A_i)_{i\in I}$ be a family of sets and let $u:K\rightarrow I$ be a bijecti
 ::: Proof
 Consider the following diagram.
 
-{% diagram frozen/81b7e8af/Math/Set_Theory/Product_of_Sets-3.svg width="13.03em" alt="induced_bijection" %}
+{% diagram Math/Set_Theory/Product_of_Sets-3.svg width="12.79em" alt="induced_bijection" %}
 
 This is the diagram used earlier to define $\tilde{f}=v\circ f\circ u$, with $A'=K$, $A=I$, $B=B'=\bigcup_{i\in I}A_i$, and $v$ taken to be the identity function. Then since $u$ and $v$ are both bijections, by [Proposition 2](#prop2){: data-lid="8lx5z" } above, $F\mapsto F\circ u$ is a bijection from $\Fun(I,\bigcup_{i\in I}A_i)$ to $\Fun(K,\bigcup_{k\in K}A_{u(k)})$. On the other hand, since $u$ is a bijection, $F(i)\in A_i$ holding for all $i\in I$ is equivalent to $(F\circ u)(k)\in A_{u(k)}$ holding for all $k\in K$, and therefore this bijection restricts to a bijection between $\prod_{i\in I}A_i$ and $\prod_{k\in K}A_{u(k)}$.
 :::
