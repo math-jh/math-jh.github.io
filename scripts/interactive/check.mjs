@@ -20,6 +20,8 @@ const MODULE_RE = /^[a-z][a-z0-9_]*$/;
 // 태그 출력 모양이 바뀌어도 0개를 검사하고 통과하는 일이 없게 속성만 느슨하게 찾는다.
 // 풀리지 않는 값(base64·JSON 이 아님)은 실패로 센다.
 const DATA_RE = /data-ix="([^"]*)"/g;
+// 코드 블록·인라인 코드 안의 data-ix="…" 는 그림이 아니라 본문에 인용된 소스다. 찾기 전에 걷어 낸다.
+const CODE_RE = /<(pre|code)\b[\s\S]*?<\/\1>/g;
 
 // 모듈은 전부 불러 둔다. compileSpec 은 import 한 것만 보이게 하고, 나머지는
 // "import 에 X 를 넣을 것" 안내에만 쓴다.
@@ -39,8 +41,9 @@ const files = readdirSync(site, { recursive: true }).filter((f) => f.endsWith('.
 const seen = new Map(); // base64 → 처음 본 파일 (같은 스펙은 한 번만 검사)
 let figures = 0, failures = 0;
 for (const f of files) {
-  const html = readFileSync(join(site, f), 'utf8');
-  if (!html.includes('data-ix="')) continue;
+  const raw = readFileSync(join(site, f), 'utf8');
+  if (!raw.includes('data-ix="')) continue;
+  const html = raw.replace(CODE_RE, '');
   for (const m of html.matchAll(DATA_RE)) {
     figures++;
     if (seen.has(m[1])) continue;
