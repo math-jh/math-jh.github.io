@@ -76,6 +76,10 @@ Similarly, the *coimage* of $f$ is defined as the morphism
 
 $$\coim(f)=\coker(\ker(f))$$
 
+Since $f\circ i=0$, $f$ factors through the cokernel $A\rightarrow\coim f$ of $i$, and since $p\circ f=0$ and a cokernel is an epimorphism, the resulting $\coim f\rightarrow B$ composed with $p$ is also $0$. Hence it factors in turn through the kernel $\im f=\ker(\coker f)$ of $p$, and we obtain the following diagram.
+
+{% diagram Math/Category_Theory/Abelian_Categories-1.svg width="24.13em" alt="The kernel, coimage, image and cokernel of f" %}
+
 In a general abelian category, if a monomorphism $f:A\rightarrow B$ is given, we call $\coker f$ a *quotient object* and denote it by $B\rightarrow B/A$, or more simply $B/A$.
 
 ## Chain complex
