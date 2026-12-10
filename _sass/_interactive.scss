@@ -227,3 +227,9 @@ $ix-thumb: 0.8em;
   &:hover, &:focus-visible { color: $diag-accent1; }
   &:focus-visible { outline: 2px solid mix($diag-accent1, $background-color, 45%); outline-offset: 0; }
 }
+
+// 인쇄: 그림·범례·readout 은 그 순간의 상태대로 찍고, 종이에서 쓸 수 없는 조작부(슬라이더·고르기 단추·초기화)는 뺀다.
+@media print {
+  .ix-controls,
+  .ix-reset { display: none; }
+}
