@@ -184,7 +184,7 @@ $$p_{13}^\ast \Phi_N=p_{23}^\ast \Phi_N\circ p_{12}^\ast \Phi_N$$
 
 여기서 cocycle condition은 triple intersection 위에서 gluing이 모순없이 잘 정의된다는 것으로, 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Faithfully_Flat_Descent-1.svg width="15.94em" alt="cocycle condition" %}
+{% diagram Math/Scheme_Theory/Faithfully_Flat_Descent-1.svg width="16.05em" alt="cocycle condition" %}
 
 으로 나타낼 수 있으며, 각 morphism의 경우, 예를 들어 $p_{12}^\ast \Phi_N: p_1^\ast N\rightarrow p_2^\ast N$은 다음의 식
 

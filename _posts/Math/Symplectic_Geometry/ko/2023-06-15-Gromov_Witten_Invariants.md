@@ -98,7 +98,7 @@ $$\sum_{e, f} \partial_a \partial_b \partial_e F\, \eta^{ef}\, \partial_f \parti
 증명은 map을 잊고 domain을 안정화하는 forgetful map $\pi : \overline{\mathcal{M}}_{0, 4}(X, \beta) \rightarrow \overline{\mathcal{M}}_{0, 4} \cong \mathbb{P}^1$에서 출발한다. $\{a, b\} \vert \{c, d\}$ splitting과 $\{a, c\} \vert \{b, d\}$ splitting에 대응하는 $\overline{\mathcal{M}}_{0, 4}$의 두 boundary point는 $\mathbb{P}^1$의 두 점이므로 linearly equivalent하고, 따라서 그 $\pi$에 의한 pullback인 $\overline{\mathcal{M}}_{0, 4}(X, \beta)$의 두 boundary divisor도 linearly equivalent하여 같은 cohomology class를 갖는다. 두 splitting에 대해 virtual class의 splitting axiom을 적용하면 두 가지 4-point invariant 합 표현이 얻어지고, 두 합이 같아야 함이 WDVV equation이 된다.
 :::
 
-{% diagram Math/Symplectic_Geometry/Gromov_Witten_Invariants-1.svg width="35.12em" alt="WDVV equation의 기하적 출처: M̄_{0,4}(X,β)의 두 boundary divisor {a,b}|{c,d}와 {a,c}|{b,d}에서 곡선은 node 하나로 만나는 두 P^1이고 degree가 β_1+β_2=β로 나뉜다" %}
+{% diagram Math/Symplectic_Geometry/Gromov_Witten_Invariants-1.svg width="35.23em" alt="WDVV equation의 기하적 출처: M̄_{0,4}(X,β)의 두 boundary divisor {a,b}|{c,d}와 {a,c}|{b,d}에서 곡선은 node 하나로 만나는 두 P^1이고 degree가 β_1+β_2=β로 나뉜다" %}
 
 WDVV equation의 의미는 다음과 같다. $F$의 세 번째 도함수가 정의하는 곱셈 $\circ$가 associative하다는 statement와 WDVV equation은 정확히 동치이다. 즉 WDVV는 곧 *quantum product의 결합법칙*이다.
 

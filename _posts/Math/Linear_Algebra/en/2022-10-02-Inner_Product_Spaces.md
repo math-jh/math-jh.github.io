@@ -142,7 +142,7 @@ $$\hat{x}_k:=x_k-\sum_{i=1}^{k-1}\frac{\langle \hat{x}_i,x_k\rangle}{\langle \ha
 
 so that at the end of this process, one can verify that the resulting set $\{\hat{x}_1,\ldots, \hat{x}_n\}$ is an orthogonal basis. This method of obtaining an orthogonal basis from an arbitrary basis is called the *Gram–Schmidt process*.
 
-{% diagram Math/Linear_Algebra/Inner_Product_Spaces-1.svg width="15.08em" alt="Subtracting the projection from x_2 to obtain x̂_2" %}
+{% diagram Math/Linear_Algebra/Inner_Product_Spaces-1.svg width="15.19em" alt="Subtracting the projection from x_2 to obtain x̂_2" %}
 
 Sometimes we also want each element of the basis obtained in this way to have norm 1, and for this it suffices to divide each vector by its own norm. A basis satisfying this property is called an *orthonormal basis*. If $\mathcal{B}=\{x_1, \ldots, x_n\}$ is an orthonormal basis, then for any $v\in V$, in
 

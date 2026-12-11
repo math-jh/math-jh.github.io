@@ -188,7 +188,7 @@ $$\left(\prod_{i\in I} \mathcal{F}_i\right)(U)=\prod_{i\in I} \mathcal{F}_i(U)$$
 - 각각의 열린집합 $U\subseteq X$마다, $U\mapsto \ker(\phi(U))$
 - 포함관계에 있는 두 열린집합 $U\subseteq V$마다 다음의 diagram
   
-  {% diagram Math/Topology/Presheaves-1.svg width="20.39em" alt="presheaf_kernel-1" %}
+  {% diagram Math/Topology/Presheaves-1.svg width="20.50em" alt="presheaf_kernel-1" %}
 
   을 통해 유일하게 결정되는 restriction map $\rho_{VU}:\ker(\phi(V))\rightarrow\ker(\phi(U))$
 
@@ -203,7 +203,7 @@ $$\left(\prod_{i\in I} \mathcal{F}_i\right)(U)=\prod_{i\in I} \mathcal{F}_i(U)$$
 ::: 증명
 다음의 diagram
 
-{% diagram Math/Topology/Presheaves-2.svg width="21.30em" alt="presheaf_kernel-2" %}
+{% diagram Math/Topology/Presheaves-2.svg width="21.41em" alt="presheaf_kernel-2" %}
 
 와 kernel의 universal property에 의해, 열린집합들 $U\subseteq V\subseteq W$에 대하여 $\rho_{VU}\circ\rho_{WV}$와 $\rho_{WU}$는 모두 합성 $\ker\phi(W) \rightarrow \mathcal{F}(W) \rightarrow \mathcal{F}(U)$를 $\ker\phi(U)$를 통해 분해하는 morphism이므로 유일성에 의해 서로 같다. 
 :::

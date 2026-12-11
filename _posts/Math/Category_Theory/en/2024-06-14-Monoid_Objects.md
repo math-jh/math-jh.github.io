@@ -27,9 +27,9 @@ In a monoidal category $(\mathcal{A},\otimes, I)$, a *monoid object* is given by
 These satisfy the following conditions.
 
 - (Associativity)[^1]
-{% diagram Math/Category_Theory/Monoid_Objects-1.svg width="29.37em" alt="associativity" %}
+{% diagram Math/Category_Theory/Monoid_Objects-1.svg width="29.48em" alt="associativity" %}
 - (Unit)
-{% diagram Math/Category_Theory/Monoid_Objects-2.svg width="17.03em" alt="unit" %}
+{% diagram Math/Category_Theory/Monoid_Objects-2.svg width="17.14em" alt="unit" %}
 :::
 
 Any monoidal category $(\mathcal{A},\otimes, I)$ always has a monoid object $I$. Also, if $M$ is a monoid object in a symmetric monoidal category, one can easily verify that $M\otimes M$ is also a monoid object.
@@ -76,7 +76,7 @@ Similarly to the previous definition, we can define a group object. To do this, 
 
 However, there is a problem in translating this into the language of monoidal categories. If we write the second condition as a diagram, it should be
 
-{% diagram Math/Category_Theory/Monoid_Objects-3.svg width="9.69em" alt="group_axiom" %}
+{% diagram Math/Category_Theory/Monoid_Objects-3.svg width="9.80em" alt="group_axiom" %}
 
 where $e_G$ is the group homomorphism sending every element of $G$ to the identity element of $G$, and $((-)^{-1},\id_G)$ is the morphism jointly determined by the two maps $(-)^{-1}:G \rightarrow G$ and $\id_G:G \rightarrow G$, that is, the map sending an element $g$ to $(g^{-1},g)$. Of course, one could add both pieces of data and call this a group object, but that would not be a good solution because, for example, the unit $\eta:I \rightarrow G$ (as a monoid object) and the newly defined morphism $e_G$ would have no relation to each other.
 
@@ -86,7 +86,7 @@ $$G\overset{\epsilon_G}{\rightarrow}\{e\}\overset{\eta}{\rightarrow}G$$
 
 where $\epsilon_G$ is the unique morphism from $G$ to the terminal object $\{e\}$, and $\eta$ is the unit of $G$ as a monoid object. Furthermore, in a cartesian monoidal category, since the monoidal product is the categorical product, via the following diagram
 
-{% diagram Math/Category_Theory/Monoid_Objects-4.svg width="11.93em" alt="inverse_morphism" %}
+{% diagram Math/Category_Theory/Monoid_Objects-4.svg width="12.04em" alt="inverse_morphism" %}
 
 $((-)^{-1},\id_G)$ is well-defined.
 
@@ -100,13 +100,13 @@ For a cartesian monoidal category $(\mathcal{A},\times, I)$, a *group object* in
 Letting $e_G$ be the composite $G\rightarrow I\overset{\eta}{\rightarrow}G$, these satisfy the following conditions.
 
 - (Associativity) The following diagram
-  {% diagram Math/Category_Theory/Monoid_Objects-5.svg width="12.13em" alt="associative_group_law" %}
+  {% diagram Math/Category_Theory/Monoid_Objects-5.svg width="12.24em" alt="associative_group_law" %}
   commutes.
 - (Unit element) The following diagram
-  {% diagram Math/Category_Theory/Monoid_Objects-6.svg width="11.81em" alt="identity_element" %}
+  {% diagram Math/Category_Theory/Monoid_Objects-6.svg width="11.92em" alt="identity_element" %}
   commutes. 
 - (Inverse element) The following diagram
-  {% diagram Math/Category_Theory/Monoid_Objects-7.svg width="11.08em" alt="inverse_element" %}
+  {% diagram Math/Category_Theory/Monoid_Objects-7.svg width="11.19em" alt="inverse_element" %}
   commutes.
 :::
 
@@ -151,7 +151,7 @@ In a symmetric monoidal category $(\mathcal{A},\otimes,I)$, $(H,\mu,\eta,\Delta,
 
 To write the condition on $\iota$ explicitly, we need to translate the entire diagram given in [Definition 3](#def3){: data-lid="m2rzb" } into the data that a Hopf monoid possesses; for instance, one of the triangles can be expanded as the following diagram
 
-{% diagram Math/Category_Theory/Monoid_Objects-8.svg width="14.39em" alt="Hopf_inverse" %}
+{% diagram Math/Category_Theory/Monoid_Objects-8.svg width="14.50em" alt="Hopf_inverse" %}
 
 and similarly, using $\iota\otimes\id_H$, one obtains the other triangle.
 

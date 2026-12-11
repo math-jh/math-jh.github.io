@@ -156,7 +156,7 @@ $$\mu(\mathbb{C}^n)=\mathbb{R}_{\leq0}^n=\{(a_1,\ldots,a_n)\mid a_j\leq0\}$$
 
 위 action을 $\mathbb{CP}^n$으로 내리면 운동량 사상의 image가 유계인 단체가 된다. $S^{2n+1}\subseteq\mathbb{C}^{n+1}$ 위에서 $\sum_j\lvert z_j\rvert^2=1$이라는 제약을 가하고 대각 $S^1$로 나누면 $\mathbb{CP}^n$을 얻는데, 남은 $T^n=T^{n+1}/S^1$ action의 운동량 사상은 상수배 후 $\bigl(\lvert z_1\rvert^2,\ldots,\lvert z_n\rvert^2\bigr)$이 되어 그 image는 단체 $\{a_j\geq0,\ \sum_j a_j\leq1\}$이다. 이 절차가 reduction의 한 사례이며, 그 결과 얻어지는 단체가 $\mathbb{CP}^n$의 Fubini-Study 운동량 다면체이다.
 
-{% diagram Math/Symplectic_Geometry/Moment_Map-2.svg width="25.14em" alt="C^2의 moment polytope(음의 사분면)와 CP^2의 moment polytope(삼각형): 꼭짓점의 fiber는 점, 변의 fiber는 S^1, 내부의 fiber는 T^2이다" %}
+{% diagram Math/Symplectic_Geometry/Moment_Map-2.svg width="25.25em" alt="C^2의 moment polytope(음의 사분면)와 CP^2의 moment polytope(삼각형): 꼭짓점의 fiber는 점, 변의 fiber는 S^1, 내부의 fiber는 T^2이다" %}
 
 일반적으로 compact toric manifold는 그 운동량 다면체에 의해 완전히 결정되는데, 이것이 [정리 10](#thm10){: data-lid="hn8tz" } 뒤에서 언급할 Delzant 대응이다.
 

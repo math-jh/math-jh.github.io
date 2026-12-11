@@ -86,7 +86,7 @@ $$m\prec n\iff ((n-m\text{ is even}) \wedge (m<n))$$
 
 and let this set be $A$. That is, in $A$, even numbers can be compared with even numbers and odd numbers with odd numbers, but no comparison is possible between even and odd numbers. Also, let the ordered set obtained by endowing the set of natural numbers $\mathbb{N}$ with the usual strict order $<$ be $B$. Then the function from $A$ to $B$ given by $m\mapsto \lfloor m/2\rfloor$ is strictly increasing but not injective.
 
-{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="12.88em" alt="A strictly increasing function folding two chains onto one" %}
+{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="12.99em" alt="A strictly increasing function folding two chains onto one" %}
 :::
 
 ::: Proposition 6

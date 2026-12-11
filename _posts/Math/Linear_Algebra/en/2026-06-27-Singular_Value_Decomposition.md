@@ -73,7 +73,7 @@ and for $U\Sigma$, the $i$-th column is also $\sigma_iu_i$, while for $i>r$, we 
 
 Reading [§Spectral Theorem, ⁋Corollary 6](/en/math/linear_algebra/spectral_theorem#cor6){: data-lid="t2h1o" } geometrically, a symmetric matrix stretches along mutually orthogonal eigenvector directions, each by the corresponding eigenvalue, and so it could be thought of as sending the unit ball to an ellipsoid. The singular value decomposition $A=U\Sigma V^t$ extends this picture to arbitrary matrices, and geometrically it means that an arbitrary linear map $A$ decomposes as a composition of a rotation or reflection with respect to an orthonormal basis, a scaling by $\sigma_i$ along each axis, and another rotation or reflection. The difference is that, unlike the symmetric case, the stretching directions in the domain and in the codomain are different, the directions in the domain being the columns $v_i$ of $V$ and those in the codomain being the columns $u_i$ of $U$. These are called the *right singular vectors* and the *left singular vectors*, respectively, and they are the eigenvectors of $A^tA$ and $AA^t$, respectively.
 
-{% diagram Math/Linear_Algebra/Singular_Value_Decomposition-1.svg width="41.82em" alt="The unit circle passing through V^t, Σ, U in turn" %}
+{% diagram Math/Linear_Algebra/Singular_Value_Decomposition-1.svg width="41.93em" alt="The unit circle passing through V^t, Σ, U in turn" %}
 
 The singular value decomposition re-expresses the rank of a matrix in the language of singular values. 
 

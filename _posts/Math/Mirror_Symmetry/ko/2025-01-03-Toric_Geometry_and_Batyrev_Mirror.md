@@ -96,7 +96,7 @@ $\Delta$의 꼭짓점은 이들 직선의 교점들이므로 $(-1,-1), (2,-1), (
 
 따라서 $l(\Delta) = 10$이다. 한편 $\Delta^\circ$의 lattice points는 꼭짓점 $(1,0), (0,1), (-1,-1)$과 원점 $(0,0)$뿐이므로 $l(\Delta^\circ) = 4$이다.
 
-{% diagram Math/Mirror_Symmetry/Toric_Geometry_and_Batyrev_Mirror-1.svg width="32.59em" alt="reflexive polytope Δ°⊆N_R(lattice point 4개)와 그 dual polytope Δ⊆M_R(lattice point 10개). Δ°의 세 facet의 inner normal이 Δ의 세 꼭짓점이다" %}
+{% diagram Math/Mirror_Symmetry/Toric_Geometry_and_Batyrev_Mirror-1.svg width="32.70em" alt="reflexive polytope Δ°⊆N_R(lattice point 4개)와 그 dual polytope Δ⊆M_R(lattice point 10개). Δ°의 세 facet의 inner normal이 Δ의 세 꼭짓점이다" %}
 
 $\Delta$의 facets는 $u_1 = -1$, $u_2 = -1$, $u_1 + u_2 = 1$이며, 이들의 primitive inner normal 벡터들은 각각 $(1,0), (0,1), (-1,-1)$이다. 따라서 $\Delta$의 normal fan은 ray generator들이 $(1,0), (0,1), (-1,-1)$인 fan으로, 이는 $\mathbb{P}^2$의 standard fan이다. 즉 ambient $X_\Delta \cong \mathbb{P}^2$. 반면 $\Delta^\circ$의 normal fan을 계산하면 ray들이 $(2,-1), (-1,2), (-1,-1)$이 되어 ($\mathbb{P}^2$의 fan과 lattice-isomorphic이 아니며, 인접 두 ray의 determinant가 $\pm 3$이다), $X_{\Delta^\circ}$는 세 점에 $\mathbb{Z}/3$ singular point를 갖는 singular Gorenstein Fano surface가 된다. ([\[토릭 기하학\] §파노 다양체, ⁋예시 6](/ko/math/toric_geometry/reflexive_polytope_fano#ex6){: data-lid="5n4ul" }에서 같은 reflexive pair를 다룬다.)
 

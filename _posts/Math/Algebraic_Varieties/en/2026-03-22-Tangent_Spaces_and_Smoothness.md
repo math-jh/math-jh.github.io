@@ -120,7 +120,7 @@ A point $x \in X$ is called a *smooth point* (or *nonsingular point*) if $\dim T
 ::: Example 7 (Singular points)
 1. (Node) Consider $X = Z(\y^2 - \x^2(\x+1)) \subseteq \mathbb{A}^2$. This curve splits into two branches at the origin.
 
-    {% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-1.svg width="23.17em" alt="nodal_curve" %}
+    {% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-1.svg width="23.28em" alt="nodal_curve" %}
 
     The Jacobian of this curve is
 
@@ -129,7 +129,7 @@ A point $x \in X$ is called a *smooth point* (or *nonsingular point*) if $\dim T
     so at the origin the Jacobian is $(0,0)$, and thus by [Proposition 3](#prop3){: data-lid="8xcpk" } the origin is a singular point. Geometrically, the fact that the tangent space is 2-dimensional means that both tangent directions of the two branches are included. Concretely, since $\y^2 - \x^2(\x+1) \approx \y^2 - \x^2 = (\y-\x)(\y+\x)$, near the origin the curve looks like the union of the two lines $\y = \x$ and $\y = -\x$. The node is one of the "mildest" singular points.
 2. (Cusp) Now consider $Z(\y^2 - \x^3)\subseteq \mathbb{A}^2$.
 
-    {% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-2.svg width="18.80em" alt="cusp" %}
+    {% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-2.svg width="18.91em" alt="cusp" %}
 
     Here, the origin of this curve is a singular point. To verify this, computing the Jacobian gives
 

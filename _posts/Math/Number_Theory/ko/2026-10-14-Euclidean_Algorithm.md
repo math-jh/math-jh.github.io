@@ -106,7 +106,7 @@ $$\begin{aligned}
 
 이므로 $\gcd(1071, 462) = 21$이다.
 
-{% diagram Math/Number_Theory/Euclidean_Algorithm-1.svg width="23.83em" alt="1071×462 직사각형을 정사각형으로 채우기" %}
+{% diagram Math/Number_Theory/Euclidean_Algorithm-1.svg width="23.94em" alt="1071×462 직사각형을 정사각형으로 채우기" %}
 
 약수를 나열하지 않고 세 번의 나눗셈으로 얻은 결과이다.
 :::

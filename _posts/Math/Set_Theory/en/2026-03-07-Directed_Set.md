@@ -17,7 +17,7 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
 For a preordered set $A$, a subset $X\subseteq A$ is *cofinal* (resp. *coinitial*) in $A$ if for any $x\in A$ there exists $y\in X$ such that $x\leq y$ (resp. $y\leq x$). For example, in the following diagram
 
-{% diagram Math/Set_Theory/Directed_Set-1.svg width="20.75em" alt="cofinal_sequence" %}
+{% diagram Math/Set_Theory/Directed_Set-1.svg width="20.86em" alt="cofinal_sequence" %}
 
 the sets $\left\{a_{2n}\right\}_{n\in\mathbb{N}}$, $\left\{a_{1000+n}\right\}_{n\in\mathbb{N}}$, etc., are all cofinal.
 

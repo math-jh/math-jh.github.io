@@ -420,7 +420,7 @@ $$s_\lambda = \sum_T \x^T,\qquad \x^T=\x_1^{m_1(T)} \cdots \x_n^{m_n(T)}$$
 
 로도 쓴다. 여기서 $m_i(T)$는 $T$에 채워진 값 $i$의 개수이다. 가령 $n=2$, $\lambda=(2,1)$이면 Young tableau는 아래의 두 개뿐이고, 그 monomial들의 합이 앞서 계산한 $s_{(2,1)}=\x_1\x_2(\x_1+\x_2)$이다.
 
-{% diagram Math/Multilinear_Algebra/Symmetric_Tensors-1.svg width="13.58em" alt="n=2, λ=(2,1)의 Young tableau" %}
+{% diagram Math/Multilinear_Algebra/Symmetric_Tensors-1.svg width="13.69em" alt="n=2, λ=(2,1)의 Young tableau" %}
 
 특수한 경우로 한 행짜리 $\lambda = (k)$이면 $s_{(k)} = h_k$, 한 열짜리 $\lambda = (1^k)$이면 $s_{(1^k)} = e_k$이다. 나아가 $\ell(\lambda) \leq n$인 $s_\lambda$ 전체가 대칭다항식 ring의 $A$-기저를 이루며, 그 곱을 이 기저로 전개한 structure constant
 

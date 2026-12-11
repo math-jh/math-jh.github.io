@@ -193,7 +193,7 @@ $$f(x_i)(\alpha(x_i) - \alpha(x_{i-1})) + \alpha(x_{i-1})(f(x_i) - f(x_{i-1})) =
 
 이므로 합하면 $U(P, f, \alpha) + L(P, \alpha, f) = f(b)\alpha(b) - f(a)\alpha(a) =: B$이다.
 
-{% diagram Math/Analysis/Riemann_Stieltjes_Integral-1.svg width="21.50em" alt="곡선 (f(x), α(x))가 나누는 두 합의 띠" %}
+{% diagram Math/Analysis/Riemann_Stieltjes_Integral-1.svg width="21.61em" alt="곡선 (f(x), α(x))가 나누는 두 합의 띠" %}
 
 같은 방식으로 $L(P, f, \alpha) + U(P, \alpha, f) = B$이다. 두 등식을 빼면
 

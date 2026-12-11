@@ -31,7 +31,7 @@ holds.
 
 ::: Proof
 
-{% diagram Math/Calculus/Greens_Theorem-1.svg width="16.31em" alt="Positively oriented boundary of a region simple with respect to y" %}
+{% diagram Math/Calculus/Greens_Theorem-1.svg width="16.42em" alt="Positively oriented boundary of a region simple with respect to y" %}
 
 First, in the case where $D$ is simple with respect to $y$, that is,
 

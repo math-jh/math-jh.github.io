@@ -395,11 +395,11 @@ $$i^\ast E_{\mathcal{X}}^\bullet\rightarrow E^\bullet\rightarrow\mathcal{O}_M^{\
 
 이 존재하여 이것이 위의 triangle로 가는 morphism of triangles
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-2.svg width="26.17em" alt="compatibility as a morphism of triangles" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-2.svg width="26.28em" alt="compatibility as a morphism of triangles" %}
 
 을 이룬다는 것이다. 여기서 셋째 항 $\mathcal{O}_M^{\oplus\dim B}[1]$과 셋째 vertical map은 cartesian diagram
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-3.svg width="6.34em" alt="the fiber over b as a cartesian square" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-3.svg width="6.45em" alt="the fiber over b as a cartesian square" %}
 
 에서 오는 것이다. 즉, 셋째 vertical map은 위의 diagram이 유도하는 자연스러운 map $g^\ast\LL_{\{b\}/B}\rightarrow\LL_{M/\mathcal{X}}$으로, 여기에 다음 identification
 
@@ -434,7 +434,7 @@ $$\vdim=\int_\beta c_1(T_X)+(\dim X-3)(1-g)+n$$
 
 위에서 살펴보았듯 relative complex $(R\pi_\ast\mu^\ast T_X)^\vee$가 relative perfect obstruction theory가 되므로, 실제로 보여야 할 것은 이로부터 absolute perfect obstruction theory를 얻는 과정이다. 즉 다음 diagram
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-4.svg width="26.48em" alt="absolute obstruction theory from the relative one" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-4.svg width="26.59em" alt="absolute obstruction theory from the relative one" %}
 
 에서 둘째 vertical map을 만들어야 하고, 이는 합성 $a:E^\bullet\xrightarrow{\phi}\LL_{M/\mathfrak{M}_{g,n}}\rightarrow q^\ast\LL_{\mathfrak{M}_{g,n}}[1]$에 대하여 $(E')^\bullet=\Cone(a)[-1]$로 정의하면 양 끝의 vertical map이 주어져 있으므로 자동으로 존재한다.
 
@@ -442,13 +442,13 @@ $$\vdim=\int_\beta c_1(T_X)+(\dim X-3)(1-g)+n$$
 
 이렇게 얻은 $\phi'$이 perfect obstruction theory라는 것은 두 triangle의 cohomology long exact sequence를 나란히 놓은 diagram
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-5.svg width="55.62em" alt="cohomology sequences of the two triangles" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-5.svg width="55.73em" alt="cohomology sequences of the two triangles" %}
 
 에서 읽을 수 있다. 윗줄은 위 diagram의 윗줄에서, 아랫줄은 아랫줄에서 온 것이다. $h^0(\phi)$가 isomorphism이고 $h^{-1}(\phi)$가 surjective이므로, [\[호몰로지 대수학\] §Diagram chasing, ⁋명제 1](/ko/math/homological_algebra/diagram_chasing#prop1){: data-lid="euz65" }을 연속한 네 항씩 적용하면 $h^0(\phi')$은 isomorphism이고 $h^{-1}(\phi')$은 surjective이다. 이 때 base의 smoothness는 $q^\ast\LL_{\mathfrak{M}_{g,n}}$에 음의 degree 항이 없게 하고, $M$이 Deligne–Mumford stack이라는 것은 curve의 무한소 automorphism이 담긴 degree $1$ 항을 죽이므로, 둘이 함께 $(E')^\bullet$의 amplitude를 $[-1,0]$으로 지켜주어 이를 perfect obstruction theory로 만들게 된다. 실제로 $M$이 Deligne–Mumford stack이면 $h^1(\LL_M)=0$이므로 아랫줄의 $h^0(\LL_{M/\mathfrak{M}_{g,n}})\rightarrow h^1(q^\ast\LL_{\mathfrak{M}_{g,n}})$은 surjective이고, $h^0(\phi)$가 isomorphism이므로 윗줄의 $h^0(E^\bullet)\rightarrow h^1(q^\ast\LL_{\mathfrak{M}_{g,n}})$도 surjective이다. 그럼 $h^1(E^\bullet)=0$이므로 $h^1((E')^\bullet)=0$이다.
 
 이 triangle은 relative obstruction과 absolute obstruction의 관계도 알려준다. Triangle을 dualize하여 점 $z=[(C,p_\bullet,\mu)]$에서의 derived fiber의 cohomology를 취하면, $M$이 Deligne–Mumford stack이고 $\mathfrak{M}_{g,n}$이 smooth하므로 양 끝이 $0$인 exact sequence
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-6.svg width="53.66em" alt="relative and absolute deformations and obstructions at a point" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-6.svg width="53.77em" alt="relative and absolute deformations and obstructions at a point" %}
 
 을 얻는다. 이는 [§안정사상들의 모듈라이 공간, ⁋명제 4](/ko/math/gromov-witten_theory/moduli_of_stable_maps#prop4){: data-lid="ydjrs" }의 exact sequence이다. 실제로 점 $z$에서 $q^\ast\LL_{\mathfrak{M}_{g,n}}^\vee$은 pointed domain의 변형 complex $R\Hom_C(\Omega_C(p_1+\cdots+p_n),\mathcal{O}_C)[1]$이고, $(E^\bullet)^\vee\vert_z=R\Gamma(C,\mu^\ast T_X)$이며, $a$의 dual을 $z$로 제한한 것은 pointed domain의 automorphism과 deformation을 각각 $H^0(C,\mu^\ast T_X)$와 $H^1(C,\mu^\ast T_X)$로 보내는 그 글의 map이다. 따라서 위의 triangle은 $z$에서, 그 글의 two-term complex $\LL_\mu=[\mu^\ast\Omega_X\rightarrow\Omega_C(p_1+\cdots+p_n)]$이 들어가는 triangle $\Omega_C(p_1+\cdots+p_n)\rightarrow\LL_\mu\rightarrow\mu^\ast\Omega_X[1]$에 $R\Hom_C(-,\mathcal{O}_C)$를 취한 것과 같고, 각 항은 차례로 marked curve의 무한소 automorphism, $H^0(C,\mu^\ast T_X)$, $T^1$, marked curve의 deformation, $H^1(C,\mu^\ast T_X)$, $T^2$이다. 특히 relative obstruction $H^1(C,\mu^\ast T_X)$는 absolute obstruction $T^2$로 surjective하게 가고, 그 kernel은 curve의 deformation, 가령 node를 펴는 방향의 image이다. 따라서 relative하게 unobstructed인 점은 absolute하게도 unobstructed이다. 반대로 $H^1(C,\mu^\ast T_X)\neq0$이더라도 그 전체가 curve의 deformation의 image이면 $T^2=0$이므로, relative하게는 obstructed이지만 absolute하게는 unobstructed인 점이 있을 수 있다.
 
@@ -488,18 +488,18 @@ $$\tau_{\geq-1}\LL_Z=[\mathcal{I}/\mathcal{I}^2\rightarrow\Omega_X\vert_Z]$$
 
 한편 [명제 12](#prop12){: data-lid="ysje9" }의 둘째 주장에서 우리는 다음의 cartesian diagram
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-3.svg width="6.34em" alt="the fiber over b as a cartesian square" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-3.svg width="6.45em" alt="the fiber over b as a cartesian square" %}
 
 을 통해, $b$ 위의 fiber $M$의 virtual class를 $\{b\}\hookrightarrow B$의 refined Gysin map $i_b^!$로 $\mathcal{X}$의 virtual class에서 얻었다. 이제 ambient를 다시 $M$이라 할 때, 임의의 rank $r$ vector bundle $V\rightarrow M$과 그 section $s$의 zero locus $i:Z=Z(s)\hookrightarrow M$에서 이 diagram의 역할을 하는 것은 $Z$를 $s$와 zero section $0_V$의 fiber product $Z=M\times_VM$으로 보는 다음의 diagram
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-7.svg width="6.04em" alt="the zero locus as a cartesian square over the zero section" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-7.svg width="6.15em" alt="the zero locus as a cartesian square over the zero section" %}
 
 으로, 이 상황에서 우리는 $i_b^!$ 대신 regular embedding $0_V$의 refined Gysin map을 $s$를 따라 적용한 $0^!_{V,s}:A_k(M)\rightarrow A_{k-r}(Z)$를 쓴다. 이는 $M$의 $k$차원 subvariety $W$마다 normal cone $C_{Z\cap W/W}$를 $s$를 통해 $V\vert_{Z\cap W}$ 안에 넣고 zero section으로 잘라 얻는 class를 선형으로 확장한 것으로, 곧 localized Euler class를 $[X]$ 대신 일반적인 cycle에 적용한 것이다. ([§Refined Gysin morphism, ⁋정의 3](/ko/math/gromov-witten_theory/intersection_theory_of_virtual_classes#def3){: data-lid="eoz07" }) 그럼 $Z$와 $M$의 perfect obstruction theory가 compatible할 때 등식 $[Z]^\vir=0^!_{V,s}[M]^\vir$을 얻는다. 우리가 주로 관심을 가지는 stable map의 moduli는 [명제 13](#prop13){: data-lid="f4cab" }에서처럼 $\mathfrak{M}_{g,n}$에 상대적인 perfect obstruction theory를 가지므로, 이를 처음부터 상대적인 형태로 적으면 다음과 같다.
 
 ::: 명제 15 (Kim–Kresch–Pantev)
 Locally finite type, pure-dimensional smooth Artin stack $\mathfrak{M}$과 그 위에 정의된 finite type Deligne-Mumford stack $q:M \rightarrow \mathfrak{M}$을 고정하고, 이 위에 정의된 relative perfect obstruction theory $\phi: E^\bullet\rightarrow\LL_{M/\mathfrak{M}}$가 주어졌다 하자. 또, $M$ 위의 rank $r$ vector bundle $V$와 section $s$, 그 zero locus $i:Z=Z(s)\hookrightarrow M$을 생각하자. 이제 $Z$ 위의 relative perfect obstruction theory $\phi_Z:E_Z^\bullet\rightarrow\LL_{Z/\mathfrak{M}}$이 morphism of triangles
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-8.svg width="26.13em" alt="compatibility for the zero locus as a morphism of triangles" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-8.svg width="26.24em" alt="compatibility for the zero locus as a morphism of triangles" %}
 
 을 이룬다고 하자. 여기서 아랫줄은 $Z\rightarrow M\rightarrow\mathfrak{M}$에 대한 cotangent complex의 triangle이고, 셋째 vertical map은 cartesian square $Z=M\times_VM$이 유도하는 자연스러운 map, 즉 zero section $0_V$의 cotangent complex $\LL_{M/V}=V^\vee[1]$을 제한한 것에서 $\LL_{Z/M}$으로 가는 map이다. 그럼
 

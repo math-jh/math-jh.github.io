@@ -100,15 +100,15 @@ Category $\mathcal{C}$ 위의 *pseudofunctor<sub>유사함자</sub>* $F:\mathcal
 
 정의 3의 자료들과 조건들은 다음과 같이 다이어그램으로 시각화할 수 있다. 우선 조건 3의 natural isomorphism $\varepsilon_{f,g}$와 $\eta_U$는 각각 다음의 diagram이 나타내는 두 path 사이의 2-morphism으로 나타난다.
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-1.svg width="29.13em" alt="합성 동형과 항등 동형" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-1.svg width="29.24em" alt="합성 동형과 항등 동형" %}
 
 Compatibility에서 등장하는 $\ast$는 $2$-morphism들의 horizontal composition으로, 예를 들어 첫째 등식은 다음의 diagram
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-2.svg width="17.76em" alt="결합 정합성" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-2.svg width="17.87em" alt="결합 정합성" %}
 
 이 commute함을 뜻하고, 둘째 등식은 다음의 diagram
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-3.svg width="25.28em" alt="unit coherence" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-3.svg width="25.39em" alt="unit coherence" %}
 
 들이 각각 commute함을 뜻하는 것이다. 만일 모든 $\varepsilon_{f, g}$와 $\eta_U$이 항등사상이라면, $F$는 pseudofunctor에 그치지 않고  통상적인 functor $\mathcal{C}^\op \rightarrow \Grpd$이 되며, 이 경우를 *strict* functor라 부른다. 
 
@@ -128,7 +128,7 @@ Functor $P:\mathcal{F}\rightarrow \mathcal{C}$를 고정하자. $\mathcal{F}$의
 
 이는 대략적으로 다음의 diagram을 생각하면 cartesian morphism이라는 이름이 정당함을 알 수 있다.
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-4.svg width="14.13em" alt="cartesian morphism의 보편성" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-4.svg width="14.24em" alt="cartesian morphism의 보편성" %}
 
 그럼 이 Cartesian morphism의 보편성은 이 조건을 만족하는 $\xi$가 존재한다면 unique isomorphism에 대해 유일하게 결정되며, 이러한 방식으로 $\varepsilon$과 $\eta$를 숨겨둔 것이다. 그럼 우리는 이 $\xi$을 $f^\ast \eta$로 적고 $\eta$의 $f$를 따른 *pullback*이라 부른다. 이제 모든 morphism이 이런 pullback으로 분해되고 각 fiber가 groupoid가 되도록 요구하면 *category fibered in groupoids*의 개념을 얻는다.
 

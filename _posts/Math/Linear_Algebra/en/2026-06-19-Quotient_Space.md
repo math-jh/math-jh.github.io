@@ -80,7 +80,7 @@ $$(\alpha v)-(\alpha v_1)=\alpha(v-v_1)\in W$$
 
 as well. By [Lemma 2](#lem2){: data-lid="sig9k" }, this is precisely the equality we wanted. Therefore, the two operations on $V/W$ are well defined.
 
-{% diagram Math/Linear_Algebra/Quotient_Space-1.svg width="26.02em" alt="Coset addition is independent of the choice of representatives" %}
+{% diagram Math/Linear_Algebra/Quotient_Space-1.svg width="26.13em" alt="Coset addition is independent of the choice of representatives" %}
 
 ::: Proposition 4
 Equipped with the operations of [Definition 3](#def3){: data-lid="5wsju" }, $V/W$ is a $\mathbb{K}$-vector space. Here, the additive identity is $0+W=W$, and the additive inverse of $v+W$ is $(-v)+W$.

@@ -147,7 +147,7 @@ $$i_1-i_2:N_1\oplus N_2 \rightarrow N_1+N_2;\qquad (x_1,x_2)\mapsto x_1-x_2$$
 ::: 보조정리 9 (Four lemma)
 각 행들이 exact인 commutative diagram
 
-{% diagram Math/Multilinear_Algebra/Exact_Sequences-1.svg width="15.54em" alt="Four_lemma" %}
+{% diagram Math/Multilinear_Algebra/Exact_Sequences-1.svg width="15.65em" alt="Four_lemma" %}
 
 이 주어졌다 하고, $\alpha$가 전사이고, $\delta$가 단사라 가정하자. 그럼
 
@@ -172,7 +172,7 @@ $$0\rightarrow M \overset{u}{\rightarrow}L \overset{v}{\rightarrow}N \rightarrow
 2. $v$의 linear section $s:N \rightarrow L$이 존재한다. ([\[집합론\] §Retraction과 section, ⁋정의 2](/ko/math/set_theory/retraction_and_section#def2){: data-lid="eq9gr" })
 3. 다음의 diagram
     
-    {% diagram Math/Multilinear_Algebra/Exact_Sequences-2.svg width="21.10em" alt="splitting_sequence" %}
+    {% diagram Math/Multilinear_Algebra/Exact_Sequences-2.svg width="21.21em" alt="splitting_sequence" %}
     
     을 commute하도록 하는 isomorphism $\alpha: L \rightarrow M\oplus N$이 존재한다. 
 :::

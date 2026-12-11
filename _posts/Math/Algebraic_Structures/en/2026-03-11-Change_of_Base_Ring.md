@@ -21,11 +21,11 @@ In this post, we examine how to turn an $A$-module into a $B$-module, or a $B$-m
 
 Let a $B$-module $\rho_N:B\otimes N \rightarrow N$ be given. Then, considering the following composition
 
-{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-1.svg width="14.53em" alt="restriction_of_scalars" %}
+{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-1.svg width="14.64em" alt="restriction_of_scalars" %}
 
 we see that $\phi^\ast\rho_N:A\otimes N \rightarrow N$ satisfies all the conditions required of an action, and therefore defines an $A$-module structure on $N$. Moreover, considering the following diagram
 
-{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-2.svg width="16.59em" alt="restriction_of_scalars_functoriality" %}
+{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-2.svg width="16.70em" alt="restriction_of_scalars_functoriality" %}
 
 we know that associating $A$-modules in this way is functorial.
 
@@ -108,7 +108,7 @@ The adjunction $\phi_!\dashv\phi^\ast$ exists.
 ::: Proof
 Fix an arbitrary $A$-module $M$ and a $B$-module $N$. First, for any $v\in\Hom_B(\phi_!M,N)$, via the composition of functions
 
-{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-3.svg width="22.24em" alt="Adjointness-1" %}
+{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-3.svg width="22.35em" alt="Adjointness-1" %}
 
 we obtain a map $M \rightarrow N$. Here $M \rightarrow A\otimes_AM \rightarrow \phi^\ast B\otimes_AM$ is a composition of $A$-linear maps, and $v:\phi^\ast B\otimes_A M \rightarrow N$ is a $B$-linear map. First, looking at the composition of the former $A$-linear maps for arbitrary $\alpha\in A$ and $x\in M$, we have
 
@@ -126,7 +126,7 @@ That is, viewing $N$ as an $A$-module via restriction of scalar, the above compo
 
 Conversely, suppose that an arbitrary $u\in\Hom_A(M, \phi^\ast N)$ is given. Then this time, through the following composition
 
-{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-4.svg width="30.40em" alt="Adjointness-2" %}
+{% diagram Math/Algebraic_Structures/Change_of_Base_Ring-4.svg width="30.51em" alt="Adjointness-2" %}
 
 we obtain a map $\phi_!M \rightarrow N$. Then for arbitrary $\beta'\in B$ and $\beta\otimes_A x\in \phi^\ast B\otimes_AM$,
 

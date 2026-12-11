@@ -191,7 +191,7 @@ $$H_v=I-2\frac{vv^\ast}{v^\ast v}$$
 
 는 $H_v^\ast=H_v$와 $H_v^2=I$를 만족하므로 unitary matrix이며, $v^\perp$의 벡터를 고정하고 $v$를 $-v$로 보내는, 곧 초평면 $v^\perp$에 대한 반사이다. 크기가 같고 $\langle y,x\rangle$이 실수인 두 벡터 $x\neq y$에 대하여 $v=x-y$로 두면 $H_vx=y$가 되는 것을 직접 계산으로 확인할 수 있으므로, 가역행렬 $A$의 첫 열 $a_1$에 대해 $\lvert\alpha\rvert=\lVert a_1\rVert$이고 $\langle\alpha e_1,a_1\rangle$이 실수가 되도록 $\alpha$를 잡으면 $a_1$을 $\alpha e_1$로 보내는 Householder reflection $H_1$을 얻는다.
 
-{% diagram Math/Linear_Algebra/Complex_Inner_Product_Spaces-1.svg width="13.91em" alt="x를 y로 보내는 Householder reflection" %}
+{% diagram Math/Linear_Algebra/Complex_Inner_Product_Spaces-1.svg width="14.02em" alt="x를 y로 보내는 Householder reflection" %}
 
 이때 $a_1$의 첫 성분을 $re^{i\theta}$ ($r\geq 0$이고, $r=0$이면 $\theta=0$)로 적고 $\alpha=-e^{i\theta}\lVert a_1\rVert$로 잡으면, $\langle\alpha e_1,a_1\rangle=-r\lVert a_1\rVert$은 실수이고 $\alpha e_1$의 첫 성분 $-e^{i\theta}\lVert a_1\rVert$은 $a_1$의 첫 성분 $re^{i\theta}$와 다르므로 $v=a_1-\alpha e_1\neq 0$이 보장된다. 그럼 $H_1A$의 첫 열이 $e_1$ 방향으로 정렬되고, 남은 오른쪽 아래 블록에 같은 과정을 반복하면 (아래 블록의 반사는 앞쪽 좌표를 고정하는 $\mathbb{C}^n$의 반사로 확장된다) $H_{n-1}\cdots H_1A$가 upper triangular matrix가 된다. 즉 $Q=H_1\cdots H_{n-1}$로 두면 $A=QR$인데, 이렇게 얻은 $R$의 대각성분은 크기 $1$인 복소수 배만큼 양의 실수에서 어긋날 수 있으므로, diagonal unitary matrix로 보정하면 [명제 7](#prop7){: data-lid="ktidb" }의 꼴을 회수한다. 이 구성은 부동소수점 연산에서 Gram-Schmidt 과정보다 수치적으로 안정적이므로, 수치적인 계산에서 $QR$ 분해를 구하는 표준적인 방법으로 쓰인다.
 

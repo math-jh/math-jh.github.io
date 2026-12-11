@@ -42,7 +42,7 @@ $$m_h \leq \frac{F(x+h)-F(x)}{h} \leq M_h$$
 
 holds.
 
-{% diagram Math/Calculus/Fundamental_Theorem_of_Calculus-1.svg width="27.61em" alt="Bounding the area of a strip between two rectangles" %}
+{% diagram Math/Calculus/Fundamental_Theorem_of_Calculus-1.svg width="27.72em" alt="Bounding the area of a strip between two rectangles" %}
 
 Now as $h \rightarrow 0$, the interval $[x, x+h]$ shrinks to the single point $x$, and by the continuity of $f$, we have $m_h, M_h \rightarrow f(x)$; hence by [§Limits of Functions, ⁋Proposition 8](/en/math/calculus/functions_and_limits#prop8){: data-lid="uw3oh" }, the average rate of change converges to $f(x)$. The case $h<0$ can be completed in a similar manner.
 :::

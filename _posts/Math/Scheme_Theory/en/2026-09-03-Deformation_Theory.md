@@ -187,11 +187,11 @@ we define the following.
    - $C'$ is an $A'$-algebra that is flat over $A'$.
    - $\iota:C'\otimes_{A'}A\xrightarrow{\sim} C$ is an $A$-algebra isomorphism.
 
-   {% diagram Math/Scheme_Theory/Deformation_Theory-1.svg width="5.60em" alt="deformation of algebra" %}
+   {% diagram Math/Scheme_Theory/Deformation_Theory-1.svg width="5.71em" alt="deformation of algebra" %}
 
 2. Two deformations $(C',\iota)$ and $(C'',\iota')$ being *isomorphic* means that the equality $\iota'\circ(\psi\otimes\id_A)=\iota$ holds for some $A'$-algebra isomorphism $\psi:C'\rightarrow C''$.
 
-   {% diagram Math/Scheme_Theory/Deformation_Theory-2.svg width="10.55em" alt="isomorphism of deformations" %}
+   {% diagram Math/Scheme_Theory/Deformation_Theory-2.svg width="10.65em" alt="isomorphism of deformations" %}
 
 In particular, a deformation in the case $A'=A[\epsilon]=A[\t]/(\t^2)$ is called a *first-order deformation* of $C$ over $A$.
 :::
@@ -212,7 +212,7 @@ $$0\rightarrow M\rightarrow E\overset{p}{\rightarrow} C\rightarrow0$$
 
 they form a category $\Ext_{\Alg{A}}(C,M)=\operatorname{Exal}_A(C,M)$ having the following commutative diagram as morphisms:
 
-{% diagram Math/Scheme_Theory/Deformation_Theory-3.svg width="18.74em" alt="morphism of extensions" %}
+{% diagram Math/Scheme_Theory/Deformation_Theory-3.svg width="18.85em" alt="morphism of extensions" %}
 
 where these morphisms are all isomorphisms by [\[Homological Algebra\] §Diagram chasing, ⁋Corollary 3](/en/math/homological_algebra/diagram_chasing#cor3){: data-lid="mj4ii" }. That is, this category is a groupoid, and the isomorphism classes of square-zero extensions are partitioned according to whether a morphism exists between their objects. In fact, suppose an arbitrary datum
 

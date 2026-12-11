@@ -140,7 +140,7 @@ $$\varphi_i[x^1,\ldots, x^{n+1}]=\left(\frac{x^1}{x^i},\ldots,\frac{x^{i-1}}{x^i
 
 then[^1] the function $\varphi_i\circ\pi\vert_{\tilde{U}_i}$ is continuous, and hence by [\[Topology\] §Quotient Spaces, ⁋Proposition 4](/en/math/topology/quotient_spaces#prop4){: data-lid="3wmw5" } $\varphi_i$ is also continuous. 
 
-{% diagram Math/Manifolds/Examples_of_Manifolds-2.svg width="7.46em" alt="quotient_map" %}
+{% diagram Math/Manifolds/Examples_of_Manifolds-2.svg width="7.57em" alt="quotient_map" %}
 
 Moreover, since the following continuous function
 

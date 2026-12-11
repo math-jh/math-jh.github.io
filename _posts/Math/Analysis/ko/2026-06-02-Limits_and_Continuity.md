@@ -198,7 +198,7 @@ $f$가 $a$에서 연속인 것은 $f(a-) = f(a) = f(a+)$인 것이고, 부등식
 
 불연속점 $a$마다 열린 구간 $J_a = (f(a-), f(a+))$를 대응시킨다. $f(a-) < f(a+)$이므로 $J_a$는 공집합이 아니다. $a < b$가 모두 불연속점이면 $I$가 구간이므로 $a < x < b$인 $x \in I$가 있고, $f(a+) \leq f(x) \leq f(b-)$이므로 $J_a$와 $J_b$는 서로소이다. 각 $J_a$에서 [§실수의 완비성, ⁋정리 8](/ko/math/analysis/completeness_of_reals#thm8){: data-lid="e0jif" }에 의하여 유리수 $r_a$를 하나 고르면 서로 다른 불연속점에 대하여 $r_a$도 서로 다르므로, $a \mapsto r_a$는 불연속점의 집합에서 $\mathbb{Q}$로 가는 단사함수이다. 따라서 불연속점의 집합은 countable이다.
 
-{% diagram Math/Analysis/Limits_and_Continuity-2.svg width="20.20em" alt="단조함수의 불연속점마다 서로소인 구간 J_a와 유리수 r_a" %}
+{% diagram Math/Analysis/Limits_and_Continuity-2.svg width="20.30em" alt="단조함수의 불연속점마다 서로소인 구간 J_a와 유리수 r_a" %}
 :::
 
 증명에서 쓴 것은 $\mathbb{R}$의 공집합이 아닌 열린 구간이 모두 유리수를 포함하므로, 서로소인 열린 구간들의 모임은 countable이라는 사실이다. 단조함수는 essential discontinuity를 갖지 않으며 jump의 크기는 서로소 구간으로 쌓여 그 개수가 제한된다.

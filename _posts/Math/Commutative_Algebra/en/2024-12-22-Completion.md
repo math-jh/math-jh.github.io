@@ -31,7 +31,7 @@ Then these can be regarded as a categorical limit, as we saw in [\[Category Theo
 
 > Whenever maps $K \rightarrow G/H_i$ satisfying $\rho_{ji}\circ\pi_j=\pi_i$ are given, there exists a unique $\pi:K \rightarrow \widehat{G}$ making the following diagram
 > 
-> {% diagram Math/Commutative_Algebra/Completion-1.svg width="13.57em" alt="universal_property" %}
+> {% diagram Math/Commutative_Algebra/Completion-1.svg width="13.68em" alt="universal_property" %}
 > 
 > commute.
 

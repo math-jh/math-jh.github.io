@@ -142,7 +142,7 @@ $$\hat{x}_k:=x_k-\sum_{i=1}^{k-1}\frac{\langle \hat{x}_i,x_k\rangle}{\langle \ha
 
 으로 정의하면, 이 과정 끝에 얻어지는 집합 $\{\hat{x}_1,\ldots, \hat{x}_n\}$이 orthogonal basis가 된다는 것을 확인할 수 있다. 이렇게 임의의 basis로부터 orthogonal basis를 얻어내는 방법을 *Gram-Schmidt 과정*이라 부른다.
 
-{% diagram Math/Linear_Algebra/Inner_Product_Spaces-1.svg width="15.08em" alt="x_2에서 정사영을 빼서 얻는 x̂_2" %}
+{% diagram Math/Linear_Algebra/Inner_Product_Spaces-1.svg width="15.19em" alt="x_2에서 정사영을 빼서 얻는 x̂_2" %}
 
 때때로 우리는 이렇게 얻어진 basis의 각 원소들의 크기가 1이기를 바랄 때도 있는데, 이를 위해서는 각 벡터를 자기 자신의 크기로 나누어주면 된다. 이러한 성질을 만족하는 basis를 *orthonormal basis*라 부른다. 만일 $\mathcal{B}=\{x_1, \ldots, x_n\}$이 orthonormal basis라면, 임의의 $v\in V$에 대하여
 

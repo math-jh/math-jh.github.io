@@ -280,7 +280,7 @@ $$\frac{H'(H\cap K)}{H'(H\cap K')}\cong \frac{K'(K\cap H)}{K'(K\cap H')}$$
 ::: 증명
 이 증명은 대략적으로 다음의 lattice
 
-{% diagram Math/Group_Theory/Series_of_Groups-1.svg width="44.91em" alt="Zassenhaus" %}
+{% diagram Math/Group_Theory/Series_of_Groups-1.svg width="45.02em" alt="Zassenhaus" %}
 
 로 요약할 수 있다. 
 

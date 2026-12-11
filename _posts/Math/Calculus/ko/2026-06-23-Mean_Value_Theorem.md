@@ -124,7 +124,7 @@ $$f'(x)=1-\frac{1}{1+x}=\frac{x}{1+x}$$
 
 이므로, $f'$은 $-1<x<0$에서 음수이고 $x>0$에서 양수이다. [명제 7](#prop7){: data-lid="11ha4" }에 의해 $f$는 $(-1, 0]$에서 순감소하고 $[0, \infty)$에서 순증가하므로, $-1<x<0$이면 $f(x)>f(0)=0$이고 $x>0$이면 $f(x)>f(0)=0$이다. 즉 두 경우 모두 $x>\ln(1+x)$이다.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-2.svg width="28.57em" alt="ln(1+x)와 x의 비교" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-2.svg width="28.68em" alt="ln(1+x)와 x의 비교" %}
 :::
 
 한편, [정리 4](#thm4){: data-lid="0aups" }의 등식 $f(b)-f(a)=f'(c)(b-a)$를 보는 관점을 다소 바꾸면, 구간 $[a,b]$에서의 $f'(x)$의 최솟값과 최댓값이 함숫값의 차이를 통제한다는, 보다 정량적인 결과를 얻는다. 
@@ -171,7 +171,7 @@ $$f'(x)=3x^2+1>0$$
 
 이므로 $f'$은 근을 갖지 않고, 따라서 [명제 10](#prop10){: data-lid="v03on" }에서 $k=0$이면 $f$의 근은 많아야 한 개이므로, 실근은 <em-ko>정확히</em-ko> 하나이다.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-4.svg width="23.25em" alt="x^3+x-1의 그래프" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-4.svg width="23.36em" alt="x^3+x-1의 그래프" %}
 :::
 
 [정리 2](#thm2){: data-lid="nc9bw" }에 의해 극값은 임계점에서만 일어난다는 것을 기억하자. 따라서 극값을 찾기 위해서는 우선 (상대적으로 구하기 쉬운) 임계점을 먼저 찾은 후, 그 중에서 실제로 극값을 주는 것이 무엇인지를 판단하게 된다. 다음 명제는 이 과정을 보조하는 역할을 한다. 
@@ -201,7 +201,7 @@ $$f\left(-\frac{3}{2}\right)=\frac{9}{8}, \qquad f(-1)=2, \qquad f(1)=-2, \qquad
 
 를 비교하면 된다. 따라서 최댓값은 끝점 $x=5/2$에서의 $65/8$이고, 최솟값은 $x=1$에서의 $-2$이다. 특히 $x=-1$에서의 극댓값 $2$는 최댓값이 아니며, 끝점을 후보에서 빼면 최댓값을 놓치게 된다.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-5.svg width="25.98em" alt="[-3/2,5/2]에서 x^3-3x의 최댓값과 최솟값" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-5.svg width="26.09em" alt="[-3/2,5/2]에서 x^3-3x의 최댓값과 최솟값" %}
 :::
 
 ## 극값과 볼록성 판정
@@ -218,7 +218,7 @@ $$f\bigl((1-t)x_1+t x_2\bigr) \leq (1-t)f(x_1)+t f(x_2)$$
 
 즉 함수 $f$가 볼록하다는 것은 그래프 위의 두 점 $(x_1, f(x_1))$, $(x_2, f(x_2))$를 잇는 직선을 생각했을 때 두 점 사이에서 함수의 그래프가 항상 이 직선의 아래에 놓인다는 것이고, 오목하다는 것은 항상 이 직선의 위에 놓인다는 것이다. 
 
-{% diagram Math/Calculus/Mean_Value_Theorem-6.svg width="47.83em" alt="볼록함수와 오목함수" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-6.svg width="47.94em" alt="볼록함수와 오목함수" %}
 
 단, 정의의 부등식은 등호를 포함하므로 정의에 의해 직선은 항상 오목인 동시에 볼록인 함수이다. 
 
@@ -274,7 +274,7 @@ $$f'(x)=(1-x)e^{-x}, \qquad f''(x)=(x-2)e^{-x}$$
 
 마지막으로 $\lim_{x\rightarrow\infty} x e^{-x}=0$이고 $\lim_{x\rightarrow -\infty} x e^{-x}=-\infty$이므로, 그래프는 왼쪽의 음의 무한대에서 올라와 $x=1$에서 최고점 $e^{-1}$에 이른 뒤, $x=2$에서 굽는 방향을 바꾸어 $x$축에 무한히 가까워지며 내려간다.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-7.svg width="24.73em" alt="xe^{-x}의 그래프" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-7.svg width="24.84em" alt="xe^{-x}의 그래프" %}
 :::
 
 ## 부정형 극한과 로피탈 정리

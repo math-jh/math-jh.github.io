@@ -17,11 +17,11 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
 Let the following diagram
 
-{% diagram Math/Set_Theory/Elements_in_Ordered_Set-1.svg width="0.58em" alt="diagram_representing_single_ordering" %}
+{% diagram Math/Set_Theory/Elements_in_Ordered_Set-1.svg width="0.69em" alt="diagram_representing_single_ordering" %}
 
 represent $b\leq a$. For example, the following diagram
 
-{% diagram Math/Set_Theory/Elements_in_Ordered_Set-2.svg width="6.04em" alt="diagram_representing_two_orderings" %}
+{% diagram Math/Set_Theory/Elements_in_Ordered_Set-2.svg width="6.15em" alt="diagram_representing_two_orderings" %}
 
 represents the situation where $b\leq a$ and $c\leq a$, but there is no particular relation between $b$ and $c$. Such a diagram is called a *Hasse diagram*.
 
@@ -33,7 +33,7 @@ For an ordered set $A$, an element $a$ is called a *minimal element* (resp. *max
 
 A minimal element need not be unique. For instance, in
     
-{% diagram Math/Set_Theory/Elements_in_Ordered_Set-2.svg width="6.04em" alt="diagram_representing_two_orderings" %}
+{% diagram Math/Set_Theory/Elements_in_Ordered_Set-2.svg width="6.15em" alt="diagram_representing_two_orderings" %}
 
 both $b$ and $c$ are minimal elements of the set $\{a,b,c\}$. Mathematicians generally prefer such elements to be unique, so this situation is not particularly desirable.
 
@@ -75,7 +75,7 @@ A set having a lower bound (resp. upper bound) is called *bounded below* (resp. 
 
 Consider the following ordered set $A=\{a,b,c,d,e\}$.
 
-{% diagram Math/Set_Theory/Elements_in_Ordered_Set-3.svg width="6.77em" alt="upper_and_lower_bounds" %}
+{% diagram Math/Set_Theory/Elements_in_Ordered_Set-3.svg width="6.88em" alt="upper_and_lower_bounds" %}
 
 Then $a$ is an upper bound of the set $X=\left\{c,d,e\right\}$, but $b$ is not. If we consider the set $X'=\left\{d,e\right\}$, both $a$ and $b$ are upper bounds of this set. From the example above, a lower bound of the set $X$ need not be contained in $X$, but if this holds, that element is a least element of $X$.
 

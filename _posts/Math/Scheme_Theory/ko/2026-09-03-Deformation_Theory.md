@@ -185,11 +185,11 @@ $$0\rightarrow \mathfrak{b}\rightarrow A'\rightarrow A\rightarrow0$$
    - $C'$은 $A'$ 위에서 flat한 $A'$-algebra이다.
    - $\iota:C'\otimes_{A'}A\xrightarrow{\sim} C$는 $A$-algebra isomorphism이다.
 
-   {% diagram Math/Scheme_Theory/Deformation_Theory-1.svg width="5.60em" alt="deformation of algebra" %}
+   {% diagram Math/Scheme_Theory/Deformation_Theory-1.svg width="5.71em" alt="deformation of algebra" %}
 
 2. 두 deformation $(C',\iota)$와 $(C'',\iota')$이 *isomorphic*이라는 것은, 등식 $\iota'\circ(\psi\otimes\id_A)=\iota$를 만족하는 $A'$-algebra isomorphism $\psi:C'\rightarrow C''$이 존재하는 것이다.
 
-   {% diagram Math/Scheme_Theory/Deformation_Theory-2.svg width="10.55em" alt="isomorphism of deformations" %}
+   {% diagram Math/Scheme_Theory/Deformation_Theory-2.svg width="10.65em" alt="isomorphism of deformations" %}
 
 특히 $A'=A[\epsilon]=A[\t]/(\t^2)$인 경우의 deformation을 $C$의 $A$ 위 *first-order deformation<sub>일차 변형</sub>*이라 부른다.
 :::
@@ -210,7 +210,7 @@ $$0\rightarrow M\rightarrow E\overset{p}{\rightarrow} C\rightarrow0$$
 
 을 생각하면, 이들은 다음 commutative diagram
 
-{% diagram Math/Scheme_Theory/Deformation_Theory-3.svg width="18.74em" alt="morphism of extensions" %}
+{% diagram Math/Scheme_Theory/Deformation_Theory-3.svg width="18.85em" alt="morphism of extensions" %}
 
 을 morphism으로 갖는 category $\Ext_{\Alg{A}}(C,M)=\operatorname{Exal}_A(C,M)$을 이루며, 이때 이들 morphism들은 [\[호몰로지 대수학\] §Diagram chasing, ⁋따름정리 3](/ko/math/homological_algebra/diagram_chasing#cor3){: data-lid="mj4ii" }에 의해 모두 isomorphism이다. 즉 이 category는 groupoid이고, 그 대상들 사이에 morphism이 존재하는지에 따라 square-zero extension의 isomorphism class들이 나뉜다. 실제로, 위의 category의 임의의 데이터
 

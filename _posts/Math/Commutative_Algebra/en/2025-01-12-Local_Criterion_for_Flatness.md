@@ -61,11 +61,11 @@ $$(\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM \rightarrow \mathfrak{a}\otimes_AM
 
 and in this situation, it suffices to show that $x$, when mapped to $(\mathfrak{a}/\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM$, becomes $0$. Meanwhile, consider the commutative diagram
 
-{% diagram Math/Commutative_Algebra/Local_Criterion_for_Flatness-1.svg width="9.34em" alt="inclusions" %}
+{% diagram Math/Commutative_Algebra/Local_Criterion_for_Flatness-1.svg width="9.45em" alt="inclusions" %}
 
 and the following commutative diagram obtained by applying $-\otimes_AM$ to it:
 
-{% diagram Math/Commutative_Algebra/Local_Criterion_for_Flatness-2.svg width="16.39em" alt="trick" %}
+{% diagram Math/Commutative_Algebra/Local_Criterion_for_Flatness-2.svg width="16.50em" alt="trick" %}
 
 Then the left map $\mathfrak{a}\otimes_AM \rightarrow M$ is the multiplication map $m$, and therefore $x\in\ker m$ is sent via composition in the $\llcorner$ direction to $0$. Therefore, it suffices to show only that the right map $(\mathfrak{a}/(\mathfrak{m}^t\cap \mathfrak{a}))\otimes_AM \rightarrow (A/\mathfrak{m}^t)\otimes_AM$ is injective. Via the isomorphism
 

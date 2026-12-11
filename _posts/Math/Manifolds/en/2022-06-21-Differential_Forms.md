@@ -108,7 +108,7 @@ $$0\rightarrow\Omega^0(M)\overset{d}{\rightarrow}\Omega^1(M)\overset{d}{\rightar
 
 becomes a cochain complex. In addition, since $d$ commutes with $F^\ast$ and $F^\ast$ is a graded algebra homomorphism, in the above language we can say that $F^\ast$ induces a chain map between the de Rham complexes.
 
-{% diagram Math/Manifolds/Differential_Forms-1.svg width="26.08em" alt="Chain_map_in_dR" %}
+{% diagram Math/Manifolds/Differential_Forms-1.svg width="26.19em" alt="Chain_map_in_dR" %}
 
 We call the cohomology group corresponding to the cochain complex of (1) the *de Rham cohomology group* and denote it by $H^\ast_\text{dR}(M)$. The de Rham theorem shows that $H_\text{dR}^\ast(M)$ obtained in this way contains the same information as other topologically defined cohomology groups.
 

@@ -96,11 +96,11 @@ This is the same as the computation in the case where $M$ is a free $A$-module f
 ::: Proposition 6
 Suppose we are given a commutative diagram of ring homomorphisms
 
-{% diagram Math/Commutative_Algebra/Differentials-1.svg width="6.30em" alt="setup" %}
+{% diagram Math/Commutative_Algebra/Differentials-1.svg width="6.41em" alt="setup" %}
 
 and, via $\rho$ and $\rho'$, regard $E, E'$ respectively as an $A$-algebra and an $A'$-algebra. Then there exists a unique $E$-linear map $\Omega_{\varphi/\phi}:\Omega_{E/A} \rightarrow \Omega_{E'/A'}$ making the diagram
 
-{% diagram Math/Commutative_Algebra/Differentials-2.svg width="11.54em" alt="functoriality" %}
+{% diagram Math/Commutative_Algebra/Differentials-2.svg width="11.65em" alt="functoriality" %}
 
 commute.
 :::

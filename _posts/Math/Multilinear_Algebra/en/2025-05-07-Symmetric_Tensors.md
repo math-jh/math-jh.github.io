@@ -412,7 +412,7 @@ $$s_\lambda = \sum_T \x^T,\qquad \x^T=\x_1^{m_1(T)} \cdots \x_n^{m_n(T)}$$
 
 Here $m_i(T)$ is the number of cells in $T$ filled with the value $i$. For instance, if $n=2$ and $\lambda=(2,1)$, the Young tableaux are only the two below, and the sum of their monomials is $s_{(2,1)}=\x_1\x_2(\x_1+\x_2)$ computed above.
 
-{% diagram Math/Multilinear_Algebra/Symmetric_Tensors-1.svg width="13.58em" alt="The Young tableaux for n=2, λ=(2,1)" %}
+{% diagram Math/Multilinear_Algebra/Symmetric_Tensors-1.svg width="13.69em" alt="The Young tableaux for n=2, λ=(2,1)" %}
 
 As special cases, for a single row $\lambda = (k)$ we have $s_{(k)} = h_k$, and for a single column $\lambda = (1^k)$ we have $s_{(1^k)} = e_k$. Furthermore, for $\ell(\lambda) \leq n$, the collection of all $s_\lambda$ forms an $A$-basis of the ring of symmetric polynomials, and expanding their product in this basis as
 

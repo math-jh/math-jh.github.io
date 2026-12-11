@@ -130,7 +130,7 @@ The simply-laced root systems are precisely types $A_n$, $D_n$, $E_6$, $E_7$, an
 
 Their Dynkin diagrams are as follows. All of them consist of single edges only, with $A_n$ being a chain, $D_n$ a fork branching at one end, and $E_6,E_7,E_8$ having three branches meeting at a single vertex.
 
-{% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="25.06em" alt="ADE type Dynkin diagram" %}
+{% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="25.17em" alt="ADE type Dynkin diagram" %}
 
 ## Borel Subalgebra
 

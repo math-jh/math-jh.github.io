@@ -118,7 +118,7 @@ For a group scheme homomorphism $\varphi: G \rightarrow H$ over $S$, if $H \righ
 ::: Proof
 First, closed embeddings are preserved under base change. ([§Closed Subschemes, ⁋Proposition 3](/en/math/scheme_theory/closed_subschemes#prop3){: data-lid="004ns" }) Now let $\vartheta_H:H\rightarrow S$ be the structure morphism, and consider the following diagram.
 
-{% diagram Math/Scheme_Theory/Group_Schemes-1.svg width="11.23em" alt="section_as_base_change" %}
+{% diagram Math/Scheme_Theory/Group_Schemes-1.svg width="11.33em" alt="section_as_base_change" %}
 
 Here, since $\epsilon_H$ is a section of $\vartheta_H$, we have $\vartheta_H\circ\epsilon_H=\id_S$, and therefore
 
@@ -176,7 +176,7 @@ $$\lambda:=\rho_G(\id_G)\in F(G)=\Aut_{\mathcal{O}_G}(\mathcal{E}_G)$$
 
 Here, for $\vartheta:G\rightarrow S$, we have $\mathcal{E}_G=\vartheta^\ast\mathcal{E}$. Indeed, for any $S$-scheme $T$ and any $T$-point $g\in G(T)=\Hom_S(T, G)$, considering the following diagram
 
-{% diagram Math/Scheme_Theory/Group_Schemes-2.svg width="9.23em" alt="naturality" %}
+{% diagram Math/Scheme_Theory/Group_Schemes-2.svg width="9.34em" alt="naturality" %}
 
 we have
 
@@ -227,7 +227,7 @@ that is natural in $E$. A *morphism* between two representations $(V, \varrho)$ 
 
 Here, the naturality of $\varrho$ means that for any $A$-algebra homomorphism $\phi: E \rightarrow E'$, the following diagram
 
-{% diagram Math/Scheme_Theory/Group_Schemes-3.svg width="36.16em" alt="naturality of representation" %}
+{% diagram Math/Scheme_Theory/Group_Schemes-3.svg width="36.27em" alt="naturality of representation" %}
 
 commutes.
 
@@ -390,7 +390,7 @@ Intuitively, [Proposition 14](#prop14){: data-lid="lkqwz" } shows that even if a
     
     ([Example 3](#ex3){: data-lid="9rzq2" }) This is a group scheme that is a two-point set, each point carrying the information of $\mathbb{R}$. Now we look at the situation where this acts on $\Spec \mathbb{C}$, another one-point set. To this end, denoting complex conjugation by $c$, we can define the group scheme action $\varrho: G\times_SP\rightarrow P$ on it by the diagram
 
-    {% diagram Math/Scheme_Theory/Group_Schemes-4.svg width="13.92em" alt="action_definition" %}
+    {% diagram Math/Scheme_Theory/Group_Schemes-4.svg width="14.03em" alt="action_definition" %}
 
     Intuitively, under $\varrho$, one component $P$ is carried over as is by $\id_P$, while the other component $P$ is carried over by the map induced by $c$. 
 

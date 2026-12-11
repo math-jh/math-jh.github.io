@@ -148,7 +148,7 @@ Finally, before defining a split exact sequence, we introduce the following lemm
 ::: Lemma 9 (Four lemma)
 Suppose a commutative diagram whose rows are exact
 
-{% diagram Math/Multilinear_Algebra/Exact_Sequences-1.svg width="15.54em" alt="Four_lemma" %}
+{% diagram Math/Multilinear_Algebra/Exact_Sequences-1.svg width="15.65em" alt="Four_lemma" %}
 
 is given, and assume that $\alpha$ is surjective and $\delta$ is injective. Then
 
@@ -173,7 +173,7 @@ the following conditions are all equivalent.
 2. For $v$, there exists a linear section $s:N \rightarrow L$. ([\[Set Theory\] §Retraction and Section, ⁋Definition 2](/en/math/set_theory/retraction_and_section#def2){: data-lid="eq9gr" })
 3. There exists an isomorphism $\alpha: L \rightarrow M\oplus N$ making the following diagram commute:
     
-    {% diagram Math/Multilinear_Algebra/Exact_Sequences-2.svg width="21.10em" alt="splitting_sequence" %}
+    {% diagram Math/Multilinear_Algebra/Exact_Sequences-2.svg width="21.21em" alt="splitting_sequence" %}
 :::
 ::: Proof
 First assume condition 3. Then setting $r=\pr_M\circ\alpha$ gives condition 1, and similarly, composing the canonical inclusion $i_N: N \rightarrow M\oplus N$ with $\alpha^{-1}$ and setting $s=\alpha^{-1}\circ i_N$ gives condition 2.

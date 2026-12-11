@@ -77,7 +77,7 @@ $$h = \min\Bigl(a, \frac{b}{M}, \frac{1}{2L}\Bigr)$$
 
 로 두고($M = 0$ 또는 $L = 0$이면 해당 항은 제외한다), $I_h = [t_0 - h, t_0 + h]$라 하자.
 
-{% diagram Math/Analysis/Existence_Uniqueness_ODE-1.svg width="27.08em" alt="직사각형 R 안에서 기울기 ±M인 두 직선이 이루는 나비넥타이 영역과 해의 그래프" %}
+{% diagram Math/Analysis/Existence_Uniqueness_ODE-1.svg width="27.19em" alt="직사각형 R 안에서 기울기 ±M인 두 직선이 이루는 나비넥타이 영역과 해의 그래프" %}
 
 ::: 정리 4 (Picard–Lindelöf)
 위의 가정 아래 (IVP)는 $I_h$ 위에서 그래프가 $R$ 안에 놓이는 해를 정확히 하나 가지며, Picard iteration $\varphi_n$은 이 해로 $I_h$ 위에서 균등수렴한다.
@@ -122,7 +122,7 @@ $$\varphi_{c_1, c_2}(t) = \begin{cases} (t - c_1)^3, & t < c_1 \\ 0, & c_1 \leq 
 
 도 해이다. 이음점에서 양쪽 도함수가 모두 $0$이므로 $C^1$이고, 각 조각에서는 위의 계산이 그대로 적용된다. 따라서 초기값 문제는 $c_1, c_2$로 매개화되는 해를 무수히 가진다. 이 방정식에서 $\varphi_0 \equiv 0$으로 출발한 Picard iteration은 $T0 = 0$이어서 영원히 $0$에 머문다. 반복은 수렴하지만 그 극한은 해들 중 하나일 뿐이고, $T$는 어떤 구간에서도 축소사상이 아니다.
 
-{% diagram Math/Analysis/Existence_Uniqueness_ODE-2.svg width="23.94em" alt="y′ = 3y^{2/3}, y(0) = 0의 해들" %}
+{% diagram Math/Analysis/Existence_Uniqueness_ODE-2.svg width="24.05em" alt="y′ = 3y^{2/3}, y(0) = 0의 해들" %}
 :::
 
 ## Grönwall 부등식

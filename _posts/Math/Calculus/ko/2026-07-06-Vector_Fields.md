@@ -63,11 +63,11 @@ $$\curl \mathbf{F}=\nabla \times \mathbf{F}=\left(\frac{\partial R}{\partial y}-
 ::: 예시 5
 지름 방향으로 뻗는 $\mathbf{F}(x,y,z)=(x, y, z)$는 $\divergence \mathbf{F}=1+1+1=3$으로 어디서나 양의 값을 갖는다. 이는 직관적으로 이 벡터장이 모든 점에서 <em-ko>나가는</em-ko> 방향임을 알려주는 계산이다. 한편 $\curl \mathbf{F}=0$이다. 이는 $\mathbf{F}$가 회전하는 성분은 전혀 없이 순수하게 바깥으로 나가는 성분만으로 이루어졌다는 의미로 생각할 수 있다.
 
-{% diagram Math/Calculus/Vector_Fields-1.svg width="13.90em" alt="xy평면 위의 벡터장 F=(x,y,z)" %}
+{% diagram Math/Calculus/Vector_Fields-1.svg width="14.01em" alt="xy평면 위의 벡터장 F=(x,y,z)" %}
 
 이와 대조되는 예시로, $z$축 둘레로 도는 $\mathbf{G}(x,y,z)=(-y, x, 0)$은 $\divergence \mathbf{G}=0$이지만 $\curl \mathbf{G}=(0, 0, 2)$로 $z$축을 중심으로 도는 벡터장임을 알 수 있다.
 
-{% diagram Math/Calculus/Vector_Fields-2.svg width="13.90em" alt="xy평면 위의 벡터장 G=(-y,x,0)" %}
+{% diagram Math/Calculus/Vector_Fields-2.svg width="14.01em" alt="xy평면 위의 벡터장 G=(-y,x,0)" %}
 :::
 
 이제 이들이 어떻게 주어진 벡터장이 보존장인지를 판별하는지 살펴보자. 이를 위해서는 우선 다음이 필요하다. 

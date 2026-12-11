@@ -155,7 +155,7 @@ $$\frac{f^{-1}(y)-f^{-1}(b)}{y-b}=\frac{x-a}{f(x)-f(a)}=\left(\frac{f(x)-f(a)}{x
 로 고쳐 쓸 수 있다. 그럼 $f^{-1}$의 연속성에 의해 $y\rightarrow b$인 극한에서 $x \rightarrow a$이고 우변의 괄호 안이 $f'(a)$로 수렴하므로, [§함수의 극한, ⁋명제 5](/ko/math/calculus/functions_and_limits#prop5){: data-lid="bpd9d" }의 넷째 결과에 의해 위 평균변화율은 $1/f'(a)$로 수렴한다. 즉 $f^{-1}$은 $b$에서 미분가능하고 $(f^{-1})'(b)=1/f'(a)$이다.
 :::
 
-{% diagram Math/Calculus/Differentiation_Rules-1.svg width="22.48em" alt="역함수의 그래프와 접선" %}
+{% diagram Math/Calculus/Differentiation_Rules-1.svg width="22.59em" alt="역함수의 그래프와 접선" %}
 
 이로써 우리는 앞에서 살펴본 함수들의 역함수에 대한 미분 또한 진행할 수 있다. 가령, $e^x$의 역함수인 *로그함수<sub>logarithmic function</sub>* $\ln x$에 대하여, 우리는 위에서 $(e^x)'=e^x$임을 확인했으므로 
 
@@ -210,7 +210,7 @@ $$f'(x)=2x\sin\frac{1}{x}-\cos\frac{1}{x}$$
 
 이며, 따라서 $x\rightarrow 0$인 극한에서 $f'(x)$는 우변의 둘째 항 때문에 극한을 갖지 않으므로 $0$에서 불연속이다. 따라서 $f$는 어디서나 미분가능하지만, $0$에서 도함수가 불연속이어서 $C^1$이 되지 않는다. ([§미분과 도함수, ⁋정의 6](/ko/math/calculus/derivatives#def6){: data-lid="gd3pp" })
 
-{% diagram Math/Calculus/Differentiation_Rules-2.svg width="36.08em" alt="x^2 sin(1/x)와 그 도함수" %}
+{% diagram Math/Calculus/Differentiation_Rules-2.svg width="36.19em" alt="x^2 sin(1/x)와 그 도함수" %}
 :::
 
 즉 모든 점에서 미분가능하다는 것이 도함수의 연속성을 보장하지는 않으며, 따라서 점 $a$에서의 미분계수 $f'(a)$와, $x\rightarrow a$일 때 도함수 $f'(x)$의 극한이 다를 수 있다. 

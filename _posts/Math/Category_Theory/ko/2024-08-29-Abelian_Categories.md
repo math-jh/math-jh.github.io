@@ -78,7 +78,7 @@ $$\coim(f)=\coker(\ker(f))$$
 
 $f\circ i=0$이므로 $f$는 $i$의 cokernel $A\rightarrow\coim f$를 거쳐 가고, $p\circ f=0$이고 cokernel은 epimorphism이므로 이렇게 얻은 $\coim f\rightarrow B$에 $p$를 합성한 것도 $0$이다. 따라서 이는 다시 $p$의 kernel $\im f=\ker(\coker f)$를 거쳐 가고, 다음의 diagram
 
-{% diagram Math/Category_Theory/Abelian_Categories-1.svg width="24.13em" alt="f의 kernel, coimage, image, cokernel" %}
+{% diagram Math/Category_Theory/Abelian_Categories-1.svg width="24.24em" alt="f의 kernel, coimage, image, cokernel" %}
 
 을 얻는다.
 

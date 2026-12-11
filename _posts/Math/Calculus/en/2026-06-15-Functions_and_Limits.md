@@ -203,7 +203,7 @@ $$\frac{1}{2}\sin x\leq\frac{1}{2}x\leq\frac{1}{2}\tan x$$
 
 that is, $\sin x\leq x\leq\tan x$.
 
-{% diagram Math/Calculus/functions_and_limits-2.svg width="33.66em" alt="Area comparison of a triangle, a circular sector, and a right triangle" %}
+{% diagram Math/Calculus/functions_and_limits-2.svg width="33.77em" alt="Area comparison of a triangle, a circular sector, and a right triangle" %}
 
 Now, dividing the inequality above by $\sin x>0$ and taking reciprocals, we see that
 
@@ -231,7 +231,7 @@ $$-\lvert x\rvert \leq x\sin\frac{1}{x} \leq \lvert x\rvert$$
 
 and both outer expressions tend to $0$. On the other hand, $\sin(1/x)$ itself has no limit as $x \rightarrow 0$, since as $x$ approaches $0$ it oscillates infinitely many times between $-1$ and $1$. The way the squeeze theorem works is that the factor $x$ damps this oscillation down to $0$.
 
-{% diagram Math/Calculus/functions_and_limits-3.svg width="25.67em" alt="x sin(1/x) squeezed between two lines" %}
+{% diagram Math/Calculus/functions_and_limits-3.svg width="25.78em" alt="x sin(1/x) squeezed between two lines" %}
 :::
 
 ## One-Sided Limits and Limits at Infinity

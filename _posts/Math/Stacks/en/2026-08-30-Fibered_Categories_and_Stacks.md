@@ -101,15 +101,15 @@ The compatibility conditions they must satisfy are as follows.
 
 The data and conditions of Definition 3 can be visualized in diagrams as follows. First, the natural isomorphisms $\varepsilon_{f,g}$ and $\eta_U$ in condition 3 appear as 2-morphisms between the two paths represented by the following diagram, respectively.
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-1.svg width="29.13em" alt="Composition isomorphisms and identity isomorphisms" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-1.svg width="29.24em" alt="Composition isomorphisms and identity isomorphisms" %}
 
 The $\ast$ appearing in the compatibility conditions is the horizontal composition of $2$-morphisms; for example, the first equation means that the following diagram
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-2.svg width="17.76em" alt="Associativity coherence" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-2.svg width="17.87em" alt="Associativity coherence" %}
 
 commutes, and the second equation means that the following diagrams
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-3.svg width="25.28em" alt="unit coherence" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-3.svg width="25.39em" alt="unit coherence" %}
 
 each commute. If all $\varepsilon_{f, g}$ and $\eta_U$ are identities, then $F$ is not merely a pseudofunctor but an ordinary functor $\mathcal{C}^\op \rightarrow \Grpd$, and this case is called a *strict* functor. 
 
@@ -129,7 +129,7 @@ Fix a functor $P:\mathcal{F}\rightarrow \mathcal{C}$. A morphism in $\mathcal{F}
 
 Thinking of the following diagram roughly shows that the name cartesian morphism is justified.
 
-{% diagram Math/Stacks/Fibered_Categories_and_Stacks-4.svg width="14.13em" alt="Universal property of a cartesian morphism" %}
+{% diagram Math/Stacks/Fibered_Categories_and_Stacks-4.svg width="14.24em" alt="Universal property of a cartesian morphism" %}
 
 The universality of this cartesian morphism then says that if $\xi$ satisfying this condition exists, it is determined uniquely up to unique isomorphism, and in this way $\varepsilon$ and $\eta$ are hidden. Then we write this $\xi$ as $f^\ast \eta$ and call it the *pullback* of $\eta$ along $f$. If we now require that every morphism decompose into such pullbacks and that each fiber be a groupoid, we obtain the notion of a *category fibered in groupoids*.
 

@@ -93,13 +93,13 @@ $D(e_1,\ldots, e_n)=1$을 만족하는 alternating multilinear map $D:(\mathbb{K
 
 $n$차원 공간에서 일차독립인 $n$개의 벡터가 주어졌다 하자. 그럼 이들은 $n$차원의 나란히꼴을 만들게 된다. 가령 $n=3$인 경우, 세 개의 벡터 $v_1,v_2,v_3$은 다음과 같이 평행육면체를 만든다.
 
-{% diagram Math/Linear_Algebra/Determinant-1.svg width="16em" alt="parallelepiped" %}
+{% diagram Math/Linear_Algebra/Determinant-1.svg width="16.09em" alt="parallelepiped" %}
 
 서술의 편의상 앞으로의 내용은 모두 2차원 상에서의 넓이를 이용해 설명하지만, 어렵지 않게 이 내용들을 모두 $n$차원 공간으로 일반화할 수 있다. 
 
 우선 우리는 어떠한 평행사변형이 단위넓이 1을 갖는지를 정의해야 한다. 물론 여기에는 많은 선택의 여지가 있으나, 가장 합리적인 방법은 한 변의 길이가 1인 정사각형을 단위넓이 1을 갖는 평행사변형으로 정의하는 것이다.
 
-{% diagram Math/Linear_Algebra/Determinant-2.svg width="5em" alt="Square" %}
+{% diagram Math/Linear_Algebra/Determinant-2.svg width="5.11em" alt="Square" %}
 
 한편, 위의 정사각형에서 출발하여 다음의 두 규칙을 적용하면 모든[^1] 평행사변형을 만들 수 있다는 것이 명확하다. 
 

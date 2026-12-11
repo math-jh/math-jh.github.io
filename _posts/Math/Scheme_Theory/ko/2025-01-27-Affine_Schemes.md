@@ -85,7 +85,7 @@ $$S(f)^{-1}A\cong S_f^{-1}A$$
 
 이 존재한다. 뿐만 아니라, 만일 $S(g)\subseteq S(f)$라면 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Affine_Schemes-1.svg width="10.55em" alt="localizations" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-1.svg width="10.66em" alt="localizations" %}
 
 이 commute한다.
 :::
@@ -213,7 +213,7 @@ $$A_\mathfrak{p}\cong \mathcal{O}_{\Spec A, \mathfrak{p}}=\varinjlim_\text{\scri
 
 이 존재한다. 뿐만 아니라, $\mathfrak{p}\in D(f)$를 만족하는 임의의 $f\in A$에 대하여, 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Affine_Schemes-7.svg width="14.55em" alt="stalk_and_localization-1" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-7.svg width="14.66em" alt="stalk_and_localization-1" %}
 
 이 commute한다. 
 :::
@@ -224,7 +224,7 @@ $$\mathcal{O}_{\Spec A, \mathfrak{p}}=\varinjlim_{D(f)\ni\mathfrak{p}} \mathcal{
 
 이 성립한다. 한편 $\mathfrak{p}\in D(f)\iff f\not\in \mathfrak{p}$이므로, 우리는 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Affine_Schemes-8.svg width="37.01em" alt="stalk_and_localization-2" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-8.svg width="37.12em" alt="stalk_and_localization-2" %}
 
 을 얻고, 따라서 주어진 isomorphism을 보이는 것은 단순히 다음의 대수적인 isomorphism
 
@@ -314,11 +314,11 @@ $$(\Spec \phi)(\mathfrak{q})=\phi^{-1}(\mathfrak{q})=\varphi(\mathfrak{q})$$
 
 임을 보이자. 우선 [보조정리 8](#lem8){: data-lid="e4iwn" }에서 $f=1$로 두면 우리는 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Affine_Schemes-9.svg width="39.41em" alt="faithful" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-9.svg width="39.52em" alt="faithful" %}
 
 을 얻는다. 이 diagram에서 수직방향 함수들은 모두 isomorphism들이고, 다음의 면
 
-{% diagram Math/Scheme_Theory/Affine_Schemes-10.svg width="13.26em" alt="commuting_square" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-10.svg width="13.37em" alt="commuting_square" %}
 
 을 제외한 모든 면들은 commuting square임을 알고 있다. 따라서 위의 diagram에서 $A \rightarrow \mathcal{O}_{\Spec B, \mathfrak{q}}$는 어떤 함수를 타고 가도 동일하게 결정되며, 이 함수에 [\[가환대수학\] §국소화, ⁋명제 6](/ko/math/commutative_algebra/localization#prop6){: data-lid="pd03f" }를 적용하면 $A_{\varphi(\mathfrak{q})} \rightarrow \mathcal{O}_{\Spec B, \mathfrak{q}}$가 유일하게 결정된다. 이로부터 위의 diagram의 <em-ko>모든</em-ko> 면들이 commuting square인 것을 안다. 즉, $\phi_\mathfrak{q}:A_{\varphi(\mathfrak{q})}\rightarrow B_\mathfrak{q}$도 local homomorphism이고, 따라서 $\phi^{-1}(\mathfrak{q})=\varphi(\mathfrak{q})$임을 안다. 
 
@@ -353,7 +353,7 @@ $$\Gamma(\varphi,\varphi^\sharp)=\varphi^\sharp(Y):\Gamma(Y, \mathcal{O}_Y) \rig
 
 한편 [명제 11](#prop11){: data-lid="efulx" }의 증명에서 주목할 만한 사실은 $(X, \mathcal{O}_X)$가 affine scheme이라는 가정은 필요가 없다는 사실이다. 즉, $(X, \mathcal{O}_X)\cong(\Spec B, \mathcal{O}_{\Spec B})$라는 가정을 버리고 [명제 11](#prop11){: data-lid="fxs17" }의 diagram 대신 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Affine_Schemes-11.svg width="34.92em" alt="adjoint" %}
+{% diagram Math/Scheme_Theory/Affine_Schemes-11.svg width="35.03em" alt="adjoint" %}
 
 을 사용하여도 비슷한 논증을 해 나갈 수 있으며, 이 때 결론의 $B$는 $\Gamma(X, \mathcal{O}_X)$로 바뀌게 된다. 어차피 $\mathcal{O}_X$는 $X$에 의해 결정되는 데이터이므로, 이를 간략히 $\Gamma(X)$로만 표기하면 이로부터 다음의 정리를 얻는다.
 

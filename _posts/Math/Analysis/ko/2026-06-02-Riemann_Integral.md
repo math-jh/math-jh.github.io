@@ -126,7 +126,7 @@ U(P_n, f) - L(P_n, f) &= \frac{b-a}{n} \sum_{i=1}^n \bigl(f(x_i) - f(x_{i-1})\bi
 
 이다. 둘째 등호는 합이 망원급수로 소거되기 때문이다.
 
-{% diagram Math/Analysis/Riemann_Integral-2.svg width="25.92em" alt="상합과 하합의 차인 직사각형들을 한 기둥으로 모으기" %}
+{% diagram Math/Analysis/Riemann_Integral-2.svg width="26.03em" alt="상합과 하합의 차인 직사각형들을 한 기둥으로 모으기" %}
 
 우변은 $n \to \infty$일 때 $0$으로 가므로 주어진 $\varepsilon$보다 작게 하는 $n$이 있고, [정리 5](#thm5){: data-lid="vdpan" }에 의하여 $f$는 적분가능하다. 감소함수의 경우는 $m_i = f(x_i)$, $M_i = f(x_{i-1})$이 되어 같은 계산에서 $f(b) - f(a)$의 부호만 바뀐다.
 :::

@@ -97,7 +97,7 @@ $$h(x)=\begin{cases} f(x)&x\in C\\ x&x\not\in C\end{cases}$$
 
 으로 정의하고, $\mathfrak{b}$에서 $i(\mathfrak{a})$로의 전단사함수임을 보일 것이다.
 
-{% diagram Math/Set_Theory/Cardinals-1.svg width="25.61em" alt="Cantor-Bernstein 정리의 증명 속 C_n과 f" %}
+{% diagram Math/Set_Theory/Cardinals-1.svg width="25.71em" alt="Cantor-Bernstein 정리의 증명 속 C_n과 f" %}
 
 우선 $h$는 $\mathfrak{b}$에서 $i(\mathfrak{a})$로의 함수다. $h$가 잘 정의됨은 자명하고, 이 함수의 target이 $i(\mathfrak{a})$임만 보이면 된다. 만일 $x\in C$라면 $h(x)=f(x)\in i(\mathfrak{a})$이므로 자명하고, $x\not\in C$라 하면 $x\not\in C_0$이므로 $x\not\in\mathfrak{b}\setminus i(\mathfrak{a})$이다. 따라서 이 경우에도 $x\in i(\mathfrak{a})$이다.
 

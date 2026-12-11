@@ -30,7 +30,7 @@ We decided to call an associative unital magma a *monoid*. ([\[Algebraic Structu
 
 However, each of these conditions can be expressed as a commutative diagram. First, for associativity, it means that the following diagram commutes.
 
-{% diagram Math/Category_Theory/Monoidal_Categories-1.svg width="13.51em" alt="Associativity" %}
+{% diagram Math/Category_Theory/Monoidal_Categories-1.svg width="13.61em" alt="Associativity" %}
 
 This is clear because if we pick an arbitrary element $(a,b,c)$ from the set in the upper left, proceeding in the $\llcorner$ direction yields
 
@@ -44,7 +44,7 @@ and that this diagram commutes means precisely that these two elements of $M$ ar
 
 Similarly, for the identity element $e$, using the set $I=\{e\}$ and the inclusion $i:I\hookrightarrow M$, we can write that the following diagram
 
-{% diagram Math/Category_Theory/Monoidal_Categories-2.svg width="17.03em" alt="Unit_element" %}
+{% diagram Math/Category_Theory/Monoidal_Categories-2.svg width="17.14em" alt="Unit_element" %}
 
 commutes.
 
@@ -72,18 +72,18 @@ A *monoidal category* consists of data $(\mathcal{A},\otimes, I)$. Here $\mathca
 3. (Coherence condition) The following two diagrams both commute.
 
 - (Associator)
-  {% diagram Math/Category_Theory/Monoidal_Categories-3.svg width="33.05em" alt="Pentagon_identity" %}
+  {% diagram Math/Category_Theory/Monoidal_Categories-3.svg width="33.16em" alt="Pentagon_identity" %}
 - (Unitor)
-  {% diagram Math/Category_Theory/Monoidal_Categories-4.svg width="21.81em" alt="unitor_diagram" %}
+  {% diagram Math/Category_Theory/Monoidal_Categories-4.svg width="21.92em" alt="unitor_diagram" %}
 
 If a symmetric condition on $\otimes$ is additionally added to a monoidal category $(\mathcal{A},\otimes,I)$, we call it a *symmetric monoidal category*. This is expressed by a natural isomorphism (*symmetor*) $\gamma_{A,B}:A\otimes B \rightarrow B\otimes A$ and the following additional coherence conditions:
 
 - (Associativity coherence)
-  {% diagram Math/Category_Theory/Monoidal_Categories-5.svg width="26.70em" alt="associativity_coherence" %}
+  {% diagram Math/Category_Theory/Monoidal_Categories-5.svg width="26.81em" alt="associativity_coherence" %}
 - (Unit coherence)
-  {% diagram Math/Category_Theory/Monoidal_Categories-6.svg width="13.43em" alt="symmetor" %}
+  {% diagram Math/Category_Theory/Monoidal_Categories-6.svg width="13.54em" alt="symmetor" %}
 - (Inverse law)
-  {% diagram Math/Category_Theory/Monoidal_Categories-7.svg width="16.29em" alt="inverse" %}
+  {% diagram Math/Category_Theory/Monoidal_Categories-7.svg width="16.40em" alt="inverse" %}
 
 :::
 
@@ -123,7 +123,7 @@ Although quite a bit needs to be added for the proof of this proposition, essent
 
 One of the ways in which a cartesian monoidal category differs from a general monoidal category is that several natural morphisms are well-defined. For example, the diagonal morphism $\Delta_X:X \rightarrow X\times X$ and the augmentation morphism $\epsilon_X:X \rightarrow I$, which are not well-defined in a general monoidal category, are well-defined here. $\epsilon_X$ is naturally defined because $I$ is a terminal object, and $\Delta_X$ is obtained through the following diagram.
 
-{% diagram Math/Category_Theory/Monoidal_Categories-8.svg width="12.46em" alt="diagonal_morphism" %}
+{% diagram Math/Category_Theory/Monoidal_Categories-8.svg width="12.57em" alt="diagonal_morphism" %}
 
 This will be used when dealing with group objects in the next post.
 

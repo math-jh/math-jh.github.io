@@ -126,7 +126,7 @@ $$\sum_k \lVert \mathbf{r}(t_k)-\mathbf{r}(t_{k-1})\rVert$$
 
 then refine the partition and show that this converges to a Riemann sum of $\lVert \mathbf{r}'(t)\rVert$.
 
-{% diagram Math/Calculus/Vector_Functions-1.svg width="24.28em" alt="Polygonal approximation of a curve" %}
+{% diagram Math/Calculus/Vector_Functions-1.svg width="24.39em" alt="Polygonal approximation of a curve" %}
 
 Writing this as an integral gives the following definition.
 

@@ -168,7 +168,7 @@ $$(0,0),\quad (0,1),(1,0),\quad (0,2),(1,1),(2,0),\quad \cdots$$
 
 에 의해 자명.
 
-{% diagram Math/Set_Theory/Natural_Numbers-1.svg width="13.87em" alt="N×N의 대각선 열거" %}
+{% diagram Math/Set_Theory/Natural_Numbers-1.svg width="13.98em" alt="N×N의 대각선 열거" %}
 :::
 
 ::: 증명 (명제 13)

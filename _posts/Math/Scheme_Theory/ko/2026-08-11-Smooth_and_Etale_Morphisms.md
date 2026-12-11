@@ -42,7 +42,7 @@ $$\Spec \overline{\kappa(s)}\rightarrow \Spec \kappa(s)\rightarrow S$$
 
 로 주어지는 것으로, 위의 조건은 $X_s$ 자체에 대한 조건보다 강한 것이다. 구체적으로 $X_{\overline{s}} \rightarrow X_s$는 cartesian square
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-1.svg width="12.38em" alt="base change" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-1.svg width="12.49em" alt="base change" %}
 
 에서 $X_s$를 $\Spec\overline{\kappa(s)} \rightarrow \Spec\kappa(s)$를 따라 base change하여 얻어지는 projection으로, 이 morphism의 $x\in X_s$ 위의 fiber가
 
@@ -68,7 +68,7 @@ $$\dim_{\kappa(\overline{x})}\bigl(\Omega_{X_{\overline{s}}/\mathbb{K}}\otimes \
 ::: 증명
 Cotangent sheaf는 base change와 commute하므로 ([§미분과 여접층, ⁋명제 5](/ko/math/scheme_theory/sheaf_of_differentials#prop5){: data-lid="52pus" }) geometric fiber가 주는 pullback diagram
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-2.svg width="8.18em" alt="pullback" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-2.svg width="8.29em" alt="pullback" %}
 
 에서 $\Omega_{X_{\overline{s}}/\mathbb{K}}$는 $\pi$를 따라 끌어온 pullback $\pi^\ast\Omega_{X/S}$이다. 한 점에서 fiber를 취하는 것은 그 점이 정의하는 canonical morphism을 따른 pullback이고, $\overline{x}:\Spec\kappa(\overline{x}) \rightarrow X_{\overline{s}}$와 $\pi$의 합성은 $x$와 field extension $\kappa(x)\hookrightarrow \kappa(\overline{x})$가 정의하는 canonical morphism $\Spec\kappa(\overline{x}) \rightarrow \Spec\kappa(x) \rightarrow X$이므로, pullback의 functoriality에 의하여
 
@@ -128,7 +128,7 @@ $$J=\Bigl(\frac{\partial f_i}{\partial \x_j}\Bigr)_{\substack{1\leq i\leq r\\ 1\
 ::: 증명
 [명제 3](#prop3){: data-lid="qnrus" }에 의하여 우리가 보여야 할 것은 $x$의 어떤 근방 위에서 $\varphi$가 flat하고 $\Omega_{X/S}$가 rank $n-r$의 locally free sheaf이며, 그 근방의 각 점에서 fiber의 local dimension이 $n-r$이라는 것이다. 우선 우리는 $\varphi$를 다음의 식
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-3.svg width="5.94em" alt="factorization" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-3.svg width="6.05em" alt="factorization" %}
 
 와 같이 분해한다. 여기서 $\mathbb{A}_S^n \rightarrow S$는 canonical한 structure map이고, 수평 방향의 $X\hookrightarrow \mathbb{A}_S^n$은 $X$를 $(f_1,\ldots, f_r)$이 정의하는 closed subscheme으로 넣어주는 closed embedding이다. 이제
 
@@ -193,7 +193,7 @@ $$\mathfrak{m}/\mathfrak{m}^2 \rightarrow \kappa(\mathfrak{p})^{\oplus n};\qquad
 
 이 증명의 핵심적인 내용은 diagram
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-3.svg width="5.94em" alt="factorization" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-3.svg width="6.05em" alt="factorization" %}
 
 에 모두 담겨있으며, 이를 따라 차원을 세어 보면 각각의 역할이 더 명확하다. 즉 우리는 $X\rightarrow S$를 relative affine space $\mathbb{A}^n_S \rightarrow S$의 방정식들 $f_1,\ldots, f_r$이 잘라내는 closed subscheme으로 보며, 이 때 Jacobian의 rank가 $r$이라는 가정이 그 $r$개의 조건이 서로 겹치지 않음을 보장한다. 그럼 남는 $n-r$차원은 $\dd{\x_1},\ldots, \dd{\x_n}$이 생성하는 rank $n$의 free module을 일차독립인 $\dd{f_1},\ldots, \dd{f_r}$로 나눈 $\Omega_{X/S}$의 rank이자, codimension $r$로 잘린 fiber의 차원이 되며, [명제 3](#prop3){: data-lid="g1otu" }이 요구하는 조건이 바로 이 두 값이 같다는 것이다. 
 
@@ -376,11 +376,11 @@ $$\Spec\mathbb{K}\hookrightarrow\Spec\mathbb{K}[\epsilon]/(\epsilon^2)$$
 예를 들어 $\ch \mathbb{K}\neq 2$라 하고, 위의 $\Spec \mathbb{K}\hookrightarrow \Spec \mathbb{K}[\epsilon]/(\epsilon^2)$을 test scheme $T_0\rightarrow T$로 삼고,
 $S=\Spec \mathbb{K}[\y]$-scheme $X=\mathbb{A}^2_\mathbb{K}$가 주어졌다 하자. 우리가 도입할 criterion은 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-4.svg width="14.67em" alt="concrete lifting" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-4.svg width="14.78em" alt="concrete lifting" %}
 
 의 꼴이다. 여기서 등장하는 scheme이 모두 affine이므로 이 diagram은 arrow를 뒤집어 $\mathbb{K}$-algebra homomorphism들의 diagram
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-5.svg width="11.90em" alt="ring level lifting" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-5.svg width="12.01em" alt="ring level lifting" %}
 
 에서 오는 것이며, 이들 사이의 ring homomorphism을 통해 scheme morphism들을 정의할 수 있다. $\mathbb{K}[\epsilon]/(\epsilon^2)\rightarrow \mathbb{K}$는 위에서 살펴본 것과 같은 것이며, 나머지는
 
@@ -411,7 +411,7 @@ $$2a_1b_1+2a_2b_2=c$$
 ::: 정리 15 (Infinitesimal lifting criterion)
 Locally of finite presentation인 morphism $\varphi:X \rightarrow S$가 주어졌다 하자. 임의의 affine $S$-scheme $T$와 그 안의 square-zero closed subscheme $T_0\hookrightarrow T$, 그리고 $S$-morphism $\varrho_0:T_0 \rightarrow X$에 대하여, 다음 diagram
 
-{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-6.svg width="6.05em" alt="lifting diagram" %}
+{% diagram Math/Scheme_Theory/Smooth_and_Etale_Morphisms-6.svg width="6.16em" alt="lifting diagram" %}
 
 을 생각하자.
 

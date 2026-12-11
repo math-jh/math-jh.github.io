@@ -25,7 +25,7 @@ Now we generalize this further and examine the case where $p^{-1}(x)$ carries ad
 ::: Definition 1
 For a continuous surjection $p:E \rightarrow B$ between topological spaces and a topological space $F$, we say that $p$ is a *fiber bundle* with fiber space $F$ if for each $x\in B$, there exists, containing $x$, an open set $U$ and a homeomorphism $\phi:U\times F\rightarrow p^{-1}(U)$ making the following diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-1.svg width="10.09em" alt="fiber_bundle" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-1.svg width="10.20em" alt="fiber_bundle" %}
 
 commute.
 :::
@@ -48,7 +48,7 @@ is an isomorphism between vector spaces.
 
 Through this, each fiber $p^{-1}(x)$ inherits a vector space structure from $F$. In general, given two vector bundles $p_1:E_1 \rightarrow B_1$ and $p_2:E_2\rightarrow B_2$, a *morphism* between them means a commutative diagram of continuous functions
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-2.svg width="7.15em" alt="morphism_of_bundles" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-2.svg width="7.26em" alt="morphism_of_bundles" %}
 
 where, restricting $g$, for each $x\in B_1$, to $p_1^{-1}(x)\rightarrow p_2^{-1}(f(x))$, this function must be a linear map between vector spaces. How to define an isomorphism between vector bundles is then obvious.
 
@@ -184,7 +184,7 @@ Over a topological space $B$, for two vector bundles $p_1:E_1\rightarrow B$, $p_
 
 For the first claim, an isomorphism between $E_1$ and $E_2$ gives $E_1\cong \id_B^\ast E_2$, so by naturality in [Definition 5](#def5){: data-lid="5lk8j" }, we have $w(E_1)=\id_B^\ast w(E_2)=w(E_2)$. For the second claim, it suffices to verify that a trivial bundle is given by the following pullback
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-3.svg width="5.34em" alt="trivial_bundle" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-3.svg width="5.45em" alt="trivial_bundle" %}
 
 An interesting observation is that there are only two isomorphism classes of line bundles over $S^1$, namely the trivial line bundle and the line bundle of [Example 3](#ex3){: data-lid="ux9ve" }; indeed, among the line bundles defined over $S^1$, one can verify that the line bundle obtained by "twisting twice" is isomorphic to the trivial line bundle. This is to some extent predictable from [Proposition 6](#prop6){: data-lid="grzu1" }, because the Stiefel-Whitney class of a line bundle over $S^1$ must lie in $H^1(S^1;\mathbb{Z}/2)$, which is isomorphic to $\mathbb{Z}/2$.
 
@@ -194,11 +194,11 @@ Another observation is that these are pullbacks of the tautological line bundle 
 
 More generally, any rank $k$ vector bundle over a paracompact space is obtained by pulling back, from the *infinite Grassmannian* $\Gr(k,\mathbb{R}^\infty)$, the universal bundle $\gamma^k_\infty:E(\gamma_\infty^k)\rightarrow \Gr(k,\mathbb{R}^\infty)$. That is, given a paracompact space $B$ and any vector bundle $p:E \rightarrow B$ over it, there exists a bundle map from $p$ to $\gamma^k_\infty$, unique up to homotopy, making the following diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-4.svg width="8.86em" alt="universality" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-4.svg width="8.97em" alt="universality" %}
 
 commute, and this is isomorphic to the following pullback diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-5.svg width="10.63em" alt="universality-2" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-5.svg width="10.74em" alt="universality-2" %}
 
 Moreover, the Stiefel-Whitney class of the vector bundle $E$ is also obtained by pulling back, from the universal bundle $\gamma^k_\infty$, the Stiefel-Whitney class $w(\gamma^k_\infty)$.
 

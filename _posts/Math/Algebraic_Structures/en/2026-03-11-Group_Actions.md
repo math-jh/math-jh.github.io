@@ -22,13 +22,13 @@ One effective strategy when dealing with complex algebraic structures is to stud
 ::: Definition 1
 Fix a monoidal category $(\mathcal{A},\otimes, I)$ and a monoid object $(A,\cdot, 1)$ in $\mathcal{A}$. A morphism $\rho: A\otimes E\rightarrow E$ is called a *left action* of $A$ defined on an object $E\in\obj(\mathcal{A})$ if the following two diagrams both commute.
 
-{% diagram Math/Algebraic_Structures/Group_Actions-1.svg width="31.84em" alt="left_module" %}
+{% diagram Math/Algebraic_Structures/Group_Actions-1.svg width="31.95em" alt="left_module" %}
 
 Here $I\otimes E \rightarrow E$ is the left unitor. We write this situation as $A\circlearrowright E$.
 
 Similarly, a morphism $\rho: E\otimes A\rightarrow E$ is called a *right action* of $A$ defined on an object $E\in\obj(\mathcal{A})$ if the following two diagrams both commute.
 
-{% diagram Math/Algebraic_Structures/Group_Actions-2.svg width="31.84em" alt="right_module" %}
+{% diagram Math/Algebraic_Structures/Group_Actions-2.svg width="31.95em" alt="right_module" %}
 
 Likewise $E\otimes I \rightarrow E$ is the right unitor. We write this situation as $E \circlearrowleft A$.
 :::

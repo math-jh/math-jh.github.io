@@ -185,7 +185,7 @@ holds. A *morphism* between two descent data $(N, \Phi_N)$ and $(N', \Phi_{N'})$
 
 Here the cocycle condition says that the gluing is consistently defined over triple intersections; it can be represented by the diagram
 
-{% diagram Math/Scheme_Theory/Faithfully_Flat_Descent-1.svg width="15.94em" alt="cocycle condition" %}
+{% diagram Math/Scheme_Theory/Faithfully_Flat_Descent-1.svg width="16.05em" alt="cocycle condition" %}
 
 where each morphism, for instance $p_{12}^\ast \Phi_N: p_1^\ast N\rightarrow p_2^\ast N$, is given by the formula
 

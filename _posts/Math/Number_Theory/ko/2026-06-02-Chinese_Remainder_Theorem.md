@@ -153,7 +153,7 @@ $$x_0 = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 
 
 [명제 10](#prop10){: data-lid="bf2jz" }은 중국인의 나머지 정리의 일반화이다. $g = 1$이면 조건 $g \mid (a-b)$가 항상 성립하고 [§나눗셈과 유클리드 호제법, ⁋명제 13](/ko/math/number_theory/euclidean_algorithm#prop13){: data-lid="zbz7m" }에 의하여 $\lcm(m, n) = mn$이다. 위의 반례에서 $x \equiv 1 \pmod 4$, $x \equiv 2 \pmod 6$은 $g = 2 \nmid 1$이므로 해가 없고, $x \equiv 1 \pmod 4$, $x \equiv 3 \pmod 6$은 $g = 2 \mid 2$이고 $\lcm = 12$이므로 해가 법 $12$에 대해 유일하다.
 
-{% diagram Math/Number_Theory/Chinese_Remainder_Theorem-1.svg width="29.37em" alt="(x mod m, x mod n)가 지나는 칸" %}
+{% diagram Math/Number_Theory/Chinese_Remainder_Theorem-1.svg width="29.48em" alt="(x mod m, x mod n)가 지나는 칸" %}
 
 ::: 예시 11
 $x \equiv 2 \pmod{12}$, $x \equiv 8 \pmod{18}$을 푼다. $\gcd(12, 18) = 6$이고 $6 \mid (8 - 2) = 6$이므로 해가 존재하며 법 $\lcm(12, 18) = 36$에 대해 유일하다. $x = 2 + 12t$를 둘째 조건에 넣으면 $12 t \equiv 6 \pmod{18}$이다. $\gcd(12, 18) = 6$으로 양변과 법을 나누면 $2t \equiv 1 \pmod 3$이고 $t \equiv 2 \pmod 3$이다. 따라서 $x = 2 + 12 \cdot 2 = 26$이고 해는 $x \equiv 26 \pmod{36}$이다. $26 = 2 \cdot 12 + 2 = 18 + 8$이므로 두 조건을 만족한다.

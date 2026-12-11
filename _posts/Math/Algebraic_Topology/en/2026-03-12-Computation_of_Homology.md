@@ -45,7 +45,7 @@ $$\cdots \rightarrow H_k(A) \rightarrow H_k(X) \rightarrow H_k(X,A)\rightarrow H
 
 Here, the connecting map $H_k(X,A) \rightarrow H_{k-1}(A)$ is nothing but applying the boundary map to an arbitrary cycle (or any representative thereof) of $H_k(X,A)$. Moreover, if a continuous map $f:X \rightarrow Y$ satisfies $f(A)\subseteq B$, then $f$ induces not only the original chain map $C_\bullet(X)\rightarrow C_\bullet(Y)$ but also $C_\bullet(A) \rightarrow C_\bullet(B)$, and from the fact that the following diagram
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-1.svg width="12.65em" alt="relative_homology" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-1.svg width="12.76em" alt="relative_homology" %}
 
 commutes, a chain map $C_\bullet(X,A) \rightarrow C_\bullet(Y,B)$ is also induced. That is, $f:(X,A) \rightarrow (Y,B)$ satisfying this condition also induces a map $H_k(f):H_k(X,A) \rightarrow H_k(Y,B)$ on homology. Then the $h_n$ constructed in the proof of [§Homotopy, ⁋Proposition 6](/en/math/algebraic_topology/homotopy#prop6){: data-lid="6oc2h" } sends $C_\bullet(A)$ into $C_\bullet(B)$, so it descends to a chain homotopy between relative chain complexes; thus we see that whenever $F(A\times I)\subseteq B$ holds for a homotopy $F$, two maps $f,g:(X,A)\rightarrow (Y,B)$ homotopic via it induce the same map on homology.
 
@@ -75,7 +75,7 @@ For a space $X$ and a nonempty subspace $A$, the pair $(X,A)$ is called a *good 
 
 Given a good pair $(X,A)$, let $U$ be an open subset satisfying the hypothesis of [Definition 3](#def3){: data-lid="smv9z" }. Then in the following diagram
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-2.svg width="27.21em" alt="3*3_diagram" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-2.svg width="27.32em" alt="3*3_diagram" %}
 
 each row is exact and the first two columns are also exact, so by [\[Homological Algebra\] §Diagram chasing, ⁋Corollary 7](/en/math/homological_algebra/diagram_chasing#cor7){: data-lid="m7dch" } we obtain a short exact sequence of chain complexes
 
@@ -97,7 +97,7 @@ $$H_k(X/A, [A])\cong H_k(X/A, U/A)$$
 
 and these fit into the following diagram induced by the quotient map
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-3.svg width="17.12em" alt="excision-1" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-3.svg width="17.23em" alt="excision-1" %}
 
 Now from the assumption that $(X,A)$ is a good pair, $A\subseteq U\subseteq X$ satisfies the condition $\cl A\subseteq \interior U$ of [Theorem 2](#thm2){: data-lid="a6rsg" }, so the inclusion
 
@@ -109,7 +109,7 @@ $$H_k((X/A)\setminus [A], (U/A)\setminus [A])\rightarrow H_k(X/A,U/A)$$
 
 is an isomorphism. These fit into the following diagram also induced by the quotient map
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-4.svg width="24.44em" alt="excision-2" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-4.svg width="24.55em" alt="excision-2" %}
 
 and here the left vertical map $H_k(X\setminus A, U\setminus A)\rightarrow H_k((X/A)\setminus [A], (U/A)\setminus [A])$ is an isomorphism because the quotient map $p:X\rightarrow X/A$ is a homeomorphism outside $A$. Combining these results we obtain the following isomorphism
 
@@ -157,7 +157,7 @@ $$H_\bullet^\Delta(A)\rightarrow H_\bullet(A),\qquad H_\bullet^\Delta(X,A)\right
 
 Then by [\[Homological Algebra\] §Long Exact Sequences, ⁋Proposition 2](/en/math/homological_algebra/long_exact_sequence#prop2){: data-lid="1r8ru" }, these define the following commutative diagram:
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-5.svg width="36.61em" alt="functoriality" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-5.svg width="36.72em" alt="functoriality" %}
 
 Using this, the following holds.
 
@@ -171,7 +171,7 @@ $$X^0\subseteq X^1\subseteq\cdots\subseteq X^l=X$$
 
 defined by the $\Delta$-complex structure of $X$, let us run an induction by applying [\[Homological Algebra\] §Diagram chasing, ⁋Corollary 2](/en/math/homological_algebra/diagram_chasing#cor2){: data-lid="73rda" } to the following diagram
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-6.svg width="56.75em" alt="induction" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-6.svg width="56.86em" alt="induction" %}
 
 For the induction, it suffices to show that for any $n$ and any $k$, the homomorphism between relative homologies
 
@@ -228,7 +228,7 @@ we would have obtained this type of homology. ([\[Algebraic Structures\] §Abeli
 
 Most properties of homology follow from the axioms of [Definition 6](#def6){: data-lid="pw9te" }. For example, the generalization of equation (1), which is the goal of this post, can be derived from them. Suppose a topological space $X$ is expressed as the union of two open sets $X=U\cup V$. Then taking homology of the following inclusions
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-7.svg width="7.54em" alt="inclusions" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-7.svg width="7.65em" alt="inclusions" %}
 
 gives, by exactness, a morphism between long exact sequences, and here the inclusion
 
@@ -236,7 +236,7 @@ $$(V,U\cap V)\rightarrow (X,U)$$
 
 induces an isomorphism in homology by the excision axiom, so the corresponding maps in the above morphism are all isomorphisms. That is, we obtain the following morphism of long exact sequences
 
-{% diagram Math/Algebraic_Topology/Computation_of_Homology-8.svg width="43.25em" alt="morphism_of_les" %}
+{% diagram Math/Algebraic_Topology/Computation_of_Homology-8.svg width="43.36em" alt="morphism_of_les" %}
 
 where $i,j,k$ are the maps induced by the respective inclusions, the $\partial$'s are connecting maps, and the $p$'s are cokernel morphisms. We have omitted the indices for convenience. Now let $\alpha$ be this morphism of long exact sequences, and let the mapping cone exact sequence of $\alpha$ given by [\[Homological Algebra\] §Long Exact Sequences, ⁋Definition 8](/en/math/homological_algebra/long_exact_sequence#def8){: data-lid="t7m3a" }
 

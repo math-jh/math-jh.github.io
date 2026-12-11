@@ -113,7 +113,7 @@ $p \equiv 1 \pmod{4}$라 하자. 이 경우 $-1$이 $\bmod\ p$의 제곱수이�
 
 [정리 6](#thm6){: data-lid="68uwv" }은 $\mathbb{Z}[i]$에서의 소수 개념이 $\mathbb{Z}$에서와 어긋나는 지점을 정확히 알려준다. $2$는 소수가 아니고 단원 곱을 제외하고 $(1 + i)^2$이다. $5 = (2 + i)(2 - i)$, $13 = (3 + 2i)(3 - 2i)$처럼 $4k + 1$ 꼴의 소수는 서로 다른 두 Gaussian prime으로 쪼개진다. 반면 $3, 7, 11$ 같은 $4k + 3$ 꼴의 소수는 그대로 Gaussian prime으로 남는다.
 
-{% diagram Math/Number_Theory/Gaussian_Integers-2.svg width="21.12em" alt="세 종류의 Gaussian prime과 원 x^2+y^2=N" %}
+{% diagram Math/Number_Theory/Gaussian_Integers-2.svg width="21.23em" alt="세 종류의 Gaussian prime과 원 x^2+y^2=N" %}
 
 노름이 소수인 원소는 항상 Gaussian prime이지만 역은 성립하지 않는다는 점도 보인다. $3$은 Gaussian prime이지만 노름이 $9$이다.
 

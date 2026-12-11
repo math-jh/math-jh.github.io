@@ -49,7 +49,7 @@ For an arbitrary matrix $A\in\Mat_{m\times n}(\mathbb{R})$ and $y\in\mathbb{R}^m
 $$A^tAx=A^ty$$
 :::
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.01em" alt="y and its orthogonal projection ŷ" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.12em" alt="y and its orthogonal projection ŷ" %}
 
 The example discussed in the introduction can be solved in the following way.
 
@@ -76,7 +76,7 @@ $$\begin{pmatrix}a\\ b\end{pmatrix}=(A^tA)^{-1}A^ty=\frac{1}{6}\begin{pmatrix}3&
 
 That is, the straight line that best represents the given three points in the least-squares sense is $y=\frac{3}{2}\x+\frac{7}{6}$.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="17.66em" alt="linear least squares fit" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="17.77em" alt="linear least squares fit" %}
 :::
 
 More generally, even if we choose the inner product $\langle-,-\rangle$ to be, for instance, an $L^2$-inner product on a space of functions instead of the dot product, we can repeat a similar example.
@@ -131,7 +131,7 @@ First, suppose an arbitrary $A\in\Mat_{m\times n}(\mathbb{R})$ and $y\in\im(A)$ 
 
 This is exactly the situation treated by the projection theorem in [§Inner Product Spaces, ⁋Theorem 9](/en/math/linear_algebra/inner_product_spaces#thm9){: data-lid="gqqxl" }. The point that minimizes the distance from the origin to the affine subspace $x_0+\ker A$ is unique, and the vector drawn from the origin to this point is perpendicular to $\ker A$. Therefore the minimum-norm solution is the unique solution lying in $(\ker A)^\perp$.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-4.svg width="19.68em" alt="The solution set x_0+ker A and the minimum-norm solution" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-4.svg width="19.79em" alt="The solution set x_0+ker A and the minimum-norm solution" %}
 
 On the other hand, by [§Bilinear Forms, ⁋Proposition 10](/en/math/linear_algebra/bilinear_form#prop10){: data-lid="ijhkt" }, $(\ker A)^\perp=\im A^t$ holds. We summarize this as follows.
 

@@ -142,7 +142,7 @@ $$\sum_{n=2}^N f(n) \leq \int_1^N f \leq \sum_{n=1}^{N-1} f(n)$$
 
 이다. 급수가 합 $S$로 수렴하면 오른쪽 부등식에서 모든 $N$에 대해 $\int_1^N f \leq S$이다. $b \leq N$이면 $f \geq 0$에 의해 $\int_1^b f \leq \int_1^N f \leq S$이므로 $F(b) = \int_1^b f$는 증가하고 위로 유계이며, 단조수렴에 의해 수렴한다. 역으로 $\int_1^\infty f = I$이면 왼쪽 부등식에서 $\sum_{n=2}^N f(n) \leq I$이므로 항이 음이 아닌 급수의 부분합이 위로 유계가 되어 급수가 수렴한다.
 
-{% diagram Math/Analysis/Improper_Integrals-1.svg width="28.61em" alt="합과 적분을 비교하는 왼쪽·오른쪽 끝점 직사각형" %}
+{% diagram Math/Analysis/Improper_Integrals-1.svg width="28.72em" alt="합과 적분을 비교하는 왼쪽·오른쪽 끝점 직사각형" %}
 :::
 
 이 정리를 $f(x) = x^{-p}$에 적용하면 [§무한급수와 수렴판정법, ⁋명제 9](/ko/math/analysis/series#prop9){: data-lid="p19mz" }에서 다룬 $p$-급수의 판정이 [명제 2](#prop2){: data-lid="2x9kz" }에서 곧바로 나온다.
@@ -164,7 +164,7 @@ $p \gt 0$이면 $x^{-p}$는 감소하는 양의 함수이므로 [정리 8](#thm8
 ::: 예시 10
 $n \geq 2$에 대하여 $g_n$을 $[n - n^{-2}, n + n^{-2}]$ 위에서 $x = n$일 때 값 $1$인 삼각형 모양(꼭짓점이 $(n,1)$이고 양 끝에서 $0$인 연속함수)이고 그 밖에서는 $0$인 함수라 하고, $f = \sum_{n \geq 2} g_n$으로 둔다. $n \geq 2$이면 $n^{-2} \leq 1/4$이므로 이 구간들은 서로소이고 $f$는 연속이다. $g_n$ 아래의 넓이는 밑변 $2n^{-2}$, 높이 $1$인 삼각형이므로 $n^{-2}$이다. 따라서 $\int_0^b f$는 $b$에 대해 증가하고 $\sum_{n \geq 2} n^{-2}$로 위로 유계이므로 단조수렴에 의해 수렴한다. 그러나 모든 $n$에서 $f(n) = 1$이므로 $f(x) \rightarrow 0$이 아니다. 높이를 $n$, 밑변을 $2n^{-3}$으로 바꾸면 넓이는 여전히 $n^{-2}$이고 $f$는 유계도 아니다.
 
-{% diagram Math/Analysis/Improper_Integrals-2.svg width="28.96em" alt="높이 1을 유지하며 좁아지는 삼각형 g_n" %}
+{% diagram Math/Analysis/Improper_Integrals-2.svg width="29.07em" alt="높이 1을 유지하며 좁아지는 삼각형 g_n" %}
 :::
 
 $f$가 가운데에서 계속 큰 값을 가질 수 있는 이유는 큰 값을 갖는 구간의 길이가 충분히 빨리 줄기 때문이다. 이 예는 $f \geq 0$이어도 성립하므로 부호의 진동 때문이 아니다. 부호의 진동으로 인한 다른 형태도 있다. $\int_0^\infty \sin(x^2)\dd{x}$에서 $[0,1]$ 위의 부분은 보통의 적분이고, [§미적분의 기본정리, ⁋명제 8](/ko/math/analysis/fundamental_theorem_of_calculus#prop8){: data-lid="upb3n" }로 $t = x^2$으로 치환하면 $\int_1^b \sin(x^2)\dd{x} = \int_1^{b^2} \sin t/(2\sqrt{t})\dd{t}$이다. [§미적분의 기본정리, ⁋명제 7](/ko/math/analysis/fundamental_theorem_of_calculus#prop7){: data-lid="cerfs" }로 부분적분하면 $\cos 1/2 - \cos(b^2)/(2b) - \int_1^{b^2}\cos t/(4t^{3/2})\dd{t}$이고, 마지막 적분은 [명제 2](#prop2){: data-lid="w5b59" }와 [정리 5](#thm5){: data-lid="f5dir" }에 의하여 $t^{-3/2}$로 절대수렴하므로 [정리 4](#thm4){: data-lid="038ae" }에 의하여 이상적분이 수렴한다. 그런데 $\sin(x^2)$은 $x \rightarrow \infty$에서 $-1$과 $1$ 사이를 점점 빠르게 오가며 극한을 갖지 않는다.

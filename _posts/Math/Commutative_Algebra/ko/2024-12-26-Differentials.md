@@ -96,11 +96,11 @@ $$\dd{f}=\sum_{s\in S}\frac{\partial f}{\partial \x_s}\dd{\x_s}$$
 ::: 명제 6
 다음의 ring homomorphism들의 commutative diagram
 
-{% diagram Math/Commutative_Algebra/Differentials-1.svg width="6.30em" alt="setup" %}
+{% diagram Math/Commutative_Algebra/Differentials-1.svg width="6.41em" alt="setup" %}
 
 이 주어졌다 하고, $\rho$와 $\rho'$를 통해 $E, E'$를 각각 $A$-algebra와 $A'$-algebra로 보자. 그럼 다음의 diagram
 
-{% diagram Math/Commutative_Algebra/Differentials-2.svg width="11.54em" alt="functoriality" %}
+{% diagram Math/Commutative_Algebra/Differentials-2.svg width="11.65em" alt="functoriality" %}
 
 을 commute하게 하는 유일한 $E$-linear map $\Omega_{\varphi/\phi}:\Omega_{E/A} \rightarrow \Omega_{E'/A'}$이 존재한다.
 :::

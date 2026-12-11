@@ -151,7 +151,7 @@ $$\frac{f^{-1}(y)-f^{-1}(b)}{y-b}=\frac{x-a}{f(x)-f(a)}=\left(\frac{f(x)-f(a)}{x
 Then, by the continuity of $f^{-1}$, we have $x \rightarrow a$ as $y\rightarrow b$, and the expression inside the parentheses on the right-hand side converges to $f'(a)$. Hence, by the fourth result of [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="bpd9d" }, the difference quotient above converges to $1/f'(a)$. That is, $f^{-1}$ is differentiable at $b$ and $(f^{-1})'(b)=1/f'(a)$.
 :::
 
-{% diagram Math/Calculus/Differentiation_Rules-1.svg width="22.48em" alt="Graph and tangent line of an inverse function" %}
+{% diagram Math/Calculus/Differentiation_Rules-1.svg width="22.59em" alt="Graph and tangent line of an inverse function" %}
 
 With this, we can also differentiate the inverses of the functions we examined earlier. For example, for the *logarithmic function* $\ln x$, the inverse of $e^x$, we verified above that $(e^x)'=e^x$, so we can deduce that
 
@@ -200,7 +200,7 @@ $$f'(x)=2x\sin\frac{1}{x}-\cos\frac{1}{x}$$
 
 and hence, in the limit $x\rightarrow 0$, $f'(x)$ has no limit because of the second term on the right-hand side, so it is discontinuous at $0$. Thus $f$ is differentiable everywhere, yet its derivative is discontinuous at $0$, so it is not $C^1$. ([§Differentiation and Derivatives, ⁋Definition 6](/en/math/calculus/derivatives#def6){: data-lid="gd3pp" })
 
-{% diagram Math/Calculus/Differentiation_Rules-2.svg width="36.08em" alt="x^2 sin(1/x) and its derivative" %}
+{% diagram Math/Calculus/Differentiation_Rules-2.svg width="36.19em" alt="x^2 sin(1/x) and its derivative" %}
 :::
 
 In other words, being differentiable at every point does not guarantee the continuity of the derivative, and therefore the derivative $f'(a)$ at a point $a$ and the limit of the derivative $f'(x)$ as $x\rightarrow a$ may differ.

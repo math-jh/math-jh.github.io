@@ -93,7 +93,7 @@ $$\int_0^1 \int_0^y e^{y^2} \dd{x} \dd{y}=\int_0^1 y e^{y^2} \dd{y}=\frac{1}{2}(
 
 로 풀린다.
 
-{% diagram Math/Calculus/Multiple_Integrals-1.svg width="31.42em" alt="삼각형 영역의 세로 띠와 가로 띠" %}
+{% diagram Math/Calculus/Multiple_Integrals-1.svg width="31.52em" alt="삼각형 영역의 세로 띠와 가로 띠" %}
 :::
 
 ## 변수변환
@@ -113,7 +113,7 @@ $$J_{\mathbf{T}}=\begin{pmatrix} \partial x_1/\partial u_1 & \cdots & \partial x
 :::
 역시 이 또한 우리는 선형대수의 내용은 블랙박스로 두기로 하였으므로, 그 증명은 해석학에 미뤄둔다. 어쨌든 중요한 것은 직관으로, 야코비 행렬식의 절댓값 $\lvert\det J_{\mathbf{T}}\rvert$은 $\mathbf{T}$가 부피를 늘이는 국소적인 비율이라는 것이다. 즉, $\mathbf{u}$ 공간의 작은 상자가 $\mathbf{T}$에 의해 $\mathbf{x}$ 공간의 작은 평행육면체로 옮겨지는데, 그 부피가 원래 상자의 부피에 $\lvert\det J_{\mathbf{T}}\rvert$를 곱해준 것이 되므로 부피 원소는 $\dd{V}=\lvert\det J_{\mathbf{T}}(\mathbf{u})\rvert \dd{V'}$로 변환된다. 이 식을 리만 합에 대입해 극한을 취한 것이 [정리 4](#thm4){: data-lid="mx10j" }이며, 절댓값을 붙이는 이유는 부피가 항상 양수이기 때문이다.
 
-{% diagram Math/Calculus/Multiple_Integrals-2.svg width="31.34em" alt="작은 직사각형과 그 상의 평행사변형 근사" %}
+{% diagram Math/Calculus/Multiple_Integrals-2.svg width="31.45em" alt="작은 직사각형과 그 상의 평행사변형 근사" %}
 
 변수변환의 가장 흔한 쓰임은 좌표계를 바꾸는 것으로, 우리는 $2\times 2$ 행렬과 $3\times 3$ 행렬의 행렬식만 도입하였으므로 이들이 우리 예시의 전부이다. 
 

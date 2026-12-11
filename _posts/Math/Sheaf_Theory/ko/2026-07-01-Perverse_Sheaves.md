@@ -105,7 +105,7 @@ $$\operatorname{Perv}(X) := {}^{p}D^{\leq 0}(X) \cap {}^{p}D^{\geq 0}(X)$$
 
 Support 조건은 degree $i$가 커질수록 support의 차원이 $-i$ 이하로 줄어들기를 요구하며, 특히 $i > 0$이면 $\dim \operatorname{supp}\mathcal{H}^i \leq -i < 0$이므로 $\mathcal{H}^i = 0$이다. 따라서 ${}^{p}D^{\leq 0}$의 대상은 degree $\leq 0$에 집중되고, support가 $d$차원인 곳에서는 degree $-d$까지만 cohomology를 가질 수 있다.
 
-{% diagram Math/Sheaf_Theory/Perverse_Sheaves-1.svg width="16.00em" alt="degree i와 cohomology sheaf의 support 차원에서 support 조건이 허용하는 삼각형" %}
+{% diagram Math/Sheaf_Theory/Perverse_Sheaves-1.svg width="16.10em" alt="degree i와 cohomology sheaf의 support 차원에서 support 조건이 허용하는 삼각형" %}
 
 Cosupport 조건은 이 제약을 $\mathbf{D}_X$로 옮긴 것으로, biduality $\mathbf{D}_X^2 \cong \id$ ([§Verdier duality, ⁋정리 7](/ko/math/sheaf_theory/verdier_duality#thm7){: data-lid="syppz" }) 덕분에 두 조건이 $\mathbf{D}_X$ 아래에서 정확히 맞교환된다. Smooth connected $n$차원 variety $X$ 위의 finite rank local system $L$에 대해 $L[n]$을 보면, $\mathcal{H}^{-n}(L[n]) = L$의 support가 $X$ 전체이므로 $\dim X = n \leq -(-n) = n$이 등호로 성립하고 다른 degree의 cohomology가 없어 support 조건을 만족하며, $\mathbf{D}_X(L[n]) \cong L^\vee[n]$ 역시 같은 이유로 support 조건을 만족하므로 $L[n] \in \operatorname{Perv}(X)$이다. 이것이 이름의 "middle"이 가리키는 normalization이다.
 

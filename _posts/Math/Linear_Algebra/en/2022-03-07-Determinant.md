@@ -90,13 +90,13 @@ The above definition is likewise merely one way of finding the area of these fig
 
 Suppose $n$ linearly independent vectors in $n$-dimensional space are given. Then they form an $n$-dimensional parallelepiped. For example, when $n=3$, three vectors $v_1,v_2,v_3$ form a parallelepiped as follows.
 
-{% diagram Math/Linear_Algebra/Determinant-1.svg width="16em" alt="parallelepiped" %}
+{% diagram Math/Linear_Algebra/Determinant-1.svg width="16.09em" alt="parallelepiped" %}
 
 For convenience of exposition, all subsequent discussion will be explained using area in two dimensions, but it is not difficult to generalize all of this to $n$-dimensional space.
 
 First, we must define which parallelogram has unit area 1. Of course there is considerable freedom here, but the most reasonable way is to define a square of side length 1 as the parallelogram having unit area 1.
 
-{% diagram Math/Linear_Algebra/Determinant-2.svg width="5em" alt="Square" %}
+{% diagram Math/Linear_Algebra/Determinant-2.svg width="5.11em" alt="Square" %}
 
 On the other hand, it is clear that starting from the above square and applying the following two rules, we can obtain all[^1] parallelograms.
 

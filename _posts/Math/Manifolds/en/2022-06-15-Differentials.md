@@ -96,7 +96,7 @@ holds, so $F^\ast$ is a linear map between two $\mathbb{R}$-vector spaces.
 
 Meanwhile, since $T_pM$ and $T_{F(p)}N$ are the elements among the linear maps from $\mathcal{C}^\infty_{M,p}$ and $\mathcal{C}^\infty_{N,F(p)}$ to $\mathbb{R}$ that satisfy the Leibniz rule, they are subspaces of the respective dual spaces $(\mathcal{C}^\infty_{M,p})^\ast$ and $(\mathcal{C}^\infty_{N,F(p)})^\ast$. Therefore, for the linear map $F^\ast:\mathcal{C}^\infty_{N,F(p)}\rightarrow \mathcal{C}^\infty_{M,p}$ obtained above, we can consider its dual map $(F^\ast)^\ast:(\mathcal{C}^\infty_{M,p})^\ast\rightarrow(\mathcal{C}^\infty_{N,F(p)})^\ast$. 
 
-{% diagram Math/Manifolds/Differentials-2.svg width="18.52em" alt="differential" %}
+{% diagram Math/Manifolds/Differentials-2.svg width="18.63em" alt="differential" %}
 
 Explicitly, this is the function defined for any linear map $L\in (\mathcal{C}^\infty_{M,p})^\ast$ by
 

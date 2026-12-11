@@ -85,7 +85,7 @@ Furthermore, from the fixed elements identified above, we can determine concrete
 
 On the other hand, a field containing two distinct roots of $\x^3-2$ contains their ratio, which is $\omega$ or $\omega^2$, and hence contains $\omega$ either way, becoming all of $\mathbb{L}$. Therefore, the three fields of degree $3$ obtained above, $\mathbb{Q}(\omega^i\alpha)$, are distinct and each contains only one root of $\x^3-2$.
 
-{% diagram Math/Field_Theory/Fundamental_Theorem_of_Galois_Theory-1.svg width="21.82em" alt="The subextensions of Q(∛2, ω) and the corresponding subgroups of S_3" %}
+{% diagram Math/Field_Theory/Fundamental_Theorem_of_Galois_Theory-1.svg width="21.93em" alt="The subextensions of Q(∛2, ω) and the corresponding subgroups of S_3" %}
 :::
 
 Now, let us examine an example showing why the closed condition appearing in the statement of [Theorem 1](#thm1){: data-lid="tkhm2" } is necessary. When the Galois group is infinite, not all subgroups, but only the closed ones among them correspond to subextensions.

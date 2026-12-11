@@ -26,7 +26,7 @@ Since the index set $I=\{1,2\}$ is a finite set, the weak direct product of two 
 
 However, we can see that there does not exist $f:\mathbb{Z}\times\mathbb{Z}\rightarrow G$ making the following diagram
 
-{% diagram Math/Algebraic_Structures/Free_Products-1.svg width="11.41em" alt="counterexample" %}
+{% diagram Math/Algebraic_Structures/Free_Products-1.svg width="11.52em" alt="counterexample" %}
 
 commute. Indeed, if such an $f$ exists, then
 

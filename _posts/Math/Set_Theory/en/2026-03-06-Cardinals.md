@@ -99,7 +99,7 @@ $$h(x)=\begin{cases} f(x)&x\in C\\ x&x\not\in C\end{cases}$$
 
 and will show that it is a bijection from $\mathfrak{b}$ to $i(\mathfrak{a})$.
 
-{% diagram Math/Set_Theory/Cardinals-1.svg width="25.61em" alt="C_n and f in the proof of the Cantor-Bernstein theorem" %}
+{% diagram Math/Set_Theory/Cardinals-1.svg width="25.71em" alt="C_n and f in the proof of the Cantor-Bernstein theorem" %}
 
 First, $h$ is a function from $\mathfrak{b}$ to $i(\mathfrak{a})$. That $h$ is well-defined is clear, and we need only verify that the target of this function is $i(\mathfrak{a})$. If $x\in C$, then $h(x)=f(x)\in i(\mathfrak{a})$, which is clear, and if $x\not\in C$, then since $x\not\in C_0$, we have $x\not\in\mathfrak{b}\setminus i(\mathfrak{a})$. Therefore, in this case as well, $x\in i(\mathfrak{a})$.
 
