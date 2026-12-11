@@ -209,6 +209,8 @@ The set $P=\{t\in[0,1]\mid u(t)>0\}$ contains $1$ so is nonempty, and since $0$ 
 
 Since $\gamma$ is continuous at $t_0$, for the open ball of radius $1/2$, $B=\{z\in\mathbb{R}^2:\lVert z-\gamma(t_0)\rVert<1/2\}$, the preimage $\gamma^{-1}(B\cap T)$ contains an open neighborhood of $t_0$, and thus there exists $\delta>0$ such that $t\in[t_0,t_0+\delta)$ implies $\lVert\gamma(t)-\gamma(t_0)\rVert<1/2$. On the other hand, since $t_0$ is the infimum of $P$, there exists in $[t_0,t_0+\delta)$ an element of $P$, $t_1$, and since $u(t_0)=0$, we have $t_0<t_1$. Now write $a=u(t_1)>0$. By [Lemma 12](#lem12){: data-lid="kb5tn" } and [Proposition 4](#prop4){: data-lid="yx8e0" }, $u([t_0,t_1])$ is connected. If for some $0<c<a$, the real number $c$ did not belong to $u([t_0,t_1])$, then the two open sets $(-\infty,c)$ and $(c,\infty)$ would partition $u([t_0,t_1])$ and contain $u(t_0)=0$ and $u(t_1)=a$ respectively, so would be nonempty, a contradiction. Therefore $[0,a]\subseteq u([t_0,t_1])$.
 
+{% diagram Math/Topology/Connected_Spaces-1.svg width="12.96em" alt="The topologist's sine curve and the ball B of radius 1/2" %}
+
 Now choose a natural number $k$ sufficiently large that both numbers $2/((4k+1)\pi)$ and $2/((4k-1)\pi)$ lie in $(0,a]$; then with $u(t')=2/((4k+1)\pi)$ and $u(t'')=2/((4k-1)\pi)$, there exist $t',t''\in[t_0,t_1]$. Since the first coordinates are positive, $\gamma(t')$ and $\gamma(t'')$ are points of $S$, and their second coordinates are respectively
 
 $$v(t')=\sin((4k+1)\pi/2)=1,\qquad v(t'')=\sin((4k-1)\pi/2)=-1$$

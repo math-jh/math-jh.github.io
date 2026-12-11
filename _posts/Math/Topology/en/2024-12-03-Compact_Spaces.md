@@ -62,6 +62,8 @@ still holds. Now
 $$U_{xy_1}\cap \cdots\cap U_{xy_n}$$
 
 is disjoint from $\bigcup_{i=1}^n V_{y_i}$ and is an open neighborhood of $\{x\}$.
+
+{% diagram Math/Topology/Compact_Spaces-1.svg width="19.28em" alt="Separating a point x from a compact subspace Y" %}
 :::
 
 In particular, the following holds.

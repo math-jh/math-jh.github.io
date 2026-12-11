@@ -194,6 +194,10 @@ $$\sum_{\alpha\in J}\phi_\alpha(x)=\frac{1}{\psi(x)}\sum_{\alpha\in J}\psi_\alph
 Therefore $(\phi_\alpha)_{\alpha\in J}$ is a partition of unity subordinate to $(U_\alpha)$.
 :::
 
+For example, when $X=[0,6]$ and the open covering consists of three intervals $U_1,U_2,U_3$, the functions $\psi_\alpha$ and $\phi_\alpha$ look as follows.
+
+{% diagram Math/Topology/Paracompact_Spaces-1.svg width="22.63em" alt="The bump functions ψ_α and the partition of unity φ_α" %}
+
 ::: Remark 12
 The converse of [Theorem 11](#thm11){: data-lid="xr18y" } also holds. Let a space $X$ be given such that for any open cover $(U_i)_{i\in I}$ there exists a subordinate partition of unity $(\phi_i)_{i\in I}$. Then the open sets $G_i=\{x\mid\phi_i(x)>0\}$ satisfy $G_i\subseteq\supp\phi_i\subseteq U_i$, so they form an open refinement of $(U_i)$; since $(\supp\phi_i)$ is locally finite, $(G_i)$ is also locally finite; and from $\sum_i\phi_i(x)=1$, for each $x$ there exists $i$ with $\phi_i(x)>0$, so $(G_i)$ covers $X$. Therefore $X$ is paracompact. Together with the Hausdorff condition, this yields the fact that a topological space is paracompact Hausdorff if and only if every open cover admits a subordinate partition of unity.
 :::

@@ -146,7 +146,9 @@ is well known to be a homeomorphism between $S^n\setminus\{N\}$ and $\mathbb{R}^
 
 $$(\mathbb{R}^n)^+\cong S^n$$
 
-and the point at infinity $\infty$ corresponds to the north pole $N$. In particular, $(\mathbb{R})^+$ is the circle $S^1$.
+and the point at infinity $\infty$ corresponds to the north pole $N$. In particular, $(\mathbb{R})^+$ is the circle $S^1$. In this case $\sigma(x)$ is the point where the line through $N$ and $x$ meets $\mathbb{R}$, and for the compact set $[-R,R]$ the open set $(\mathbb{R})^+\setminus[-R,R]$ corresponds to the open arc of $S^1$ containing $N$, as shown below.
+
+{% interactive Math/Topology/Locally_Compact_Spaces-2 width="24em" alt="Stereographic projection of S^1 and a neighborhood of ∞" %}
 :::
 
 The one-point compactification of a discrete space gives a very concrete picture of a convergent sequence.

@@ -1,0 +1,54 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG bump function ψ_α와 partition of unity φ_α (Paracompact_Spaces-1.svg)
+% X = [0,6], J = {1,2,3}. U_1 = [0,2.8), U_2 = (1.2,4.8), U_3 = (3.2,6].
+% Q_1 = [0,2.1), Q_2 = (1.9,4.1), Q_3 = (3.9,6] 이 X 를 덮고, P_1 = [0,2.6), P_2 = (1.4,4.6), P_3 = (3.4,6].
+% psi_α 는 cl(Q_α) 에서 1, X \ P_α 에서 0, 그 사이는 일차함수. 위 판이 psi_α, 아래 판이 phi_α = psi_α / sum psi.
+\begin{tikzpicture}[x=1.1cm, y=1.3cm, declare function={
+		pa(\x)=min(1,max(0,(2.6-\x)/0.5));
+		pb(\x)=min(1,max(0,(\x-1.4)/0.5),max(0,(4.6-\x)/0.5));
+		pc(\x)=min(1,max(0,(\x-3.4)/0.5));
+		ps(\x)=pa(\x)+pb(\x)+pc(\x);
+	}]
+	\begin{scope}
+		\draw[black!50, line width=0.4pt] (0,0) -- (6,0);
+		\draw[black!50, line width=0.4pt] (0,0) -- (0,1.15);
+		\node[left, inner sep=2pt] at (0,1) {$1$};
+		\draw[line width=1pt] plot[domain=0:6, samples=241] (\x, {pa(\x)});
+		\draw[accent1, line width=1pt] plot[domain=0:6, samples=241] (\x, {pb(\x)});
+		\draw[black!50, line width=1pt] plot[domain=0:6, samples=241] (\x, {pc(\x)});
+		\node[above] at (0.9,1) {$\psi_1$};
+		\node[above, accent1] at (3,1) {$\psi_2$};
+		\node[above, black!50] at (5.1,1) {$\psi_3$};
+	\end{scope}
+	\begin{scope}[yshift=-2.3cm]
+		\draw[black!50, line width=0.4pt] (0,0) -- (6,0);
+		\draw[black!50, line width=0.4pt] (0,0) -- (0,1.15);
+		\node[left, inner sep=2pt] at (0,1) {$1$};
+		\node[left, inner sep=2pt] at (0,0.5) {$1/2$};
+		\draw[black!50, line width=0.4pt] (-0.05,0.5) -- (0.05,0.5);
+		\draw[line width=1pt] plot[domain=0:6, samples=241] (\x, {pa(\x)/ps(\x)});
+		\draw[accent1, line width=1pt] plot[domain=0:6, samples=241] (\x, {pb(\x)/ps(\x)});
+		\draw[black!50, line width=1pt] plot[domain=0:6, samples=241] (\x, {pc(\x)/ps(\x)});
+		\node[above] at (0.9,1) {$\phi_1$};
+		\node[above, accent1] at (3,1) {$\phi_2$};
+		\node[above, black!50] at (5.1,1) {$\phi_3$};
+	\end{scope}
+	\begin{scope}[yshift=-3.0cm]
+		\draw[line width=1pt] (0,0) -- (2.8,0);
+		\draw[accent1, line width=1pt] (1.2,-0.25) -- (4.8,-0.25);
+		\draw[black!50, line width=1pt] (3.2,-0.5) -- (6,-0.5);
+		\node[left, inner sep=2pt] at (0,0) {$U_1$};
+		\node[left, inner sep=2pt, accent1] at (1.2,-0.25) {$U_2$};
+		\node[left, inner sep=2pt, black!50] at (3.2,-0.5) {$U_3$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

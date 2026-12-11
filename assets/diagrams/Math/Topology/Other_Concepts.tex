@@ -1,0 +1,25 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 집합 A의 interior와 boundary (Other_Concepts-1.svg)
+% A 는 열린 원판에서 한 점을 빼고, 경계 원의 실선 부분과 원판 밖의 한 점을 더한 집합.
+% 채운 부분이 int A, accent1 로 그린 것 (원 전체, 뺀 점, 원판 밖의 점) 이 ∂A.
+% 실선 호와 채운 점은 A 에 속하고, 점선 호와 속이 빈 점은 속하지 않는다.
+\begin{tikzpicture}
+	\fill[accent1!20] (0,0) circle (1.3);
+	\draw[accent1] (-50:1.3) arc[start angle=-50, end angle=170, radius=1.3];
+	\draw[accent1, dashed] (170:1.3) arc[start angle=170, end angle=310, radius=1.3];
+	\filldraw[accent1, fill=white] (0.5,-0.4) circle (2pt);
+	\fill[accent1] (2.2,0.7) circle (2pt);
+	\node at (-0.25,0.2) {$\operatorname{int}A$};
+	\node[accent1] at (52:1.68) {$\partial A$};
+	\node[black!50] at (2.3,-0.9) {$\operatorname{ext}A$};
+\end{tikzpicture}
+
+\end{document}

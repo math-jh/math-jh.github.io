@@ -60,6 +60,8 @@ $$Y\subseteq V_{y_1}\cup\cdots\cup V_{y_n}$$
 $$U_{xy_1}\cap \cdots\cap U_{xy_n}$$
 
 은 $\bigcup_{i=1}^n V_{y_i}$와 서로소인 $\{x\}$의 열린근방이다.
+
+{% diagram Math/Topology/Compact_Spaces-1.svg width="19.28em" alt="점 x와 compact subspace Y의 분리" %}
 :::
 
 특히 다음이 성립한다.

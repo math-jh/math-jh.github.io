@@ -195,6 +195,12 @@ $$\sum_{\alpha\in J}\phi_\alpha(x)=\frac{1}{\psi(x)}\sum_{\alpha\in J}\psi_\alph
 이다. 그러므로 $(\phi_\alpha)_{\alpha\in J}$은 $(U_\alpha)$에 종속된 partition of unity이다.
 :::
 
+가령 $X=[0,6]$이고 open covering이 세 구간 $U_1,U_2,U_3$으로 이루어진 경우 $\psi_\alpha$와 $\phi_\alpha$를 그리면
+
+{% diagram Math/Topology/Paracompact_Spaces-1.svg width="22.63em" alt="bump function ψ_α와 partition of unity φ_α" %}
+
+과 같다.
+
 ::: 참고 12
 [정리 11](#thm11){: data-lid="xr18y" }의 역도 성립한다. 임의의 open covering $(U_i)_{i\in I}$에 대하여 이에 종속된 partition of unity $(\phi_i)_{i\in I}$이 존재하는 공간 $X$가 주어졌다 하자. 그럼 열린집합 $G_i=\{x\mid\phi_i(x)>0\}$은 $G_i\subseteq\supp\phi_i\subseteq U_i$를 만족하여 $(U_i)$의 open refinement를 이루고, $(\supp\phi_i)$가 locally finite이므로 $(G_i)$도 locally finite이며, $\sum_i\phi_i(x)=1$로부터 각 $x$에서 $\phi_i(x)>0$인 $i$가 존재하여 $(G_i)$가 $X$를 덮는다. 따라서 $X$는 paracompact이다. Hausdorff 조건을 함께 놓으면 이것은 위상공간이 paracompact Hausdorff인 것과 임의의 open covering이 종속 partition of unity를 허락하는 것이 동치라는 사실을 이룬다.
 :::

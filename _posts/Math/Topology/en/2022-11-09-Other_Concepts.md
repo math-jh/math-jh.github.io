@@ -126,6 +126,10 @@ to be the set $\partial A$.
 
 Thus $\partial A$ is a closed set.
 
+For example, let $A$ be the subset of $\mathbb{R}^2$ obtained from an open disk by removing one point and adding a part of the circle bounding the disk (drawn solid) and one point outside the disk. Then, as shown below, the removed point, the whole circle, and the point outside the disk, which is an isolated point of $A$, all belong to $\partial A$.
+
+{% diagram Math/Topology/Other_Concepts-1.svg width="12.93em" alt="The interior and boundary of a set A" %}
+
 ## Dense Sets
 
 ::: Definition 10

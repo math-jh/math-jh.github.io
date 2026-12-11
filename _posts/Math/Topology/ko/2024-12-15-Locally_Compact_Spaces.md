@@ -147,7 +147,11 @@ $$\sigma:S^n\setminus\{N\}\rightarrow\mathbb{R}^n,\qquad \sigma(x_1,\ldots,x_{n+
 
 $$(\mathbb{R}^n)^+\cong S^n$$
 
-이 성립하며 무한원점 $\infty$가 북극 $N$에 대응한다. 특히 $(\mathbb{R})^+$은 원 $S^1$이다.
+이 성립하며 무한원점 $\infty$가 북극 $N$에 대응한다. 특히 $(\mathbb{R})^+$은 원 $S^1$이다. 이 경우 $\sigma(x)$는 $N$과 $x$를 잇는 직선이 $\mathbb{R}$과 만나는 점이고, compact set $[-R,R]$에 대한 열린집합 $(\mathbb{R})^+\setminus[-R,R]$은
+
+{% interactive Math/Topology/Locally_Compact_Spaces-2 width="24em" alt="S^1의 stereographic projection과 ∞의 근방" %}
+
+과 같이 $S^1$에서 $N$을 포함하는 열린 호에 대응한다.
 :::
 
 Discrete space의 one-point compactification은 수렴하는 점열이라는 매우 구체적인 그림을 준다.
