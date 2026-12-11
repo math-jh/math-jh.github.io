@@ -192,7 +192,7 @@ Of course, by radially projecting points satisfying $\x_0\neq 0$ onto the upper 
 
 Now from this perspective, looking in $U_i$ at $X$ corresponds to removing from $\mathbb{P}^2$ the line at infinity $\x_i=0$. If in $U_2$ we view $X$, then as examined above, $X$ does not meet the line at infinity $\x_2=0$, so removing this line leaves a complete circle. However, if for example we remove the line at infinity $\x_1=0$, then $X$ meets this line at two points, and so it can be understood that removing these two points from the circle $X$ and unfolding it yields a hyperbola.
 
-{% diagram Math/Algebraic_Varieties/Projective_Varieties-1.png width="50em" alt="sketch" %}
+{% diagram Math/Algebraic_Varieties/Projective_Varieties-1.svg width="39.80em" alt="sketch" %}
 :::
 
 ## Affine Cone
