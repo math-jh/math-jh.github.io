@@ -35,6 +35,10 @@
   {%- endif %}
 {% endunless %}
 
+{%- comment -%} 주소창 검색 엔진 등록 (_includes/opensearch.xml) {%- endcomment -%}
+{%- assign _search_lang = lang | default: site.locale | slice: 0,2 %}
+<link rel="search" type="application/opensearchdescription+xml" title="{{ site.title }} ({{ _search_lang }})" href="{{ '/opensearch-' | append: _search_lang | append: '.xml' | relative_url }}">
+
 <!-- https://t.co/dKP3o1e -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 

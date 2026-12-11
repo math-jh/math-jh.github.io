@@ -156,12 +156,13 @@
     window.PAGEFIND_PROCESS_RESULT = processResult;
     window.PAGEFIND_RENDER_TITLES = renderTitles;
 
+    var instances = {};
     function mountInto(id) {
         var el = document.getElementById(id);
         if (!el || el.dataset.pfMounted === "1") return;
         if (typeof PagefindUI === "undefined") return;
         try {
-            new PagefindUI({
+            instances[id] = new PagefindUI({
                 element: "#" + id,
                 showSubResults: true,
                 showImages: false,
@@ -220,6 +221,28 @@
                 if (ev.target === overlay) closeOverlay();
             });
         }
+        openFromQuery(toggles);
+    }
+
+    // 주소에 ?q=검색어 가 있으면 머리 검색창을 그 검색어로 연다 — 검색 결과를 주소로 공유하고,
+    // 브라우저 주소창 검색(OpenSearch, _includes/opensearch.xml)이 이 주소를 부른다.
+    // 색인은 <html lang> 으로 고르므로 /ko/?q= 는 한국어, /en/?q= 는 영어 색인을 읽는다.
+    // 창은 테마의 토글 핸들러(_main.js, jQuery ready 에서 붙는다)로 열어야 하므로 load 뒤에
+    // 누른다. 404 페이지는 자기 검색창이 있어 건너뛴다. 필터 색인을 먼저 읽는 이유는 404.md 와 같다.
+    function openFromQuery(toggles) {
+        var q = (new URLSearchParams(location.search).get("q") || "").trim();
+        if (!q || !toggles.length || document.getElementById("pagefind-search-404")) return;
+        function run() {
+            toggles[0].click();
+            var ui = instances["pagefind-search-popup"];
+            if (!ui || !ui.triggerSearch) return;
+            import("{{ '/pagefind/pagefind.js' | relative_url }}")
+                .then(function (pf) { return pf.filters(); })
+                .catch(function () {})
+                .then(function () { ui.triggerSearch(q); });
+        }
+        if (document.readyState === "complete") run();
+        else window.addEventListener("load", run);
     }
 })();
 </script>

@@ -1,0 +1,17 @@
+{%- comment -%}
+  OpenSearch 설명 — 브라우저가 이 블로그를 주소창 검색 엔진으로 등록하게 한다.
+  _pages/common/opensearch-ko.xml · opensearch-en.xml 이 include.lang 을 주고 부르며,
+  _includes/head.html 이 페이지 언어에 맞는 쪽을 <link rel="search"> 로 알린다.
+  검색 주소 /<lang>/?q= 는 머리 검색창을 그 검색어로 연다
+  (_includes/search/pagefind-search-scripts.html 의 openFromQuery). 주소는 절대 URL 이어야 한다.
+{%- endcomment -%}
+{%- if include.lang == "en" -%}{%- assign _desc = site.description_en -%}{%- else -%}{%- assign _desc = site.description -%}{%- endif -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>{{ site.title | xml_escape }} ({{ include.lang }})</ShortName>
+  <Description>{{ _desc | xml_escape }}</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/png">{{ site.url }}/assets/favicons/favicon-16x16.png</Image>
+  <Url type="text/html" method="get" template="{{ site.url }}/{{ include.lang }}/?q={searchTerms}"/>
+  <moz:SearchForm>{{ site.url }}/{{ include.lang }}/</moz:SearchForm>
+</OpenSearchDescription>
