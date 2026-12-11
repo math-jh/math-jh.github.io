@@ -30,6 +30,44 @@
   }
 }
 
+/* Subject-home splash (_plugins/subject_splash.rb): the subject's own diagrams,
+   built as one white-line SVG, used as a MASK over a layer painted in the
+   subject's hue — so the colour still comes only from --hero-hue/--hero-sat and
+   the 135° gradient underneath is unchanged. Second mask layer fades the left
+   side out so the title and lead stay clean. Right-anchored: on a phone only the
+   right quarter of the 1600×400 artwork shows. */
+.page__hero-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: hsl(var(--hero-hue, 220), calc(var(--hero-sat, 42%) + 30%), 78%);
+  -webkit-mask-image: var(--splash), linear-gradient(90deg, transparent 15%, #000 50%);
+  -webkit-mask-size: cover, 100% 100%;
+  -webkit-mask-position: right center, 0 0;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: var(--splash), linear-gradient(90deg, transparent 15%, #000 50%);
+  mask-size: cover, 100% 100%;
+  mask-position: right center, 0 0;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+
+  @media (max-width: 599px) {
+    -webkit-mask-image: var(--splash), linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000);
+    mask-image: var(--splash), linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000);
+  }
+
+  ~ .wrapper {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
 .subject-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
