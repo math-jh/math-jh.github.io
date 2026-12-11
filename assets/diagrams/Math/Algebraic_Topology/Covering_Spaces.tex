@@ -16,35 +16,35 @@
 \addplot3+[domain=2.6+2*pi:2.5+4*pi,samples=500,samples y=0,black,no marks,thick] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
 \addplot3+[domain=2.6+4*pi:8*pi,samples=500,samples y=0,black,no marks,thick] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
 \addplot3+[domain=0:2*pi,samples=500,samples y=0,black,no marks,very thick] ({sin(deg(x))},{cos(deg(x))},-50);
-\addplot3+[domain=0.5:1,samples=3000,samples y=0,accent1,no marks,ultra thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},-50);
-\addplot3+[domain=0.5:1,samples=3000,samples y=0,accent1,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
-\addplot3+[domain=0.5+2*pi:1+2*pi,samples=3000,samples y=0,accent1,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
-\addplot3+[domain=0.5+4*pi:1+4*pi,samples=3000,samples y=0,accent1,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
-\addplot3+[domain=0.5+6*pi:1+6*pi,samples=3000,samples y=0,accent1,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
+\addplot3+[domain=0.5:1,samples=3000,samples y=0,accent1,solid,no marks,ultra thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},-50);
+\addplot3+[domain=0.5:1,samples=3000,samples y=0,accent1,solid,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
+\addplot3+[domain=0.5+2*pi:1+2*pi,samples=3000,samples y=0,accent1,solid,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
+\addplot3+[domain=0.5+4*pi:1+4*pi,samples=3000,samples y=0,accent1,solid,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
+\addplot3+[domain=0.5+6*pi:1+6*pi,samples=3000,samples y=0,accent1,solid,no marks,very thick,{Parenthesis}-{Parenthesis}] ({sin(deg(x))},{cos(deg(x))},{2+4*x});
 \end{axis}
 \draw (10,5.5) node{$E$};
 \draw (10,3) node{$B$};
 \draw[->] (10,5) -- (10,3.5) node[midway, right]{$p$};
 \end{tikzpicture}
 
-%%FIG morphism_of_covering_spaces (Covering_Spaces-2.svg)
+%%FIG morphism_of_covering_spaces (Covering_Spaces-3.svg)
 \begin{tikzcd}
   E\arrow[rr]\drar&[-15pt]&[-15pt]E'\dlar\\
   &B
 \end{tikzcd}
 
-%%FIG union_as_colimit (Covering_Spaces-3.svg)
+%%FIG union_as_colimit (Covering_Spaces-4.svg)
 \begin{tikzcd}
   U\rar[hook]&X\\
   U\cap V\uar[hook]\rar[hook]&V\uar[hook]
 \end{tikzcd}
 
-%%FIG general_union_colimit (Covering_Spaces-4.svg)
+%%FIG general_union_colimit (Covering_Spaces-5.svg)
 \begin{tikzcd}
   \coprod_{i,j}(U_i\cap U_j)\rar[shift left]\rar[shift right]&\coprod_i U_i\rar&X
 \end{tikzcd}
 
-%%FIG van_Kampen (Covering_Spaces-5.svg)
+%%FIG van_Kampen (Covering_Spaces-6.svg)
 \begin{tikzcd}
   {\pi_1(U)} & {\pi_1(U)\ast_{\pi_1(U\cap V)}\pi_1(V)} \\
   {\pi_1(U\cap V)} & {\pi_1(V)}
