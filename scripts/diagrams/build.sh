@@ -143,7 +143,10 @@ for i in $(seq 1 "$NFIG"); do
   ( cd "$W" && $ENG -interaction=nonstopmode -halt-on-error "fig-$i.tex" >"fig-$i.log" 2>&1 ) \
     || { echo "$ENG FAILED (fig $i):" >&2; tail -20 "$W/fig-$i.log" >&2; exit 1; }
   if [ "$FMT" = svg ]; then
-    dvisvgm --no-fonts --bbox=preview "$W/fig-$i.dvi" -o "$OUTDIR/$NAME.svg" >/dev/null 2>"$W/d-$i.log" \
+    # viewBox = ink bounding box + 0.5pt on each side. The ink box ignores the glyph
+    # stroke added below (GLYPH_BOLD/2 outside each outline), so a glyph touching the
+    # edge (a flat serif on the bottom row) gets clipped at 1x without the margin.
+    dvisvgm --no-fonts --bbox=0.5pt "$W/fig-$i.dvi" -o "$OUTDIR/$NAME.svg" >/dev/null 2>"$W/d-$i.log" \
       || { echo "dvisvgm FAILED (fig $i):" >&2; cat "$W/d-$i.log" >&2; exit 1; }
     f="$OUTDIR/$NAME.svg"
     # --strip일 때만 옛 mask 변환 (img.invert로 렌더될 파일 전용 — 인라인 경로는
