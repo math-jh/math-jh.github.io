@@ -20481,6 +20481,13 @@ S:
   defs:
   - label: '[미적분학] §면적분과 선속'
     url: /ko/math/calculus/surface_integrals
+- id: surface_element
+  en: surface element
+  ko: 면적원소
+  primary: ko
+  defs:
+  - label: '[미적분학] §면적분과 선속'
+    url: /ko/math/calculus/surface_integrals
 - id: surface_integral
   en: surface integral
   ko: 면적분
