@@ -2,10 +2,13 @@
    TABLES
    ========================================================================== */
 
+// 표 자체는 본문 가운데에 둔다 (셀 정렬은 그대로). 넓은 표가 가로로 스크롤되도록
+// display: block 을 두고, 폭은 내용에 맞추되 본문 폭에서 멈춘다.
 table {
   display: block;
-  margin-bottom: 1em;
-  width: 100%;
+  margin: 0 auto 1em;
+  width: fit-content;
+  max-width: 100%;
   font-family: $global-font-family;
   font-size: $type-size-5;
   border-collapse: collapse;
