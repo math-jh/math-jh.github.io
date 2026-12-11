@@ -28,6 +28,10 @@
   style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if page.header.overlay_image %}background-image: {% if overlay_filter %}{{ overlay_filter }}, {% endif %}url('{{ overlay_img_path }}');{% endif %}"
 >
   {% if page.header.overlay_color or page.header.overlay_image %}
+    {% if page.splash %}
+      {% comment %} 과목홈 스플래시: _plugins/subject_splash.rb 가 page.splash 를 심고, 색은 _subject-cards.scss 가 입힌다 {% endcomment %}
+      <div class="page__hero-splash" style="--splash: url('{{ page.splash | relative_url }}');" aria-hidden="true"></div>
+    {% endif %}
     {% if page.header.loop_video and page.header.overlay_image %}
       {% comment %} overlay_image stays as the inline background: it shows before the video starts and under prefers-reduced-motion {% endcomment %}
       <video class="page__hero-bgvideo" src="{{ page.header.loop_video | relative_url }}" poster="{{ overlay_img_path }}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
