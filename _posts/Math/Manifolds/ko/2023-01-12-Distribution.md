@@ -69,6 +69,12 @@ Manifold $M$ 위에 정의된 $k$차원 $C^\infty$ distribution $\mathcal{D}$를
 
 후자의 조건을 만족하는 distribution을 *involutive*라 부른다. 따라서 Frobenius 정리는 distribution $\mathcal{D}$가 integrable한 것과 involutive인 것이 동치라고 줄여 쓸 수 있다.
 
+$[X,Y]$는 $X$ 방향으로 움직인 후 $Y$ 방향으로 움직인 것과 $Y$ 방향으로 움직인 후 $X$ 방향으로 움직인 것이 어긋나는 정도를 재고, involutive라는 조건은 이 어긋남이 $\mathcal{D}$ 안에 있다는 것이다. 가령 $\mathbb{R}^3$에서 $\partial/\partial x$, $\partial/\partial y$가 생성하는 distribution과 $X=\partial/\partial x+y\partial/\partial z$, $Y=\partial/\partial y$가 생성하는 distribution 각각에서, 한 점 $p$로부터 $X$를 따라 시간 $t$, $Y$를 따라 시간 $s$만큼 순서를 바꾸어 움직이면
+
+{% diagram Math/Manifolds/Distribution-1.svg width="34.18em" alt="flow_commutator" %}
+
+과 같다. 앞의 것은 평면 $z=\text{constant}$들을 integral manifold로 갖고 두 path가 같은 점에서 끝나지만, 뒤의 것에서는 두 끝점이 $z$ 방향으로 $st$만큼 어긋나며 실제로 $[X,Y]=-\partial/\partial z$는 이 distribution에 속하지 않는다.
+
 이 정리의 한쪽 방향은 꽤 쉽게 증명할 수 있다.
 
 ::: 보조정리 4

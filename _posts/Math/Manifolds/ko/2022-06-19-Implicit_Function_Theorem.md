@@ -64,7 +64,7 @@ $$F(U)=\left\{q'\in V\mid \text{$w^i(q')=w^i(F(p))=0$ for $i=k+1,\ldots,n$}\righ
 
 위의 보조정리에서, $M$의 열린집합 $U$에 대하여 $F(U)$가 $(V,\varphi)$의 slice가 된다는 것을 신경써서 볼 필요가 있다. 예를 들어, $F(M)\cap V$는 일반적으로 slice가 될 필요가 없으며, 이는 심지어 $F$가 submanifold일 경우에도 마찬가지이다.
 
-{% diagram Math/Manifolds/Implicit_Function_Theorem-1.png width="200px" alt="counterexample" %}
+{% diagram Math/Manifolds/Implicit_Function_Theorem-1.svg width="13.62em" alt="counterexample" %}
 
 하지만 만일 $F$가 embedding이었다면 $(V,\varphi)$를 적당히 잡아 $F(M)\cap V$가 $V$의 slice가 되도록 할 수 있다. 이러한 관점에서 위 보조정리를 
 
@@ -91,6 +91,12 @@ $$f(p,q)=0\iff q=g(p)$$
 
 를 만족한다.
 :::
+
+가령 원 $x^2+y^2=1$의 위쪽 반원은
+
+{% diagram Math/Manifolds/Implicit_Function_Theorem-2.svg width="15.01em" alt="upper_semicircle" %}
+
+와 같이 함수 $y=\sqrt{1-x^2}$의 graph로 쓸 수 있다. 원 위의 어느 점에서든 그 근방에서 원을 이처럼 한 좌표가 다른 좌표의 함수인 graph로 쓸 수 있다는 것을 보장해 주는 것이 음함수 정리이다.
 
 ::: 따름정리 4 (Submersion level set theorem)
 $F:M\rightarrow N$이 $C^\infty$라 하고, $q\in F(M)$를 고정하고 $P=F^{-1}(q)$라 하자. 만일 임의의 $p\in P$마다 $\dd{F_p}:T_pM\rightarrow T_{F(p)}N$이 surjective라면, $P$ 위에 정의된 유일한 manifold 구조가 존재하여 canonical injection $\iota:P\hookrightarrow M$이 submanifold가 된다. 

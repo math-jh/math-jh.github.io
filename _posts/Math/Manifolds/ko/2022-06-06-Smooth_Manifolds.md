@@ -45,6 +45,8 @@ $$\psi\circ\varphi^{-1}:\varphi(U\cap V)\rightarrow\psi(U\cap V),\qquad\varphi\c
 $M$ 위에 정의된 $C^k$-atlas 중, 포함관계에 대해 maximal인 atlas를 *$C^k$-differentiable structure<sub>$k$급 미분구조</sub>*라 부르고, 이 때 $M$을 *$C^k$-differentiable manifold<sub>$k$급 미분다양체</sub>*라 부른다. 특별히 $k=\infty$인 경우 $M$을 *smooth differentiable manifold<sub>매끄러운 미분다양체</sub>* 혹은 더 간단히 *differentiable manifold<sub>미분다양체</sub>*라 부른다.
 :::
 
+{% diagram Math/Manifolds/Smooth_Manifolds-1.svg width="33.89em" alt="transition_map" %}
+
 이 정의에서 *maximal* atlas가 미분구조를 주는 것으로 생각하는 이유는 maximal atlas가 아닌 두 atlas가 본질적으로 같은 미분구조를 주는 것이 얼마든 가능하기 때문이다. 예를 들어 $\mathbb{R}$은 다음의 $C^\infty$-atlas 
 
 $$\mathcal{A}=\{(\mathbb{R}, \id_\mathbb{R})\}$$
@@ -123,6 +125,8 @@ $$g(t)=\frac{f(t)}{f(t)+f(1-t)}$$
 $$\psi(t)=g(t+2)g(2-t)$$
 
 으로 정의하면 된다.
+
+{% diagram Math/Manifolds/Smooth_Manifolds-2.svg width="35.92em" alt="bump_function" %}
 :::
 
 일반적인 Urysohn lemma 대신 위의 $C^\infty$ Urysohn lemma를 사용하면 differentiable manifold 위에서의 smooth partition of unity를 만들 수 있다. 

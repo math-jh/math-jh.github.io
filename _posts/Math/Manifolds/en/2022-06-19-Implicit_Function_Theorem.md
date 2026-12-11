@@ -66,7 +66,7 @@ and therefore $F(U)$ is a slice of $(V,\varphi)$.
 
 In the lemma above, it is worth noting that for an open set of $M$, say $U$, $F(U)$ becomes a slice of $(V,\varphi)$. For example, $F(M)\cap V$ does not in general have to be a slice, and this remains true even when $F$ is a submanifold.
 
-{% diagram Math/Manifolds/Implicit_Function_Theorem-1.png width="200px" alt="counterexample" %}
+{% diagram Math/Manifolds/Implicit_Function_Theorem-1.svg width="13.62em" alt="counterexample" %}
 
 However, if $F$ were an embedding, we could choose $(V,\varphi)$ appropriately so that $F(M)\cap V$ is a slice of $V$. From this perspective, we can summarize the above lemma roughly as
 
@@ -91,6 +91,12 @@ $$f(p,q)=0\iff q=g(p)$$
 
 holds.
 :::
+
+For instance, the upper half of the circle $x^2+y^2=1$ can be written as the graph of the function $y=\sqrt{1-x^2}$.
+
+{% diagram Math/Manifolds/Implicit_Function_Theorem-2.svg width="15.01em" alt="upper_semicircle" %}
+
+What the implicit function theorem guarantees is that near any point of the circle, the circle can be written in this way as the graph of one coordinate as a function of the other.
 
 ::: Corollary 4 (Submersion level set theorem)
 Let $F:M\rightarrow N$ be $C^\infty$, fix $q\in F(M)$, and let $P=F^{-1}(q)$. If for every $p\in P$, $\dd{F_p}:T_pM\rightarrow T_{F(p)}N$ is surjective, then there exists a unique manifold structure defined on $P$ such that the canonical injection $\iota:P\hookrightarrow M$ is a submanifold.
