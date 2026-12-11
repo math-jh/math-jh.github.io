@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Quotient_set (Equivalence_Relations-1.svg)
+% 왼쪽부터 집합 A (점 4×9), A 위의 동치관계 R (세 열씩 묶은 equivalence class 셋), quotient set A/R (class 마다 점 하나).
+% class 의 색은 브래스·브론즈·회색, 같은 색이 A/R 의 해당 원소.
+\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+	\draw (0,0) rectangle (10,5);
+	\foreach \i in {1,...,9} \foreach \j in {1,...,4} \fill (\i,\j) circle (2.2pt);
+	\begin{scope}[xshift=6.5cm]
+		\draw (0,0) rectangle (10,5);
+		\foreach \c/\dc [count=\k from 0] in {accent1!20/accent1, accent2!22/accent2, black!20/black!50} {
+			\filldraw[fill=\c, draw=\dc] (0.55+3*\k,0.55) rectangle (3.45+3*\k,4.45);
+			\foreach \i in {1,2,3} \foreach \j in {1,...,4} \fill[\dc] (3*\k+\i,\j) circle (2.2pt);
+		}
+	\end{scope}
+	\begin{scope}[xshift=13cm, yshift=0.75cm]
+		\draw (0,0) rectangle (6,2);
+		\fill[accent1] (0.7,0.6) rectangle (1.5,1.4);
+		\fill[accent2] (2.6,0.6) rectangle (3.4,1.4);
+		\fill[black!50] (4.5,0.6) rectangle (5.3,1.4);
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

@@ -71,7 +71,7 @@ The converse direction is obvious. Suppose that for $t\in A/R$, there exists $a\
 Let $R$ be an equivalence relation on $A$ and let $X$ be a subset of $A$. We say that $X$ is *saturated* with respect to $R$ if the unary relation $x\in X$ is compatible with $R$.
 :::
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-1.png width="600px" alt="saturated_set" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-1.svg width="28.8em" alt="saturated_set" %}
 
 <cap>A saturated subset (left) and a non-saturated subset (right) in a given quotient set (above)</cap>
 

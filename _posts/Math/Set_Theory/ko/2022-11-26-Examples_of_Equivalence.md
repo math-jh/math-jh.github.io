@@ -70,7 +70,7 @@ $R$이 집합 $A$ 위에서의 동치관계이고, $P$가 $R$과 compatible한 �
 $R$이 $A$ 위에서의 동치관계이고 $X$가 $A$의 부분집합이라 하자. $X$가 $R$에 대해 *saturated<sub>포화</sub>*되었다는 것은 단항관계 $x\in X$가 $R$과 compatible한 것이다.
 :::
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-1.png width="600px" alt="saturated_set" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-1.svg width="28.8em" alt="saturated_set" %}
 
 <cap>주어진 quotient set (위쪽) 에서의 saturated subset (왼쪽)과 saturated가 아닌 부분집합 (오른쪽)</cap>
 

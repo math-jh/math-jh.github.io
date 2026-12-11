@@ -12,4 +12,14 @@
 \cdots\rar[-,"\leq"]&a_{-1}\rar[-,"\leq"]&a_0\rar[-,"\leq"]&a_1\rar[-,"\leq"]&\cdots
 \end{tikzcd}
 
+%%FIG directed_system (Directed_Set-2.svg)
+% (P(A), ⊆) 의 Hasse diagram 일부: X, Y, Z 에서 두 개씩의 합집합, 셋의 합집합을 거쳐 A 까지.
+\begin{tikzcd}[column sep=small, row sep=small]
+	&& A &&\\
+	&& \vdots &&\\
+	&& X\cup Y\cup Z \arrow[dl, -] \arrow[dr, -] &&\\
+	& X\cup Y \arrow[dl, -] \arrow[dr, -] && Y\cup Z \arrow[dl, -] \arrow[dr, -] &\\
+	X && Y && Z
+\end{tikzcd}
+
 \end{document}

@@ -31,7 +31,7 @@ In Hasse diagrams it is conventional to place larger elements toward the top, bu
 
 For example, for any set $A$, the ordered set $(\mathcal{P}(A),\subseteq)$ is right directed. This is because for any $X, Y\in\mathcal{P}(A)$, $X\cup Y$ is an element of $\mathcal{P}(A)$ and is an upper bound of $X$ and $Y$. Representing this as a diagram gives the following.
 
-{% diagram Math/Set_Theory/Directed_Set-2.png width="24em" alt="directed_system" %}
+{% diagram Math/Set_Theory/Directed_Set-2.svg width="22.12em" alt="directed_system" %}
 
 ::: Proposition 2
  If an ordered set $A$ is right directed, then a maximal element of $A$ is also a greatest element.
