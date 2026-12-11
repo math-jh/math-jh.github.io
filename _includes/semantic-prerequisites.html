@@ -6,7 +6,7 @@
 {% endcomment %}
 {% assign _semantic = page.semantic_navigation %}
 {% if _semantic and (_semantic.required.size > 0 or _semantic.weak.size > 0) %}
-<aside class="semantic-reading semantic-reading--before" aria-labelledby="semantic-prerequisites-title">
+<aside class="semantic-reading semantic-reading--before" aria-labelledby="semantic-prerequisites-title" data-pagefind-ignore>
   <div class="semantic-reading__head">
     <div id="semantic-prerequisites-title" class="semantic-reading__title">{{ site.data.ui-text[lang].semantic_prerequisites_title }}</div>
     <div class="comment-info js-comment-info">

@@ -24,7 +24,7 @@
     {% assign _notice = site.data.ui-text[_lang].revising_notice_wip %}
   {% endif %}
   {% if _notice and _notice != "" %}
-  <aside class="revising-notice" role="note">
+  <aside class="revising-notice" role="note" data-pagefind-ignore>
     <i class="material-icons revising-notice__icon" aria-hidden="true">edit_note</i>
     <div class="revising-notice__content">{{ _notice | markdownify }}</div>
   </aside>
