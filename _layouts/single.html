@@ -38,6 +38,12 @@ layout: default
   <article class="page h-entry{% if _semantic_next_visible %} page--has-semantic-next{% endif %}" itemscope itemtype="https://schema.org/CreativeWork" data-pagefind-body data-pagefind-meta="title:{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {%- comment -%}
+      검색 색인(data-pagefind-body)은 이 article 이지만, 본문이 아닌 블록은 각 include 의 바깥
+      요소에 data-pagefind-ignore 를 달아 뺀다: 작성일(page__dates), 먼저 볼 글
+      (semantic-prerequisites), 수정 중 안내(revising-notice), 다음 글(semantic-next),
+      공유(social-share), 댓글(comments-providers/custom). 제목·설명·본문·참고문헌만 남는다.
+    {%- endcomment -%}
+    {%- comment -%}
       Pagefind 카테고리 필터. 검색창의 필터 패널에 과목이 뜬다. 필터 이름은 언어별
       (색인도 언어별로 갈린다), 값은 _data/categories.yml 의 표시명.
     {%- endcomment -%}

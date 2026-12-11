@@ -7,7 +7,7 @@
 {% assign _share_url = page.url | absolute_url | url_encode %}
 {% assign _share_text = page.title | url_encode %}
 
-<section class="page__share">
+<section class="page__share" data-pagefind-ignore>
   {% if site.data.ui-text[lang].share_on_label %}
     <h4 class="page__share-title">{{ _share_on }}</h4>
   {% endif %}

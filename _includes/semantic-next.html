@@ -5,7 +5,7 @@
 {% endcomment %}
 {% assign _semantic = page.semantic_navigation %}
 {% if _semantic and (_semantic.weight_next or _semantic.next.size > 0) %}
-<nav class="semantic-reading semantic-reading--after" aria-labelledby="semantic-next-title">
+<nav class="semantic-reading semantic-reading--after" aria-labelledby="semantic-next-title" data-pagefind-ignore>
   <div id="semantic-next-title" class="semantic-reading__title">{{ site.data.ui-text[lang].semantic_next_title }}</div>
   <ol class="semantic-reading__next-list">
     {% if _semantic.weight_next %}<li class="semantic-reading__next-pinned"><a href="{{ _semantic.weight_next.url }}">{{ _semantic.weight_next.title }}</a> <span>({{ site.data.ui-text[lang].semantic_weight_next_label }})</span></li>{% endif %}
