@@ -58,19 +58,23 @@ For a topological space $X$, we define the following.
 4. $X$ is an *$R_1$-space* if any two topologically distinguishable points are separated by neighborhoods. Hence every $R_1$-space is an $R_0$-space.
 5. $X$ is a *$T_2$-space*, or a *Hausdorff space*, if any two distinct points are separated by neighborhoods. Thus, $X$ is $T_2$ if and only if $X$ is $T_0$ and $R_1$, and every $T_2$-space is $T_1$. 
 6. $X$ is a *$T_{2\frac{1}{2}}$-space*, or a *Urysohn space*, if any two distinct points are separated by closed neighborhoods. Hence every $T_{2\frac{1}{2}}$-space is $T_2$. 
-7. $X$ is a *completely $T_2$-space*, or a *completely Hausdorff space*, if any two distinct points are separated by continuous functions.
+7. $X$ is a *completely $T_2$-space*, or a *completely Hausdorff space*, if any two distinct points are separated by continuous functions. Hence every completely $T_2$-space is $T_{2\frac{1}{2}}$.
 8. $X$ is a *regular space* if any point $x\in X$ and any closed set $A\subseteq X$ not containing $x$ are always separated by neighborhoods.
 9. $X$ is a *$T_3$-space*, or a *regular Hausdorff space*, if $X$ is $T_0$ and regular. Every $T_3$-space is $T_{2\frac{1}{2}}$. 
-10. $X$ is a *completely regular space* if any point $x\in X$ and any closed set $A\subseteq X$ not containing $x$ are always separated by continuous functions.
+10. $X$ is a *completely regular space* if any point $x\in X$ and any closed set $A\subseteq X$ not containing $x$ are always separated by continuous functions. Hence every completely regular space is regular.
 11. $X$ is a *completely $T_3$-space*, or a *Tychonoff space*, if $X$ is $T_0$ and completely regular. Thus if $X$ is completely $T_3$, then it is completely Hausdorff and regular Hausdorff; it is therefore also called a *completely regular Hausdorff space*.
 12. $X$ is a *normal space* if any two disjoint closed subsets are separated by neighborhoods. 
 13. $X$ is a *normal regular space* if $X$ is normal and $R_0$. Thus if $X$ is normal regular, then $X$ is completely regular. 
 14. $X$ is a *$T_4$-space*, or a *normal Hausdorff space*, if $X$ is $T_1$ and normal. Every $T_1$-space is $R_0$, so every $T_4$-space is normal regular, and hence completely regular. Meanwhile, every $T_1$-space is a $T_0$-space, so from this we see that every $T_4$-space is completely $T_3$.
 15. $X$ is a *completely normal space* if any two separated subsets are separated by neighborhoods. Then every completely normal space is normal.
 16. $X$ is a *completely $T_4$-space* if $X$ is completely normal and $T_1$. Hence every completely $T_4$-space is $T_4$.
-17. $X$ is a *perfectly normal space* if any two disjoint closed subsets are precisely separated by continuous functions.
-18. $X$ is a *perfectly $T_4$-space* if $X$ is perfectly normal and $T_0$. 
+17. $X$ is a *perfectly normal space* if any two disjoint closed subsets are precisely separated by continuous functions. Every perfectly normal space is completely normal and $R_0$.
+18. $X$ is a *perfectly $T_4$-space* if $X$ is perfectly normal and $T_0$. Since perfectly normal spaces are $R_0$, every perfectly $T_4$-space is $T_1$, and hence completely $T_4$.
 :::
+
+The implications between the separation axioms above are drawn below.
+
+{% diagram Math/Topology/Hausdorff_Spaces-1.svg width="33.70em" alt="Implications between the separation axioms" %}
 
 ## Hausdorff Spaces
 
@@ -99,7 +103,7 @@ of $X\times X$ is closed.
 ::: Proof
 First, assume $X$ is Hausdorff. Then for any $(x,y)\not\in\Delta_X$, since $x\neq y$, we can choose disjoint open neighborhoods of $x$ and $y$, denoted $U,V$. Then $U\times V$ is an open set containing $(x,y)$ and disjoint from $\Delta_X$. 
 
-{% diagram Math/Topology/Hausdorff_Spaces-1.svg width="13.78em" alt="The diagonal of X×X and U×V" %}
+{% diagram Math/Topology/Hausdorff_Spaces-2.svg width="13.78em" alt="The diagonal of X×X and U×V" %}
 
 Conversely, if $\Delta_X$ is a closed set of $X\times X$, then whenever $x\neq y$ for any $x,y\in X$, we have $(x,y)\not\in\Delta_X$, and thus there exists an open neighborhood disjoint from $\Delta_X$ of $(x,y)$; considering the base of the product topology, there exists an open set of the form $U\times V$ contained in it. 
 :::

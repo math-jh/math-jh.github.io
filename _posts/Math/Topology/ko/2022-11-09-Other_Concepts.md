@@ -126,7 +126,7 @@ $$\partial A=\cl A\setminus\interior A$$
 
 따라서 $\partial A$는 닫힌집합이다. 
 
-가령 $\mathbb{R}^2$에서 열린 원판의 한 점을 빼고, 원판의 boundary인 원의 일부(실선)와 원판 밖의 한 점을 더한 집합을 $A$라 하면
+가령 $\mathbb{R}^2$에서 열린 원판의 한 점을 빼고, 원판의 boundary인 원의 일부와 원판 밖의 한 점을 더한 집합을 $A$라 하면
 
 {% diagram Math/Topology/Other_Concepts-1.svg width="12.93em" alt="집합 A의 interior와 boundary" %}
 

@@ -7,7 +7,7 @@
 \usepackage{diagram-style}
 \begin{document}
 
-%%FIG X×X의 diagonal과 U×V (Hausdorff_Spaces-1.svg)
+%%FIG X×X의 diagonal과 U×V (Hausdorff_Spaces-2.svg)
 % 정사각형이 X×X, 가로축·세로축이 X. (x,y) 는 diagonal 밖의 점, U×V 는 diagonal 과 만나지 않는 근방.
 % U 와 V 를 같은 X 위에 놓고 보면 서로소이다.
 \begin{tikzpicture}[scale=1.1]
@@ -24,5 +24,20 @@
 	\node[below] at (1,-0.05) {$X$};
 	\node[left] at (-0.05,2.2) {$X$};
 \end{tikzpicture}
+
+%%FIG separation axiom들 사이의 함의 (Hausdorff_Spaces-1.svg)
+% 정의 3 의 각 항목에서 얻은 함의. 가운데 열이 T_0 을 포함한 공리, 오른쪽 열이 그것에서 T_0 을 뺀 공리.
+% NR ⇒ R_0, PN ⇒ R_0 은 긴 화살표가 되어 그리지 않았다 (본문 13·17 항목에 있음).
+\begin{tikzcd}[column sep=1.6em, row sep=1.5em, arrows=Rightarrow]
+	& \text{perfectly }T_4 \ar[r] \ar[d] & \text{perfectly normal} \ar[d] \\
+	& \text{completely }T_4 \ar[r] \ar[d] & \text{completely normal} \ar[dr] \\
+	& T_4 \ar[r] \ar[d] & \text{normal regular} \ar[r] \ar[d] & \text{normal} \\
+	& \text{completely }T_3 \ar[r] \ar[d] \ar[dl] & \text{completely regular} \ar[d] \\
+	\text{completely }T_2 \ar[dr] & T_3 \ar[r] \ar[d] & \text{regular} \\
+	& T_{2\frac{1}{2}} \ar[d] \\
+	& T_2 \ar[r] \ar[d] & R_1 \ar[d] \\
+	& T_1 \ar[r] \ar[d] & R_0 \\
+	& T_0
+\end{tikzcd}
 
 \end{document}

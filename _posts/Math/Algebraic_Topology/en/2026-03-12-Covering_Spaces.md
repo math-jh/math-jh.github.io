@@ -109,7 +109,11 @@ $$\widetilde{\alpha}(s)=(p\vert_{V_j})^{-1}(\alpha(s))$$
 As for uniqueness, since $[s_i,s_{i+1}]$ is connected and inductively the component containing $\widetilde{\alpha}(s_i)$ is determined step by step, it is trivial. 
 :::
 
-The proof may appear somewhat technical, but the key idea is that any path starting at $x_0\in B$ will, at least for a short time, be contained in an open neighborhood evenly covered by $p$ of $x_0$, namely $U$, and by definition $p^{-1}(U)$ is a union of disjoint open subsets homeomorphic to $U$ in $E$; thus, knowing only which of these the starting point belongs to determines (by connectedness) which component the path stays in during this short time. The Lebesgue number lemma was used only to show that this process is finite. 
+The proof may appear somewhat technical, but the key idea is that any path starting at $x_0\in B$ will, at least for a short time, be contained in an open neighborhood evenly covered by $p$ of $x_0$, namely $U$, and by definition $p^{-1}(U)$ is a union of disjoint open subsets homeomorphic to $U$ in $E$; thus, knowing only which of these the starting point belongs to determines (by connectedness) which component the path stays in during this short time. The Lebesgue number lemma was used only to show that this process is finite.
+
+For example, for the covering map $p:\mathbb{R}\rightarrow S^1$ drawn above, the lifting of a loop $\alpha$ starting and ending at $x_0=(1,0)$ looks as follows. Whichever point of $p^{-1}(x_0)=\mathbb{Z}$ we choose as $y_0$, $\widetilde{\alpha}$ ends at $y_0+1$.
+
+{% interactive Math/Algebraic_Topology/Covering_Spaces-2 width="26em" alt="A loop α on S^1 and its lifting to the helix" %}
 
 Let us look again at the groupoid homomorphism ($\ast$). By [Lemma 6](#lem6){: data-lid="dmqxr" }, in a covering space $p:E \rightarrow B$, given any $x_0,x_1\in B$ and a path $\alpha$ having these as endpoints, a choice of $y_0\in p^{-1}(x_0)$ determines $y_1\in p^{-1}(x_1)$ and $\widetilde{\alpha}\in \Hom_{\Pi_1(E)}(y_0,y_1)$. Then the natural question would be whether, for a path that is path-homotopic to $\alpha$, $\alpha'$, the same choice of $y_0$ gives the same $y_1$ and homotopy type. If $p$ is a covering map, the answer to this is also affirmative. 
 
@@ -133,7 +137,7 @@ We call the functor $\Pi_1(B) \rightarrow \Set$ defined above the *monodromy fun
 
 For a fixed base space $B$, we define in the obvious way, for covering spaces of $B$, the category $\Cov(B)$. Explicitly, the objects of this category are covering maps $p:E\rightarrow B$, and a morphism between them is the following commutative diagram:
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-2.svg width="6.86em" alt="morphism_of_covering_spaces" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-3.svg width="6.86em" alt="morphism_of_covering_spaces" %}
 
 Through this, we see that assigning to each $p\in \Cov(B)$ the monodromy functor $M_p$ defines a functor
 
@@ -222,11 +226,11 @@ For nice spaces that we know, we can compute the fundamental group or homology f
 
 The simplest among these methods would be the case where a space $X$ is expressed as the union $X=U\cup V$ of two open sets. Then by [\[Topology\] §Presheaves, ⁋Lemma 1](/en/math/topology/presheaves#lem1){: data-lid="txq8n" }, we know that the following diagram 
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-3.svg width="7.65em" alt="union_as_colimit" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-4.svg width="7.65em" alt="union_as_colimit" %}
 
 is a colimit diagram. In this case, our goal will be to apply the fundamental groupoid functor $\Pi_1$ to this diagram to express $\Pi_1(X)$ using $\Pi_1(U)$, $\Pi_1(V)$, and $\Pi_1(U\cap V)$. Meanwhile, by [\[Topology\] §Presheaves, ⁋Lemma 1](/en/math/topology/presheaves#lem1){: data-lid="chsfk" }, we know that for any open covering $(U_i)$, the following diagram 
   
-{% diagram Math/Algebraic_Topology/Covering_Spaces-4.svg width="17.41em" alt="general_union_colimit" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-5.svg width="17.41em" alt="general_union_colimit" %}
 
 is a colimit diagram. Our claim is that if the fundamental groupoids of $(U_i)$ and of their finite intersections are all known, then from these we can compute the fundamental groupoid $\Pi_1(X)$.
 
@@ -242,7 +246,7 @@ Now, just as when we derived [Corollary 12](#cor12){: data-lid="owd7a" } above, 
 ::: Corollary 14 (Seifert–van Kampen theorem, classical version)
 Suppose a topological space $X$ is expressed as the union of two path-connected open subsets $U,V$, and assume that $U\cap V$ is nonempty and path-connected. Then the following diagram
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-5.svg width="19.00em" alt="van_Kampen" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-6.svg width="19.00em" alt="van_Kampen" %}
 
 is a pushout diagram, and the resulting map $\pi_1(U)\ast_{\pi_1(U\cap V)}\pi_1(V)\rightarrow \pi_1(X)$ is an isomorphism. 
 :::
