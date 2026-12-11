@@ -1,0 +1,40 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Hairy_ball (Vector_Fields-1.svg)
+% S^2 위에서 영점이 북극 N 하나뿐인 vector field: R^2 의 상수 vector field ∂/∂u 를 N 에서의 stereographic projection 으로
+% 옮긴 것. 점 (x, y, z) 에서 W = (1 - z - x^2, -xy, x(1 - z)), 크기는 1 - z (N 에서 0, 남극에서 최대).
+% 구 위의 점은 Fibonacci 점열 200 개, 보이는 반구의 것만 그 점을 가운데로 하는 화살표로 그린다. 화살표 길이는 크기의 제곱근에
+% 비례하게 과장했다 (N 근처의 작은 화살표도 보이게). 투영: 올려본 각 15° (N 이 테두리 가까이 위쪽). 보이는 쪽 = -y cos e + z sin e > 0, 화면 좌표 (x, y sin e + z cos e).
+\begin{tikzpicture}[scale=2.4]
+	\def\e{15}
+	\def\Np{200}
+	\filldraw[fill=accent1!10, draw=black] (0,0) circle (1);
+	\foreach \i in {0,...,199} {
+		\pgfmathsetmacro{\z}{1-(2*\i+1)/\Np}
+		\pgfmathsetmacro{\r}{sqrt(max(0,1-\z*\z))}
+		\pgfmathsetmacro{\ph}{360*frac(\i*0.381966)}
+		\pgfmathsetmacro{\x}{\r*cos(\ph)}
+		\pgfmathsetmacro{\y}{\r*sin(\ph)}
+		\pgfmathsetmacro{\vis}{-\y*cos(\e)+\z*sin(\e)}
+		\pgfmathsetmacro{\m}{1-\z}
+		\pgfmathparse{and(\vis>0.15, \m>0.06) ? 1 : 0}
+		\ifnum\pgfmathresult=1
+			\pgfmathsetmacro{\wx}{1-\z-\x*\x}
+			\pgfmathsetmacro{\wy}{-\x*\y*sin(\e)+\x*(1-\z)*cos(\e)}
+			\pgfmathsetmacro{\sx}{\x}
+			\pgfmathsetmacro{\sy}{\y*sin(\e)+\z*cos(\e)}
+			\pgfmathsetmacro{\k}{0.13/sqrt(\m)}
+			\draw[accent2, line width=0.8pt, -{Stealth[length=5pt, width=4pt]}] ({\sx-\k*\wx},{\sy-\k*\wy}) -- ({\sx+\k*\wx},{\sy+\k*\wy});
+		\fi
+	}
+	\fill[accent1] (0,{cos(\e)}) circle (0.9pt);
+\end{tikzpicture}
+
+\end{document}

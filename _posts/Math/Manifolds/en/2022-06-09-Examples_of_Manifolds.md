@@ -80,8 +80,7 @@ $$U_{n+1}^+=\{(x^1, x^2, \ldots, x^{n+1})\in S^n\mid x^{n+1}>0\}$$
 
 From the picture, it is almost obvious that $U_{n+1}^+$ and the open unit ball $D^n=\{x\in\mathbb{R}^n\mid\lvert x\rvert<1\}$ are homeomorphic.
 
-{% diagram Math/Manifolds/Examples_of_Manifolds-1.png width="300px" alt="sphere_chart" %}
-<cap markdown="1">[Lee], p.6. Fig. 1.3.</cap>
+{% diagram Math/Manifolds/Examples_of_Manifolds-1.svg width="15.54em" alt="sphere_chart" %}
 
 
 To write this down rigorously, for each point in $D^n$, $x=(x^1,\ldots, x^n)$, let us define a function $f:D^n\rightarrow\mathbb{R}$ by the following formula:

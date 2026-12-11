@@ -47,7 +47,7 @@ In particular, if $E=T^\ast M$, we define the following.
 Let $M$ be an $m$-dimensional connected manifold. Then $M$ is said to be *orientable* if $\bigwedge\nolimits^m(M)\setminus\{0\}$ has two components, and choosing one of the two components is called an *orientation* of $M$.
 :::
 
-{% diagram Math/Manifolds/Orientation-1.svg width="25.60em" alt="The line bundle restricted to a loop γ in M with the zero section removed: gluing the two ends the same way gives two components, while gluing them flipped gives a Möbius band with one component" %}
+{% diagram Math/Manifolds/Orientation-1.svg width="25.60em" alt="The line bundle restricted to a loop in M with the zero section removed: gluing the two ends the same way gives two components, while gluing them flipped gives a Möbius band with one component" %}
 
 ::: Proposition 2
 Let $M$ be an $m$-dimensional connected manifold. Then the following are all equivalent.

@@ -80,8 +80,7 @@ $$U_{n+1}^+=\{(x^1, x^2, \ldots, x^{n+1})\in S^n\mid x^{n+1}>0\}$$
 
 그림으로 보면 거의 자명하게 $U_{n+1}^+$와 열린 단위공 $D^n=\{x\in\mathbb{R}^n\mid\lvert x\rvert<1\}$이 homeomorphic하다는 것을 알 수 있다.
 
-{% diagram Math/Manifolds/Examples_of_Manifolds-1.png width="300px" alt="sphere_chart" %}
-<cap markdown="1">[Lee], p.6. Fig. 1.3.</cap>
+{% diagram Math/Manifolds/Examples_of_Manifolds-1.svg width="15.54em" alt="sphere_chart" %}
 
 
 이를 수식으로 엄밀하게 적기 위해, $D^n$의 한 점 $x=(x^1,\ldots, x^n)$마다 함수 $f:D^n\rightarrow\mathbb{R}$을 다음의 식

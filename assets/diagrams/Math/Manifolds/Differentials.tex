@@ -7,6 +7,62 @@
 \usepackage{diagram-style}
 \begin{document}
 
+%%FIG smooth_map (Differentials-1.svg)
+% 정의 1. 위는 M --F--> N, 아래는 φ(U) ⊆ R^m --ψ∘F∘φ^{-1}--> ψ(V) ⊆ R^n, 세로는 chart φ, ψ.
+% 정의의 조건 F(U) ⊆ V 가 보이도록 U 와 그 상 F(U), 그리고 φ(U), ψ(F(U)) 를 같은 색으로 칠한다.
+\begin{tikzpicture}
+	\def\blobU{plot[smooth cycle, tension=0.8] coordinates {(-0.8,0.1) (-0.35,0.7) (0.5,0.62) (0.8,-0.05) (0.3,-0.62) (-0.55,-0.5)}}
+	\def\blobV{plot[smooth cycle, tension=0.8] coordinates {(-1.3,0.15) (-0.6,1.05) (0.75,0.95) (1.4,0.05) (0.8,-0.95) (-0.6,-0.95)}}
+	% M, U, p
+	\draw plot[smooth cycle, tension=0.8] coordinates {(-1.8,0.2) (-1.2,1.25) (0.3,1.35) (1.7,0.75) (1.6,-0.8) (0.2,-1.25) (-1.4,-1.0)};
+	\filldraw[fill=accent1!20, draw=accent1] \blobU;
+	\fill (0.25,-0.15) circle (1.6pt) node[right, inner sep=2pt] {$p$};
+	\node[accent1] at (-0.25,0.2) {$U$};
+	\node at (-1.75,1.25) {$M$};
+	% N, V, F(U), F(p)
+	\begin{scope}[xshift=6.6cm]
+		\draw plot[smooth cycle, tension=0.8] coordinates {(-1.9,0.35) (-1.0,1.45) (0.9,1.45) (2.0,0.3) (1.4,-1.2) (-0.4,-1.45) (-1.8,-0.75)};
+		\draw \blobV;
+		\begin{scope}[xshift=-0.1cm, scale=0.95]
+			\filldraw[fill=accent1!20, draw=accent1] \blobU;
+			\fill (0.25,-0.2) circle (1.6pt);
+			\node[accent1] at (-0.2,0.2) {$F(U)$};
+		\end{scope}
+		\node at (1.0,0.35) {$V$};
+		\node at (2.05,1.2) {$N$};
+	\end{scope}
+	% R^m, φ(U)
+	\begin{scope}[yshift=-3.9cm]
+		\draw[->, black!50] (-1.6,-1.05) -- (1.7,-1.05);
+		\draw[->, black!50] (-1.35,-1.3) -- (-1.35,1.05);
+		\begin{scope}[rotate=-12, xscale=1.1]
+			\filldraw[fill=accent1!20, draw=accent1] \blobU;
+			\fill (0.25,-0.15) circle (1.6pt);
+		\end{scope}
+		\node[accent1] at (-0.25,0.18) {$\varphi(U)$};
+		\node[black!50, right] at (1.7,-1.05) {$\mathbb{R}^m$};
+	\end{scope}
+	% R^n, ψ(V), ψ(F(U))
+	\begin{scope}[xshift=6.6cm, yshift=-3.9cm]
+		\draw[->, black!50] (-1.6,-1.05) -- (1.7,-1.05);
+		\draw[->, black!50] (-1.35,-1.3) -- (-1.35,1.05);
+		\begin{scope}[rotate=10, scale=0.9]
+			\draw \blobV;
+			\begin{scope}[xshift=-0.1cm, scale=0.95]
+				\filldraw[fill=accent1!20, draw=accent1] \blobU;
+				\fill (0.25,-0.2) circle (1.6pt);
+			\end{scope}
+		\end{scope}
+		\node[above right, inner sep=1pt] at (0.95,0.75) {$\psi(V)$};
+		\node[black!50, right] at (1.7,-1.05) {$\mathbb{R}^n$};
+	\end{scope}
+	% maps
+	\draw[->] (2.0,0.6) to[bend left=15] node[above] {$F$} (4.6,0.6);
+	\draw[->] (0,-1.45) -- node[left] {$\varphi$} (0,-2.75);
+	\draw[->] (6.6,-1.6) -- node[right] {$\psi$} (6.6,-2.75);
+	\draw[->] (1.3,-3.9) to[bend right=12] node[below] {$\psi\circ F\circ\varphi^{-1}$} (5.1,-3.9);
+\end{tikzpicture}
+
 %%FIG differential (Differentials-2.svg)
 \begin{tikzcd}
 	{\mathcal{C}^\infty_{N,F(p)}} & {\mathcal{C}_{M,p}^\infty} \\

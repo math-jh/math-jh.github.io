@@ -49,7 +49,7 @@ $$\bigwedge\nolimits^n(L):\bigwedge\nolimits^n(V)\rightarrow\bigwedge\nolimits^n
 $M$이 $m$차원의 connected manifold라 하자. 이 때, $M$이 *orientable*이라는 것은 $\bigwedge\nolimits^m(M)\setminus\{0\}$이 두 개의 component를 갖는 것이고, 이 때 두 component중 하나를 택하는 것을 $M$의 *orientation*이라 부른다. 
 :::
 
-{% diagram Math/Manifolds/Orientation-1.svg width="25.60em" alt="M 안의 loop γ 위로 제한한 line bundle에서 영단면을 뺀 것: 양끝을 같은 방향으로 붙이면 component가 둘이고, 뒤집어 붙이면 Möbius 띠가 되어 component가 하나이다" %}
+{% diagram Math/Manifolds/Orientation-1.svg width="25.60em" alt="M 안의 loop 위로 제한한 line bundle에서 영단면을 뺀 것: 양끝을 같은 방향으로 붙이면 component가 둘이고, 뒤집어 붙이면 Möbius 띠가 되어 component가 하나이다" %}
 
 ::: 명제 2
 $M$이 $m$차원의 connected manifold라 하자. 다음이 모두 동치이다.

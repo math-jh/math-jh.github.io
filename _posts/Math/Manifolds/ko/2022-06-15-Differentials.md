@@ -20,8 +20,7 @@ weight: 5
 ::: 정의 1
 두 manifold $M,N$이 주어졌다 하자. 함수 $F:M\rightarrow N$이 점 $p\in M$에서 $C^\infty$라는 것은, $p$를 포함하는 적당한 coordinate system $(U,\varphi)$와, $F(U)\subseteq V$인 적당한 coordinate system $(V,\psi)$가 존재하여 $\psi\circ F\circ\varphi^{-1}$이 $C^\infty$인 것이다. 
 
-{% diagram Math/Manifolds/Differentials-1.png width="500px" alt="smooth_map" %}
-<cap>[Lee], p.34. Fig. 2.2</cap>
+{% diagram Math/Manifolds/Differentials-1.svg width="33.76em" alt="smooth_map" %}
 
 만일 $F$가 모든 점에서 $C^\infty$라면 이를 간단히 $C^\infty$ 함수라 한다.
 :::
