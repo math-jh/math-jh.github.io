@@ -87,11 +87,7 @@ $A\subseteq\mathbb{R}^n$이 compact subspace라 하고, $A$의 임의의 open co
 
 $$U_F=\left\{x\in\mathbb{R}^n\;\middle\vert\; \operatorname{dist}(x,F)<2r_d,\quad \operatorname{dist}(x,\sk_{d-1})>r_{d-1}\right\}$$
 
-으로 정의하자. $d=0$일 때는 둘째 조건을 생략한다. 거리함수들이 연속이므로 $U_F$들은 열린집합이다. $n=2$일 때 이들을 그리면
-
-{% diagram Math/Topology/Dimension-2.svg width="27.46em" alt="n=2일 때의 열린집합 U_F" %}
-
-과 같다.
+으로 정의하자. $d=0$일 때는 둘째 조건을 생략한다. 거리함수들이 연속이므로 $U_F$들은 열린집합이다.
 
 이들이 $\mathbb{R}^n$을 덮는 것을 보이자. 임의의 $x$에 대하여 $\operatorname{dist}(x,\sk_d)\leq r_d$를 만족하는 가장 작은 $d$를 택하자. $\operatorname{dist}(x,\sk_n)=0\leq r_n$이므로 이러한 $d$가 존재한다. 그럼 $d$의 최소성에 의하여 $d>0$인 경우 $\operatorname{dist}(x,\sk_{d-1})>r_{d-1}$이고, $\operatorname{dist}(x,\sk_d)\leq r_d<2r_d$이므로 $\operatorname{dist}(x,F)<2r_d$이도록 하는 $F\in\mathcal{F}_d$가 존재한다. 즉 $x\in U_F$이다.
 

@@ -110,6 +110,12 @@ $$\widetilde{\alpha}(s)=(p\vert_{V_j})^{-1}(\alpha(s))$$
 
 증명은 다소 기술적으로 보일 수 있지만, 핵심 아이디어는 $x_0\in B$에서 시작하는 임의의 path는 적어도 짧은 시간 동안에는 $p$에 의해 evenly cover되는 $x_0$의 열린근방 $U$에 들어있을 것이고, 정의에 의해 $p^{-1}(U)$는 $U$와 homeomorphic한 $E$의 disjoint open subset들의 합집합이며 따라서 시작점이 이들 중 어디에 속해있는지만 알면 (연결성에 의해) 이 짧은 시간동안 path가 머무는 component가 어떤 것인지가 정해진다는 것이다. Lebesgue number lemma는 이 과정이 유한하다는 것을 보일 때만 쓰였다. 
 
+가령 앞서 그린 covering map $p:\mathbb{R}\rightarrow S^1$에서 $x_0=(1,0)$을 시작점이자 끝점으로 하는 loop $\alpha$의 lifting을 그리면
+
+{% interactive Math/Algebraic_Topology/Covering_Spaces-2 width="26em" alt="S^1 위의 loop α와 나선 위의 lifting" %}
+
+과 같다. $p^{-1}(x_0)=\mathbb{Z}$의 어느 점을 $y_0$로 고르든 $\widetilde{\alpha}$는 $y_0+1$에서 끝난다.
+
 다시 ($\ast$)의 groupoid homomorphism을 보자. [보조정리 6](#lem6){: data-lid="dmqxr" }에 의하여, covering space $p:E \rightarrow B$에서 임의의 $x_0,x_1\in B$와 이들을 끝점으로 하는 path $\alpha$가 주어졌다 하면, $y_0\in p^{-1}(x_0)$의 선택은 $y_1\in p^{-1}(x_1)$과 $\widetilde{\alpha}\in \Hom_{\Pi_1(E)}(y_0,y_1)$을 결정한다. 그렇다면 자연스러운 질문은 만일 $\alpha$와 path-homotopic한 $\alpha'$에 대하여, 동일한 $y_0$의 선택이 동일한 $y_1$과 homotopy type을 주는지의 여부일 것이다. 만일 $p$가 covering map이라면 이에 대한 답도 긍정적이다. 
 
 ::: 보조정리 7
@@ -132,7 +138,7 @@ Transport map은 bijective이다. 이는 우선, 임의의 $y_1\in p^{-1}(x_1)$�
 
 고정된 base space $B$에 대하여, 우리는 자명한 방식으로 $B$의 covering space들의 category $\Cov(B)$를 정의한다. 명시적으로 이 category의 object들은 covering map들 $p:E\rightarrow B$이고, 이들 사이의 morphism은 다음의 commutative diagram 
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-2.svg width="6.86em" alt="morphism_of_covering_spaces" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-3.svg width="6.86em" alt="morphism_of_covering_spaces" %}
 
 이다. 이를 통해, 각각의 $p\in \Cov(B)$마다 monodromy functor $M_p$를 대응시키는 것이 functor
 
@@ -221,11 +227,11 @@ $$\Aut(E_H/B)\cong N_{\pi_1(B,x)}(H)/H$$
 
 이러한 방법 중 가장 단순한 것은 공간 $X$가 두 열린집합들의 합집합 $X=U\cup V$로 나타나는 경우일 것이다. 그럼 [\[위상수학\] §준층, ⁋보조정리 1](/ko/math/topology/presheaves#lem1){: data-lid="txq8n" }에 의하여 우리는 다음의 diagram 
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-3.svg width="7.65em" alt="union_as_colimit" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-4.svg width="7.65em" alt="union_as_colimit" %}
 
 이 colimit diagram인 것을 안다. 이 경우 우리는 이 diagram에 fundamental groupoid functor $\Pi_1$을 취해 $\Pi_1(X)$를 $\Pi_1(U)$, $\Pi_1(V)$, 그리고 $\Pi_1(U\cap V)$를 이용하여 나타내는 것을 목표로 할 것이다. 한편 [\[위상수학\] §준층, ⁋보조정리 1](/ko/math/topology/presheaves#lem1){: data-lid="chsfk" }에 의하여, 임의의 open covering $(U_i)$에 대하여 다음의 diagram 
   
-{% diagram Math/Algebraic_Topology/Covering_Spaces-4.svg width="17.41em" alt="general_union_colimit" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-5.svg width="17.41em" alt="general_union_colimit" %}
 
 이 colimit diagram임을 안다. 우리의 주장은 만일 $(U_i)$와 이들의 finite intersection들의 fundamental groupoid가 모두 알려져 있다면 이들로부터 $\Pi_1(X)$의 fundamental groupoid를 계산할 수 있다는 것이다. 
 
@@ -241,7 +247,7 @@ $$\Aut(E_H/B)\cong N_{\pi_1(B,x)}(H)/H$$
 ::: 따름정리 14 (Seifert-van Kampen theorem, classical version)
 위상공간 $X$가 두 path-connected open subset $U,V$의 합집합으로 나타난다고 하고, $U\cap V$가 비어 있지 않고 path-connected라 하자. 그럼 다음의 diagram
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-5.svg width="19.00em" alt="van_Kampen" %}
+{% diagram Math/Algebraic_Topology/Covering_Spaces-6.svg width="19.00em" alt="van_Kampen" %}
 
 이 pushout diagram이며 이로부터 나오는 $\pi_1(U)\ast_{\pi_1(U\cap V)}\pi_1(V)\rightarrow \pi_1(X)$는 isomorphism이다. 
 :::

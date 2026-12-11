@@ -89,9 +89,7 @@ Now, we construct an open covering of the whole $\mathbb{R}^n$ with order at mos
 
 $$U_F=\left\{x\in\mathbb{R}^n\middle\vert \operatorname{dist}(x,F)<2r_d,\quad \operatorname{dist}(x,\sk_{d-1})>r_{d-1}\right\}$$
 
-When $d=0$, the second condition is omitted. Since the distance functions are continuous, the sets $U_F$ are open. When $n=2$, these sets look as follows.
-
-{% diagram Math/Topology/Dimension-2.svg width="27.46em" alt="The open sets U_F for n=2" %}
+When $d=0$, the second condition is omitted. Since the distance functions are continuous, the sets $U_F$ are open.
 
 Let us show that these cover $\mathbb{R}^n$. For any $x$, among indices satisfying $\operatorname{dist}(x,\sk_d)\leq r_d$, choose the smallest $d$. Since $\operatorname{dist}(x,\sk_n)=0\leq r_n$, such a $d$ exists. Then by the minimality of $d$, when $d>0$ we have $\operatorname{dist}(x,\sk_{d-1})>r_{d-1}$, and since $\operatorname{dist}(x,\sk_d)\leq r_d<2r_d$, we have $\operatorname{dist}(x,F)<2r_d$ for some $F\in\mathcal{F}_d$. That is, $x\in U_F$.
 

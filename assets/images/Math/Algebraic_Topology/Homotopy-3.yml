@@ -1,0 +1,32 @@
+# 정의 9 뒤의 F(x, t) = t x/|x| + (1-t) x. 슬라이더 t 에서 X = D^2 ∖ {(0,0)} 의 상 F(X × {t}) 은
+# t < |y| ≤ 1 인 고리 (옅은 칠, 안쪽 경계는 점선). 점선 반직선 하나는 각 점이 원점에서 멀어지며 S^1 까지 가는 궤적.
+# S^1 은 움직이지 않는다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-1.25, 1.25]
+  y: [-1.25, 1.25]
+  aspect: 1
+  axes: none
+params:
+  t: { slider: [0, 1], step: 0.01, value: 0.35 }
+draw:
+  - polygon: ['if(k <= 120, cos(pi * k / 60), t * cos(pi * (241 - k) / 60))', 'if(k <= 120, sin(pi * k / 60), t * sin(pi * (241 - k) / 60))']
+    over: [k, 0, 241]
+    stroke: none
+    style: accent2
+    label: 'F(X\times\{t\})'
+  - segment: [[0, 0], ['cos(pi / 4)', 'sin(pi / 4)']]
+    style: muted
+    stroke: dotted
+  - circle: [0, 0]
+    r: t
+    style: accent2
+    stroke: dashed
+    if: 't > 0'
+  - circle: [0, 0]
+    r: 1
+    style: accent
+    label: 'S^1'
+  - point: [0, 0]
+    style: hole

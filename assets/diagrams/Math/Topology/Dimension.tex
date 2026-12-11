@@ -14,35 +14,4 @@
 	\fill (1,0) circle (1.4pt);
 \end{tikzpicture}
 
-%%FIG n=2일 때의 열린집합 U_F (Dimension-2.svg)
-% 명제 5 의 r_0 = 1/8, r_1 = 1/64 를 그대로 쓴 축척. 단위 정사각형 두 칸.
-% 꼭짓점 F: 반지름 2r_0 의 원판 (accent1). 변 F: F 로부터 거리 2r_1 미만이고 꼭짓점들로부터 거리 r_0 초과인 띠 (accent2),
-% 띠의 양 끝은 반지름 r_0 원에 파인 호. 면 F: 1-skeleton 으로부터 거리 r_1 초과인 정사각형 (채움).
-\begin{tikzpicture}[x=3.5cm, y=3.5cm]
-	\pgfmathsetmacro{\w}{1/32}
-	\pgfmathsetmacro{\rz}{1/8}
-	\pgfmathsetmacro{\a}{sqrt(\rz*\rz-\w*\w)}
-	\pgfmathsetmacro{\th}{asin(\w/\rz)}
-	\foreach \p in {0,1} {
-		\fill[accent2!18] (\p+1/64,1/64) rectangle (\p+1-1/64,1-1/64);
-	}
-	\draw[black!50, line width=0.3pt] (0,0) -- (2,0) (0,1) -- (2,1) (0,0) -- (0,1) (1,0) -- (1,1) (2,0) -- (2,1);
-	\foreach \sx/\sy in {0/0, 1/0, 0/1, 1/1} {
-		\begin{scope}[shift={(\sx,\sy)}]
-			\draw[accent2, line width=0.5pt] (\a,\w) -- (1-\a,\w) arc[start angle=180-\th, end angle=180+\th, radius=\rz] -- (\a,-\w) arc[start angle=-\th, end angle=\th, radius=\rz] -- cycle;
-		\end{scope}
-	}
-	\foreach \sx in {0, 1, 2} {
-		\begin{scope}[shift={(\sx,0)}, rotate=90]
-			\draw[accent2, line width=0.5pt] (\a,\w) -- (1-\a,\w) arc[start angle=180-\th, end angle=180+\th, radius=\rz] -- (\a,-\w) arc[start angle=-\th, end angle=\th, radius=\rz] -- cycle;
-		\end{scope}
-	}
-	\foreach \x in {0,1,2} {
-		\foreach \y in {0,1} {
-			\draw[accent1, line width=0.6pt] (\x,\y) circle (1/4);
-			\fill (\x,\y) circle (1.2pt);
-		}
-	}
-\end{tikzpicture}
-
 \end{document}
