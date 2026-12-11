@@ -1,0 +1,123 @@
+/* ==========================================================================
+   과목홈 맨 아래 「준비 중인 글」 (_includes/subject-drafts.html) — 접힌 제목 목록과,
+   제목을 누르면 뜨는 「아직 발행하지 않은 글」 창.
+   ========================================================================== */
+
+.subject-drafts {
+  margin: 2.6rem 0 0.5rem;
+  font-family: $sans-serif;
+}
+
+// 묶음 소제목(.subject-cards__group)과 같은 꼴: 글자 + 편수 + 옆으로 가는 선. 다만 한 단계 흐리게.
+.subject-drafts__summary {
+  @extend %group-heading;
+  font-size: 0.9rem;
+  color: $muted-text-color;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+
+  &::before {
+    content: "▸";
+    font-size: 0.75em;
+    transition: transform 0.15s ease;
+  }
+
+  .subject-drafts[open] > &::before { transform: rotate(90deg); }
+
+  &:hover,
+  &:focus-visible { color: $text-color; }
+}
+
+.subject-drafts__list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 16rem;
+  column-gap: 2rem;
+
+  li {
+    margin: 0;
+    break-inside: avoid;
+  }
+}
+
+.subject-drafts__item {
+  display: block;
+  width: 100%;
+  padding: 0.22rem 0;
+  border: 0;
+  background: none;
+  color: $muted-text-color;
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible { color: $text-color; }
+}
+
+// 댓글 삭제 확인창(.comment-confirm)과 같은 꼴
+.subject-drafts__dialog {
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  background: $background-color;
+  color: $text-color;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  &[open] {
+    animation: pf-pop-in 0.18s ease-out both; // keyframe from _search-overlay
+  }
+}
+
+.subject-drafts__dialog-inner {
+  padding: 1.1rem 1.2rem;
+  font-family: $sans-serif;
+}
+
+.subject-drafts__dialog-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.subject-drafts__dialog-message {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: $muted-text-color;
+}
+
+.subject-drafts__dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.subject-drafts__dialog-close {
+  padding: 0.4em 1em;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  background: transparent;
+  color: $muted-text-color;
+  font-family: $sans-serif;
+  font-size: 0.78em;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $muted-text-color;
+    color: $text-color;
+  }
+}

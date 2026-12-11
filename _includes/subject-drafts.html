@@ -1,0 +1,53 @@
+{% comment %}
+  과목홈 맨 아래 「준비 중인 글」 — 아직 발행하지 않은(published: false) 글의 제목만,
+  접힌 채로 보여 준다. 데이터는 _plugins/draft_listing.rb 가 site.data.draft_posts 에 심는다.
+  archive_custom.html 이 과목홈(page.category 가 있는 페이지)에서만 부른다.
+
+  제목은 링크가 아니라 버튼이다. 누르면 그 주소로 가서 404 를 보는 대신, 이 페이지 위에
+  「아직 발행하지 않은 글」이라는 작은 창(dialog)이 뜬다.
+
+  목록에서 빼고 싶은 초안은 frontmatter 에 `draft_list: false`.
+  문구: _data/ui-text.yml 의 <lang>.drafts_heading / draft_dialog_message / draft_dialog_close
+{% endcomment %}
+{%- assign _dl_lang = "ko" -%}
+{%- if page.url contains "/en/" -%}{%- assign _dl_lang = "en" -%}{%- endif -%}
+{%- assign _dl_drafts = site.data.draft_posts[page.category][_dl_lang] -%}
+{%- if _dl_drafts and _dl_drafts.size > 0 -%}
+{%- assign _dl_ui = site.data.ui-text[_dl_lang] -%}
+<details class="subject-drafts">
+  <summary class="subject-drafts__summary"><span>{{ _dl_ui.drafts_heading }}</span><small>{{ _dl_drafts.size }}</small></summary>
+  <ul class="subject-drafts__list">
+    {%- for d in _dl_drafts %}
+    <li><button type="button" class="subject-drafts__item js-draft-item">{{ d.title | markdownify | strip_html | strip }}</button></li>
+    {%- endfor %}
+  </ul>
+</details>
+
+<dialog class="subject-drafts__dialog js-draft-dialog" aria-labelledby="draft-dialog-title">
+  <form method="dialog" class="subject-drafts__dialog-inner">
+    <p class="subject-drafts__dialog-title js-draft-dialog-title" id="draft-dialog-title"></p>
+    <p class="subject-drafts__dialog-message">{{ _dl_ui.draft_dialog_message }}</p>
+    <div class="subject-drafts__dialog-actions">
+      <button type="submit" value="close" class="subject-drafts__dialog-close">{{ _dl_ui.draft_dialog_close }}</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var dialog = document.querySelector(".js-draft-dialog");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  var title = dialog.querySelector(".js-draft-dialog-title");
+  document.querySelectorAll(".js-draft-item").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      title.innerHTML = btn.innerHTML; // 수식(KaTeX)이 그려진 채로 옮긴다
+      dialog.showModal();
+    });
+  });
+  // 바깥(backdrop)을 눌러도 닫는다
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+})();
+</script>
+{%- endif -%}

@@ -51,5 +51,9 @@ classes: wide
       {%- endif -%}
       {% include subject-cards.html posts=posts minimal=page.cards_minimal splitweight=page.cards_splitweight %}
     {%- endif -%}
+    {%- comment -%} 아직 발행하지 않은 글 제목 (접힌 목록). _plugins/draft_listing.rb {%- endcomment -%}
+    {%- if page.category -%}
+      {% include subject-drafts.html %}
+    {%- endif -%}
   </div>
 </div>
