@@ -1,0 +1,89 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\usetikzlibrary{decorations.pathmorphing}
+\begin{document}
+
+%%FIG sketch (Projective_Varieties-1.svg)
+% 예시 11. 원뿔 x0^2 + x1^2 = x2^2 이 정하는 conic X ⊆ P^2 (K = R).
+% 모든 칸은 같은 직교 투영: 방위각 a = 25°, 올려본 각 e = 18°. 세계 좌표 (X, Y, Z) → 화면
+%   X ↦ (cos a, -sin a sin e), Y ↦ (sin a, cos a sin e), Z ↦ (0, cos e),  보는 쪽 = X sin a cos e - Y cos a cos e + Z sin e > 0.
+% 앞(실선)·뒤(점선) 구간은 이 식으로 미리 계산한 값:
+%   적도 (cos t, sin t, 0): 앞 t ∈ [-155, 25].  위도 원 (r cos t, r sin t, r), r = 1/√2: 앞 t ∈ [-173.96, 43.97].
+%   아래 칸의 반원 (±r, r cos t, r sin t), t ∈ [0, 180]: + 쪽 앞 t ∈ [44.24, 180], - 쪽 앞 t ∈ [96.31, 180].
+%   오른쪽 칸의 반자오선 (cos t, 0, sin t), t ∈ [0, 180]: 앞 t ∈ [0, 127.56].
+% 왼쪽 위: (X, Y, Z) = (x0, x1, x2). 평면 x2 = 0 과 그것이 구에 남기는 적도, 원뿔이 상반구에 남기는 원 X.
+% 왼쪽 아래: (X, Y, Z) = (x2, x0, x1). 평면 x1 = 0 위의 상반구에서 X 는 두 반원이고, 적도에서 antipodal 끝점끼리
+%   (같은 모양의 점) 붙어 원이 된다.
+% 오른쪽: P^2 = 상반구 x2 ≥ 0 (적도의 antipodal 점을 붙임). X 는 적도와 만나지 않는 원이고, 직선 x1 = 0
+%   (반자오선, 양 끝이 붙음) 과 두 점에서 만난다.
+\def\ca{0.9063}\def\sa{0.4226}\def\ce{0.9511}\def\se{0.3090}
+\tikzset{view/.style={x={(\ca cm,-\sa*\se cm)}, y={(\sa cm,\ca*\se cm)}, z={(0cm,\ce cm)}}}
+\begin{tikzpicture}
+	% 왼쪽 위
+	\begin{scope}[shift={(0,1.85)}, scale=1.15]
+		\begin{scope}[view]
+			\draw[accent2] (-1.5,-1.5,0) -- (1.5,-1.5,0) -- (1.5,1.5,0) -- (-1.5,1.5,0) -- cycle;
+			\draw[accent1!30] (0,0,0) -- ({0.7071*cos(25)},{0.7071*sin(25)},0.7071);
+			\draw[accent1!30] (0,0,0) -- ({0.7071*cos(205)},{0.7071*sin(205)},0.7071);
+			\draw[accent2, line width=1pt] plot[domain=-155:25, samples=60] ({cos(\x)},{sin(\x)},0);
+			\draw[accent2, dashed] plot[domain=25:205, samples=60] ({cos(\x)},{sin(\x)},0);
+			\draw[accent1, line width=1pt] plot[domain=-173.96:43.97, samples=60] ({0.7071*cos(\x)},{0.7071*sin(\x)},0.7071);
+			\draw[accent1, dashed] plot[domain=43.97:186.04, samples=40] ({0.7071*cos(\x)},{0.7071*sin(\x)},0.7071);
+		\end{scope}
+		\draw[black!50] (0,0) circle (1);
+		\node[accent1, right, inner sep=2pt] at (0.72,0.68) {$X$};
+		\node[accent2, left, inner sep=2pt] at (-2.0,-0.22) {$\x_2=0$};
+	\end{scope}
+	% 왼쪽 아래
+	\begin{scope}[shift={(0,-1.85)}, scale=1.15]
+		\begin{scope}[view]
+			\draw (-1.5,-1.5,0) -- (1.5,-1.5,0) -- (1.5,1.5,0) -- (-1.5,1.5,0) -- cycle;
+			\draw[accent1!30] (0,0,0) -- (0.7071,0,0.7071);
+			\draw[accent1!30] (0,0,0) -- (-0.7071,0,0.7071);
+			\draw[line width=1pt] plot[domain=-155:25, samples=60] ({cos(\x)},{sin(\x)},0);
+			\draw[dashed] plot[domain=25:205, samples=60] ({cos(\x)},{sin(\x)},0);
+			\draw[accent1, dashed] plot[domain=0:44.24, samples=20] (0.7071,{0.7071*cos(\x)},{0.7071*sin(\x)});
+			\draw[accent1, line width=1pt] plot[domain=44.24:180, samples=50] (0.7071,{0.7071*cos(\x)},{0.7071*sin(\x)});
+			\draw[accent1, dashed] plot[domain=0:96.31, samples=30] (-0.7071,{0.7071*cos(\x)},{0.7071*sin(\x)});
+			\draw[accent1, line width=1pt] plot[domain=96.31:180, samples=30] (-0.7071,{0.7071*cos(\x)},{0.7071*sin(\x)});
+			\fill[accent1] (0.7071,0.7071,0) circle (1.5pt);
+			\fill[accent1] (-0.7071,-0.7071,0) circle (1.5pt);
+			\filldraw[fill=white, draw=accent1, line width=0.7pt] (0.7071,-0.7071,0) circle (1.4pt);
+			\filldraw[fill=white, draw=accent1, line width=0.7pt] (-0.7071,0.7071,0) circle (1.4pt);
+		\end{scope}
+		\draw[black!50] (0,0) circle (1);
+		\node[accent1, above right, inner sep=1pt] at (0.68,0.62) {$X$};
+		\node[left, inner sep=2pt] at (-2.0,-0.22) {$\x_1=0$};
+	\end{scope}
+	% 화살표
+	\draw[->, decorate, decoration={snake, amplitude=1.3pt, segment length=7pt, post length=5pt}] (2.6,1.25) -- (3.9,0.55);
+	\draw[->, decorate, decoration={snake, amplitude=1.3pt, segment length=7pt, post length=5pt}] (2.6,-1.25) -- (3.9,-0.55);
+	% 오른쪽: P^2
+	\begin{scope}[shift={(6.3,-0.75)}, scale=2.0]
+		\fill[accent2!18] (-1,0) arc[start angle=180, end angle=0, radius=1] -- plot[domain=25:-155, samples=60] ({\ca*cos(\x)+\sa*sin(\x)},{(-\sa*cos(\x)+\ca*sin(\x))*\se}) -- cycle;
+		\begin{scope}[view]
+			\draw[accent2, line width=1pt] plot[domain=-155:25, samples=80] ({cos(\x)},{sin(\x)},0);
+			\draw[accent2, dashed] plot[domain=25:205, samples=80] ({cos(\x)},{sin(\x)},0);
+			\draw[accent1, line width=1pt] plot[domain=-173.96:43.97, samples=80] ({0.7071*cos(\x)},{0.7071*sin(\x)},0.7071);
+			\draw[accent1, dashed] plot[domain=43.97:186.04, samples=60] ({0.7071*cos(\x)},{0.7071*sin(\x)},0.7071);
+			\draw[line width=1pt] plot[domain=0:127.56, samples=60] ({cos(\x)},0,{sin(\x)});
+			\draw[dashed] plot[domain=127.56:180, samples=30] ({cos(\x)},0,{sin(\x)});
+			\fill (0.7071,0,0.7071) circle (1pt);
+			\fill (-0.7071,0,0.7071) circle (1pt);
+			\filldraw[fill=white, draw=black, line width=0.7pt] (1,0,0) circle (0.9pt);
+			\filldraw[fill=white, draw=black, line width=0.7pt] (-1,0,0) circle (0.9pt);
+		\end{scope}
+		\draw (-1,0) arc[start angle=180, end angle=0, radius=1];
+		\node[accent1, right, inner sep=2pt] at (0.72,0.68) {$X$};
+		\node[accent2, right, inner sep=2pt] at (1.0,-0.05) {$\x_2=0$};
+		\node[above, inner sep=2pt] at (0,0.96) {$\x_1=0$};
+		\node[left, inner sep=3pt] at (-0.98,-0.2) {$\mathbb{P}^2$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}
