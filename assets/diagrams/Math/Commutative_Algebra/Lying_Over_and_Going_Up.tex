@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG going up (Lying_Over_and_Going_Up-1.svg)
+% 명제 1 의 둘째 결과를 b = q_1 에 적용한 것. 열은 A 의 prime 과 B 의 prime, 위로 갈수록 큰 prime.
+% 가로선은 q_i ∩ A = p_i. 주어진 것은 검정, 존재가 보장되는 prime 과 그 관계는 accent1 점선.
+\begin{tikzcd}[column sep=2.4em, row sep=2.4em]
+	|[black!50]| A & |[black!50]| B \\[-1.2em]
+	\mathfrak{p}_2 & |[color=accent1]| \mathfrak{q}_2 \ar[l, dash, dashed, accent1] \\
+	\mathfrak{p}_1 \ar[u, phantom, sloped, "\subseteq"] & \mathfrak{q}_1 \ar[l, dash] \ar[u, phantom, sloped, "\subseteq"{color=accent1}]
+\end{tikzcd}
+
+%%FIG going down (Lying_Over_and_Going_Up-2.svg)
+% 정리 6. 표기는 그림 1 과 같다.
+\begin{tikzcd}[column sep=2.4em, row sep=2.4em]
+	|[black!50]| A & |[black!50]| B \\[-1.2em]
+	\mathfrak{p}_2 & \mathfrak{q}_2 \ar[l, dash] \\
+	\mathfrak{p}_1 \ar[u, phantom, sloped, "\subseteq"] & |[color=accent1]| \mathfrak{q}_1 \ar[l, dash, dashed, accent1] \ar[u, phantom, sloped, "\subseteq"{color=accent1}]
+\end{tikzcd}
+
+\end{document}
