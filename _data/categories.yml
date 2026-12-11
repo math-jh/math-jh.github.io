@@ -109,6 +109,7 @@ subjects:
     hue: 264
     sat: "24%"
     l: 56
+    splash: [Monoidal_Categories-3, Limits-2, Monoid_Objects-1, Adjoints-2, Monoid_Objects-4]
     excerpt_ko: >-
       범주론은 대상과 사상, 그리고 그 사이의 보편성질을 통해 수학적 구조를 추상적으로 다루는 분야이다. 함자와 자연변환, 극한과 수반을 통해 서로 다른 분야를
       하나의 언어로 통합한다.
@@ -136,6 +137,7 @@ subjects:
     hue: 213
     sat: "24%"
     l: 42
+    splash: [Series_of_Groups-1, Symmetric_Groups-1, Extensions-1]
     excerpt_ko: >-
       군론은 대칭을 대수적으로 포착하는 군과 그 작용을 공부하는 분야이다. 부분군과 정규부분군, 군의 작용과 실로우 정리를 거쳐 유한군의 분류 문제를 살펴본다.
     excerpt_en: >-
@@ -160,6 +162,7 @@ subjects:
     hue: 219
     sat: "24%"
     l: 50
+    splash: [Symmetric_Tensors-1, Exact_Sequences-2, Tensor_Algebras-1]
     excerpt_ko: >-
       다중선형대수학은 여러 벡터에 대해 선형인 사상, 즉 텐서를 공부하는 분야로, 이를 위해 우리는 일반적인 환 위에서의 선형대수 이론을 전개하고, 텐서곱과
       외대수·대칭대수를 통해 미분기하와 표현론의 도구를 마련한다.
@@ -173,6 +176,7 @@ subjects:
     hue: 222
     sat: "24%"
     l: 54
+    splash: [Fundamental_Theorem_of_Galois_Theory-1, Algebraic_Extensions-2, Algebraic_Extensions-1]
     excerpt_ko: >-
       체론은 사칙연산이 자유로운 체와 그 확장을 공부하는 분야이다. 갈루아 이론을 통해 다항식의 가해성과 작도 문제를 대칭의 언어로 풀어낸다.
     excerpt_en: >-
@@ -185,6 +189,7 @@ subjects:
     hue: 225
     sat: "24%"
     l: 44
+    splash: [Spectral_Sequences-1, Derived_Categories-3, Diagram_Chasing-9, Homology-9, Resolutions-10, Diagram_Chasing-10]
     excerpt_ko: >-
       호몰로지 대수학은 사슬복합체와 그 호몰로지를 통해 대수적 구조의 성질을 측정하는 분야이다. 완전열과 유도함자, Ext와 Tor를 통해 위상·기하·대수를
       잇는다.
@@ -250,6 +255,7 @@ subjects:
     hue: 8
     sat: "28%"
     l: 46
+    splash: [Subspaces-1, Presheaves-2, Locally_Compact_Spaces-1]
     excerpt_ko: >-
       위상수학은 연속성과 근방의 개념만으로 공간의 성질을 공부하는 분야이다. 연결성·컴팩트성·분리공리를 통해 해석학과 기하학의 토대를 마련한다.
     excerpt_en: >-
@@ -370,6 +376,7 @@ subjects:
     hue: 36
     sat: "28%"
     l: 52
+    splash: [Fibered_Categories_and_Stacks-4, Algebraic_Stacks-2, Fibered_Categories_and_Stacks-1]
     excerpt_ko: >-
       스택은 moduli 문제가 자기동형사상 때문에 스킴으로 표현되지 않는 상황을 다루기 위한 대상이다. Grothendieck 위상과 올범주에서 출발해 대수적
       스택을 세우고, moduli 공간을 그 위에서 서술한다.
@@ -389,6 +396,7 @@ subjects:
     hue: 44
     sat: "28%"
     l: 50
+    splash: [Classical_Mechanics-3, Classical_Mechanics-4, Classical_Mechanics-2, Classical_Mechanics-1]
     excerpt_ko: >-
       사교기하학은 사교형식이 주어진 다양체 위에서 고전역학의 위상공간을 기하적으로 공부하는 분야이다. 이는 거울대칭의 한쪽 면을 이루는 토대이다.
     excerpt_en: >-
@@ -401,6 +409,7 @@ subjects:
     hue: 48
     sat: "28%"
     l: 44
+    splash: [Deformations_of_Nodal_Curves-2, Refined_Gysin_Morphism-1, Deformations_of_Nodal_Curves-1, Perfect_Obstruction_Theory-2]
     excerpt_ko: >-
       그로모프-위튼 이론은 대상 공간 안의 안정사상 moduli 위에서 virtual fundamental class를 잡아 곡선의 개수를 세는 분야이다.
       Perfect obstruction theory와 log 기하를 통해 열거기하의 불변량을 엄밀하게 정의한다.
