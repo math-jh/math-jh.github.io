@@ -81,4 +81,13 @@
   }
   .pagefind-ui__message,
   .pagefind-ui__result-tags { color: $muted-text-color; }
+
+  // 과목 필터는 펼친 채로 둔다 (openFilters, pagefind-search-scripts.html) — 접는 손잡이 없음.
+  // ::after 는 Pagefind 의 화살표, ::before 는 _notices.scss 의 전역 summary 삼각형.
+  .pagefind-ui__filter-name {
+    cursor: default !important;
+    pointer-events: none;
+    &::after { display: none !important; }
+    &::before { content: none !important; }
+  }
 }

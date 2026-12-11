@@ -13,7 +13,14 @@
     {% endif %}
 
     {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="material-icons md-14" aria-hidden="true" style="vertical-align:-.15em;">rss_feed</i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
+      {%- comment -%}
+        언어별 피드(_plugins/language_feeds.rb)가 있으면 그쪽으로. /feed.xml 은 그대로 살아 있다.
+        이 파일은 include_cached 라 page 를 읽으면 첫 페이지 값이 굳는다 — 언어는
+        default.html 이 넘기는 include.lang(ko | en | ko-KR)으로만 고른다.
+      {%- endcomment -%}
+      {%- assign _footer_lang = include.lang | slice: 0,2 -%}
+      {%- assign _footer_feed = site.data.language_feeds[_footer_lang]._all -%}
+      <li><a href="{% if _footer_feed %}{{ _footer_feed | relative_url }}{% elsif site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="material-icons md-14" aria-hidden="true" style="vertical-align:-.15em;">rss_feed</i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
     {% endunless %}
   </ul>
 </div>
