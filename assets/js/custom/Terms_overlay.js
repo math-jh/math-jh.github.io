@@ -101,9 +101,7 @@
     var locs = '';
     if (t.d) {
       for (var i = 0; i < t.d.length; i++) {
-        // 세 번째 값은 아직 발행하지 않은 글의 제목 — 누르면 Draft_links.js 의 안내 창
-        var draft = t.d[i][2] ? ' data-draft-title="' + esc(t.d[i][2]) + '"' : '';
-        locs += (i ? ' · ' : '') + '<a href="' + esc(t.d[i][1]) + '"' + draft + '>' + esc(t.d[i][0]) + '</a>';
+        locs += (i ? ' · ' : '') + '<a href="' + esc(t.d[i][1]) + '">' + esc(t.d[i][0]) + '</a>';
       }
     }
     return '<li class="terms-content__row">' +
@@ -185,9 +183,7 @@
     var row = rows[sel >= 0 ? sel : 0];
     if (!row) return;
     var link = row.querySelector('.terms-content__locs a') || row.querySelector('.terms-content__head');
-    if (!link) return;
-    if (link.hasAttribute('data-draft-title')) link.click(); // 미발행 글: 이동 대신 안내 창
-    else window.location.href = link.getAttribute('href');
+    if (link) window.location.href = link.getAttribute('href');
   }
 
   document.addEventListener('DOMContentLoaded', function () {

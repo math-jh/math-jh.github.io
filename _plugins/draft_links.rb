@@ -1,15 +1,16 @@
 # frozen_string_literal: true
 #
-# draft_links.rb — 아직 발행하지 않은 글(초안)로 가는 링크를 누르면 404 대신 안내 창을 띄운다.
+# draft_links.rb — 프로덕션에서 아직 발행하지 않은 글(초안)을 다루는 두 가지.
 #
-# `published: false` 초안은 프로덕션에 페이지가 없다. 그런데 발행 글 본문과 찾아보기
-# (/ko/terms)는 초안의 주소를 가리키는 일이 많아서, 독자가 누르면 404 를 본다. 그래서
-#   1. _posts 를 훑어 초안의 주소 → 제목 표를 만든다 (frontmatter 만 읽는다).
-#      표는 site.data["draft_titles"] 로도 넘긴다 — assets/data/terms.json 이 찾아보기
-#      오버레이(Terms_overlay.js)용 로케이터에 제목을 함께 싣는다.
-#   2. 글·페이지의 최종 HTML(레이아웃까지, 사이드바 글 목록 포함)에서 그 주소로 가는 <a> 에
-#      data-draft-title="제목" 을 단다.
-# 클릭은 assets/js/custom/Draft_links.js 가 받아 _layouts/default.html 의 안내 창을 띄운다.
+# `published: false` 초안은 프로덕션에 페이지가 없다. _posts 를 훑어 초안의 주소 → 제목 표를
+# 만들고 (frontmatter 만 읽는다), 그 표로
+#   1. 찾아보기(/ko/terms 와 오버레이용 assets/data/terms.json)에서 초안을 가리키는 위치를
+#      뺀다. site.data["terms"] 를 읽은 직후에 거르므로 두 페이지가 같이 따른다. 위치가 모두
+#      초안이던 항목은 숨기고, 숨긴 항목을 가리키는 「참고」(see)도 뺀다. 초안 제목을 목록으로
+#      내보이지 않기 위해서다 — 초안을 발행하면 다음 빌드에 저절로 돌아온다.
+#   2. 글·페이지의 최종 HTML(레이아웃까지, 사이드바 글 목록 포함)에서 초안으로 가는 <a> 에
+#      data-draft-title="제목" 을 단다. 클릭은 assets/js/custom/Draft_links.js 가 받아
+#      _layouts/default.html 의 안내 창을 띄운다 (404 대신 「아직 발행하지 않은 글」).
 #
 # 초안으로 치지 않는 것:
 #   - `revising: true` 인 글 — 프로덕션에서는 scripts/ci/freeze_revising_posts.py 가 마지막
@@ -87,14 +88,57 @@ module DraftLinks
     end
     changed ? out : nil
   end
+
+  # _data/terms.yml 의 { 글자 => [항목, …] } 에서 초안을 가리키는 defs·refs 를 뺀다.
+  # 비게 된 defs·refs 는 키째 지운다 (Liquid 에서는 빈 배열도 참이다). 원래 위치가 있었는데
+  # 모두 초안이던 항목은 숨긴다. 숨긴 항목을 가리키는 see 도 뺀다. 숨긴 항목 수를 함께 돌려준다.
+  def prune_terms(terms, titles, site_url)
+    return [terms, 0] unless terms.is_a?(Hash)
+
+    draft = ->(loc) { loc.is_a?(Hash) && titles.key?(key(loc["url"], site_url)) }
+    hidden = {}
+    pruned = terms.transform_values do |list|
+      next list unless list.is_a?(Array)
+
+      list.filter_map do |t|
+        next t unless t.is_a?(Hash) && (t["defs"] || t["refs"])
+
+        locs = %w[defs refs].to_h { |k| [k, Array(t[k]).reject(&draft)] }
+        if locs.values.all?(&:empty?)
+          hidden[t["id"]] = true
+          next nil
+        end
+        t = t.dup
+        locs.each { |k, v| v.empty? ? t.delete(k) : t[k] = v }
+        t
+      end
+    end
+    return [pruned, 0] if hidden.empty?
+
+    pruned = pruned.transform_values do |list|
+      next list unless list.is_a?(Array)
+
+      list.map do |t|
+        next t unless t["see"].is_a?(Array) && t["see"].any? { |s| hidden[s["id"]] }
+
+        t = t.dup
+        see = t["see"].reject { |s| hidden[s["id"]] }
+        see.empty? ? t.delete("see") : t["see"] = see
+        t
+      end
+    end
+    [pruned, hidden.size]
+  end
 end
 
 Jekyll::Hooks.register :site, :post_read do |site|
   titles = DraftLinks.build(site)
   DraftLinks.titles = titles
   DraftLinks.any_re = titles.empty? ? nil : Regexp.union(titles.keys)
-  site.data["draft_titles"] = titles
-  Jekyll.logger.info "DraftLinks:", "#{titles.size} drafts" unless titles.empty?
+  next if titles.empty?
+
+  site.data["terms"], hidden = DraftLinks.prune_terms(site.data["terms"], titles, site.config["url"].to_s)
+  Jekyll.logger.info "DraftLinks:", "#{titles.size} drafts, #{hidden} draft-only terms hidden"
 end
 
 Jekyll::Hooks.register [:posts, :pages], :post_render do |doc|

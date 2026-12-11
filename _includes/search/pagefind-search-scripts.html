@@ -46,6 +46,116 @@
     window.PAGEFIND_OPEN_FILTERS = openFilters;
     window.PAGEFIND_SORT_FILTERS = sortFiltersByCount;
 
+    // 검색 결과의 수식. 색인은 KaTeX 가 그리기 전의 HTML 을 읽으므로 제목·발췌에 TeX 원문
+    // (\( … \), \[ … \])이 들어 있다. 발췌는 낱말 수로 잘려서 양 끝의 수식이 반쯤 걸리기도 하는데,
+    // 그 조각은 버리고 남은 수식을 본문과 같은 매크로로 그린다. 블록 수식도 발췌 한 줄 안에서는
+    // inline 으로 그린다.
+    //   - 발췌: Pagefind UI 가 innerHTML 로 넣으므로 processResult 에서 HTML 문자열째 바꾼다.
+    //   - 제목: Pagefind UI(Svelte)가 글자 노드에 직접 쓰고, 다음 검색에서도 그 노드를 고친다.
+    //     노드를 지우면 제목이 갱신되지 않으므로, 노드는 비워 두고 그린 것을 앞에 둔다.
+    // 404 페이지(_pages/common/404.md)도 같은 것을 쓴다.
+    var texDecoder = document.createElement("textarea");
+    function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    // s 의 수식 구간 [시작, 끝, 블록?] 과, 앞쪽에 잘려 들어온 수식 조각의 끝(lead),
+    // 뒤쪽에서 닫히지 않은 수식의 시작(tail). 백슬래시 짝(\\, \{ 등)은 건너뛴다.
+    function scanMath(s) {
+        var spans = [], lead = 0, open = -1, close = "";
+        for (var i = 0; i < s.length; i++) {
+            if (s.charAt(i) !== "\\") continue;
+            var c = s.charAt(i + 1);
+            if (open < 0) {
+                if (c === "(" || c === "[") { open = i; close = c === "(" ? ")" : "]"; }
+                else if (c === ")" || c === "]") { lead = i + 2; spans = []; }
+            } else if (c === close) {
+                spans.push([open, i + 2, close === "]"]);
+                open = -1;
+            }
+            i++;
+        }
+        return { spans: spans, lead: lead, tail: open >= 0 ? open : s.length };
+    }
+    function renderTex(src, display) {
+        var raw = (display ? "\\[" : "\\(") + src + (display ? "\\]" : "\\)");
+        if (!window.katex) return raw;
+        texDecoder.innerHTML = src;
+        var tex = texDecoder.value;
+        // 식 번호는 display 에서만 받으므로 발췌에서는 뗀다
+        if (display) tex = tex.replace(/\\tag\*?\{[^{}]*\}|\\notag\b|\\nonumber\b/g, "");
+        try {
+            var html = window.katex.renderToString(tex, {
+                displayMode: false,
+                macros: window.KATEX_MACROS,
+                strict: false,
+                throwOnError: false
+            });
+            return display ? '<span class="pagefind-math--display">' + html + "</span>" : html;
+        } catch (e) {
+            return raw;
+        }
+    }
+    // html: Pagefind 가 만든 발췌 (HTML 이스케이프, 검색어는 <mark>…</mark>). 강조는 수식 밖에만 남긴다.
+    function withMath(html) {
+        var s = "", marks = [], last = 0, from = -1, m, re = /<(\/?)mark>/g;
+        while ((m = re.exec(html))) {
+            s += html.slice(last, m.index);
+            last = re.lastIndex;
+            if (!m[1]) from = s.length;
+            else if (from >= 0) { marks.push([from, s.length]); from = -1; }
+        }
+        s += html.slice(last);
+        var r = scanMath(s);
+        if (!r.spans.length && r.lead === 0 && r.tail === s.length) return html;
+        if (r.lead >= r.tail) return html;
+        function text(a, b) {
+            var out = "", p = a;
+            marks.forEach(function (k) {
+                var x = Math.max(k[0], a), y = Math.min(k[1], b);
+                if (x >= y) return;
+                out += s.slice(p, x) + "<mark>" + s.slice(x, y) + "</mark>";
+                p = y;
+            });
+            return out + s.slice(p, b);
+        }
+        var out = "", p = r.lead;
+        r.spans.forEach(function (sp) {
+            out += text(p, sp[0]) + renderTex(s.slice(sp[0] + 2, sp[1] - 2), sp[2]);
+            p = sp[1];
+        });
+        return (out + text(p, r.tail)).trim();
+    }
+    function processResult(result) {
+        if (result.excerpt) result.excerpt = withMath(result.excerpt);
+        (result.sub_results || []).forEach(function (sub) {
+            if (sub.excerpt) sub.excerpt = withMath(sub.excerpt);
+        });
+        return result;
+    }
+    function renderTitles(root) {
+        function apply() {
+            root.querySelectorAll(".pagefind-ui__result-link").forEach(function (a) {
+                var node = null;
+                for (var c = a.firstChild; c; c = c.nextSibling) {
+                    if (c.nodeType === 3) { node = c; break; }
+                }
+                if (!node || !node.data) return; // 비어 있으면 이미 그린 제목
+                var drawn = a.querySelector(".pagefind-math-title");
+                if (drawn) a.removeChild(drawn);
+                if (!window.katex || !/\\[(\[]/.test(node.data)) return;
+                var span = document.createElement("span");
+                span.className = "pagefind-math-title";
+                span.innerHTML = withMath(escapeHtml(node.data));
+                a.insertBefore(span, node);
+                node.data = "";
+            });
+        }
+        // 콜백은 화면을 그리기 전에 돈다 (TeX 원문이 한 번 비치지 않게 rAF 로 미루지 않는다).
+        new MutationObserver(apply).observe(root, { childList: true, subtree: true, characterData: true });
+    }
+    window.PAGEFIND_PROCESS_RESULT = processResult;
+    window.PAGEFIND_RENDER_TITLES = renderTitles;
+
     function mountInto(id) {
         var el = document.getElementById(id);
         if (!el || el.dataset.pfMounted === "1") return;
@@ -57,11 +167,13 @@
                 showImages: false,
                 baseUrl: "{{ '/' | relative_url }}",
                 pageSize: 10,
-                excerptLength: 30,
+                excerptLength: 45,
+                processResult: processResult,
                 openFilters: openFilters,
                 translations: pageLang === "ko" ? koTranslations : {}
             });
             sortFiltersByCount(el);
+            renderTitles(el);
             el.dataset.pfMounted = "1";
             var input = el.querySelector("input");
             if (input) {
