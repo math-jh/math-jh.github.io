@@ -15135,6 +15135,13 @@ O:
     url: /ko/math/linear_algebra/dual_space
   - label: '[선형대수학] §쌍선형형식'
     url: /ko/math/linear_algebra/bilinear_form
+- id: orthogonal_diagonalization
+  en: orthogonal diagonalization
+  ko: 직교대각화
+  primary: en
+  defs:
+  - label: '[선형대수학] §스펙트럼 정리'
+    url: /ko/math/linear_algebra/spectral_theorem
 - id: orthogonal_idempotents
   en: orthogonal idempotents
   ko: 직교 멱등원
