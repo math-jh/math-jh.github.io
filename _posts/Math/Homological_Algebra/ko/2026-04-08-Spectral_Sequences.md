@@ -32,6 +32,8 @@ $$E_{r+1}^{p,q}\cong \frac{\ker(d_r^{p,q}: E_r^{p,q}\rightarrow E_r^{p+r,q-r+1})
 
 $E_r$ page의 원소들을 평면 상의 점 $(p,q)$로 시각화한다면, $d_r^{p,q}$는 점 $(p,q)$에서 $(p+r, q-r+1)$로 가는 것이며 이러한 점들이 cochain complex를 구성한다. 특히 $E_{r+1}^{p,q}$는 이러한 관점에서 $(p,q)$를 지나는 cochain complex의 $(p,q)$ 점에서의 cohomology로 생각할 수 있다.
 
+{% interactive Math/Homological_Algebra/Spectral_Sequences-1 width="20em" alt="r번째 page의 differential d_r" %}
+
 우리의 경험을 바탕으로 spectral sequence를 어떠한 double complex의 total complex라 본다면, 이들 각각의 page들의 differential은 total complex에서의 differential, 즉
 
 $$d^n:\bigoplus_{p+q=n}C^{p,q}\rightarrow \bigoplus_{p+q=n+1}C^{p,q}$$

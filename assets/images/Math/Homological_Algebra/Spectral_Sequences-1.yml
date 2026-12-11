@@ -1,0 +1,48 @@
+# 정의 1 뒤, E_r 을 평면 위 점 (p, q) 로 보는 문단 끝. first quadrant 의 점 (p, q) (0 ≤ p ≤ 6, 0 ≤ q ≤ 4) 와
+# d_r: (p, q) → (p + r, q - r + 1) 화살표. 화살표는 두 점에서 g 만큼 떨어져 시작·끝난다.
+# 창 밖 (q > 4, p + r > 6) 에서 들어오고 나가는 화살표도 그리고 창 테두리에서 자른다. 목적지의 q 가 음수인 것만 뺀다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-1.15, 7.35]
+  y: [-1.15, 5.4]
+  aspect: 1
+  axes: none
+params:
+  r: { slider: [0, 4], step: 1, value: 2 }
+let:
+  L: sqrt(r^2 + (1 - r)^2)
+  g: 0.2
+  ux: r / L
+  uy: (1 - r) / L
+draw:
+  - arrow: [[-0.5, -0.5], [6.8, -0.5]]
+    style: muted
+  - arrow: [[-0.5, -0.5], [-0.5, 4.8]]
+    style: muted
+  - text: 'p'
+    at: [6.8, -0.5]
+    pos: right
+  - text: 'q'
+    at: [-0.5, 4.8]
+    pos: above
+  - text: '\val{k}'
+    at: [k, -0.5]
+    for: [k, 0, 6]
+    pos: below
+    style: muted
+  - text: '\val{k}'
+    at: [-0.5, k]
+    for: [k, 0, 4]
+    pos: left
+    style: muted
+  - arrow: [['p + g * ux', 'q + g * uy'], ['p + r - g * ux', 'q - r + 1 - g * uy']]
+    for: [[p, 0, 6], [q, 0, 8]]
+    if: q - r + 1 >= 0
+    clip: [[-0.45, 6.6], [-0.45, 4.6]]
+    style: accent
+    label: 'd_{\val{r}}'
+  - point: [p, q]
+    for: [[p, 0, 6], [q, 0, 4]]
+    size: 3.5
+    style: ink

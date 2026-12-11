@@ -60,7 +60,11 @@ such that
 
 $$su=th,\qquad fu=gh$$
 
-hold and $su=th$ is a quasi-isomorphism. In a similar way one can define the composition of two roofs (on the level of roof diagrams this corresponds to finding a common roof), and thus one can fully understand the morphisms in $D(\mathcal{A})$.
+hold and $su=th$ is a quasi-isomorphism.
+
+{% diagram Math/Homological_Algebra/Derived_Categories-1.svg width="10.02em" alt="Equivalence of two roofs" %}
+
+In a similar way one can define the composition of two roofs (on the level of roof diagrams this corresponds to finding a common roof), and thus one can fully understand the morphisms in $D(\mathcal{A})$.
 
 To see how this language furnishes a good framework, let an object $A$ of $\mathcal{A}$ be given. Then we consider the chain complex
 
@@ -182,7 +186,9 @@ $$A \overset{f}{\rightarrow} B \overset{g}{\rightarrow} C \overset{h}{\rightarro
 - (TR1) For every morphism $f : A \rightarrow B$ there exists a distinguished triangle $A \rightarrow B \rightarrow C \rightarrow A[1]$. Also, $A \overset{\id}{\rightarrow} A \rightarrow 0 \rightarrow A[1]$ is a distinguished triangle.
 - (TR2) If $A \rightarrow B \rightarrow C \rightarrow A[1]$ is a distinguished triangle, then so is $B \rightarrow C \rightarrow A[1] \rightarrow B[1]$.
 - (TR3) Given two distinguished triangles, if maps $(u, v)$ make the diagram commute, then there exists a map $w$ completing the morphism of triangles.
+  {% diagram Math/Homological_Algebra/Derived_Categories-2.svg width="17.19em" alt="A morphism of distinguished triangles" %}
 - (TR4) Octahedral axiom: Given a composition $B \overset{g}{\rightarrow} C \overset{h}{\rightarrow} D$, there exist three distinguished triangles forming the associated octahedron.
+  {% diagram Math/Homological_Algebra/Derived_Categories-3.svg width="13.44em" alt="The octahedral axiom" %}
 :::
 
 The intuition behind a distinguished triangle is that it is the "derived version" of a short exact sequence. In an abelian category, given a short exact sequence $0 \rightarrow A' \overset{f}{\rightarrow} A \overset{g}{\rightarrow} A'' \rightarrow 0$, we can view $f$ as a map of complexes $A'[0] \rightarrow A[0]$, and then the mapping cone $C(f)$ is quasi-isomorphic to $A''[0]$. ([§Long Exact Sequence, ⁋Definition 8](/en/math/homological_algebra/long_exact_sequence#def8){: data-lid="3mq91" }) In other words, a short exact sequence becomes a distinguished triangle in the derived category
