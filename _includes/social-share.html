@@ -27,6 +27,21 @@
   <script>
   (function () {
     var btn = document.currentScript.previousElementSibling;
+
+    // 빌드가 박은 주소는 site.url 기준인데, dev 서버(jekyll serve)는 site.url 을 localhost:4001 로
+    // 바꾼다. 지금 보고 있는 주소(preview.math-jh.com 등)의 origin 으로 고쳐 쓴다 (프로덕션에서는 같다).
+    var built = btn.dataset.url;
+    var origin = built.replace(/^(https?:\/\/[^\/]+).*$/, '$1');
+    if (origin !== location.origin) {
+      var url = location.origin + built.slice(origin.length);
+      btn.dataset.url = url;
+      btn.parentNode.querySelectorAll('a[href]').forEach(function (a) {
+        var u = new URL(a.href);
+        ['url', 'u'].forEach(function (k) { if (u.searchParams.has(k)) u.searchParams.set(k, url); });
+        a.href = u.toString();
+      });
+    }
+
     if (!navigator.share) return;
     btn.style.display = '';
     btn.addEventListener('click', function () {
