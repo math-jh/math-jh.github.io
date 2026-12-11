@@ -110,11 +110,11 @@ $$\widetilde{\alpha}(s)=(p\vert_{V_j})^{-1}(\alpha(s))$$
 
 증명은 다소 기술적으로 보일 수 있지만, 핵심 아이디어는 $x_0\in B$에서 시작하는 임의의 path는 적어도 짧은 시간 동안에는 $p$에 의해 evenly cover되는 $x_0$의 열린근방 $U$에 들어있을 것이고, 정의에 의해 $p^{-1}(U)$는 $U$와 homeomorphic한 $E$의 disjoint open subset들의 합집합이며 따라서 시작점이 이들 중 어디에 속해있는지만 알면 (연결성에 의해) 이 짧은 시간동안 path가 머무는 component가 어떤 것인지가 정해진다는 것이다. Lebesgue number lemma는 이 과정이 유한하다는 것을 보일 때만 쓰였다. 
 
-가령 앞서 그린 covering map $p:\mathbb{R}\rightarrow S^1$에서 $x_0=(1,0)$을 시작점이자 끝점으로 하는 loop $\alpha$의 lifting을 그리면
+앞서 그린 covering map $p:\mathbb{R}\rightarrow S^1$에서 이를 그리면
 
-{% interactive Math/Algebraic_Topology/Covering_Spaces-2 width="26em" alt="S^1 위의 loop α와 나선 위의 lifting" %}
+{% interactive Math/Algebraic_Topology/Covering_Spaces-2 width="26em" alt="y_0에서 시작하는 α의 lifting" %}
 
-과 같다. $p^{-1}(x_0)=\mathbb{Z}$의 어느 점을 $y_0$로 고르든 $\widetilde{\alpha}$는 $y_0+1$에서 끝난다.
+과 같다.
 
 다시 ($\ast$)의 groupoid homomorphism을 보자. [보조정리 6](#lem6){: data-lid="dmqxr" }에 의하여, covering space $p:E \rightarrow B$에서 임의의 $x_0,x_1\in B$와 이들을 끝점으로 하는 path $\alpha$가 주어졌다 하면, $y_0\in p^{-1}(x_0)$의 선택은 $y_1\in p^{-1}(x_1)$과 $\widetilde{\alpha}\in \Hom_{\Pi_1(E)}(y_0,y_1)$을 결정한다. 그렇다면 자연스러운 질문은 만일 $\alpha$와 path-homotopic한 $\alpha'$에 대하여, 동일한 $y_0$의 선택이 동일한 $y_1$과 homotopy type을 주는지의 여부일 것이다. 만일 $p$가 covering map이라면 이에 대한 답도 긍정적이다. 
 

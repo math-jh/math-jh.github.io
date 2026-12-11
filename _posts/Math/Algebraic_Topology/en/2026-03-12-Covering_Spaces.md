@@ -111,9 +111,9 @@ As for uniqueness, since $[s_i,s_{i+1}]$ is connected and inductively the compon
 
 The proof may appear somewhat technical, but the key idea is that any path starting at $x_0\in B$ will, at least for a short time, be contained in an open neighborhood evenly covered by $p$ of $x_0$, namely $U$, and by definition $p^{-1}(U)$ is a union of disjoint open subsets homeomorphic to $U$ in $E$; thus, knowing only which of these the starting point belongs to determines (by connectedness) which component the path stays in during this short time. The Lebesgue number lemma was used only to show that this process is finite.
 
-For example, for the covering map $p:\mathbb{R}\rightarrow S^1$ drawn above, the lifting of a loop $\alpha$ starting and ending at $x_0=(1,0)$ looks as follows. Whichever point of $p^{-1}(x_0)=\mathbb{Z}$ we choose as $y_0$, $\widetilde{\alpha}$ ends at $y_0+1$.
+For the covering map $p:\mathbb{R}\rightarrow S^1$ drawn above, this looks as follows.
 
-{% interactive Math/Algebraic_Topology/Covering_Spaces-2 width="26em" alt="A loop α on S^1 and its lifting to the helix" %}
+{% interactive Math/Algebraic_Topology/Covering_Spaces-2 width="26em" alt="The lifting of α starting at y_0" %}
 
 Let us look again at the groupoid homomorphism ($\ast$). By [Lemma 6](#lem6){: data-lid="dmqxr" }, in a covering space $p:E \rightarrow B$, given any $x_0,x_1\in B$ and a path $\alpha$ having these as endpoints, a choice of $y_0\in p^{-1}(x_0)$ determines $y_1\in p^{-1}(x_1)$ and $\widetilde{\alpha}\in \Hom_{\Pi_1(E)}(y_0,y_1)$. Then the natural question would be whether, for a path that is path-homotopic to $\alpha$, $\alpha'$, the same choice of $y_0$ gives the same $y_1$ and homotopy type. If $p$ is a covering map, the answer to this is also affirmative. 
 
