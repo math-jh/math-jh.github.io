@@ -1,0 +1,48 @@
+/* ==========================================================================
+   404 페이지 (_pages/common/404.md) — 한·영 안내, 링크, 검색창.
+   ========================================================================== */
+
+.not-found {
+  max-width: 720px;
+  margin: 2em auto 3em;
+
+  .not-found__code {
+    margin: 0;
+    font-size: 4em;
+    font-weight: bold;
+    line-height: 1;
+    color: $muted-text-color;
+    letter-spacing: 0.05em;
+  }
+
+  .not-found__title {
+    margin: 0.3em 0 0.6em;
+    font-size: 1.6em;
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+    margin: 0.8em 0 1.4em;
+    padding: 0;
+    list-style: none;
+
+    li { margin: 0; }
+  }
+
+  // 페이지 안에 놓인 Pagefind 검색 — 팝업 카드와 같은 테두리.
+  .not-found__search {
+    padding: 0.4rem 0.9rem 0.5rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+
+    &:focus-within { border-color: $masthead-link-color-hover; }
+  }
+
+  .not-found__contact {
+    margin-top: 1.6em;
+    font-size: 0.9em;
+    color: $muted-text-color;
+  }
+}
