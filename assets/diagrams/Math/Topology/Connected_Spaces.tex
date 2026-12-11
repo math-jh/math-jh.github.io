@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG topologist's sine curve와 반지름 1/2의 공 B (Connected_Spaces-1.svg)
+% 가로·세로 같은 축척. 곡선이 S, accent1 선분이 {0}×[-1,1], 점선 원이 γ(t_0) = (0, 0.3) 중심 반지름 1/2 의 공 B.
+% B 는 높이가 1 이라 둘째 성분이 1 인 점과 -1 인 점을 함께 포함할 수 없다.
+\begin{tikzpicture}[x=2.6cm, y=2.6cm]
+	\draw[black!50, line width=0.4pt] (-0.06,0) -- (1.08,0);
+	\draw[black!50, dashed, line width=0.4pt] (0,1) -- (1,1);
+	\draw[black!50, dashed, line width=0.4pt] (0,-1) -- (1,-1);
+	\draw[line width=0.6pt] plot[domain=1:30, samples=400, variable=\u] ({1/\u}, {sin(\u r)});
+	\draw[line width=0.4pt] plot[domain=30:220, samples=3000, variable=\u] ({1/\u}, {sin(\u r)});
+	\draw[accent1, line width=2pt] (0,-1) -- (0,1);
+	\draw[black!50, dashed] (0,0.3) circle (0.5);
+	\fill[accent1] (0,0.3) circle (1.6pt);
+	\node[left, accent1] at (-0.03,0.3) {$\gamma(t_0)$};
+	\node[black!50] at (0.3,0.6) {$B$};
+	\node at (0.86,0.98) [above] {$S$};
+	\node[below] at (1,0) {$1$};
+	\node[left, inner sep=2pt] at (-0.01,1) {$1$};
+	\node[left, inner sep=2pt] at (-0.01,-1) {$-1$};
+\end{tikzpicture}
+
+\end{document}

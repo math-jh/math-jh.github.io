@@ -1,0 +1,28 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG X×X의 diagonal과 U×V (Hausdorff_Spaces-1.svg)
+% 정사각형이 X×X, 가로축·세로축이 X. (x,y) 는 diagonal 밖의 점, U×V 는 diagonal 과 만나지 않는 근방.
+% U 와 V 를 같은 X 위에 놓고 보면 서로소이다.
+\begin{tikzpicture}[scale=1.1]
+	\draw (0,0) rectangle (3,3);
+	\draw[accent1] (0,0) -- (3,3) node[above right, inner sep=1pt] {$\Delta_X$};
+	\filldraw[fill=accent1!20, draw=black!50] (1.6,0.3) rectangle (2.7,1.3);
+	\draw[black!50, dashed] (1.6,0) -- (1.6,0.3) (2.7,0) -- (2.7,0.3);
+	\draw[black!50, dashed] (0,0.3) -- (1.6,0.3) (0,1.3) -- (1.6,1.3);
+	\draw[line width=1.6pt] (1.6,0) -- (2.7,0);
+	\draw[line width=1.6pt] (0,0.3) -- (0,1.3);
+	\node[below] at (2.15,0) {$U$};
+	\node[left] at (0,0.8) {$V$};
+	\fill (2.15,0.6) circle (1.5pt) node[above, inner sep=3pt] {$(x,y)$};
+	\node[below] at (1,-0.05) {$X$};
+	\node[left] at (-0.05,2.2) {$X$};
+\end{tikzpicture}
+
+\end{document}

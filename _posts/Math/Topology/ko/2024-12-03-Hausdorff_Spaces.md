@@ -98,6 +98,8 @@ $$\Delta_X=\{(x,x)\mid x\in X\}$$
 ::: 증명
 우선 $X$가 Hausdorff라 가정하자. 그럼 임의의 $(x,y)\not\in\Delta_X$에 대하여, $x\neq y$이므로 $x$와 $y$의 서로소인 열린근방 $U,V$를 잡을 수 있다. 그럼 $U\times V$는 $(x,y)$를 포함하며 $\Delta_X$와 만나지 않는 열린집합이다. 
 
+{% diagram Math/Topology/Hausdorff_Spaces-1.svg width="13.78em" alt="X×X의 diagonal과 U×V" %}
+
 거꾸로 $\Delta_X$가 $X\times X$의 닫힌집합이라면, $x\neq y$인 임의의 $x,y\in X$에 대하여 $(x,y)\not\in\Delta_X$이고, 따라서 $\Delta_X$와 만나지 않는 $(x,y)$의 열린근방이 존재하며, product topology의 base를 생각하면 여기에 포함되는 $U\times V$ 꼴의 열린집합이 존재한다. 
 :::
 

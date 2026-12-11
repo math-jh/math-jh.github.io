@@ -99,6 +99,8 @@ of $X\times X$ is closed.
 ::: Proof
 First, assume $X$ is Hausdorff. Then for any $(x,y)\not\in\Delta_X$, since $x\neq y$, we can choose disjoint open neighborhoods of $x$ and $y$, denoted $U,V$. Then $U\times V$ is an open set containing $(x,y)$ and disjoint from $\Delta_X$. 
 
+{% diagram Math/Topology/Hausdorff_Spaces-1.svg width="13.78em" alt="The diagonal of X×X and U×V" %}
+
 Conversely, if $\Delta_X$ is a closed set of $X\times X$, then whenever $x\neq y$ for any $x,y\in X$, we have $(x,y)\not\in\Delta_X$, and thus there exists an open neighborhood disjoint from $\Delta_X$ of $(x,y)$; considering the base of the product topology, there exists an open set of the form $U\times V$ contained in it. 
 :::
 
