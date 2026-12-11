@@ -47,6 +47,8 @@ are $C^k$. If a collection of $C^k$-compatible charts $\mathcal{A}=\{(U_\lambda,
 On $M$, an atlas that is maximal with respect to inclusion among $C^k$-atlases is called a *$C^k$-differentiable structure*, and in this case $M$ is called a *$C^k$-differentiable manifold*. In particular, in the case where $k=\infty$, $M$ is called a *smooth differentiable manifold* or more simply a *differentiable manifold*.
 :::
 
+{% diagram Math/Manifolds/Smooth_Manifolds-1.svg width="33.89em" alt="transition_map" %}
+
 The reason we think of a *maximal* atlas as giving a differentiable structure in this definition is that it is entirely possible for two non-maximal atlases to give essentially the same differentiable structure. For example, $\mathbb{R}$ has the following $C^\infty$-atlas
 
 $$\mathcal{A}=\{(\mathbb{R}, \id_\mathbb{R})\}$$
@@ -123,6 +125,8 @@ $$g(t)=\frac{f(t)}{f(t)+f(1-t)}$$
 The denominator $f(t)+f(1-t)$ is nowhere 0 because if $t\leq 0$ then $f(1-t)>0$, if $t\geq 1$ then $f(t)>0$, and if $0<t<1$ then both are positive; therefore $g$ is $C^\infty$. Then $g$ is likewise always non-negative, its value is always less than or equal to 1, and in particular, when $t\geq 1$ the function value is identically 1, and when $t\leq 0$ the function value is identically 0. Therefore, it suffices to define $\psi$ by the formula
 
 $$\psi(t)=g(t+2)g(2-t)$$
+
+{% diagram Math/Manifolds/Smooth_Manifolds-2.svg width="35.92em" alt="bump_function" %}
 :::
 
 Using the above $C^\infty$ Urysohn lemma in place of the general Urysohn lemma, we can construct a smooth partition of unity on a differentiable manifold.

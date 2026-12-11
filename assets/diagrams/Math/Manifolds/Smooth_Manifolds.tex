@@ -1,0 +1,108 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG transition_map (Smooth_Manifolds-1.svg)
+% 정의 1. 위는 M 안에서 겹치는 두 chart 정의역 U (accent1), V (accent2), 겹친 부분 U∩V (accent3).
+% 아래는 φ(U) ⊆ R^m 과 ψ(V) ⊆ R^m, 그 안의 φ(U∩V), ψ(U∩V) 를 같은 accent3 으로 칠하고, 그 사이를 두 transition map 이 잇는다.
+\begin{tikzpicture}
+	\def\blobU{plot[smooth cycle, tension=0.8] coordinates {(-2.05,0.1) (-1.5,0.85) (-0.4,0.95) (0.55,0.45) (0.5,-0.5) (-0.5,-0.95) (-1.65,-0.7)}}
+	\def\blobV{plot[smooth cycle, tension=0.8] coordinates {(-0.5,0.35) (0.3,0.95) (1.45,0.9) (2.1,0.15) (1.7,-0.75) (0.6,-1.0) (-0.45,-0.5)}}
+	\def\blobPU{plot[smooth cycle, tension=0.8] coordinates {(-1.05,0.05) (-0.6,0.75) (0.45,0.8) (1.1,0.15) (0.75,-0.7) (-0.4,-0.75)}}
+	\def\blobPV{plot[smooth cycle, tension=0.8] coordinates {(-1.1,0.2) (-0.45,0.8) (0.6,0.7) (1.05,-0.1) (0.5,-0.75) (-0.65,-0.65)}}
+	% M
+	\draw plot[smooth cycle, tension=0.8] coordinates {(-2.8,0.2) (-2.0,1.5) (0,1.7) (2.0,1.45) (2.85,0) (1.9,-1.45) (0,-1.6) (-2.0,-1.35)};
+	\fill[accent1!20] \blobU;
+	\fill[accent2!22] \blobV;
+	\begin{scope}
+		\clip \blobU;
+		\fill[accent3!22] \blobV;
+	\end{scope}
+	\draw[accent1] \blobU;
+	\draw[accent2] \blobV;
+	\node[accent1] at (-1.3,0.05) {$U$};
+	\node[accent2] at (1.35,0.05) {$V$};
+	\node at (-2.75,1.35) {$M$};
+	% φ(U) ⊆ R^m
+	\begin{scope}[shift={(-3.4,-4.0)}]
+		\draw[->, black!50] (-1.5,-1.15) -- (1.9,-1.15);
+		\draw[->, black!50] (-1.3,-1.35) -- (-1.3,1.15);
+		\fill[accent1!20] \blobPU;
+		\begin{scope}
+			\clip \blobPU;
+			\fill[accent3!22] (1.0,0) ellipse (0.75 and 1.0);
+			\draw[accent3] (1.0,0) ellipse (0.75 and 1.0);
+		\end{scope}
+		\draw[accent1] \blobPU;
+		\node[accent1] at (-0.35,0.05) {$\varphi(U)$};
+		\node[black!50, right] at (1.9,-1.15) {$\mathbb{R}^m$};
+	\end{scope}
+	% ψ(V) ⊆ R^m
+	\begin{scope}[shift={(3.4,-4.0)}]
+		\draw[->, black!50] (-1.5,-1.15) -- (1.9,-1.15);
+		\draw[->, black!50] (-1.3,-1.35) -- (-1.3,1.15);
+		\fill[accent2!22] \blobPV;
+		\begin{scope}
+			\clip \blobPV;
+			\fill[accent3!22] (-1.05,0.05) ellipse (0.7 and 1.0);
+			\draw[accent3] (-1.05,0.05) ellipse (0.7 and 1.0);
+		\end{scope}
+		\draw[accent2] \blobPV;
+		\node[accent2] at (0.4,0.05) {$\psi(V)$};
+		\node[black!50, right] at (1.9,-1.15) {$\mathbb{R}^m$};
+	\end{scope}
+	% maps
+	\draw[->] (-1.35,-1.1) -- node[left] {$\varphi$} (-2.6,-2.85);
+	\draw[->] (1.35,-1.1) -- node[right] {$\psi$} (2.6,-2.85);
+	\draw[->] (-2.55,-3.55) to[bend left=22] node[above] {$\psi\circ\varphi^{-1}$} (2.6,-3.55);
+	\draw[->] (2.6,-4.45) to[bend left=22] node[below] {$\varphi\circ\psi^{-1}$} (-2.55,-4.45);
+\end{tikzpicture}
+
+%%FIG bump_function (Smooth_Manifolds-2.svg)
+% 보조정리 5 의 증명. f(t) = e^{-1/t} (t > 0), g(t) = f(t)/(f(t)+f(1-t)) = 1/(1+e^{1/t-1/(1-t)}) (0 < t < 1),
+% ψ(t) = g(t+2) g(2-t). 0 근처에서 지수가 넘치지 않도록 g 는 [0.1, 0.9] 에서만 식으로 그리고 양 끝은 0, 1 로 잇는다.
+\begin{tikzpicture}[x=0.62cm, y=1.3cm]
+	% f
+	\draw[->, black!50] (-1.3,0) -- (4.4,0);
+	\draw[->, black!50] (0,-0.2) -- (0,1.35);
+	\draw[black!50, dashed] (0,1) -- (4.2,1);
+	\node[left, black!50] at (0,1) {$1$};
+	\node[below, black!50] at (0,0) {$0$};
+	\draw[accent1, line width=1pt] (-1.3,0) -- (0.1,0) -- plot[domain=0.1:4.2, samples=80] (\x,{exp(-1/\x)});
+	\node[accent1, above left, inner sep=3pt] at (2.2,{exp(-1/2.2)}) {$f$};
+	% g
+	\begin{scope}[xshift=4.45cm]
+		\draw[->, black!50] (-1.3,0) -- (2.6,0);
+		\draw[->, black!50] (0,-0.2) -- (0,1.35);
+		\draw[black!50, dashed] (0,1) -- (1,1);
+		\draw[black!50] (1,0) -- (1,-0.06);
+		\node[left, black!50] at (0,1) {$1$};
+		\node[below, black!50] at (0,0) {$0$};
+		\node[below, black!50] at (1,0) {$1$};
+		\draw[accent1, line width=1pt] (-1.3,0) -- (0.1,{1/(1+exp(1/0.1-1/0.9))}) -- plot[domain=0.1:0.9, samples=60] (\x,{1/(1+exp(1/\x-1/(1-\x)))}) -- (2.4,1);
+		\node[accent1, above] at (1.8,1) {$g$};
+	\end{scope}
+	% ψ
+	\begin{scope}[xshift=8.75cm]
+		\draw[->, black!50] (-2.9,0) -- (3.1,0);
+		\draw[->, black!50] (0,-0.2) -- (0,1.35);
+		\foreach \t in {-2,-1,1,2} {
+			\draw[black!50] (\t,0) -- (\t,-0.06);
+			\node[below, black!50] at (\t,0) {$\t$};
+		}
+		\node[above left, black!50, inner sep=2pt] at (0,1) {$1$};
+		\draw[accent1, line width=1pt] (-2.9,0) -- (-1.9,{1/(1+exp(1/0.1-1/0.9))})
+			-- plot[domain=-1.9:-1.1, samples=60] (\x,{1/(1+exp(1/(\x+2)-1/(-1-\x)))})
+			-- (1.1,1)
+			-- plot[domain=1.1:1.9, samples=60] (\x,{1/(1+exp(1/(2-\x)-1/(\x-1)))})
+			-- (2.9,0);
+		\node[accent1, above right, inner sep=2pt] at (1.1,1) {$\psi$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

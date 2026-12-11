@@ -1,0 +1,44 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG flow_commutator (Distribution-1.svg)
+% 정리 3 뒤. 점 p 에서 X 로 시간 t, Y 로 시간 s 움직인 경로 (accent1) 와 Y 로 s, X 로 t 움직인 경로 (accent2).
+% 왼쪽: X = ∂/∂x, Y = ∂/∂y. 두 경로가 같은 점에서 끝나고, 둘 다 integral manifold z = 0 (옅은 칠) 위에 있다.
+% 오른쪽: X = ∂/∂x + y ∂/∂z, Y = ∂/∂y. Y 다음 X 의 둘째 토막은 (t', s, s t') 라 끝점이 z 방향으로 st 만큼 어긋난다.
+% 작은 평행사변형은 그 점의 D = span(∂/∂x + y ∂/∂z, ∂/∂y). t = 1.6, s = 0.9.
+\begin{tikzpicture}[scale=1.6, x={(1cm,-0.2cm)}, y={(-0.45cm,0.5cm)}, z={(0cm,1cm)},
+		mid/.style={postaction={decorate}, decoration={markings, mark=at position 0.6 with {\arrow{>}}}}]
+	\def\t{1.6}\def\s{0.9}
+	% 왼쪽
+	\fill[accent1!10] (-0.4,-0.35,0) -- (2.0,-0.35,0) -- (2.0,1.25,0) -- (-0.4,1.25,0) -- cycle;
+	\draw[accent1, line width=1pt, mid] (0,0,0) -- node[below, inner sep=2pt] {$X$} (\t,0,0);
+	\draw[accent1, line width=1pt, mid] (\t,0,0) -- node[right, inner sep=2pt] {$Y$} (\t,\s,0);
+	\draw[accent2, line width=1pt, mid] (0,0,0) -- node[left, inner sep=2pt] {$Y$} (0,\s,0);
+	\draw[accent2, line width=1pt, mid] (0,\s,0) -- node[above, inner sep=2pt] {$X$} (\t,\s,0);
+	\fill (0,0,0) circle (1pt) node[below left, inner sep=2pt] {$p$};
+	\fill (\t,\s,0) circle (1pt);
+	\node[below] at (0.8,0,-0.5) {$X=\partial/\partial x$, $Y=\partial/\partial y$};
+	% 오른쪽
+	\begin{scope}[xshift=3.6cm]
+		\foreach \px/\py/\pz in {0/0/0, 0/\s/0, \t/\s/0, \t/\s/{\s*\t}} {
+			\filldraw[fill=black!20, draw=black!50] ({\px-0.22},{\py-0.22},{\pz-0.22*\py}) -- ({\px+0.22},{\py-0.22},{\pz+0.22*\py}) -- ({\px+0.22},{\py+0.22},{\pz+0.22*\py}) -- ({\px-0.22},{\py+0.22},{\pz-0.22*\py}) -- cycle;
+		}
+		\draw[accent1, line width=1pt, mid] (0,0,0) -- node[below, inner sep=2pt] {$X$} (\t,0,0);
+		\draw[accent1, line width=1pt, mid] (\t,0,0) -- node[right, inner sep=2pt] {$Y$} (\t,\s,0);
+		\draw[accent2, line width=1pt, mid] (0,0,0) -- node[left, inner sep=2pt] {$Y$} (0,\s,0);
+		\draw[accent2, line width=1pt, mid] (0,\s,0) -- node[above left, inner sep=1pt] {$X$} (\t,\s,{\s*\t});
+		\draw[black!50, dashed] (\t,\s,0) -- node[right, inner sep=3pt] {$st$} (\t,\s,{\s*\t});
+		\fill (0,0,0) circle (1pt) node[below left, inner sep=2pt] {$p$};
+		\fill (\t,\s,0) circle (1pt);
+		\fill (\t,\s,{\s*\t}) circle (1pt);
+		\node[below] at (0.8,0,-0.5) {$X=\partial/\partial x+y\partial/\partial z$, $Y=\partial/\partial y$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}
