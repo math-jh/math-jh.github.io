@@ -373,7 +373,7 @@ Fix a field $\mathbb{K}$ as the base scheme.
 In the above example, the scheme on which the action is given was a single point, so the computation was intuitive. The following is a standard action whose stabilizer varies from point to point.
 
 ::: Example 12 ($[\mathbb{A}^1/\mathbb{G}_m]$)
-Over an algebraically closed field $\mathbb{K}$, let $\mathbb{G}_m$ act on the affine line $\mathbb{A}^1$ by scalar multiplication $t\cdot x=tx$. The origin $\{0\}$ is a fixed point, and its complement $\mathbb{A}^1\setminus\{0}=\mathbb{G}_m$ is an open orbit on which $\mathbb{G}_m$ acts simply transitively. The quotient stack $[\mathbb{A}^1/\mathbb{G}_m]$ remembers the distinct stabilizers of these two orbits.
+Over an algebraically closed field $\mathbb{K}$, let $\mathbb{G}_m$ act on the affine line $\mathbb{A}^1$ by scalar multiplication $t\cdot x=tx$. The origin $\{0\}$ is a fixed point, and its complement $\mathbb{A}^1\setminus\{0\}=\mathbb{G}_m$ is an open orbit on which $\mathbb{G}_m$ acts simply transitively. The quotient stack $[\mathbb{A}^1/\mathbb{G}_m]$ remembers the distinct stabilizers of these two orbits.
 
 1. The action on the open orbit $\mathbb{G}_m\hookrightarrow\mathbb{A}^1$ is free, so $[\mathbb{G}_m/\mathbb{G}_m]\cong\Spec\mathbb{K}$, which is an open point with trivial stabilizer.
 
