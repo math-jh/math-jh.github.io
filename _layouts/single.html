@@ -37,6 +37,18 @@ layout: default
   {% include sidebar.html %}
   <article class="page h-entry{% if _semantic_next_visible %} page--has-semantic-next{% endif %}" itemscope itemtype="https://schema.org/CreativeWork" data-pagefind-body data-pagefind-meta="title:{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {%- comment -%}
+      Pagefind 카테고리 필터. 검색창의 필터 패널에 과목이 뜬다. 필터 이름은 언어별
+      (색인도 언어별로 갈린다), 값은 _data/categories.yml 의 표시명.
+    {%- endcomment -%}
+    {%- assign _pf_lang = lang | slice: 0,2 -%}
+    {%- for _pf_cat in page.categories -%}
+      {%- assign _pf_info = site.data.categories.subjects[_pf_cat] -%}
+      {%- if _pf_info -%}
+        {%- if _pf_lang == "ko" and _pf_info.ko -%}{%- assign _pf_label = _pf_info.ko -%}{%- else -%}{%- assign _pf_label = _pf_cat | split: " / " | last -%}{%- endif %}
+    <span hidden data-pagefind-filter="{% if _pf_lang == 'ko' %}카테고리{% else %}Category{% endif %}:{{ _pf_label | remove: ',' | escape }}"></span>
+      {%- endif -%}
+    {%- endfor %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
     {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}

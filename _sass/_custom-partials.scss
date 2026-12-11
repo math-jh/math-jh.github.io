@@ -21,3 +21,4 @@
 @import "terms-overlay"; // 찾아보기 검색 팝업 (색인 페이지의 경량판)
 @import "diagram-colors"; // 인라인 다이어그램 색 체계 (다크 전용 역전 규칙은 main_dark.scss 인라인)
 @import "interactive"; // 인터랙티브 그림 조작부 ({% interactive %})
+@import "not-found"; // 404 페이지 안내·검색창

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   404 페이지 (_pages/common/404.md) — 한·영 안내, 링크, 검색창.
+   ========================================================================== */
+
+// 404 는 한 화면에 들어간다: body 부터 .not-found 까지 세로 flex 로 이어 화면 높이를 채우고,
+// 남는 높이는 검색 상자(.not-found__search, flex 1)가 가져간다. 그래서 결과가 많아도 바깥
+// 페이지는 스크롤하지 않는다. 화면이 상자의 min-height 도 못 줄 만큼 낮을 때만 늘어난다.
+// .initial-content 의 !important 는 검색 팝업이 여는 동안 .is--hidden 이 block 으로 덮어서다.
+body.not-found-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  .initial-content,
+  #main,
+  .splash,
+  .page__content,
+  .not-found {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .initial-content { display: flex !important; }
+  .page__footer { margin-top: 1em; }
+}
+
+.not-found {
+  max-width: 720px;
+  margin: 1.5em auto 1em;
+
+  .not-found__code {
+    margin: 0;
+    font-size: 4em;
+    font-weight: bold;
+    line-height: 1;
+    color: $muted-text-color;
+    letter-spacing: 0.05em;
+  }
+
+  .not-found__title {
+    margin: 0.3em 0 0.4em;
+    font-size: 1.6em;
+  }
+
+  // 제목과 안내문 사이의 홈·카테고리·찾아보기 링크.
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+    margin: 0 0 0.8em;
+    padding: 0;
+    list-style: none;
+
+    li { margin: 0; }
+  }
+
+  // 페이지 안에 놓인 Pagefind 검색 — 팝업 카드와 같은 테두리. 화면에 남는 높이를 이 상자가
+  // 갖고(아래 body.not-found-page 사슬), 검색창 아래(필터·결과)만 상자 안에서 스크롤한다.
+  .not-found__search {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 8rem;
+    padding: 0.4rem 0.9rem 0.5rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+
+    &:focus-within { border-color: $masthead-link-color-hover; }
+
+    .pagefind-ui,
+    .pagefind-ui__form {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .pagefind-ui__drawer {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+  }
+
+  .not-found__contact {
+    margin: 0.8em 0 0;
+    font-size: 0.9em;
+    color: $muted-text-color;
+  }
+}

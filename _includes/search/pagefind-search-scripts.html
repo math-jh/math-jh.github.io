@@ -22,6 +22,29 @@
         search_suggestion: "[SEARCH_TERM]에 대한 결과가 없습니다. 다음 검색어를 시도해 보세요:",
         searching: "[SEARCH_TERM] 검색 중..."
     };
+    // 404 페이지(_pages/common/404.md)가 같은 번역을 쓴다.
+    window.PAGEFIND_KO_TRANSLATIONS = koTranslations;
+
+    // 과목 필터(이름은 _layouts/single.html)는 펼친 채로 두고 (접는 손잡이는
+    // _pagefind-overrides.scss 가 숨긴다) 결과 많은 순으로 보인다. Pagefind UI 는 색인 순서
+    // (가나다)로 그리고 정렬 옵션이 없다. Svelte 가 관리하는 노드를 옮기면 갱신이 깨지므로
+    // DOM 순서는 두고 flex order 만 준다 (같은 수는 원래 순서). 404 페이지도 같은 것을 쓴다.
+    var openFilters = ["카테고리", "Category"];
+    function sortFiltersByCount(root) {
+        var queued = false;
+        function apply() {
+            queued = false;
+            root.querySelectorAll(".pagefind-ui__filter-value").forEach(function (el) {
+                var m = /\((\d+)\)\s*$/.exec(el.textContent);
+                el.style.order = m ? String(-Number(m[1])) : "";
+            });
+        }
+        new MutationObserver(function () {
+            if (!queued) { queued = true; requestAnimationFrame(apply); }
+        }).observe(root, { childList: true, subtree: true, characterData: true });
+    }
+    window.PAGEFIND_OPEN_FILTERS = openFilters;
+    window.PAGEFIND_SORT_FILTERS = sortFiltersByCount;
 
     function mountInto(id) {
         var el = document.getElementById(id);
@@ -35,8 +58,10 @@
                 baseUrl: "{{ '/' | relative_url }}",
                 pageSize: 10,
                 excerptLength: 30,
+                openFilters: openFilters,
                 translations: pageLang === "ko" ? koTranslations : {}
             });
+            sortFiltersByCount(el);
             el.dataset.pfMounted = "1";
             var input = el.querySelector("input");
             if (input) {

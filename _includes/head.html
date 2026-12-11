@@ -15,6 +15,24 @@
 
 {% unless site.atom_feed.hide %}
   <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+  {%- comment -%}
+    언어별·과목별 피드 (_plugins/language_feeds.rb). /feed.xml 은 위에 그대로 둔다.
+    과목: 글은 page.categories 의 첫 값, 과목홈은 page.category.
+  {%- endcomment -%}
+  {%- assign _feed_lang = lang | default: site.locale | slice: 0,2 -%}
+  {%- assign _feeds = site.data.language_feeds[_feed_lang] -%}
+  {%- if _feeds -%}
+    {%- assign _feed_label = site.data.ui-text[_feed_lang].feed_label | default: "Feed" -%}
+    {%- if _feeds._all %}
+  <link href="{{ _feeds._all | relative_url }}" type="application/atom+xml" rel="alternate" hreflang="{{ _feed_lang }}" title="{{ site.title }} ({{ _feed_lang }}) {{ _feed_label }}">
+    {%- endif -%}
+    {%- assign _feed_cat = page.category | default: page.categories.first -%}
+    {%- if _feed_cat and _feeds[_feed_cat] -%}
+      {%- assign _feed_info = site.data.categories.subjects[_feed_cat] -%}
+      {%- if _feed_lang == "ko" and _feed_info.ko -%}{%- assign _feed_cat_label = _feed_info.ko -%}{%- else -%}{%- assign _feed_cat_label = _feed_cat | split: " / " | last -%}{%- endif %}
+  <link href="{{ _feeds[_feed_cat] | relative_url }}" type="application/atom+xml" rel="alternate" hreflang="{{ _feed_lang }}" title="{{ site.title }} {{ site.title_separator | default: '-' }} {{ _feed_cat_label | escape }} {{ _feed_label }}">
+    {%- endif %}
+  {%- endif %}
 {% endunless %}
 
 <!-- https://t.co/dKP3o1e -->
