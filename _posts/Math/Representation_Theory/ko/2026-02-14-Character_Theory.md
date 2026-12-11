@@ -233,7 +233,7 @@ $$\rho_\sgn: S_3 \rightarrow \Aut(\mathbb{C})\qquad \sigma\mapsto \sgn(\sigma)\i
 
 이 $S_3$의 두 irreducible representation이 되는 것은 자명하다. 한편 $S_3$은 $\mathbb{C}^3$ 위에 permutation을 통해
 
-$$\sigma\cdot(x_1,x_2,x_3)=(x_{\sigma(1)},x_{\sigma(2)},x_{\sigma(3)})$$
+$$\sigma\cdot(x_1,x_2,x_3)=(x_{\sigma^{-1}(1)},x_{\sigma^{-1}(2)},x_{\sigma^{-1}(3)})$$
 
 으로 작용한다. 그런데 이 action은 $(1,1,1)$이 span하는 직선을 따라서는 trivial action이며, 이 직선에 직교하는 subspace
 
@@ -274,13 +274,19 @@ $$\rho_\std((1\;2\;3))=\begin{pmatrix}-1&-1\\1&0\end{pmatrix}$$
 
 이 되어 $\rchi_\std$는 $(2,0,-1)$임을 안다. 
 
+$\mathbb{R}^3$의 standard basis vector $(1,0,0)$, $(0,1,0)$, $(0,0,1)$을 $V_\std$로 orthogonal projection한 세 점을 차례로 $1,2,3$이라 하면 이들은 정삼각형을 이루며, $V_\std$의 실수 부분에서 $S_3$은
+
+{% diagram Math/Representation_Theory/Character_Theory-1.svg width="17.81em" alt="V_std 위의 S_3 작용" %}
+
+과 같이 이 정삼각형의 대칭으로 작용한다. $A_2$의 원소는 꼭짓점 하나를 지나는 축에 대한 reflection이므로 trace가 $0$이고, $A_3$의 원소는 $120^\circ$ rotation이므로 trace가 $2\cos 120^\circ=-1$이다.
+
 더 편리한 계산방법은, $\rho_0$과 permutation representation의 표현공간을 각각 $V_0$, $V_\perm$이라 적을 때, decomposition
 
 $$V_\perm=V_0\oplus V_\std$$
 
 을 이용하는 것이다. 우리는 이미 $V_0$의 character가 $(1,1,1)$임을 알고 있다. 이제 $V_\perm$의 action을 생각해보면,
 
-$$\rho_\perm((\;))=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\;2))=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\;2\;3))=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$$
+$$\rho_\perm((\;))=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\;2))=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\;2\;3))=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$$
 
 이므로 $\rchi_\perm$은 $(3,1,0)$임을 알고 이제 [명제 2](#prop2){: data-lid="j4xpb" }로부터 $\rchi_\perm=\rchi_0+\rchi_\std$이므로 $\rchi_\std$이 $(2,0,-1)$임을 알 수 있다. 이렇게 구한 세 개의 character들 
 
