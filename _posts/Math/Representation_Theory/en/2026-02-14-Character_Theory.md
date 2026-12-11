@@ -222,7 +222,7 @@ $$\rho_\sgn: S_3 \rightarrow \Aut(\mathbb{C})\qquad \sigma\mapsto \sgn(\sigma)\i
 
 are two irreducible representations of $S_3$. Meanwhile, $S_3$ acts on $\mathbb{C}^3$ by permutation via
 
-$$\sigma\cdot(x_1,x_2,x_3)=(x_{\sigma(1)},x_{\sigma(2)},x_{\sigma(3)})$$
+$$\sigma\cdot(x_1,x_2,x_3)=(x_{\sigma^{-1}(1)},x_{\sigma^{-1}(2)},x_{\sigma^{-1}(3)})$$
 
 However, this action is trivial along the line spanned by $(1,1,1)$, and can be viewed as acting entirely on the subspace
 
@@ -263,13 +263,19 @@ $$\rho_\std((1\quad 2\quad 3))=\begin{pmatrix}-1&-1\\1&0\end{pmatrix}$$
 
 showing that $\rchi_\std$ is $(2,0,-1)$. 
 
+If we denote by $1,2,3$ the orthogonal projections onto $V_\std$ of the standard basis vectors $(1,0,0)$, $(0,1,0)$, $(0,0,1)$ of $\mathbb{R}^3$, these three points form an equilateral triangle, and $S_3$ acts on the real part of $V_\std$ as the symmetries of this triangle, as shown below.
+
+{% diagram Math/Representation_Theory/Character_Theory-1.svg width="17.81em" alt="The action of S_3 on V_std" %}
+
+The elements of $A_2$ are reflections across an axis through a vertex, so their trace is $0$, and the elements of $A_3$ are $120^\circ$ rotations, so their trace is $2\cos 120^\circ=-1$.
+
 A more convenient calculation method is, denoting the representation spaces of $\rho_0$ and the permutation representation by $V_0$ and $V_\perm$ respectively, to use the decomposition
 
 $$V_\perm=V_0\oplus V_\std$$
 
 We already know that the character of $V_0$ is $(1,1,1)$. Now considering the action on $V_\perm$, since
 
-$$\rho_\perm(())=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\quad 2))=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\quad 2\quad 3))=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$$
+$$\rho_\perm(())=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\quad 2))=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad \rho_\perm((1\quad 2\quad 3))=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$$
 
 we know that $\rchi_\perm$ is $(3,1,0)$, and now from [Proposition 2](#prop2){: data-lid="j4xpb" }, since $\rchi_\perm=\rchi_0+\rchi_\std$, we see that $\rchi_\std$ is $(2,0,-1)$. The three characters obtained in this way,
 
