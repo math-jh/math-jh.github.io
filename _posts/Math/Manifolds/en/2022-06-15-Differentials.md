@@ -22,8 +22,7 @@ We previously defined, for a manifold $M$, the tangent space $T_pM$, showed that
 ::: Definition 1
 Let two manifolds $M,N$ be given. A function $F:M\rightarrow N$ is said, at a point $p\in M$, to be $C^\infty$ if there exist, containing $p$, a suitable coordinate system $(U,\varphi)$ and, with $F(U)\subseteq V$, a suitable coordinate system $(V,\psi)$ such that $\psi\circ F\circ\varphi^{-1}$ is $C^\infty$.
 
-{% diagram Math/Manifolds/Differentials-1.png width="500px" alt="smooth_map" %}
-<cap>[Lee], p.34. Fig. 2.2</cap>
+{% diagram Math/Manifolds/Differentials-1.svg width="33.76em" alt="smooth_map" %}
 
 If $F$ is $C^\infty$ at every point, we simply call it a $C^\infty$ function.
 :::

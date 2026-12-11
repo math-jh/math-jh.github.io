@@ -7,6 +7,27 @@
 \usepackage{diagram-style}
 \begin{document}
 
+%%FIG sphere_chart (Examples_of_Manifolds-1.svg)
+% 예시 6. S^n 의 상반구 U_{n+1}^+ (칠함, 경계인 적도는 열린집합의 경계라 점선) 와 열린 단위공 D^n (아래, 같은 투영).
+% 점 x = (0.35, -0.55) ∈ D^n 위의 (x, f(x)), f(x) = sqrt(1 - |x|^2), 를 세로 점선으로 이어 φ_{n+1}^+ 가 마지막 좌표를 버리는 projection 임을 보인다.
+% 투영: 반지름 1.5, 올려본 각 e 에서 sin e = 0.28, cos e = 0.96. 단위구의 (a, b, h) (b 는 깊이, h 는 높이) → (1.5a, 1.5(0.28b + 0.96h)).
+\begin{tikzpicture}
+	\fill[accent1!20] (-1.5,0) arc[start angle=180, end angle=0, radius=1.5] arc[start angle=0, end angle=-180, x radius=1.5, y radius=0.42];
+	\draw (0,0) circle (1.5);
+	\draw[black!50, dashed] (1.5,0) arc[start angle=0, end angle=180, x radius=1.5, y radius=0.42];
+	\draw[accent1, dashed] (1.5,0) arc[start angle=0, end angle=-180, x radius=1.5, y radius=0.42];
+	\filldraw[fill=accent1!20, draw=accent1, dashed] (0,-3.2) ellipse[x radius=1.5, y radius=0.42];
+	\draw[black!50, dashed] (0.525,0.861) -- (0.525,-3.431);
+	\fill (0.525,0.861) circle (1.6pt);
+	\fill (0.525,-3.431) circle (1.6pt);
+	\node[left, inner sep=3pt] at (0.525,0.861) {$(x,f(x))$};
+	\node[below right, inner sep=2pt] at (0.525,-3.431) {$x$};
+	\node[accent1] at (-0.75,0) {$U_{n+1}^+$};
+	\node[right] at (-25:1.5) {$S^n$};
+	\node[right] at (1.55,-3.2) {$D^n$};
+	\draw[->] (-1.9,-0.5) -- (-1.9,-2.8) node[midway, left] {$\varphi_{n+1}^+$};
+\end{tikzpicture}
+
 %%FIG quotient_map (Examples_of_Manifolds-2.svg)
 \begin{tikzcd}
 	{\widetilde{U}_i} \\
