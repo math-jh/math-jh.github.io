@@ -45,13 +45,13 @@ exists.
 ::: Proof
 For this, it suffices to consider the following diagram:
 
-{% diagram Math/Homological_Algebra/Long_Exact_Sequence-1.svg width="32.84em" alt="long_exact_sequence" %}
+{% diagram Math/Homological_Algebra/Long_Exact_Sequence-1.svg width="32.95em" alt="long_exact_sequence" %}
 
 Here, the maps $\partial$ are all defined as in $\partial^A(a+\im d^A_{n+1})=d_n^Aa\in\ker d^A_{n-1}$. Then one can easily verify that in the diagram above, $\ker\partial^A$ equals $H_n(A)=\ker d_n^A/\im(d^A_{n+1})$ and $\coker\partial^A$ equals $H_{n-1}(A)=\ker d^A_{n-1}/\im d^A_n$.
 
 Therefore, if we only show that both the top and bottom rows are exact, the given long exact sequence is well induced by the snake lemma. To show this, consider again the following diagram:
 
-{% diagram Math/Homological_Algebra/Long_Exact_Sequence-2.svg width="22.98em" alt="long_exact_sequence_exactness" %}
+{% diagram Math/Homological_Algebra/Long_Exact_Sequence-2.svg width="23.09em" alt="long_exact_sequence_exactness" %}
 
 If we apply [§Diagram chasing, ⁋Lemma 5](/en/math/homological_algebra/diagram_chasing#lem5){: data-lid="plcik" } to this diagram, the two exact sequences
 
@@ -69,11 +69,11 @@ The long exact sequence constructed above has functoriality in the following sen
 ::: Proposition 2
 Given a chain map between two short exact sequences
 
-{% diagram Math/Homological_Algebra/Long_Exact_Sequence-3.svg width="19.34em" alt="morphism_in_SES" %}
+{% diagram Math/Homological_Algebra/Long_Exact_Sequence-3.svg width="19.45em" alt="morphism_in_SES" %}
 
 there exists a chain map
 
-{% diagram Math/Homological_Algebra/Long_Exact_Sequence-4.svg width="35.61em" alt="functoriality" %}
+{% diagram Math/Homological_Algebra/Long_Exact_Sequence-4.svg width="35.72em" alt="functoriality" %}
 
 between the corresponding long exact sequences.
 :::
@@ -138,7 +138,7 @@ Meanwhile, if we weaken the equivalence relation between two chain complexes to 
 ::: Definition 5
 Suppose two chain complexes $C,D$ and chain maps $f,g:C\rightarrow D$ are given. Then a *chain homotopy* between $f$ and $g$ is, in the diagram
 
-{% diagram Math/Homological_Algebra/Long_Exact_Sequence-5.svg width="30.61em" alt="chain_homotopy" %}
+{% diagram Math/Homological_Algebra/Long_Exact_Sequence-5.svg width="30.72em" alt="chain_homotopy" %}
 
 such that $f_n-g_n=d_{n+1}^Dh_n+h_{n-1}d_n^C$ holds, a collection of $h_n:C_n\rightarrow D_{n+1}$. If a chain homotopy between $f,g$ exists, we call $f$ and $g$ *homotopic* chain maps.
 :::
@@ -178,7 +178,7 @@ $\mathbf{K}(\mathcal{A})$ has the same objects as $\Ch(\mathcal{A})$, the set of
 
 Suppose two homotopic chain maps $f,g:C\rightarrow D$ are given. For any $u:B\rightarrow C$, $v:D\rightarrow E$, consider the two maps $vfu$ and $vgu$. Considering the following diagram
 
-{% diagram Math/Homological_Algebra/Long_Exact_Sequence-6.svg width="30.61em" alt="composition_in_homotopy_category" %}
+{% diagram Math/Homological_Algebra/Long_Exact_Sequence-6.svg width="30.72em" alt="composition_in_homotopy_category" %}
 
 we have
 

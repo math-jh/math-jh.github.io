@@ -142,7 +142,7 @@ Stable map이란 nodal Riemann surface $\widehat{\Sigma} \rightarrow M$의 J-hol
 
 Gromov compactness의 의미: J-holomorphic curve들의 sequence가 limit을 가질 때, 그 limit은 *smooth* J-holomorphic curve가 아닐 수 있으며 *bubble*들이 떨어져 나가는 nodal 구조가 형성될 수 있다. 그러나 이 nodal 구조가 *유한히 많은* bubble만 가지며 *총 homology class는 보존*된다 ($\sum_i \beta_i = \beta$).
 
-{% diagram Math/Symplectic_Geometry/J_Holomorphic_Curves-1.svg width="32.06em" alt="Gromov compactness의 bubbling: u_ν의 energy가 한 점에 모이며 neck이 좁아지고, 극한에서 P^1 bubble이 node로 붙은 nodal curve가 되어 β=β_1+β_2가 보존된다" %}
+{% diagram Math/Symplectic_Geometry/J_Holomorphic_Curves-1.svg width="32.17em" alt="Gromov compactness의 bubbling: u_ν의 energy가 한 점에 모이며 neck이 좁아지고, 극한에서 P^1 bubble이 node로 붙은 nodal curve가 되어 β=β_1+β_2가 보존된다" %}
 
 이 사실이 moduli space의 compactification(즉 *moduli space of stable maps* $\overline{\mathcal{M}}_{g, n}(M, \beta)$)을 가능하게 만든다.
 

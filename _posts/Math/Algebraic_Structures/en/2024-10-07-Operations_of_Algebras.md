@@ -74,7 +74,7 @@ $$f_i: E_i\rightarrow A$$
 
 is given by $\id_A$. For $E_1\oplus E_2$ to be a coproduct, the diagram
 
-{% diagram Math/Algebraic_Structures/Operations_of_Algebras-1.svg width="13.63em" alt="coproduct" %}
+{% diagram Math/Algebraic_Structures/Operations_of_Algebras-1.svg width="13.74em" alt="coproduct" %}
 
 must commute for some $f: E_1\oplus E_2\rightarrow A$. However, for any $(a,b)\in E_1\oplus E_2$, we must have
 

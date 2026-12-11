@@ -57,7 +57,7 @@ $$(x\star y)\star z=x\star(y\star z)$$
 
 without ambiguity $x\star y\star z$ has a well-defined meaning. Expressed as a diagram, this means that the following diagram
 
-{% diagram Math/Algebraic_Structures/Algebraic_Structures-1.svg width="11.89em" alt="associativity" %}
+{% diagram Math/Algebraic_Structures/Algebraic_Structures-1.svg width="12.00em" alt="associativity" %}
 
 commutes. Meanwhile, the preceding operations have another difference.
 
@@ -71,7 +71,7 @@ always holds, then $\star$ is said to be *commutative*, and the magma $A$ is cal
 
 Commutativity means that the following diagram
 
-{% diagram Math/Algebraic_Structures/Algebraic_Structures-2.svg width="13.94em" alt="commutativity" %}
+{% diagram Math/Algebraic_Structures/Algebraic_Structures-2.svg width="14.05em" alt="commutativity" %}
 
 commutes. Here, $\sigma$ is the function defined by $(x,y)\mapsto (y,x)$.
 

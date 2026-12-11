@@ -248,7 +248,7 @@ Now let us prove properties of $\Omega_{E/A}$. From now on, every ring is commut
 ::: Proposition 11
 Suppose that the following commutative diagram
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-1.svg width="6.35em" alt="change_of_base_ring-1" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-1.svg width="6.46em" alt="change_of_base_ring-1" %}
 
 is given, and let us regard $E,E'$ as $A,A'$-algebras, respectively, via the vertical maps. Then there exists a unique $A$-linear mapping
 
@@ -256,7 +256,7 @@ $$\nu: \Omega_{E/A} \rightarrow \Omega_{E'/A'}$$
 
 making the following diagram commute:
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-2.svg width="11.54em" alt="change_of_base_ring-2" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-2.svg width="11.65em" alt="change_of_base_ring-2" %}
 :::
 ::: Proof
 The proof is nothing but an appropriate use of the other universal properties employed in proving [Proposition 8](#prop8){: data-lid="5h9gb" }.
@@ -276,7 +276,7 @@ $$\Hom_E(\Omega_A(E), M)\cong\Der_A(E, M)$$
 
 given by the universal property of [Proposition 8](#prop8){: data-lid="w5u4e" }, we obtain the following commutative diagram:
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-3.svg width="29.41em" alt="change_of_base_ring-3" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-3.svg width="29.52em" alt="change_of_base_ring-3" %}
 
 Here the vertical map on the right is the composite of the above isomorphism and the isomorphism of [\[Algebraic Structures\] §Change of Scalars, ⁋Proposition 6](/en/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="mrxt7" },
 
@@ -327,7 +327,7 @@ $$E'\overset{d_{E'/A}}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\
 
 Then again by the universal property, there exists the following commutative diagram:
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-4.svg width="25.13em" alt="change_of_base_ring-4" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-4.svg width="25.24em" alt="change_of_base_ring-4" %}
 
 Now we introduce two frequently used exact sequences.
 

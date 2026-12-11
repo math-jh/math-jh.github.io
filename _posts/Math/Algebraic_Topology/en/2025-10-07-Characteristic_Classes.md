@@ -173,7 +173,7 @@ $$H^k(D(E), S(E))\cong H^k(E, E_0)\cong H^{k-n}(B)$$
 
 and for the second term we obtain $H^k(D(E))\cong H^k(B)$ via the retraction. Through these identifications we obtain the following commutative diagram
 
-{% diagram Math/Algebraic_Topology/Characteristic_Classes-1.svg width="40.87em" alt="pair cohomology exact sequence and Gysin exact sequence" %}
+{% diagram Math/Algebraic_Topology/Characteristic_Classes-1.svg width="40.98em" alt="pair cohomology exact sequence and Gysin exact sequence" %}
 
 where the maps in the second sequence are obtained by transporting the maps in the upper exact sequence along the vertical isomorphisms. Concretely, let us follow the first morphism $H^{k-n}(B)\rightarrow H^k(B)$. Using the Thom isomorphism $\Phi:\alpha\mapsto p^\ast\alpha\smile u$ to lift $\alpha\in H^{k-n}(B)$ to $H^k(E, E_0)$ and then composing with the first morphism $j^\ast$ in the upper row yields
 
@@ -313,7 +313,7 @@ $$f=(f_1, f_2): B\rightarrow \CP^\infty\times\CP^\infty$$
 
 we obtain the following commutative diagram between bases
 
-{% diagram Math/Algebraic_Topology/Characteristic_Classes-2.svg width="20.62em" alt="Decomposition of classifying maps" %}
+{% diagram Math/Algebraic_Topology/Characteristic_Classes-2.svg width="20.73em" alt="Decomposition of classifying maps" %}
 
 and therefore showing the identity over $B$ for $L, L'$
 

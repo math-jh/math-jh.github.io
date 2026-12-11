@@ -169,7 +169,7 @@ $$[X,\B G]\rightarrow\{\text{principal $G$-bundles over $X$}\}/{\cong};\qquad [f
 
 is a well-defined bijection, and is natural in the sense that it is compatible with pullback along a morphism $X'\rightarrow X$.
 
-{% diagram Math/Algebraic_Topology/Classifying_Spaces-1.svg width="8.21em" alt="Pullback square of the classifying map" %}
+{% diagram Math/Algebraic_Topology/Classifying_Spaces-1.svg width="8.32em" alt="Pullback square of the classifying map" %}
 
 :::
 ::: Proof

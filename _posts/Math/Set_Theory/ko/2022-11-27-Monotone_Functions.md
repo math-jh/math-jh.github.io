@@ -87,7 +87,7 @@ $$m\prec n\iff ((n-m\text{ is even}) \wedge (m<n))$$
 
 으로 정의하고, 이 집합을 $A$라 하자. 즉, $A$에서는 짝수는 짝수끼리, 홀수는 홀수끼리 크기 비교가 가능하지만 짝수와 홀수의 크기 비교는 불가능하다. 또, 자연수 집합 $\mathbb{N}$에 일상적인 strict order $<$를 부여한 ordered set을 $B$라 하자. 그럼 $A$에서 $B$로의 함수 $m\mapsto \lfloor m/2\rfloor$은 순증가지만 단사함수는 아니다.
 
-{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="12.88em" alt="두 chain을 하나로 포개는 순증가함수" %}
+{% diagram Math/Set_Theory/Monotone_Functions-1.svg width="12.99em" alt="두 chain을 하나로 포개는 순증가함수" %}
 :::
 
 ::: 명제 6

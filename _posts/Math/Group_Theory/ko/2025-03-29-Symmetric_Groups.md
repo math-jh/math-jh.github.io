@@ -183,7 +183,7 @@ $$(x_{\sigma(i)}-x_{\sigma(j)})=\begin{cases}(x_{\sigma(i)}-x_{\sigma(j)})&\text
 
 [정의 9](#def9){: data-lid="1lor1" }로부터, $\sigma$가 $a<b$인 두 수 $a$와 $b$를 서로 바꾸는 transposition이라면 그 inversion은 $a<j<b$인 $(a,j)$가 $b-a-1$개, $a<i<b$인 $(i,b)$가 $b-a-1$개, 그리고 $(a,b)$ 하나로 총 $2(b-a)-1$개이므로 $\sgn(\sigma)=-1$이다. 각 $i$를 $\sigma(i)$와 선분으로 이어 보면, $i<j$인 pair $(i,j)$가 inversion인 것은 $i$와 $j$에서 출발한 두 선분이 교차하는 것과 같다. 가령 $n=6$, $a=2$, $b=5$이면 다음 그림
 
-{% diagram Math/Group_Theory/Symmetric_Groups-1.svg width="21.76em" alt="transposition (2 5)의 inversion과 선분의 교차" %}
+{% diagram Math/Group_Theory/Symmetric_Groups-1.svg width="21.87em" alt="transposition (2 5)의 inversion과 선분의 교차" %}
 
 과 같이 $2$와 $5$에서 출발한 두 선분이 서로 한 번, 그리고 $3$, $4$에서 출발한 선분과 각각 한 번씩 교차하여 교차점이 $5$개이다.
 

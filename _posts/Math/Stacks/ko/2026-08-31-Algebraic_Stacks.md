@@ -45,7 +45,7 @@ $$f(x),g(y): \ast\rightarrow \mathcal{Z}(T)$$
 
 일반적으로 $2$-category에서 commuting 조건을 생각할 때는 $2$-commutative 조건을 주로 생각한다. 예를 들어 다음 triangle을 생각하자.
 
-{% diagram Math/Stacks/Algebraic_Stacks-1.svg width="12.05em" alt="2-commutative triangle" %}
+{% diagram Math/Stacks/Algebraic_Stacks-1.svg width="12.16em" alt="2-commutative triangle" %}
 
 이 triangle이 $2$-commutative하다는 것은 세 $1$-morphism $p,q,r$와 함께 합성 $q\circ p$와 $r$을 잇는 invertible $2$-morphism
 
@@ -53,7 +53,7 @@ $$\alpha:q\circ p\Rightarrow r$$
 
 가 지정되었다는 뜻이다. 따라서 이 diagram의 자료는 $(p,q,r,\alpha)$로 주어진다. 이를 지금의 상황에 적용하면 다음 diagram을 얻는다.
 
-{% diagram Math/Stacks/Algebraic_Stacks-2.svg width="14.89em" alt="stack의 2-commutative cone" %}
+{% diagram Math/Stacks/Algebraic_Stacks-2.svg width="15.00em" alt="stack의 2-commutative cone" %}
 
 Diagram 중앙의 $\alpha$는 $\mathcal{X}(T)$와 $\mathcal{Y}(T)$ 사이에 놓여 있으며, 두 path가 주는 합성 $f\circ x,g\circ y:\ast\rightarrow\mathcal{Z}(T)$을 잇는 $2$-morphism을 나타낸다. 이를 위에서 살펴본 $\mathcal{Z}(T)$에서의 morphism의 언어로 옮겨오면, 이 cone의 자료는 triple
 
@@ -274,7 +274,7 @@ $\pi$의 functoriality는 $u$의 base change가 trivial torsor의 base change와
 ::: 명제 9
 [명제 8](#prop8){: data-lid="aa4lj" }의 morphism $\pi:U\rightarrow[U/G]$에 대하여, 다음 diagram
 
-{% diagram Math/Stacks/Algebraic_Stacks-3.svg width="10.10em" alt="atlas의 base change" %}
+{% diagram Math/Stacks/Algebraic_Stacks-3.svg width="10.21em" alt="atlas의 base change" %}
 
 은 2-fiber product diagram이다. 
 :::

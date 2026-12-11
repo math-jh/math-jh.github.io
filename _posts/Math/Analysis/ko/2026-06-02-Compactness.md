@@ -124,7 +124,7 @@ $$e_n(x)=\max\Bigl(0,1-\frac{\lvert x-c_n\rvert}{h_n}\Bigr)$$
 
 로 정의한다. $e_n$은 $[1/(n+1),1/n]$ 밖에서 $0$이고 $c_n$에서 값 $1$을 가지므로 $\lVert e_n\rVert=1$이다. 서로 다른 구간들은 끝점에서만 만나므로 $n\neq m$이면 $e_m(c_n)=0$이고, 따라서 $d(e_n,e_m)\geq\lvert e_n(c_n)-e_m(c_n)\rvert=1$이다. 점들 사이의 거리가 모두 $1$ 이상이므로 $(e_n)$의 어떤 부분수열도 Cauchy sequence가 아니고, 수렴하지 않는다.
 
-{% diagram Math/Analysis/Compactness-1.svg width="27.84em" alt="서로소인 구간 위에 세운 봉우리 e_n" %}
+{% diagram Math/Analysis/Compactness-1.svg width="27.95em" alt="서로소인 구간 위에 세운 봉우리 e_n" %}
 
 $\mathbb{R}^n$에서는 bounded 점열이 수렴하는 부분수열을 갖지만, 함수공간에서는 이 성질이 깨진다. $e_n$이 서로 다른 구간에 봉우리를 하나씩 세워 서로 멀어지는 것이 원인이다.
 :::

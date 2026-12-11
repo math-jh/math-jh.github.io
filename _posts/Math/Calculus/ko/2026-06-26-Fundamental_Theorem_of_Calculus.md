@@ -41,7 +41,7 @@ $$m_h \leq \frac{F(x+h)-F(x)}{h} \leq M_h$$
 
 이 성립한다. 
 
-{% diagram Math/Calculus/Fundamental_Theorem_of_Calculus-1.svg width="27.61em" alt="띠의 넓이를 두 직사각형으로 끼우기" %}
+{% diagram Math/Calculus/Fundamental_Theorem_of_Calculus-1.svg width="27.72em" alt="띠의 넓이를 두 직사각형으로 끼우기" %}
 
 이제 $h \rightarrow 0$일 때 구간 $[x, x+h]$가 한 점 $x$로 줄어들고, $f$의 연속성에 의해 $m_h, M_h \rightarrow f(x)$이므로, [§함수의 극한, ⁋명제 8](/ko/math/calculus/functions_and_limits#prop8){: data-lid="uw3oh" }에 의해 평균변화율이 $f(x)$로 수렴한다. $h<0$인 경우도 비슷한 방식으로 증명을 완료할 수 있다. 
 :::

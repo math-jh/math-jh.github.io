@@ -308,7 +308,7 @@ Exterior product $\gamma_1\times\gamma_2$는 $k_1+k_2$차원의 class이며, 이
 
 이제 $\Delta_S^!(\gamma_1\times\gamma_2)$가 실제로 무엇을 계산하는지 풀어 쓰자. 우리는 [정의 3](#def3){: data-lid="f5act" } 앞에서 다음 diagram이 cartesian임을 확인하였다.
 
-{% diagram Math/Gromov_Witten_Theory/Refined_Gysin_Morphism-1.svg width="14.81em" alt="fiber product as the pullback of the diagonal" %}
+{% diagram Math/Gromov_Witten_Theory/Refined_Gysin_Morphism-1.svg width="14.92em" alt="fiber product as the pullback of the diagonal" %}
 
 즉 이는 [정의 3](#def3){: data-lid="qyn7v" }에서 
 

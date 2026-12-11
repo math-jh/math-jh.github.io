@@ -140,7 +140,7 @@ $$\varphi_i[x^1,\ldots, x^{n+1}]=\left(\frac{x^1}{x^i},\ldots,\frac{x^{i-1}}{x^i
 
 으로 정의하면[^1] 함수 $\varphi_i\circ\pi\vert_{\tilde{U}_i}$가 연속이고 따라서 [\[위상수학\] §몫공간, ⁋명제 4](/ko/math/topology/quotient_spaces#prop4){: data-lid="3wmw5" }에 의해 $\varphi_i$ 또한 연속이다. 
 
-{% diagram Math/Manifolds/Examples_of_Manifolds-2.svg width="7.46em" alt="quotient_map" %}
+{% diagram Math/Manifolds/Examples_of_Manifolds-2.svg width="7.57em" alt="quotient_map" %}
 
 뿐만 아니라 다음의 연속함수
 

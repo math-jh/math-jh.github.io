@@ -126,7 +126,7 @@ $$f'(x)=1-\frac{1}{1+x}=\frac{x}{1+x}$$
 
 so $f'$ is negative on $-1<x<0$ and positive on $x>0$. By [Proposition 7](#prop7){: data-lid="11ha4" }, $f$ is strictly decreasing on $(-1, 0]$ and strictly increasing on $[0, \infty)$, so if $-1<x<0$ then $f(x)>f(0)=0$, and if $x>0$ then $f(x)>f(0)=0$. Thus, in both cases, $x>\ln(1+x)$.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-2.svg width="28.57em" alt="Comparison of ln(1+x) and x" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-2.svg width="28.68em" alt="Comparison of ln(1+x) and x" %}
 :::
 
 Meanwhile, slightly shifting our perspective on the identity $f(b)-f(a)=f'(c)(b-a)$ in [Theorem 4](#thm4){: data-lid="0aups" } yields a more quantitative result: the minimum and maximum values of $f'(x)$ on the interval $[a,b]$ control the difference in function values.
@@ -173,7 +173,7 @@ $$f'(x)=3x^2+1>0$$
 
 so $f'$ has no roots; hence, taking $k=0$ in [Proposition 10](#prop10){: data-lid="v03on" } shows that $f$ has at most one root, and therefore there is *exactly* one real root.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-4.svg width="23.25em" alt="Graph of x^3+x-1" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-4.svg width="23.36em" alt="Graph of x^3+x-1" %}
 :::
 
 Recall from [Theorem 2](#thm2){: data-lid="nc9bw" } that local extrema occur only at critical points. To find the local extrema, we therefore first locate the critical points (which are relatively easy to find) and then determine which of them actually yield local extrema. The next proposition assists in this process.
@@ -203,7 +203,7 @@ $$f\left(-\frac{3}{2}\right)=\frac{9}{8}, \qquad f(-1)=2, \qquad f(1)=-2, \qquad
 
 Thus the maximum is $65/8$ at the endpoint $x=5/2$, and the minimum is $-2$ at $x=1$. In particular, the local maximum $2$ at $x=-1$ is not the maximum, and if the endpoints were omitted from the candidates, the maximum would be missed.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-5.svg width="25.98em" alt="Maximum and minimum of x^3-3x on [-3/2,5/2]" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-5.svg width="26.09em" alt="Maximum and minimum of x^3-3x on [-3/2,5/2]" %}
 :::
 
 ## Extrema and Convexity Tests
@@ -220,7 +220,7 @@ holds. If the reverse inequality holds, it is said to be *concave*.
 
 In other words, saying that $f$ is convex means that when we consider the line joining two points $(x_1, f(x_1))$ and $(x_2, f(x_2))$ on the graph, the graph of the function between these two points always lies below this line, while being concave means that it always lies above this line.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-6.svg width="47.83em" alt="Convex and concave functions" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-6.svg width="47.94em" alt="Convex and concave functions" %}
 
 However, since the inequality in the definition includes equality, a linear function is by definition always both concave and convex.
 
@@ -276,7 +276,7 @@ Meanwhile, by [Proposition 16](#prop16){: data-lid="df5mp" }, we can also confir
 
 Finally, since $\lim_{x\rightarrow\infty} x e^{-x}=0$ and $\lim_{x\rightarrow -\infty} x e^{-x}=-\infty$, the graph rises from negative infinity on the left, reaches its highest point $e^{-1}$ at $x=1$, and then changes the direction of its bend at $x=2$, descending as it gets arbitrarily close to the $x$-axis.
 
-{% diagram Math/Calculus/Mean_Value_Theorem-7.svg width="24.73em" alt="Graph of xe^{-x}" %}
+{% diagram Math/Calculus/Mean_Value_Theorem-7.svg width="24.84em" alt="Graph of xe^{-x}" %}
 :::
 
 ## Indeterminate Limits and L'Hôpital's Rule

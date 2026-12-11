@@ -147,7 +147,7 @@ $$
 
 Hodge 정리는 위상적 불변량인 de Rham cohomology를 해석적·계량적 대상인 조화형식으로 실현한다. Cohomology class라는 형식들의 infinite-dimensional affine 공간이, 계량을 하나 정하는 순간 그 안의 유일한 조화형식이라는 한 점으로 응축되고, 이 점들이 유한차원 공간 $\mathcal{H}^k$를 이루는 것이다.
 
-{% diagram Math/Complex_Geometry/Hodge_Theory-1.svg width="24.38em" alt="닫힌형식의 공간 H^k ⊕ dΩ^{k-1} 안에서 cohomology class h + dΩ^{k-1}은 dΩ^{k-1} 방향의 직선이고, 원점에서 이 직선에 내린 수선의 발이 조화 대표 h이다" %}
+{% diagram Math/Complex_Geometry/Hodge_Theory-1.svg width="24.49em" alt="닫힌형식의 공간 H^k ⊕ dΩ^{k-1} 안에서 cohomology class h + dΩ^{k-1}은 dΩ^{k-1} 방향의 직선이고, 원점에서 이 직선에 내린 수선의 발이 조화 대표 h이다" %}
 
 이 정리는 임의의 콤팩트 지향 Riemannian manifold에서 성립하며, 복소구조나 Kähler 조건을 전혀 요구하지 않는다. Complex manifold에서는 같은 논법이 $\bar{\partial}$에 대해서도 작동하여, $\Delta_{\bar{\partial}} = \bar{\partial}\bar{\partial}^\ast + \bar{\partial}^\ast\bar{\partial}$의 kernel $\mathcal{H}^{p,q}_{\bar{\partial}}$가 Dolbeault cohomology를 실현한다. 곧 콤팩트 Hermitian manifold에서 $H^{p,q}_{\bar{\partial}}(X) \cong \mathcal{H}^{p,q}_{\bar{\partial}}(X)$가 성립한다. 여기서 $\Delta_d$와 $\Delta_{\bar{\partial}}$는 서로 무관한 작용소이며, 이 둘을 묶는 것이 바로 Kähler 조건이다.
 

@@ -298,7 +298,7 @@ Dense라는 것은 내부가 크다는 뜻이 아니다. $\mathbb{Q}$는 $\mathb
 
 $C_0 = [0, 1]$에서 시작하여, $C_k$가 길이 $3^{-k}$인 $2^k$개의 서로소인 닫힌구간의 합집합일 때 각 구간 $[s, s + 3^{-k}]$에서 열린 가운데 삼분의 일 $(s + 3^{-k-1}, s + 2\cdot 3^{-k-1})$을 제거하여 $C_{k+1}$을 얻는다. 각 구간이 $[s, s + 3^{-k-1}]$과 $[s + 2\cdot 3^{-k-1}, s + 3^{-k}]$로 나뉘므로 $C_{k+1}$은 길이 $3^{-k-1}$인 $2^{k+1}$개의 서로소인 닫힌구간의 합집합이다. $C_0 \supseteq C_1 \supseteq C_2 \supseteq \cdots$이고, *Cantor 집합*은 $C = \bigcap_{k \geq 0} C_k$이다.
 
-{% diagram Math/Analysis/Metric_Spaces-2.svg width="27.54em" alt="Cantor 집합의 구성 C_0부터 C_3까지" %}
+{% diagram Math/Analysis/Metric_Spaces-2.svg width="27.65em" alt="Cantor 집합의 구성 C_0부터 C_3까지" %}
 
 ::: 명제 23
 $\mathbb{R}$의 Cantor 집합 $C$는 닫힌집합이고, 내부가 비어 있으며, 비가산집합이다.

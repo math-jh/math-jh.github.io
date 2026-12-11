@@ -47,7 +47,7 @@ For example, consider the algebraic closure $\overline{\mathbb{Q}}$ of $\mathbb{
 
 Now, base-changing $\varphi$ by $\Spec\overline{\mathbb{Q}}\rightarrow\Spec\mathbb{Q}$, we obtain the following pullback diagram
 
-{% diagram Math/Scheme_Theory/Dimension_Schemes-1.svg width="13.60em" alt="pullback" %}
+{% diagram Math/Scheme_Theory/Dimension_Schemes-1.svg width="13.71em" alt="pullback" %}
 
 where the left vertical map
 
@@ -130,7 +130,7 @@ $$\Spec A[t]\rightarrow \Spec A$$
 
 First, looking at the singular point of the curve $\Spec A$, namely the origin $\mathfrak{m}=(t^2,t^3)\in\Spec A$, the fiber of the above map at this point is given by the following pullback diagram:
 
-{% diagram Math/Scheme_Theory/Dimension_Schemes-2.svg width="17.35em" alt="cusp-fiber" %}
+{% diagram Math/Scheme_Theory/Dimension_Schemes-2.svg width="17.46em" alt="cusp-fiber" %}
 
 namely, by the following scheme:
 

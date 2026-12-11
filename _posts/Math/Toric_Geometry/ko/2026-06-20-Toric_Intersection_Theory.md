@@ -256,7 +256,7 @@ $$\sigma_{01} = \rho_0 + \rho_1, \quad \sigma_{02} = \rho_0 + \rho_2, \quad \rho
 
 을 가지며, 각 maximal cone의 두 generator가 $\mathbb{Z}^2$의 basis를 이루므로 ($\det$가 모두 $\pm 1$) $X_{\Sigma'}$은 smooth complete이다. 이 $X_{\Sigma'}$이 $\mathbb{P}^2$를 한 점에서 blow-up한 surface $\Bl_p \mathbb{P}^2$이며, 새 ray $\rho_3$이 exceptional divisor $E = D_{\rho_3}$에 대응한다.
 
-{% diagram Math/Toric_Geometry/Toric_Intersection_Theory-1.svg width="28.84em" alt="Bl_p P^2의 fan Σ'(σ_12를 새 ray v_3=e_1+e_2로 star subdivision)과, 대응하는 polytope인 꼭짓점을 잘라낸 사다리꼴: 새 변이 exceptional divisor E이다" %}
+{% diagram Math/Toric_Geometry/Toric_Intersection_Theory-1.svg width="28.95em" alt="Bl_p P^2의 fan Σ'(σ_12를 새 ray v_3=e_1+e_2로 star subdivision)과, 대응하는 polytope인 꼭짓점을 잘라낸 사다리꼴: 새 변이 exceptional divisor E이다" %}
 
 이제 Chow ring을 계산한다. Cone을 이루지 않는 ray 쌍은 $\{\rho_0, \rho_3\}$ (원점에서 멀어지는 방향이 정반대), $\{\rho_1, \rho_2\}$ (원래 $\sigma_{12}$였으나 subdivision으로 직접 cone을 이루지 않게 됨) 두 가지이다. 따라서
 

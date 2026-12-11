@@ -203,7 +203,7 @@ $$\begin{aligned}L(x_1)&=\alpha_{11}y_1+\alpha_{21}y_2+\cdots+\alpha_{m1}y_m\\L(
 
 holds. If we view the dual map $L^\ast:W^\ast\rightarrow V^\ast$ via the identifications $\varphi$ above as a map from $W$ to $V$, that is, if from the following diagram
 
-{% diagram Math/Linear_Algebra/Bilinear_Form-1.svg width="8.27em" alt="identification" %}
+{% diagram Math/Linear_Algebra/Bilinear_Form-1.svg width="8.38em" alt="identification" %}
 
 we consider the map $L':W\rightarrow V$ defined thereby, then one can verify that the matrix representation of this linear map with respect to the two bases $\mathcal{C}'$ and $\mathcal{B}'$ is $[L']_{\mathcal{B}'}^{\mathcal{C}'}=\bigl([L]_\mathcal{C}^\mathcal{B}\bigr)^t$.
 
@@ -238,7 +238,7 @@ $$V=\ker L\oplus(\ker L)^\perp,\qquad W=\im L\oplus(\im L)^\perp$$
 
 and in particular, if $\langle-,-\rangle$ is positive-definite, then every subspace is non-degenerate, so this decomposition always holds.
 
-{% diagram Math/Linear_Algebra/Bilinear_Form-2.svg width="25.66em" alt="The four fundamental subspaces and the maps L, L*" %}
+{% diagram Math/Linear_Algebra/Bilinear_Form-2.svg width="25.77em" alt="The four fundamental subspaces and the maps L, L*" %}
 
 ## Orthogonal Basis
 

@@ -86,7 +86,7 @@ cannot be evaluated from the inside because the antiderivative of $e^{y^2}$ is n
 
 $$\int_0^1 \int_0^y e^{y^2} \dd{x} \dd{y}=\int_0^1 y e^{y^2} \dd{y}=\frac{1}{2}(e-1)$$
 
-{% diagram Math/Calculus/Multiple_Integrals-1.svg width="31.42em" alt="Vertical and horizontal strips of the triangular region" %}
+{% diagram Math/Calculus/Multiple_Integrals-1.svg width="31.52em" alt="Vertical and horizontal strips of the triangular region" %}
 :::
 
 ## Change of Variables
@@ -104,7 +104,7 @@ $$J_{\mathbf{T}}=\begin{pmatrix} \partial x_1/\partial u_1 & \cdots & \partial x
 :::
 Here again, since we have chosen to treat linear algebra as a black box, we defer the proof to analysis. What matters, in any case, is the intuition: the absolute value of the Jacobian determinant $\lvert\det J_{\mathbf{T}}\rvert$ is the local factor by which $\mathbf{T}$ scales volume. That is, a small box in $\mathbf{u}$-space is mapped by $\mathbf{T}$ to a small parallelepiped in $\mathbf{x}$-space whose volume is that of the original box multiplied by $\lvert\det J_{\mathbf{T}}\rvert$, so the volume element transforms as $\dd{V}=\lvert\det J_{\mathbf{T}}(\mathbf{u})\rvert \dd{V'}$. Substituting this relation into the Riemann sum and taking the limit yields [Theorem 4](#thm4){: data-lid="mx10j" }, and the absolute value is included because volume is always positive.
 
-{% diagram Math/Calculus/Multiple_Integrals-2.svg width="31.34em" alt="A small rectangle and the parallelogram approximation of its image" %}
+{% diagram Math/Calculus/Multiple_Integrals-2.svg width="31.45em" alt="A small rectangle and the parallelogram approximation of its image" %}
 
 The most common use of change of variables is switching coordinate systems, and since we have only introduced determinants of $2\times 2$ and $3\times 3$ matrices, those exhaust our examples.
 

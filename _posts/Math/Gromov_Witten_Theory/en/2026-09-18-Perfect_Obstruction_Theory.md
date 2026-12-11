@@ -128,7 +128,7 @@ $$\tau_{\geq-1}\LL_{Z(s)}=[\at{-1}{\mathcal{I}/\mathcal{I}^2}\rightarrow\at{0}{\
 
 the morphism $\phi:E^\bullet\rightarrow\tau_{\geq-1}\LL_{Z(s)}$ is given by the following diagram:
 
-{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-1.svg width="10.88em" alt="morphism from the local complex to the truncated cotangent complex" %}
+{% diagram Math/Gromov_Witten_Theory/Perfect_Obstruction_Theory-1.svg width="10.99em" alt="morphism from the local complex to the truncated cotangent complex" %}
 
 In particular, in degree $-1$, it is defined by descending the pairing with the section $s$, $s^\vee:E^\vee\rightarrow\mathcal{O}_X$, to $\mathcal{I}/\mathcal{I}^2$. Since the image of $s^\vee$ is precisely $\mathcal{I}$, this is a surjection, so this complex indeed becomes a perfect obstruction theory.
 

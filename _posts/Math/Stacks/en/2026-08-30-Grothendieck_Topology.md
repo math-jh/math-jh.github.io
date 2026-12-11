@@ -142,7 +142,7 @@ In other words, a matching family is local data given over a covering sieve, and
 ::: Proposition 10
 Suppose the Grothendieck topology $\tau$ comes from a pretopology $\Cov$. ([Proposition 5](#prop5){: data-lid="3794g" }) A presheaf $F:\mathcal{C}^\op \rightarrow \Set$ is a sheaf if and only if, for every covering family $\{f_i: U_i \rightarrow U\}\in \Cov(U)$, the following diagram
 
-{% diagram Math/Stacks/Grothendieck_Topology-1.svg width="21.82em" alt="equalizer of the sheaf condition" %}
+{% diagram Math/Stacks/Grothendieck_Topology-1.svg width="21.93em" alt="equalizer of the sheaf condition" %}
 
 is an equalizer. Here $e(x)=(F(f_i)(x))_i$, and the two morphisms $p, q$ are the restrictions along the two projections $\pr_1: U_i\times_U U_j \rightarrow U_i$ and $\pr_2: U_i\times_U U_j \rightarrow U_j$, given respectively by $p((s_i)_i)=(F(\pr_1)(s_i))_{i, j}$ and $q((s_i)_i)=(F(\pr_2)(s_j))_{i, j}$. $F$ is separated if and only if $e$ is injective in the same diagram.
 :::

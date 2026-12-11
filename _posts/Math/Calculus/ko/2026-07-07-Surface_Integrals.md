@@ -35,7 +35,7 @@ $$\mathbf{N}=\mathbf{r}_u \times \mathbf{r}_v$$
 
 위의 과정을 통해 곡면을 매개변수 영역의 작은 직사각형들로 쪼개면, 각 조각은 접평면 위의 작은 평행사변형, 더 구체적으로는 $\mathbf{r}_u\Delta u$와 $\mathbf{r}_v\Delta v$가 만드는 평행사변형으로 근사된다. 이 넓이가 $\lVert \mathbf{r}_u \times \mathbf{r}_v\rVert\Delta u\Delta v$이므로, 이를 모아 극한을 취하면 곡면의 넓이를 계산할 수 있다. 
 
-{% diagram Math/Calculus/Surface_Integrals-1.svg width="31.47em" alt="매개변수 영역의 작은 직사각형과 곡면 위의 조각, 접평면 위의 평행사변형" %}
+{% diagram Math/Calculus/Surface_Integrals-1.svg width="31.58em" alt="매개변수 영역의 작은 직사각형과 곡면 위의 조각, 접평면 위의 평행사변형" %}
 
 ::: 정의 2
 정칙인 매개곡면 $\mathbf{r}\colon D \rightarrow \mathbb{R}^3$의 *곡면넓이<sub>surface area</sub>*는

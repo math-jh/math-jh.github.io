@@ -116,7 +116,7 @@ $S$ 위의 group scheme homomorphism $\varphi: G \rightarrow H$에 대하여, $H
 ::: 증명
 먼저 closed embedding은 base change에 대해 보존된다. ([§닫힌 부분스킴, ⁋명제 3](/ko/math/scheme_theory/closed_subschemes#prop3){: data-lid="004ns" }) 이제 $\vartheta_H:H\rightarrow S$를 structure morphism이라 하고, 다음의 diagram을 생각하자.
 
-{% diagram Math/Scheme_Theory/Group_Schemes-1.svg width="11.23em" alt="section_as_base_change" %}
+{% diagram Math/Scheme_Theory/Group_Schemes-1.svg width="11.33em" alt="section_as_base_change" %}
 
 여기서 $\epsilon_H$가 $\vartheta_H$의 section이므로 $\vartheta_H\circ\epsilon_H=\id_S$이고, 따라서
 
@@ -174,7 +174,7 @@ $$\lambda:=\rho_G(\id_G)\in F(G)=\Aut_{\mathcal{O}_G}(\mathcal{E}_G)$$
 
 하나로 완전히 결정된다. 여기에서 $\vartheta:G\rightarrow S$에 대해 $\mathcal{E}_G=\vartheta^\ast\mathcal{E}$이다. 실제로 임의의 $S$-scheme $T$와 $T$-point $g\in G(T)=\Hom_S(T, G)$에 대하여, 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Group_Schemes-2.svg width="9.23em" alt="naturality" %}
+{% diagram Math/Scheme_Theory/Group_Schemes-2.svg width="9.34em" alt="naturality" %}
 
 을 생각하면
 
@@ -225,7 +225,7 @@ $$\varrho_E: G(E) \rightarrow \Aut_E(V\otimes_AE)$$
 
 여기에서 $\varrho$의 naturality는 임의의 $A$-algebra homomorphism $\phi: E \rightarrow E'$에 대하여 다음의 diagram
 
-{% diagram Math/Scheme_Theory/Group_Schemes-3.svg width="36.16em" alt="naturality of representation" %}
+{% diagram Math/Scheme_Theory/Group_Schemes-3.svg width="36.27em" alt="naturality of representation" %}
 
 이 commute한다는 것이다. 
 
@@ -388,7 +388,7 @@ $$\text{Zariski}\implies\text{étale}\implies\text{fppf}$$
     
     을 생각하자. ([예시 3](#ex3){: data-lid="9rzq2" }) 이는 두 점 집합이며 각각의 점들이 $\mathbb{R}$의 정보를 갖고 있는 group scheme이다. 이제 이것이 또 다른 한점집합인 $\Spec \mathbb{C}$ 위에 작용하는 상황을 본다. 이를 위해 complex conjugation을 $c$라 표기하면, 이 위의 group scheme action $\varrho: G\times_SP\rightarrow P$를 다음의 diagram
 
-    {% diagram Math/Scheme_Theory/Group_Schemes-4.svg width="13.92em" alt="action_definition" %}
+    {% diagram Math/Scheme_Theory/Group_Schemes-4.svg width="14.03em" alt="action_definition" %}
 
     으로 정의할 수 있다. 직관적으로 $\varrho$는 한 성분 $P$는 $\id_P$로 그대로 옮겨지되, 다른 성분 $P$는 $c$가 유도하는 사상으로 옮겨지는 것이다. 
 

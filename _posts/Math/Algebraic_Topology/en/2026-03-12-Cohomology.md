@@ -43,7 +43,7 @@ $$0 \rightarrow Z_\bullet\otimes_\mathbb{Z}A \rightarrow C_\bullet\otimes_\mathb
 
 is also a split short exact sequence. This is because the splitting gives a direct sum decomposition $C_\bullet\cong Z_\bullet\oplus B_{\bullet-1}$, and since the tensor product commutes with direct sums, this decomposition is preserved as is even after $\otimes_\mathbb{Z}A$. At this point, writing these out, it is of the form of the following commutative diagram 
 
-{% diagram Math/Algebraic_Topology/Cohomology-1.svg width="31.09em" alt="snake_lemma" %}
+{% diagram Math/Algebraic_Topology/Cohomology-1.svg width="31.20em" alt="snake_lemma" %}
 
 and therefore, by [\[Homological Algebra\] §Long Exact Sequences, ⁋Theorem 1](/en/math/homological_algebra/long_exact_sequence#thm1){: data-lid="8v7n3" }, we obtain the following long exact sequence
 

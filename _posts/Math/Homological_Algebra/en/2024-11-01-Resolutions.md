@@ -24,21 +24,21 @@ Fix an abelian category $\mathcal{A}$.
 
 1. In $\mathcal{A}$, an object $P$ is called a *projective object* if whenever the following diagram
     
-    {% diagram Math/Homological_Algebra/Resolutions-1.svg width="9.44em" alt="Projective_object-1" %}
+    {% diagram Math/Homological_Algebra/Resolutions-1.svg width="9.55em" alt="Projective_object-1" %}
 
     is given, there exists at least one $P \rightarrow B$ making the following diagram
 
-    {% diagram Math/Homological_Algebra/Resolutions-2.svg width="9.44em" alt="Projective_object-2" %}
+    {% diagram Math/Homological_Algebra/Resolutions-2.svg width="9.55em" alt="Projective_object-2" %}
 
     commute.  
     If in $\mathcal{A}$, for every object $A$, there exists a suitable projective object $P$ such that $P \rightarrow A \rightarrow 0$ is exact, we say that $\mathcal{A}$ has *enough projectives*. 
 2. In $\mathcal{A}$, an object $I$ is called an *injective object* if whenever the following diagram
     
-    {% diagram Math/Homological_Algebra/Resolutions-3.svg width="9.40em" alt="Injective_object-1" %}
+    {% diagram Math/Homological_Algebra/Resolutions-3.svg width="9.51em" alt="Injective_object-1" %}
 
     is given, there exists at least one $B \rightarrow I$ making the following diagram
 
-    {% diagram Math/Homological_Algebra/Resolutions-4.svg width="9.40em" alt="Injective_object-2" %}
+    {% diagram Math/Homological_Algebra/Resolutions-4.svg width="9.51em" alt="Injective_object-2" %}
 
     commute.  
     If in $\mathcal{A}$, for every object $A$, there exists a suitable injective object $I$ such that $0 \rightarrow A \rightarrow I$ is exact, we say that $\mathcal{A}$ has *enough injectives*. 
@@ -69,11 +69,11 @@ If an abelian category $\mathcal{A}$ has enough projectives, then in $\mathcal{A
 ::: Proof
 First, since $\mathcal{A}$ has enough projectives, we can choose a suitable surjection $\epsilon_0:P_0 \rightarrow M$. Let $M_0=\ker \epsilon_0$. Then since $\mathcal{A}$ has enough projectives, we can choose a suitable surjection $\epsilon_1:P_1 \rightarrow M_0$. Now, drawing the composition of $\epsilon_1: P_1 \rightarrow M_0$ and the inclusion $\iota_0: M_0 \rightarrow P_0$ as $d_1=\iota_0\circ\epsilon_1$ in a diagram, we obtain the following.
 
-{% diagram Math/Homological_Algebra/Resolutions-5.svg width="19.97em" alt="splicing-1" %}
+{% diagram Math/Homological_Algebra/Resolutions-5.svg width="20.08em" alt="splicing-1" %}
 
 Continuing in this way, whenever $\epsilon_n:P_n \rightarrow M_{n-1}$ is given, we set $M_n=\ker \epsilon_n$ to obtain the following commutative diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-6.svg width="39.85em" alt="splicing-2" %}
+{% diagram Math/Homological_Algebra/Resolutions-6.svg width="39.96em" alt="splicing-2" %}
 
 Then looking at
 
@@ -115,12 +115,12 @@ Meanwhile, the uniqueness of projective resolutions and injective resolutions is
 ::: Theorem 6
 Let a projective resolution $P_\bullet \rightarrow M$ and any $u:M \rightarrow N$ be given. Then for any left resolution $Q_\bullet \rightarrow N$, there exists a chain map $f:P_\bullet \rightarrow Q_\bullet$ making the following diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-7.svg width="20.02em" alt="comparison_proj" %}
+{% diagram Math/Homological_Algebra/Resolutions-7.svg width="20.13em" alt="comparison_proj" %}
 
 commute, uniquely up to homotopy.  
 Similarly, let an injective resolution $N \rightarrow I^\bullet$ and any $u: M \rightarrow N$ be given. Then for any right resolution $M \rightarrow J^\bullet$, there exists a chain map $f:J^\bullet \rightarrow I^\bullet$ making the following diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-8.svg width="19.71em" alt="comparison_inj" %}
+{% diagram Math/Homological_Algebra/Resolutions-8.svg width="19.82em" alt="comparison_inj" %}
 
 commute, uniquely up to homotopy.
 :::
@@ -160,15 +160,15 @@ between these complexes.
 ::: Proof
 First, drawing the given situation in a diagram, we obtain the following.
 
-{% diagram Math/Homological_Algebra/Resolutions-9.svg width="20.34em" alt="horseshoe-initial" %}
+{% diagram Math/Homological_Algebra/Resolutions-9.svg width="20.45em" alt="horseshoe-initial" %}
 
 Now from the condition that $P_0''$ is projective, we can define $P_0'' \rightarrow A$. On the other hand, $P_0' \rightarrow A$ is already given as the composition of $i$ and $\epsilon'$, so taking their direct sum we obtain $\epsilon:P_0 \rightarrow A$. Now from [§Diagram chasing, ⁋Theorem 6](/en/math/homological_algebra/diagram_chasing#thm6){: data-lid="4wu4j" } we obtain the following diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-10.svg width="20.84em" alt="horseshoe-induction" %}
+{% diagram Math/Homological_Algebra/Resolutions-10.svg width="20.95em" alt="horseshoe-induction" %}
 
 and in particular the following diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-11.svg width="21.61em" alt="horseshoe-finish" %}
+{% diagram Math/Homological_Algebra/Resolutions-11.svg width="21.71em" alt="horseshoe-finish" %}
 
 Repeating this process, we obtain $P_\bullet$.
 :::

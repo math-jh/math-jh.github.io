@@ -308,7 +308,7 @@ $$\cdots\rightarrow H^k(M,M\setminus(K\cap L);A)\rightarrow H^k(M,M\setminus K;A
 
 and then applying excision and taking the limit, we obtain the following diagram
 
-{% diagram Math/Algebraic_Topology/Poincare_Duality-4.svg width="39.02em" alt="MVseq_duality" %}
+{% diagram Math/Algebraic_Topology/Poincare_Duality-4.svg width="39.13em" alt="MVseq_duality" %}
 
 This diagram may have a sign discrepancy in the square involving the connecting homomorphism and is therefore commutative only when signs are ignored; however, signs are not needed to apply [\[Homological Algebra\] §Diagram chasing, ⁋Corollary 2 (The five lemma)](/en/math/homological_algebra/diagram_chasing#cor2){: data-lid="s99sb" }, so together with the inductive step, the induction is completed.
 

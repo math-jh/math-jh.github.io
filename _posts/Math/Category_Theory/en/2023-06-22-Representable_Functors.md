@@ -57,7 +57,7 @@ First, if we briefly look at how the above function works, a natural transformat
 
 To show that this function is a bijection, it suffices to construct its inverse. That is, from any element $x\in F(A)$ we must produce a natural transformation $\Psi(x)$, where $\Psi(x)$ is in turn given, for any object $X$ of $\mathcal{A}$, by a function $\Psi(x)_X:\Hom_\mathcal{A}(A,X)\rightarrow F(X)$. However, if $\Psi(x)$ is a natural transformation, the following diagram must commute.
 
-{% diagram Math/Category_Theory/Representable_Functors-1.svg width="15.03em" alt="naturality" %}
+{% diagram Math/Category_Theory/Representable_Functors-1.svg width="15.14em" alt="naturality" %}
 
 Consider again $\id_A\in\Hom_\mathcal{A}(A,A)$. Then tracing the upper-right path gives $F(f)(\Psi(x)_A(\id_A))$, and tracing the lower-left path gives $\Psi(x)_X(f)$. That is,
 

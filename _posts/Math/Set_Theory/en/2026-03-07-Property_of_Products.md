@@ -87,17 +87,17 @@ $$\pr_{ik}:\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)\overset{\pr_k}{\righta
 
 Then by the universal property of the product $\prod_{i\in I}A_i$, we know that there exists $\phi:\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)\rightarrow\prod_{i\in I}A_i$ making the following diagram commute:
 
-{% diagram Math/Set_Theory/Property_of_Products-1.svg width="18.53em" alt="partial_product_pf_1" %}
+{% diagram Math/Set_Theory/Property_of_Products-1.svg width="18.64em" alt="partial_product_pf_1" %}
 
 Similarly, by the universal property of the product $\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ with respect to the index set $K$, we know that there exists $\psi:\prod_{i\in I}A_i\rightarrow\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ making the following diagram commute:
 
-{% diagram Math/Set_Theory/Property_of_Products-2.svg width="24.93em" alt="partial_product_pf_2" %}
+{% diagram Math/Set_Theory/Property_of_Products-2.svg width="25.04em" alt="partial_product_pf_2" %}
 
 Then $\phi\circ\psi$ and $\psi\circ\phi$ are each identity functions, and thus they become the desired bijections.
 
 For example, let us show that $\phi\circ\psi$ is the identity function from $\prod_{i\in I}A_i$ to itself. For this, it suffices to show that for all $i\in I$ the following diagram commutes:
 
-{% diagram Math/Set_Theory/Property_of_Products-3.svg width="8.51em" alt="partial_product_pf_3" %}
+{% diagram Math/Set_Theory/Property_of_Products-3.svg width="8.62em" alt="partial_product_pf_3" %}
 
 The universal property of the product means that there exists a *unique* function $\prod_{i\in I}A_i\rightarrow \prod_{i\in I}A_i$ making the above diagram commute; naturally, the identity function from $\prod_{i\in I}A_i$ to itself also makes the above diagram commute, and therefore by uniqueness this function must equal $\phi\circ\psi$.
 
@@ -107,7 +107,7 @@ $${\pr_i}\circ(\phi\circ\psi)=({\pr_i}\circ\phi)\circ\psi={\pr_{ik}}\circ\psi={\
 
 we obtain the desired conclusion. (The last equality regards $\pr_i$ as the projection onto $\{i\}\subseteq I$.) Although this equation appears complicated, it is merely writing as a formula that the following diagram commutes:
 
-{% diagram Math/Set_Theory/Property_of_Products-4.svg width="17.00em" alt="partial_product_pf_4" %}
+{% diagram Math/Set_Theory/Property_of_Products-4.svg width="17.11em" alt="partial_product_pf_4" %}
 :::
 
 Let $(A_i)_{i\in I}$ and $(B_i)_{i\in I}$ be families with the same index set, and let a family of functions $(g_i:A_i\rightarrow B_i)_{i\in I}$ be given. If we define $u_f:I\rightarrow\bigcup_{i\in I}B_i$ by $i\mapsto g_i(f(i))$, then $u_f(i)\in B_i$, and therefore $u_f\in\prod_{i\in I}B_i$.
@@ -126,11 +126,11 @@ holds.
 ::: Proof
 There is nothing to explain beyond the following two commutative diagrams:
 
-{% diagram Math/Set_Theory/Property_of_Products-5.svg width="14.31em" alt="composition_of_product_functions" %}
+{% diagram Math/Set_Theory/Property_of_Products-5.svg width="14.42em" alt="composition_of_product_functions" %}
 
 and
 
-{% diagram Math/Set_Theory/Property_of_Products-6.svg width="16.81em" alt="composition_of_product_fuctions_2" %}
+{% diagram Math/Set_Theory/Property_of_Products-6.svg width="16.92em" alt="composition_of_product_fuctions_2" %}
 :::
 
 Since it is obvious that the product of the $\id_{A_i}$ is $\id_{\prod A_i}$, it is also clear by the above proposition that the product of injective functions is injective and the product of surjective functions is surjective.

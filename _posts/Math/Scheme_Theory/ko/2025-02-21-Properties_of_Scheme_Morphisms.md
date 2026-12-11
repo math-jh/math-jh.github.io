@@ -232,7 +232,7 @@ Scheme morphism $\varphi:X \rightarrow Y$가 finite인 것은 $\varphi$가 integ
 
 이제 이에 대응되는 scheme morphism $\Spec\iota: \Spec \mathbb{K}[\x,\y] \rightarrow\Spec \mathbb{K}[\x]$를 생각하자. 이는 임의의 prime ideal $\mathfrak{p}\subseteq \mathbb{K}[\x,\y]$를 받아 $\mathbb{K}[\x]$의 prime ideal $\mathfrak{p}\cap \mathbb{K}[\x]$를 내놓는 함수이다. 이는 기하적으로는 affine plane $\mathbb{A}^2_\mathbb{K}$의 점 $(x,y)$를 affine line $\mathbb{A}^1_\mathbb{K}$의 점 $x$에 대응시키는 함수이다. 
 
-{% diagram Math/Scheme_Theory/Properties_of_Scheme_Morphisms-1.svg width="28.04em" alt="finite_type_morphism" %}
+{% diagram Math/Scheme_Theory/Properties_of_Scheme_Morphisms-1.svg width="28.15em" alt="finite_type_morphism" %}
 
 이와 관련된 finite morphism의 예시로는 위의 ring homomorphism $\iota:\mathbb{K}[\x]\rightarrow \mathbb{K}[\x,\y]$에 projection map $\pi:\mathbb{K}[\x,\y] \rightarrow \mathbb{K}[\x,\y]/(\x-\y^2)$을 합성한 것이 있다. 그럼 $\mathbb{K}[\x,\y]/(\x-\y^2)$은 $\mathbb{K}[\x]$-module로서 $1$과 $\y$에 의해 생성되므로 $\phi:\mathbb{K}[\x] \rightarrow \mathbb{K}[\x,\y]/(\x-\y^2)$은 finite ring homomorphism이다. 
 
@@ -246,7 +246,7 @@ $$\Spec\phi: \Spec \frac{\mathbb{K}[\x,\y]}{(\x-\y^2)}\rightarrow \Spec \mathbb{
 
 은 기하적으로 $\x=\y^2$의 zero set $Z(\x-\y^2)$에서 $x$축으로의 projection으로 볼 수 있다.
 
-{% diagram Math/Scheme_Theory/Properties_of_Scheme_Morphisms-2.svg width="25.72em" alt="finite_morphism" %}
+{% diagram Math/Scheme_Theory/Properties_of_Scheme_Morphisms-2.svg width="25.83em" alt="finite_morphism" %}
 
 이 두 예시의 기하학적인 차이는 꽤나 명확하다. 첫 번째 예시의 경우, target의 한 점에서의 fiber가 무한집합인 반면 두 번째 예시의 경우 한 점에서의 fiber가 유한집합이다. 대수적으로 이는 target $\mathbb{A}_\mathbb{K}^1$의 임의의 점 $\mathfrak{p}=(\x-a)$를 가져왔을 때, 임의의 $\mathfrak{q}_b=(\x-a, \y-b)\in \mathbb{A}_\mathbb{K}^2$는 $(\Spec\iota)(\mathfrak{q}_b)=\mathfrak{p}$를 만족하는 반면, 두 번째 예시에서는 $\y^2=\x$가 성립해야 하므로 $b^2=a$인 $b$만이 가능하고, 따라서 $(\Spec\phi)(\mathfrak{q})=\mathfrak{p}$를 만족하는 점은 많아야 두 개, 즉 $\mathfrak{q}_+=(\x-a, \y-\sqrt{a})$와 $\mathfrak{q}_-=(\x-a, \y+\sqrt{a})$뿐이다. 이들이 서로 다른 두 점이 되는 것은 $\operatorname{char}\mathbb{K}\neq 2$이고 $a\neq 0$일 때인데, $a=0$이면 두 점이 하나로 겹치고, $\operatorname{char}\mathbb{K}=2$일 때는 $\y^2-a=(\y-\sqrt{a})^2$이므로 모든 $a$에 대하여 fiber가 한 점이기 때문이다. 
 

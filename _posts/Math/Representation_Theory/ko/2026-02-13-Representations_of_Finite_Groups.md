@@ -33,7 +33,7 @@ $$\rho: G\times V \rightarrow V$$
 
 Finite group $G$를 고정하고, 두 representation $V,W$가 주어졌다 하자. 그럼 $V$에서 $W$의 *morphism*은 다음의 diagram
 
-{% diagram Math/Representation_Theory/Representations_of_Finite_Groups-1.svg width="10.05em" alt="G-equivariant_maps" %}
+{% diagram Math/Representation_Theory/Representations_of_Finite_Groups-1.svg width="10.16em" alt="G-equivariant_maps" %}
 
 을 가환으로 만드는 linear map $L:V\rightarrow W$로 주어진다. 이는, 식으로 표현하면, 간단히
 

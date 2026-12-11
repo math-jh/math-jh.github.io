@@ -24,7 +24,7 @@ weight: 13
 ::: 정의 1
 위상공간 사이의 continuous surjection $p:E \rightarrow B$와 위상공간 $F$에 대하여, $p$가 fiber space $F$를 갖는 *fiber bundle<sub>올다발</sub>*이라는 것은 각각의 $x\in B$마다 $x$를 포함하는 열린집합 $U$가 존재하여, 다음의 diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-1.svg width="10.09em" alt="fiber_bundle" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-1.svg width="10.20em" alt="fiber_bundle" %}
 
 을 commute하게 하는 homeomorphism $\phi:U\times F\rightarrow p^{-1}(U)$가 존재하는 것이다. 
 :::
@@ -47,7 +47,7 @@ $$\phi(x,-):F \rightarrow p^{-1}(x);\qquad v\mapsto \phi(x,v)$$
 
 이를 통해 각각의 fiber $p^{-1}(x)$에는 $F$로부터 물려받는 vector space 구조가 정의된다. 일반적으로 두 vector bundle $p_1:E_1 \rightarrow B_1$과 $p_2:E_2\rightarrow B_2$가 주어졌을 때, 이들 사이의 *morphism*은 연속함수들의 commutative diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-2.svg width="7.15em" alt="morphism_of_bundles" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-2.svg width="7.26em" alt="morphism_of_bundles" %}
 
 을 의미한다. 단, 여기에서 $g$를 각각의 $x\in B_1$에 대하여 $p_1^{-1}(x)\rightarrow p_2^{-1}(f(x))$로 제한하였을 때 이 함수가 벡터공간들 사이의 linear map이 되어야 한다.  Vector bundle들 사이의 isomorphism을 어떻게 정의해야 하는지는 자명하다. 
 
@@ -185,7 +185,7 @@ Vector bundle $E \rightarrow B$ of rank $n$과 vector bundle $F\rightarrow B$에
 
 첫째 주장의 경우, $E_1$과 $E_2$ 사이의 isomorphism은 $E_1\cong \id_B^\ast E_2$를 주므로, [정의 5](#def5){: data-lid="5lk8j" }의 naturality에 의하여 $w(E_1)=\id_B^\ast w(E_2)=w(E_2)$가 된다. 둘째 주장의 경우, trivial bundle은 다음의 pullback
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-3.svg width="5.34em" alt="trivial_bundle" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-3.svg width="5.45em" alt="trivial_bundle" %}
 
 으로 주어지는 것을 확인하면 된다.
 
@@ -197,11 +197,11 @@ Vector bundle $E \rightarrow B$ of rank $n$과 vector bundle $F\rightarrow B$에
 
 더 일반적으로, paracompact space 위의 임의의 rank $k$ vector bundle은 *infinite Grassmannian* $\Gr(k,\mathbb{R}^\infty)$의 universal bundle $\gamma^k_\infty:E(\gamma_\infty^k)\rightarrow \Gr(k,\mathbb{R}^\infty)$을 pullback하여 얻어진다. 즉 paracompact space $B$ 위의 임의의 vector bundle $p:E \rightarrow B$가 주어졌다면, $p$에서 $\gamma^k_\infty$로의 bundle map이 homotopy에 대해 유일하게 존재하여 다음의 diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-4.svg width="8.86em" alt="universality" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-4.svg width="8.97em" alt="universality" %}
 
 을 commute하도록 할 수 있고, 이는 다음의 pullback diagram
 
-{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-5.svg width="10.63em" alt="universality-2" %}
+{% diagram Math/Algebraic_Topology/Stiefel_Whitney_Classes-5.svg width="10.74em" alt="universality-2" %}
 
 과 isomorphic하다. 뿐만 아니라, vector bundle $E$의 Stiefel-Whitney class 또한 universal bundle $\gamma^k_\infty$의 Stiefel-Whitney class $w(\gamma^k_\infty)$를 pullback하여 얻어진다. 
 

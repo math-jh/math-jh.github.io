@@ -79,7 +79,7 @@ $$(\alpha v)-(\alpha v_1)=\alpha(v-v_1)\in W$$
 
 이다. [보조정리 2](#lem2){: data-lid="sig9k" }에 의해 이는 정확히 우리가 원하던 식이다. 따라서 $V/W$ 위의 두 연산은 잘 정의된다.
 
-{% diagram Math/Linear_Algebra/Quotient_Space-1.svg width="26.02em" alt="잘 정의되는 coset의 덧셈" %}
+{% diagram Math/Linear_Algebra/Quotient_Space-1.svg width="26.13em" alt="잘 정의되는 coset의 덧셈" %}
 
 ::: 명제 4
 [정의 3](#def3){: data-lid="5wsju" }의 연산을 부여한 $V/W$는 $\mathbb{K}$-벡터공간이다. 이 때 덧셈에 대한 항등원은 $0+W=W$이고, $v+W$의 덧셈에 대한 역원은 $(-v)+W$이다.

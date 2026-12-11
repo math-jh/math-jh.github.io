@@ -72,7 +72,7 @@ As examined above, the idea of a separated morphism is that, given a germ of a c
 ::: Definition 3
 For a scheme morphism $\varphi:X \rightarrow Y$, the unique morphism induced by two copies of $\id_X$ via the universal property of the fiber product, namely the dashed arrow $\Delta: X \rightarrow X \times_Y X$ in the following diagram
 
-{% diagram Math/Scheme_Theory/Valuative_Criteria-1.svg width="13.58em" alt="diagonal_morphism" %}
+{% diagram Math/Scheme_Theory/Valuative_Criteria-1.svg width="13.68em" alt="diagonal_morphism" %}
 
 is called the *diagonal morphism* of $\varphi$. ([§Fiber Products, ⁋Definition 1](/en/math/scheme_theory/fiber_products#def1){: data-lid="sp26e" }) If $\Delta$ is a closed embedding, we call $\varphi$ *separated*, and say $X$ is *separated* over $Y$. If $X$ is separated over $\Spec \mathbb{Z}$, we simply call $X$ a *separated* scheme.
 :::
@@ -130,7 +130,7 @@ Now let us see the criterion for separatedness. Unlike in [Example 2](#ex2){: da
 ::: Theorem 6
 For a Noetherian scheme $X$ and a scheme morphism $\varphi:X \rightarrow Y$, $\varphi$ is separated if and only if for any valuation ring $A$ and its quotient field $K=\Frac(A)$, whenever any scheme morphisms $\Spec A \rightarrow Y$, $\Spec K \rightarrow X$ and the outer square of the following commutative diagram
 
-{% diagram Math/Scheme_Theory/Valuative_Criteria-2.svg width="8.34em" alt="valuative_criterion" %}
+{% diagram Math/Scheme_Theory/Valuative_Criteria-2.svg width="8.45em" alt="valuative_criterion" %}
 
 are given, there is at most one $\Spec A \rightarrow X$ making the whole diagram commute.
 :::
@@ -250,7 +250,7 @@ Since a proper morphism requires both the separated condition and the universall
 ::: Proposition 10
 For a finite type scheme morphism $\varphi:X \rightarrow Y$ between Noetherian schemes, $\varphi$ is universally closed if and only if for any valuation ring $A$ and its quotient field $K=\Frac(A)$, whenever any scheme morphisms $\Spec A \rightarrow Y$, $\Spec K \rightarrow X$ and the outer square of the following commutative diagram
 
-{% diagram Math/Scheme_Theory/Valuative_Criteria-2.svg width="8.34em" alt="valuative_criterion" %}
+{% diagram Math/Scheme_Theory/Valuative_Criteria-2.svg width="8.45em" alt="valuative_criterion" %}
 
 are given, there exists at least one $\Spec A \rightarrow X$ making the whole diagram commute.
 :::
@@ -299,7 +299,7 @@ Then, combining the two pieces, we obtain the criterion for properness.
 ::: Theorem 11
 For a finite type scheme morphism $\varphi:X \rightarrow Y$ between Noetherian schemes, $\varphi$ is proper if and only if for any valuation ring $A$ and its quotient field $K=\Frac(A)$, whenever any scheme morphisms $\Spec A \rightarrow Y$, $\Spec K \rightarrow X$ and the outer square of the following commutative diagram
 
-{% diagram Math/Scheme_Theory/Valuative_Criteria-2.svg width="8.34em" alt="valuative_criterion" %}
+{% diagram Math/Scheme_Theory/Valuative_Criteria-2.svg width="8.45em" alt="valuative_criterion" %}
 
 are given, there exists exactly one $\Spec A \rightarrow X$ making the whole diagram commute.
 :::

@@ -116,7 +116,7 @@ Now let us show the third result. In general, since an intersection of $\mathfra
 
 Now consider the following commutative diagram:
 
-{% diagram Math/Commutative_Algebra/Primary_Decomposition-1.svg width="11.73em" alt="injective" %}
+{% diagram Math/Commutative_Algebra/Primary_Decomposition-1.svg width="11.84em" alt="injective" %}
 
 Then, since the kernel of $M \rightarrow M/M_k$ is $M_k$, to show the desired claim it suffices to show that both $M_{\mathfrak{p}_k}\rightarrow (M/M_k)_{\mathfrak{p}_k}$ and $M/M_k \rightarrow (M/M_k)_{\mathfrak{p}_k}$ are injective. First, that $M/M_k \rightarrow (M/M_k)_{\mathfrak{p}_k}$ is injective is immediate from the fact that $M_k$ is $\mathfrak{p}_k$-primary. Then, as we observed at the very beginning,
 

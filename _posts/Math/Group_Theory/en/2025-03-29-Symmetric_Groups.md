@@ -185,7 +185,7 @@ Moreover, since $\sigma$ is a bijection, if we rewrite all terms in this way we 
 
 From [Definition 9](#def9){: data-lid="1lor1" }, if $\sigma$ is a transposition that, for $a<b$, interchanges two numbers $a$ and $b$, its inversions consist of: with $a<j<b$, the pairs $(a,j)$ numbering $b-a-1$; with $a<i<b$, the pairs $(i,b)$ numbering $b-a-1$; and one $(a,b)$, totaling $2(b-a)-1$, so $\sgn(\sigma)=-1$. If we join each $i$ to $\sigma(i)$ by a segment, a pair $(i,j)$ with $i<j$ is an inversion exactly when the two segments starting at $i$ and $j$ cross. For instance, if $n=6$, $a=2$, $b=5$, then as in the following figure
 
-{% diagram Math/Group_Theory/Symmetric_Groups-1.svg width="21.76em" alt="The inversions of the transposition (2 5) and the crossings of segments" %}
+{% diagram Math/Group_Theory/Symmetric_Groups-1.svg width="21.87em" alt="The inversions of the transposition (2 5) and the crossings of segments" %}
 
 the two segments starting at $2$ and $5$ cross each other once and cross each of the segments starting at $3$ and $4$ once, giving $5$ crossings.
 

@@ -342,7 +342,7 @@ $$0 \rightarrow \mathcal{F}\rightarrow\mathcal{I}\rightarrow\mathcal{Q}\rightarr
 
 Our claim is that for any open set $V$, the map $\mathcal{I}(V)\rightarrow \mathcal{Q}(V)$ is surjective, and that from this $\mathcal{Q}$ is also flasque. For the latter, granting the former, it suffices to do a diagram chase in the following commutative diagram for any open sets $V\subseteq U$:
 
-{% diagram Math/Algebraic_Varieties/Sheaf_Cohomology-1.svg width="23.07em" alt="Commutative diagram" %}
+{% diagram Math/Algebraic_Varieties/Sheaf_Cohomology-1.svg width="23.18em" alt="Commutative diagram" %}
 
 Here $\mathcal{F}$ is flasque by hypothesis, and $\mathcal{I}$ is injective, hence flasque. Now for any $s\in \mathcal{Q}(V)$, by our claimed surjectivity we can lift $s$ to $t\in \mathcal{I}(V)$, and using again that $\mathcal{I}$ is flasque, we can extend $t$ to $\overline{t}\in\mathcal{I}(U)$ and then map this to $\mathcal{Q}$ to define $\overline{s}\in \mathcal{Q}(U)$. Since $\overline{t}$ is an extension of $t$, we have $\overline{t}\vert_V=t$, and therefore $\overline{s}\vert_V$ is what $t$ maps to in $\mathcal{Q}(V)$, namely $s$. Thus $\overline{s}$ restricts precisely to $s\in \mathcal{Q}(V)$, and from this we obtain the flasqueness of $\mathcal{Q}$.
 

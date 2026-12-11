@@ -114,13 +114,13 @@ Consider an equivalence relation $(R,A,A)$ and the canonical $p:A\rightarrow A/R
 
 That is, the following diagram commutes.
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-2.svg width="6.67em" alt="induced_injection" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-2.svg width="6.78em" alt="induced_injection" %}
 
 In this case, $h$ is uniquely determined by a section of $p$, $s$, via $h=f\circ s$.
 
 In particular, suppose $R$ is the equivalence relation defined by $f$. ([Definition 2](#def2){: data-lid="mo9f0" }) Then we can consider the following diagram.
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-3.svg width="12.57em" alt="canonical_decomposition" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-3.svg width="12.68em" alt="canonical_decomposition" %}
 
 Here $\tilde{f}$ is the function obtained by restricting the codomain of $f$, $B$, to $f(A)$, and $j$ is the canonical injection. From the commutativity of the above diagram, we obtain the equation
 
@@ -130,7 +130,7 @@ If for some $t, t'\in A/R$ we have $h(t)=h(t')$, then for $x\in t$, $x'\in t'$ w
 
 Additionally, suppose that on the codomain $B$, an equivalence relation $S$ is given. Then we first obtain the following diagram.
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-4.svg width="7.95em" alt="induced_mapping_of_equivalence" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-4.svg width="8.06em" alt="induced_mapping_of_equivalence" %}
 
 If $q\circ f$ is compatible with $R$, then we say that $f$ is *$(R,S)$-compatible*. By [Proposition 7](#prop7){: data-lid="t2li2" }, this is in turn equivalent to the existence of $h:A/R\rightarrow B/S$ such that $h\circ p=q\circ f$.
 
@@ -138,7 +138,7 @@ If $q\circ f$ is compatible with $R$, then we say that $f$ is *$(R,S)$-compatibl
 
 Let a function $f:A\rightarrow B$ be given, and consider an equivalence relation $(S,B,B)$ and the canonical $p:B\rightarrow B/S$.
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-5.svg width="6.57em" alt="inverse_image_of_equivalence" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-5.svg width="6.67em" alt="inverse_image_of_equivalence" %}
 
 Then the function $p\circ f:A\rightarrow B/S$ is naturally defined, and the equivalence relation defined by this function via [Definition 2](#def2){: data-lid="nzq4s" } is called the *preimage* under $f$ of $S$.
 
@@ -152,11 +152,11 @@ For two equivalence relations $R,S$ defined on a set $A$, we say that $S$ is *fi
 
 Suppose two equivalence relations $R,S$ defined on a set $A$ are given, and $S$ is finer than $R$.
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-6.svg width="8.11em" alt="third_iso_1" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-6.svg width="8.22em" alt="third_iso_1" %}
 
 Then the function $p_S$ is surjective, and $p_S(x)=p_S(y)\implies p_R(x)=p_R(y)$ always holds. Therefore, there exists a unique $h:A/S \rightarrow A/R$ such that $p_R=h\circ p_S$. ([§Retraction and Section, ⁋Proposition 4](/en/math/set_theory/retraction_and_section#prop4){: data-lid="5ctdq" }) Here, we call the equivalence relation that $h$ defines on $A/S$ the *quotient* of $R$ by $S$, and denote it by $R/S$. Passing through the canonical decomposition, we have
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-7.svg width="18.05em" alt="third_iso_2" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-7.svg width="18.16em" alt="third_iso_2" %}
 
 and in particular, $k$ is a bijection.
 
@@ -181,11 +181,11 @@ $$\begin{aligned}u\sim_{\tiny S}v&\iff (f\times f')(u)=(f\times f')(v)\iff (f(x)
 
 so $S=R\times R'$. Here, since the image of $A\times A'$ under $f\times f'$ equals $f(A)\times f'(A')$, considering the canonical decomposition of $f\times f'$, there exists a bijection between $(A\times A')/(R\times R')$ and $f(A)\times f'(A')$.
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-8.svg width="26.00em" alt="canonical_bijection_between_product" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-8.svg width="26.10em" alt="canonical_bijection_between_product" %}
 
 Meanwhile, consider the following diagram:
 
-{% diagram Math/Set_Theory/Examples_of_Equivalence-9.svg width="20.50em" alt="canonical_bijection_between_product_2" %}
+{% diagram Math/Set_Theory/Examples_of_Equivalence-9.svg width="20.61em" alt="canonical_bijection_between_product_2" %}
 
 Here, $A/R\rightarrow f(A)$ and $A'/R'\rightarrow f'(A')$ are the bijections obtained from the canonical decompositions of $f$ and $f'$, respectively. Therefore, the function $(A/R)\times (A'/R')\rightarrow f(A)\times f'(A')$ induced by them is also a bijection.
 

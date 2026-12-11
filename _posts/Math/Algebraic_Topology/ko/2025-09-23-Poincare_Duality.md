@@ -312,7 +312,7 @@ $$\cdots\rightarrow H^k(M,M\setminus(K\cap L);A)\rightarrow H^k(M,M\setminus K;A
 
 를 생각한 후, excision을 하고 limit을 취하면 다음의 diagram
 
-{% diagram Math/Algebraic_Topology/Poincare_Duality-4.svg width="39.02em" alt="MVseq_duality" %}
+{% diagram Math/Algebraic_Topology/Poincare_Duality-4.svg width="39.13em" alt="MVseq_duality" %}
 
 을 얻는다. 이 diagram은 connecting homomorphism이 걸린 사각형에서 부호가 어긋날 수 있어 부호를 무시할 때에만 commutative하나, 부호는 [\[호몰로지 대수학\] §Diagram chasing, ⁋따름정리 2 (The five lemma)](/ko/math/homological_algebra/diagram_chasing#cor2){: data-lid="s99sb" }를 적용하는 데 필요하지 않으므로 귀납적 과정과 함께 귀납법이 완성된다. 
 

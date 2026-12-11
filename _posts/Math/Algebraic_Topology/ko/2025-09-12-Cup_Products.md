@@ -116,7 +116,7 @@ $$\times: H^\bullet(X;A)\otimes_A H^\bullet(Y;A) \rightarrow H^\bullet(X\times Y
 ::: 증명
 즉 우리가 보이고 싶은 것은 다음 diagram
 
-{% diagram Math/Algebraic_Topology/Cup_Products-1.svg width="41.10em" alt="functoriality_of_cup_products" %}
+{% diagram Math/Algebraic_Topology/Cup_Products-1.svg width="41.21em" alt="functoriality_of_cup_products" %}
 
 의 commutativity이며, 왼쪽 세로 화살표 ${\smile}\otimes{\smile}$는 위에서 부여한 graded tensor product의 곱셈을 뜻한다. 식으로 풀어쓰면 이는 임의의 homogeneous class들 $\alpha_1,\alpha_2\in H^\bullet(X;A)$와 $\beta_1,\beta_2\in H^\bullet(Y;A)$에 대하여, 
 
@@ -141,11 +141,11 @@ $$f^\ast(\alpha\smile\beta)=(f^\ast\alpha)\smile(f^\ast\beta)$$
 
 앞선 증명에서 쓴 $\times$의 naturality $(f\times f)^\ast(\alpha\times\beta)=(f^\ast\alpha)\times(f^\ast\beta)$에 의해 우리는 가로 방향이 $\times$이고 세로 방향이 각각 $f^\ast\otimes f^\ast$와 $(f\times f)^\ast$인 다음 diagram
 
-{% diagram Math/Algebraic_Topology/Cup_Products-2.svg width="21.22em" alt="functoriality_1" %}
+{% diagram Math/Algebraic_Topology/Cup_Products-2.svg width="21.33em" alt="functoriality_1" %}
 
 이 commute하는 것을 알고 있으므로, 여기에 더해 다음 diagram
 
-{% diagram Math/Algebraic_Topology/Cup_Products-3.svg width="8.72em" alt="diagonals_and_f" %}
+{% diagram Math/Algebraic_Topology/Cup_Products-3.svg width="8.83em" alt="diagonals_and_f" %}
 
 에 cohomology functor를 취해주면 된다. 
 

@@ -65,13 +65,13 @@ such that $H_0(f)=f(-)_0$, and such a natural transformation $f$ is unique up to
 
 That is, starting from $f(X)_0: H_0(F(X))\rightarrow H_0(G(X))$ defined at the homology level, we must construct a chain map $f_\bullet(X):F_\bullet(X)\rightarrow G_\bullet(X)$. To this end, for $f_\bullet(X)$, let us first define its $0$th component $f_0(X)$. Since $F_0(X)$ is free, this is equivalent to defining where each $u:M\rightarrow X$ is sent. Meanwhile, by the following commutative diagram
 
-{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-1.svg width="13.49em" alt="lifting" %}
+{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-1.svg width="13.60em" alt="lifting" %}
 
 the composite $F_0(X)\rightarrow H_0(F(X))\rightarrow H_0(G(X))$ is given, and since $p_G$ is surjective, we obtain a lifting $F_0(X)\rightarrow G_0(X)$ from this. However, if we choose a lifting separately for each $X$, there is no guarantee that these satisfy naturality with each other, and resolving this is the role of the models $\mathcal{M}$. That is, for each model $M$, we choose only where the element corresponding to $\id_M$ in $F_0(M)$ is sent, namely $f_0(M)(\id_M)$, and then for the remaining generators $u:M\rightarrow X$, we define $f_0(X)(u):=(G_0(u)\circ f_0(M))(\id_M)$. The $f_0$ defined in this way is natural from the functoriality of $G_0$, and that this is still a lift of $f(X)_0$ follows from the naturality of $f(-)_0$.
 
 However, to define $f_\bullet(X)$ in higher degrees, there is a slight problem. Suppose inductively that the components up to $f_{n-1}(X)$ have been defined, and let us define $f_n(X)$. That is, we must define a lifting of the following diagram
 
-{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-2.svg width="24.16em" alt="lifting_general" %}
+{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-2.svg width="24.27em" alt="lifting_general" %}
 
 but unlike the situation above, we must require that the newly defined $f_n(X)$ satisfy the following commutativity condition
 
@@ -81,11 +81,11 @@ Moreover, it is not clear how $f_n(X)$ should be defined (even without the commu
 
 To resolve this, we use the condition that $G$ is acyclic on $\mathcal{M}$. First, from the fact that the functor $F_n$ is free, we know that it suffices to define $f_n$ only on the *models* $M$. This is because, for any object $X$, free module $F_n(X)$, and generator $u:M \rightarrow X$, if we use the following diagram
 
-{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-3.svg width="11.47em" alt="reduction_to_models" %}
+{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-3.svg width="11.58em" alt="reduction_to_models" %}
 
 the element corresponding to $\id_M$ in $F_n(M)$ becomes $u$ in $F_n(X)$, and we need only send $u$ to $(G_n(u)\circ f_n(M))(\id_M)$. Now, once we shift our focus to the models, what we must do is lift the previous diagram
 
-{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-4.svg width="24.72em" alt="lifting_reduced" %}
+{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-4.svg width="24.83em" alt="lifting_reduced" %}
 
 Now if $n\geq2$, then for any $x_n\in F_n(M)$,
 
@@ -121,7 +121,7 @@ $$(X,Y)\mapsto C_\bullet(X\times Y;A),\quad (X,Y)\mapsto C_\bullet(Y\times X;A),
 
 we can consider the obvious maps between them, and lifting these using [Theorem 3](#thm3){: data-lid="mm53x" } yields a diagram in $\Ch_{\geq0}(\lMod{A})$
 
-{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-5.svg width="23.79em" alt="flip_map" %}
+{% diagram Math/Algebraic_Topology/Acyclic_Models_Theorem-5.svg width="23.90em" alt="flip_map" %}
 
 that commutes up to natural chain homotopy.
 

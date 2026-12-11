@@ -23,21 +23,21 @@ Abelian category $\mathcal{A}$를 고정하자.
 
 1. $\mathcal{A}$의 대상 $P$가 *projective object<sub>사영 대상</sub>*라는 것은 다음의 diagram
     
-    {% diagram Math/Homological_Algebra/Resolutions-1.svg width="9.44em" alt="Projective_object-1" %}
+    {% diagram Math/Homological_Algebra/Resolutions-1.svg width="9.55em" alt="Projective_object-1" %}
 
     이 주어질 때마다, 다음 diagram
 
-    {% diagram Math/Homological_Algebra/Resolutions-2.svg width="9.44em" alt="Projective_object-2" %}
+    {% diagram Math/Homological_Algebra/Resolutions-2.svg width="9.55em" alt="Projective_object-2" %}
 
     을 commute하게 하는 $P \rightarrow B$가 적어도 하나 존재하는 것이다.  
     만일 $\mathcal{A}$의 임의의 대상 $A$마다 적당한 projective object $P$가 존재하여 $P \rightarrow A \rightarrow 0$이 exact이도록 할 수 있다면, $\mathcal{A}$가 *enough projective<sub>충분한 사영 대상</sub>*를 갖는다 말한다. 
 1. $\mathcal{A}$의 대상 $I$가 *injective object<sub>단사 대상</sub>*라는 것은 다음의 diagram
     
-    {% diagram Math/Homological_Algebra/Resolutions-3.svg width="9.40em" alt="Injective_object-1" %}
+    {% diagram Math/Homological_Algebra/Resolutions-3.svg width="9.51em" alt="Injective_object-1" %}
 
     이 주어질 때마다, 다음 diagram
 
-    {% diagram Math/Homological_Algebra/Resolutions-4.svg width="9.40em" alt="Injective_object-2" %}
+    {% diagram Math/Homological_Algebra/Resolutions-4.svg width="9.51em" alt="Injective_object-2" %}
 
     을 commute하게 하는 $B \rightarrow I$가 적어도 하나 존재하는 것이다.  
     만일 $\mathcal{A}$의 임의의 대상 $A$마다 적당한 injective object $I$가 존재하여 $0 \rightarrow A \rightarrow I$이 exact이도록 할 수 있다면, $\mathcal{A}$가 *enough injective<sub>충분한 단사 대상</sub>*를 갖는다 말한다. 
@@ -68,11 +68,11 @@ Abelian category $\mathcal{A}$가 enough projective를 갖는다면, $\mathcal{A
 ::: 증명
 우선 $\mathcal{A}$가 enough projective를 갖는 것으로부터 적당한 surjection $\epsilon_0:P_0 \rightarrow M$을 잡을 수 있다. $M_0=\ker \epsilon_0$이라 하자. 그럼 $\mathcal{A}$는 enough projective를 가지므로, 적당한 surjection $\epsilon_1:P_1 \rightarrow M_0$을 잡을 수 있다. 이제 $\epsilon_1: P_1 \rightarrow M_0$과 inclusion $\iota_0: M_0 \rightarrow P_0$을 합성한 $d_1=\iota_0\circ\epsilon_1$까지를 diagram으로 그리면 다음과 같다. 
 
-{% diagram Math/Homological_Algebra/Resolutions-5.svg width="19.97em" alt="splicing-1" %}
+{% diagram Math/Homological_Algebra/Resolutions-5.svg width="20.08em" alt="splicing-1" %}
 
 이러한 방식으로, $\epsilon_n:P_n \rightarrow M_{n-1}$이 주어질 때마다 $M_n=\ker \epsilon_n$으로 잡아 다음과 같은 commutative diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-6.svg width="39.85em" alt="splicing-2" %}
+{% diagram Math/Homological_Algebra/Resolutions-6.svg width="39.96em" alt="splicing-2" %}
 
 을 얻는다. 그럼 가운데에서 얻어지는 
 
@@ -114,12 +114,12 @@ $$I(G)=\prod_{f\in\Hom_\Ab(G, \mathbb{Q}/\mathbb{Z})} \mathbb{Q}/\mathbb{Z}$$
 ::: 정리 6
 Projective resolution $P_\bullet \rightarrow M$과 임의의 $u:M \rightarrow N$이 주어졌다 하자. 그럼 임의의 left resolution $Q_\bullet \rightarrow N$가 주어질 때마다 다음의 diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-7.svg width="20.02em" alt="comparison_proj" %}
+{% diagram Math/Homological_Algebra/Resolutions-7.svg width="20.13em" alt="comparison_proj" %}
 
 을 commute하게 하는 chain map $f:P_\bullet \rightarrow Q_\bullet$이 up to homotopy로 유일하게 존재한다.  
 비슷하게, injective resolution $N \rightarrow I^\bullet$과 임의의 $u: M \rightarrow N$이 주어졌다 하자. 그럼 임의의 right resolution $M \rightarrow J^\bullet$가 주어질 때마다 다음의 diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-8.svg width="19.71em" alt="comparison_inj" %}
+{% diagram Math/Homological_Algebra/Resolutions-8.svg width="19.82em" alt="comparison_inj" %}
 
 을 commute하게 하는 chain map $f:J^\bullet \rightarrow I^\bullet$이 up to homotopy로 유일하게 존재한다. 
 :::
@@ -159,15 +159,15 @@ $$0 \rightarrow P' \rightarrow P \rightarrow P'' \rightarrow 0$$
 ::: 증명
 우선 주어진 상황을 diagram으로 그려보면 다음과 같다.
 
-{% diagram Math/Homological_Algebra/Resolutions-9.svg width="20.34em" alt="horseshoe-initial" %}
+{% diagram Math/Homological_Algebra/Resolutions-9.svg width="20.45em" alt="horseshoe-initial" %}
 
 이제 $P_0''$이 projective라는 조건으로부터 $P_0'' \rightarrow A$을 정의할 수 있다. 한편 $P_0' \rightarrow A$는 $i$와 $\epsilon'$의 합성으로 이미 주어지므로, 이들의 direct sum을 생각하면 $\epsilon:P_0 \rightarrow A$를 얻는다. 이제 [§Diagram chasing, ⁋정리 6](/ko/math/homological_algebra/diagram_chasing#thm6){: data-lid="4wu4j" }으로부터 다음의 diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-10.svg width="20.84em" alt="horseshoe-induction" %}
+{% diagram Math/Homological_Algebra/Resolutions-10.svg width="20.95em" alt="horseshoe-induction" %}
 
 을 얻고, 특히 다음의 diagram
 
-{% diagram Math/Homological_Algebra/Resolutions-11.svg width="21.61em" alt="horseshoe-finish" %}
+{% diagram Math/Homological_Algebra/Resolutions-11.svg width="21.71em" alt="horseshoe-finish" %}
 
 을 얻게 된다. 이 과정을 반복하여 $P_\bullet$을 얻는다.
 :::

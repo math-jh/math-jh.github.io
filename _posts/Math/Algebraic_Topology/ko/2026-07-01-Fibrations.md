@@ -64,7 +64,7 @@ Covering space에 대한 우리의 논의에서 가장 핵심적인 성질은 pa
 
 정의의 조건은 다음의 diagram에서 두 삼각형을 채우는 점선 arrow $\widetilde{G}$의 존재로 요약된다. 위쪽 삼각형은 초기 조건 $\widetilde{G}\vert_{X\times\{0\}}=\widetilde{g}_0$을, 아래쪽 삼각형은 lifting 조건 $p\circ\widetilde{G}=g$을 나타낸다.
 
-{% diagram Math/Algebraic_Topology/Fibrations-1.svg width="8.72em" alt="lifting_square" %}
+{% diagram Math/Algebraic_Topology/Fibrations-1.svg width="8.83em" alt="lifting_square" %}
 
 이 성질을 어떤 공간들에 대하여 요구하느냐에 따라 서로 다른 fibration의 개념이 얻어진다.
 
@@ -114,7 +114,7 @@ $$f:(I^n,\partial I^n,J^{n-1})\rightarrow(X,A,x_0),$$
 
 정의에서 $f$는 남은 face $I^{n-1}$을 $A$로 보내지만 반드시 $x_0$으로 보내지는 않는다.
 
-{% diagram Math/Algebraic_Topology/Fibrations-2.svg width="7.34em" alt="I^2의 아랫변은 A로, 나머지 세 변은 x_0으로" %}
+{% diagram Math/Algebraic_Topology/Fibrations-2.svg width="7.45em" alt="I^2의 아랫변은 A로, 나머지 세 변은 x_0으로" %}
 
 $\pi_n(X,A,x_0)$은 $n\geq 2$에 대하여 [정의 1](#def1){: data-lid="c98vz" }에서와 같은 방식의 곱으로 group이 되며, $n\geq 3$이면 abelian group이다. $n=1$인 경우에는 일반적으로 base point를 가진 집합일 뿐이다. 특별히 $A=\{x_0\}$인 경우, 조건 "$\partial I^n$을 $A=\{x_0\}$으로 보낸다"는 [정의 1](#def1){: data-lid="9dztq" }의 조건과 같아지므로
 

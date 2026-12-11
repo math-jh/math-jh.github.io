@@ -39,7 +39,7 @@ Prestable curve $(C, p_1, \ldots, p_n)$이 *stable<sub>안정</sub>*이라 함�
 - Genus $1$ component는 적어도 $1$개의 special point를 가짐.
 :::
 
-{% diagram Math/Symplectic_Geometry/Stable_Maps_Moduli-1.svg width="30.73em" alt="다섯 marked point를 갖는 nodal curve와 그 dual graph: vertex는 component(안의 수는 genus), edge는 node, half-edge는 marked point이며, special point가 둘뿐인 genus 0 component는 unstable이다" %}
+{% diagram Math/Symplectic_Geometry/Stable_Maps_Moduli-1.svg width="30.84em" alt="다섯 marked point를 갖는 nodal curve와 그 dual graph: vertex는 component(안의 수는 genus), edge는 node, half-edge는 marked point이며, special point가 둘뿐인 genus 0 component는 unstable이다" %}
 
 Stability 조건은 *moduli problem이 well-posed*하기 위한 최소 조건이다. Genus $0$의 경우 $\mathrm{Aut}(\mathbb{P}^1) = \mathrm{PGL}_2(\mathbb{C})$는 3-transitive하므로 3개의 점이 finiteness를 강제한다.
 

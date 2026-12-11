@@ -208,7 +208,7 @@ Assume that for the fan $\Sigma$, its rays $\Sigma(1)$ span $N_\mathbb{R}$. Then
 1. The Picard group $\Pic(X_\Sigma)$ is isomorphic to the group of linear equivalence classes of torus-invariant Cartier divisors, $\CaDiv_T(X_\Sigma) / M$.
 2. $\Pic(X_\Sigma)$ is a subgroup of $\Cl(X_\Sigma)$, and the following commutative diagram holds:
 
-    {% diagram Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-1.svg width="32.02em" alt="Pic-to-cl-com.diag" %}
+    {% diagram Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-1.svg width="32.13em" alt="Pic-to-cl-com.diag" %}
 
     Here the vertical arrows represent inclusions.
 :::

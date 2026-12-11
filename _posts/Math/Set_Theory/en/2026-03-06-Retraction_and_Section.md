@@ -39,11 +39,11 @@ so $y\in f(A)$, and therefore $f$ is surjective.
 
 Therefore, when $A\neq\emptyset$, that a function $f:A\rightarrow B$ is injective means that there is $r:B\rightarrow A$ making the diagram 
 
-{% diagram Math/Set_Theory/Retraction_and_Section-1.svg width="5.54em" alt="injection" %}
+{% diagram Math/Set_Theory/Retraction_and_Section-1.svg width="5.65em" alt="injection" %}
 
 commute, and that $f:A\rightarrow B$ is surjective means that there is $s:B\rightarrow A$ making the diagram
 
-{% diagram Math/Set_Theory/Retraction_and_Section-2.svg width="5.59em" alt="surjection" %}
+{% diagram Math/Set_Theory/Retraction_and_Section-2.svg width="5.70em" alt="surjection" %}
 
 commute. There are also names for $r,s$ satisfying these properties.
 
@@ -117,11 +117,11 @@ For two functions $f:A\rightarrow B$ and $f':B\rightarrow C$, let $f''=f'\circ f
 
 The result of part 1 is that there exists $h$ making the following diagram
 
-{% diagram Math/Set_Theory/Retraction_and_Section-3.svg width="5.94em" alt="surjection" %}
+{% diagram Math/Set_Theory/Retraction_and_Section-3.svg width="6.04em" alt="surjection" %}
 
 commute, and the case of part 2 is that there exists $h$ making the following diagram
 
-{% diagram Math/Set_Theory/Retraction_and_Section-4.svg width="5.94em" alt="injection" %}
+{% diagram Math/Set_Theory/Retraction_and_Section-4.svg width="6.05em" alt="injection" %}
 
 commute.
 

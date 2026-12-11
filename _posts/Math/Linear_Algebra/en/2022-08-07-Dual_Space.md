@@ -129,7 +129,7 @@ $$L^\ast(f)=f\circ L$$
 
 In diagram form, this is as follows.
 
-{% diagram Math/Linear_Algebra/Dual_Space-1.svg width="5.84em" alt="dual_map" %}
+{% diagram Math/Linear_Algebra/Dual_Space-1.svg width="5.95em" alt="dual_map" %}
 
 Alternatively, according to the canonical pairing defined above, $L^\ast$ can be regarded as being defined by the formula
 

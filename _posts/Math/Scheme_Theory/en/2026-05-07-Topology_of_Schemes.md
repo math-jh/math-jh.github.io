@@ -82,7 +82,7 @@ $$Z(\x\y)=\Spec \frac{\mathbb{K}[\x,\y]}{(\x\y)}$$
 
 and the irreducible components of this scheme are $\Spec\mathbb{K}[\x,\y]/(\x)$ and $\Spec \mathbb{K}[\x,\y]/(\y)$.
 
-{% diagram Math/Scheme_Theory/Topology_of_Schemes-1.svg width="21.87em" alt="counterexamples" %}
+{% diagram Math/Scheme_Theory/Topology_of_Schemes-1.svg width="21.98em" alt="counterexamples" %}
 
 These can also be explained from the viewpoint of generic points. Earlier we said that the generic point defined by a function $f$ is the ideal defined by $f$ itself; thus, for example, the ideal $(\x)$ representing the $y$-axis is precisely the generic point of the $y$-axis, and similarly $(\y)$ is the generic point of the $x$-axis. The problem is that there is no prime ideal representing $Z(\x\y)$ seen above as a generic point: the ideal corresponding to the object obtained by taking the union of the two axes should be contained in the intersection of these two ideals, but the intersection of these two ideals is only $(0)$, which is *not* a prime ideal of the entire ring $\mathbb{K}[\x,\y]/(\x\y)$; that is, $\mathbb{K}[\x,\y]/(\x\y)$ is not an integral domain because $\x\y=0$ while $\x,\y\neq 0$. Here, the elements $\x,\y$ that serve as zero-divisors are functions that become $0$ on different components respectively, and even in the case of more complicated schemes, although slightly more calculation is added, the spirit manifests through the same principle.
 :::

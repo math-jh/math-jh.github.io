@@ -40,7 +40,7 @@ $\mathbb{R}^n$의 convex polytope $\Delta$가 *Delzant polytope<sub>델잔트 �
 
 세 조건은 점점 강해지는 정수론적 매끄러움의 단계이다. 조건 1은 꼭짓점이 $n$개의 facet의 횡단 교차로만 생김을 요구하여, 가령 정팔면체의 꼭짓점처럼 $n$개보다 많은 facet이 모이는 경우를 배제한다. 조건 3은 꼭짓점에서 나가는 $n$개의 모서리 방향이 lattice의 basis를 이룬다는 것으로, 동치로는 그 $n$개의 primitive 벡터를 열로 갖는 $n\times n$ 행렬의 행렬식이 $\pm1$이라는 조건이다.
 
-{% diagram Math/Toric_Geometry/Delzant_Construction-1.svg width="21.76em" alt="Delzant 조건 3의 의미: 꼭짓점의 두 모서리 벡터가 Z^2의 basis이면(det=1) 그 평행사변형에 다른 lattice point가 없고, det=2이면 그 안에 lattice point가 하나 더 있어 smooth가 아니다" %}
+{% diagram Math/Toric_Geometry/Delzant_Construction-1.svg width="21.87em" alt="Delzant 조건 3의 의미: 꼭짓점의 두 모서리 벡터가 Z^2의 basis이면(det=1) 그 평행사변형에 다른 lattice point가 없고, det=2이면 그 안에 lattice point가 하나 더 있어 smooth가 아니다" %}
 
 이는 [§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="k2r9m" }에서 maximal cone의 generator들이 lattice의 basis일 때 toric variety가 smooth였던 조건과 정확히 같은 형태이며, 실제로 두 매끄러움은 같은 대응의 양면이다.
 

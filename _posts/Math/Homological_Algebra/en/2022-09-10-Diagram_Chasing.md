@@ -24,7 +24,7 @@ In this post, we prove the five lemma and the snake lemma, essential lemmas in h
 ::: Proposition 1 (The four lemma)
 Suppose a commutative diagram whose rows are exact
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-1.svg width="15.54em" alt="Four_lemma" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-1.svg width="15.65em" alt="Four_lemma" %}
 
 is given, and assume that $\alpha$ is surjective and $\delta$ is injective. Then
 
@@ -69,7 +69,7 @@ The above proposition has the following two immediate corollaries.
 ::: Corollary 2 (The five lemma)
 Suppose a commutative diagram whose rows are exact
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-2.svg width="20.26em" alt="five_lemma" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-2.svg width="20.37em" alt="five_lemma" %}
 
 is given. If $\alpha,\beta,\delta,\epsilon$ are all bijective, then $\gamma$ is also bijective.
 :::
@@ -77,7 +77,7 @@ is given. If $\alpha,\beta,\delta,\epsilon$ are all bijective, then $\gamma$ is 
 ::: Corollary 3 (The short five lemma)
 Suppose a commutative diagram whose rows are exact
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-3.svg width="18.88em" alt="short_five_lemma" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-3.svg width="18.99em" alt="short_five_lemma" %}
 
 is given. If $\alpha,\gamma$ are both injective, then $\beta$ is also injective, and if $\alpha,\gamma$ are both surjective, then $\beta$ is also surjective.
 :::
@@ -89,7 +89,7 @@ In the remainder of this post, our main goal is to prove the snake lemma, and fo
 ::: Lemma 4
 Suppose a commutative square
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-4.svg width="6.22em" alt="induced_morphism" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-4.svg width="6.33em" alt="induced_morphism" %}
 
 is given. Then $\xi$ sends $\ker(h)$ to $\ker(h')$ and $\eta$ sends $\im(h)$ to $\im(h')$, and in particular the following maps
 
@@ -104,7 +104,7 @@ $$h'\circ(\xi\circ i)=(\eta\circ h)\circ i=\eta\circ 0=0$$
 
 so by the universal property of the kernel, we know that there exists a unique $\xi^\sharp:\ker(h)\rightarrow\ker(h')$.
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-5.svg width="13.20em" alt="induced_morphism_kernel" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-5.svg width="13.31em" alt="induced_morphism_kernel" %}
 
 Similarly, from $p'\circ\eta:Y\rightarrow \coker (h')$,
 
@@ -112,7 +112,7 @@ $$(p'\circ\eta)\circ h=p'\circ(h'\circ\xi)=(p'\circ h')\circ\xi=0\circ\xi=0$$
 
 and we can define $\eta^\ast$ from the universal property of $\coker(h)$.
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-6.svg width="14.23em" alt="induced_morphism_cokernel" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-6.svg width="14.34em" alt="induced_morphism_cokernel" %}
 
 By definition $\coker(h)=Y/\im(h), \coker(h')=Y'/\im(h')$, so since $\eta^\ast$ sends $0$ to $0$, $\eta^\sharp$ is also well-defined. Finally, for $\xi^\ast$, if we consider $q:X'\rightarrow X'/\ker(h')$, then
 
@@ -126,7 +126,7 @@ Using this, we can prove the following lemma.
 ::: Lemma 5
 Suppose a commutative diagram whose rows are exact
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-7.svg width="10.84em" alt="induced_exact_sequence" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-7.svg width="10.95em" alt="induced_exact_sequence" %}
 
 is given. Then $f,g$ and $f',g'$ respectively induce the following two sequences:
 
@@ -175,7 +175,7 @@ Now we can finally prove the snake lemma.
 ::: Theorem 6 (The snake lemma)
 Suppose a commutative diagram whose rows are exact
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-8.svg width="18.88em" alt="snake_diagram" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-8.svg width="18.99em" alt="snake_diagram" %}
 
 is given. Here, the top and bottom rows are each exact. Then there exists $\delta:\ker(\gamma)\rightarrow\coker(\alpha)$ connecting the two exact sequences obtained from [Lemma 5](#lem5){: data-lid="ug6c6" }
 
@@ -235,14 +235,14 @@ holds, so $g(b)\in\ker(\gamma)$. Therefore $\delta(g(b))$ is well-defined, and s
 
 This theorem is called the snake lemma because when the connecting map $\delta$ is drawn, the following shape appears.
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-9.svg width="27.46em" alt="connecting_map_of_snake_diagram" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-9.svg width="27.57em" alt="connecting_map_of_snake_diagram" %}
 
 The snake lemma is usually used to draw long exact sequences as in subsequent posts, but it also has the following other corollary.
 
 ::: Corollary 7 (The 3×3 lemma)
 Consider a commutative diagram whose rows are exact:
 
-{% diagram Math/Homological_Algebra/Diagram_Chasing-10.svg width="19.30em" alt="Nine_lemma" %}
+{% diagram Math/Homological_Algebra/Diagram_Chasing-10.svg width="19.41em" alt="Nine_lemma" %}
 
 If the first two columns are both short exact sequences, then the last column is also a short exact sequence, and if the last two columns are both short exact sequences, then the first column is also a short exact sequence.
 :::

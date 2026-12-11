@@ -47,7 +47,7 @@ $$\mathrm{length}(\partial T^{(n)}) = \frac{L}{2^n}, \qquad \operatorname{diam}(
 
 이다. 삼각형들은 콤팩트이고 직경이 $0$으로 줄어드는 감소열이므로, [\[해석학\] §컴팩트성, ⁋정리 10](/ko/math/analysis/compactness#thm10){: data-lid="mo8y8" }에 의해 그 교집합은 단 한 점으로 이루어져 $\bigcap_n T^{(n)} = \{z_0\}$이며 $z_0 \in T \subseteq \Omega$이다.
 
-{% diagram Math/Complex_Analysis/Cauchy_Theorem-1.svg width="22.64em" alt="삼각형을 네 개로 나누면 내부 변의 적분은 서로 반대 방향이라 상쇄되고, 고른 삼각형들의 감소열은 한 점으로 줄어든다" %}
+{% diagram Math/Complex_Analysis/Cauchy_Theorem-1.svg width="22.74em" alt="삼각형을 네 개로 나누면 내부 변의 적분은 서로 반대 방향이라 상쇄되고, 고른 삼각형들의 감소열은 한 점으로 줄어든다" %}
 
 **$z_0$에서의 일차 근사.** $f$가 $z_0$에서 복소미분가능하므로, 임의의 $\varepsilon > 0$에 대해 $\delta > 0$이 있어 $\lvert z - z_0\rvert < \delta$이면
 
@@ -163,7 +163,7 @@ $$\int_{\Gamma_{j-1}} f\dd{z} = \int_{\Gamma_j} f\dd{z}$$
 
 이다. $j = 1, \ldots, m$에 대해 이를 이으면 $\int_{\Gamma_0} f\dd{z} = \int_{\Gamma_m} f\dd{z}$이다.
 
-{% diagram Math/Complex_Analysis/Cauchy_Theorem-2.svg width="20.56em" alt="homotopy의 격자에서 이웃한 다각선 사이의 사각형들은 공통 원판 안에 들고, 공유하는 세로변의 적분은 상쇄된다" %}
+{% diagram Math/Complex_Analysis/Cauchy_Theorem-2.svg width="20.67em" alt="homotopy의 격자에서 이웃한 다각선 사이의 사각형들은 공통 원판 안에 들고, 공유하는 세로변의 적분은 상쇄된다" %}
 
 끝으로 다각선 $\Gamma_0$과 곡선 $\gamma_0$의 적분이 같음을 본다. 각 $i$에 대해 호 $\gamma_0\vert_{[t_{i-1}, t_i]}$와 선분 $[w_{i-1,0}, w_{i,0}]$은 같은 끝점을 갖고 둘 다 공통 원판 $D_i$ 안에 있다. [정리 3](#thm3){: data-lid="s4dnz" }에 의해 이 원판 위에서 $f$가 원시함수를 가지므로 두 경로의 적분이 끝값의 차로 같아져 일치하며 ([§복소적분, ⁋따름정리 9](/ko/math/complex_analysis/complex_integration#cor9){: data-lid="k226f" }의 경로 독립), $i$에 대해 더하면 $\int_{\gamma_0} f\dd{z} = \int_{\Gamma_0} f\dd{z}$이다. 같은 논증으로 $\int_{\gamma_1} f\dd{z} = \int_{\Gamma_m} f\dd{z}$이므로, 위 결과와 합쳐 $\int_{\gamma_0} f\dd{z} = \int_{\gamma_1} f\dd{z}$를 얻는다.
 

@@ -127,7 +127,7 @@ $$\sum_k \lVert \mathbf{r}(t_k)-\mathbf{r}(t_{k-1})\rVert$$
 
 을 만들고 분할을 잘게 하여 이것이 $\lVert \mathbf{r}'(t)\rVert$의 리만 합으로 수렴한다는 것을 보이는 것이다.  
 
-{% diagram Math/Calculus/Vector_Functions-1.svg width="24.28em" alt="곡선의 꺾은선 근사" %}
+{% diagram Math/Calculus/Vector_Functions-1.svg width="24.39em" alt="곡선의 꺾은선 근사" %}
 
 이를 적분으로 쓰면 다음과 같다.
 

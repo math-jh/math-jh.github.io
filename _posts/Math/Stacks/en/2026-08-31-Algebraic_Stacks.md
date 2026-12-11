@@ -47,7 +47,7 @@ between groupoids, and a $2$-morphism between these two functors translates into
 
 In general, when considering a commuting condition in a $2$-category, one usually considers a $2$-commutative condition. For example, consider the following triangle.
 
-{% diagram Math/Stacks/Algebraic_Stacks-1.svg width="12.05em" alt="2-commutative triangle" %}
+{% diagram Math/Stacks/Algebraic_Stacks-1.svg width="12.16em" alt="2-commutative triangle" %}
 
 Saying that this triangle is $2$-commutative means that, together with the three $1$-morphisms $p,q,r$, an invertible $2$-morphism
 
@@ -55,7 +55,7 @@ $$\alpha:q\circ p\Rightarrow r$$
 
 connecting the composite $q\circ p$ and $r$ has been specified. Thus the data of this diagram is given by $(p,q,r,\alpha)$. Applying this to the present situation, we obtain the following diagram.
 
-{% diagram Math/Stacks/Algebraic_Stacks-2.svg width="14.89em" alt="2-commutative cone of a stack" %}
+{% diagram Math/Stacks/Algebraic_Stacks-2.svg width="15.00em" alt="2-commutative cone of a stack" %}
 
 The $\alpha$ in the middle of the diagram lies between $\mathcal{X}(T)$ and $\mathcal{Y}(T)$ and represents a $2$-morphism connecting the composites $f\circ x,g\circ y:\ast\rightarrow\mathcal{Z}(T)$ given by the two paths. Translating this into the language of morphisms in $\mathcal{Z}(T)$ examined above, we see that the data of this cone is given by a triple
 
@@ -274,7 +274,7 @@ The $\pi$ of [Proposition 8](#prop8){: data-lid="qws4n" } is a morphism that att
 ::: Proposition 9
 For the morphism $\pi:U\rightarrow[U/G]$ of [Proposition 8](#prop8){: data-lid="aa4lj" }, the following diagram
 
-{% diagram Math/Stacks/Algebraic_Stacks-3.svg width="10.10em" alt="base change of an atlas" %}
+{% diagram Math/Stacks/Algebraic_Stacks-3.svg width="10.21em" alt="base change of an atlas" %}
 
 is a 2-fiber product diagram.
 :::

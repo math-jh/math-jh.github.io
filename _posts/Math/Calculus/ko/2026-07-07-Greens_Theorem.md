@@ -30,7 +30,7 @@ $$\int_C P\dd{x}+Q\dd{y}=\iint_D \left(\frac{\partial Q}{\partial x}-\frac{\part
 ::: 증명
 먼저 $D$가 $y$에 대해 단순한 영역, 즉
 
-{% diagram Math/Calculus/Greens_Theorem-1.svg width="16.31em" alt="y에 대해 단순한 영역의 양의 방향 경계" %}
+{% diagram Math/Calculus/Greens_Theorem-1.svg width="16.42em" alt="y에 대해 단순한 영역의 양의 방향 경계" %}
 
 $$D=\{(x,y) \mid a \leq x \leq b, \quad g_1(x) \leq y \leq g_2(x)\}$$
 

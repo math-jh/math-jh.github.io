@@ -39,7 +39,7 @@ In books such as **[Mun]**, this is even taken as the definition of a subspace. 
 
 When dealing with subspaces, one must be careful that even if a set is open in $\mathcal{T}_A$, it may not be open in $\mathcal{T}$.
 
-{% diagram Math/Topology/Subspaces-1.svg width="27.83em" alt="open_in_subspace_but_not_in_whole" %}
+{% diagram Math/Topology/Subspaces-1.svg width="27.94em" alt="open_in_subspace_but_not_in_whole" %}
 
 This situation is easily resolved if $A$ is an open set.
 

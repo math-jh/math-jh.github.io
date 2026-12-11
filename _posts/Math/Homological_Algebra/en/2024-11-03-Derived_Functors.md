@@ -41,11 +41,11 @@ For $n<0$, we regard all $T_n$ as $0$. These satisfy the following conditions.
     is exact.
 2. (Naturality) Given a homomorphism between short exact sequences
     
-    {% diagram Math/Homological_Algebra/Derived_Functors-1.svg width="18.88em" alt="morphism_of_short_exact_sequence" %}
+    {% diagram Math/Homological_Algebra/Derived_Functors-1.svg width="18.99em" alt="morphism_of_short_exact_sequence" %}
 
     the following diagram
 
-    {% diagram Math/Homological_Algebra/Derived_Functors-2.svg width="34.53em" alt="naturality_of_delta_functor" %}
+    {% diagram Math/Homological_Algebra/Derived_Functors-2.svg width="34.64em" alt="naturality_of_delta_functor" %}
 
     commutes.
 :::
@@ -70,7 +70,7 @@ $$0\rightarrow A\rightarrow B\rightarrow C\rightarrow 0$$
 
 it is a collection of $\alpha_n:S_n\Rightarrow T_n$ making the following diagram commute.
 
-{% diagram Math/Homological_Algebra/Derived_Functors-3.svg width="41.09em" alt="morphism_of_delta_functor" %}
+{% diagram Math/Homological_Algebra/Derived_Functors-3.svg width="41.20em" alt="morphism_of_delta_functor" %}
 
 ::: Definition 3
 A $\delta$-functor $T$ is called a *universal $\delta$-functor* if, whenever a $\delta$-functor $S$ and a natural transformation $\alpha_0:S_0\rightarrow T_0$ are given, there exists a unique morphism of $\delta$-functors $(\alpha_n:S_n\Rightarrow T_n)$ extending it.

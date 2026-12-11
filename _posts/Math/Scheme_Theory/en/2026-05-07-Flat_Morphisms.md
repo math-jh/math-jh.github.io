@@ -29,7 +29,7 @@ $$\Spec \kappa(t_0)\rightarrow \Spec A$$
 
 That is, over the point $t_0$, the fiber $X_{t_0}$ is the pullback of this point along $\varphi$, namely given by the following diagram
 
-{% diagram Math/Scheme_Theory/Flat_Morphisms-1.svg width="11.64em" alt="fiber_as_pullback" %}
+{% diagram Math/Scheme_Theory/Flat_Morphisms-1.svg width="11.75em" alt="fiber_as_pullback" %}
 
 and in this case we know from [§Fiber Products, ⁋Lemma 2](/en/math/scheme_theory/fiber_products#lem2){: data-lid="l6mp8" } that $X_{t_0}$ is given by the spectrum of the following tensor product:
 
@@ -43,7 +43,7 @@ $$0 \rightarrow A \xrightarrow{\ \times t\ } A \rightarrow \kappa(0) \rightarrow
 
 Now, applying $-\otimes_AB$ here to obtain the fiber, we get the following diagram
 
-{% diagram Math/Scheme_Theory/Flat_Morphisms-2.svg width="19.88em" alt="tensoring_kills_injectivity" %}
+{% diagram Math/Scheme_Theory/Flat_Morphisms-2.svg width="19.99em" alt="tensoring_kills_injectivity" %}
 
 and since the tensor product is right exact, the $0$ at the left end does not remain in the bottom row. Here, in $B$, the failure of injectivity of $\times t$ is precisely the phenomenon where $\x\neq 0$ goes via $\times t$ to $t\x=0$, and geometrically it was precisely this phenomenon that appeared as the entire affine line surviving at $t_0=0$. 
 

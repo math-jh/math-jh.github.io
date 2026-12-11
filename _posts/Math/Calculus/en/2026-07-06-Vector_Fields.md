@@ -64,11 +64,11 @@ The two notations $\nabla\cdot \mathbf{F}$ and $\nabla \times \mathbf{F}$ above 
 ::: Example 5
 The radially outward vector field $\mathbf{F}(x,y,z)=(x, y, z)$ has $\divergence \mathbf{F}=1+1+1=3$, which is positive everywhere. Intuitively, this calculation tells us that the vector field points *outward* at every point. Meanwhile, $\curl \mathbf{F}=0$. We can think of this as meaning that $\mathbf{F}$ has no rotational component at all and consists purely of an outward component.
 
-{% diagram Math/Calculus/Vector_Fields-1.svg width="13.90em" alt="Vector field F=(x,y,z) on the xy-plane" %}
+{% diagram Math/Calculus/Vector_Fields-1.svg width="14.01em" alt="Vector field F=(x,y,z) on the xy-plane" %}
 
 In contrast, the vector field rotating around the $z$-axis, $\mathbf{G}(x,y,z)=(-y, x, 0)$, has $\divergence \mathbf{G}=0$ but $\curl \mathbf{G}=(0, 0, 2)$, showing that it is a vector field circulating about the $z$-axis.
 
-{% diagram Math/Calculus/Vector_Fields-2.svg width="13.90em" alt="Vector field G=(-y,x,0) on the xy-plane" %}
+{% diagram Math/Calculus/Vector_Fields-2.svg width="14.01em" alt="Vector field G=(-y,x,0) on the xy-plane" %}
 :::
 
 We now examine how these determine whether a given vector field is conservative. To do so, we first need the following.

@@ -205,7 +205,7 @@ Fan $\Sigma$의 ray들 $\Sigma(1)$이 $N_\mathbb{R}$를 span한다고 가정하�
 1. Picard group $\Pic(X_\Sigma)$는 torus-invariant Cartier divisor들의 linear equivalence class들의 group $\CaDiv_T(X_\Sigma) / M$과 동형이다.
 2. $\Pic(X_\Sigma)$는 $\Cl(X_\Sigma)$의 subgroup이며, 다음의 commutative diagram이 성립한다.
 
-    {% diagram Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-1.svg width="32.02em" alt="Pic-to-cl-com.diag" %}
+    {% diagram Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-1.svg width="32.13em" alt="Pic-to-cl-com.diag" %}
 
     여기서 세로 arrow들은 inclusion을 나타낸다.
 :::

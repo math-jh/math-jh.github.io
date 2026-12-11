@@ -280,7 +280,7 @@ exists.
 ::: Proof
 This proof can be roughly summarized by the following lattice:
 
-{% diagram Math/Group_Theory/Series_of_Groups-1.svg width="44.91em" alt="Zassenhaus" %}
+{% diagram Math/Group_Theory/Series_of_Groups-1.svg width="45.02em" alt="Zassenhaus" %}
 
 First, the fact that $H'\cap K=H'\cap (H\cap K)$ and $K'\cap H=K'\cap (K\cap H)$ are each a normal subgroup of $H\cap K$ follows from [\[Algebraic Structures\] §Group Isomorphisms, ⁋Lemma 4](/en/math/algebraic_structures/isomorphism_theorems#lem4){: data-lid="3a9cx" }. Thus, we know that their product $(H'\cap K)(K'\cap H)$ is also a normal subgroup of $H\cap K$. Now, looking at the left-hand side of the claimed isomorphism, from [\[Algebraic Structures\] §Group Isomorphisms, ⁋Theorem 5](/en/math/algebraic_structures/isomorphism_theorems#thm5){: data-lid="i8rsw" },
 

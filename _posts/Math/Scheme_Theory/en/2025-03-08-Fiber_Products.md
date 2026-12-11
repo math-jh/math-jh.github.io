@@ -29,11 +29,11 @@ That is, $X\times_SY$ satisfies the following property:
 
 > The diagram
 > 
-> {% diagram Math/Scheme_Theory/Fiber_Products-1.svg width="9.32em" alt="fiber_diagram" %}
+> {% diagram Math/Scheme_Theory/Fiber_Products-1.svg width="9.43em" alt="fiber_diagram" %}
 > 
 > commutes. Moreover, whenever any $\psi_X:Z \rightarrow X$ and $\psi_Y:Z \rightarrow Y$ satisfying the equation $\varphi_Y\circ\psi_Y=\varphi_X\circ\psi_X$ are given, there exists a unique $\psi:Z \rightarrow X\times_SY$ such that $\psi_X=\rho_X\circ\psi$ and $\psi_Y=\rho_Y\circ\psi$.
 > 
-> {% diagram Math/Scheme_Theory/Fiber_Products-2.svg width="13.72em" alt="universal_product" %}
+> {% diagram Math/Scheme_Theory/Fiber_Products-2.svg width="13.83em" alt="universal_product" %}
 
 Therefore, there exists a canonical morphism from $X\times_SY$ to $S$, and from this we can view $X\times_SY$ as an $S$-scheme. Furthermore, from this perspective, it is clear from the definition that $X\times_SY$ is also the product in $\Sch_{/S}$.
 
@@ -59,7 +59,7 @@ First, for $Z$, given an open subscheme $U$, if we write it in the form $\iota:U
 ::: Lemma 3
 Suppose we are given a scheme morphism $\varphi: Y \rightarrow Z$ and an open subscheme of $Z$, $\iota: U \rightarrow Z$. Then the following diagram
 
-{% diagram Math/Scheme_Theory/Fiber_Products-3.svg width="8.22em" alt="open_subscheme" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-3.svg width="8.33em" alt="open_subscheme" %}
 
 is a fiber diagram.
 :::
@@ -75,15 +75,15 @@ Suppose we are given affine schemes $X, Y, Z$ and an open subscheme of $Y$, $Y'\
 ::: Proof
 First, from [Lemma 2](#lem2){: data-lid="qjfbm" }, we know that the following fiber diagram 
 
-{% diagram Math/Scheme_Theory/Fiber_Products-4.svg width="9.39em" alt="open_fiber_product-1" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-4.svg width="9.50em" alt="open_fiber_product-1" %}
 
 exists. Now, considering the following data
 
-{% diagram Math/Scheme_Theory/Fiber_Products-5.svg width="8.62em" alt="open_fiber_product-2" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-5.svg width="8.73em" alt="open_fiber_product-2" %}
 
 we can verify from [Lemma 3](#lem3){: data-lid="oi087" } that the open subscheme of $X\times_ZY$, $\rho_Y^{-1}(Y')$, is a fiber product. Now, in general, in the following diagram
 
-{% diagram Math/Scheme_Theory/Fiber_Products-6.svg width="8.62em" alt="magic_square" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-6.svg width="8.73em" alt="magic_square" %}
 
 if the two smaller squares are fiber diagrams, then the outer large square is also a fiber diagram, so we obtain the desired result. 
 :::
@@ -149,7 +149,7 @@ $$A\otimes_BB[\x_1,\ldots,\x_n]\cong A[\x_1,\ldots, \x_n]$$
 
 holds, we see that the following diagram
 
-{% diagram Math/Scheme_Theory/Fiber_Products-7.svg width="20.67em" alt="adding_extra_variables" %}
+{% diagram Math/Scheme_Theory/Fiber_Products-7.svg width="20.78em" alt="adding_extra_variables" %}
 
 is a fiber diagram. 
 

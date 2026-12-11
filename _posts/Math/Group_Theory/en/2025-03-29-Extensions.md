@@ -44,7 +44,7 @@ Now, for fixed $G$ and $F$, the collection of all extensions of $G$ by $F$ forms
 ::: Definition 2
 For two extensions $\mathcal{E}_1: F \rightarrow E_1 \rightarrow G$ and $\mathcal{E}_2:F \rightarrow E_2 \rightarrow G$, a *morphism* from $\mathcal{E}_1$ to $\mathcal{E}_2$ means $u:E_1 \rightarrow E_2$ making the following diagram
 
-{% diagram Math/Group_Theory/Extensions-1.svg width="10.17em" alt="morphism_of_extensions" %}
+{% diagram Math/Group_Theory/Extensions-1.svg width="10.28em" alt="morphism_of_extensions" %}
 
 commute.
 :::
@@ -76,7 +76,7 @@ Of course, here retraction and section mean group homomorphisms, not merely func
 ::: Proof (Proposition 4)
 First, assume the first condition and consider the following diagram:
 
-{% diagram Math/Group_Theory/Extensions-2.svg width="11.92em" alt="retraction_and_section" %}
+{% diagram Math/Group_Theory/Extensions-2.svg width="12.03em" alt="retraction_and_section" %}
 
 Then from this, we may define the retraction $r:E \rightarrow F$ as $\pr_1\circ u$, and $s:G \rightarrow E$ as $u^{-1}\circ\iota_2$.
 

@@ -97,7 +97,7 @@ At each node $p$ of a nodal curve $C$, the space $T_p^1$ of first-order local de
 
 The geometric meaning of this single dimension can be represented by the family $\x\y=\t$.
 
-{% diagram Math/Gromov_Witten_Theory/Deformations_of_Nodal_Curves-2.svg width="51.68em" alt="the local fibers xy=t over the deformation space" %}
+{% diagram Math/Gromov_Witten_Theory/Deformations_of_Nodal_Curves-2.svg width="51.79em" alt="the local fibers xy=t over the deformation space" %}
 
 Meanwhile, a prestable curve is a nodal curve $C$ equipped with marked points $p_1,\ldots,p_n$ on its smooth locus. Therefore, if we add marked points to the picture above, they move along as the curve deforms, defining sections passing through each $p_i$. Since the marked points cannot coincide with one another, these sections are disjoint; thus, a first-order deformation of a prestable curve is given by the datum of a deformation of the underlying curve together with these marked sections. Here, an isomorphism between such data is an isomorphism of families over $\Spec\mathbb{K}[\epsilon]$ that is the identity on the central fiber and sends each marked section to the corresponding marked section. We denote the $\mathbb{K}$-vector space of such isomorphism classes by $T^1(C,p_\bullet)$. This is the $T^1$ of [\[Schemes\] §Deformation Theory and the Cotangent Complex, ⁋Theorem 12](/en/math/scheme_theory/deformation_theory#thm12){: data-lid="fqff9" } applied to marked curves; in the same way, we denote the $\mathbb{K}$-vector space of infinitesimal automorphisms preserving all marked sections by $T^0(C,p_\bullet)$. 
 

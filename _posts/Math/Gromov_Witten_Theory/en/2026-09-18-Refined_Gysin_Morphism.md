@@ -245,7 +245,7 @@ The exterior product $\gamma_1\times\gamma_2$ is a class of dimension $k_1+k_2$,
 
 Now let us write out what $\Delta_S^!(\gamma_1\times\gamma_2)$ actually computes. Before [Definition 3](#def3){: data-lid="f5act" }, we verified that the following diagram is cartesian:
 
-{% diagram Math/Gromov_Witten_Theory/Refined_Gysin_Morphism-1.svg width="14.81em" alt="fiber product as the pullback of the diagonal" %}
+{% diagram Math/Gromov_Witten_Theory/Refined_Gysin_Morphism-1.svg width="14.92em" alt="fiber product as the pullback of the diagonal" %}
 
 That is, this is the case where
 

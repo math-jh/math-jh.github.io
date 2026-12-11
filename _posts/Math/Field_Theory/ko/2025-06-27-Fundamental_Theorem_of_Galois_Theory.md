@@ -83,7 +83,7 @@ $$\sigma(\omega)=\frac{\sigma(\omega\alpha)}{\sigma(\alpha)}=\frac{\omega^2\alph
 
 한편 $\x^3-2$의 서로 다른 두 해를 함께 포함하는 field는 그 비인 $\omega$, 혹은 $\omega^2$를 포함하며, 따라서 어느 쪽이든 $\omega$를 포함하게 되어 $\mathbb{L}$ 전체가 된다. 따라서 위에서 구한 degree $3$짜리 세 field $\mathbb{Q}(\omega^i\alpha)$들은 서로 다르며 각각 $\x^3-2$의 해를 하나씩만 포함한다.
 
-{% diagram Math/Field_Theory/Fundamental_Theorem_of_Galois_Theory-1.svg width="21.82em" alt="Q(∛2, ω)의 subextension과 S_3의 subgroup의 대응" %}
+{% diagram Math/Field_Theory/Fundamental_Theorem_of_Galois_Theory-1.svg width="21.93em" alt="Q(∛2, ω)의 subextension과 S_3의 subgroup의 대응" %}
 :::
 
 이제 [정리 1](#thm1){: data-lid="tkhm2" }의 서술에 등장하는 closed 조건이 왜 필요한지를 보여주는 예시를 살펴보자. Galois group이 무한할 때에는 subgroup 전체가 아니라 그중 closed인 것만이 subextension과 대응한다.

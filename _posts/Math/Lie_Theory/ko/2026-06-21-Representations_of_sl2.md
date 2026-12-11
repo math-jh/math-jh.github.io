@@ -115,7 +115,7 @@ $$ef\cdot v_j=(j+1)e\cdot v_{j+1}=(j+1)(n-j)v_j,\qquad fe\cdot v_j=(n-j+1)f\cdot
 
 이고 그 차는 $\bigl((j+1)(n-j)-j(n-j+1)\bigr)v_j=(n-2j)v_j=h\cdot v_j$이다. 나머지 두 관계식도 같은 방식으로 확인된다. $V(n)$의 weight들은 $n,n-2,\dots,-n$이며 각각 multiplicity $1$을 갖는다.
 
-{% diagram Math/Lie_Theory/Representations_of_sl2-1.svg width="31.64em" alt="V(n)의 weight vector와 e, f의 작용" %}
+{% diagram Math/Lie_Theory/Representations_of_sl2-1.svg width="31.75em" alt="V(n)의 weight vector와 e, f의 작용" %}
 
 ::: 명제 6
 각 정수 $n\geq 0$에 대하여 $V(n)$은 기약이다. 또한 임의의 유한차원 기약 $\sl_2$-representation은 어떤 $n\geq 0$에 대한 $V(n)$과 isomorphic하며, $V(m)\cong V(n)$이면 $m=n$이다.

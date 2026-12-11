@@ -96,7 +96,7 @@ $$\alpha: E\otimes_A\Hom_A(A, N) \rightarrow\Hom_E(E\otimes_AA, E\otimes_AN)$$
 
 fits into the following commutative diagram
 
-{% diagram Math/Commutative_Algebra/Properties_of_Localization-1.svg width="24.69em" alt="simplest_case" %}
+{% diagram Math/Commutative_Algebra/Properties_of_Localization-1.svg width="24.80em" alt="simplest_case" %}
 
 so the given proposition holds. Here the vertical maps come from the respective isomorphisms
 
@@ -108,7 +108,7 @@ $$F \rightarrow G \rightarrow M \rightarrow 0$$
 
 it suffices to apply the four lemma to the following commutative diagram
 
-{% diagram Math/Commutative_Algebra/Properties_of_Localization-2.svg width="47.63em" alt="general_case" %}
+{% diagram Math/Commutative_Algebra/Properties_of_Localization-2.svg width="47.74em" alt="general_case" %}
 :::
 
 In particular, suppose the following short exact sequence

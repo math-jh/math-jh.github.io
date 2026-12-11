@@ -51,7 +51,7 @@ $$A^tAx=A^ty$$
 이 성립하는 것과 동치이다.
 :::
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.01em" alt="y와 그 정사영 ŷ" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.12em" alt="y와 그 정사영 ŷ" %}
 
 도입부에서 다룬 예시는 다음과 같은 방식으로 풀 수 있다.
 
@@ -78,7 +78,7 @@ $$\begin{pmatrix}a\\ b\end{pmatrix}=(A^tA)^{-1}A^ty=\frac{1}{6}\begin{pmatrix}3&
 
 을 얻는다. 즉, 주어진 세 점을 최소제곱의 의미에서 가장 잘 표현하는 직선은 $y=\frac{3}{2}\x+\frac{7}{6}$이다.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="17.66em" alt="linear least squares fit" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-2.svg width="17.77em" alt="linear least squares fit" %}
 :::
 
 더 일반적으로, 내적 $\langle-,-\rangle$을 dot product 대신 함수들의 공간에서의 $L^2$-내적 등으로 택하여도 이와 비슷한 예시를 반복할 수 있다. 
@@ -133,7 +133,7 @@ $$0\cdot\left(-\frac{1}{6}\right)+1\cdot\frac{1}{3}+2\cdot\left(-\frac{1}{6}\rig
 
 이는 [§내적공간, ⁋정리 9](/ko/math/linear_algebra/inner_product_spaces#thm9){: data-lid="gqqxl" }의 projection theorem이 다루는 상황과 정확히 같다. 원점에서 affine 부분공간 $x_0+\ker A$까지의 거리를 최소로 만드는 점은 유일하며, 원점에서 이 점으로 그은 벡터는 $\ker A$에 수직이다. 따라서 최소노름해는 $(\ker A)^\perp$에 놓인 유일한 해이다.
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-4.svg width="19.68em" alt="해집합 x_0+ker A와 최소노름해" %}
+{% diagram Math/Linear_Algebra/Least_Squares_Method-4.svg width="19.79em" alt="해집합 x_0+ker A와 최소노름해" %}
 
 한편 [§쌍선형형식, ⁋명제 10](/ko/math/linear_algebra/bilinear_form#prop10){: data-lid="ijhkt" }에 의하여 $(\ker A)^\perp=\im A^t$이 성립한다. 이를 정리하면 다음과 같다.
 

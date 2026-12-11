@@ -301,7 +301,7 @@ $$\int_{X_\Sigma}\alpha=\sum_{\sigma\in\Sigma(n)}\frac{i_{x_\sigma}^\ast\alpha}{
 
 을 준다. 곧 ABBV 공식은 $X_\Sigma$ 위의 동변 intersection number를 fan의 꼭짓점 (maximal cone) 들에 대한 유한합으로 바꾸며, 각 꼭짓점의 기여는 그 cone의 dual basis로 명시된다.
 
-{% diagram Math/Toric_Geometry/Atiyah_Bott_Localization-1.svg width="16.79em" alt="P^2의 moment polytope P의 각 꼭짓점에서 나가는 두 모서리의 primitive 벡터가 그 fixed point의 tangent space의 isotropy weight이다" %}
+{% diagram Math/Toric_Geometry/Atiyah_Bott_Localization-1.svg width="16.90em" alt="P^2의 moment polytope P의 각 꼭짓점에서 나가는 두 모서리의 primitive 벡터가 그 fixed point의 tangent space의 isotropy weight이다" %}
 
 이 합의 항들은 [§토릭 다양체의 교차 이론, ⁋정리 5](/ko/math/toric_geometry/toric_intersection_theory#thm5){: data-lid="tz1r9" }에서 본, smooth complete toric variety의 cohomology ring을 fan으로부터 조합적으로 기술하는 표현과 정확히 호응한다. 거기서 cohomology class는 ray에 대응하는 divisor class들의 다항식으로 주어졌고, fixed point로의 restriction은 그 다항식을 각 maximal cone의 좌표로 평가하는 것에 해당한다. 따라서 toric variety의 교차 이론 전체가 두 가지 조합적 데이터, 곧 cohomology ring의 fan 표현과 ABBV의 꼭짓점별 localization 사이의 변환으로 정리된다. Fixed point가 모두 isolated이고 꼭짓점으로 명시되는 toric 세팅은 localization 정리가 가장 투명하게 작동하는 본보기이다.
 

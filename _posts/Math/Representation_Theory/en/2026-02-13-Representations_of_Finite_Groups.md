@@ -35,7 +35,7 @@ The above definition can be thought of concisely as being given $G\rightarrow\Au
 
 Fix a finite group $G$, and let two representations $V,W$ be given. Then a *morphism* from $V$ to $W$ is given by a linear map $L:V\rightarrow W$ that makes the following diagram
 
-{% diagram Math/Representation_Theory/Representations_of_Finite_Groups-1.svg width="10.05em" alt="G-equivariant_maps" %}
+{% diagram Math/Representation_Theory/Representations_of_Finite_Groups-1.svg width="10.16em" alt="G-equivariant_maps" %}
 
 commute. Expressed as an equation, this can simply be written as
 

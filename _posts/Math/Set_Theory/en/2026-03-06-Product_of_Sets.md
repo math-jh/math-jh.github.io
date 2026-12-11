@@ -37,7 +37,7 @@ On the other hand, for any function $f=(F,A,B)$, if we associate to it the eleme
 
 Suppose functions $u:A'\rightarrow A$ and $v:B\rightarrow B'$ are given, and consider the following diagram.
 
-{% diagram Math/Set_Theory/Product_of_Sets-1.svg width="6.00em" alt="induced_mapping" %}
+{% diagram Math/Set_Theory/Product_of_Sets-1.svg width="6.11em" alt="induced_mapping" %}
 
 In this diagram, whenever a function $f:A\rightarrow B$ is given, we can consider the corresponding function from $A'$ to $B'$, $\tilde{f}=v\circ f\circ u$. This correspondence $f\mapsto \tilde{f}$ is a function from $\Fun(A, B)$ to $\Fun(A', B')$.
 
@@ -85,7 +85,7 @@ it suffices to show that this correspondence $y\mapsto f(y)$ is indeed a functio
 
 Now, since there exists at least one $(P, \pr_i)$ satisfying the conditions of [Theorem 3](#thm3){: data-lid="b2jpu" } ([Definition 1](#def1){: data-lid="nv6h6" }), we may take this as the definition of the product set. That is, the product of $(A_i)_{i\in I}$ can be said to be a set $\prod_{i\in I} A_i$ and functions $\pr_i:\prod_{i\in I}A_i\rightarrow A_i$ satisfying the following universal property.
 
-{% diagram Math/Set_Theory/Product_of_Sets-2.svg width="13.37em" alt="universal_property_of_product" %}
+{% diagram Math/Set_Theory/Product_of_Sets-2.svg width="13.48em" alt="universal_property_of_product" %}
 
 By applying exactly the same logic as in [§Sum of Sets, ⁋Corollary 9](/en/math/set_theory/sum_of_sets#cor9){: data-lid="uzl6x" }, one can verify that the object and the $\pr_i$ satisfying this universal property are also unique up to bijection.
 
@@ -132,7 +132,7 @@ Let $(A_i)_{i\in I}$ be a family of sets and let $u:K\rightarrow I$ be a bijecti
 ::: Proof
 Consider the following diagram.
 
-{% diagram Math/Set_Theory/Product_of_Sets-3.svg width="12.79em" alt="induced_bijection" %}
+{% diagram Math/Set_Theory/Product_of_Sets-3.svg width="12.89em" alt="induced_bijection" %}
 
 This is the diagram used earlier to define $\tilde{f}=v\circ f\circ u$, with $A'=K$, $A=I$, $B=B'=\bigcup_{i\in I}A_i$, and $v$ taken to be the identity function. Then since $u$ and $v$ are both bijections, by [Proposition 2](#prop2){: data-lid="8lx5z" } above, $F\mapsto F\circ u$ is a bijection from $\Fun(I,\bigcup_{i\in I}A_i)$ to $\Fun(K,\bigcup_{k\in K}A_{u(k)})$. On the other hand, since $u$ is a bijection, $F(i)\in A_i$ holding for all $i\in I$ is equivalent to $(F\circ u)(k)\in A_{u(k)}$ holding for all $k\in K$, and therefore this bijection restricts to a bijection between $\prod_{i\in I}A_i$ and $\prod_{k\in K}A_{u(k)}$.
 :::

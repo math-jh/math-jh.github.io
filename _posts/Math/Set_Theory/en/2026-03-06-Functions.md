@@ -19,7 +19,7 @@ In previous posts, we defined binary relations. According to this definition, fo
 
 $${<}=\{(0,1),(0,2),\ldots, (1,2),(1,3),\ldots\}$$
 
-{% diagram Math/Set_Theory/Functions-1.svg width="12.56em" alt="elements" %}
+{% diagram Math/Set_Theory/Functions-1.svg width="12.67em" alt="elements" %}
 
 Now, following the notation of [§Binary Relations, ⁋Definition 6](/en/math/set_theory/binary_relation#def6){: data-lid="0h5zg" }, ${<}(1)$ is the collection of elements satisfying $(1,n)\in{<}$ among all $n\in\mathbb{N}$, and thus
 
@@ -63,17 +63,17 @@ By definition, $\id_A$ is a function that fixes every element of $A$.
 
 When dealing with a large number of functions at once, it is convenient to use *diagrams* such as the following.
 
-{% diagram Math/Set_Theory/Functions-2.svg width="14.24em" alt="commutative_diagram" %}
+{% diagram Math/Set_Theory/Functions-2.svg width="14.35em" alt="commutative_diagram" %}
 
 Here $A\overset{f}{\rightarrow}B$ is a concise notation for $f:A\rightarrow B$.  
 
 In the situation above, if for any $x\in B$ we have $(i\circ g)(x)=(j\circ h)(x)$, then the following square
 
-{% diagram Math/Set_Theory/Functions-3.svg width="9.84em" alt="commuting_square" %}
+{% diagram Math/Set_Theory/Functions-3.svg width="9.95em" alt="commuting_square" %}
 
 is said to *commute*. Similarly, that the following diagram
 
-{% diagram Math/Set_Theory/Functions-4.svg width="5.62em" alt="commuting_triangle" %}
+{% diagram Math/Set_Theory/Functions-4.svg width="5.73em" alt="commuting_triangle" %}
 
 is a *commutative diagram* means that $h(x)=(f\circ g)(x)$ holds for all $x$. This situation is sometimes expressed concisely as $h=f\circ g$, a notation which implies not only that $H=F\circ G$ holds, but also that the sources and targets of both sides all coincide.
 
@@ -83,7 +83,7 @@ $${\id_B}\circ h=f\circ g,\qquad h\circ{\id_C}=f\circ{\id_A}\circ g,\quad\cdots$
 
 However, by the properties of the identity function examined in [§Operations on Binary Relations, ⁋Definition 9](/en/math/set_theory/operation_of_binary_relations#def9){: data-lid="rj8bp" }, the above equations are all no different from $h=f\circ g$. On the other hand, that
 
-{% diagram Math/Set_Theory/Functions-5.svg width="5.62em" alt="commuting_triangle_2" %}
+{% diagram Math/Set_Theory/Functions-5.svg width="5.73em" alt="commuting_triangle_2" %}
 
 commutes means that the following three conditions
 
@@ -91,7 +91,7 @@ $${\id_A}=g\circ h\circ f,\quad {\id_B}=f\circ g\circ h,\quad {\id_C}=h\circ f\c
 
 all hold. In particular, that the following diagram
 
-{% diagram Math/Set_Theory/Functions-6.svg width="5.28em" alt="inverses" %}
+{% diagram Math/Set_Theory/Functions-6.svg width="5.39em" alt="inverses" %}
 
 commutes means that $g\circ f=\id_A$ and $f\circ g=\id_B$.
 

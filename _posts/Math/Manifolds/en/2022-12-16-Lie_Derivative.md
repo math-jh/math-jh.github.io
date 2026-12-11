@@ -117,7 +117,7 @@ for all $p\in M$, then $X$ and $Y$ are said to be *$F$-related*.
 
 In other words, $X$ and $Y$ being $F$-related means that the following diagram commutes.
 
-{% diagram Math/Manifolds/Lie_Derivative-1.svg width="7.49em" alt="F-related" %}
+{% diagram Math/Manifolds/Lie_Derivative-1.svg width="7.60em" alt="F-related" %}
 
 Just as in [§Vector Fields, ⁋Proposition 2](/en/math/manifolds/vector_fields#prop2){: data-lid="eu3wt" } one can determine that $X$ is $C^\infty$ by applying it to each function $f$, whether $X$ and $Y$ are $F$-related can likewise be determined by applying them to each function.
 

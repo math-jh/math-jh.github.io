@@ -142,7 +142,7 @@ Sheaf들이 이루는 $\PSh(\mathcal{C})$의 full subcategory를 $\Sh(\mathcal{C
 ::: 명제 10
 Grothendieck topology $\tau$가 어떠한 pretopology $\Cov$로부터 온 것이라 하자. ([명제 5](#prop5){: data-lid="3794g" }) Presheaf $F:\mathcal{C}^\op \rightarrow \Set$가 sheaf인 것은, 모든 covering family $\{f_i: U_i \rightarrow U\}\in \Cov(U)$에 대하여 다음 diagram
 
-{% diagram Math/Stacks/Grothendieck_Topology-1.svg width="21.82em" alt="sheaf condition의 equalizer" %}
+{% diagram Math/Stacks/Grothendieck_Topology-1.svg width="21.93em" alt="sheaf condition의 equalizer" %}
 
 이 equalizer인 것과 동치이다. 여기에서 $e(x)=(F(f_i)(x))_i$이고, 두 morphism $p, q$는 각각 두 projection $\pr_1: U_i\times_U U_j \rightarrow U_i$와 $\pr_2: U_i\times_U U_j \rightarrow U_j$를 따른 restriction $p((s_i)_i)=(F(\pr_1)(s_i))_{i, j}$, $q((s_i)_i)=(F(\pr_2)(s_j))_{i, j}$이다. $F$가 separated인 것은 같은 diagram에서 $e$가 단사인 것과 동치이다.
 :::

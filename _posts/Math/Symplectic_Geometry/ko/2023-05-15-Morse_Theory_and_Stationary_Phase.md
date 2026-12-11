@@ -136,7 +136,7 @@ $$\sum_p (-1)^{\lambda_p} = \chi(T^2) = 0$$
 
 이 $1 - 2 + 1 = 0$으로 성립함을 즉시 확인할 수 있다.
 
-{% diagram Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-1.svg width="22.22em" alt="세워 둔 토러스의 height function h의 네 critical point(최고점 λ=2, 안쪽 위·아래 안장점 λ=1, 최저점 λ=0)와 각 점 근방의 등고선 모양" %}
+{% diagram Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-1.svg width="22.33em" alt="세워 둔 토러스의 height function h의 네 critical point(최고점 λ=2, 안쪽 위·아래 안장점 λ=1, 최저점 λ=0)와 각 점 근방의 등고선 모양" %}
 :::
 
 [예시 9](#ex9){: data-lid="qqqnp" }는 Morse 이론이 단순한 국소 표준화를 넘어 manifold의 *전역적인* 위상 정보 (Euler characteristic, Betti number 등)를 critical point 데이터로부터 복원하는 도구임을 시사하지만, 본 글의 목적상 우리는 국소적 측면만 사용한다.
@@ -263,7 +263,7 @@ $$\frac{\dd{x}}{\dd{t}} = -\nabla h(x)$$
 의 $p$에서의 stable manifold, 즉 $t\rightarrow+\infty$일 때 $p$로 수렴하는 점들의 집합이다.
 :::
 
-{% diagram Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-3.svg width="15.14em" alt="W(z)=z^2/2의 Lefschetz thimble: h=−Re(W/ħ)의 등위선과 수렴 영역 Re(W/ħ)<0(음영), 그리고 −∇h의 흐름을 따라 critical point p로 들어가는 Γ_p" %}
+{% diagram Math/Symplectic_Geometry/Morse_Theory_and_Stationary_Phase-3.svg width="15.25em" alt="W(z)=z^2/2의 Lefschetz thimble: h=−Re(W/ħ)의 등위선과 수렴 영역 Re(W/ħ)<0(음영), 그리고 −∇h의 흐름을 따라 critical point p로 들어가는 Γ_p" %}
 
 이 thimble의 차원이 항상 $\dim_\mathbb{C} X$임은 holomorphic이라는 가정의 직접적 결과이며, 다음 명제로 정리한다.
 

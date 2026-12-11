@@ -91,7 +91,7 @@ $$e_se_t=e_{st}$$
 
 In the case of extension of scalars, let a ring homomorphism $\phi: A \rightarrow B$ be given, and let $M$ be an $A$-module. Then there exist the extension of scalars $\phi_!: \rMod{A} \rightarrow\rMod{B}$ and the two functors $\T_A: \rMod{A} \rightarrow \Alg{A}$, $\T_B:\rMod{B} \rightarrow \Alg{B}$, and $\phi_!:\Alg{A} \rightarrow\Alg{B}$ is also defined in the obvious way. Through this, we obtain the following (graded) $B$-linear map:
 
-{% diagram Math/Multilinear_Algebra/Tensor_Algebras-1.svg width="17.93em" alt="extension_of_scalars" %}
+{% diagram Math/Multilinear_Algebra/Tensor_Algebras-1.svg width="18.04em" alt="extension_of_scalars" %}
 
 ::: Proposition 4
 The $B$-linear map $\T_{B}(B\otimes_AM)\rightarrow B\otimes_A\T_A(M)$ obtained above is an isomorphism.
@@ -107,7 +107,7 @@ $$\iota_{\phi_!M}: \phi_!M \rightarrow \T_B(\phi_!M)$$
 
 this is an $A$-linear map from the $A$-module $M$ to the $A$-module $\phi^\ast \T_B(\phi_!M)$ (more precisely, $U\phi^\ast \T_B(\phi_!M)$). Therefore, by [Proposition 2](#prop2){: data-lid="g3hqn" }, there exists a unique $A$-algebra homomorphism $T_A(M)\rightarrow \phi^\ast T_{B}(\phi_!M)$ making the following diagram
 
-{% diagram Math/Multilinear_Algebra/Tensor_Algebras-2.svg width="10.30em" alt="Extension_of_scalar_proof" %}
+{% diagram Math/Multilinear_Algebra/Tensor_Algebras-2.svg width="10.41em" alt="Extension_of_scalar_proof" %}
 
 commute. Now, via the adjunction
 

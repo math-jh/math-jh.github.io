@@ -119,7 +119,7 @@ The *sum* of a given family of sets $(A_i)$ is, satisfying the following conditi
  
 > Whenever an arbitrary set $B$ and $f_i:A_i\rightarrow B$ are given, there exists a unique function $f:\sum A_i\rightarrow B$ such that $f_i=f\circ\iota_i$ holds.
 
-{% diagram Math/Set_Theory/Sum_of_Sets-1.svg width="13.49em" alt="universal_property_of_sum" %}
+{% diagram Math/Set_Theory/Sum_of_Sets-1.svg width="13.60em" alt="universal_property_of_sum" %}
 
 a collection of a set $\sum A_i$ and maps $\iota_i:A_i\rightarrow \sum A_i$.
 :::

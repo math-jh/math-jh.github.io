@@ -105,7 +105,7 @@ $$D_v\vert_x: f\mapsto \lim_{t\rightarrow 0}\frac{f(x+tv)-f(x)}{t}$$
 ::: Proposition 4
 Consider an $m$-dimensional $\mathbb{R}$-vector space $V$ equipped with a manifold structure. For any point of $V$, $x\in V$, there exists an isomorphism $V\cong T_xV$ independent of the choice of basis. Moreover, if $V,W$ are two $\mathbb{R}$-vector spaces and $L:V\rightarrow W$ is a linear map, then the following diagram commutes.
 
-{% diagram Math/Manifolds/Examples_of_Differentials-1.svg width="9.31em" alt="tangent_space_of_vector_space" %}
+{% diagram Math/Manifolds/Examples_of_Differentials-1.svg width="9.42em" alt="tangent_space_of_vector_space" %}
 :::
 ::: Proof
 For the first part, we can use the formula for the directional derivative shown above:

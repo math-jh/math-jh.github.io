@@ -113,7 +113,7 @@ is a graded $A$-algebra homomorphism.
 ::: Proof
 That is, what we wish to show is the commutativity of the following diagram
 
-{% diagram Math/Algebraic_Topology/Cup_Products-1.svg width="41.10em" alt="functoriality_of_cup_products" %}
+{% diagram Math/Algebraic_Topology/Cup_Products-1.svg width="41.21em" alt="functoriality_of_cup_products" %}
 
 where the left vertical arrow ${\smile}\otimes{\smile}$ denotes the multiplication of the graded tensor product defined above. Spelled out in formulas, this amounts to showing that for any homogeneous classes $\alpha_1,\alpha_2\in H^\bullet(X;A)$ and $\beta_1,\beta_2\in H^\bullet(Y;A)$,
 
@@ -138,11 +138,11 @@ holds.
 
 By the naturality $(f\times f)^\ast(\alpha\times\beta)=(f^\ast\alpha)\times(f^\ast\beta)$ of $\times$ used in the previous proof, we know that the following diagram, whose horizontal arrows are $\times$ and whose vertical arrows are $f^\ast\otimes f^\ast$ and $(f\times f)^\ast$ respectively,
 
-{% diagram Math/Algebraic_Topology/Cup_Products-2.svg width="21.22em" alt="functoriality_1" %}
+{% diagram Math/Algebraic_Topology/Cup_Products-2.svg width="21.33em" alt="functoriality_1" %}
 
 commutes, so in addition to this, it suffices to apply the cohomology functor to the following diagram:
 
-{% diagram Math/Algebraic_Topology/Cup_Products-3.svg width="8.72em" alt="diagonals_and_f" %}
+{% diagram Math/Algebraic_Topology/Cup_Products-3.svg width="8.83em" alt="diagonals_and_f" %}
 
 ## Cap product
 

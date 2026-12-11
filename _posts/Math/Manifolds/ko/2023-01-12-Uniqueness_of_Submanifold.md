@@ -112,7 +112,7 @@ Manifold $M$의 부분집합 $A$가 주어졌다 하자. 만일 $A$를 $M$의 su
 ::: 증명
 우선 앞선 [명제 4](#prop4){: data-lid="k0mgi" }를 subspace topology $\mathcal{T}$에 적용하면, $(A,\mathcal{T},\iota)$를 $M$의 submanifold로 만드는 미분구조는 유일하다. 이를 $\mathcal{A}$라 하자. 이제 $(A,\iota)$를 $M$의 submanifold로 만드는 위상 $\mathcal{T}'$와 미분구조 $\mathcal{A}'$가 주어졌다 하고, 다음 diagram을 생각하자.
 
-{% diagram Math/Manifolds/Uniqueness_of_Submanifold-4.svg width="12.99em" alt="uniqueness" %}
+{% diagram Math/Manifolds/Uniqueness_of_Submanifold-4.svg width="13.10em" alt="uniqueness" %}
 
 여기서 $\iota$와 $\iota'$는 모두 $A\hookrightarrow M$이지만, 구별을 위해 다른 이름으로 표기하였다. 정의에 의해 $(A,\mathcal{T},\mathcal{A})$가 $M$의 embedded submanifold이므로, 수직방향의 $\iota$는 embedding이고 따라서 [명제 2](#prop2){: data-lid="am0a8" }에 의하여 $\id$는 $C^\infty$이다. 또, 연쇄법칙에 의하여
 

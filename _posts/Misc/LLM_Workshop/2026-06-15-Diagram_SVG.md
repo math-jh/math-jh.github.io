@@ -73,7 +73,7 @@ assets/diagrams/Math/
 
 이 코드로 만든 그림은 본문에 이렇게 들어간다.
 
-{% diagram Math/Linear_Algebra/Space_of_Linear_Maps-1.svg width="5.88em" alt="extend_by_linearity" %}
+{% diagram Math/Linear_Algebra/Space_of_Linear_Maps-1.svg width="5.99em" alt="extend_by_linearity" %}
 
 가장 어이없던 실패는 여러 그림을 한 번에 컴파일하려던 때 나왔다. `standalone`의 multi-page 기능으로 그림마다 페이지를 쪼개려 했더니, 그 기능이 tikz-cd 내부의 tikzpicture까지 같이 쪼개서 화살표 라벨이 한 점에 뭉쳤다.
 
@@ -124,7 +124,7 @@ TikZ는 무언가를 가려야 하는 곳에 흰색을 칠한다. 교차하는 �
 
 {% raw %}
 ```liquid
-{% diagram Math/Linear_Algebra/Space_of_Linear_Maps-1.svg width="5.88em" alt="extend_by_linearity" %}
+{% diagram Math/Linear_Algebra/Space_of_Linear_Maps-1.svg width="5.99em" alt="extend_by_linearity" %}
 ```
 {: data-filename="선형사상 글 · 일부 발췌"}
 {% endraw %}

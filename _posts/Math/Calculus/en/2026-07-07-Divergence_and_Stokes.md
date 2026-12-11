@@ -83,7 +83,7 @@ On the other hand, the upward normal of the graph is $\mathbf{N} = (-g_x, -g_y, 
 $$\iint_D \curl \mathbf{F}\cdot \mathbf{N}\dd{A} = \iint_S \curl \mathbf{F}\cdot d\mathbf{S}$$
 :::
 
-{% diagram Math/Calculus/Divergence_and_Stokes-1.svg width="25.39em" alt="Normals and boundary orientation on a disk and a hemisphere" %}
+{% diagram Math/Calculus/Divergence_and_Stokes-1.svg width="25.50em" alt="Normals and boundary orientation on a disk and a hemisphere" %}
 
 As in the plane, the following also holds.
 

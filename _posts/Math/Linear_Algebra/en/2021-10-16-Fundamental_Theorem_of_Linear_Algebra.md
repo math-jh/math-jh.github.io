@@ -109,7 +109,7 @@ Because in $[L_2\circ L_1]^{\mathcal{E}_n}_{\mathcal{E}_k}$ the $i$-th column is
 
 Although the fundamental theorem we proved earlier applies only to Euclidean spaces, with only a minor modification it also holds for general finite-dimensional $\mathbb{K}$-vector spaces. This process can be simply summarized by the following diagram.
 
-{% diagram Math/Linear_Algebra/Fundamental_Theorem_of_Linear_Algebra-1.svg width="14.02em" alt="FTLA" %}
+{% diagram Math/Linear_Algebra/Fundamental_Theorem_of_Linear_Algebra-1.svg width="14.13em" alt="FTLA" %}
 
 The *coordinate representation* defined for an arbitrary finite-dimensional $\mathbb{K}$-vector space $V$ and its basis $\mathcal{B}=\{x_1,\ldots, x_n\}$ is the isomorphism
 
@@ -206,7 +206,7 @@ we see that such a matrix is always invertible.
 
 To examine how the change-of-basis matrix works, let us fix a finite-dimensional $\mathbb{K}$-vector space $V$, and suppose two bases defined on $V$, $\mathcal{B},\mathcal{B}'$, are given. The fundamental theorem of linear algebra means that the following diagram commutes.
 
-{% diagram Math/Linear_Algebra/Change_of_Basis-1.svg width="6.42em" alt="change_of_basis" %}
+{% diagram Math/Linear_Algebra/Change_of_Basis-1.svg width="6.53em" alt="change_of_basis" %}
 
 Here, the two vertical functions represent $v\mapsto [v]_\mathcal{B}$ and $v\mapsto[v]_{\mathcal{B}'}$, respectively. Therefore, the change-of-basis matrix can be thought of as a matrix that takes the coordinate representation of $v\in V$ with respect to $\mathcal{B}$ and transforms it into the coordinate representation with respect to $\mathcal{B}'$. More generally, suppose an arbitrary linear map $L:V\rightarrow W$ is given, and suppose bases of $V,W$, $\mathcal{B},\mathcal{C}$, and another pair of bases $\mathcal{B}',\mathcal{C}'$ are given. Then from the fundamental theorem of linear algebra, we obtain the equation
 

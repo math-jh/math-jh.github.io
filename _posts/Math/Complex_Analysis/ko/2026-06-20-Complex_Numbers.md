@@ -251,7 +251,7 @@ $$\sigma(z) = \left( \frac{2x}{\lvert z\rvert^2 + 1},\ \frac{2y}{\lvert z\rvert^
 
 이다. 이 대응은 평면 전체를 북극을 뺀 구면 $S^2 \setminus \{N\}$ 위로 일대일로 보내며, $\lvert z\rvert \rightarrow \infty$일 때 $\sigma(z) \rightarrow N$이므로 $\infty$를 북극 $N$에 대응시키면 $\widehat{\mathbb{C}}$ 전체가 구면 $S^2$와 일대일로 대응한다.
 
-{% diagram Math/Complex_Analysis/Complex_Numbers-3.svg width="25.42em" alt="북극 N과 평면 위의 점 z를 잇는 직선이 구면과 다시 만나는 점 σ(z)" %}
+{% diagram Math/Complex_Analysis/Complex_Numbers-3.svg width="25.53em" alt="북극 N과 평면 위의 점 z를 잇는 직선이 구면과 다시 만나는 점 σ(z)" %}
 
 구면과의 동일시는 $\widehat{\mathbb{C}}$에 자연스러운 거리를 부여한다. 구면 위 두 점 사이의 $\mathbb{R}^3$에서의 직선거리(현의 길이)를 평면으로 끌어내린 것이 *현거리<sub>chordal metric</sub>*이다.
 

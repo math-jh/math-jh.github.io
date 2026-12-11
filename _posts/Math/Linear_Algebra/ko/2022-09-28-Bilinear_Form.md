@@ -204,7 +204,7 @@ $$\begin{aligned}L(x_1)&=\alpha_{11}y_1+\alpha_{21}y_2+\cdots+\alpha_{m1}y_m\\L(
 
 이라 하자. 만일 dual map $L^\ast:W^\ast\rightarrow V^\ast$를 위의 identification $\varphi$들을 통해 $W$에서 $V$로의 map으로 생각한다면, 즉 다음의 diagram
 
-{% diagram Math/Linear_Algebra/Bilinear_Form-1.svg width="8.27em" alt="identification" %}
+{% diagram Math/Linear_Algebra/Bilinear_Form-1.svg width="8.38em" alt="identification" %}
 
 을 통해 정의되는 $L':W\rightarrow V$를 생각한다면 이 linear map의 두 basis $\mathcal{C}'$, $\mathcal{B}'$에 대한 행렬표현이 $[L']_{\mathcal{B}'}^{\mathcal{C}'}=\bigl([L]_\mathcal{C}^\mathcal{B}\bigr)^t$가 됨을 확인할 수 있다. 
 
@@ -239,7 +239,7 @@ $$V=\ker L\oplus(\ker L)^\perp,\qquad W=\im L\oplus(\im L)^\perp$$
 
 로 직교분해되며, 특히 $\langle-,-\rangle$이 positive-definite이면 모든 부분공간이 non-degenerate이라 이 분해가 언제나 성립한다.
 
-{% diagram Math/Linear_Algebra/Bilinear_Form-2.svg width="25.66em" alt="네 개의 기본공간들 사이의 L과 L*" %}
+{% diagram Math/Linear_Algebra/Bilinear_Form-2.svg width="25.77em" alt="네 개의 기본공간들 사이의 L과 L*" %}
 
 ## 직교기저
 

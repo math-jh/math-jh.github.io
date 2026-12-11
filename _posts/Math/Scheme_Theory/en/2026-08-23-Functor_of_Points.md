@@ -207,7 +207,7 @@ $$\mathcal{O}_T^{\oplus n+1}\twoheadrightarrow \mathcal{L};\qquad e_i\mapsto s_i
 
 Now define an isomorphism between such surjections by the diagram
 
-{% diagram Math/Scheme_Theory/Functor_of_Points-1.svg width="11.42em" alt="isomorphic_surjections" %}
+{% diagram Math/Scheme_Theory/Functor_of_Points-1.svg width="11.53em" alt="isomorphic_surjections" %}
 
 and consider the functor that assigns to $T\in\Sch$ these isomorphism classes, denoted by $F_{n+1}$. Here, functoriality at the level of morphisms is given by pulling back the surjection along $\tau:T'\rightarrow T$ to define
 

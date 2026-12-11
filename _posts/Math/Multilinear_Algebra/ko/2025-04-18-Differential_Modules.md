@@ -252,11 +252,11 @@ $$\Omega_{\S(M)/A}\cong M\otimes_A\S(M)$$
 ::: 명제 11
 다음의 commutative diagram
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-1.svg width="6.35em" alt="change_of_base_ring-1" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-1.svg width="6.46em" alt="change_of_base_ring-1" %}
 
 이 주어졌다 하고, 수직방향의 함수들을 통해 $E,E'$를 각각 $A,A'$-algebra로 생각하자. 그럼 다음의 diagram
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-2.svg width="11.54em" alt="change_of_base_ring-2" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-2.svg width="11.65em" alt="change_of_base_ring-2" %}
 
 을 commute하게 하는 유일한 $A$-linear mapping
 
@@ -282,7 +282,7 @@ $$\Hom_E(\Omega_A(E), M)\cong\Der_A(E, M)$$
 
 을 생각하면, 우리는 다음의 commutative diagram
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-3.svg width="29.41em" alt="change_of_base_ring-3" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-3.svg width="29.52em" alt="change_of_base_ring-3" %}
 
 을 얻는다. 여기서 오른쪽의 수직방향 함수는 위의 isomorphism과 [\[대수적 구조\] §스칼라의 변환, ⁋명제 6](/ko/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="mrxt7" }의 isomorphism을 합친
 
@@ -333,7 +333,7 @@ $$E'\overset{d_{E'/A}}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\
 
 이 존재한다. 그럼 다시 universal property에 의하여 다음의 commutative diagram
 
-{% diagram Math/Multilinear_Algebra/Differential_Modules-4.svg width="25.13em" alt="change_of_base_ring-4" %}
+{% diagram Math/Multilinear_Algebra/Differential_Modules-4.svg width="25.24em" alt="change_of_base_ring-4" %}
 
 이 존재한다. 
 

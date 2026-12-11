@@ -184,7 +184,7 @@ On a topological space $X$, let $\phi:\mathcal{F}\rightarrow\mathcal{G}$ be a mo
 - For each open set $U\subseteq X$, $U\mapsto \ker(\phi(U))$;
 - For any two open sets $U\subseteq V$ in an inclusion relation, the restriction map $\rho_{VU}:\ker(\phi(V))\rightarrow\ker(\phi(U))$ uniquely determined by the following diagram:
   
-  {% diagram Math/Topology/Presheaves-1.svg width="20.39em" alt="presheaf_kernel-1" %}
+  {% diagram Math/Topology/Presheaves-1.svg width="20.50em" alt="presheaf_kernel-1" %}
 :::
 
 In this definition, $\rho_{VU}$ is the restriction map uniquely determined by the universal property of $\ker(\phi(U))$.
@@ -195,7 +195,7 @@ The $\ker\phi$ defined above is an (abelian) presheaf on $X$.
 ::: Proof
 By the following diagram
 
-{% diagram Math/Topology/Presheaves-2.svg width="21.30em" alt="presheaf_kernel-2" %}
+{% diagram Math/Topology/Presheaves-2.svg width="21.41em" alt="presheaf_kernel-2" %}
 
 and the universal property of the kernel, for open sets $U\subseteq V\subseteq W$, both $\rho_{VU}\circ\rho_{WV}$ and $\rho_{WU}$ are morphisms factoring the composite $\ker\phi(W) \rightarrow \mathcal{F}(W) \rightarrow \mathcal{F}(U)$ through $\ker\phi(U)$, and hence they are equal to each other by uniqueness.
 :::

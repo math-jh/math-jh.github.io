@@ -144,7 +144,7 @@ yields an $A$-module homomorphism $\phi=\psi(\Spec A)$. It suffices to show that
 
 First, starting from $\phi\in \Hom_A(M, N)$, the global section of $\widetilde{\phi}$ is again $\phi$ by definition, so one direction is trivial. Conversely, suppose $\psi:\widetilde{M} \rightarrow \widetilde{N}$ is given and let $\phi=\psi(\Spec A)$. We must show that $\widetilde{\phi}=\psi$, and for the two morphisms to agree, it suffices that they agree on the base $\{D(f)\}$. For any $f\in A$, since $\psi$ is a sheaf morphism, the following diagram
 
-{% diagram Math/Scheme_Theory/Quasicoherent_Sheaves-1.svg width="6.60em" alt="localization square" %}
+{% diagram Math/Scheme_Theory/Quasicoherent_Sheaves-1.svg width="6.71em" alt="localization square" %}
 
 commutes, where the vertical morphisms are localization maps. On the other hand, since $\psi(D(f))$ is an $A_f$-module homomorphism, the condition that it commutes with $\phi$ in the top row along with $A_f$-linearity completely determines it for any $m/f^n\in M_f$ by
 

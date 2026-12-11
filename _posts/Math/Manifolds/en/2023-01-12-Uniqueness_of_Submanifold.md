@@ -114,7 +114,7 @@ Let a manifold $M$ and its subset $A$ be given. If, when $A$ is viewed as a subs
 ::: Proof
 First, applying the preceding [Proposition 4](#prop4){: data-lid="k0mgi" } to the subspace topology $\mathcal{T}$, the differentiable structure making $(A,\mathcal{T},\iota)$ a submanifold of $M$ is unique. Let this be $\mathcal{A}$. Now suppose that to make $(A,\iota)$ a submanifold of $M$, a topology $\mathcal{T}'$ and a differentiable structure $\mathcal{A}'$ are given, and consider the following diagram.
 
-{% diagram Math/Manifolds/Uniqueness_of_Submanifold-4.svg width="12.99em" alt="uniqueness" %}
+{% diagram Math/Manifolds/Uniqueness_of_Submanifold-4.svg width="13.10em" alt="uniqueness" %}
 
 Here $\iota$ and $\iota'$ are both $A\hookrightarrow M$, but we have denoted them by different names for distinction. By definition $(A,\mathcal{T},\mathcal{A})$ is an embedded submanifold of $M$, so the vertical $\iota$ is an embedding, and therefore by [Proposition 2](#prop2){: data-lid="am0a8" }, $\id$ is $C^\infty$. Also, by the chain rule
 

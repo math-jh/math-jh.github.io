@@ -54,7 +54,7 @@ A terminal object in any category is uniquely determined up to a unique isomorph
 ::: Corollary 3
 Let $(G_i)$ and $(H_i)$ be families of groups having the same set $I$ as their index set, and suppose that for each $i$, a group homomorphism $f_i:G_i\rightarrow H_i$ is given. Then there exists a unique group homomorphism $f:\prod G_i\rightarrow\prod H_i$ making the following diagram
 
-{% diagram Math/Algebraic_Structures/Direct_Products-1.svg width="13.07em" alt="Product_of_map" %}
+{% diagram Math/Algebraic_Structures/Direct_Products-1.svg width="13.18em" alt="Product_of_map" %}
 
 commute. In this case, $\ker f=\prod\ker f_i$ and $\im f=\prod\im f_i$.
 :::
@@ -78,7 +78,7 @@ Let a family $(G_i)_{i\in I}$ of groups be given. If for each $i\in I$ the $H_i$
 ::: Proof
 It suffices to apply [Corollary 3](#cor3){: data-lid="wz81q" } to the canonical homomorphisms $p_i:G_i\rightarrow G_i/H_i$.
 
-{% diagram Math/Algebraic_Structures/Direct_Products-2.svg width="18.32em" alt="product_of_normal_subgroups" %}
+{% diagram Math/Algebraic_Structures/Direct_Products-2.svg width="18.43em" alt="product_of_normal_subgroups" %}
 
 Each $p_i\circ\pr_i$ is a composition of surjective homomorphisms and thus surjective; therefore, by the preceding corollary, $\im p$ is equal to $\prod(G_i/H_i)$. Also, the kernel of each $p_i$ is equal to $H_i$. Therefore, by the first isomorphism theorem,
 

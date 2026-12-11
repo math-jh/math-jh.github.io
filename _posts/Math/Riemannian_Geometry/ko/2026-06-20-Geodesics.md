@@ -58,7 +58,7 @@ $$V(t) := \left.\frac{\partial \Gamma}{\partial s}\right\vert_{s = 0}(t) \in T_{
 
 을 그 변분의 *변분장<sub>variation field</sub>*이라 부른다. 끝점을 고정하는 변분, 즉 모든 $s$에 대해 $\Gamma(s, a) = \gamma(a)$와 $\Gamma(s, b) = \gamma(b)$를 만족하는 변분을 *고정변분<sub>proper variation</sub>*이라 부르며, 이 경우 $V(a) = V(b) = 0$이다.
 
-{% diagram Math/Riemannian_Geometry/Geodesics-2.svg width="20.38em" alt="끝점 γ(a), γ(b)를 고정한 변분 곡선족 γ_s(t)=Γ(s,t)와, γ 위의 속도벡터 γ̇(t) 및 양 끝에서 소멸하는 변분장 V(t)" %}
+{% diagram Math/Riemannian_Geometry/Geodesics-2.svg width="20.49em" alt="끝점 γ(a), γ(b)를 고정한 변분 곡선족 γ_s(t)=Γ(s,t)와, γ 위의 속도벡터 γ̇(t) 및 양 끝에서 소멸하는 변분장 V(t)" %}
 
 이제 곡선을 따른 미분을 명시하기 위해, $\Gamma$를 따라 정의된 vector field $\partial_t \Gamma$와 $\partial_s \Gamma$를 생각한다. Levi-Civita connection $\nabla$는 곡선을 따른 covariant derivative $D_t, D_s$를 유도하며, $\Gamma$의 좌표성분에 대한 직접적인 계산으로부터 다음의 *대칭 보조정리*
 

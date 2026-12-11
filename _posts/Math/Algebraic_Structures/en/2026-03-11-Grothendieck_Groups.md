@@ -29,7 +29,7 @@ Now we must show the existence of the left adjoint $K$ described above. More gen
 
 > An abelian group $K(S)$ and a semigroup homomorphism $\eta_S:S\rightarrow K(S)$ are a pair satisfying the following property.  
 >
->{% diagram Math/Algebraic_Structures/Grothendieck_Groups-1.svg width="6.91em" alt="universal_property" %}
+>{% diagram Math/Algebraic_Structures/Grothendieck_Groups-1.svg width="7.02em" alt="universal_property" %}
 >     
 >(Universal mapping problem) Whenever an arbitrary abelian group $G$ and an arbitrary semigroup homomorphism $f:S\rightarrow G$ are given, there exists a unique *group homomorphism* $\bar{f}:K(S)\rightarrow G$ such that $f=\bar{f}\circ\eta_S$ holds.
 
@@ -43,11 +43,11 @@ If an abelian group $H$ and a semigroup homomorphism $\eta_S'$ satisfy the above
 ::: Proof
 First, consider the following diagram.
 
-{% diagram Math/Algebraic_Structures/Grothendieck_Groups-2.svg width="6.91em" alt="uniqueness_1" %}
+{% diagram Math/Algebraic_Structures/Grothendieck_Groups-2.svg width="7.02em" alt="uniqueness_1" %}
 
 Then by the universal property, there exists $\bar{\eta}_S': K(S)\rightarrow H$ such that $\eta_S'= \bar{\eta}_S'\circ\eta_S$. Meanwhile, from the following diagram
 
-{% diagram Math/Algebraic_Structures/Grothendieck_Groups-3.svg width="6.91em" alt="uniqueness_2" %}
+{% diagram Math/Algebraic_Structures/Grothendieck_Groups-3.svg width="7.02em" alt="uniqueness_2" %}
 
 using the universal property for $H$, there exists $\bar{\eta}_S:H\rightarrow K(S)$ such that $\eta_S=\bar{\eta}_S\circ\eta_S'$. Then
 
@@ -55,7 +55,7 @@ $$\bar{\eta}_S'\circ\bar{\eta}_S\circ\eta_S'=\bar{\eta}_S'\circ \eta_S=\eta_S'=\
 
 and again by the universal property, since $f$ satisfying $f\circ \eta_S'=\eta_S'$ is unique, $f=\id_H=\bar{\eta}_S'\circ \bar{\eta}_S$ holds. Or, in the language of diagrams, since the map $H\rightarrow H$ making the following diagram commute is unique, we must have $\id_H=\bar{\eta}_S'\circ \bar{\eta}_S$.
 
-{% diagram Math/Algebraic_Structures/Grothendieck_Groups-4.svg width="9.96em" alt="uniqueness_3" %}
+{% diagram Math/Algebraic_Structures/Grothendieck_Groups-4.svg width="10.07em" alt="uniqueness_3" %}
 
 Similarly, one can show that $\id_{K(S)}=\bar{\eta}_S\circ \bar{\eta}_S'$ holds, and therefore $K(S)\cong H$ holds.
 :::

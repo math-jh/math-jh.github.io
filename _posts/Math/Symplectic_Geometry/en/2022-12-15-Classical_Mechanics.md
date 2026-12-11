@@ -25,25 +25,25 @@ One fact that became clear to physicists in the 19th century is that it is not t
 
 To examine this, consider a *phase space* where one axis represents the position of an object and the other axis represents the momentum of the object. For example, the phase space corresponding to a 1-dimensional space will be a 2-dimensional space consisting of one position axis and one momentum axis, and in general, the phase space of an $n$-dimensional space, consisting of $n$-dimensional position coordinates and $n$-dimensional momentum coordinates, will be a $2n$-dimensional space.
 
-{% diagram Math/Symplectic_Geometry/Classical_Mechanics-1.svg width="13.13em" alt="phase_space" %}
+{% diagram Math/Symplectic_Geometry/Classical_Mechanics-1.svg width="13.24em" alt="phase_space" %}
 
 In this situation, kinetic energy $K=\frac{1}{2}mv^2$ or potential energy $P=mgh$, etc., become physical quantities that can be described through position and velocity coordinates, aside from the constants $m$ and $g$. That is, these energies are functions from phase space to $\mathbb{R}$. Then the law of conservation of energy means that when the motion of an object is described in phase space, its trajectory must be completely contained within a level set of the energy function.
 
 For example, consider the motion of an object in one dimension on which no force acts. That is, since the only energy this object has is kinetic energy, we may think of the energy function $E:\mathbb{R}^2\rightarrow\mathbb{R}$ as $E(x,v)=v^2$. Then the level sets of $E$ are line segments drawn parallel to the position axis.
 
-{% diagram Math/Symplectic_Geometry/Classical_Mechanics-2.svg width="13.13em" alt="kinetic_energy" %}
+{% diagram Math/Symplectic_Geometry/Classical_Mechanics-2.svg width="13.24em" alt="kinetic_energy" %}
 
 According to the law of conservation of energy, an object whose starting point is a point in phase space cannot leave this level set, no matter how much time elapses. Physically, this can be interpreted as the acceleration of the object being 0 when no external force acts.
 
 The law of conservation of mechanical energy learned in high school generally means that the sum of kinetic energy and potential energy does not change. Drawing a picture similarly to the above, the level sets of the energy function are roughly as follows.
 
-{% diagram Math/Symplectic_Geometry/Classical_Mechanics-3.svg width="12.02em" alt="mechanical_energy" %}
+{% diagram Math/Symplectic_Geometry/Classical_Mechanics-3.svg width="12.13em" alt="mechanical_energy" %}
 
 Likewise, according to the law of conservation of energy, the motion of the object must always lie on this level set of energy.
 
 Finally, consider the motion of an object attached to a spring. According to Hooke's law, the potential energy imparted to the object by the spring is given by $\frac{1}{2}kx^2$. Since the kinetic energy of the object is $\frac{1}{2}mv^2$, it suffices to define the energy function $E$ by $E(x,v)=\frac{1}{2}kx^2+\frac{1}{2}mv^2$. Plotting this in phase space yields an elliptical shape as follows.
 
-{% diagram Math/Symplectic_Geometry/Classical_Mechanics-4.svg width="19.81em" alt="harmonic_oscillator" %}
+{% diagram Math/Symplectic_Geometry/Classical_Mechanics-4.svg width="19.92em" alt="harmonic_oscillator" %}
 
 This suggests that the motion of the object will be periodic.
 
