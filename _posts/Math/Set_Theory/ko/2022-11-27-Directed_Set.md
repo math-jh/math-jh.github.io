@@ -29,7 +29,7 @@ Hasse diagram에서, 큰 원소는 위쪽에 적는 것이 보편적이지만 �
 
 예컨대 임의의 집합 $A$에 대하여, ordered set $(\mathcal{P}(A),\subseteq)$는 right directed이다. 임의의 $X, Y\in\mathcal{P}(A)$에 대하여, $X\cup Y$는 $\mathcal{P}(A)$의 원소이고 $X$와 $Y$의 upper bound이기 때문이다. 이를 diagram으로 나타내면 다음과 같다.
 
-{% diagram Math/Set_Theory/Directed_Set-2.png width="24em" alt="directed_system" %}
+{% diagram Math/Set_Theory/Directed_Set-2.svg width="22.12em" alt="directed_system" %}
 
 ::: 명제 2
  Ordered set $A$가 right directed라면 $A$의 maximal element는 greatest element이기도 하다.

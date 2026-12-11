@@ -7,6 +7,22 @@
 \usepackage{diagram-style}
 \begin{document}
 
+%%FIG saturated_set (Examples_of_Equivalence-1.svg)
+% 동치관계 R 의 equivalence class 셋 (색은 Equivalence_Relations-1 과 같음). 굵은 테두리가 부분집합 X:
+% 왼쪽은 두 class 의 합집합이라 R-saturated, 오른쪽은 두 class 의 아래 두 줄이라 saturated 가 아니다.
+\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+	\foreach \sx/\top in {0/4.7, 13/2.5} {
+		\begin{scope}[xshift=\sx*0.5cm]
+			\draw (0,0) rectangle (10,5);
+			\foreach \c/\dc [count=\k from 0] in {accent1!20/accent1, accent2!22/accent2, black!20/black!50} {
+				\filldraw[fill=\c, draw=\dc] (0.55+3*\k,0.55) rectangle (3.45+3*\k,4.45);
+				\foreach \i in {1,2,3} \foreach \j in {1,...,4} \fill[\dc] (3*\k+\i,\j) circle (2.2pt);
+			}
+			\draw[line width=1.3pt, rounded corners=3pt] (0.3,0.3) rectangle (6.7,\top);
+		\end{scope}
+	}
+\end{tikzpicture}
+
 %%FIG induced_injection (Examples_of_Equivalence-2.svg)
 \begin{tikzcd}
 A\dar["p" left, shift right=.5]\rar["f"]&B\\

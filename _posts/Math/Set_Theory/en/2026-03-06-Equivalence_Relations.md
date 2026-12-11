@@ -69,7 +69,7 @@ Consider an equivalence relation $(R,A,A)$. For any $x\in A$, the section at $x$
 
 By definition, $R(x)$ is the set of elements regarded under the equivalence relation $R$ as equivalent to $x$. In many cases, the equivalence class containing $x$ is written as $[x]_R$. When there is no risk of confusion, their set $A/R$ is also denoted by $A/\mathord{\sim}$.
 
-{% diagram Math/Set_Theory/Equivalence_Relations-1.png width="600px" alt="Quotient_set" %}
+{% diagram Math/Set_Theory/Equivalence_Relations-1.svg width="40em" alt="Quotient_set" %}
 
 <cap>The set $A$ (left), the equivalence relation $R$ defined on it (center), and the quotient set $A/R$ (right). Each element of $A/R$ is the equivalence class $[x]_R$ in the middle diagram.</cap>
 
