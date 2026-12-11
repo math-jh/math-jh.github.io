@@ -88,7 +88,8 @@ site.google_noindex_en_posts 가 켜져 있으면 영어 글(posts 컬렉션의 
   {%- assign author_twitter = author.twitter | replace: "@", "" -%}
 {%- endif -%}
 
-{%- assign page_large_image = page.header.og_image | default: page.header.overlay_image | default: page.header.image | absolute_url -%}
+{%- comment -%} page.og_card: _plugins/og_cards.rb 가 글·과목홈에 심는 공유 카드 (JPEG 는 scripts/og/generate-og-cards.js 가 그림) {%- endcomment -%}
+{%- assign page_large_image = page.header.og_image | default: page.og_card | default: page.header.overlay_image | default: page.header.image | absolute_url -%}
 {%- assign page_large_image = page_large_image | escape -%}
 
 {%- assign page_teaser_image = page.header.teaser | default: site.og_image | absolute_url -%}
@@ -132,6 +133,21 @@ site.google_noindex_en_posts 가 켜져 있으면 영어 글(posts 컬렉션의 
 {% elsif page_teaser_image %}
   <meta property="og:image" content="{{ page_teaser_image }}">
 {% endif %}
+{%- comment -%} 자동 카드(글·과목홈)와 기본 카드는 1200×630 이다. {%- endcomment -%}
+{%- assign og_is_card = false -%}
+{%- if page.header.og_image == nil and page.og_card -%}{%- assign og_is_card = true -%}{%- endif -%}
+{%- if page_large_image == nil and site.og_image and page.header.teaser == nil -%}{%- assign og_is_card = true -%}{%- endif -%}
+{%- if og_is_card %}
+  {%- comment -%} 글·과목홈 카드에는 그 제목이, 기본 카드에는 사이트 이름이 적혀 있다 {%- endcomment -%}
+  {%- if page.header.og_image == nil and page.og_card -%}{%- assign og_alt = page.title -%}{%- else -%}{%- assign og_alt = site.title -%}{%- endif %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ og_alt | markdownify | strip_html | strip_newlines | escape_once }}">
+{%- endif %}
+{%- comment -%} twitter:site 가 없어도 X 가 큰 카드로 보이게 {%- endcomment -%}
+{%- unless site.twitter.username %}
+  <meta name="twitter:card" content="{% if page_large_image or page_teaser_image %}summary_large_image{% else %}summary{% endif %}">
+{%- endunless %}
 
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">

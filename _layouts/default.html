@@ -148,6 +148,17 @@
       </footer>
     </div>
 
+    {%- comment -%} 아직 발행하지 않은 글로 가는 링크를 누르면 뜨는 안내 창 (Draft_links.js, _plugins/draft_links.rb) {%- endcomment %}
+    <dialog class="draft-dialog js-draft-dialog" aria-labelledby="draft-dialog-title">
+      <form method="dialog" class="draft-dialog__inner">
+        <p class="draft-dialog__title js-draft-dialog-title" id="draft-dialog-title"></p>
+        <p class="draft-dialog__message">{{ site.data.ui-text[lang].draft_dialog_message }}</p>
+        <div class="draft-dialog__actions">
+          <button type="submit" value="close" class="draft-dialog__close">{{ site.data.ui-text[lang].draft_dialog_close }}</button>
+        </div>
+      </form>
+    </dialog>
+
     {% include scripts.html %}
 
   </body>

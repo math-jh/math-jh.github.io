@@ -101,7 +101,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : # Open Graph/Twitter default site image
+og_image                 : /assets/images/og/default.jpg # Open Graph/Twitter default site image — 빌드 때 scripts/og/generate-og-cards.js 가 그린다 (_plugins/og_cards.rb)
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -317,6 +317,7 @@ head_scripts:
   - /assets/js/custom/Multilingual.js
   - /assets/js/custom/Recent_overlay.js
   - /assets/js/custom/Terms_overlay.js
+  - /assets/js/custom/Draft_links.js
   - /assets/js/custom/Xref_preview.js
   - /assets/js/custom/Proof_animate.js
   - /assets/js/custom/Print_fit.js

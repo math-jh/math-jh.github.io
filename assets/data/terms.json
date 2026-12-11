@@ -11,7 +11,9 @@ regenerate: true
   innerHTML 로 심으면 그 안의 <script> 가 실행되지 않아 검색·스크롤 스파이가
   죽는다(최근 글 오버레이와 다른 점). 그래서 표제어와 로케이터만 여기로 뽑는다.
 
-  레코드: i=id, e=영문, k=한글, p=주표기("ko" 일 때만), d=[[라벨, url], …]
+  레코드: i=id, e=영문, k=한글, p=주표기("ko" 일 때만), d=[[라벨, url(, 초안 제목)], …]
+  url 이 아직 발행하지 않은 글이면 세 번째 값으로 그 제목을 싣는다 (_plugins/draft_links.rb
+  의 site.data.draft_titles). 오버레이는 그 링크를 눌렀을 때 이동 대신 안내 창을 띄운다.
   d 는 defs + refs 를 합친다(오버레이에선 둘 다 "어디에 나오는가"로 같다).
   표제어·라벨은 수식($, \mathfrak{a})을 담을 수 있으므로 반드시 jsonify 로
   이스케이프한다. JSON 은 토큰 사이 공백을 허용하므로 줄바꿈은 그대로 둔다.
@@ -29,7 +31,9 @@ regenerate: true
 ,"d":[
 {%- assign dsep = "" -%}
 {%- for d in locs -%}
-{{ dsep }}[{{ d.label | jsonify }},{{ d.url | jsonify }}]
+{%- assign draft_key = d.url | split: "#" | first -%}
+{%- assign draft = site.data.draft_titles[draft_key] -%}
+{{ dsep }}[{{ d.label | jsonify }},{{ d.url | jsonify }}{% if draft %},{{ draft | jsonify }}{% endif %}]
 {%- assign dsep = "," -%}
 {%- endfor -%}
 ]

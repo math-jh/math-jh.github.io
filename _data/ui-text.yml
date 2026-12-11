@@ -68,6 +68,10 @@ en: &DEFAULT_EN
   # the second is used on the dev server, which serves the working copy.
   revising_notice            : "This post is being revised. The text below is the version as of __DATE__, so some statements may be out of date and references to this post from other posts may not line up."
   revising_notice_wip        : "This post is being revised. Some statements may be out of date, and references to this post from other posts may not line up."
+  # Dialog shown instead of a 404 when a link to an unpublished post is clicked
+  # (_layouts/default.html, assets/js/custom/Draft_links.js).
+  draft_dialog_message       : "This post hasn't been published yet."
+  draft_dialog_close         : "Close"
   undefined_wpm              : "Undefined parameter words_per_minute at _config.yml"
   comment_form_info          : "Required fields are marked"
   comment_form_comment_label : "Comment"
@@ -734,6 +738,10 @@ ko: &DEFAULT_KO
   # 그대로 띄우는 dev 서버용이다.
   revising_notice            : "이 글은 현재 수정 중입니다. 아래 본문은 __DATE__ 시점의 판본이라 틀린 서술이 남아 있을 수 있고, 이 글을 가리키는 다른 글의 참조가 어긋나 있을 수 있습니다."
   revising_notice_wip        : "이 글은 현재 수정 중입니다. 틀린 서술이 남아 있을 수 있고, 이 글을 가리키는 다른 글의 참조가 어긋나 있을 수 있습니다."
+  # 아직 발행하지 않은 글로 가는 링크를 누르면 404 대신 뜨는 안내 창
+  # (_layouts/default.html, assets/js/custom/Draft_links.js).
+  draft_dialog_message       : "아직 발행하지 않은 글입니다."
+  draft_dialog_close         : "닫기"
   undefined_wpm              : "Undefined parameter words_per_minute at _config.yml"
   comment_form_info          : "필수 입력 항목"
   comment_form_comment_label : "댓글"

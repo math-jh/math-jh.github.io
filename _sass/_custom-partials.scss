@@ -22,3 +22,4 @@
 @import "diagram-colors"; // 인라인 다이어그램 색 체계 (다크 전용 역전 규칙은 main_dark.scss 인라인)
 @import "interactive"; // 인터랙티브 그림 조작부 ({% interactive %})
 @import "not-found"; // 404 페이지 안내·검색창
+@import "draft-dialog"; // 아직 발행하지 않은 글로 가는 링크의 안내 창
