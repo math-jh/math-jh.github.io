@@ -11,6 +11,7 @@ sidebar:
 date: 2024-12-15
 weight: 17
 
+published: false
 ---
 
 ## 국소성과 대역성의 가교

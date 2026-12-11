@@ -10,6 +10,8 @@ sidebar:
 
 date: 2024-12-15
 weight: 17
+
+published: false
 ---
 
 ## Bridging Locality and Globality
