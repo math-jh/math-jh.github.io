@@ -1,7 +1,7 @@
 ---
 title: "Surface Integrals and Flux"
-description: "We introduce parametric surfaces described by two parameters and normal vectors given by the cross product of tangent vectors. We define surface area and scalar surface integrals, then define the orientation of a surface and the flux of a vector field, computing it on a sphere."
-excerpt: "Parametric surfaces, normal vectors, surface area, scalar surface integrals, flux"
+description: "Introduces parametric surfaces described by two parameters and normal vectors given by the cross product of tangent vectors to define surface area and scalar surface integrals. Defines surface orientation and the flux of a vector field, with computations on a sphere."
+excerpt: "Parametric surfaces, normal vectors, surface area, scalar surface integrals, and flux"
 
 categories: [Math / Calculus]
 permalink: /en/math/calculus/surface_integrals
@@ -10,105 +10,112 @@ sidebar:
 
 date: 2026-07-07
 weight: 19
-translated_at: 2026-08-19T13:15:04+00:00
-translation_source: kimi-cli
-last_polished_at: 2026-10-01T23:15:06+00:00
-translation_polish_source: antigravity-gemini-3.8-flash-high
+translated_at: 2026-12-11T11:18:11+00:00
+translation_source: antigravity-gemini-3.8-flash-high
 ---
-We now define the integral over a surface by adding one variable to the line integral. 
+We now add one more variable to line integrals to define integrals over surfaces.
 
 ## Parametrized Surfaces
 
 ::: Definition 1
-On a planar region $D$, a $C^1$ map
+A $C^1$ map defined on a planar region $D$,
 
-$$\mathbf{r}\colon D \rightarrow \mathbb{R}^3;\qquad \mathbf{r}(u, v) = (x(u,v), y(u,v), z(u,v))$$
+$$\mathbf{r}\colon D \rightarrow \mathbb{R}^3;\qquad \mathbf{r}(u, v)=(x(u,v), y(u,v), z(u,v))$$
 
 is called a *parametrized surface*.
 :::
 
-Fixing $u$ and varying only $v$ traces a curve on the surface whose tangent is $\mathbf{r}_v$; likewise, $\mathbf{r}_u$ is also the tangent to a curve on the surface. The plane spanned by these two tangent vectors is the tangent plane, and $\mathbf{r}_u \times \mathbf{r}_v$, being perpendicular to it, gives the normal direction. That is, the partial-derivative vectors $\mathbf{r}_u = \partial \mathbf{r}/\partial u$ and $\mathbf{r}_v = \partial \mathbf{r}/\partial v$ are tangent to the surface, and their cross product
+If we fix $u$ and vary $v$, we trace out a curve on the surface whose tangent vector is $\mathbf{r}_v$; likewise, $\mathbf{r}_u$ is the tangent vector to a curve on the surface. The plane spanned by these two tangent vectors is the tangent plane, and $\mathbf{r}_u \times \mathbf{r}_v$, being perpendicular to it, gives the normal direction. That is, the partial derivative vectors $\mathbf{r}_u=\partial \mathbf{r}/\partial u$ and $\mathbf{r}_v=\partial \mathbf{r}/\partial v$ are tangent to the surface, and their cross product
 
-$$\mathbf{N} = \mathbf{r}_u \times \mathbf{r}_v$$
+$$\mathbf{N}=\mathbf{r}_u \times \mathbf{r}_v$$
 
-is the normal vector of the surface. We call a parametrized surface *regular* if for all $(u,v) \in D$, $\mathbf{N}(u,v) \neq \mathbf{0}$.
+is a normal vector to the surface. We call a parametrized surface *regular* if $\mathbf{N}(u,v) \neq \mathbf{0}$ for all $(u,v) \in D$.
 
 ## Surface Area
 
-When the surface is divided into small rectangles in the parameter domain, each piece is approximated by a small parallelogram on the tangent plane, more specifically by the parallelogram formed by $\mathbf{r}_u\Delta u$ and $\mathbf{r}_v\Delta v$. Since this area is $\lvert \mathbf{r}_u \times \mathbf{r}_v\rvert\Delta u\Delta v$, summing these and taking the limit gives the surface area.
+When we subdivide the surface via small rectangles in the parameter domain as above, each patch is approximated by a small parallelogram in the tangent plane, more concretely, the parallelogram spanned by $\mathbf{r}_u\Delta u$ and $\mathbf{r}_v\Delta v$. Since its area is $\lVert \mathbf{r}_u \times \mathbf{r}_v\rVert\Delta u\Delta v$, summing these areas and taking the limit gives the area of the surface.
 
-{% diagram Math/Calculus/Surface_Integrals-1.svg width="31.58em" alt="A small rectangle in the parameter domain, the corresponding piece of the surface, and the parallelogram on the tangent plane" %}
+{% diagram Math/Calculus/Surface_Integrals-1.svg width="31.58em" alt="A small rectangle in the parameter domain, the corresponding patch on the surface, and the approximating parallelogram on the tangent plane" %}
 
 ::: Definition 2
 The *surface area* of a regular parametrized surface $\mathbf{r}\colon D \rightarrow \mathbb{R}^3$ is
 
-$$\iint_D \lvert \mathbf{r}_u \times \mathbf{r}_v\rvert \dd{u}\dd{v}$$
+$$\iint_D \lVert \mathbf{r}_u \times \mathbf{r}_v\rVert \dd{u}\dd{v}$$
 
-and we write the area element as $\dd{S} = \lvert \mathbf{r}_u \times \mathbf{r}_v\rvert \dd{u}\dd{v}$.
+and we write the *area element* as $\dd{S}=\lVert \mathbf{r}_u \times \mathbf{r}_v\rVert \dd{u}\dd{v}$.
 :::
 
-The parametrizations we shall deal with often do not satisfy the condition of being regular on all of $D$. Even if $\mathbf{N}$ becomes $\mathbf{0}$ at finitely many points and curves, or distinct parameters map to the same point, this exceptional set has area $0$ and therefore does not contribute to the value of the double integral above. Hence, when we speak of surface area and surface integrals hereafter, we allow parametrizations that are regular and injective except for finitely many points and curves, that is, parametrizations that cover the surface exactly once.
+In particular, if the surface is given as the graph $z=g(x,y)$ of a $C^1$ function, we can parametrize it by $\mathbf{r}(x,y)=(x, y, g(x,y))$. Since $\mathbf{r}_x=(1, 0, g_x)$ and $\mathbf{r}_y=(0, 1, g_y)$, the upward normal vector is
 
-The area element $\dd{S}$ plays the same role as the Jacobian determinant in multiple integrals, and with the area element $\dd{S}$ defined in this way, we can integrate a scalar quantity distributed over the surface.
+$$\mathbf{N}=\mathbf{r}_x\times\mathbf{r}_y=(-g_x, -g_y, 1)$$
+
+and the area element becomes $\dd{S}=\sqrt{1+g_x^2+g_y^2}\dd{x}\dd{y}$.
+
+The area element $\dd{S}$ plays the same role as the Jacobian determinant in multiple integrals, and using this area element $\dd{S}$ we can integrate scalar quantities distributed over a surface.
 
 ::: Definition 3
-For a regular parametrized surface $\mathbf{r}\colon D \rightarrow \mathbb{R}^3$, the *surface integral* on the image $S = \mathbf{r}(D)$ of a continuous scalar field $f$ is
+The *surface integral* of a continuous scalar field $f$ on the image $S=\mathbf{r}(D)$ of a regular parametrized surface $\mathbf{r}\colon D \rightarrow \mathbb{R}^3$ is
 
-$$\iint_S f\dd{S} = \iint_D f(\mathbf{r}(u,v))\lvert \mathbf{r}_u \times \mathbf{r}_v\rvert \dd{u}\dd{v}$$
+$$\iint_S f\dd{S}=\iint_D f(\mathbf{r}(u,v))\lVert \mathbf{r}_u \times \mathbf{r}_v\rVert \dd{u}\dd{v}$$
+
 :::
 
-Just as the line integral was independent of the curve's parametrization because it integrated with respect to the arc length parametrization, the surface integral is independent of the surface's parametrization because it integrates with respect to the area element. Indeed, if two parametrized surfaces $\mathbf{r}(u,v)$ and $\tilde{\mathbf{r}}(s,t)$ give the same image and are connected by a $C^1$ change of variables $(u,v) \mapsto (s,t)$, then by the chain rule $\mathbf{r}_u \times \mathbf{r}_v = (\partial(s,t)/\partial(u,v))(\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t)$; taking magnitudes and applying [§Multiple Integrals, ⁋Theorem 4](/en/math/calculus/multiple_integrals#thm4){: data-lid="b0fw2" } shows that the two parametrizations yield the same double integral. 
+Just as line integrals are independent of the parametrization of the curve, surface integrals are also independent of the parametrization of the surface because we integrate against the area element. Indeed, if two parametrized surfaces $\mathbf{r}(u,v)$ and $\tilde{\mathbf{r}}(s,t)$ have the same image and are related by a $C^1$ change of variables $(u,v) \mapsto (s,t)$, then by the chain rule,
+
+$$\mathbf{r}_u \times \mathbf{r}_v=\frac{\partial(s,t)}{\partial(u,v)}(\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t)$$
+
+Taking norms and applying [§Multiple Integrals, ⁋Theorem 4](/en/math/calculus/multiple_integrals#thm4){: data-lid="b0fw2" } shows that the double integrals produced by the two parametrizations are equal.
 
 ## Flux
 
-Meanwhile, we may also consider the situation where we integrate a vector function, rather than a scalar function, along a surface. For this, just as in the previous post, we must determine which side of the surface is the "outside." In the case of a surface, continuously choosing one of the two unit normals $\pm \mathbf{N}/\lvert \mathbf{N}\rvert$ at each point is called an *orientation* of the surface.
+On the other hand, we can also consider integrating a vector-valued function rather than a scalar function over a surface. As in the previous post, this requires specifying which side of the surface is the *outside*. For a surface, a continuous choice at each point of one of the two unit normals $\pm \mathbf{N}/\lVert \mathbf{N}\rVert$ is called an *orientation* of the surface.
 
 ::: Definition 4
-Given a unit normal $\mathbf{n}$ orienting a surface $S$, the *flux* of a continuous vector field $\mathbf{F}$ across the surface is
+The *flux* of a continuous vector field $\mathbf{F}$ across a surface $S$ oriented by a unit normal $\mathbf{n}$ is
 
-$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iint_S \mathbf{F} \cdot \mathbf{n}\dd{S} = \iint_D \mathbf{F}(\mathbf{r}(u,v)) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\dd{u}\dd{v}$$
+$$\iint_S \mathbf{F} \cdot d\mathbf{S}=\iint_S \mathbf{F} \cdot \mathbf{n}\dd{S}=\iint_D \mathbf{F}(\mathbf{r}(u,v)) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\dd{u}\dd{v}$$
 
-Here, we take $\mathbf{n} = (\mathbf{r}_u \times \mathbf{r}_v)/\lvert \mathbf{r}_u \times \mathbf{r}_v\rvert$ to match the orientation of the surface.
+where we assume that $\mathbf{n}=(\mathbf{r}_u \times \mathbf{r}_v)/\lVert \mathbf{r}_u \times \mathbf{r}_v\rVert$ agrees with the orientation of the surface.
 :::
 
-Flux is the amount of flow across a surface per unit time. For instance, if $\mathbf{F}$ is the velocity of a fluid, then $\iint_S \mathbf{F}\cdot d\mathbf{S}$ can be thought of as the amount of fluid passing through the surface. It is then intuitively clear that only the normal component $\mathbf{F}\cdot \mathbf{n}$ contributes to the flow, while the component tangent to the surface does not contribute to this quantity; it is also easy to see that reversing the orientation flips $\mathbf{n}$ and changes the sign of the flux.
+Flux measures the amount flowing across a surface per unit time. For instance, if $\mathbf{F}$ is the velocity of a fluid, then $\iint_S \mathbf{F}\cdot d\mathbf{S}$ can be interpreted as the amount of fluid passing through the surface. It is then intuitively clear that only the normal component $\mathbf{F}\cdot \mathbf{n}$ contributes to the flow while the component tangent to the surface contributes nothing, and it is also easy to see that reversing the orientation flips $\mathbf{n}$ and thus changes the sign of the flux.
 
-The following are two examples of surface integrals.
+Here are two examples of surface integrals.
 
 ::: Example 5 (Surface area of a sphere)
-Let us parametrize a sphere of radius $R$ by spherical coordinates
+Let us parametrize a sphere of radius $R$ using spherical coordinates:
 
-$$\mathbf{r}(\phi, \theta) = (R\sin\phi\cos\theta, R\sin\phi\sin\theta, R\cos\phi),\qquad 0 \leq \phi \leq \pi,\quad 0 \leq \theta \leq 2\pi$$
+$$\mathbf{r}(\phi, \theta)=(R\sin\phi\cos\theta, R\sin\phi\sin\theta, R\cos\phi),\qquad 0 \leq \phi \leq \pi,\quad 0 \leq \theta \leq 2\pi$$
 
-Computing the cross product of the tangent vectors, its magnitude is
+Computing the cross product of the tangent vectors gives the norm
 
-$$\lvert \mathbf{r}_\phi \times \mathbf{r}_\theta\rvert = R^2\sin\phi$$
+$$\lVert \mathbf{r}_\phi \times \mathbf{r}_\theta\rVert=R^2\sin\phi$$
 
-and therefore the surface area is
+and hence the surface area is
 
-$$\iint_S \dd{S} = \int_0^{2\pi} \int_0^\pi R^2\sin\phi \dd{\phi} \dd{\theta} = R^2 \cdot 2\pi \cdot 2 = 4\pi R^2$$
+$$\iint_S \dd{S}=\int_0^{2\pi} \int_0^\pi R^2\sin\phi \dd{\phi} \dd{\theta}=R^2 \cdot 2\pi \cdot 2=4\pi R^2$$
 
-which gives the familiar value.
+which yields the familiar value.
 :::
 
-The following is an example of an integral of a vector function.
+Next is an example of integrating a vector-valued function.
 
 ::: Example 6
-Let us give the sphere in [Example 5](#ex5){: data-lid="o78pm" } the outward orientation. In this example, our goal is to compute the flux of
+Let us endow the sphere in [Example 5](#ex5){: data-lid="o78pm" } with the outward orientation. In this example, our goal is to compute the flux of
 
-$$\mathbf{F}(x,y,z) = (x,y,z)$$
+$$\mathbf{F}(x,y,z)=(x,y,z)$$
 
-Similarly, in the spherical parametrization,
+Similarly, in the spherical parametrization, we have
 
-$$\mathbf{r}_\phi \times \mathbf{r}_\theta = R(\sin\phi) \mathbf{r}$$
+$$\mathbf{r}_\phi \times \mathbf{r}_\theta=R(\sin\phi) \mathbf{r}$$
 
-and since $\mathbf{F}(\mathbf{r}) = \mathbf{r}$,
+and since $\mathbf{F}(\mathbf{r})=\mathbf{r}$, we obtain
 
-$$\mathbf{F}\cdot(\mathbf{r}_\phi\times \mathbf{r}_\theta) = \mathbf{r} \cdot R\sin\phi \mathbf{r} = R\sin\phi\lvert \mathbf{r}\rvert^2 = R^3\sin\phi$$
+$$\mathbf{F}\cdot(\mathbf{r}_\phi\times \mathbf{r}_\theta)=\mathbf{r} \cdot R\sin\phi \mathbf{r}=R\sin\phi\lVert \mathbf{r}\rVert^2=R^3\sin\phi$$
 
 Therefore,
 
-$$\iint_S \mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi} \int_0^\pi R^3\sin\phi \dd{\phi} \dd{\theta} = 4\pi R^3$$
+$$\iint_S \mathbf{F}\cdot d\mathbf{S}=\int_0^{2\pi} \int_0^\pi R^3\sin\phi \dd{\phi} \dd{\theta}=4\pi R^3$$
 :::
 
 ---
