@@ -61,7 +61,11 @@ $$A\overset{u}{\leftarrow} C\overset{h}{\rightarrow}B$$
 
 $$su=th,\qquad fu=gh$$
 
-이 성립하며 $su=th$가 quasi-isomorphism인 것이다. 비슷한 방식으로 roof 두 개의 합성도 정의할 수 있으며 (roof diagram 상에서는 두 roof의 공통의 roof를 잡는 것으로 나타난다) 따라서 $D(\mathcal{A})$의 morphism을 완전하게 이해할 수 있다.
+이 성립하며 $su=th$가 quasi-isomorphism인 것이다.
+
+{% diagram Math/Homological_Algebra/Derived_Categories-1.svg width="10.02em" alt="두 roof의 equivalence" %}
+
+비슷한 방식으로 roof 두 개의 합성도 정의할 수 있으며 (roof diagram 상에서는 두 roof의 공통의 roof를 잡는 것으로 나타난다) 따라서 $D(\mathcal{A})$의 morphism을 완전하게 이해할 수 있다.
 
 이제 이 언어가 어떻게 좋은 framework를 구성하는지를 보기 위해, 일상적인 $\mathcal{A}$의 대상 $A$가 주어졌다 하자. 그럼 우리는 $A$를 $0$번째 성분에 두고 나머지 성분은 $0$으로 고정한 chain complex
 
@@ -211,7 +215,9 @@ $$A \overset{f}{\rightarrow} B \overset{g}{\rightarrow} C \overset{h}{\rightarro
 - (TR1) 모든 morphism $f : A \rightarrow B$에 대해 distinguished triangle $A \rightarrow B \rightarrow C \rightarrow A[1]$가 존재한다. 또한 $A \overset{\id}{\rightarrow} A \rightarrow 0 \rightarrow A[1]$은 distinguished triangle이다.
 - (TR2) $A \rightarrow B \rightarrow C \rightarrow A[1]$이 distinguished triangle이면 $B \rightarrow C \rightarrow A[1] \rightarrow B[1]$도 distinguished triangle이다.
 - (TR3) 두 distinguished triangle이 주어졌을 때, map들 $(u, v)$가 diagram을 commute하게 하면, 이를 triangle 사이의 morphism으로 완성하는 map $w$가 존재한다.
+  {% diagram Math/Homological_Algebra/Derived_Categories-2.svg width="17.19em" alt="distinguished triangle 사이의 morphism" %}
 - (TR4) Octahedral axiom: 합성 $B \overset{g}{\rightarrow} C \overset{h}{\rightarrow} D$이 주어졌을 때, 이와 연관된 octahedron을 이루는 세 개의 distinguished triangle이 존재한다.
+  {% diagram Math/Homological_Algebra/Derived_Categories-3.svg width="13.44em" alt="octahedral axiom" %}
 :::
 
 Distinguished triangle의 직관은 short exact sequence의 "derived version"이라는 것이다. Abelian category에서 short exact sequence $0 \rightarrow A' \overset{f}{\rightarrow} A \overset{g}{\rightarrow} A'' \rightarrow 0$이 있으면, $f$를 complex 사이의 map $A'[0] \rightarrow A[0]$로 볼 수 있고, 이때 mapping cone $C(f)$는 $A''[0]$과 quasi-isomorphic하다. ([§긴 완전열, ⁋정의 8](/ko/math/homological_algebra/long_exact_sequence#def8){: data-lid="3mq91" }) 즉 short exact sequence는 derived category에서 distinguished triangle

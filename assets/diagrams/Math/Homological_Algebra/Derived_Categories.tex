@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 두 roof의 equivalence (Derived_Categories-1.svg)
+\begin{tikzcd}
+	& A \arrow[ld, "s"'] \arrow[rd, "f"] & \\
+	X & C \arrow[u, "u"'] \arrow[d, "h"] & Y \\
+	& B \arrow[lu, "t"] \arrow[ru, "g"'] &
+\end{tikzcd}
+
+%%FIG distinguished triangle 사이의 morphism (Derived_Categories-2.svg)
+\begin{tikzcd}
+	A \arrow[r, "f"] \arrow[d, "u"] & B \arrow[r, "g"] \arrow[d, "v"] & C \arrow[r, "h"] \arrow[d, "w", dashed] & A[1] \arrow[d, "{u[1]}"] \\
+	A' \arrow[r, "f'"'] & B' \arrow[r, "g'"'] & C' \arrow[r, "h'"'] & A'[1]
+\end{tikzcd}
+
+%%FIG octahedral axiom (Derived_Categories-3.svg)
+% 본문 TR4 의 합성 B -g-> C -h-> D. cone 은 빠진 꼭짓점의 prime: g 의 cone D', h 의 cone B', hg 의 cone C'.
+% 세 distinguished triangle B → C → D' → B[1], C → D → B' → C[1], B → D → C' → B[1].
+% 점선은 [1] 로 가는 map, 회색은 TR4 가 주는 네 번째 triangle D' → C' → B' → D'[1].
+\begin{tikzcd}[sep=large]
+	& B & \\
+	D' \ar[ur, dotted] \ar[rr, black!50] \ar[from=ddr, pos=0.2, black!50, dotted] && C' \ar[ul, dotted] \ar[ddl, black!50] \\
+	C \ar[rr, "h"', crossing over] \ar[from=uur, "g", crossing over, pos=.6] \ar[u] && D \ar[u] \ar[dl] \ar[from=uul, "hg" below left, crossing over, pos=.6] \\
+	& B' \ar[ul, dotted] &
+\end{tikzcd}
+
+\end{document}
