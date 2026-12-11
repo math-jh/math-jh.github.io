@@ -17615,6 +17615,13 @@ R:
   see:
   - label: Binary relation
     id: binary_relation
+- id: reflexive_bilinear_form
+  en: reflexive bilinear form
+  ko: 반사적 쌍선형형식
+  primary: en
+  defs:
+  - label: '[선형대수학] §쌍선형형식'
+    url: /ko/math/linear_algebra/bilinear_form
 - id: reflexive_polytope
   en: reflexive polytope
   ko: 반사 다면체
