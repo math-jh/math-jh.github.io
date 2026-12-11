@@ -24,6 +24,7 @@ Let $A\hookrightarrow B$ be an integral extension.
 
 1. (Lying over) For any prime ideal of $A$, $\mathfrak{p}$, there exists a prime ideal of $B$, $\mathfrak{q}$, such that $\mathfrak{q}\cap A=\mathfrak{p}$.
 2. (Going up) The prime ideal $\mathfrak{q}$ obtained in the above proposition can be chosen so that whenever $\mathfrak{b}\cap A\subseteq \mathfrak{p}$ holds for an ideal of $B$, $\mathfrak{b}$, we have $\mathfrak{b}\subseteq \mathfrak{q}$.
+   {% diagram Math/Commutative_Algebra/Lying_Over_and_Going_Up-1.svg width="5.70em" alt="Going up" %}
 :::
 ::: Proof
 First, in the second result, we know that if $A\hookrightarrow B$ is an integral extension, then for any ideal of $B$, $\mathfrak{b}$, the following ring homomorphism
@@ -90,6 +91,8 @@ Now suppose $b\in\mathfrak{p}B$. Write $b=\sum_i p_i b_i$ ($p_i\in\mathfrak{p}, 
 
 ::: Theorem 6 (Going down)
 Let $A\hookrightarrow B$ be an integral extension, where $A$ is an integrally closed domain and $B$ is a domain. Suppose we are given prime ideals of $A$, $\mathfrak{p}_1\subseteq\mathfrak{p}_2$, and, satisfying $\mathfrak{q}_2\cap A=\mathfrak{p}_2$, a prime ideal of $B$, $\mathfrak{q}_2$. Then there exists, satisfying $\mathfrak{q}_1\subseteq\mathfrak{q}_2$ and $\mathfrak{q}_1\cap A=\mathfrak{p}_1$, a prime ideal of $B$, $\mathfrak{q}_1$.
+
+{% diagram Math/Commutative_Algebra/Lying_Over_and_Going_Up-2.svg width="5.70em" alt="Going down" %}
 :::
 ::: Proof
 Since $B$ is a domain, $B\hookrightarrow B_{\mathfrak{q}_2}$, and composing this with $A\hookrightarrow B$ gives the ring extension $A\hookrightarrow B_{\mathfrak{q}_2}$. By the same argument as in the proof of [Proposition 1](#prop1){: data-lid="htx8t" }, if we show that $\mathfrak{p}_1 B_{\mathfrak{q}_2}\cap A\subseteq\mathfrak{p}_1$, there exists, lying over $\mathfrak{p}_1$, a prime ideal of $B_{\mathfrak{q}_2}$. This corresponds to a prime ideal of $B$ contained in $\mathfrak{q}_2$, $\mathfrak{q}_1$, which gives the desired result.

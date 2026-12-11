@@ -22,6 +22,7 @@ Integral extension $A\hookrightarrow B$가 주어졌다 하자.
 
 1. (Lying over) $A$의 임의의 prime ideal $\mathfrak{p}$에 대하여, 적당한 $B$의 prime ideal $\mathfrak{q}$가 존재하여 $\mathfrak{q}\cap A=\mathfrak{p}$이도록 할 수 있다.
 2. (Going up) 위의 명제에서 얻어지는 $\mathfrak{q}$는 $\mathfrak{b}\cap A\subseteq \mathfrak{p}$를 만족하는 $B$의 임의의 ideal $\mathfrak{b}$가 주어질 때마다, $\mathfrak{b}\subseteq \mathfrak{q}$이도록 잡을 수 있다. 
+   {% diagram Math/Commutative_Algebra/Lying_Over_and_Going_Up-1.svg width="5.70em" alt="going up" %}
 :::
 ::: 증명
 우선 둘째 결과에서, 만일 $A\hookrightarrow B$가 integral extension이라면 $B$의 임의의 ideal $\mathfrak{b}$에 대하여 다음의 ring homomorphism
@@ -88,6 +89,8 @@ $b$가 integral이므로 $b$를 해로 갖는 monic polynomial $g\in A[\x]$가 �
 
 ::: 정리 6 (Going down)
 Integral extension $A\hookrightarrow B$에서 $A$가 integrally closed domain이고 $B$가 domain이라 하자. $A$의 prime ideal $\mathfrak{p}_1\subseteq\mathfrak{p}_2$와 $\mathfrak{q}_2\cap A=\mathfrak{p}_2$를 만족하는 $B$의 prime ideal $\mathfrak{q}_2$가 주어졌다 하자. 그럼 $\mathfrak{q}_1\subseteq\mathfrak{q}_2$이고 $\mathfrak{q}_1\cap A=\mathfrak{p}_1$인 $B$의 prime ideal $\mathfrak{q}_1$이 존재한다.
+
+{% diagram Math/Commutative_Algebra/Lying_Over_and_Going_Up-2.svg width="5.70em" alt="going down" %}
 :::
 ::: 증명
 $B$가 domain이므로 $B\hookrightarrow B_{\mathfrak{q}_2}$이고, 이와 $A\hookrightarrow B$를 합성하여 ring extension $A\hookrightarrow B_{\mathfrak{q}_2}$를 얻는다. [명제 1](#prop1){: data-lid="htx8t" }의 증명에서 쓰인 것과 같은 논증으로, $\mathfrak{p}_1 B_{\mathfrak{q}_2}\cap A\subseteq\mathfrak{p}_1$을 보이면 $\mathfrak{p}_1$ 위에 lying over하는 $B_{\mathfrak{q}_2}$의 prime ideal이 존재한다. 이는 $B$의 $\mathfrak{q}_2$에 포함된 prime ideal $\mathfrak{q}_1$에 해당하므로 원하는 결과를 얻는다.
