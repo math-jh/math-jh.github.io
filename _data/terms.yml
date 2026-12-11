@@ -15989,6 +15989,13 @@ P:
   defs:
   - label: '[미적분학] §벡터장'
     url: /ko/math/calculus/vector_fields
+- id: potential_function
+  en: potential function
+  ko: 잠재함수
+  primary: ko
+  defs:
+  - label: '[미적분학] §벡터장'
+    url: /ko/math/calculus/vector_fields
 - id: power_function
   en: power function
   ko: 거듭제곱함수
