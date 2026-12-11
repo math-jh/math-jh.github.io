@@ -127,7 +127,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var links = document.querySelectorAll('.page__content a[href*="#"]');
+    // 아직 발행하지 않은 글(data-draft-title, _plugins/draft_links.rb)은 가져올 페이지가 없다
+    var links = document.querySelectorAll('.page__content a[href*="#"]:not([data-draft-title])');
     links.forEach(function (a) {
       a.addEventListener('mouseenter', onEnter);
       a.addEventListener('mouseleave', scheduleHide);
