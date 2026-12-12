@@ -322,7 +322,7 @@ y &= 2\lambda x, \\
 x &= 2\lambda y
 \end{aligned}$$
 
-이다. 두 식을 곱하면 $xy=4\lambda^2 xy$이므로 $xy=0$이거나 $\lambda^2=1/4$이다. $xy=0$이면 두 식에서 $x=y=0$이 강제되어 제약식을 만족할 수 없으므로 이 경우는 배제된다. $\lambda=\pm 1/2$이면 $y=\pm x$이고 제약식 $2x^2=1$에서 $x=\pm 1/\sqrt{2}$이므로 $f=xy=\pm 1/2$이다. 단위원 위에서 $f$가 갖는 값은 닫힌구간 $[0,2\pi]$ 위의 연속함수 $t\mapsto f(\cos t,\sin t)$의 값이므로 [§연속함수, ⁋정리 4](/ko/math/calculus/continuity#thm4)에 의해 $f$는 단위원 위에서 최댓값과 최솟값을 가지고, 단위원 위 모든 점에서 $\nabla g=(2x,2y)\neq 0$이므로 [명제 11](#prop11)에 의해 이들은 위 후보들 중에 있다. 따라서 단위원 위에서 $f=xy$의 최댓값은 $1/2$, 최솟값은 $-1/2$이다.
+이다. 두 식을 곱하면 $xy=4\lambda^2 xy$이므로 $xy=0$이거나 $\lambda^2=1/4$이다. $xy=0$이면 두 식에서 $x=y=0$이 강제되어 제약식을 만족할 수 없으므로 이 경우는 배제된다. $\lambda=\pm 1/2$이면 $y=\pm x$이고 제약식 $2x^2=1$에서 $x=\pm 1/\sqrt{2}$이므로 $f=xy=\pm 1/2$이다. 단위원 위에서 $f$가 갖는 값은 닫힌구간 $[0,2\pi]$ 위의 연속함수 $t\mapsto f(\cos t,\sin t)$의 값이므로 [§연속함수, ⁋정리 4](/ko/math/calculus/continuity#thm4){: data-lid="5rt7c" }에 의해 $f$는 단위원 위에서 최댓값과 최솟값을 가지고, 단위원 위 모든 점에서 $\nabla g=(2x,2y)\neq 0$이므로 [명제 11](#prop11){: data-lid="efcc0" }에 의해 이들은 위 후보들 중에 있다. 따라서 단위원 위에서 $f=xy$의 최댓값은 $1/2$, 최솟값은 $-1/2$이다.
 
 {% interactive Math/Calculus/Partial_Derivatives-4 width="22em" alt="단위원과 등위선 xy=c, 접할 때 평행한 두 기울기" %}
 :::

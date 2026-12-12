@@ -218,7 +218,7 @@ $$\int_a^b f(x)\dd{x}=S$$
 Here $a$ and $b$ are called the lower and upper limits of integration, respectively.
 :::
 
-By [Theorem 12](#thm12), which we will see shortly, $x$ and $x^2$ are integrable on $[0,1]$, so we can compute their definite integrals by applying this definition directly. If we divide $[0,1]$ into $n$ equal subintervals and choose the right endpoints $c_i=i/n$, then the Riemann sum for
+By [Theorem 12](#thm12){: data-lid="inmcs" }, which we will see shortly, $x$ and $x^2$ are integrable on $[0,1]$, so we can compute their definite integrals by applying this definition directly. If we divide $[0,1]$ into $n$ equal subintervals and choose the right endpoints $c_i=i/n$, then the Riemann sum for
 
 $$\int_0^1 x\dd{x}$$
 
