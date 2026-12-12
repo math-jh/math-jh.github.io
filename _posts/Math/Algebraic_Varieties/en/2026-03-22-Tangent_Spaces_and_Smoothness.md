@@ -218,6 +218,10 @@ This is the line $\y = 0$ counted twice, and it shows that the cusp ends sharply
 
 In general, keeping [§Rational Maps, ⁋Example 12](/en/math/algebraic_varieties/rational_maps#ex12){: data-lid="7imq3" } in mind, the singularity of a nodal curve can be resolved by blowup. That is, after blowing up, the two branch lines $\y-\x$ and $\y+\x$ at the origin are separated by $\mathbb{P}^1$. However, for a cusp the curve does not split into two branches near the origin, so even after blowup the point lying over the origin is only a single point of $\mathbb{P}^1$; in this sense one generally regards a cusp as a worse singularity than a node.
 
+Taking the preimages under $\pi_1$ of the node and the cusp with the origin removed, and drawing their closures, we get the following picture.
+
+{% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-3.svg width="39.82em" alt="Blowups of the node and the cusp" %}
+
 ---
 
 **References**

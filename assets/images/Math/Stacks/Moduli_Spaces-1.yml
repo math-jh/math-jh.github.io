@@ -1,0 +1,65 @@
+# j-invariant 문단 뒤. 왼쪽 (a, b) 평면에서 고른 점과 그 orbit, 오른쪽은 E_{a,b} 의 실수점 (중심 (c, 0)).
+# orbit 은 (a s^2, b s^3), s = λ^2 — s < 0 쪽까지 그린다. 매개변수는 판의 끝 (3.4) 에서 끝나도록 T 로 맞춘다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-4.9, 11.7]
+  y: [-4.5, 3.7]
+  aspect: 1
+  axes: none
+params:
+  (a, b): { drag: plane, value: [-2, 0.5], range: [[-3.2, 3.2], [-3.2, 3.2]], step: 0.1, knob: dot, size: 4.8, pick: click }
+let:
+  c: 8
+  T: min(if(a == 0, 99, sqrt(3.4/abs(a))), if(b == 0, 99, (3.4/abs(b))^(1/3)))
+  disc: 4*a^3 + 27*b^2
+draw:
+  - segment: [[-3.4, 0], [3.4, 0]]
+    style: muted
+    width: 0.6
+  - segment: [[0, -3.4], [0, 3.4]]
+    style: muted
+    width: 0.6
+  - curve: ['-3*t^2', '2*t^3']
+    over: [t, '-sqrt(3.4/3)', 'sqrt(3.4/3)']
+    style: muted
+    stroke: dashed
+  - curve: [a*(T*t)^2, b*(T*t)^3]
+    over: [t, -1, 1]
+    style: accent
+    if: b != 0
+  - segment: [[-3.4, 0], [3.4, 0]]
+    style: accent
+    if: (b == 0) * (a != 0)
+  - point: [a, b]   # 손잡이와 같은 점 — 손잡이가 없는 대체 그림용
+    style: ink
+    size: 4.8
+  - text: 'a'
+    at: [3.4, 0]
+    pos: below left
+  - text: 'b'
+    at: [0, 3.4]
+    pos: below right
+  - text: '\Delta=0'
+    at: [-3.4, 2*(3.4/3)^1.5]
+    pos: left
+    style: muted
+  - text: '(a,b)'
+    at: [0, -4]
+  - segment: [[4.6, 0], [11.4, 0]]
+    style: muted
+    width: 0.6
+  - segment: [[c, -3.4], [c, 3.4]]
+    style: muted
+    width: 0.6
+  - implicit: y^2 - (x - c)^3 - a*(x - c) - b
+    clip: [[4.6, 11.4], [-3.4, 3.4]]
+    grid: 320
+    style: accent2
+  - point: [c - 3*b/(2*a), 0]
+    style: accent2
+    size: 3
+    if: if(a == 0, 0, (abs(disc) < 1e-9) * (b < 0))   # 실수점으로는 고립점인 node
+  - text: 'E_{a,b}'
+    at: [c, -4]
+readout: 'j(E_{a,b}) = \val{if(abs(disc) < 1e-9, 0/0, 6912*a^3/disc)}'

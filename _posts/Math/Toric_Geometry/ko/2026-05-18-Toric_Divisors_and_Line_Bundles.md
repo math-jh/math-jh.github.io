@@ -195,6 +195,10 @@ $$\Delta_D = \{m \in M_\mathbb{R} \mid \langle m, v_\rho \rangle \ge -a_\rho \te
 은 bounded region이며 따라서 lattice polytope이다. 이 polytope의 normal fan이 $\Sigma$와 일치하므로, [§토릭 다양체의 정의, ⁋명제 8](/ko/math/toric_geometry/toric_varieties#prop8){: data-lid="2q0mm" }에 의해 $X_\Sigma$는 projective variety이다. 더 나아가 충분히 큰 $k > 0$에 대해 $kD$에 대응하는 line bundle $\mathcal{O}_{X_\Sigma}(kD)$가 very ample line bundle을 정의하므로 $D$는 ample이다.
 :::
 
+가령 네 벡터 $v_0=-e_1-e_2$, $v_1=e_1$, $v_2=e_2$, $v_3=e_1+e_2$가 ray들을 생성하는 $N=\mathbb{Z}^2$의 complete fan에서, $v_i$에 대응하는 divisor를 $D_i$라 하고 $D=3D_0-aD_3$을 생각하자. 각 maximal cone $\sigma_i$의 $m_{\sigma_i}$는 $\sigma_i$의 두 ray가 $\Delta_D$에 주는 부등식이 모두 등식이 되는 점이며, $\psi_D$가 strictly convex인 것은 이 네 점이 $\Delta_D$의 서로 다른 꼭짓점이 되는 $0<a<3$일 때이다.
+
+{% interactive Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-1 width="36em" alt="divisor의 계수에 따른 polytope과 그 꼭짓점" %}
+
 ## Toric variety의 Picard group
 
 마지막으로 toric variety의 Picard group을 기술한다. Picard group은 line bundle들의 isomorphism class들이 tensor product에 의해 형성하는 group이며, Cartier divisor의 linear equivalence class들의 group과 동형이다.
@@ -205,7 +209,7 @@ Fan $\Sigma$의 ray들 $\Sigma(1)$이 $N_\mathbb{R}$를 span한다고 가정하�
 1. Picard group $\Pic(X_\Sigma)$는 torus-invariant Cartier divisor들의 linear equivalence class들의 group $\CaDiv_T(X_\Sigma) / M$과 동형이다.
 2. $\Pic(X_\Sigma)$는 $\Cl(X_\Sigma)$의 subgroup이며, 다음의 commutative diagram이 성립한다.
 
-    {% diagram Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-1.svg width="32.13em" alt="Pic-to-cl-com.diag" %}
+    {% diagram Math/Toric_Geometry/Toric_Divisors_and_Line_Bundles-2.svg width="32.13em" alt="Pic-to-cl-com.diag" %}
 
     여기서 세로 arrow들은 inclusion을 나타낸다.
 :::

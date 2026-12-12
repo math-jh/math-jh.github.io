@@ -102,6 +102,8 @@ $$\dot{z}=-J_0\nabla H(z)$$
 
 Intuitively, since the gradient $\nabla H$ points in the direction of greatest change of $H$, namely the direction perpendicular to the level surfaces of $H$, rotating this again by 90 degrees via $J_0$ to make it parallel to the level surfaces of $H$ can be thought of as $\dot{z}$.
 
+{% interactive Math/Symplectic_Geometry/Classical_Mechanics-5 width="24em" alt="The gradient of H at a point of phase space and the velocity obtained by rotating it by 90 degrees" %}
+
 Therefore, finding the path along which the object actually moves in phase space, namely $z$, is precisely the same as the problem of finding the integral flow of the following *Hamiltonian vector field*
 
 $$X_H=-J_0\nabla H(z)$$

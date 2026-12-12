@@ -82,6 +82,12 @@ $$\ell(w)=\lvert\{(i,j)\mid i<j,\ w(i)>w(j)\}\rvert=\operatorname{inv}(w)$$
 is equal to the number of *inversions* of $w$.
 :::
 
+The length $\ell(w)$ can also be read off in the Euclidean space containing the root system. For each $\alpha\in\Phi^+$, let $H_\alpha$ be the hyperplane perpendicular to $\alpha$, and call the connected components that remain after removing all of them the *Weyl chambers*. If $C$ denotes the chamber consisting of the points whose inner product with every simple root is positive, then $H_\alpha$ separates $C$ from $wC$ if and only if $w^{-1}\alpha\in\Phi^-$, so the number of such hyperplanes is $\ell(w^{-1})=\ell(w)$. For example, when $W=S_3$, in the picture
+
+{% interactive Math/Lie_Theory/Bruhat_Decomposition-1 width="21em" alt="The six Weyl chambers of A_2 and the elements of S_3" %}
+
+we cross exactly one hyperplane each time we move from $C$ to $s_1C$, $s_1s_2C$, and $s_1s_2s_1C$ along the reduced expression $s_1s_2s_1$.
+
 ## Bruhat decomposition
 
 Now we consider the Bruhat decomposition using the results reviewed above. The following theorem is the result already seen in [§Borel Subgroups, ⁋Proposition 16](/en/math/lie_theory/borel_subgroup#prop16){: data-lid="id9nw" }, restated here for convenience. 
@@ -352,7 +358,7 @@ $$1234\leq 1324\leq 1423\leq 2413\leq 3412$$
 
 $$1234\leq 1324\leq 2314\leq 2413\leq 3412$$
 
-{% diagram Math/Lie_Theory/Bruhat_Decomposition-1.svg width="14.89em" alt="Hasse diagram of Bruhat order for Gr(2,4)" %}
+{% diagram Math/Lie_Theory/Bruhat_Decomposition-2.svg width="14.89em" alt="Hasse diagram of Bruhat order for Gr(2,4)" %}
 
 That is, below $1324$ there is only $1234$, and $1423$ and $2314$, which have the same length, are incomparable with each other, both lying above $1324$ and below $2413$. This Hasse diagram has a diamond shape branching into two and then rejoining, directly showing the inclusion relations among the Schubert classes of $\Gr(2,4)$. For example, the Schubert variety $X_{2413}$ is a subvariety of dimension $3$ containing all of $X_{1423}^\circ$, $X_{2314}^\circ$, $X_{1324}^\circ$, and $X_{1234}^\circ$.
 

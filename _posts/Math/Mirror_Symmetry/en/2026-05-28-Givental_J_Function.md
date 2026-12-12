@@ -51,6 +51,8 @@ We have seen above that $\psi_i$ can essentially be represented as a sum of dege
 
 Intuitively, $\psi_i$ can be thought of as the sum $\sum_{i\in S} D_S$ of boundary divisors arising in this manner, but if left as is, the same cohomology class would be counted multiple times, so a reference choice is needed to eliminate redundancy. That is, fixing $j,k$, on the component corresponding to $S^c$, we must use $j,k$ and the nodal point to kill the automorphism of this $\mathbb{P}^1$.
 
+{% diagram Math/Mirror_Symmetry/Givental_J_Function-1.svg width="19.54em" alt="A general source curve in the boundary divisor D_S" %}
+
 ::: Proposition 2 (Genus 0 Topological Recursion Relation)
 For three fixed distinct indices $i,j,k$ of $\{1, \ldots, n\}$ ($n\geq 4$), the $\psi$-class $\psi_i$ is represented as the sum of the following boundary divisors:
 

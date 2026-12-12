@@ -1,0 +1,24 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG boundary divisor D_S의 일반적인 source curve (Givental_J_Function-1.svg)
+\begin{tikzpicture}[line cap=round, line join=round]
+  \draw[accent1, line width=.9pt] (-3.1,-1.24)--(.5,.2);
+  \draw[line width=.9pt] (3.1,-1.24)--(-.5,.2);
+  \fill (0,0) circle[radius=1.9pt];
+  \fill[accent1] (-.95,-.38) circle[radius=1.9pt] node[above left=0pt] {$i$};
+  \foreach \a in {-1.7,-2.15,-2.6}{ \fill[black!50] (\a,.4*\a) circle[radius=1.5pt]; }
+  \fill (.95,-.38) circle[radius=1.9pt] node[above right=0pt] {$j$};
+  \fill (1.5,-.6) circle[radius=1.9pt] node[above right=0pt] {$k$};
+  \foreach \a in {2.15,2.6}{ \fill[black!50] (\a,-.4*\a) circle[radius=1.5pt]; }
+  \node[accent1] at (-1.55,-1.15) {$S$};
+  \node at (1.5,-1.15) {$S^c$};
+\end{tikzpicture}
+
+\end{document}

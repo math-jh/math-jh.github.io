@@ -29,6 +29,8 @@ $$q_1=[1:0:0],\qquad q_2=[0:1:0],\qquad q_3=[0:0:1],\qquad q_4=[1:1:1]$$
 
 을 지나는 것을 확인할 수 있다. 위의 결과에 따르면 이 네 점에, 추가로 하나의 점을 고르는 것이 $C_t$를 유일하게 결정하게 되는데, 예를 들어 마지막 점을 $q_5=[0:1:2]$로 고르면 조건 $q_5\in C_t$는 $2t=0$, 즉 $t=0$을 강제한다. 그런데 $t=0$에서 이 곡선은 $C_0=V(\x(\y-\z))$으로, 두 직선 $V(\x)$와 $V(\y-\z)$의 합집합이 된다.
 
+{% interactive Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-1 width="26em" alt="네 점과 q_5를 지나는 conic C_t" %}
+
 이는 smooth rational curve들만으로는 properness가 깨져서 생기는 일로, 이를 해결하기 위해서는 어떠한 식으로든 극한을 추가해주어야 한다. 이를 구현하는 것이 stable map이다. Stable map은 곡선을 map $\mu:C\rightarrow X$와 함께 기억하고 domain에 nodal curve를 허용하여, 갈라진 component와 각 component 위의 map을 limit에 함께 보존한다.
 
 이번 글에서 우리는 target $X$를 항상 복소수 $\mathbb{C}$ 위의 smooth projective variety로 둔다.
@@ -104,6 +106,8 @@ $\beta$가 effective class이면 $\overline{\mathcal{M}}_{g,n}(X,\beta)$은 prop
 
 이는 엄밀하게는 곡선들이 이루는 family를 생각한 것으로 이해할 수 있다. 이를 위해 충돌지점 근처에서 국소적으로 매개변수 $\t$를 사용하여 곡선들의 family $C_\t$를 매개화하고, central fiber $\t=0$에서 두 marked point가 충돌한다 하자. 이 그림에서 곡선들의 family는 total space가 곡면인 $S\rightarrow \mathbb{A}^1_\t$으로, 각 marked point의 궤적은 이 projection의 두 section으로 나타나며, 따라서 두 marked point가 $\t=0$에서 충돌한다는 것은 이 section들이 $\t=0$에서 교점을 갖는다는 것으로 이해할 수 있다. 가령 각 fiber의 local coordinate를 $\z$라 하고 두 section을 $\z=0$, $\z=\t$로 잡으면 이 두 section은 $(\z,\t)=(0,0)$에서 교점을 가지게 된다. 이러한 상황에서 충돌을 풀어주는 표준적인 방법은 blowup으로, 위에서 붙여준 bubble $\mathbb{P}^1$은 바로 이 blowup의 exceptional curve이며, blowup의 coordinate $\u=\z/\t$에서 두 section의 strict transform은 $\u=0,\u=1$이 되어 이 component에서 서로 다른 두 marked point가 나타나게 되는 것이다. 우리의 예시에서는 두 section이 일차식으로 만났으므로 blowup이 한 번으로 끝났지만, 이들 section이 높은 차수로 만나는 경우에는 이들을 분리할 때까지 blowup을 반복해야 한다. 그러나 이 과정에서 중간에 생기는 component들은 stability를 만족하지 않게 되어 한 점으로 수축되므로, 최종적으로 나오는 그림은 위에서 설명한 그림과 동일하다.
 
+{% diagram Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-2.svg width="37.80em" alt="두 section의 충돌과 blowup의 exceptional curve" %}
+
 이제 이 moduli stack $\overline{\mathcal{M}}_{g,n}(X,\beta)$ 위에는 몇 가지 자연스러운 morphism들이 존재한다. 우선 각 marked point의 image를 읽는 *evaluation map*은
 
 $$\ev_i:\overline{\mathcal{M}}_{g,n}(X,\beta)\rightarrow X,\qquad (C,p_\bullet,\mu)\mapsto\mu(p_i)$$
@@ -130,6 +134,8 @@ $$\overline{\mathcal{M}}_{g_1,A\cup\{\bullet\}}(X,\beta_1)\times_X\overline{\mat
 
 이다. 두 factor에 새로 붙인 marked point $\bullet$의 evaluation이 같아야 하나의 node로 붙일 수 있으므로 fiber product가 $X$ 위에서 형성된다. 이때 source는 붙이기 전의 두 curve를 첫째와 둘째로 구별하지만, 붙인 결과는 그 순서를 기억하지 않는다. 따라서 두 factor의 genus, marking, class 자료가 같아 서로 맞바꿀 수 있는 경우에는 이 morphism이 그 image와 isomorphic하지 않을 수 있다. 또, node가 여러 개 있는 curve에서는 같은 분해 자료를 주는 node를 서로 다르게 선택할 수 있으며, 이 경우에도 서로 다른 gluing 자료가 같은 stable map을 줄 수 있다. 이것이 boundary의 서로 다른 국소 branch가 만나는 상황이다.
 
+{% diagram Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-3.svg width="36.69em" alt="두 curve의 marked point를 붙여 얻는 node" %}
+
 반대로 $A$와 $B$가 모두 공집합이 아니면 이 두 경우는 일어나지 않는다. 두 factor는 서로 다른 marked point들을 담으므로 맞바꿀 수 없다. 또 같은 분해 자료를 주는 서로 다른 두 node $x_1,x_2$가 있다면, $A$의 marked point 하나를 기준으로 보았을 때 $C$에서 두 node를 떼어 낸 세 조각 가운데 $x_1$과 $x_2$ 사이의 조각은 marked point를 담지 않고 genus와 class가 모두 $0$이어야 한다. 이 조각은 $\mu$가 한 점으로 보내는 $\mathbb{P}^1$들의 tree로서 나머지와는 $x_1$, $x_2$에서만 만나므로, component가 $k$개이면 그 special point는 모두 $2(k-1)+2=2k$개이고, 따라서 special point가 $2$개 이하인 component가 있어 stability에 어긋난다. 그러므로 이 경우 gluing morphism은 image 위에서 일대일이며, 실제로 그 image로의 isomorphism이다.
 
 한편 node의 두 branch를 떼어내도 curve가 여전히 connected일 수 있다. [예시 2](#ex2){: data-lid="vz072" }의 irreducible nodal cubic이 바로 이런 경우로, node를 풀면 두 curve로 갈라지는 대신 하나의 $\mathbb{P}^1$ 위에 두 점 $0,\infty$가 나타난다. 일반적으로, 이 경우에는 node를 풀면 arithmetic genus가 하나 줄어들므로, 우리는 genus $g-1$의 connected curve 위에 두 marked point를 붙인다. 해당 gluing morphism은
@@ -137,6 +143,8 @@ $$\overline{\mathcal{M}}_{g_1,A\cup\{\bullet\}}(X,\beta_1)\times_X\overline{\mat
 $$\overline{\mathcal{M}}_{g-1,n+2}(X,\beta)\times_{X\times X}X\rightarrow\overline{\mathcal{M}}_{g,n}(X,\beta)$$
 
 이고, $X\rightarrow X\times X$는 diagonal이다. 여기서도 source는 마지막 두 marked point의 순서를 구별하지만 붙인 결과는 이를 기억하지 않는다. 예시 2의 $z\mapsto1/z$은 이 두 점을 맞바꾸므로, 붙이기 전에는 각각의 marked point를 보존하는 automorphism이 아니지만 붙인 뒤에는 stable map의 automorphism이 된다. 
+
+{% diagram Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-4.svg width="22.81em" alt="한 curve의 두 marked point를 붙여 얻는 self-node" %}
 
 ## Virtual dimension
 {: #기대차원 }

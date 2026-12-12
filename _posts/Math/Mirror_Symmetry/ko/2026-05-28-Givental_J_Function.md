@@ -49,6 +49,8 @@ $$\int_\Sigma \psi_i\in \mathbb{Z}$$
 
 직관적으로 $\psi_i$는 이러한 방식으로 생기는 boundary divisor들의 합 $\sum_{i\in S} D_S$처럼 생각할 수 있지만, 이대로 두면 같은 cohomology class가 여러 번 세게 되므로 redundancy를 제거하는 reference choice가 필요하다. 즉, $j,k$를 고정하고, $S^c$에 해당하는 component를 $j,k$와 nodal point로 이쪽 $\mathbb{P}^1$의 automorphism을 죽여주어야 한다. 
 
+{% diagram Math/Mirror_Symmetry/Givental_J_Function-1.svg width="19.54em" alt="boundary divisor D_S의 일반적인 source curve" %}
+
 ::: 명제 2 (Genus 0 Topological Recursion Relation)
 $\{1, \ldots, n\}$ ($n\geq 4$)의 고정된 서로 다른 세 index $i,j,k$에 대하여, $\psi$-class $\psi_i$는 다음 boundary divisor들의 합
 

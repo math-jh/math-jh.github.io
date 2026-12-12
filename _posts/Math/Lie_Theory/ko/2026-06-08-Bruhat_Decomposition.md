@@ -46,7 +46,7 @@ $W$가 reflection들로 생성된다는 것은 [§근계, ⁋정의 17](/ko/math
 
 우리 경우에 이 정수 $m_{ij}$들은 [§Borel subgroup, ⁋정의 1](/ko/math/lie_theory/borel_subgroup#def1){: data-lid="vbgfi" }의 Dynkin diagram에서 곧바로 읽힌다. 두 vertex가 연결되지 않았으면 $m_{ij}=2$, single edge면 $3$, double edge면 $4$, triple edge면 $6$이다. 예컨대 [§Borel subgroup, ⁋정의 8](/ko/math/lie_theory/borel_subgroup#def8){: data-lid="pvkg3" }의 그림에서 type $A_{n-1}$의 Weyl group $W=S_n$에서 인접한 두 simple reflection은 $m=3$을 가지므로 익숙한 braid relation $s_is_{i+1}s_i=s_{i+1}s_is_{i+1}$을 만족한다.
 
-Coxeter system $(W,S)$가 주어지면 각 원소를 generator의 곱으로 표현하는 데 드는 "비용"을 잴 수 있다.
+Coxeter system $(W,S)$가 주어지면 각 원소를 generator의 곱으로 표현하는 데 드는 <em-ko>비용</em-ko>을 잴 수 있다.
 
 ::: 정의 3
 Coxeter system $(W,S)$의 원소 $w$에 대하여, $w$의 *length<sub>길이</sub>* $\ell(w)$는 $w$를 simple reflection들의 곱 $w=s_{i_1}\cdots s_{i_k}$로 나타낼 때 필요한 가장 작은 $k$이다. 길이가 $\ell(w)$인 표현을 $w$의 *reduced expression<sub>기약 표현</sub>*이라 한다.
@@ -79,6 +79,12 @@ $$\ell(w)=\lvert\{(i,j)\mid i<j,\ w(i)>w(j)\}\rvert=\operatorname{inv}(w)$$
 
 는 $w$의 *inversion* 개수와 같다.
 :::
+
+$\ell(w)$는 root system이 놓인 Euclidean space에서도 읽을 수 있다. 각각의 $\alpha\in\Phi^+$에 수직인 hyperplane을 $H_\alpha$라 하고, 이들을 모두 제외하고 남는 connected component들을 *Weyl chamber*라 하자. 모든 simple root와의 내적이 양수인 점들이 이루는 chamber를 $C$라 하면, $H_\alpha$가 $C$와 $wC$를 분리하는 것은 $w^{-1}\alpha\in\Phi^-$인 것과 동치이므로 이러한 hyperplane의 개수는 $\ell(w^{-1})=\ell(w)$이다. 가령 $W=S_3$의 경우
+
+{% interactive Math/Lie_Theory/Bruhat_Decomposition-1 width="21em" alt="A_2의 Weyl chamber 여섯 개와 S_3의 원소" %}
+
+에서 $C$로부터 reduced expression $s_1s_2s_1$을 따라 $s_1C$, $s_1s_2C$, $s_1s_2s_1C$로 옮겨갈 때마다 hyperplane을 하나씩 지난다.
 
 ## Bruhat decomposition
 
@@ -114,7 +120,7 @@ $$U_w=U\cap wU^-w^{-1}$$
 
 $$U_w=\prod_{\substack{\gamma\in\Phi^+\\ w^{-1}\gamma\in\Phi^-}}U_\gamma$$
 
-곱에 등장하는 root의 개수는 $\ell(w)$이므로, $U_w$는 affine space $\mathbb{A}^{\ell(w)}$와 isomorphic하다. 즉 $U_w$는 "$w^{-1}$이 negative root로 보내는 positive root들"만 모은 unipotent subgroup이며, 그 차원이 곧 length이다 ($\ell(w^{-1})=\ell(w)$).
+곱에 등장하는 root의 개수는 $\ell(w)$이므로, $U_w$는 affine space $\mathbb{A}^{\ell(w)}$와 isomorphic하다. 즉 $U_w$는 $w^{-1}$이 negative root로 보내는 positive root들만 모은 unipotent subgroup이며, 그 차원이 곧 length이다 ($\ell(w^{-1})=\ell(w)$).
 
 이하에서 $BwB$나 곱 $uwb$처럼 $w\in W$를 행렬로 직접 다룰 때는, $N_G(T)$ 안의 representative 하나를 고른 것으로 본다. 서로 다른 representative는 $T\subseteq B$만큼만 차이나므로 double coset $BwB$와 그 coset $BwB/B$는 representative 선택과 무관하다.
 
@@ -206,7 +212,7 @@ $$P_I=BW_IB=\bigsqcup_{w\in W_I}BwB$$
 $P_I=BW_IB$는 $G$의 connected closed subgroup이며, Levi decomposition $P_I=L_I\ltimes U_I$를 갖는다. 여기서 Levi factor $L_I$는 $T$와 $I$에 속한 root들의 root space로 생성되는 reductive group이고, unipotent radical $U_I$는 $I$에 속하지 않은 positive root들의 root space로 생성된다.
 :::
 ::: 증명
-$B=U\rtimes T$이고 $W_I\subseteq W$이므로 $P_I$는 $B$와 $W_I$의 representative들로 생성되는 subgroup이다. $W_I$의 각 원소 $w$에 대해 $BwB$는 locally closed이고, 정리 5의 disjointness로부터 이들의 union $P_I$는 well-defined subgroup이자 closed subset이다. Root space 차원에서 보면 $\mathfrak{p}_I$는 $\mathfrak{b}$에 $I$가 생성하는 negative root들의 root space를 더한 것으로, 이를 reductive part $\mathfrak{l}_I$ (양·음 root가 짝지어진 부분)와 nilpotent part $\mathfrak{u}_I$ (나머지 positive root)로 가르면 위의 Levi decomposition을 얻는다. 따라서 $P_I$는 connected closed subgroup이다.
+$B=U\rtimes T$이고 $W_I\subseteq W$이므로 $P_I$는 $B$와 $W_I$의 representative들로 생성되는 subgroup이다. $W_I$의 각 원소 $w$에 대해 $BwB$는 locally closed이고, 정리 5의 disjointness로부터 이들의 union $P_I$는 well-defined subgroup이자 closed subset이다. Root space 차원에서 보면 $\mathfrak{p}_I$는 $\mathfrak{b}$에 $I$가 생성하는 negative root들의 root space를 더한 것으로, 이를 reductive part $\mathfrak{l}_I$ (positive root와 negative root가 짝지어진 부분)와 nilpotent part $\mathfrak{u}_I$ (나머지 positive root)로 가르면 위의 Levi decomposition을 얻는다. 따라서 $P_I$는 connected closed subgroup이다.
 :::
 
 [명제 10](#prop10){: data-lid="s7sli" }의 Levi decomposition은 Borel subgroup의 분해 $B=U\rtimes T$를 한 단계 키운 것으로 보면 자연스럽다. 즉, $B$가 torus $T$와 위쪽 unipotent $U$의 두 정보로 구성되었듯, $P_I$는 더 큰 reductive part $L_I$와 그 위의 unipotent $U_I$의 semidirect product이다. $I$에 속한 root들은 positive root와 negative root가 짝을 이뤄 살아남아 ($T$를 maximal torus로 갖는) reductive group $L_I$를 이루고, $I$ 밖의 positive root들은 짝이 없어 nilpotent radical $U_I$를 이룬다. 특히 $L_I$의 Weyl group은 정확히 $W_I$로, 바로 아래에서 $W$를 quotient하게 될 그 subgroup이다.
@@ -354,9 +360,9 @@ $$1234\leq 1324\leq 2314\leq 2413\leq 3412$$
 
 으로 그려진다.
 
-{% diagram Math/Lie_Theory/Bruhat_Decomposition-1.svg width="14.89em" alt="Hasse diagram of Bruhat order for Gr(2,4)" %}
+{% diagram Math/Lie_Theory/Bruhat_Decomposition-2.svg width="14.89em" alt="Hasse diagram of Bruhat order for Gr(2,4)" %}
 
-즉 $1324$ 아래에는 $1234$만 있고, 길이가 같은 $1423$과 $2314$는 서로 비교 불가능하며 둘 다 $1324$ 위·$2413$ 아래에 놓인다. 이 Hasse diagram은 두 갈래로 갈라졌다 다시 만나는 마름모꼴로, $\Gr(2,4)$의 Schubert class들 사이의 포함관계를 그대로 보여준다. 가령 Schubert variety $X_{2413}$은 $X_{1423}^\circ$, $X_{2314}^\circ$, $X_{1324}^\circ$, $X_{1234}^\circ$를 모두 포함하는 차원 $3$의 subvariety이다.
+즉 $1324$ 아래에는 $1234$만 있고, 길이가 같은 $1423$과 $2314$는 서로 비교 불가능하며 둘 다 $1324$ 위, $2413$ 아래에 놓인다. 이 Hasse diagram은 두 갈래로 갈라졌다 다시 만나는 마름모꼴로, $\Gr(2,4)$의 Schubert class들 사이의 포함관계를 그대로 보여준다. 가령 Schubert variety $X_{2413}$은 $X_{1423}^\circ$, $X_{2314}^\circ$, $X_{1324}^\circ$, $X_{1234}^\circ$를 모두 포함하는 차원 $3$의 subvariety이다.
 
 이 순서는 [예시 15](#ex15){: data-lid="e1xmy" }의 jump set으로 곧장 읽힌다. $w$를 그 jump set $\{w(1)<w(2)\}$으로 보면 Bruhat order는 성분별 순서, 즉 $v\le w\iff v(1)\le w(1)$이고 $v(2)\le w(2)$이다. 그래서 두 maximal chain은 $\{1,2\}\le\{1,3\}\le\{1,4\}\le\{2,4\}\le\{3,4\}$와 $\{1,2\}\le\{1,3\}\le\{2,3\}\le\{2,4\}\le\{3,4\}$이고, $1423\leftrightarrow\{1,4\}$와 $2314\leftrightarrow\{2,3\}$이 비교 불가능한 것은 $4\not\le3$이면서 $2\not\le1$이기 때문이다. 기하적으로 이는 [예시 15](#ex15){: data-lid="hhxb0" }에서 살펴봤듯, 이 두 원소에 의해 결정되는 행렬들이
 

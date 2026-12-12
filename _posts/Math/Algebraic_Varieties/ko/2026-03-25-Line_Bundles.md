@@ -226,7 +226,9 @@ $$\phi_j(s) = (\x_j/\x_i)\phi_i(s)$$
 를 만족해야 한다. 그런데 $\phi_i(s) \in \mathbb{K}[\x_0/\x_i, \ldots, \widehat{\x_i/\x_i}, \ldots, \x_n/\x_i]$에는 $\x_i/\x_j$ 항이 포함될 수 없으므로, $(\x_j/\x_i)\phi_i(s)$가 $\mathcal{O}(U_j) = \mathbb{K}[\x_0/\x_j, \ldots, \widehat{\x_j/\x_j}, \ldots, \x_n/\x_j]$에 속하려면 $\phi_i(s) = 0$이어야 한다. 따라서 $s = 0$이다. 
 :::
 
-이 명제는 tautological bundle의 <em-ko>꼬임</em-ko>을 section의 관점에서 보여준다. 가령, $\Gamma(\mathbb{P}^1, \mathcal{O}(-1))=0$이라는 사실은 특히 모든 $x\in \mathbb{P}^1$마다 fiber의 1을 대응시키는 "상수함수" 또한 존재하지 않는다는 것을 의미한다. 이는, 위의 기하학적 관점에서 보면, $\mathbb{P}^1$을 한 바퀴를 돌아왔을 때 원래의 1이 아니라 (예를 들면) $-1$이 되어있기 때문이다.
+이 명제는 tautological bundle의 <em-ko>꼬임</em-ko>을 section의 관점에서 보여준다. 가령, $\Gamma(\mathbb{P}^1, \mathcal{O}(-1))=0$이라는 사실은 특히 모든 $x\in \mathbb{P}^1$마다 fiber의 1을 대응시키는 <em-ko>상수함수</em-ko> 또한 존재하지 않는다는 것을 의미한다. 이는, 위의 기하학적 관점에서 보면, $\mathbb{P}^1$을 한 바퀴를 돌아왔을 때 원래의 1이 아니라 (예를 들면) $-1$이 되어있기 때문이다. $\mathbb{K}=\mathbb{R}$인 경우 trivial bundle과 $\mathcal{O}(-1)$을 그리고, 앞쪽 fiber의 1에서 출발하여 $\mathbb{P}^1$을 한 바퀴 돌면 다음과 같다.
+
+{% diagram Math/Algebraic_Varieties/Line_Bundles-1.svg width="35.81em" alt="실수 위의 trivial bundle과 O(-1)" %}
 
 한편 [예시 16](#ex16){: data-lid="hozyz" }의 계산은 임의의 $d$에 대해서도 확장할 수 있는데, 특히 임의의 $d<0$에 대하여 $\Gamma(\mathbb{P}^1, \mathcal{O}(d))=0$인 것을 동일한 논리로 보일 수 있으며, $d=0$인 경우, 즉 $\mathcal{O}_{\mathbb{P}^n}(0)=\mathcal{O}_{\mathbb{P}^n}$의 경우에는 section들이 homogeneous polynomial of degree $0$, 즉 상수함수들이라는 것을 확인할 수 있으므로 [§준사영다양체, ⁋예시 6](/ko/math/algebraic_varieties/quasi_projective_varieties#ex6){: data-lid="nh4ro" }의 계산이 다시 확인된다. 
 
@@ -240,7 +242,7 @@ $$s([x_0:x_1])=\frac{a}{x_0}+\frac{b}{x_1}$$
 
 $$s([x_0:x_1])=ax_0+bx_1$$
 
-의 함수들이며 위와는 달리 $a,b$에 어떠한 제약도 없다. 직관적으로, $\mathcal{O}(-1)$의 section들은 분모로 인해 zero section을 넘을 수 없고, 따라서 모든 section이 "$1$이 $-1$에 붙는", 꼬임이 만들어내는 문제를 피해갈 수 없다. 이 꼬임은 $\mathcal{O}(1)$에서도 같은 문제를 만든다. 즉 "constant section" $s([x_0:x_1])=1$은 $\mathcal{O}(1)$에서도 마찬가지로 section이 아니다. 그러나 이번에는 $\mathcal{O}(1)$의 section들이 zero section을 넘어갈 수 있기 때문에 $\Gamma(\mathbb{P}^1, \mathcal{O}(1))\neq 0$이게 된다. 이는 transition function 혹은 trivialization의 관점에서 이해하자면, $\mathcal{O}(d)$는 degree $d$의 다항식 $\x_i^d$를 곱해주므로 degree $d$ 이하의 pole은 이 trivialization이 지워줄 수 있는 것으로 생각할 수도 있다. 
+의 함수들이며 위와는 달리 $a,b$에 어떠한 제약도 없다. 직관적으로, $\mathcal{O}(-1)$의 section들은 분모로 인해 zero section을 넘을 수 없고, 따라서 모든 section이 <em-ko>$1$이 $-1$에 붙는</em-ko>, 꼬임이 만들어내는 문제를 피해갈 수 없다. 이 꼬임은 $\mathcal{O}(1)$에서도 같은 문제를 만든다. 즉 *constant section* $s([x_0:x_1])=1$은 $\mathcal{O}(1)$에서도 마찬가지로 section이 아니다. 그러나 이번에는 $\mathcal{O}(1)$의 section들이 zero section을 넘어갈 수 있기 때문에 $\Gamma(\mathbb{P}^1, \mathcal{O}(1))\neq 0$이게 된다. 이는 transition function 혹은 trivialization의 관점에서 이해하자면, $\mathcal{O}(d)$는 degree $d$의 다항식 $\x_i^d$를 곱해주므로 degree $d$ 이하의 pole은 이 trivialization이 지워줄 수 있는 것으로 생각할 수도 있다. 
 
 ## Divisor -- Line Bundle correspondence
 
@@ -302,7 +304,7 @@ $$\frac{f_j'}{f_i'} = \frac{u_j}{u_i} \cdot \frac{f_j}{f_i}$$
 
 ## Pullback of Line Bundles
 
-Morphism $\varphi: X \rightarrow Y$가 주어졌을 때, $Y$ 위의 line bundle을 $X$ 위로 "당기는" 연산은 자연스럽게 정의된다. 예를 들어, $Y$ 위의 hypersurface를 $\varphi$에 의해 $X$ 위로 당기면, 이에 대응하는 line bundle도 함께 당겨져야 한다. 이 pullback 연산은 Picard group 사이의 group homomorphism을 유도하며, embedding의 경우 ambient space의 line bundle을 부분다양체로 제한하는 것으로 이해할 수 있다.
+Morphism $\varphi: X \rightarrow Y$가 주어졌을 때, $Y$ 위의 line bundle을 $X$ 위로 <em-ko>당기는</em-ko> 연산은 자연스럽게 정의된다. 예를 들어, $Y$ 위의 hypersurface를 $\varphi$에 의해 $X$ 위로 당기면, 이에 대응하는 line bundle도 함께 당겨져야 한다. 이 pullback 연산은 Picard group 사이의 group homomorphism을 유도하며, embedding의 경우 ambient space의 line bundle을 부분다양체로 제한하는 것으로 이해할 수 있다.
 
 ::: 명제 20
 Morphism $\varphi: X \rightarrow Y$와 $Y$ 위의 line bundle $\mathcal{L}$에 대하여, *pullback* $\varphi^\ast \mathcal{L}$은 $X$ 위의 line bundle이다. 그 transition functions은 $\{g_{ij} \circ \varphi\}$이다. 여기서 $\{g_{ij}\}$는 $\mathcal{L}$의 transition functions이다.
@@ -331,7 +333,7 @@ $\varphi^\ast(\mathcal{L} \otimes \mathcal{M}) \cong \varphi^\ast \mathcal{L} \o
 :::
 
 ::: 예시 22
-Embedding $i: C \hookrightarrow \mathbb{P}^n$에 대해, $i^\ast \mathcal{O}_{\mathbb{P}^n}(1)$은 curve $C$ 위의 line bundle이다. 이를 $C$ 위의 *hyperplane bundle*이라 부르며, $\mathcal{O}_C(1)$로 표기한다. 일반적으로 $\mathcal{O}_C(1)$은 nontrivial인데, 예를 들어 $\mathbb{P}^1$이 $\mathbb{P}^n$에 직선으로 embed된 경우 $C = \mathbb{P}^1$에 대해 $\mathcal{O}_C(1) = \mathcal{O}_{\mathbb{P}^1}(1)$은 [예시 12](#ex12){: data-lid="mza3m" }에서 본 바와 같이 nontrivial line bundle이다. "Hyperplane bundle"이라는 이름은, $\mathbb{P}^n$의 hypersurface 중 degree $1$인 것, 즉 hyperplane $H$에 대응하는 line bundle $\mathcal{O}_{\mathbb{P}^n}(1)$을 $C$ 위로 당겼을 때 얻어지는 bundle이라는 의미에서 붙여졌다.
+Embedding $i: C \hookrightarrow \mathbb{P}^n$에 대해, $i^\ast \mathcal{O}_{\mathbb{P}^n}(1)$은 curve $C$ 위의 line bundle이다. 이를 $C$ 위의 *hyperplane bundle*이라 부르며, $\mathcal{O}_C(1)$로 표기한다. 일반적으로 $\mathcal{O}_C(1)$은 nontrivial인데, 예를 들어 $\mathbb{P}^1$이 $\mathbb{P}^n$에 직선으로 embed된 경우 $C = \mathbb{P}^1$에 대해 $\mathcal{O}_C(1) = \mathcal{O}_{\mathbb{P}^1}(1)$은 [예시 12](#ex12){: data-lid="mza3m" }에서 본 바와 같이 nontrivial line bundle이다. *Hyperplane bundle*이라는 이름은, $\mathbb{P}^n$의 hypersurface 중 degree $1$인 것, 즉 hyperplane $H$에 대응하는 line bundle $\mathcal{O}_{\mathbb{P}^n}(1)$을 $C$ 위로 당겼을 때 얻어지는 bundle이라는 의미에서 붙여졌다.
 :::
 
 ## Vector Bundle

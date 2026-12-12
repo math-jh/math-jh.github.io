@@ -97,6 +97,10 @@ The Dynkin diagram of an irreducible root system is one of the following types.
    - $G_2$: 2 vertices, triple edge
 :::
 
+Among these, the Dynkin diagrams of $B_n,C_n,F_4,G_2$, which have roots of different lengths, are as follows. Since the arrow points toward the shorter root, the vertex attached to one end of $A_{n-1}$ is a short root for $B_n$ and a long root for $C_n$.
+
+{% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="32.30em" alt="Dynkin diagrams of B_n, C_n, F_4, G_2" %}
+
 The proof of this classification consists of systematically analyzing the conditions that a Dynkin diagram must satisfy. The key ideas are as follows.
 
 1. **Since there are no cycles,** it must be in the form of a tree.
@@ -130,7 +134,7 @@ The simply-laced root systems are precisely types $A_n$, $D_n$, $E_6$, $E_7$, an
 
 Their Dynkin diagrams are as follows. All of them consist of single edges only, with $A_n$ being a chain, $D_n$ a fork branching at one end, and $E_6,E_7,E_8$ having three branches meeting at a single vertex.
 
-{% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="25.17em" alt="ADE type Dynkin diagram" %}
+{% diagram Math/Lie_Theory/Borel_Subgroup-2.svg width="25.17em" alt="ADE type Dynkin diagram" %}
 
 ## Borel Subalgebra
 

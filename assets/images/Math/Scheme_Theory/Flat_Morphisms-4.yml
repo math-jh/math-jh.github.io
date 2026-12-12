@@ -1,0 +1,35 @@
+# 예시 7. xy = t 의 fiber. t = 0 에서만 node 가 생긴다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.6, 2.6]
+  y: [-3.1, 2.4]
+  aspect: 1
+  axes: none
+params:
+  t: { slider: [-1, 1], step: 0.02, value: 0.5 }
+draw:
+  - segment: [[-2.2, 0], [2.2, 0]]
+    style: muted
+    width: 0.6
+  - segment: [[0, -2.2], [0, 2.2]]
+    style: muted
+    width: 0.6
+  - implicit: x * y - t
+    clip: [[-2.2, 2.2], [-2.2, 2.2]]
+    style: accent
+    if: t != 0
+  - segment: [[-2.2, 0], [2.2, 0]]
+    style: accent
+    width: 2
+    if: t == 0
+  - segment: [[0, -2.2], [0, 2.2]]
+    style: accent
+    width: 2
+    if: t == 0
+  - point: [0, 0]
+    style: accent2
+    size: 7
+    if: t == 0
+  - text: '\x\y=t'
+    at: [0, -2.75]

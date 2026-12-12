@@ -97,6 +97,10 @@ Irreducible root system의 Dynkin diagram은 다음 type들 중 하나이다.
    - $G_2$: 2개의 vertex, triple edge
 :::
 
+이들 중 길이가 다른 root를 갖는 $B_n,C_n,F_4,G_2$의 Dynkin diagram은 다음과 같다. Arrow는 더 짧은 root를 향하므로, $A_{n-1}$의 한쪽 끝에 붙인 vertex는 $B_n$에서는 짧은 root이고 $C_n$에서는 긴 root이다.
+
+{% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="32.30em" alt="B_n, C_n, F_4, G_2의 Dynkin diagram" %}
+
 이 분류의 증명은 Dynkin diagram이 만족해야 할 조건들을 체계적으로 분석하는 것으로 이루어진다. 핵심 아이디어는 다음과 같다.
 
 1. **Cycle이 없으므로** tree 형태여야 한다.
@@ -130,7 +134,7 @@ Simply-laced root system은 정확히 $A_n$, $D_n$, $E_6$, $E_7$, $E_8$ type이�
 
 이들의 Dynkin diagram은 다음과 같다. 모두 single edge만으로 이루어지며, $A_n$은 chain, $D_n$은 한쪽 끝에서 갈라지는 fork, 그리고 $E_6,E_7,E_8$은 세 갈래가 한 vertex에서 만나는 형태를 갖는다.
 
-{% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="25.17em" alt="ADE type Dynkin diagram" %}
+{% diagram Math/Lie_Theory/Borel_Subgroup-2.svg width="25.17em" alt="ADE type Dynkin diagram" %}
 
 ## Borel subalgebra
 
@@ -144,7 +148,7 @@ $$\mathfrak{b}=\mathfrak{h}\oplus\bigoplus_{\alpha\in\Phi^+}\mathfrak{g}_\alpha$
 이 때 $\mathfrak{n}=\bigoplus_{\alpha>0}\mathfrak{g}_\alpha$를 $\mathfrak{b}$의 *nilradical*이라 한다.
 :::
 
-Borel subalgebra는 positive root들에 해당하는 root space들을 모두 포함하며, Cartan subalgebra를 포함하는 가장 큰 "upper triangular" 형태의 subalgebra로 생각할 수 있다.
+Borel subalgebra는 positive root들에 해당하는 root space들을 모두 포함하며, Cartan subalgebra를 포함하는 가장 큰 *upper triangular* 형태의 subalgebra로 생각할 수 있다.
 
 ::: 명제 10
 Borel subalgebra $\mathfrak{b}$에 대하여 다음이 성립한다.

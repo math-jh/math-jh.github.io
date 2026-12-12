@@ -19,4 +19,23 @@
 	{\Spec A[t]} \arrow[r] & {\Spec A}
 \end{tikzcd}
 
+%%FIG cusp의 normalization (Dimension_Schemes-3.svg)
+% 위가 공간곡선 (t^2, t^3, t), 아래가 마지막 좌표를 잊은 cusp. t = 0 에서 접선이 세로이고, 그 화살표가 fiber 의 방향
+\begin{tikzpicture}[x={(1.7cm,0cm)}, y={(0.42cm,0.62cm)}, z={(0cm,1.15cm)}]
+  \draw[black!50, line width=0.4pt] (-0.75,-1.45,0) -- (1.75,-1.45,0) -- (1.75,1.45,0) -- (-0.75,1.45,0) -- cycle;
+  \draw[domain=-1.1:1.1, samples=120, smooth, variable=\t] plot ({\t*\t},{\t*\t*\t},0);
+  \draw[black!50, dashed] (0,0,0) -- (0,0,3) (1,1,0) -- (1,1,4) (1,-1,0) -- (1,-1,2);
+  \draw[domain=-1.1:1.1, samples=120, smooth, variable=\t] plot ({\t*\t},{\t*\t*\t},{3+\t});
+  \draw[accent1, line width=1.5pt, -{Stealth[length=6pt, width=5pt]}] (0,0,3) -- (0,0,3.55);
+  \fill[accent1] (0,0,3) circle (1.9pt) (0,0,0) circle (1.9pt);
+  \node[accent1, left=2pt] at (0,0,3) {$t=0$};
+  \node[accent1, left=2pt] at (0,0,0) {$\mathfrak{m}$};
+  \fill[accent2] (1,1,4) circle (1.7pt) (1,-1,2) circle (1.7pt) (1,1,0) circle (1.7pt) (1,-1,0) circle (1.7pt);
+  \node[accent2, above left=0pt] at (1,1,4) {$t=1$};
+  \node[accent2, below left=0pt] at (1,-1,2) {$t=-1$};
+  \node at (2.75,0,3) {$\Spec A[t]$};
+  \node at (2.75,0,0) {$\Spec A$};
+  \draw[->] (2.75,0,2.6) -- node[right] {$(t^2,t^3,t)\mapsto(t^2,t^3)$} (2.75,0,0.4);
+\end{tikzpicture}
+
 \end{document}

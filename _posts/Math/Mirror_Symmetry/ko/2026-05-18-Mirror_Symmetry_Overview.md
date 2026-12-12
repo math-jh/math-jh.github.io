@@ -157,6 +157,10 @@ $$QH^\ast(\mathbb{P}^1) = \mathbb{C}[H, q] \big/ (H^2 - q), \qquad \deg H = 2,\;
 가 된다. 이제 grading을 잊고 $q$를 invertible로 두면 위의 Jacobi ring과 정확히 같은 $\mathbb{C}$-algebra가 되는 것을 확인할 수 있다.
 :::
 
+두 critical point $\pm\sqrt{q}$는 $q\rightarrow 0$에서 $\x_1=0$으로 모이며, 이것이 앞서 말한 classical limit에서의 degeneration이다. 다음 그림의 곡선은 두 critical point를 지나는 $\operatorname{Re}W_q$의 level curve들로, 각 level curve는 critical point에서 자기 자신과 만난다.
+
+{% interactive Math/Mirror_Symmetry/Mirror_Symmetry_Overview-1 width="32em" alt="q와 W_q의 두 critical point" %}
+
 조금 더 복잡한 예시로 $\mathbb{P}^2$를 보자.
 
 ::: 예시 6 ($\mathbb{P}^2$ case)

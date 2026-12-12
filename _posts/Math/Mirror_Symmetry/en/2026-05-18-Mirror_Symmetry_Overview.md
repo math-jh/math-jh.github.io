@@ -152,6 +152,10 @@ $$QH^\ast(\mathbb{P}^1) = \mathbb{C}[H, q] \big/ (H^2 - q), \qquad \deg H = 2, \
 Now, forgetting the grading and treating $q$ as invertible, one can check that this becomes exactly the same $\mathbb{C}$-algebra as the Jacobi ring above.
 :::
 
+As $q\rightarrow 0$, the two critical points $\pm\sqrt{q}$ come together at $\x_1=0$, and this is the degeneration in the classical limit mentioned above. The curves in the following figure are the level curves of $\operatorname{Re}W_q$ through the two critical points, and each level curve meets itself at the critical point.
+
+{% interactive Math/Mirror_Symmetry/Mirror_Symmetry_Overview-1 width="32em" alt="q and the two critical points of W_q" %}
+
 As a slightly more complicated example, let us look at $\mathbb{P}^2$.
 
 ::: Example 6 ($\mathbb{P}^2$ case)

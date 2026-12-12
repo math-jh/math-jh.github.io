@@ -65,6 +65,12 @@ $$X_w\cap X^u\neq\emptyset\iff\text{there exists }v\in W^P\text{ with }u\leq v\l
 
 . In the example above, the jump set condition $\{1,4\}\leq\{v(1),v(2)\}\leq\{2,3\}$ requires $4\leq v(2)\leq3$, so no such $v$ exists; conversely, if $u\leq w$, one can choose $v=u$, so that the fixed point $uP$ is already a point of $R_{u,w}$. This is the precise geometric content of the condition $u\leq w$ in [Proposition 2](#prop2){: data-lid="h05xg" }.
 
+Marking the fixed points $vP$ that belong to $X_w$ and $X^u$ on the Bruhat order of $\Gr(2,4)$, we get the following picture.
+
+{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-1.svg width="34.27em" alt="The fixed points contained in X_w and X^u in the Bruhat order of Gr(2,4)" %}
+
+On the left, where $u=1324$ and $w=2413$, the two sets overlap in the four points with $u\leq v\leq w$, whereas on the right, where $u=1423$ and $w=2314$, they have no point in common.
+
 It is then natural to expect the following proposition.
 
 ::: Proposition 3
@@ -278,11 +284,11 @@ This theorem was introduced in Peterson's 1997 MIT lecture; there is no separate
 
 Since introducing the flag variety in [§Borel Subgroups, ⁋Definition 12](/en/math/lie_theory/borel_subgroup#def12){: data-lid="cdyia" }, we have not used the language of algebraic geometry in full earnest, but to understand the spirit of this theorem we can no longer postpone it. The essential point is the way algebraic geometry interprets a ring $A$ itself as a geometric space over $\mathbb{C}$, namely $\Spec A$, with $A$ as the ring of functions on that space. In this dictionary, each point of the space $\Spec A$ corresponds to a maximal ideal of $A$, and a ring homomorphism $A\rightarrow B$ corresponds to a geometric function $\Spec B\rightarrow \Spec A$. Important special cases are when $A=\mathbb{C}$ and $B=\mathbb{C}$ respectively: first, if $A=\mathbb{C}$, then in the algebraic world $\mathbb{C}\rightarrow B$ is the structure morphism that views the ring $B$ as a $\mathbb{C}$-algebra. In the corresponding geometric world, since $\Spec \mathbb{C}$ is a single point, the function $\Spec B\rightarrow \Spec A$ becomes a function to a single point. If both $A,B$ are $\mathbb{C}$-algebras and the following commutative diagram
 
-{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-1.svg width="12.12em" alt="If $A, B$ are $\mathbb{C}$-algebras, the unit gives structure morphisms $\mathbb{C}\rightarrow A$, $\mathbb{C}\rightarrow B$, and a ring homomorphism $\varphi\colon A\rightarrow B$ commuting with both of these (that is, fixing $\mathbb{C}$) is the condition for $\varphi$ to be a $\mathbb{C}$-algebra homomorphism." %}
+{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-2.svg width="12.12em" alt="If $A, B$ are $\mathbb{C}$-algebras, the unit gives structure morphisms $\mathbb{C}\rightarrow A$, $\mathbb{C}\rightarrow B$, and a ring homomorphism $\varphi\colon A\rightarrow B$ commuting with both of these (that is, fixing $\mathbb{C}$) is the condition for $\varphi$ to be a $\mathbb{C}$-algebra homomorphism." %}
 
 exists, then the $\mathbb{C}$-algebra homomorphism $A\rightarrow B$ now translates into the following commutative diagram
 
-{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-2.svg width="18.11em" alt="Applying $\Spec$ to the triangle above reverses all arrows, so that $\Spec\varphi\colon\Spec B\rightarrow\Spec A$ becomes a morphism over the single point $\Spec\mathbb{C}$." %}
+{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-3.svg width="18.11em" alt="Applying $\Spec$ to the triangle above reverses all arrows, so that $\Spec\varphi\colon\Spec B\rightarrow\Spec A$ becomes a morphism over the single point $\Spec\mathbb{C}$." %}
 
 . On the other hand, when $B=\mathbb{C}$, the ring homomorphism $A\rightarrow \mathbb{C}$ translates in the geometric world to $\Spec \mathbb{C}\rightarrow\Spec A$, that is, this ring homomorphism itself becomes a single point. Also recall that when $A$ is a $\mathbb{C}$-algebra, we usually interpreted this ring homomorphism as an evaluation map. Finally, using a ring homomorphism $A\rightarrow B$ to view $B$ as an $A$-algebra is interpreted, as seen above, as a morphism $\Spec B\rightarrow\Spec A$, that is, a relative space lying over the base $\Spec A$, and an $A$-module is viewed as a sheaf on $\Spec A$ (an object analogous to a vector bundle). In particular, a free module of rank $N$ corresponds to a trivial rank $N$ bundle, so for such an $A$-algebra, $\Spec$ becomes a finite morphism whose fibers over the base consist of $N$ points (counting $\dim$). The most basic case is affine space: for the polynomial algebra $\mathbb{C}[\x_1,\ldots,\x_n]$, taking $\Spec$ yields affine $n$-space $\mathbb{A}^n$, and more generally $A[\x_1,\ldots,\x_n]$ corresponds to a relative affine space over the base $\Spec A$.
 
@@ -290,7 +296,7 @@ Now, to return to the interpretation of [Theorem 11](#thm11){: data-lid="1daba" 
 
 Then considering the fiber in $\Spec \mathbb{C}[q]\cong\mathbb{A}^k$ over an arbitrary generic point $q_0$ is precisely the same as the following diagram:
 
-{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-3.svg width="14.12em" alt="Commutative square corresponding to the fiber at $q=q_0$. For a point $y$, restricting its character $\rchi_y$ to $\mathbb{C}[q]$ gives the evaluation at $q_0$, namely $\operatorname{ev}_{q_0}$, meaning that $y$ lies over $q_0$." %}
+{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-4.svg width="14.12em" alt="Commutative square corresponding to the fiber at $q=q_0$. For a point $y$, restricting its character $\rchi_y$ to $\mathbb{C}[q]$ gives the evaluation at $q_0$, namely $\operatorname{ev}_{q_0}$, meaning that $y$ lies over $q_0$." %}
 
 Algebraically, this is the following tensor product
 
@@ -298,7 +304,7 @@ $$QH^\ast(G/P)\otimes_{\mathbb{C}[q]}\mathbb{C}[q]/(q-q_0)\cong QH^\ast(G/P)/(q-
 
 where a point of the fiber is again a ring homomorphism $QH^\ast(G/P)/(q-q_0)\rightarrow \mathbb{C}$. Similarly, applying the isomorphism of [Theorem 11](#thm11){: data-lid="sqkk7" }, one can consider the following commutative diagram:
 
-{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-4.svg width="24.12em" alt="Illustration of the Peterson isomorphism realizing the spectrum of quantum cohomology as flags. On $\mathcal{Y}^\vee_P$, a point $y$ (that is, a flag in $G^\vee/B^\vee$) gives an evaluation $\operatorname{ev}_y$, which lifts via the Peterson isomorphism $\Phi\colon a\mapsto f_a$ to the character $\rchi_y=\operatorname{ev}_y\circ\Phi$ (right square, $\rchi_y(a)=f_a(y)$), and restricting to $\mathbb{C}[q]$ gives for $y$ the evaluation at its quantum parameter value $q_0$ (left square). That is, a fiber point over $q_0$ $=$ a character over $q_0$ $=$ flag." %}
+{% diagram Math/Lie_Theory/Richardson_Peterson_Variety-5.svg width="24.12em" alt="Illustration of the Peterson isomorphism realizing the spectrum of quantum cohomology as flags. On $\mathcal{Y}^\vee_P$, a point $y$ (that is, a flag in $G^\vee/B^\vee$) gives an evaluation $\operatorname{ev}_y$, which lifts via the Peterson isomorphism $\Phi\colon a\mapsto f_a$ to the character $\rchi_y=\operatorname{ev}_y\circ\Phi$ (right square, $\rchi_y(a)=f_a(y)$), and restricting to $\mathbb{C}[q]$ gives for $y$ the evaluation at its quantum parameter value $q_0$ (left square). That is, a fiber point over $q_0$ $=$ a character over $q_0$ $=$ flag." %}
 
 where the last vertical map $\ev_y$ defines a point on $\mathcal{Y}^\vee_P$. Now let us decode what this point contains, following the dictionary. First, $QH^\ast(G/P)/(q-q_0)$ is a finite-dimensional algebra over $\mathbb{C}$, on which each cohomology class $a$ gives the operator $a\qtimes-$ of multiplication by the quantum product. For the point $y$ obtained above, the corresponding character $\rchi_y\colon QH^\ast(G/P)/(q-q_0)\rightarrow\mathbb{C}$ assigns to each $a$ a scalar $\rchi_y(a)$, and since it is a ring homomorphism, it respects $\rchi_y(a\qtimes b)=\rchi_y(a)\rchi_y(b)$ and $\rchi_y(1)=1$. This means that $\rchi_y(a)$ is an eigenvalue of the operator $a\qtimes-$, and these eigenvalues are assigned simultaneously without contradiction with the quantum product. In other words, a point of the fiber is a way, at generic $q_0$, to consistently assign a simultaneous set of eigenvalues to all quantum multiplication operators.
 

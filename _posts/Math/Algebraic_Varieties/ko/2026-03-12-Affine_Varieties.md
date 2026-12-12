@@ -157,7 +157,11 @@ $$(x_1,\ldots, x_n,y)\mapsto (x_1,\ldots, x_n)$$
 
 $$D(\x)\cong Z(\x\y-1)\subseteq \mathbb{A}^2$$
 
-에 의해 얻어지는 결과이다. 이러한 문제는 regular function을 이해할 때 우리를 다소 헷갈리게 할 수 있으므로, 해당 부분에서 이 문제를 다시 짚어보기로 한다.
+에 의해 얻어지는 결과이다.
+
+{% diagram Math/Algebraic_Varieties/Affine_Varieties-1.svg width="22.71em" alt="Z(xy-1)에서 D(x)로의 projection" %}
+
+이러한 문제는 regular function을 이해할 때 우리를 다소 헷갈리게 할 수 있으므로, 해당 부분에서 이 문제를 다시 짚어보기로 한다.
 
 ## 영점정리
 

@@ -1,0 +1,124 @@
+# 명제 9 뒤. ray 가 v_0 = -e_1-e_2, v_1 = e_1, v_2 = e_2, v_3 = e_1+e_2 인 fan 에서 D = 3D_0 - aD_3.
+# 왼쪽은 M_R 의 Δ_D = {x, y >= 0, a <= x+y <= 3} 과 각 maximal cone σ_i 의 m_{σ_i}, 오른쪽은 fan (중심 (8.4, 1.5), generator 는 1.3배).
+# D 가 ample 인 것은 m_{σ_i} 넷이 Δ_D 의 서로 다른 꼭짓점일 때 (0 < a < 3) 이다. 색은 σ_i 와 m_{σ_i} 를 짝짓는다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.2, 11.2]
+  y: [-2.6, 4.7]
+  aspect: 1
+  axes: none
+params:
+  a: { slider: [-1, 4], step: 1, value: 1 }
+let:
+  b: 'max(a, 0)'
+draw:
+  - segment: [[0, -1.4], [0, 4.4]]
+    style: muted
+  - segment: [[-1.4, 0], [4.4, 0]]
+    style: muted
+  - segment: [[-1.4, 4.4], [4.4, -1.4]]
+    style: muted
+  - segment: [['max(-1.4, a - 4.4)', 'a - max(-1.4, a - 4.4)'], ['a - max(-1.4, a - 4.4)', 'max(-1.4, a - 4.4)']]
+    style: muted
+  - polygon: [[b, 0], [3, 0], [0, 3], [0, b]]
+    style: ink
+    opacity: 0.1
+    if: a <= 3
+  - point: [i, j]
+    for: [[i, -1, 4], [j, -1, 4]]
+    style: muted
+    size: 1.6
+  - point: [i, j]
+    for: [[i, 0, 3], [j, 0, 3]]
+    style: ink
+    size: 2.6
+    if: (i + j >= a) * (i + j <= 3)
+  - point: [3, 0]
+    style: accent2
+    size: 4.5
+  - text: 'm_{\sigma_2}'
+    at: [3, 0]
+    pos: above right
+    style: accent2
+  - point: [0, 3]
+    style: accent
+    size: 4.5
+  - text: 'm_{\sigma_3}'
+    at: [0, 3]
+    pos: above right
+    style: accent
+  - point: [a, 0]
+    style: accent
+    size: 4.5
+  - text: 'm_{\sigma_1}'
+    at: [a, 0]
+    pos: below
+    style: accent
+  - point: [0, a]
+    style: accent2
+    size: 4.5
+  - text: 'm_{\sigma_4}'
+    at: [0, a]
+    pos: left
+    style: accent2
+  - text: '\Delta_D'
+    at: [1.5, -2.1]
+  - segment: [[8.4, 1.5], [11.0, 1.5]]
+    style: muted
+  - segment: [[8.4, 1.5], [8.4, 4.1]]
+    style: muted
+  - segment: [[8.4, 1.5], [11.0, 4.1]]
+    style: muted
+  - segment: [[8.4, 1.5], [5.8, -1.1]]
+    style: muted
+  - segment: [[8.4, 1.5], [9.500, 1.500]]
+    style: ink
+    width: 1.6
+  - polygon: [[9.700, 1.500], [9.400, 1.610], [9.484, 1.500], [9.400, 1.390]]
+    style: ink
+    opacity: 1
+  - text: 'v_1'
+    at: [9.70, 1.50]
+    pos: below
+  - segment: [[8.4, 1.5], [8.400, 2.600]]
+    style: ink
+    width: 1.6
+  - polygon: [[8.400, 2.800], [8.290, 2.500], [8.400, 2.584], [8.510, 2.500]]
+    style: ink
+    opacity: 1
+  - text: 'v_2'
+    at: [8.40, 2.80]
+    pos: left
+  - segment: [[8.4, 1.5], [9.559, 2.659]]
+    style: ink
+    width: 1.6
+  - polygon: [[9.700, 2.800], [9.410, 2.666], [9.547, 2.647], [9.566, 2.510]]
+    style: ink
+    opacity: 1
+  - text: 'v_3'
+    at: [9.70, 2.80]
+    pos: right
+  - segment: [[8.4, 1.5], [7.241, 0.341]]
+    style: ink
+    width: 1.6
+  - polygon: [[7.100, 0.200], [7.390, 0.334], [7.253, 0.353], [7.234, 0.490]]
+    style: ink
+    opacity: 1
+  - text: 'v_0'
+    at: [7.10, 0.20]
+    pos: left
+  - text: '\sigma_1'
+    at: [9.25, 3.60]
+    style: accent
+  - text: '\sigma_2'
+    at: [7.00, 2.50]
+    style: accent2
+  - text: '\sigma_3'
+    at: [9.50, 0.20]
+    style: accent
+  - text: '\sigma_4'
+    at: [10.55, 2.20]
+    style: accent2
+  - text: '\Sigma'
+    at: [8.4, -2.1]

@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 원뿔과 평면 y=0이 만나는 두 직선 (Divisors-1.svg)
+% X = Z(x^2+y^2-z^2) 를 비스듬히 위에서 본 것. 꼭짓점을 지나는 평면 y = 0 이 원뿔을 두 직선 L, L' 으로 자른다.
+\begin{tikzpicture}[line join=round]
+  \fill[black!50, opacity=0.16] (0,0) -- (1.863,1.630) arc[start angle=-21.34, end angle=201.34, x radius=2.0, y radius=0.684] -- cycle;
+  \fill[black!50, opacity=0.16] (0,0) -- (-1.863,-1.630) arc[start angle=158.66, end angle=381.34, x radius=2.0, y radius=0.684] -- cycle;
+  \fill[black!50, opacity=0.1] (0,1.879) ellipse[x radius=2.0, y radius=0.684];
+  \draw[black!50] (0,0) -- (1.863,1.630) (0,0) -- (-1.863,1.630) (0,0) -- (1.863,-1.630) (0,0) -- (-1.863,-1.630);
+  \draw[black!50] (0,1.879) ellipse[x radius=2.0, y radius=0.684];
+  \draw[black!50] (-2.0,-1.879) arc[start angle=180, end angle=360, x radius=2.0, y radius=0.684];
+  \draw[black!50, dashed] (2.0,-1.879) arc[start angle=0, end angle=180, x radius=2.0, y radius=0.684];
+  \fill[accent2, opacity=0.13] (1.800,1.786) -- (-1.800,2.819) -- (-1.800,-1.786) -- (1.800,-2.819) -- cycle;
+  \draw[accent2, line width=0.6pt] (1.800,1.786) -- (-1.800,2.819) -- (-1.800,-1.786) -- (1.800,-2.819) -- cycle;
+  \draw[accent1, line width=1.2pt] (1.762,1.656) -- (-1.762,-1.656);
+  \draw[accent1, line width=1.2pt] (1.762,-2.667) -- (-1.762,2.667);
+  \fill (0,0) circle (1.6pt);
+  \node[accent1, right, inner sep=3pt] at (1.800,1.645) {$L$};
+  \node[accent1, right, inner sep=3pt] at (1.800,-2.678) {$L'$};
+  \node[accent2, left, inner sep=3pt] at (-1.800,0.517) {$Z(\y)$};
+  \node[below, inner sep=3pt] at (0,-2.563) {$X$};
+\end{tikzpicture}
+
+\end{document}

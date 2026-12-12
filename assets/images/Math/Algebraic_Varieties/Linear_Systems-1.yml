@@ -1,0 +1,39 @@
+# 예시 3 끝. U_2 에서 본 pencil: lambda((x-2)^2 + y^2 - 9) + mu((x+2)^2 + y^2 - 9) = 0, 곧
+# (lambda + mu)(x^2 + y^2 - 5) - 4(lambda - mu) x = 0. [lambda : mu] = [cos s : sin s] 로 두고 s 를 0 에서 π 까지 돌리면 P^1 을 한 바퀴 돈다.
+# s = 0 이 C_1, s = π/2 가 C_2, s = 3π/4 에서 직선 x = 0 (과 무한대 직선).
+v: 1
+import: [plot, geom]
+view:
+  x: [-7.5, 7.5]
+  y: [-5.2, 5.2]
+  aspect: 1
+  axes: xy
+params:
+  s: { slider: [0, 'pi'], step: 'pi / 100', value: 'pi / 4', unit: 'π', play: 0.35 }
+let:
+  l: cos(s)
+  m: sin(s)
+draw:
+  - circle: [2, 0]
+    r: 3
+    style: muted
+  - circle: [-2, 0]
+    r: 3
+    style: muted
+  - implicit: (l + m) * (x^2 + y^2 - 5) - 4 * (l - m) * x
+    style: accent
+  - point: [0, sqrt(5)]
+    style: accent2
+    size: 6
+  - point: [0, -sqrt(5)]
+    style: accent2
+    size: 6
+  - text: 'C_1'
+    at: [4.3, 2.2]
+    pos: above right
+    style: muted
+  - text: 'C_2'
+    at: [-4.3, 2.2]
+    pos: above left
+    style: muted
+readout: '[\lambda : \mu] = [\cos s : \sin s]'

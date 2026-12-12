@@ -142,6 +142,8 @@ $$A[\x^{-1}]=\tilde{A}[\x^{-1}]$$
 
 so that the two schemes are completely identical outside the origin. 
 
+{% diagram Math/Scheme_Theory/Dimension_Schemes-3.svg width="29.79em" alt="The normalization of the cusp" %}
+
 To examine what happens at the origin more algebraically, let us look at the local rings. First, the preimage of the origin of $\Spec A$, namely $\mathfrak{m}$, is by definition a prime ideal containing $\mathfrak{m}$ in $A[t]$, and the prime ideal containing $\mathfrak{m}A[t]=(t^2)$ is the radical $(t)$ of this ideal. Then, while the local ring of $A[t]$ at the origin $(t)$ is
 
 $$A[t]_{(t)}=\mathbb{K}[t]_{(t)}$$

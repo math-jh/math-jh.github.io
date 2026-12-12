@@ -244,6 +244,10 @@ $$fg=p(\x_1)q(\x_1)+\bigl(dp(0)+cq(0)\bigr)\x_2$$
 이므로, $p=0$이고 $c\neq 0$인 경우 $\ann(f)$는 $q(0)=0$을 만족하는 $g$들의 모임, 즉 $(\x_1,\x_2)$이고, $p\neq 0$이고 $p(0)=0$인 경우에는 $q=0$이 강제되어 $\ann(f)=(\x_2)$이며, $p(0)\neq 0$인 경우에는 $q=0$과 $d=0$이 모두 강제되어 $\ann(f)=0$이다. 즉 nonzero element의 annihilator로 얻어지는 prime ideal은 $(\x_2)$와 $(\x_1,\x_2)$뿐이다. 
 
 [§스킴의 위상구조, ⁋예시 6](/ko/math/scheme_theory/topology_of_schemes#ex6){: data-lid="jzc1u" }의 $Z(\x\y)$와 달리, 이 zero-divisor 관계는 두 irreducible component의 곱에서 나오는 것이 아님을 주목하자. 구체적으로, $\x_2\in \ann(\x_1)$ 쪽은 이미 generic point $(\x_2)$에서 보이는 데이터이지만, $\x_1\in \ann(\x_2)$ 쪽은 $\supp(\x_2)=Z(\ann(\x_2))=\{(\x_1,\x_2)\}$이 보여주듯, $\x_2$가 원점을 제외한 모든 곳에서 사라진다는 사실이므로, 오직 embedded point에서만 associated prime으로 포착된다. 
+
+이는 $X$의 모양에서도 볼 수 있다. $(\x_2^2,\x_1\x_2)=(\x_2)\cap(\x_1,\x_2^2)$이므로 scheme으로서 $X$는 $\x_1$-축에 원점에서 $\x_2$ 방향을 향하는 fat point를 합친 것이며, $\x_2$는 이 중 fat point 위에서만 $0$이 아니다.
+
+{% diagram Math/Scheme_Theory/Algebra_of_Schemes-1.svg width="36.66em" alt="x_1축과 원점의 fat point의 합집합" %}
 :::
 
 ## 유리함수

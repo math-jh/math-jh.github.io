@@ -51,7 +51,11 @@ It should be noted that it is easy to mistakenly think that the one-parameter gr
 
 $$T^2\cong \mathbb{R}^2/\mathbb{Z}^2$$
 
-before taking the quotient, the one-parameter subgroup in the direction $(1,\sqrt{2})$ densely covers the whole $T^2$, and the closure of this image is precisely the whole $T^2$. An element satisfying
+before taking the quotient, the one-parameter subgroup in the direction $(1,\sqrt{2})$ densely covers the whole $T^2$, and the closure of this image is precisely the whole $T^2$.
+
+{% interactive Math/Lie_Theory/Torus_Action-1 width="18em" alt="One-parameter subgroups on T^2" %}
+
+An element satisfying
 
 $$T=\overline{\langle t\rangle}$$
 

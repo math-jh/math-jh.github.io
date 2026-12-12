@@ -218,6 +218,8 @@ holds.
 ::: Proof
 As stated above, we apply [Proposition 6](#prop6){: data-lid="lhuki" } to this setting. The set of remaining marked points $S=\{5,\ldots,n\}$ has $3d-4$ elements, and a partition $A\sqcup B$ is determined by combining a partition of the initial four-point set with a partition of the remaining points $S$ into $S_1\sqcup S_2$. 
 
+{% diagram Math/Gromov_Witten_Theory/Gromov_Witten_Invariants-1.svg width="41.37em" alt="The splittings of the domain on the two sides of the WDVV equation" %}
+
 First, considering the left-hand side of the identity with $A=\{1,2\}\sqcup S_1$, $B=\{3,4\}\sqcup S_2$, and the degree partitioned as $d_1+d_2=d$, each summand is of the form
 
 $$\langle h^2,h^2,(h^2)_{S_1},T_k\rangle_{0,\lvert A\rvert+1,d_1}\langle T_{2-k},h,h,(h^2)_{S_2}\rangle_{0,\lvert B\rvert+1,d_2}$$

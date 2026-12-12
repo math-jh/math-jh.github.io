@@ -1,0 +1,37 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 사영평면의 reflexive polytope과 그 dual (Reflexive_Polytope_and_Fano_Variety-1.svg)
+% 왼쪽 facet 의 primitive inner normal 이 오른쪽의 꼭짓점이다
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[accent1!18] (-1,-1) -- (2,-1) -- (-1,2) -- cycle;
+    \foreach \a in {-2,...,3} \foreach \b in {-2,...,3} { \fill[black!50] (\a,\b) circle (0.9pt); }
+    \draw[accent1, line width=1pt] (-1,-1) -- (2,-1) -- (-1,2) -- cycle;
+    \foreach \a/\b in {-1/-1,-1/0,-1/1,-1/2,0/-1,0/1,1/-1,1/0,2/-1} { \fill[accent1] (\a,\b) circle (2pt); }
+    \fill (0,0) circle (2pt) node[below right=-1pt] {$0$};
+    \draw[->, accent2, line width=1.3pt] (-1,0.5) -- (-0.45,0.5);
+    \draw[->, accent2, line width=1.3pt] (0.5,-1) -- (0.5,-0.45);
+    \draw[->, accent2, line width=1.3pt] (0.5,0.5) -- (0.11,0.11);
+    \node[accent2, left=1pt] at (-1,0.5) {$e_1$};
+    \node[accent2, below=1pt] at (0.5,-1) {$e_2$};
+    \node[accent2, above right=-1pt] at (0.5,0.5) {$-e_1-e_2$};
+    \node at (0.5,-2.8) {$\Delta$};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \fill[accent2!18] (1,0) -- (0,1) -- (-1,-1) -- cycle;
+    \foreach \a in {-2,...,2} \foreach \b in {-2,...,3} { \fill[black!50] (\a,\b) circle (0.9pt); }
+    \draw[accent2, line width=1pt] (1,0) -- (0,1) -- (-1,-1) -- cycle;
+    \fill[accent2] (1,0) circle (2pt) node[right=1pt] {$e_1$} (0,1) circle (2pt) node[above=1pt] {$e_2$} (-1,-1) circle (2pt) node[below=1pt] {$-e_1-e_2$};
+    \fill (0,0) circle (2pt) node[below right=-2pt] {$0$};
+    \node at (0,-2.8) {$\Delta^\circ$};
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}

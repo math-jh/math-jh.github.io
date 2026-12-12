@@ -44,6 +44,8 @@ Consider the ring $\mathbb{K}[\epsilon]$ examined above. Since this ring has a s
 
 What is crucially different is that in the world of schemes, functions defined on this space are more refined. To see this refinement properly, we must understand this space not as a mere single point, but as a point with an extra tangent direction attached. That is, $\Spec \mathbb{K}[\epsilon]$ is a *fat point* obtained by attaching an infinitesimal direction $\epsilon$ to a point; whereas an ordinary point $\Spec \mathbb{K}$ only remembers the value at the point, this space also carries information about the tangent direction at that point.
 
+{% diagram Math/Scheme_Theory/From_Varieties_to_Schemes-1.svg width="34.58em" alt="The intersection of two lines, and that of a parabola and its tangent line" %}
+
 From this perspective, a regular function—that is, an element $a+b\epsilon$ of $\mathbb{K}[\epsilon]$—simultaneously encodes two pieces of information. The coefficient $a$ is the function value (in the usual sense) at the point, and $b$ is the coordinate indicating how the function changes along that tangent direction—in other words, the first-order differential information at that point. Thus, even if two functions have the same value $a$ at the point, they are different functions if $b$ differs. For instance, $a+b\epsilon$ and $a+b'\epsilon$ (with $b\ne b'$) have the same value at the same point, but since their behavior in the tangent direction differs, they are distinguished as regular functions on this space. Two functions are equal only when not only the value $a$ but also the tangent coordinate $b$ coincide—that is, only when they share both the value and the first derivative at the point. Viewing a point with the thickness of a tangent direction attached in this way is the essence of a *fat point*, and the fact that this thickness remains is the key to capturing infinitesimal information, including intersection multiplicities.
 :::
 
@@ -61,6 +63,8 @@ One of the most counterintuitive consequences that emerges is the existence of g
 Consider $\Spec \mathbb{Z}[\x]$. This scheme corresponds to the line $\mathbb{A}_{\mathbb{Z}}^1$ defined over $\mathbb{Z}$. In this example we examine some points of this space.
 
 First, $(0)$ is the generic point of the whole space. $(\x)$ is the generic point of the $x$-axis, capturing the universal property of the line $x=0$ on every fiber. $(p)$ is the generic point of the vertical fiber corresponding to the prime $p$, and $(p,\x)$ is the closed point that is the origin on that fiber. In this way, non-closed points are essential for capturing the universal and relative properties of a geometric object.
+
+{% diagram Math/Scheme_Theory/From_Varieties_to_Schemes-2.svg width="46.95em" alt="The points of Spec Z[x]" %}
 :::
 
 That is, intuitively, a generic point represents the irreducible subvariety that a prime ideal used to define in the classical setting **as a single point**, and the closure of that point recovers the original subvariety.

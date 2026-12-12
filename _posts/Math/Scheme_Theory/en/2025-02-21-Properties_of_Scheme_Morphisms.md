@@ -243,11 +243,11 @@ $$\phi: \mathbb{K}[\x] \rightarrow \mathbb{K}[\x,\y] \rightarrow \mathbb{K}[\x,\
 
 which is
 
-$$\Spec\phi: \ Spec \frac{\mathbb{K}[\x,\y]}{(\x-\y^2)}\rightarrow \Spec \mathbb{K}[\x,\y] \rightarrow \Spec\mathbb{K}[\x]$$
+$$\Spec\phi: \Spec \frac{\mathbb{K}[\x,\y]}{(\x-\y^2)}\rightarrow \Spec \mathbb{K}[\x,\y] \rightarrow \Spec\mathbb{K}[\x]$$
 
 can be viewed geometrically as the projection from the zero set $Z(\x-\y^2)$ of $\x=\y^2$ to the $x$-axis.
 
-{% diagram Math/Scheme_Theory/Properties_of_Scheme_Morphisms-2.svg width="25.83em" alt="finite_morphism" %}
+{% interactive Math/Scheme_Theory/Properties_of_Scheme_Morphisms-2 width="28em" alt="The projection of a parabola onto the x-axis and its fiber" %}
 
 The geometric difference between these two examples is quite clear. In the first example, the fiber over a point of the target is an infinite set, whereas in the second example, the fiber over a point is a finite set. Algebraically, when we take any point $\mathfrak{p}=(\x-a)$ of the target $\mathbb{A}_\mathbb{K}^1$, any $\mathfrak{q}_b=(\x-a, \y-b)\in \mathbb{A}_\mathbb{K}^2$ satisfies $(\Spec\iota)(\mathfrak{q}_b)=\mathfrak{p}$, whereas in the second example, since $\y^2=\x$ must hold, only $b$ such that $b^2=a$ are possible, and thus there are at most two points satisfying $(\Spec\phi)(\mathfrak{q})=\mathfrak{p}$, namely $\mathfrak{q}_+=(\x-a, \y-\sqrt{a})$ and $\mathfrak{q}_-=(\x-a, \y+\sqrt{a})$. These are two distinct points when $\operatorname{char}\mathbb{K}\neq 2$ and $a\neq 0$, because if $a=0$, the two points coincide, and when $\operatorname{char}\mathbb{K}=2$, since $\y^2-a=(\y-\sqrt{a})^2$, the fiber is a single point for every $a$. 
 

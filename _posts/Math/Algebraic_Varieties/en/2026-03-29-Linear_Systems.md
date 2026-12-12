@@ -86,7 +86,7 @@ $$0=F(1,-i,0)=a_{00}-a_{11}-ia_{01}$$
 
 force $a_{12}=0$, $a_{01}=0$, $5a_{11}=-a_{22}$, $a_{00}=a_{11}$, so the actual variables are the two $a_{00}$, $a_{02}$. That is, this collection of conics will form, in $\Gamma(\mathbb{P}^2,\mathcal{O}_{\mathbb{P}^2}(2))$, a 2-dimensional subspace $V$, and projectivizing this yields, as represented by $[\lambda:\mu]$, the space $\mathbb{P}^1$. 
 
-{% diagram Math/Algebraic_Varieties/Linear_Systems-1.svg width="40em" alt="pencil_of_circles" %}
+{% interactive Math/Algebraic_Varieties/Linear_Systems-1 width="30em" alt="pencil_of_circles" %}
 :::
 
 Of course, [Definition 2](#def2){: data-lid="3xcxl" } applies equally to any variety, whether $X$ is projective space or a quasi-projective variety. However, the reason we went to such lengths in computing [Example 3](#ex3){: data-lid="ynxf2" } above is that for any quasi-projective variety $X\subseteq \mathbb{P}^n$, if $D$ comes from some $\mathcal{O}_{\mathbb{P}^n}(d)$, then the language of homogeneous polynomials can be used as is. That is, in this case the restriction map

@@ -1,0 +1,70 @@
+# 명제 10 뒤. 왼쪽에서 고른 (t_p, t_q) 위의 곡선 y(x^2 - 1) = t_p(x + 1) + t_q(x - 1), 곧 y = t_p/(x-1) + t_q/(x+1).
+# p = (1, t_q/2), q = (-1, -t_p/2) 는 각각 t_p = 0, t_q = 0 일 때만 node 로 남는다. 색은 축과 node 의 짝.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.7, 9.7]
+  y: [-3.1, 2.8]
+  aspect: 1
+  axes: none
+params:
+  (a, b): { drag: plane, value: [0.4, 0], range: [[-2, 2], [-2, 2]], step: 0.1, knob: dot, size: 4.8, pick: click }
+let:
+  c: 6.8
+  tp: if(abs(a) < 1e-6, 0, a)
+  tq: if(abs(b) < 1e-6, 0, b)
+  g(s): if(tp == 0, 0, tp/(s - 1)) + if(tq == 0, 0, tq/(s + 1))
+draw:
+  - segment: [[0, -2.2], [0, 2.2]]
+    style: accent
+  - segment: [[-2.2, 0], [2.2, 0]]
+    style: accent2
+  - text: '\t_p=0'
+    at: [0, 2.2]
+    pos: above
+    style: accent
+  - text: '\t_q=0'
+    at: [2.2, 0]
+    pos: right
+    style: accent2
+  - segment: [[c + 1, -2.2], [c + 1, 2.2]]
+    style: ink
+    if: tp == 0
+  - segment: [[c - 1, -2.2], [c - 1, 2.2]]
+    style: ink
+    if: tq == 0
+  - curve: [c - 1 - 1.7*s^3, 'g(-1 - 1.7*s^3)']
+    over: [s, 0.001, 1]
+    clip: [[4, 9.6], [-2.2, 2.2]]
+    style: ink
+  - curve: ['c - cos(pi*s)', 'g(-cos(pi*s))']
+    over: [s, 0.001, 0.999]
+    clip: [[4, 9.6], [-2.2, 2.2]]
+    style: ink
+  - curve: [c + 1 + 1.7*s^3, 'g(1 + 1.7*s^3)']
+    over: [s, 0.001, 1]
+    clip: [[4, 9.6], [-2.2, 2.2]]
+    style: ink
+  - point: [c + 1, tq/2]
+    style: accent
+    size: 4.8
+    if: tp == 0
+  - text: 'p'
+    at: [c + 1, tq/2]
+    pos: above right
+    style: accent
+    if: tp == 0
+  - point: [c - 1, -tp/2]
+    style: accent2
+    size: 4.8
+    if: tq == 0
+  - text: 'q'
+    at: [c - 1, -tp/2]
+    pos: above left
+    style: accent2
+    if: tq == 0
+  - point: [a, b]   # 손잡이와 같은 점 — 손잡이가 없는 대체 그림용
+    style: ink
+    size: 4.8
+  - text: '(\t_p,\t_q)'
+    at: [0, -2.65]

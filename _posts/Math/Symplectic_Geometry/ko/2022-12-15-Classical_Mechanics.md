@@ -102,6 +102,8 @@ $$\dot{z}=-J_0\nabla H(z)$$
 
 으로 적을 수 있다. 직관적으로, gradient $\nabla H$는 $H$의 변화량을 가장 크게 하는 방향, 곧 $H$의 등위면에 수직인 방향을 가리키므로 $J_0$를 통해 이를 다시 90도 돌려 $H$의 등위면과 평행한 방향으로 만든 것이 $\dot{z}$인 것으로 생각할 수 있다. 
 
+{% interactive Math/Symplectic_Geometry/Classical_Mechanics-5 width="24em" alt="phase space의 점에서 H의 gradient와 이를 90도 돌린 속도" %}
+
 따라서 phase space 상에서 물체가 실제로 운동하는 경로, 즉 $z$를 찾는 것은 다음의 *Hamiltonian vector field*
 
 $$X_H=-J_0\nabla H(z)$$

@@ -147,6 +147,8 @@ $$\Delta^\circ = \operatorname{conv}\{ e_1, e_2, \ldots, e_n, -(e_1 + e_2 + \cdo
 $$(-1,-1), (-1,0), (-1,1), (-1,2), (0,-1), (0,0), (0,1), (1,-1), (1,0), (2,-1)$$
 
 으로 총 $10$개이며, 이는 $h^0(\mathbb{P}^2, \mathcal{O}_{\mathbb{P}^2}(3)) = 10$과 일치함을 확인할 수 있다.
+
+{% diagram Math/Toric_Geometry/Reflexive_Polytope_and_Fano_Variety-1.svg width="35.23em" alt="사영평면의 reflexive polytope과 그 dual" %}
 :::
 
 ## 거울 대칭

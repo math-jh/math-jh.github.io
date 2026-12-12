@@ -157,6 +157,8 @@ At this point, we should note that, strictly speaking, our definition of an affi
 
 $$D(\x)\cong Z(\x\y-1)\subseteq \mathbb{A}^2$$
 
+{% diagram Math/Algebraic_Varieties/Affine_Varieties-1.svg width="22.71em" alt="The projection from Z(xy-1) to D(x)" %}
+
 This issue may cause some confusion when understanding regular functions, so we will revisit this problem in the relevant section.
 
 ## Nullstellensatz

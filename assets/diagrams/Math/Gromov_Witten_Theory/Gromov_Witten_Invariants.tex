@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG WDVV equation의 양변에 나타나는 domain의 분할 (Gromov_Witten_Invariants-1.svg)
+\begin{tikzpicture}[line cap=round, line join=round]
+  % 점마다 위에 번호, 아래에 insertion class. h 가 놓인 점은 accent2
+  \newcommand{\mk}[5]{\fill[#1] (#2) circle[radius=1.9pt] node[above #3=0pt, black] {$#4$} node[#1, below=3pt] {$#5$};}
+  \newcommand{\comps}{
+    \draw[line width=.9pt] (-3,-1.2)--(.4,.16);
+    \draw[line width=.9pt] (3,-1.2)--(-.4,.16);
+    \foreach \a in {-2.75,-2.55,-2.35}{ \fill[black!50] (\a,.4*\a) circle[radius=1.3pt]; \fill[black!50] (-\a,.4*\a) circle[radius=1.3pt]; }
+    \node[black!50, above left=0pt] at (-2.5,-1) {$S_1$};
+    \node[black!50, above right=0pt] at (2.5,-1) {$S_2$};
+    \node[right] at (-3.1,-1.75) {$A,\ d_1$};
+    \node[left] at (3.1,-1.75) {$B,\ d_2$};}
+  \begin{scope}
+    \comps
+    \mk{black}{-1.6,-.64}{left}{1}{h^2}
+    \mk{black}{-.8,-.32}{left}{2}{h^2}
+    \mk{accent2}{.8,-.32}{right}{3}{h}
+    \mk{accent2}{1.6,-.64}{right}{4}{h}
+  \end{scope}
+  \begin{scope}[shift={(7.2,0)}]
+    \comps
+    \mk{black}{-1.6,-.64}{left}{1}{h^2}
+    \mk{accent2}{-.8,-.32}{left}{3}{h}
+    \mk{black}{.8,-.32}{right}{2}{h^2}
+    \mk{accent2}{1.6,-.64}{right}{4}{h}
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}

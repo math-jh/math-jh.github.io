@@ -331,7 +331,7 @@ $$F=\x\y+\epsilon\x=\x(\y+\epsilon)$$
 
 so this transforms the original equation $f=\x\y$ by the coordinate change $\y\mapsto\y+\epsilon$. Since this coordinate change restricts to the identity at $\epsilon=0$ and induces $C[\epsilon]\cong C'$, $g=\x$ defines a trivial deformation.
 
-{% diagram Math/Scheme_Theory/Deformation_Theory-4.svg width="12.56em" alt="trivial deformation of node" %}
+{% interactive Math/Scheme_Theory/Deformation_Theory-4 width="16em" alt="A trivial deformation of the node" %}
 
 More generally, according to [Theorem 5](#thm5){: data-lid="l61ff" }, a trivial deformation is one that comes from an infinitesimal coordinate transformation of the ambient space $B[\epsilon]$, that is, when $\varphi\in\im\bar{d}^\ast$. As we saw right before [Theorem 5](#thm5){: data-lid="33mif" }, such a coordinate transformation is determined by a derivation $\theta\in\Der_A(B,C)$, and specifically we defined the deformation on each equation via the value $\theta(f_j)$. In our example, $B=A[\x,\y]$ is a polynomial ring, so any derivation $\theta\in\Der_A(B,C)$ is uniquely determined by the values on the two variables
 
@@ -349,7 +349,7 @@ $$F=\x\y-\epsilon,\qquad C'=A[\epsilon][\x,\y]/(\x\y-\epsilon),\qquad X'=\Spec C
 
 This corresponds to $-1\in T^1(C/A,C)\cong A$, so it is nontrivial whenever $A\neq0$.
 
-{% diagram Math/Scheme_Theory/Deformation_Theory-5.svg width="12.56em" alt="smoothing of node" %}
+{% interactive Math/Scheme_Theory/Deformation_Theory-5 width="16em" alt="A smoothing of the node" %}
 
 The reason why the latter case is a nontrivial deformation can also be obtained from an intuitive calculation as follows. The origin of the nodal curve $X_0=\Spec C$ is given by the ring homomorphism sending both $\x$ and $\y$ to $0$. In a trivial deformation, this ring homomorphism extends to $C[\epsilon]\rightarrow A[\epsilon]$, but in the case of the above
 

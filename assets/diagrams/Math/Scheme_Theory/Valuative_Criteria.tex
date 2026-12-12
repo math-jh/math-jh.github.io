@@ -32,4 +32,44 @@
 	\arrow[from=2-1, to=2-2]
 \end{tikzcd}
 
+%%FIG line with double origin으로 가는 두 lifting (Valuative_Criteria-3.svg)
+\begin{tikzpicture}
+  \draw[accent2, line width=1.3pt] (-0.75,0) -- (0.75,0);
+  \fill[accent2] (0,0) circle (2.2pt);
+  \node[accent2, below left=2pt and -2pt] at (0,0) {$\mathfrak{m}_A$};
+  \node at (0,-1.35) {$\Spec A$};
+  \begin{scope}[xshift=6cm]
+    \draw[black!50] (-2.1,0) -- (-0.12,0) (0.12,0) -- (2.1,0);
+    \draw[accent2, line width=1.3pt] (-0.75,0) -- (-0.12,0) (0.12,0) -- (0.75,0);
+    \fill[accent1] (0,0.28) circle (2.2pt) (0,-0.28) circle (2.2pt);
+    \node[accent1, above=2pt] at (0.1,0.28) {$0_1$};
+    \node[accent1, below=2pt] at (0.1,-0.28) {$0_2$};
+    \node at (0,-1.35) {$X$};
+  \end{scope}
+  \draw[->, accent1] (0.1,0.2) to[out=40, in=165] node[above, pos=0.5] {$\gamma_1$} (5.85,0.33);
+  \draw[->, accent1] (0.1,-0.2) to[out=-40, in=195] node[below, pos=0.5] {$\gamma_2$} (5.85,-0.33);
+\end{tikzpicture}
+
+%%FIG A^1에는 없고 P^1에는 있는 극한 (Valuative_Criteria-4.svg)
+\begin{tikzpicture}
+  \begin{scope}
+    \draw[black!50] (98:1.25) arc (98:442:1.25);
+    \draw[accent2, line width=1.6pt] (60:1.25) arc (60:86:1.25) (94:1.25) arc (94:120:1.25);
+    \draw[accent2, line width=0.8pt] (90:1.25) circle (2.4pt);
+    \node[accent2, above right=-1pt and 0pt] at (62:1.25) {$\alpha$};
+    \fill (270:1.25) circle (1.8pt);
+    \node[above=2pt] at (270:1.25) {$0$};
+    \node at (0,-1.95) {$\mathbb{A}^1_\mathbb{K}$};
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \draw[black!50] (0,0) circle (1.25);
+    \draw[accent2, line width=1.6pt] (60:1.25) arc (60:120:1.25);
+    \fill[accent1] (90:1.25) circle (2.6pt);
+    \node[accent1, above=3pt] at (90:1.25) {$\gamma(\mathfrak{m}_A)=\infty$};
+    \fill (270:1.25) circle (1.8pt);
+    \node[above=2pt] at (270:1.25) {$0$};
+    \node at (0,-1.95) {$\mathbb{P}^1_\mathbb{K}$};
+  \end{scope}
+\end{tikzpicture}
+
 \end{document}

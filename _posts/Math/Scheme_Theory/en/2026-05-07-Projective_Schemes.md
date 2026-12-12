@@ -41,9 +41,9 @@ then among the points of $\mathbb{P}^n$, those excluding the lines perpendicular
 
 $$\mathbb{P}^n=\mathbb{R}^n\coprod \mathbb{P}^{n-1}$$
 
-This process is illustrated in the following figure for the case $n=2$.
+This process is illustrated in the following figure for the case $n=1$.
 
-{% diagram Math/Scheme_Theory/Projective_Schemes-1.svg width="31.29em" alt="central_projection" %}
+{% interactive Math/Scheme_Theory/Projective_Schemes-1 width="26em" alt="A line through the origin and its intersection with P_0" %}
 
 Writing this in formulas, for a point of $\mathbb{P}^n$, $[x_0:\cdots:x_n]$, if $x_i\neq 0$, then we can (uniquely) find a point in the equivalence class of $[x_0:\cdots:x_n]$ whose $i$-th coordinate is $1$, and viewing this point as a point of $P_i$, we can identify the following subset
 

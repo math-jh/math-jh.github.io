@@ -80,6 +80,8 @@ Then the point where this line meets the above $\mathbb{P}^1$ is precisely $[x_0
 $$[x_0:x_1:x_2]\mapsto [x_0:x_1]$$
 
 is obtained in this manner.
+
+{% diagram Math/Algebraic_Varieties/Rational_Maps-1.svg width="28.47em" alt="Projection from a point" %}
 :::
 
 ## Birational Equivalence
@@ -141,7 +143,7 @@ This set is a closed subvariety of $\mathbb{A}^2 \times \mathbb{P}^1$. The condi
 - For a point in $\mathbb{A}^2$ other than the origin, $(x,y)$, the condition $xv=yu$ uniquely determines the point in $\mathbb{P}^1$, $[u:v]$, and through this the point of $\Bl_{(0,0)}\mathbb{A}^2$ is uniquely determined. 
 - At the origin of $\mathbb{A}^2$, $(0,0)$, every point of $\mathbb{P}^1$ is possible. 
 
-{% diagram Math/Algebraic_Varieties/Rational_Maps-1.svg width="36.82em" alt="Blowup" %}
+{% interactive Math/Algebraic_Varieties/Rational_Maps-2 width="39em" alt="Blowup" %}
 <cap markdown="1">[Hart] p.29. Fig. 3.</cap>
 
 Concretely, define the projection $\pi_1: \Bl_{(0,0)} \mathbb{A}^2 \rightarrow \mathbb{A}^2$ by $\pi_1((x, y), [u : v]) = (x, y)$. Then the preimage of every point other than the origin is a single point, while the preimage of the origin is $\mathbb{P}^1$. This is called the *exceptional divisor*.

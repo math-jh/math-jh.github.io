@@ -329,7 +329,7 @@ $$F=\x\y+\epsilon\x=\x(\y+\epsilon)$$
 
 이므로, 이는 좌표변환 $\y\mapsto\y+\epsilon$으로 원래의 방정식 $f=\x\y$를 옮긴 것이다. 이 좌표변환은 $\epsilon=0$에서 identity로 제한되며 $C[\epsilon]\cong C'$을 유도하므로, $g=\x$는 trivial deformation을 정의한다.
 
-{% diagram Math/Scheme_Theory/Deformation_Theory-4.svg width="12.56em" alt="trivial deformation of node" %}
+{% interactive Math/Scheme_Theory/Deformation_Theory-4 width="16em" alt="node의 trivial deformation" %}
 
 더 일반적으로, [정리 5](#thm5){: data-lid="l61ff" }에 따르면 trivial deformation은 ambient space $B[\epsilon]$의 무한소 좌표변환에서 오는 경우, 곧 $\varphi\in\im\bar{d}^\ast$인 경우이다. [정리 5](#thm5){: data-lid="33mif" } 직전에 살펴보았듯, 이러한 좌표변환은 derivation $\theta\in\Der_A(B,C)$이 결정하며, 구체적으로 각 방정식에 그 값 $\theta(f_j)$를 통해 deformation을 정의했다. 우리 예시에서 $B=A[\x,\y]$는 polynomial ring이므로, 임의의 derivation $\theta\in\Der_A(B,C)$는 두 변수의 값
 
@@ -347,7 +347,7 @@ $$F=\x\y-\epsilon,\qquad C'=A[\epsilon][\x,\y]/(\x\y-\epsilon),\qquad X'=\Spec C
 
 을 얻는다. 이는 $-1\in T^1(C/A,C)\cong A$에 대응하므로 $A\neq0$일 때 nontrivial하다.
 
-{% diagram Math/Scheme_Theory/Deformation_Theory-5.svg width="12.56em" alt="smoothing of node" %}
+{% interactive Math/Scheme_Theory/Deformation_Theory-5 width="16em" alt="node의 smoothing" %}
 
 후자의 경우가 nontrivial deformation이 되는 이유는 다음과 같이 직관적인 계산으로도 얻어질 수 있다. Nodal curve $X_0=\Spec C$의 원점은 $\x,\y$를 모두 $0$으로 보내는 ring homomorphism으로 주어진다. Trivial deformation에서는 이 ring homomorphism이 $C[\epsilon]\rightarrow A[\epsilon]$으로 확장되지만, 위의
 

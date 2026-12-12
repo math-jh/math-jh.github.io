@@ -79,7 +79,7 @@ For a Deligne–Mumford stack $\mathcal{X}$ over $\mathbb{K}$ that is of finite 
 That is, the valuative criterion for stacks is designed to preserve both the limits in moduli and the automorphism data simultaneously, by properly replacing the $1$-categorical formulation with $2$-isomorphisms.
 
 ::: Example 3 (Classifying stack of a finite group)
-For $\ch \mathbb{K}$ not divided by the natural number $n\geq 2$, consider the finite étale group scheme $G=\mu_n$. Then we have already seen that the classifying stack $\bB G=[\Spec\mathbb{K}/G]$ is a Deligne–Mumford stack classifying $G$-torsors. ([§Algebraic Stacks, ⁋Definition 7](/en/math/stacks/algebraic_stacks#def7){: data-lid="autqs" }) We can verify that $\bB G$ is proper via the valuative criterion in [Theorem 2](#thm2){: data-lid="v8dlh" }.
+For a natural number $n\geq 2$ not divisible by $\ch \mathbb{K}$, consider the finite étale group scheme $G=\mu_n$. Then we have already seen that the classifying stack $\bB G=[\Spec\mathbb{K}/G]$ is a Deligne–Mumford stack classifying $G$-torsors. ([§Algebraic Stacks, ⁋Definition 7](/en/math/stacks/algebraic_stacks#def7){: data-lid="autqs" }) We can verify that $\bB G$ is proper via the valuative criterion in [Theorem 2](#thm2){: data-lid="v8dlh" }.
 
 First, in the case of uniqueness, between two $G$-torsors $P_A, Q_A$, the scheme $\rIsom_A(P_A, Q_A)$ is a finite étale scheme over $\Spec A$, so an isomorphism $\varphi_K:P_A\vert_K\xrightarrow{\sim} Q_A\vert_K$ on the generic fiber extends uniquely over all of $A$ to $\varphi_A:P_A\xrightarrow{\sim} Q_A$.
 

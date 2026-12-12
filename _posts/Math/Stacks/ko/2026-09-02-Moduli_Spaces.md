@@ -142,6 +142,8 @@ $$j(E_{a,b})=1728\frac{4a^3}{4a^3+27b^2}$$
 
 를 $j$-invariant라 한다. Algebraically closed field 위에서는 두 elliptic curve가 isomorphic일 필요충분조건이 $j$-invariant가 같은 것이다.
 
+{% interactive Math/Stacks/Moduli_Spaces-1 width="36em" alt="계수평면의 orbit과 그 위의 타원곡선" %}
+
 Pointed automorphism은 이 coordinate change로부터 직접 계산할 수 있다. $E_{a,b}$의 automorphism에 대응하는 $\lambda$는 $\lambda^4a=a$와 $\lambda^6b=b$을 만족한다. 따라서 $a,b\neq0$이면 $\lambda^2=1$이고, $a=0$이면 $\lambda^6=1$, $b=0$이면 $\lambda^4=1$이다. Algebraically closed field of characteristic $0$ 위에서는 각각 $j(E)\neq0,1728$, $j(E)=0$, $j(E)=1728$인 경우이므로
 
 $$\Aut(E,0)\cong\begin{cases}\mu_6 & j(E)=0,\\ \mu_4 & j(E)=1728,\\ \mu_2 & j(E)\neq 0,1728\end{cases}$$

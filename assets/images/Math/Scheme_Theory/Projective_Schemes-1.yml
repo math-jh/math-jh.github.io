@@ -1,0 +1,48 @@
+# n = 1, i = 0. 원점을 지나는 직선 (방향각 s) 이 P_0 = {x_0 = 1} 과 만나는 점 (1, tan s). s = π/2 에서 직선이 P_0 과 평행해져
+# 만나는 점이 없고, 이 직선 하나가 P^0 이다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-3.4, 3.4]
+  y: [-2.5, 3]
+  aspect: 1
+  axes: none
+params:
+  s: { slider: [0, 'pi'], step: 'pi / 100', value: '0.2 * pi', unit: 'π' }
+let:
+  far: abs(cos(s)) < 0.001
+draw:
+  - segment: [['-5 * cos(pi * j / 18)', '-5 * sin(pi * j / 18)'], ['5 * cos(pi * j / 18)', '5 * sin(pi * j / 18)']]
+    for: [j, 0, 17]
+    clip: [[-3.4, 3.4], [-2.5, 2.5]]
+    if: j != 9
+    style: muted
+    width: 0.5
+  - segment: [[0, -2.5], [0, 2.5]]
+    style: accent
+    stroke: dashed
+    if: 1 - far
+  - segment: [[1, -2.5], [1, 2.5]]
+    style: accent2
+    width: 2
+  - segment: [['-5 * cos(s)', '-5 * sin(s)'], ['5 * cos(s)', '5 * sin(s)']]
+    clip: [[-3.4, 3.4], [-2.5, 2.5]]
+    style: ink
+    width: 1.6
+    if: 1 - far
+  - segment: [[0, -2.5], [0, 2.5]]
+    style: accent
+    width: 2.4
+    if: far
+  - point: [1, tan(s)]
+    style: accent2
+    if: 'abs(tan(s)) < 2.5'
+  - point: [0, 0]
+    style: hole
+  - text: 'P_0\cong\mathbb{R}^1'
+    at: [0.85, 2.77]
+    pos: right
+    style: accent2
+  - text: '\mathbb{P}^0'
+    at: [0, 2.77]
+    style: accent

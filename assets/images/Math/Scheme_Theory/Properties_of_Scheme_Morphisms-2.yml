@@ -1,0 +1,48 @@
+# 예시 16. y^2 = x 에서 x 축으로의 projection 과 점 p = (x - a) 위의 fiber. a = 0 에서 두 점이 겹친다.
+# a < 0 은 실평면에 점이 없어 (algebraically closed field 위에서는 있다) 범위에서 뺐다.
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.9, 8.5]
+  y: [-4.75, 2.75]
+  aspect: 1
+  axes: none
+params:
+  a: { slider: [0, 4.6], step: 0.1, value: 4 }
+draw:
+  - curve: [u^2, u]
+    over: [u, -2.25, 2.25]
+    style: ink
+  - segment: [[-0.5, -4], [5.2, -4]]
+    style: ink
+  - segment: [['a', 'sqrt(a)'], ['a', -4]]
+    style: muted
+    stroke: dashed
+  - segment: [[5, -2.65], [5, -3.42]]
+    style: ink
+  - polygon: [[5, -3.55], [4.93, -3.37], [5, -3.41], [5.07, -3.37]]
+    style: ink
+    opacity: 1
+  - point: [a, sqrt(a)]
+    style: accent
+  - point: [a, '-sqrt(a)']
+    style: accent
+  - point: [a, -4]
+    style: ink
+  - text: '\mathfrak{q}_+'
+    at: [a, sqrt(a)]
+    pos: above left
+    style: accent
+  - text: '\mathfrak{q}_-'
+    at: [a, '-sqrt(a)']
+    pos: below left
+    style: accent
+  - text: '\mathfrak{p}'
+    at: [a, -4]
+    pos: below
+  - text: '\Spec\mathbb{K}[\x,\y]/(\x-\y^2)'
+    at: [5.15, 2.25]
+    pos: right
+  - text: '\Spec\mathbb{K}[\x]'
+    at: [5.3, -4]
+    pos: right

@@ -77,7 +77,7 @@ Finite type이고 quasi-separated인 Deligne–Mumford stack $\mathcal{X}$ over 
 즉, stack의 valuative criterion은 $1$-categorical formulation을 $2$-isomorphism으로 올바르게 대체하여 moduli의 극한과 automorphism 정보를 동시에 보존하도록 설계된 것이다.
 
 ::: 예시 3 (Finite group의 classifying stack)
-$\ch \mathbb{K}$를 나누지 않는 자연수 $n\geq 2$에 대하여, finite étale group scheme $G=\mu_n$을 생각하자. 그럼 classifying stack $\bB G=[\Spec\mathbb{K}/G]$는 $G$-torsor들을 분류하는 Deligne-Mumford stack임을 이미 살펴보았다. ([§대수적 스택, ⁋정의 7](/ko/math/stacks/algebraic_stacks#def7){: data-lid="autqs" }) 우리는 [정리 2](#thm2){: data-lid="v8dlh" }의 valuative criterion을 통해 $\bB G$가 proper함을 확인할 수 있다.
+$\ch \mathbb{K}$로 나누어지지 않는 자연수 $n\geq 2$에 대하여, finite étale group scheme $G=\mu_n$을 생각하자. 그럼 classifying stack $\bB G=[\Spec\mathbb{K}/G]$는 $G$-torsor들을 분류하는 Deligne-Mumford stack임을 이미 살펴보았다. ([§대수적 스택, ⁋정의 7](/ko/math/stacks/algebraic_stacks#def7){: data-lid="autqs" }) 우리는 [정리 2](#thm2){: data-lid="v8dlh" }의 valuative criterion을 통해 $\bB G$가 proper함을 확인할 수 있다.
 
 우선 uniqueness의 경우, 두 $G$-torsor $P_A, Q_A$ 사이의 $\rIsom_A(P_A, Q_A)$는 $\Spec A$ 위에서 finite étale scheme이므로 generic fiber의 isomorphism $\varphi_K:P_A\vert_K\xrightarrow{\sim} Q_A\vert_K$는 $A$ 전체 위의 $\varphi_A:P_A\xrightarrow{\sim} Q_A$로 유일하게 연장된다.
 

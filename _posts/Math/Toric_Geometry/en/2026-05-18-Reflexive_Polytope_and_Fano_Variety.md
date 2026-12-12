@@ -149,6 +149,8 @@ In this example, because we enlarged the size of $\Delta$, now $\Delta$ can have
 $$(-1,-1), (-1,0), (-1,1), (-1,2), (0,-1), (0,0), (0,1), (1,-1), (1,0), (2,-1)$$
 
 for a total of $10$ points, and one can verify that this coincides with $h^0(\mathbb{P}^2, \mathcal{O}_{\mathbb{P}^2}(3)) = 10$.
+
+{% diagram Math/Toric_Geometry/Reflexive_Polytope_and_Fano_Variety-1.svg width="35.23em" alt="The reflexive polytope of the projective plane and its dual" %}
 :::
 
 ## Mirror Symmetry

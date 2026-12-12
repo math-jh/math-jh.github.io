@@ -91,6 +91,8 @@ $$\Sigma_P = \{\tau_F \mid F \text{ is a face of } P\}$$
 으로 정의된다.
 :::
 
+{% diagram Math/Toric_Geometry/Toric_Varieties-2.svg width="37.10em" alt="사다리꼴과 그 normal fan" %}
+
 우리의 첫 번째 주장은 이것이 실제로 fan이 되고, 따라서 toric variety를 정의한다는 것이다. 
 
 ::: 명제 7
@@ -185,6 +187,8 @@ $$\pi: X_{\Sigma'} \rightarrow X_\Sigma$$
 2. Simplicial이지만 determinant가 $\pm 1$이 아닌 cone $\sigma$는 적절한 lattice point를 새 ray로 추가하여 더 작은 cone들로 쪼개면 각 부분의 determinant가 줄어들며, 유한 번의 반복으로 모두 smooth cone이 된다.
 
 위 $\mathbb{P}^2/(\mathbb{Z}/3)$의 예에서 maximal cone $\mathbb{R}_{\ge 0}(2,-1) + \mathbb{R}_{\ge 0}(-1,2)$를 보면, 그 interior에 놓인 lattice point $(1,0), (0,1)$을 새 ray로 추가하여 이를 세 개의 cone으로 쪼갤 때 각각의 행렬식이 $\pm 1$이 된다. 나머지 두 maximal cone도 같은 방식으로 각각 두 개의 lattice point를 추가해 쪼갤 수 있으므로, 우리는 ray가 아홉 개인 smooth fan $\Sigma'$를 얻으며 $X_{\Sigma'} \rightarrow \mathbb{P}^2/(\mathbb{Z}/3)$가 이 quotient의 minimal toric resolution이 된다.
+
+{% diagram Math/Toric_Geometry/Toric_Varieties-3.svg width="38.19em" alt="$\mathbb{P}^2/(\mathbb{Z}/3)$의 fan과 그 resolution" %}
 
 ---
 

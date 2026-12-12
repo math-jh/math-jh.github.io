@@ -1,0 +1,41 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG rank 2 root system A_2, B_2, G_2 (Root_Systems-1.svg)
+% 세 판 모두 alpha 는 짧은 root (0도), beta 는 긴 root. 나머지 root 는 alpha, beta 에 대한 reflection 으로 얻어지는 것.
+\begin{tikzpicture}[root/.style={->, black!50}, simple/.style={->, line width=1.1pt}]
+  % A_2 : 모든 root 의 길이가 같다
+  \begin{scope}
+    \foreach \t in {60,180,240,300} \draw[root] (0,0) -- (\t:1.55);
+    \draw[simple, accent2] (0,0) -- (0:1.55) node[right, inner sep=2pt] {$\alpha$};
+    \draw[simple, accent2] (0,0) -- (120:1.55) node[above left, inner sep=1pt] {$\beta$};
+    \draw (0:0.4) arc (0:120:0.4);
+    \node at (0,-2.45) {$\theta=120^\circ$, $\lvert\beta\rvert=\lvert\alpha\rvert$};
+  \end{scope}
+  % B_2 : 짧은 root 1.25, 긴 root 1.25*sqrt2
+  \begin{scope}[xshift=4.4cm]
+    \foreach \t in {90,180,270} \draw[root] (0,0) -- (\t:1.25);
+    \foreach \t in {45,225,315} \draw[root] (0,0) -- (\t:1.7678);
+    \draw[simple, accent2] (0,0) -- (0:1.25) node[right, inner sep=2pt] {$\alpha$};
+    \draw[simple, accent2] (0,0) -- (135:1.7678) node[above left, inner sep=1pt] {$\beta$};
+    \draw (0:0.4) arc (0:135:0.4);
+    \node at (0,-2.45) {$\theta=135^\circ$, $\lvert\beta\rvert=\sqrt{2}\lvert\alpha\rvert$};
+  \end{scope}
+  % G_2 : 짧은 root 1.05, 긴 root 1.05*sqrt3
+  \begin{scope}[xshift=8.9cm]
+    \foreach \t in {60,120,180,240,300} \draw[root] (0,0) -- (\t:1.05);
+    \foreach \t in {30,90,210,270,330} \draw[root] (0,0) -- (\t:1.8187);
+    \draw[simple, accent2] (0,0) -- (0:1.05) node[right, inner sep=2pt] {$\alpha$};
+    \draw[simple, accent2] (0,0) -- (150:1.8187) node[above left, inner sep=1pt] {$\beta$};
+    \draw (0:0.4) arc (0:150:0.4);
+    \node at (0,-2.45) {$\theta=150^\circ$, $\lvert\beta\rvert=\sqrt{3}\lvert\alpha\rvert$};
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}

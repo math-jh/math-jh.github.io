@@ -224,7 +224,9 @@ $$\phi_j(s) = (\x_j/\x_i)\phi_i(s)$$
 However, since $\phi_i(s) \in \mathbb{K}[\x_0/\x_i, \ldots, \widehat{\x_i/\x_i}, \ldots, \x_n/\x_i]$ cannot contain a term $\x_i/\x_j$, for $(\x_j/\x_i)\phi_i(s)$ to lie in $\mathcal{O}(U_j) = \mathbb{K}[\x_0/\x_j, \ldots, \widehat{\x_j/\x_j}, \ldots, \x_n/\x_j]$ we must have $\phi_i(s) = 0$. Therefore, $s = 0$.
 :::
 
-This proposition shows the *twist* of the tautological bundle from the viewpoint of sections. For instance, the fact that $\Gamma(\mathbb{P}^1, \mathcal{O}(-1))=0$ means in particular that there is not even a "constant function" assigning 1 in the fiber for every $x\in \mathbb{P}^1$. From the geometric viewpoint above, this is because after going around $\mathbb{P}^1$ once, it is not the original 1, but has become (for example) $-1$.
+This proposition shows the *twist* of the tautological bundle from the viewpoint of sections. For instance, the fact that $\Gamma(\mathbb{P}^1, \mathcal{O}(-1))=0$ means in particular that there is not even a "constant function" assigning 1 in the fiber for every $x\in \mathbb{P}^1$. From the geometric viewpoint above, this is because after going around $\mathbb{P}^1$ once, it is not the original 1, but has become (for example) $-1$. For $\mathbb{K}=\mathbb{R}$, if we draw the trivial bundle and $\mathcal{O}(-1)$ and go around $\mathbb{P}^1$ once starting from 1 in the front fiber, we get the following picture.
+
+{% diagram Math/Algebraic_Varieties/Line_Bundles-1.svg width="35.81em" alt="The trivial bundle and O(-1) over the real numbers" %}
 
 Meanwhile, the computation in [Example 16](#ex16){: data-lid="hozyz" } can be extended to arbitrary $d$; in particular, for any $d<0$ one can show by the same logic that $\Gamma(\mathbb{P}^1, \mathcal{O}(d))=0$, and for $d=0$, that is, for $\mathcal{O}_{\mathbb{P}^n}(0)=\mathcal{O}_{\mathbb{P}^n}$, the sections are homogeneous polynomials of degree $0$, i.e., constant functions, so the computation in [§Quasi-Projective Varieties, ⁋Example 6](/en/math/algebraic_varieties/quasi_projective_varieties#ex6){: data-lid="nh4ro" } is confirmed again.
 

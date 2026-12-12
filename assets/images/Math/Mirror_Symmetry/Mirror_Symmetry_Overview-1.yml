@@ -1,0 +1,55 @@
+# 예시 5 뒤. 왼쪽 q 평면, 오른쪽 x_1 평면 (중심 (c, 0)) 의 critical point 와 이를 지나는 Re W_q 의 등위선.
+# Re W = k 는 (x - k)(x^2 + y^2) + Re(q) x + Im(q) y = 0.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.6, 9.6]
+  y: [-3.1, 2.4]
+  aspect: 1
+  axes: none
+params:
+  (a, b): { drag: plane, value: [0.8, 0.6], range: [[-2, 2], [-2, 2]], step: 0.1, knob: dot, size: 4.8, pick: click }
+let:
+  c: 6.8
+  m: sqrt(a^2 + b^2)
+  u: sqrt(max((m + a)/2, 0))
+  w: if(b < 0, -1, 1) * sqrt(max((m - a)/2, 0))
+  ok: m > 1e-6
+draw:
+  - segment: [[-2.2, 0], [2.2, 0]]
+    style: muted
+    width: 0.6
+  - segment: [[0, -2.2], [0, 2.2]]
+    style: muted
+    width: 0.6
+  - segment: [[c - 2.4, 0], [c + 2.4, 0]]
+    style: muted
+    width: 0.6
+  - segment: [[c, -2.2], [c, 2.2]]
+    style: muted
+    width: 0.6
+  - implicit: (x - c - 2*u)*((x - c)^2 + y^2) + a*(x - c) + b*y
+    clip: [[4.4, 9.2], [-2.2, 2.2]]
+    grid: 360
+    style: accent
+    if: ok
+  - implicit: (x - c + 2*u)*((x - c)^2 + y^2) + a*(x - c) + b*y
+    clip: [[4.4, 9.2], [-2.2, 2.2]]
+    grid: 360
+    style: accent
+    if: ok
+  - point: [c + u, w]
+    style: accent2
+    if: ok
+  - point: [c - u, -w]
+    style: accent2
+    if: ok
+  - point: [c, 0]
+    style: hole
+  - point: [a, b]   # 손잡이와 같은 점 — 손잡이가 없는 대체 그림용
+    style: ink
+    size: 4.8
+  - text: 'q'
+    at: [0, -2.65]
+  - text: '\x_1'
+    at: [c, -2.65]

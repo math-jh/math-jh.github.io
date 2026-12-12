@@ -1,0 +1,99 @@
+# 예시 12. 원판 위 조각 A^2 와 그 위의 blowup ([Hart] p.29 Fig. 3 의 모양). 원점을 지나는 방향 [u : v] = [cos s : sin s] 를 돌리면
+# 직선과 그 위로 올라간 fiber 가 함께 움직이고, fiber 는 E 와 점 [u : v] 에서 만난다.
+# 곡면은 blowup-surface.sty 와 같은 모델: 방향 p (원판의 세로에서 잰 각) 의 fiber 는 E 의 점 U(p) 를 지나는 선분이고, (X, Y)(p, r) 가 그 화면 좌표.
+# 띠의 양 끝은 방향 [1 : 0] 의 양쪽에서 잘라 둔 것이라 s 는 0 과 pi 에 닿지 않는다.
+# h(p) 는 fiber p 가 앞쪽 띠에 가려지는 끝: r < h(p) 가 안 보인다. F 는 띠가 뒤집히며 접히는 윤곽이고,
+# p > 1.274 에서는 앞쪽 띠의 가장자리가 가린다 (그 경계는 직선으로 맞음, 오차 0.05 미만).
+v: 1
+import: [plot, geom]
+view:
+  x: [-4.2, 8.8]
+  y: [-2.6, 1.9]
+  aspect: 1
+  axes: none
+params:
+  s: { slider: ['0.04 * pi', '0.96 * pi'], step: 'pi / 100', value: '0.67 * pi', unit: 'π' }
+let:
+  R: 1.6
+  p0: pi / 2 - s
+  q: 0.7891005
+  U(p): 3.5 / 2.2 * tan(q * p)
+  c(p): cos(p) - 0.45 * sin(p)
+  X(p, r): U(p) + 0.38 * r * sin(p)
+  Y(p, r): r * c(p)
+  F(p): -3.5 / 2.2 * q * c(p) / (0.38 * cos(q * p)^2)
+  h(p): max(-R, min(R, min(F(p), R - 93 * (p - 1.2741))))
+  DX(p, r): 6.75 + 0.55 * r * sin(p)
+  DY(p, r): r * cos(p)
+draw:
+  - segment: [['X(pi * j / 13, h(pi * j / 13))', 'Y(pi * j / 13, h(pi * j / 13))'], ['X(pi * j / 13, R)', 'Y(pi * j / 13, R)']]
+    for: [j, -6, 6]
+    style: muted
+    width: 0.7
+  - segment: [['DX(pi * j / 13, -R)', 'DY(pi * j / 13, -R)'], ['DX(pi * j / 13, R)', 'DY(pi * j / 13, R)']]
+    for: [j, -6, 6]
+    style: muted
+    width: 0.7
+  - curve: ['X(p, R)', 'Y(p, R)']
+    over: [p, '-6 * pi / 13', '6 * pi / 13']
+    style: ink
+  - curve: ['X(p, -R)', 'Y(p, -R)']
+    over: [p, '-6 * pi / 13', 0.8864]
+    style: ink
+  - curve: ['X(p, -R)', 'Y(p, -R)']
+    over: [p, 1.3085, '6 * pi / 13']
+    style: ink
+  - curve: ['X(p, F(p))', 'Y(p, F(p))']
+    over: [p, 0.8864, 1.2748]
+    style: ink
+  - curve: ['DX(p, R)', 'DY(p, R)']
+    over: [p, 0, '2 * pi']
+    style: ink
+  - segment: [[-4, 0], [2.029, 0]]
+    style: accent
+    width: 1.8
+  - segment: [[2.583, 0], [4, 0]]
+    style: accent
+    width: 1.8
+  - segment: [['X(p0, -R)', 'Y(p0, -R)'], ['X(p0, h(p0))', 'Y(p0, h(p0))']]
+    if: h(p0) > -R
+    style: accent2
+    stroke: dotted
+  - segment: [['X(p0, h(p0))', 'Y(p0, h(p0))'], ['X(p0, R)', 'Y(p0, R)']]
+    style: accent2
+    width: 2.4
+  - point: ['U(p0)', 0]
+    style: accent2
+    size: 3
+  - segment: [['DX(p0, -R)', 'DY(p0, -R)'], ['DX(p0, R)', 'DY(p0, R)']]
+    style: accent2
+    width: 2.4
+  - point: [6.75, 0]
+    style: accent
+  - segment: [[3.85, 0.08], [3.85, 0.6]]
+    style: muted
+    width: 0.7
+  - text: '\pi_1^{-1}(0,0)'
+    at: [3.85, 0.6]
+    pos: above
+    style: accent
+  - segment: [[6.85, 0], [7.75, 0]]
+    style: muted
+    width: 0.7
+  - text: '(0,0)'
+    at: [7.75, 0]
+    pos: right
+    style: accent
+  - segment: [[4.7, 0], [5.4, 0]]
+    style: ink
+  - polygon: [[5.55, 0], [5.37, 0.07], [5.41, 0], [5.37, -0.07]]
+    style: ink
+    opacity: 1
+  - text: '\pi_1'
+    at: [5.12, 0.02]
+    pos: above
+  - text: '\mathrm{Bl}_{(0,0)}\mathbb{A}^2'
+    at: [0, -2.2]
+  - text: '\mathbb{A}^2'
+    at: [6.75, -2.2]
+readout: '[u : v] = [\cos s : \sin s]'

@@ -29,6 +29,8 @@ $$q_1=[1:0:0],\qquad q_2=[0:1:0],\qquad q_3=[0:0:1],\qquad q_4=[1:1:1]$$
 
 According to the result above, choosing an additional point besides these four points uniquely determines $C_t$; for example, if we choose the last point to be $q_5=[0:1:2]$, the condition $q_5\in C_t$ forces $2t=0$, that is, $t=0$. However, at $t=0$, this curve is $C_0=V(\x(\y-\z))$, which is the union of the two lines $V(\x)$ and $V(\y-\z)$.
 
+{% interactive Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-1 width="26em" alt="The conic C_t through the four points and q_5" %}
+
 This happens because properness fails when considering only smooth rational curves, and to resolve this, limits must be added in some way. Stable maps are what realize this. A stable map remembers a curve together with a map $\mu:C\rightarrow X$ and allows nodal curves for the domain, thereby preserving both the split components and the maps on each component in the limit.
 
 In this post, we always take the target $X$ to be a smooth projective variety over the complex numbers $\mathbb{C}$.
@@ -100,6 +102,8 @@ The reason properness was needed in the introduction was that the limit of curve
 
 More rigorously, this can be understood by considering a family of curves. To this end, locally near the collision point, we use a parameter $\t$ to parametrize a family of curves $C_\t$, and suppose that the two marked points collide at the central fiber $\t=0$. In this picture, the family of curves is $S\rightarrow \mathbb{A}^1_\t$ whose total space is a surface, and the trajectory of each marked point appears as a section of this projection, so they appear as two sections; hence, the collision of the two marked points at $\t=0$ can be understood as these sections intersecting at $\t=0$. For example, if we let the local coordinate of each fiber be $\z$ and take the two sections to be $\z=0$ and $\z=\t$, these two sections intersect at $(\z,\t)=(0,0)$. The standard way to resolve the collision in such a situation is a blowup: the bubble $\mathbb{P}^1$ attached above is precisely the exceptional curve of this blowup, and in the blowup coordinate $\u=\z/\t$, the strict transforms of the two sections become $\u=0,\u=1$, so that two distinct marked points appear on this component. In our example, since the two sections met to first order, a single blowup was sufficient, but when these sections meet to higher order, one must repeat blowups until they are separated. However, the intermediate components arising in this process do not satisfy stability and are contracted to a point, so the final picture is identical to the one described above.
 
+{% diagram Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-2.svg width="37.80em" alt="The collision of two sections and the exceptional curve of the blowup" %}
+
 Now, on this moduli stack $\overline{\mathcal{M}}_{g,n}(X,\beta)$, there exist several natural morphisms. First, the *evaluation map*, which reads off the image of each marked point, is defined by
 
 $$\ev_i:\overline{\mathcal{M}}_{g,n}(X,\beta)\rightarrow X,\qquad (C,p_\bullet,\mu)\mapsto\mu(p_i)$$
@@ -122,11 +126,15 @@ $$\overline{\mathcal{M}}_{g_1,A\cup\{\bullet\}}(X,\beta_1)\times_X\overline{\mat
 
 Because the evaluations of the newly attached marked point $\bullet$ on the two factors must agree to glue them into a single node, the fiber product is formed over $X$. Here, the source distinguishes the two curves before gluing as first and second, but the glued result does not remember their order. Therefore, when the genus, marking, and class data of the two factors are identical so that they can be interchanged, this morphism may not be isomorphic to its image. Furthermore, on a curve with multiple nodes, one may choose different nodes that yield the same decomposition data, and in this case as well, different gluing data can yield the same stable map. This is the situation where different local branches of the boundary meet.
 
+{% diagram Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-3.svg width="36.69em" alt="The node obtained by gluing marked points of two curves" %}
+
 On the other hand, even after separating the two branches of a node, the curve may still be connected. The irreducible nodal cubic in [Example 2](#ex2){: data-lid="vz072" } is precisely such a case: resolving the node does not split the curve into two, but instead two points $0,\infty$ appear on a single $\mathbb{P}^1$. In general, resolving the node in this case reduces the arithmetic genus by one, so we attach two marked points on a connected curve of genus $g-1$. The corresponding gluing morphism is
 
 $$\overline{\mathcal{M}}_{g-1,n+2}(X,\beta)\times_{X\times X}X\rightarrow\overline{\mathcal{M}}_{g,n}(X,\beta)$$
 
 and $X\rightarrow X\times X$ is the diagonal. Here again, the source distinguishes the order of the last two marked points, but the glued result does not remember it. In Example 2, $z\mapsto1/z$ interchanges these two points, so before gluing it is not an automorphism preserving each marked point, but after gluing it becomes an automorphism of the stable map.
+
+{% diagram Math/Gromov_Witten_Theory/Moduli_of_Stable_Maps-4.svg width="22.81em" alt="The self-node obtained by gluing two marked points of one curve" %}
 
 ## Virtual dimension
 {: #virtual-dimension }

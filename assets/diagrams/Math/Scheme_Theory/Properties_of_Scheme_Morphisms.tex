@@ -18,16 +18,4 @@
 	\draw (4,0) node{$\mathbb{A}^1_\mathbb{K}\cong \Spec \mathbb{K}[\x]$};
 \end{tikzpicture}
 
-%%FIG finite_morphism (Properties_of_Scheme_Morphisms-2.svg)
-\begin{tikzpicture}
-	\draw (-.1,-4)--(4.9,-4) node[right]{$\mathbb{A}^1_\mathbb{K}\cong \Spec \mathbb{K}[\x]$};
-	\draw[domain=0:2.2, variable=\t] plot ({\t*\t},{\t}) node[right]{$\Spec \mathbb{K}[\x,\y]/(\y^2-\x)$};
-	\draw[domain=0:2.2, variable=\t] plot ({\t*\t},{-\t});
-	\fill (4,-4) circle[radius=2pt];
-	\draw[dashed, black!50] (4,2)--(4,-4);
-	\draw[-{stealth}] (2.5,-2.5) -- (2.5,-3.5);
-	\fill[accent1] (4,2) circle[radius=2pt];
-	\fill[accent1] (4,-2) circle[radius=2pt];
-\end{tikzpicture}
-
 \end{document}

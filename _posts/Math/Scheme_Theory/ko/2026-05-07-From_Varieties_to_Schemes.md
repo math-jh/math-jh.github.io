@@ -42,6 +42,8 @@ $$\frac{\mathbb{K}[\x,\y]}{(\x^2,\y)} \cong \frac{\mathbb{K}[\t]}{(\t^2)}=\mathb
 
 핵심적으로 다른 것은 scheme의 세상에서는 이 공간 위에 정의된 함수가 더 세밀하다는 것이다. 이 세밀함을 제대로 보려면, 이 공간을 단순한 점 하나가 아니라 <em-ko>tangent 방향 하나를 덧붙인 것</em-ko>으로 이해해야 한다. 즉 $\Spec \mathbb{K}[\epsilon]$는 한 점에 $\epsilon$이라는 infinitesimal 방향을 붙인 *fat point*로, 보통의 점 $\Spec \mathbb{K}$가 점에서의 값만을 기억하는 데 비해 그 점에서의 tangent 방향의 정보까지 함께 갖는 공간이다.
 
+{% diagram Math/Scheme_Theory/From_Varieties_to_Schemes-1.svg width="34.58em" alt="두 직선의 교점과, 포물선과 접선의 교점" %}
+
 이 관점에서 regular function, 즉 $\mathbb{K}[\epsilon]$의 원소 $a+b\epsilon$은 두 정보를 동시에 담는다. $a$는 그 점에서의 (보통 의미의) 함숫값이고, $b$는 바로 그 tangent 방향을 따라 함수가 어떻게 변하는지를 나타내는 좌표, 다시 말해 그 점에서의 일차 미분 정보이다. 그래서 두 함수가 그 점에서 같은 값 $a$를 갖더라도 $b$가 다르면 서로 다른 함수이다. 예컨대 $a+b\epsilon$과 $a+b'\epsilon$( $b\ne b'$ )은 같은 점에서 같은 값을 갖지만 tangent 방향으로의 변화가 다르므로 이 공간 위에서는 구별되는 regular function이다. 두 함수가 비로소 같아지는 것은 값 $a$뿐 아니라 tangent 좌표 $b$까지 일치할 때, 곧 점에서의 값과 일차 미분값을 둘 다 공유할 때뿐이다. 이렇게 점에 tangent 방향의 두께를 붙여 보는 것이 *fat point*의 본질이며, 이 두께가 남아 있다는 사실이 교차 multiplicity를 비롯한 infinitesimal 정보를 담아내는 열쇠가 된다.
 :::
 
@@ -59,6 +61,8 @@ Scheme theory는 이 모든 문제를 해결하기 위해 탄생했다. Scheme�
 $\Spec \mathbb{Z}[\x]$를 생각하자. 이 scheme은 $\mathbb{Z}$ 위에서 정의되는 직선 $\mathbb{A}_{\mathbb{Z}}^1$에 해당한다. 이 예시에서 우리는 이 공간의 몇몇 점들을 살펴본다. 
 
 먼저 $(0)$는 전체 공간의 generic point이다. $(\x)$는 $x$-축 위의 generic point로, 모든 fiber 위에서 $x=0$인 직선의 보편적인 성질을 담고 있다. $(p)$는 소수 $p$에 해당하는 vertical fiber의 generic point이며, $(p,\x)$는 그 fiber 위의 원점이라는 closed point이다. 이처럼 non-closed point들은 geometric object의 보편적이고 relative한 성질을 포착하는 데 필수적이다.
+
+{% diagram Math/Scheme_Theory/From_Varieties_to_Schemes-2.svg width="46.95em" alt="Spec Z[x]의 점들" %}
 :::
 
 즉, 직관적으로 generic point는 classical에서 prime ideal이 정의하던 irreducible subvariety를 **하나의 점으로 대표**시킨 것으로, 그 점의 닫힘이 바로 원래의 subvariety를 복원한다.

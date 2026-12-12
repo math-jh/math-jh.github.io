@@ -410,6 +410,16 @@ $$\langle \alpha,\beta\rangle =2\frac{(\alpha,\beta)}{\lvert\beta\rvert^2}=\frac
 
 의 값이 $\pm 1$ 혹은 $\pm 3$이라는 것으로부터 우리는 $\alpha$와 $\beta$의 길이비가 $\sqrt{3}$이어야 함을 안다. 비슷하게 두 root $\alpha,\beta$가 이루는 각이 $45$도 혹은 $135$도라면, 이들 두 root의 길이비는 $\sqrt{2}$여야 하고 $60$도 혹은 $120$도의 경우에는 길이비가 $1$이어야 함을 안다.
 
+이들 각도와 길이비는 모두 실제로 나타난다. 평면에서 사잇각 $\theta$가 $120$도, $135$도, $150$도인 두 root $\alpha,\beta$를 잡고 이들의 reflection을 반복하여 얻어지는 root system을 그리면
+
+{% diagram Math/Lie_Theory/Root_Systems-1.svg width="37.83em" alt="rank 2 root system A_2, B_2, G_2" %}
+
+과 같으며, 이들을 각각 $A_2$, $B_2$, $G_2$ type이라 부른다.
+
+한편 [정의 15](#def15)의 $\Phi^+$는 $\Phi$에 대하여 하나로 정해지는 것이 아니다.
+
+{% interactive Math/Lie_Theory/Root_Systems-2 width="22em" alt="v를 돌릴 때 함께 바뀌는 positive root와 simple root" %}
+
 ## Weyl group
 
 Root system $\Phi$의 각 root $\alpha$에 대하여 reflection $s_\alpha$는 $\Phi$의 automorphism을 정의한다. 이들 reflection들로 생성되는 group을 생각하자.

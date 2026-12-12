@@ -78,6 +78,8 @@ $$x_1\x_0-x_0\x_1=0$$
 $$[x_0:x_1:x_2]\mapsto [x_0:x_1]$$
 
 은 이러한 방식으로 얻어진다. 
+
+{% diagram Math/Algebraic_Varieties/Rational_Maps-1.svg width="28.47em" alt="한 점으로부터의 projection" %}
 :::
 
 ## 쌍유리동치
@@ -94,7 +96,7 @@ Dominant라는 조건이 필요한 이유는 rational map의 합성이 일반적
 Dominant rational map $\varphi: X \dashrightarrow Y$가 *birational map<sub>쌍유리 사상</sub>*이라는 것은 또다른 dominant rational map $\psi: Y \dashrightarrow X$가 존재하여 $\psi \circ \varphi = \id_X$와 $\varphi \circ \psi = \id_Y$가 (정의되는 곳에서) 성립하는 것이다. 두 variety $X, Y$가 *birationally equivalent<sub>쌍유리 동치</sub>*라는 것은 둘 사이에 birational map이 존재하는 것이다.
 :::
 
-Birationally equivalent한 두 variety들은 "대부분의 점에서" isomorphic하다. 구체적으로, 다음 명제에서 보듯 두 variety의 isomorphic한 열린집합들이 존재한다. 이는 birational equivalence가 isomorphism보다 약하지만 여전히 강력한 관계임을 보여준다.
+Birationally equivalent한 두 variety들은 <em-ko>대부분의 점에서</em-ko> isomorphic하다. 구체적으로, 다음 명제에서 보듯 두 variety의 isomorphic한 열린집합들이 존재한다. 이는 birational equivalence가 isomorphism보다 약하지만 여전히 강력한 관계임을 보여준다.
 
 ::: 명제 10
 두 variety $X, Y$에 대하여 다음이 동치이다.
@@ -139,7 +141,7 @@ $$\Bl_{(0,0)} \mathbb{A}^2 = \{((x, y), [u : v]) \in \mathbb{A}^2 \times \mathbb
 - $\mathbb{A}^2$의 원점이 아닌 점 $(x,y)$에 대해서는, 조건 $xv=yu$를 통해 $\mathbb{P}^1$의 점 $[u:v]$를 유일하게 결정할 수 있으며, 이를 통해 $\Bl_{(0,0)}\mathbb{A}^2$의 점이 유일하게 결정된다. 
 - $\mathbb{A}^2$의 원점 $(0,0)$에는 모든 $\mathbb{P}^1$의 점이 존재할 수 있다. 
 
-{% diagram Math/Algebraic_Varieties/Rational_Maps-1.svg width="36.82em" alt="Blowup" %}
+{% interactive Math/Algebraic_Varieties/Rational_Maps-2 width="39em" alt="Blowup" %}
 <cap markdown="1">[Hart] p.29. Fig. 3.</cap>
 
 구체적으로, projection $\pi_1: \Bl_{(0,0)} \mathbb{A}^2 \rightarrow \mathbb{A}^2$를 $\pi_1((x, y), [u : v]) = (x, y)$로 정의하면, 원점이 아닌 모든 점의 preimage는 한 점이며, 원점의 preimage는 $\mathbb{P}^1$이다. 이를 *exceptional divisor*라 부른다.

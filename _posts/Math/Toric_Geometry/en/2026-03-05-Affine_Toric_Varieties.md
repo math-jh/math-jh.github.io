@@ -291,6 +291,8 @@ $$\tau^\vee = \sigma^\vee + \mathbb{R}_{\ge 0}(-u)$$
 holds.
 :::
 
+{% diagram Math/Toric_Geometry/Affine_Toric_Varieties-1.svg width="37.35em" alt="A face of a cone and their dual cones" %}
+
 The proof of this lemma is beyond the scope of this post, so we omit it and refer to [CLS]. From this, the following proposition follows.
 
 ::: Proposition 13

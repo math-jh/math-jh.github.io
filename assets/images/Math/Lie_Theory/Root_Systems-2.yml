@@ -1,0 +1,67 @@
+# 예시들 절 끝 (-1 바로 뒤). 벡터 v 를 돌리면 (α, v) > 0 인 root 들이 Φ^+ 이고, rank 2 에서는 그 반평면에서 가장 바깥쪽에 있는
+# 둘이 simple root 다 (A_2, B_2, G_2 에서 m = 3, 4, 6). 사잇각은 -1 이 보여 주므로 여기에는 적지 않는다.
+# root 는 각 k*pi/m 에 놓이고 (k = 0..2m-1), 짧은 것이 짝수 k. 화살촉은 stealth 사각형.
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.5, 2.5]
+  y: [-2.4, 2.4]
+  aspect: 1
+  axes: none
+params:
+  a: { slider: [1, 358], step: 3, value: 55, label: 'v', unit: '°' } # 3 으로 나눈 나머지가 1 인 각만 나와 root 와 수직(15 의 배수)이 되지 않는다
+  R: { choice: ['$A_2$', '$B_2$', '$G_2$'], value: '$B_2$', label: '\Phi', row: new }
+let:
+  s: a * pi / 180
+  m: if(R == 0, 3, if(R == 1, 4, 6))
+  d: pi / m
+  len(k): if(R == 0, 1.55, if(R == 1, if(mod(k, 2) == 0, 1.2, 1.2 * sqrt(2)), if(mod(k, 2) == 0, 1, sqrt(3))))
+  p: floor((s - pi / 2) / d) + 1
+  q: p + m - 1
+draw:
+  - polygon: ['2.15 * cos(s - pi / 2 + pi * k / 60)', '2.15 * sin(s - pi / 2 + pi * k / 60)']
+    over: [k, 0, 60]
+    style: muted
+    stroke: none
+    opacity: 0.13
+  - segment: [['2.15 * sin(s)', '-2.15 * cos(s)'], ['-2.15 * sin(s)', '2.15 * cos(s)']]
+    style: muted
+    stroke: dashed
+  - segment: [[0, 0], ['(len(k) - 0.08) * cos(k * d)', '(len(k) - 0.08) * sin(k * d)']]
+    for: [k, 'q + 1', 'q + m']
+    style: muted
+  - polygon: [['len(k) * cos(k * d)', 'len(k) * sin(k * d)'], ['(len(k) - 0.14) * cos(k * d) - 0.055 * sin(k * d)', '(len(k) - 0.14) * sin(k * d) + 0.055 * cos(k * d)'], ['(len(k) - 0.095) * cos(k * d)', '(len(k) - 0.095) * sin(k * d)'], ['(len(k) - 0.14) * cos(k * d) + 0.055 * sin(k * d)', '(len(k) - 0.14) * sin(k * d) - 0.055 * cos(k * d)']]
+    for: [k, 'q + 1', 'q + m']
+    style: muted
+    stroke: none
+    opacity: 1
+  - segment: [[0, 0], ['(len(k) - 0.08) * cos(k * d)', '(len(k) - 0.08) * sin(k * d)']]
+    for: [k, p, q]
+    style: accent
+    width: 2
+    label: '\Phi^+'
+  - polygon: [['len(k) * cos(k * d)', 'len(k) * sin(k * d)'], ['(len(k) - 0.16) * cos(k * d) - 0.065 * sin(k * d)', '(len(k) - 0.16) * sin(k * d) + 0.065 * cos(k * d)'], ['(len(k) - 0.108) * cos(k * d)', '(len(k) - 0.108) * sin(k * d)'], ['(len(k) - 0.16) * cos(k * d) + 0.065 * sin(k * d)', '(len(k) - 0.16) * sin(k * d) - 0.065 * cos(k * d)']]
+    for: [k, p, q]
+    style: accent
+    stroke: none
+    opacity: 1
+  - segment: [[0, 0], ['(len(k) - 0.08) * cos(k * d)', '(len(k) - 0.08) * sin(k * d)']]
+    for: [k, p, q]
+    if: (k == p) + (k == q)
+    style: accent2
+    width: 3
+    label: '\Delta'
+  - polygon: [['len(k) * cos(k * d)', 'len(k) * sin(k * d)'], ['(len(k) - 0.18) * cos(k * d) - 0.075 * sin(k * d)', '(len(k) - 0.18) * sin(k * d) + 0.075 * cos(k * d)'], ['(len(k) - 0.12) * cos(k * d)', '(len(k) - 0.12) * sin(k * d)'], ['(len(k) - 0.18) * cos(k * d) + 0.075 * sin(k * d)', '(len(k) - 0.18) * sin(k * d) - 0.075 * cos(k * d)']]
+    for: [k, p, q]
+    if: (k == p) + (k == q)
+    style: accent2
+    stroke: none
+    opacity: 1
+  - segment: [[0, 0], ['2.07 * cos(s)', '2.07 * sin(s)']]
+    style: ink
+  - polygon: [['2.15 * cos(s)', '2.15 * sin(s)'], ['2.01 * cos(s) - 0.055 * sin(s)', '2.01 * sin(s) + 0.055 * cos(s)'], ['2.055 * cos(s)', '2.055 * sin(s)'], ['2.01 * cos(s) + 0.055 * sin(s)', '2.01 * sin(s) - 0.055 * cos(s)']]
+    style: ink
+    stroke: none
+    opacity: 1
+  - text: 'v'
+    at: ['2.36 * cos(s)', '2.36 * sin(s)']

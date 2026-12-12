@@ -196,6 +196,8 @@ Now as before let the two charts be $X_1=\Spec\mathbb{K}[\x_1]$, $X_2=\Spec\math
 $$\gamma_1:\Spec A \rightarrow X_1\subseteq X,\qquad \gamma_2:\Spec A \rightarrow X_2\subseteq X$$
 
 by $\x_1\mapsto t$ and $\x_2\mapsto t$ respectively; both are well-defined since $t\in A$. Since the two charts are glued by identifying $\x_1$ and $\x_2$ outside the origin, we have $\gamma_1\circ \iota=\gamma_2\circ \iota=\alpha$, so both are liftings of this square. However, $\gamma_1$ sends $\mathfrak{m}_A=(t)$ to the origin $0_1$ of the first chart, while $\gamma_2$ sends it to the origin $0_2$ of the second chart, so $\gamma_1\neq \gamma_2$. That is, the germ of a curve missing a point has two limits, and this is why $X$ is not separated.
+
+{% diagram Math/Scheme_Theory/Valuative_Criteria-3.svg width="27.80em" alt="Two liftings to the line with double origin" %}
 :::
 
 Meanwhile, from [Theorem 6](#thm6){: data-lid="wqkn1" } we obtain the following.
@@ -317,6 +319,8 @@ $$\mathbb{K}[\x] \rightarrow K;\qquad \x\mapsto 1/t$$
 Since everything is over $\mathbb{K}$, $\alpha$ and the structure morphism $\Spec A \rightarrow \Spec\mathbb{K}$ form the outer square. If a lifting $\gamma:\Spec A \rightarrow \mathbb{A}^1_\mathbb{K}$ exists, it corresponds to a ring homomorphism $\mathbb{K}[\x] \rightarrow A$, and the condition $\gamma\circ \iota=\alpha$ means the composition of this homomorphism with $A\hookrightarrow K$ sends $\x$ to $1/t$. That is, $1/t\in A$ must hold, but since $t$ is a uniformizer of $A$, this is impossible. Therefore no lifting exists, and by [Theorem 11](#thm11){: data-lid="a9w1f" }, $\mathbb{A}^1_\mathbb{K} \rightarrow \Spec\mathbb{K}$ is not proper.
 
 Geometrically, this $\alpha$ is a germ of a curve escaping to infinity from the origin, and the criterion reads off directly that this limit does not exist in $\mathbb{A}^1_\mathbb{K}$. Doing the same calculation in $\mathbb{P}^1_\mathbb{K}$, $1/t$ becomes $t$ in the chart corresponding to infinity, so a lifting exists, and this is generalized in [Theorem 15](#thm15){: data-lid="jd08w" }.
+
+{% diagram Math/Scheme_Theory/Valuative_Criteria-4.svg width="23.80em" alt="A limit that exists in P^1 but not in A^1" %}
 :::
 
 Similarly, the following corollary holds.

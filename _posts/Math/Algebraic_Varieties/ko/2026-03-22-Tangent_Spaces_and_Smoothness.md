@@ -133,7 +133,7 @@ $$\dim T_x X = \dim_{\mathbb{K}}(\mathfrak{m}_x/\mathfrak{m}_x^2) \ge \dim \math
 
     $$J_{(x,y)} = \begin{pmatrix} -2x - 3x^2 & 2y \end{pmatrix}$$
 
-    이므로, 원점에서 Jacobian은 $(0,0)$이고, 따라서 [명제 3](#prop3){: data-lid="8xcpk" }에 의해 원점은 singular point이다. 기하학적으로, tangent space가 2차원이라는 것은 두 갈래의 접선 방향이 모두 포함된다는 것을 의미한다. 구체적으로, $\y^2 - \x^2(\x+1) \approx \y^2 - \x^2 = (\y-\x)(\y+\x)$이므로, 원점 근처에서 곡선은 $\y = \x$와 $\y = -\x$ 두 직선의 합집합처럼 보인다. Node는 "가장 온화한" singular point 중 하나이다.
+    이므로, 원점에서 Jacobian은 $(0,0)$이고, 따라서 [명제 3](#prop3){: data-lid="8xcpk" }에 의해 원점은 singular point이다. 기하학적으로, tangent space가 2차원이라는 것은 두 갈래의 접선 방향이 모두 포함된다는 것을 의미한다. 구체적으로, $\y^2 - \x^2(\x+1) \approx \y^2 - \x^2 = (\y-\x)(\y+\x)$이므로, 원점 근처에서 곡선은 $\y = \x$와 $\y = -\x$ 두 직선의 합집합처럼 보인다. Node는 <em-ko>가장 온화한</em-ko> singular point 중 하나이다.
 2. (Cusp) 이번에는 $Z(\y^2 - \x^3)\subseteq \mathbb{A}^2$를 생각하자.
 
     {% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-2.svg width="18.91em" alt="cusp" %}
@@ -142,7 +142,7 @@ $$\dim T_x X = \dim_{\mathbb{K}}(\mathfrak{m}_x/\mathfrak{m}_x^2) \ge \dim \math
 
     $$J_{(x,y)}=\begin{pmatrix}-3x^2&2y\end{pmatrix}$$
 
-    이므로 원점에서 $\nabla f(0,0) = (0, 0)$이다. 기하학적으로, 이 상황에서 tangent space가 2차원이라는 것은 원점에서 모든 방향이 "접한다"는 것을 의미하며, 이는 곡선이 너무 뾰족해서 어떤 방향으로도 접선을 정의할 수 없음을 나타낸다.
+    이므로 원점에서 $\nabla f(0,0) = (0, 0)$이다. 기하학적으로, 이 상황에서 tangent space가 2차원이라는 것은 원점에서 모든 방향이 <em-ko>접한다</em-ko>는 것을 의미하며, 이는 곡선이 너무 뾰족해서 어떤 방향으로도 접선을 정의할 수 없음을 나타낸다.
 :::
 
 위의 예시들에서 우리는 다음 명제를 자연스럽게 이용했다.
@@ -167,7 +167,7 @@ $$n - \rank(J_x) = \dim X$$
 Irreducible variety $X$의 *generic point<sub>일반점</sub>* $\eta$는 $X$의 모든 nonempty open subset에 속하는 유일한 점이다.
 :::
 
-Affine case $X = \Spec A$에서, $\eta$는 $A$의 minimal prime ideal (즉, $(0)$ ideal)에 해당하며, local ring $\mathcal{O}_{X,\eta}$는 정확히 function field $K(X) = \Frac(A)$이다. 기하학적으로, generic point는 $X$의 "가장 일반적인 점"으로, $X$의 어떤 특정한 성질도 갖지 않는 점으로 생각하면 된다. 이러한 아이디어를 다음 증명에서 활용할 수 있다. 
+Affine case $X = \Spec A$에서, $\eta$는 $A$의 minimal prime ideal (즉, $(0)$ ideal)에 해당하며, local ring $\mathcal{O}_{X,\eta}$는 정확히 function field $K(X) = \Frac(A)$이다. 기하학적으로, generic point는 $X$의 <em-ko>가장 일반적인 점</em-ko>으로, $X$의 어떤 특정한 성질도 갖지 않는 점으로 생각하면 된다. 이러한 아이디어를 다음 증명에서 활용할 수 있다. 
 
 ::: 명제 10
 Irreducible variety $X$의 smooth points들의 집합 $X_\sm$은 $X$의 dense open subset이다. 특히, $X_\sm \ne \emptyset$이다.
@@ -224,6 +224,10 @@ $$TC_0 X = Z(\y^2)$$
 :::
 
 일반적으로, [§유리사상, ⁋예시 12](/ko/math/algebraic_varieties/rational_maps#ex12){: data-lid="7imq3" }을 생각하면 nodal curve의 singularity는 blowup을 통해 해소할 수 있다. 즉 blowup을 하고 나면 원점에서 두 갈래 직선 $\y-\x$와 $\y+\x$는 $\mathbb{P}^1$에 의해 갈라지게 된다. 그러나 cusp의 경우 원점 근처에서 곡선이 두 갈래로 갈라지지 않으므로 blowup을 하여도 원점 위로 올라오는 점은 $\mathbb{P}^1$의 한 점뿐이며, 이러한 의미에서 일반적으로 cusp이 node보다 좋지 않은 singularity로 생각한다. 
+
+원점을 제외한 node와 cusp의 $\pi_1$에 의한 preimage를 구하고 그 closure를 그리면 다음과 같다.
+
+{% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-3.svg width="39.82em" alt="node와 cusp의 blowup" %}
 
 ---
 

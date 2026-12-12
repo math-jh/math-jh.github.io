@@ -122,6 +122,10 @@ The construction uses blow-up. First blow up $X \times \mathbb{A}^1$ along $Y \t
 
 The idea of this method is to deform $X$ continuously and shrink it onto the normal cone of $Y$. Geometrically, at $t=1$ we see the original space $X$, and as $t$ goes to $0$ the space $X$ becomes increasingly *flattened* along $Y$ until at $t=0$ it becomes the normal cone opened up along $Y$. If the blow-up in [§Rational Maps, ⁋Example 12](/en/math/algebraic_varieties/rational_maps#ex12){: data-lid="sium0" } was the deformation that blows up a point to a $\mathbb{P}^1$, then deformation to normal cone performs this for a more general embedding.
 
+For example, if $X=Z(\y^2-\x^2(\x+1))$ and $Y$ is the origin, then for $t\neq 0$ the fiber $M_t$ is $Z(\y^2-\x^2(t\x+1))$, which is $X$ enlarged by a factor of $1/t$, and at $t=0$ it becomes the tangent cone of [§Tangent Spaces and Smoothness, ⁋Example 14](/en/math/algebraic_varieties/tangent_spaces_and_smoothness#ex14).
+
+{% interactive Math/Algebraic_Varieties/Intersection_Product-1 width="20em" alt="Deformation to the normal cone of a nodal curve at the origin" %}
+
 ## Examples
 
 Let us verify the properties of the intersection product through concrete examples.

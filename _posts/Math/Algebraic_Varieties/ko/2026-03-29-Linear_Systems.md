@@ -84,7 +84,7 @@ $$0=F(1,-i,0)=a_{00}-a_{11}-ia_{01}$$
 
 이 $a_{12}=0$, $a_{01}=0$, $5a_{11}=-a_{22}$, $a_{00}=a_{11}$을 강제하므로 실질적인 변수는 $a_{00}$, $a_{02}$의 두 개이다. 즉, 이들 conic의 모임은 $\Gamma(\mathbb{P}^2,\mathcal{O}_{\mathbb{P}^2}(2))$의 2차원 부분공간 $V$를 이룰 것이며, 이를 projectivize한 것이 $[\lambda:\mu]$로 나타나는 $\mathbb{P}^1$이 된다. 
 
-{% diagram Math/Algebraic_Varieties/Linear_Systems-1.svg width="40em" alt="pencil_of_circles" %}
+{% interactive Math/Algebraic_Varieties/Linear_Systems-1 width="30em" alt="pencil_of_circles" %}
 :::
 
 물론 [정의 2](#def2){: data-lid="3xcxl" }는 $X$가 projective space이든 quasi-projective variety이든 임의의 variety에 동일하게 적용된다. 그러나 우리가 위의 [예시 3](#ex3){: data-lid="ynxf2" }을 이렇게 공들여 계산한 이유는, 임의의 quasi-projective variety $X\subseteq \mathbb{P}^n$에 대해서도 $D$가 어떠한 $\mathcal{O}_{\mathbb{P}^n}(d)$에서 온다면 homogeneous polynomial의 언어를 그대로 사용할 수 있기 때문이다. 즉 이 경우 restriction map
@@ -109,7 +109,7 @@ $$\varphi_L:X\rightarrow \mathbb{P}^r;\qquad x\mapsto [F_0(x):\cdots:F_r(x)]$$
 
 $$G_1(\x_0,\x_1,\x_2)=\x_0^2+\x_1^2-5\x_2^2, \qquad G_2(\x_0,\x_1,\x_2)=\x_0\x_2$$
 
-를 택하면 이 "embedding"은
+를 택하면 이 *embedding*은
 
 $$\mathbb{P}^2\rightarrow \mathbb{P}^1;\qquad [\x_0:\x_1:\x_2]\mapsto [\x_0^2+\x_1^2-5\x_2^2:\x_0\x_2]$$
 
@@ -220,7 +220,7 @@ Projective variety $X\subseteq \mathbb{P}^N$에 대하여, dual projective space
 
 첫째 결과는 직관적으로는 다음과 같은 의미이다. $H$가 $X$의 smooth point $x$에서 $X\cap H$에 singular point를 만드는 것은 $H$가 $x$에서 $X$에 접하는 것과 같은데, $n=\dim X$라 두면 고정된 $x$에서 접하는 $H$들은 $(\mathbb{P}^N)^\ast$ 안에서 $(N-n-1)$차원을 이루므로, 이를 $x\in X$ 전체에 대해 모아도 차원은 많아야 $N-1$이다. 즉 $X$에 어딘가에서 접하는 hyperplane들은 $N$차원인 $(\mathbb{P}^N)^\ast$를 채울 수 없고, 나머지가 우리가 찾는 dense open subset이 된다. 이를 엄밀하게 만들려면 이렇게 모은 $H$들이 이루는 incidence variety의 차원을 실제로 재야 하고 둘째 결과의 irreducibility는 이보다 더 깊은 사실이므로, 우리는 두 결과를 모두 증명 없이 가져다 쓰기로 한다. 
 
-앞으로 우리는 linear system의 어떤 dense open subset에 속하는 원소를 그 linear system의 "일반적인 원소"라 부르기로 한다. 그럼 위의 명제를 원래의 언어로 되돌려 다음을 얻는다. 
+앞으로 우리는 linear system의 어떤 dense open subset에 속하는 원소를 그 linear system의 *일반적인 원소*라 부르기로 한다. 그럼 위의 명제를 원래의 언어로 되돌려 다음을 얻는다. 
 
 ::: 따름정리 12
 Smooth projective variety $X$와 very ample line bundle $\mathcal{L}$에 대하여, complete linear system $\lvert \mathcal{L}\rvert$의 일반적인 원소는 smooth이며, $\dim X\geq 2$이면 irreducible이다. 

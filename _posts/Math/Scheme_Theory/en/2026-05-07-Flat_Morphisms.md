@@ -161,11 +161,15 @@ $$\Spec \mathbb{K}[t, \x, \y]/(\y^2 - \x^3 - t) \rightarrow \mathbb{A}^1_\mathbb
 
 Since the relation gives $t = \y^2 - \x^3$, the coordinate ring is isomorphic to $\mathbb{K}[\x,\y]$, and under this isomorphism the action of $\mathbb{K}[t]$ is given by $t \mapsto \y^2-\x^3$. Since $\y^2-\x^3$ is not constant, it is transcendental over $\mathbb{K}$, and therefore $\mathbb{K}[t] \rightarrow \mathbb{K}[\x,\y]$ is injective. Then elements of $\mathbb{K}[t]$ other than $0$ map to elements of an integral domain other than $0$ and cannot be zerodivisors, so by [Proposition 5](#prop5){: data-lid="f71e0" } this morphism is flat. Nevertheless, the fiber over $t=0$ is $\y^2=\x^3$, which has a cusp singularity.
 
+{% interactive Math/Scheme_Theory/Flat_Morphisms-3 width="16em" alt="Fibers of a flat family acquiring a cusp at t=0" %}
+
 For another family of curves,
 
 $$\Spec \mathbb{K}[t, \x, \y]/(\x\y - t) \rightarrow \mathbb{A}^1_\mathbb{K}$$
 
 the same holds. Setting $t=\x\y$, the coordinate ring is isomorphic to the integral domain $\mathbb{K}[\x,\y]$, and since $\x\y$ is also not constant, it is flat for the same reason; the fiber over $t\neq 0$ is the smooth hyperbola $\x\y=t$, but the fiber over $t=0$ is $\x\y=0$, which has a nodal singularity where two lines meet.
+
+{% interactive Math/Scheme_Theory/Flat_Morphisms-4 width="16em" alt="Fibers of a flat family acquiring a node at t=0" %}
 
 In short, what flatness controls is not whether fibers become singular, but whether fibers continue while maintaining their size.
 :::
@@ -223,6 +227,8 @@ The fiber of this morphism over $t=a$ is $\mathbb{K}[\x]/(\x^2, a\x)$. If $a\neq
 
 This morphism is indeed not flat by [Proposition 5](#prop5){: data-lid="4avxm" }, since $\x\neq 0$ while $t\x=0$. What requires a bit of care is that [Corollary 6](#cor6){: data-lid="au90n" }, which is the criterion derived from this, cannot be applied in this situation, because $X$ is not reduced. Indeed, the reduced structure of $X$, which is the $t$-axis, is isomorphic to the base and hence flat, so this failure is revealed only by looking at the scheme structure.
 :::
+
+{% diagram Math/Scheme_Theory/Flat_Morphisms-5.svg width="38.19em" alt="The fibers of three families that are not flat" %}
 
 Looking at these three cases, there are two interesting things. First, although we examined three different examples, essentially the length in [Example 10](#ex10){: data-lid="8etoe" } includes the failure of [Example 9](#ex9){: data-lid="objc9" } as well. Moreover, if we lift this one level to the Hilbert polynomial, it also covers the example from the introduction. ([\[Algebraic Varieties\] §Bézout's Theorem, ⁋Proposition 3](/en/math/algebraic_varieties/bezout_theorem#prop3)) That is, all three failures are a single polynomial jumping, and indeed for a projective family over a Noetherian integral scheme, being flat is equivalent to the Hilbert polynomial of the fibers being constant. Another interesting point these examples reveal is the direction of the jump: in all three cases, the value was smaller on a general open set and only grew larger as one approached where flatness broke, never moving in the opposite direction. At the end of this article we will see that this is not a coincidence.
 

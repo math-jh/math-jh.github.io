@@ -34,4 +34,35 @@
 	\arrow[from=2-4, to=2-5]
 \end{tikzcd}
 
+%%FIG flat이 아닌 세 family의 fiber (Flat_Morphisms-5.svg)
+% 위가 X, 아래가 base A^1. accent1 이 t = 0 위의 fiber, accent2 가 t = a 위의 fiber
+\begin{tikzpicture}
+  \newcommand{\Base}{
+    \draw[black!50] (-1.7,-1.9) -- (1.7,-1.9);
+    \fill[accent1] (0,-1.9) circle (1.8pt);
+    \fill[accent2] (1,-1.9) circle (1.8pt);
+    \node[accent1, below=2pt] at (0,-1.9) {$\vphantom{t=0}0$};
+    \node[accent2, below=2pt] at (1,-1.9) {$\vphantom{t=0}a$};
+    \draw[->] (-1.2,-0.95) -- (-1.2,-1.6);
+    \draw[black!50] (-1.7,0) -- (1.7,0);
+    \fill[accent2] (1,0) circle (2.2pt);
+  }
+  \begin{scope}
+    \Base
+    \draw[accent1, line width=1.3pt] (0,-1.1) -- (0,1.5);
+    \node at (0,-3) {$\mathbb{K}[t,\x]/(t\x)$};
+  \end{scope}
+  \begin{scope}[xshift=4.4cm]
+    \Base
+    \fill[accent1] (0,0) circle (2.2pt) (0,1) circle (2.2pt);
+    \node at (0,-3) {$\mathbb{K}[t]\times\mathbb{K}$};
+  \end{scope}
+  \begin{scope}[xshift=8.8cm]
+    \Base
+    \draw[accent1, line width=1.5pt, -{Stealth[length=6pt, width=5pt]}] (0,0) -- (0,0.75);
+    \fill[accent1] (0,0) circle (2.2pt);
+    \node at (0,-3) {$\mathbb{K}[t,\x]/(\x^2,t\x)$};
+  \end{scope}
+\end{tikzpicture}
+
 \end{document}

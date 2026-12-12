@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Z(xy-1)에서 D(x)로의 projection (Affine_Varieties-1.svg)
+\begin{tikzpicture}[scale=0.85]
+  \draw[->, black!50] (-3.2,0) -- (3.3,0) node[right] {$\x$};
+  \draw[->, black!50] (0,-3) -- (0,3.2) node[above] {$\y$};
+  \foreach \t in {-2,-1,-0.5,0.5,1,2} {
+    \draw[->, black!50, dashed, line width=0.5pt] (\t,{1/\t}) -- (\t,-3.82);
+    \fill[accent1] (\t,{1/\t}) circle (1.6pt);
+    \fill[accent2] (\t,-3.9) circle (1.6pt);
+  }
+  \draw[accent1, line width=1.1pt, domain=0.335:3, samples=80, smooth, variable=\t] plot ({\t},{1/\t});
+  \draw[accent1, line width=1.1pt, domain=-3:-0.335, samples=80, smooth, variable=\t] plot ({\t},{1/\t});
+  \draw[accent2, line width=1.1pt] (-3.2,-3.9) -- (-0.07,-3.9) (0.07,-3.9) -- (3.2,-3.9);
+  \draw[accent2, line width=0.8pt] (0,-3.9) circle (2pt);
+  \node[accent1, right] at (1.05,1.5) {$Z(\x\y-1)\subseteq\mathbb{A}^2$};
+  \node[accent2, right] at (3.25,-3.9) {$D(\x)\subseteq\mathbb{A}^1$};
+\end{tikzpicture}
+
+\end{document}

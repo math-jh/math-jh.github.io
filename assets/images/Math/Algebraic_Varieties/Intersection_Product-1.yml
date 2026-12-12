@@ -1,0 +1,31 @@
+# 명제 9 뒤 "점점 더 펴지면서" 문단. X = Z(y^2 - x^2(x+1)), Y = 원점. 확대한 좌표 (x/t, y/t) 에서 M_t 는 y^2 = x^2(t x + 1) 이고
+# t = 0 에서 두 직선 y = ±x (tangent cone = C_{Y/X}). 가지는 왼쪽 끝 x = -1/t 에서 세로 접선이라 그쪽에 표본을 모은다 (u^2).
+v: 1
+import: [plot, geom]
+view:
+  x: [-2.6, 2.6]
+  y: [-2.6, 2.6]
+  aspect: 1
+params:
+  t: { slider: [0, 1], step: 0.01, value: 1 }
+let:
+  w: if(t < 0.2, -2.8, max(-1 / max(t, 0.2), -2.8))
+  X(u): w + (2.8 - w) * u^2
+  Y(u): X(u) * sqrt(max(t * X(u) + 1, 0))
+draw:
+  - segment: [[-2.6, -2.6], [2.6, 2.6]]
+    style: accent2
+    stroke: dashed
+    label: 'C_{Y/X}'
+  - segment: [[-2.6, 2.6], [2.6, -2.6]]
+    style: accent2
+    stroke: dashed
+  - curve: ['X(u)', 'Y(u)']
+    over: [u, 0, 1]
+    style: accent
+    label: 'M_t'
+  - curve: ['X(u)', '-Y(u)']
+    over: [u, 0, 1]
+    style: accent
+  - point: [0, 0]
+    style: ink

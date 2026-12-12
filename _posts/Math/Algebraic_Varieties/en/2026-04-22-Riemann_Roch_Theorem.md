@@ -214,14 +214,18 @@ $$\varphi_{K_C}:C\rightarrow \mathbb{P}^1$$
 
 is well-defined. Then the preimage of a hyperplane in $\mathbb{P}^1$, that is, of a point in $\mathbb{P}^1$, is an effective divisor linearly equivalent to $K_C$, and from the fact that this is a degree $2$ map, we can write $K_C$ as a sum of two points $p_1+p_2$.
 
-Now, for a point $p$, let us apply Riemann-Roch to its multiples $D=d\cdot p$ to see how $\ell(D)$ varies with $d$. For small $d$, that is, where $\ell(K_C-D)$ survives, a special phenomenon appears, but as $d$ grows, $\ell(D)$ stabilizes linearly.
+Now, for a point $p$, let us apply Riemann-Roch to its multiples $D=d\cdot p$ to see how $\ell(D)$ varies with $d$. For small $d$, that is, where $\ell(K_C-D)$ survives, a special phenomenon appears, but as $d$ grows, $\ell(D)$ is controlled linearly in $d$.
 
 1. The case $d=1$ was already examined above: $\ell(p)=1$, and by Riemann-Roch, $\ell(K_C-p)=1$.
 2. In the case $d=2$, if $2p\sim K_C$, then $\ell(2p)=2$. In this case, $p$ is called a *Weierstrass point*; this condition corresponds exactly to the situation where the preimage of a point under the canonical map $\varphi_{K_C}$ above overlaps at $p$. At a general point, $2p\not\sim K_C$, so $\ell(2p)=1$.
 3. If $d\ge 3$, then $\deg(K_C-D)=2-d<0$, so $\ell(K_C-D)=0$, and therefore $\ell(D)=d-1$.
 :::
 
-For $g=2$, the canonical map $\varphi_{K_C}: C \rightarrow \mathbb{P}^1$ examined in the example above was a 2:1 branched covering. More generally, among curves of genus $g \ge 2$, those for which there exists a degree 2 covering to $\mathbb{P}^1$ are called *hyperelliptic curves*, and otherwise they are called *non-hyperelliptic curves*. Note that by convention, the cases of genus $0,1$ are excluded from hyperelliptic curves.
+For $g=2$, the canonical map $\varphi_{K_C}: C \rightarrow \mathbb{P}^1$ examined in the example above was a 2:1 branched covering. When $\mathbb{K}=\mathbb{C}$, let $b$ be the number of branch points. Since the two points over a branch point collapse into one, comparing Euler characteristics gives $2-2g=2\cdot 2-b$, that is, $b=6$. Hence $C$ has six Weierstrass points.
+
+{% diagram Math/Algebraic_Varieties/Riemann_Roch_Theorem-1.svg width="26.63em" alt="The canonical map of a genus 2 curve and its six Weierstrass points" %}
+
+More generally, among curves of genus $g \ge 2$, those for which there exists a degree 2 covering to $\mathbb{P}^1$ are called *hyperelliptic curves*, and otherwise they are called *non-hyperelliptic curves*. Note that by convention, the cases of genus $0,1$ are excluded from hyperelliptic curves.
 
 Now, for $g\geq 2$, on $C$, associated with the canonical bundle $K_C$, the complete linear system $\lvert K_C\rvert$ defines a morphism $\varphi_{K_C} : C \rightarrow \mathbb{P}^{g-1}$; let us examine its properties. Since we verified above that $\deg K_C = 2g - 2$ and $h^0(K_C) = g$, the codomain of $\varphi_{K_C}$ is $\mathbb{P}^{g-1}$. However, this is not a closed embedding when $C$ is hyperelliptic; we already confirmed this from the fact that in the case $g=2$, this becomes a $2:1$ covering map. If we compute this concretely, we see that $\varphi_{K_C}$ arises as the composition of the Veronese map $\mathbb{P}^1 \hookrightarrow \mathbb{P}^{g-1}$ and the hyperelliptic covering $C\rightarrow \mathbb{P}^1$.
 

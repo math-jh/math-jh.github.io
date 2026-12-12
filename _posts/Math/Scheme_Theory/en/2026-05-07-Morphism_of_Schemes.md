@@ -212,6 +212,8 @@ Consider the sphere $S:x^2+y^2+z^2=1$ defined in the coordinate space $\mathbb{R
 $$\pi^{-1}(x_0)=\{(x_0,y,z)\in \mathbb{R}^3\mid y^2+z^2=1-x_0^2\}$$
 
 Geometrically, this can be viewed as a situation in which, for each $x_0\in \mathbb{R}_x$, a circle $y^2+z^2=1-x_0^2$ corresponds; hence we may regard $\pi$ as a <em>family of circles parametrized by the $x$-axis</em>. Of course, if $\lvert x_0\rvert>1$ this fiber is empty, and if $x_0=\pm 1$ it is a single point, so it is a circle only when $\lvert x_0\rvert<1$. The manner in which members of a family degenerate in this way will become an issue again when we treat flatness later.
+
+{% interactive Math/Scheme_Theory/Morphism_of_Schemes-1 width="22em" alt="The projection of the sphere onto the x-axis and its fiber" %}
 :::
 
 Among the reasons we cannot directly represent this example as a scheme, the less essential one is that $S$ is a closed subset of $\mathbb{R}^3$ and we do not know how to give a closed subset a scheme structure. This will be resolved in [§Closed Subschemes](/en/math/scheme_theory/closed_subschemes){: data-lid="rrapx" }. The more subtle and essential part is that for the function $\pi$ at a point $x_0$, there is no way to represent the fiber $\pi^{-1}(x_0)$. A scheme morphism is of course basically a continuous map, so we could view this as the fiber of a continuous map; but even in that case, there is no way to give $\pi^{-1}(x_0)$ a scheme structure (even assuming the content of [§Closed Subschemes](/en/math/scheme_theory/closed_subschemes){: data-lid="nh8tr" }). To explain this, we must wait a little longer.

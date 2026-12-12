@@ -244,6 +244,10 @@ $$fg=p(\x_1)q(\x_1)+\bigl(dp(0)+cq(0)\bigr)\x_2$$
 so in the case where $p=0$ and $c\neq 0$, the annihilator $\ann(f)$ is the collection of $g$ satisfying $q(0)=0$, that is, $(\x_1,\x_2)$; in the case where $p\neq 0$ and $p(0)=0$, $q=0$ is forced, so $\ann(f)=(\x_2)$; and in the case where $p(0)\neq 0$, both $q=0$ and $d=0$ are forced, so $\ann(f)=0$. That is, the only prime ideals obtained as the annihilator of a nonzero element are $(\x_2)$ and $(\x_1,\x_2)$. 
 
 Unlike $Z(\x\y)$ in [§The Topology of Schemes, ⁋Example 6](/en/math/scheme_theory/topology_of_schemes#ex6){: data-lid="jzc1u" }, note that this zero-divisor relation does not arise from the product of two irreducible components. Specifically, the $\x_2\in \ann(\x_1)$ side is data already visible at the generic point $(\x_2)$, but the $\x_1\in \ann(\x_2)$ side, as $\supp(\x_2)=Z(\ann(\x_2))=\{(\x_1,\x_2)\}$ shows, is the fact that $\x_2$ vanishes everywhere except at the origin, so it is captured as an associated prime only at the embedded point. 
+
+This can also be seen from the shape of $X$. Since $(\x_2^2,\x_1\x_2)=(\x_2)\cap(\x_1,\x_2^2)$, as a scheme $X$ is the union of the $\x_1$-axis and a fat point at the origin pointing in the $\x_2$-direction, and of these two pieces $\x_2$ is nonzero only on the fat point.
+
+{% diagram Math/Scheme_Theory/Algebra_of_Schemes-1.svg width="36.66em" alt="The union of the x_1-axis and a fat point at the origin" %}
 :::
 
 ## Rational Functions

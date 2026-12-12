@@ -1,0 +1,39 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG cone의 face와 그 dual cone (Affine_Toric_Varieties-1.svg)
+% sigma = cone(e_2, 2e_1 - e_2), tau = R_{>=0} e_2, u = e_1^*
+\begin{tikzpicture}[scale=0.85]
+  \begin{scope}
+    \fill[accent1!18] (0,0) -- (0,3.4) -- (4.4,3.4) -- (4.4,-2.2) -- cycle;
+    \foreach \a in {-1,...,4} \foreach \b in {-2,...,3} { \fill[black!50] (\a,\b) circle (1pt); }
+    \draw[accent2, line width=1.6pt] (0,0) -- (0,3.4) node[left=2pt] {$\tau$};
+    \draw[accent1, line width=0.8pt] (0,0) -- (4.4,-2.2);
+    \draw[->, accent2, line width=1.6pt] (0,0) -- (0,1) node[left=1pt] {$e_2$};
+    \draw[->, accent1, line width=1.4pt] (0,0) -- (2,-1) node[below left=0pt and -2pt] {$2e_1-e_2$};
+    \node[accent1] at (2.5,1.5) {$\sigma$};
+    \fill (0,0) circle (1.6pt);
+    \node at (1.5,-3) {$N_\mathbb{R}$};
+  \end{scope}
+  \begin{scope}[xshift=9.6cm]
+    \fill[accent2!18] (-3.4,0) rectangle (3.4,3.4);
+    \fill[accent1!30] (0,0) -- (3.4,0) -- (3.4,3.4) -- (1.7,3.4) -- cycle;
+    \foreach \a in {-3,...,3} \foreach \b in {-2,...,3} { \fill[black!50] (\a,\b) circle (1pt); }
+    \draw[accent1, line width=0.8pt] (3.4,0) -- (0,0) -- (1.7,3.4);
+    \draw[accent2, line width=0.8pt] (0,0) -- (-3.4,0);
+    \draw[->, accent1, line width=1.4pt] (0,0) -- (1,0) node[below=1pt] {$u$};
+    \draw[->, accent2, line width=1.4pt] (0,0) -- (-1,0) node[below=1pt] {$-u$};
+    \node[accent1] at (2.5,1.5) {$\sigma^\vee$};
+    \node[accent2] at (-1.5,1.5) {$\tau^\vee$};
+    \fill (0,0) circle (1.6pt);
+    \node at (0,-3) {$M_\mathbb{R}$};
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}

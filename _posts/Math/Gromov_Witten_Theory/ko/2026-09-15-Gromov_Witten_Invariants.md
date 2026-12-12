@@ -236,6 +236,8 @@ $$N_d=\sum_{\substack{d_1+d_2=d\\ d_1,d_2\geq1}}N_{d_1}N_{d_2}\left[d_1^2d_2^2\b
 ::: 증명
 위에서 말한 것과 같이 이 세팅에 [명제 6](#prop6){: data-lid="lhuki" }을 적용한다. 나머지 marked point의 집합 $S=\{5,\ldots,n\}$은 $3d-4$개의 원소를 가지며, 분할 $A\sqcup B$는 처음의 네 점짜리 집합의 분할에 나머지 점들의 집합 $S$의 분할 $S_1\sqcup S_2$를 얹는 것으로 정해진다. 
 
+{% diagram Math/Gromov_Witten_Theory/Gromov_Witten_Invariants-1.svg width="41.37em" alt="WDVV equation의 양변에 나타나는 domain의 분할" %}
+
 우선 식의 좌변을 $A=\{1,2\}\sqcup S_1$, $B=\{3,4\}\sqcup S_2$, degree를 $d_1+d_2=d$로 나눈 것으로 두면, 각 summand는 
 
 $$\langle h^2,h^2,(h^2)_{S_1},T_k\rangle_{0,\lvert A\rvert+1,d_1}\langle T_{2-k},h,h,(h^2)_{S_2}\rangle_{0,\lvert B\rvert+1,d_2}$$

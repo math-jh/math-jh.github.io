@@ -213,14 +213,18 @@ $$\varphi_{K_C}:C\rightarrow \mathbb{P}^1$$
 
 이 잘 정의된다. 그럼 $\mathbb{P}^1$에서의 hyperplane, 즉 $\mathbb{P}^1$의 한 점에 대한 preimage는 $K_C$와 linearly equivalent한 effective divisor가 되며 이것이 degree $2$ map이라는 사실로부터 $K_C$를 두 점의 합 $p_1+p_2$로 쓸 수 있다.
 
-이제 한 점 $p$의 배수 $D=d\cdot p$에 Riemann-Roch를 적용하여 $\ell(D)$가 $d$에 따라 어떻게 변하는지 살펴 보자. 작은 $d$, 즉 $\ell(K_C-D)$가 살아있는 곳에서는 특수한 현상이 나타나지만, $d$가 커지면 $\ell(D)$는 선형적으로 안정화된다.
+이제 한 점 $p$의 배수 $D=d\cdot p$에 Riemann-Roch를 적용하여 $\ell(D)$가 $d$에 따라 어떻게 변하는지 살펴 보자. 작은 $d$, 즉 $\ell(K_C-D)$가 살아있는 곳에서는 특수한 현상이 나타나지만, $d$가 커지면 $\ell(D)$는 $d$에 대하여 linear하게 통제된다.
 
 1. $d=1$의 경우는 위에서 이미 살펴본 것으로, $\ell(p)=1$이고 Riemann-Roch에 의해 $\ell(K_C-p)=1$이다.
 2. $d=2$의 경우, 만약 $2p\sim K_C$이면 $\ell(2p)=2$이다. 이 경우 $p$를 *Weierstrass point*라 부르는데, 이 조건은 정확히 위의 canonical map $\varphi_{K_C}$에 대한 어떤 점의 preimage가 $p$로 겹쳐있는 상황에 해당한다. 일반적인 점에서는 $2p\not\sim K_C$이므로 $\ell(2p)=1$이다.
 3. $d\ge 3$이면 $\deg(K_C-D)=2-d<0$이므로 $\ell(K_C-D)=0$이고, 따라서 $\ell(D)=d-1$이다.
 :::
 
-위의 예시에서 살펴 본 $g=2$의 canonical map $\varphi_{K_C}: C \rightarrow \mathbb{P}^1$은 2:1 branched covering이었다. 더 일반적으로, 우리는 genus $g \ge 2$인 curve 중 $\mathbb{P}^1$로의 degree 2 covering이 존재하는 것을 *hyperelliptic curve<sub>초타원곡선</sub>*라 부르고, 그렇지 않은 경우를 *non-hyperelliptic curve*라 한다. 관례적으로 genus $0,1$인 경우는 hyperelliptic curve에서 제외하는 것에 유의하자.
+위의 예시에서 살펴 본 $g=2$의 canonical map $\varphi_{K_C}: C \rightarrow \mathbb{P}^1$은 2:1 branched covering이었다. $\mathbb{K}=\mathbb{C}$일 때 branch point의 개수를 $b$라 하면, branch point 위에서는 두 점이 하나로 겹치므로 Euler characteristic을 비교하여 $2-2g=2\cdot 2-b$, 즉 $b=6$을 얻는다. 따라서 $C$는 여섯 개의 Weierstrass point를 갖는다.
+
+{% diagram Math/Algebraic_Varieties/Riemann_Roch_Theorem-1.svg width="26.63em" alt="genus 2 curve의 canonical map과 여섯 Weierstrass point" %}
+
+더 일반적으로, 우리는 genus $g \ge 2$인 curve 중 $\mathbb{P}^1$로의 degree 2 covering이 존재하는 것을 *hyperelliptic curve<sub>초타원곡선</sub>*라 부르고, 그렇지 않은 경우를 *non-hyperelliptic curve*라 한다. 관례적으로 genus $0,1$인 경우는 hyperelliptic curve에서 제외하는 것에 유의하자.
 
 이제 $g\geq 2$인 $C$에서 canonical bundle $K_C$의 complete linear system $\lvert K_C\rvert$가 정의하는 morphism $\varphi_{K_C} : C \rightarrow \mathbb{P}^{g-1}$의 성질을 살펴보자. 우리는 위에서 $\deg K_C = 2g - 2$이고 $h^0(K_C) = g$인 것을 확인했으므로, $\varphi_{K_C}$의 공역은 $\mathbb{P}^{g-1}$이다. 그러나 이는 $C$가 hyperelliptic인 경우 closed embedding이 아니며, 이는 $g=2$인 경우 이것이 $2:1$ covering map이 된다는 것에서 이미 확인하였다. 이를 구체적으로 계산해보면, $\varphi_{K_C}$는 Veronese map $\mathbb{P}^1 \hookrightarrow \mathbb{P}^{g-1}$과 hyperelliptic covering $C\rightarrow \mathbb{P}^1$의 합성으로 나오는 것을 알 수 있다.
 

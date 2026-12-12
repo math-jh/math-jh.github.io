@@ -1,0 +1,45 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Gr(2,4)의 Bruhat order에서 X_w와 X^u가 포함하는 fixed point (Richardson_Peterson_Variety-1.svg)
+% 이 글의 commutative diagram 네 장은 tex 소스가 없다 (svg 만 있음).
+% accent1 영역 = {v : v <= w} (X_w 의 fixed point), accent2 영역 = {v : u <= v} (X^u 의 fixed point).
+% 왼쪽 u=1324, w=2413 은 [u,w] 네 점에서 겹치고, 오른쪽 u=1423, w=2314 는 겹치지 않는다.
+\begin{tikzpicture}[
+    vtx/.style={draw, fill=white, inner sep=3pt, line width=0.6pt},
+    low/.style={accent1, fill=accent1, fill opacity=.18, rounded corners=9pt, line width=0.7pt},
+    up/.style={accent2, fill=accent2, fill opacity=.18, rounded corners=9pt, line width=0.7pt, dashed},
+    y=0.92cm
+]
+  \newcommand{\hasse}{
+    \node[vtx] (n0) at (0,0) {$1234$};
+    \node[vtx] (n1) at (0,1.5) {$1324$};
+    \node[vtx] (n2a) at (-1.5,3) {$1423$};
+    \node[vtx] (n2b) at (1.5,3) {$2314$};
+    \node[vtx] (n3) at (0,4.5) {$2413$};
+    \node[vtx] (n4) at (0,6) {$3412$};
+    \draw (n0)--(n1)--(n2a)--(n3)--(n4) (n1)--(n2b)--(n3);
+  }
+  \begin{scope}
+    \draw[low] (-0.75,-0.6) -- (0.75,-0.6) -- (2.6,3) -- (0.7,5.12) -- (-0.7,5.12) -- (-2.6,3) -- cycle;
+    \draw[up] (-0.75,6.6) -- (0.75,6.6) -- (2.45,3) -- (0.7,0.88) -- (-0.7,0.88) -- (-2.45,3) -- cycle;
+    \hasse
+    \node[accent1, right] at (1.45,0.75) {$X_{2413}$};
+    \node[accent2, right] at (1.4,5.35) {$X^{1324}$};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \draw[low] (-0.75,-0.6) -- (0.8,-0.6) -- (0.8,1.2) -- (2.4,2.75) -- (2.4,3.6) -- (0.85,3.6) -- (-0.75,2.05) -- cycle;
+    \draw[up] (0.75,6.6) -- (-0.8,6.6) -- (-0.8,4.8) -- (-2.4,3.25) -- (-2.4,2.4) -- (-0.85,2.4) -- (0.75,3.95) -- cycle;
+    \hasse
+    \node[accent1, right] at (0.95,0.75) {$X_{2314}$};
+    \node[accent2, right] at (0.9,5.35) {$X^{1423}$};
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}

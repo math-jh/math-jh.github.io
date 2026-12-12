@@ -144,6 +144,8 @@ $$j(E_{a,b})=1728\frac{4a^3}{4a^3+27b^2}$$
 
 is called the $j$-invariant. Over an algebraically closed field, two elliptic curves are isomorphic if and only if their $j$-invariants are equal.
 
+{% interactive Math/Stacks/Moduli_Spaces-1 width="36em" alt="An orbit in the coefficient plane and the elliptic curves on it" %}
+
 Pointed automorphisms can be computed directly from this coordinate change. For an automorphism of $E_{a,b}$, the corresponding $\lambda$ satisfies $\lambda^4a=a$ and $\lambda^6b=b$. Therefore, if $a,b\neq0$ then $\lambda^2=1$; if $a=0$ then $\lambda^6=1$; and if $b=0$ then $\lambda^4=1$. Over an algebraically closed field of characteristic $0$, these correspond to the cases $j(E)\neq0,1728$, $j(E)=0$, and $j(E)=1728$, respectively, so
 
 $$\Aut(E,0)\cong\begin{cases}\mu_6 & j(E)=0,\\ \mu_4 & j(E)=1728,\\ \mu_2 & j(E)\neq 0,1728\end{cases}$$

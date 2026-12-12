@@ -91,6 +91,8 @@ For a polytope $P$, the *normal fan* $\Sigma_P$ is defined as the collection whe
 $$\Sigma_P = \{\tau_F \mid F \text{ is a face of } P\}$$
 :::
 
+{% diagram Math/Toric_Geometry/Toric_Varieties-2.svg width="37.10em" alt="A trapezoid and its normal fan" %}
+
 Our first claim is that this is indeed a fan, and therefore defines a toric variety.
 
 ::: Proposition 7
@@ -185,6 +187,8 @@ is defined as a proper birational map, and if $\Sigma'$ consists entirely of smo
 2. For a simplicial cone whose determinant is not $\pm 1$, the cone $\sigma$ can be split into smaller cones by adding an appropriate lattice point as a new ray; then the determinant of each part decreases, and after finitely many iterations all become smooth cones.
 
 In the above example of $\mathbb{P}^2/(\mathbb{Z}/3)$, if we look at the maximal cone $\mathbb{R}_{\ge 0}(2,-1) + \mathbb{R}_{\ge 0}(-1,2)$, adding the lattice points $(1,0), (0,1)$ lying in its interior as new rays and splitting it into three cones makes each determinant $\pm 1$. Since the remaining two maximal cones can also be split in the same way by adding two lattice points each, we obtain a smooth fan $\Sigma'$ with nine rays, and $X_{\Sigma'} \rightarrow \mathbb{P}^2/(\mathbb{Z}/3)$ becomes the minimal toric resolution of this quotient.
+
+{% diagram Math/Toric_Geometry/Toric_Varieties-3.svg width="38.19em" alt="The fan of $\mathbb{P}^2/(\mathbb{Z}/3)$ and its resolution" %}
 
 ---
 

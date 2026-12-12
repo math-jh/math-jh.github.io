@@ -143,6 +143,8 @@ $$A[\x^{-1}]=\tilde{A}[\x^{-1}]$$
 
 이 되어 두 scheme은 원점을 뺀 부분에서 완전히 같다. 
 
+{% diagram Math/Scheme_Theory/Dimension_Schemes-3.svg width="29.79em" alt="cusp의 normalization" %}
+
 원점에서 일어나는 일을 조금 더 대수적으로 살펴보기 위해 local ring을 보자. 우선 $\Spec A$의 원점 $\mathfrak{m}$의 preimage는 그 정의에 의해 $\mathfrak{m}$을 포함하는 $A[t]$의 prime ideal이며, $\mathfrak{m}A[t]=(t^2)$을 포함하는 prime ideal은 이 ideal의 radical $(t)$이다. 그럼 $A[t]$의 원점 $(t)$에서의 local ring은
 
 $$A[t]_{(t)}=\mathbb{K}[t]_{(t)}$$

@@ -395,6 +395,14 @@ $$\prod_{p\in\Sing C}\t_p=0$$
 
 으로 주어진다. 이는 서로 다른 coordinate hyperplane들의 합집합, 곧 normal crossings divisor이며 그 성분은 $C$의 node와 일대일로 대응한다. 특히 $C$의 node가 모두 남는 locus $\{\t_p=0\}_{p\in\Sing C}$의 tangent space는 [정리 5](#thm5){: data-lid="7y4l8" }의 오른쪽 map의 kernel, 곧 $H^1(C,\mathcal{T}_{C/\mathbb{K}}(-\Sigma))$이며, 이는 [정리 5](#thm5){: data-lid="i6j6b" } 뒤에서 이 항을 모든 node의 local model을 유지하는 변형으로 읽은 것과 일치한다.
 
+가령 세 직선의 합집합 $\y(\x^2-1)=0$은 두 node $p=(1,0)$과 $q=(-1,0)$을 가지며, 다음의 family
+
+$$\y(\x^2-1)=\t_p(\x+1)+\t_q(\x-1)$$
+
+는 $p$ 근방에서 $\u=\x-1$, $\v=\y-\t_q/(\x+1)$로 두면 $\u\v=\t_p$이고, $q$ 근방에서는 $\u=\x+1$, $\v=\y-\t_p/(\x-1)$로 두면 $\u\v=\t_q$이다. 따라서 $\t_p=0$ 위에서는 $p$가, $\t_q=0$ 위에서는 $q$가 node로 남고, 원점에서는 두 node가 모두 남는다.
+
+{% interactive Math/Gromov_Witten_Theory/Deformations_of_Nodal_Curves-3 width="32em" alt="두 node의 smoothing parameter와 그 위의 곡선" %}
+
 지금까지의 결과는 versal base $R$에 대한 것이다. 이를 stack으로 올리기 위해서는 smooth atlas $W\rightarrow\mathfrak{M}_{g,n}$을 거쳐야 한다. 문제는 smooth atlas는 stack이 기억하던 isomorphism을 <em-ko>펼쳐준</em-ko> scheme이므로, 여기에는 곡선의 isomorphism class를 바꾸지 않는 방향이 더 있을 수 있다는 것이다. 따라서 $(C,p_\bullet)$을 나타내는 점 $w\in W$에서 $\widehat{\mathcal{O}}_{W,w}$는 $R$보다 클 수 있으며, $\t_p$들이 $W$ 위에서도 coordinate로 남는지는 따로 확인해야 한다. 이를 위해 [정리 9](#thm9){: data-lid="iq442" }의 증명을 다시 보면, $W$ 위의 family는 versality에 의하여 어떤 local homomorphism $R\rightarrow\widehat{\mathcal{O}}_{W,w}$를 따라 versal formal deformation을 당긴 것이고, 그 증명의 exact sequence에서 $T_wW\rightarrow T^1(C,p_\bullet)$가 surjective이므로 [명제 10](#prop10){: data-lid="ds93e" }의 증명과 같은 논법으로 $R$의 변수들이 $\widehat{\mathcal{O}}_{W,w}$의 변수의 일부가 된다. 즉 smoothing parameter $\t_p$들은 smooth atlas 위에서도 local coordinate의 일부이고, $\mathfrak{M}_{g,n}$ 안에서 node를 갖는 곡선들의 locus는 normal crossings divisor이며, 정확히 $k$개의 node를 갖는 곡선들의 locus는 codimension $k$이다.
 
 위에서 살펴본 것은 versal family에 대한 내용이므로, 실제로 이를 사용하기 위해서는 임의의 family 위에서도 계산이 가능해야 한다. Residue field가 $\mathbb{K}$인 complete local $\mathbb{K}$-algebra $S$ 위의 $(C,p_\bullet)$의 formal deformation이 주어졌다 하자. 그럼 versality에 의하여 이는 적당한 local homomorphism $\phi:R\rightarrow S$를 따라 versal formal deformation을 pullback해서 얻어진 것이며, node $p$에서의 complete local ring은 $S[[\u,\v]]/(\u\v-\phi(\t_p))$이다. 특히 scheme $T$ 위의 prestable curve가 closed point $t$ 위의 fiber로 $(C,p_\bullet)$을 가지면, 이를 $t$에서 completion한 것은 $\widehat{\mathcal{O}}_{T,t}$ 위의 formal deformation이므로 위의 결과를 $S=\widehat{\mathcal{O}}_{T,t}$에 적용할 수 있고, 따라서 node가 어디서 남고 어떻게 펴지는지는 $\t_p$를 당긴 함수 $\phi(\t_p)\in\widehat{\mathcal{O}}_{T,t}$ 하나로 정해진다.

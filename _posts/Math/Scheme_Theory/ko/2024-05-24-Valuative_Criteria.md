@@ -196,6 +196,8 @@ $$\eta=\chi(\mathfrak{m}_A)=\Delta(\gamma_1(\mathfrak{m}_A))\in \Delta(X)$$
 $$\gamma_1:\Spec A \rightarrow X_1\subseteq X,\qquad \gamma_2:\Spec A \rightarrow X_2\subseteq X$$
 
 를 각각 $\x_1\mapsto t$와 $\x_2\mapsto t$로 정의하면 둘 다 $t\in A$이므로 잘 정의된다. 두 chart는 원점 바깥에서 $\x_1$과 $\x_2$를 동일시하여 붙여졌으므로 $\gamma_1\circ \iota=\gamma_2\circ \iota=\alpha$이고, 따라서 둘 다 이 square의 lifting이다. 그러나 $\gamma_1$은 $\mathfrak{m}_A=(t)$를 첫 번째 chart의 원점 $0_1$로, $\gamma_2$는 두 번째 chart의 원점 $0_2$로 보내므로 $\gamma_1\neq \gamma_2$이다. 곧 점이 빠진 곡선의 germ이 두 개의 극한을 가지며, 이것이 $X$가 separated가 아닌 이유이다.
+
+{% diagram Math/Scheme_Theory/Valuative_Criteria-3.svg width="27.80em" alt="line with double origin으로 가는 두 lifting" %}
 :::
 
 한편 [정리 6](#thm6){: data-lid="wqkn1" }으로부터 다음을 얻는다.
@@ -317,6 +319,8 @@ $$\mathbb{K}[\x] \rightarrow K;\qquad \x\mapsto 1/t$$
 가 정의하는 morphism $\alpha:\Spec K \rightarrow \mathbb{A}^1_\mathbb{K}$를 생각하자. 모든 것이 $\mathbb{K}$ 위에 있으므로 $\alpha$와 구조사상 $\Spec A \rightarrow \Spec\mathbb{K}$는 바깥쪽 square를 이룬다. 만일 lifting $\gamma:\Spec A \rightarrow \mathbb{A}^1_\mathbb{K}$가 존재한다면 이는 ring homomorphism $\mathbb{K}[\x] \rightarrow A$에 대응하고, $\gamma\circ \iota=\alpha$라는 조건은 이 homomorphism과 $A\hookrightarrow K$의 합성이 $\x$를 $1/t$로 보낸다는 것이다. 곧 $1/t\in A$여야 하는데 $t$는 $A$의 uniformizer이므로 이는 불가능하다. 따라서 lifting이 존재하지 않고, [정리 11](#thm11){: data-lid="a9w1f" }에 의하여 $\mathbb{A}^1_\mathbb{K} \rightarrow \Spec\mathbb{K}$는 proper가 아니다.
 
 기하적으로 이 $\alpha$는 원점에서 무한대로 달아나는 곡선의 germ이며, 판정법은 $\mathbb{A}^1_\mathbb{K}$ 안에 그 극한이 없다는 것을 그대로 읽어낸 것이다. 같은 계산을 $\mathbb{P}^1_\mathbb{K}$에서 하면 $1/t$는 무한대에 대응하는 chart에서 $t$가 되어 lifting이 존재하며, 이것이 [정리 15](#thm15){: data-lid="jd08w" }에서 일반화된다.
+
+{% diagram Math/Scheme_Theory/Valuative_Criteria-4.svg width="23.80em" alt="A^1에는 없고 P^1에는 있는 극한" %}
 :::
 
 마찬가지로 다음 따름정리가 성립한다.

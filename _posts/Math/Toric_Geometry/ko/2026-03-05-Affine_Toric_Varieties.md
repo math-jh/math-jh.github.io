@@ -292,6 +292,8 @@ $$\tau^\vee = \sigma^\vee + \mathbb{R}_{\ge 0}(-u)$$
 가 성립한다.
 :::
 
+{% diagram Math/Toric_Geometry/Affine_Toric_Varieties-1.svg width="37.35em" alt="cone의 face와 그 dual cone" %}
+
 이 보조정리의 증명은 이 글의 범위를 벗어나므로 생략하고 [CLS]에 위임한다. 이로부터 다음 명제가 따른다.
 
 ::: 명제 13
