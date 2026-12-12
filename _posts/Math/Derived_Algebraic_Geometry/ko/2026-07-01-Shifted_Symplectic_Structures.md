@@ -18,7 +18,7 @@ published: false
 
 고전 symplectic 기하는 smooth variety 위의 closed 비축퇴 $2$-형식을 재료로 삼는다. 그런데 대수기하에서 자연스럽게 나타나는 공간의 대부분은 매끄럽지도 않고, 심지어 scheme조차 아닌 moduli stack이다. Pantev, Toën, Vaquié, Vezzosi (이하 PTVV)는 이러한 대상에 symplectic 기하를 세우려면 두 가지를 동시에 확장해야 함을 발견하였다. 첫째로 tangent bundle과 cotangent bundle을 접복합체 $T_X$와 여접 복합체 $L_X$로 대체하고 ([§Derived scheme과 derived stack, ⁋정의 10](/ko/math/derived_algebraic_geometry/derived_schemes#def10){: data-lid="mu6p9" }), 둘째로 형식이 사는 곳을 cohomological degree 방향으로 옮겨 *shift*를 허용하는 것이다. 그 결과가 *n-shifted symplectic 구조*이며, PTVV는 Calabi–Yau 위의 sheaf의 moduli, local system의 moduli, mapping stack 등 수많은 유도 moduli stack이 표준적인 shifted symplectic 구조를 지님을 보였다. 이 구조가 virtual fundamental class와 Donaldson–Thomas류 불변량을 조직하는 뼈대가 된다.
 
-이 글에서 우리는 먼저 derived stack 위의 $p$-형식과 closed 형식의 공간을 여접 복합체의 exterior power로부터 정의한다. 여기서 결정적인 점은 "닫혀 있음"이 하나의 *성질*이 아니라 정합적 homotopy로 주어지는 *자료*라는 것이다. 이어서 접복합체와 여접 복합체를 동형으로 잇는 비축퇴 조건을 부과하여 $n$-shifted symplectic 구조를 정의하고, degree별 예시로 smooth symplectic variety($0$-shifted), 분류 stack $\mathbf{B}G$($2$-shifted)를 다룬다. 그다음 derived critical locus가 canonically $(-1)$-shifted symplectic임을 보이고, 이것이 $(-1)$-shifted 대상의 국소 모형임을 말하는 Darboux 정리를 서술한다. 마지막으로 Lagrangian morphism과 그 교차, 그리고 AKSZ mapping stack 구성을 통해 이 구조들이 어떻게 생산되는지를 본다. 이하에서 $k$는 characteristic $0$의 field이고, $X$는 별다른 언급이 없으면 $k$ 위에서 유한표현인 derived Artin stack이라 하여 그 여접 복합체 $L_X$가 perfect, 곧 dualizable이 되도록 한다. ([§Derived scheme과 derived stack, ⁋정의 8](/ko/math/derived_algebraic_geometry/derived_schemes#def8){: data-lid="qecdz" })
+이 글에서 우리는 먼저 derived stack 위의 $p$-형식과 closed 형식의 공간을 여접 복합체의 exterior power로부터 정의한다. 여기서 결정적인 점은 <em-ko>닫혀 있음</em-ko>이 하나의 *성질*이 아니라 정합적 homotopy로 주어지는 *자료*라는 것이다. 이어서 접복합체와 여접 복합체를 동형으로 잇는 비축퇴 조건을 부과하여 $n$-shifted symplectic 구조를 정의하고, degree별 예시로 smooth symplectic variety($0$-shifted), 분류 stack $\mathbf{B}G$($2$-shifted)를 다룬다. 그다음 derived critical locus가 canonically $(-1)$-shifted symplectic임을 보이고, 이것이 $(-1)$-shifted 대상의 국소 모형임을 말하는 Darboux 정리를 서술한다. 마지막으로 Lagrangian morphism과 그 교차, 그리고 AKSZ mapping stack 구성을 통해 이 구조들이 어떻게 생산되는지를 본다. 이하에서 $k$는 characteristic $0$의 field이고, $X$는 별다른 언급이 없으면 $k$ 위에서 유한표현인 derived Artin stack이라 하여 그 여접 복합체 $L_X$가 perfect, 곧 dualizable이 되도록 한다. ([§Derived scheme과 derived stack, ⁋정의 8](/ko/math/derived_algebraic_geometry/derived_schemes#def8){: data-lid="qecdz" })
 
 ## Derived stack 위의 p-형식
 
@@ -36,7 +36,7 @@ $$\omega\in H^n\bigl(X,\wedge^pL_X\bigr)=\pi_0\mathcal{A}^p(X,n)$$
 에 해당한다.
 :::
 
-여기서 $\wedge^pL_X$은 여접 복합체의 $p$번째 exterior power로, perfect 복합체의 exterior power이므로 다시 perfect이다. $X$이 smooth 고전적 variety이면 $L_X=\Omega_X$이 degree $0$에 집중된 locally free sheaf이므로 $\wedge^pL_X=\Omega_X^p$이 고전적 $p$-형식 다발이 되고, $\mathcal{A}^p(X,0)$의 $\pi_0$은 대역 $p$-형식들의 $k$-vector space $H^0(X,\Omega_X^p)$으로 되돌아온다. 반면 $X$이 stack이거나 유도 두께를 가지면 $L_X$이 음·positive degree에 항을 가지므로, degree $n\neq0$의 형식이 자연스럽게 등장한다. 이제 우리에게 필요한 것은 이 형식들 가운데 "닫힌" 것을 가려내는 일이다.
+여기서 $\wedge^pL_X$은 여접 복합체의 $p$번째 exterior power로, perfect 복합체의 exterior power이므로 다시 perfect이다. $X$이 smooth 고전적 variety이면 $L_X=\Omega_X$이 degree $0$에 집중된 locally free sheaf이므로 $\wedge^pL_X=\Omega_X^p$이 고전적 $p$-형식 다발이 되고, $\mathcal{A}^p(X,0)$의 $\pi_0$은 대역 $p$-형식들의 $k$-vector space $H^0(X,\Omega_X^p)$으로 되돌아온다. 반면 $X$이 stack이거나 유도 두께를 가지면 $L_X$이 음·positive degree에 항을 가지므로, degree $n\neq0$의 형식이 자연스럽게 등장한다. 이제 우리에게 필요한 것은 이 형식들 가운데 <em-ko>닫힌</em-ko> 것을 가려내는 일이다.
 
 ## 닫힌 형식과 de Rham 복합체
 
@@ -67,7 +67,7 @@ $$\mathcal{A}^{p,\mathrm{cl}}(X,n)\rightarrow\mathcal{A}^p(X,n)$$
 {% diagram Math/Derived_Algebraic_Geometry/Shifted_Symplectic_Structures-1.svg width="31.98em" alt="closed p-form ω=(ω_0,ω_1,ω_2,…)의 계단: ω_i는 weight p+i, degree n−i에 있고, dω_0=0과 d_dR ω_i = dω_{i+1}이 지그재그로 맞물린다" %}
 
 ::: 참고 3
-망각 morphism $\mathcal{A}^{p,\mathrm{cl}}(X,n)\rightarrow\mathcal{A}^p(X,n)$은 일반적으로 동치가 아니며, 단사조차 아니다. 그 homotopy fiber가 "주어진 형식 $\omega_0$을 닫는 방법들의 공간"이고, 이 공간은 비어 있을 수도, 여러 connected component를 가질 수도 있다. 이것이 고전적 상황과 결정적으로 갈라지는 지점이다. Smooth 고전적 variety 위에서는 $L_X=\Omega_X$이 degree $0$에 집중되어 higher homotopy가 소멸하므로, $\omega_0$을 닫는 방법의 공간은 $d_{\dR}\omega_0=0$일 때 (본질적으로 유일하게) 존재하고 그렇지 않으면 비어 있다. 곧 이 경우에 한하여 닫힘은 다시 성질로 환원되어 고전적 개념과 일치한다. 그러나 stack이나 유도 두께가 있으면 닫힘은 참으로 자료가 되며, 서로 다른 닫힘을 준 두 형식은 밑에 깔린 형식이 같더라도 closed 형식으로서는 다르다. 이 때문에 우리는 처음부터 형식이 아니라 형식의 *공간*을 다루고, symplectic 구조를 하나의 점이 아니라 자료를 갖춘 대상으로 취급한다.
+망각 morphism $\mathcal{A}^{p,\mathrm{cl}}(X,n)\rightarrow\mathcal{A}^p(X,n)$은 일반적으로 동치가 아니며, 단사조차 아니다. 그 homotopy fiber가 <em-ko>주어진 형식 $\omega_0$을 닫는 방법들의 공간</em-ko>이고, 이 공간은 비어 있을 수도, 여러 connected component를 가질 수도 있다. 이것이 고전적 상황과 결정적으로 갈라지는 지점이다. Smooth 고전적 variety 위에서는 $L_X=\Omega_X$이 degree $0$에 집중되어 higher homotopy가 소멸하므로, $\omega_0$을 닫는 방법의 공간은 $d_{\dR}\omega_0=0$일 때 (본질적으로 유일하게) 존재하고 그렇지 않으면 비어 있다. 곧 이 경우에 한하여 닫힘은 다시 성질로 환원되어 고전적 개념과 일치한다. 그러나 stack이나 유도 두께가 있으면 닫힘은 참으로 자료가 되며, 서로 다른 닫힘을 준 두 형식은 밑에 깔린 형식이 같더라도 closed 형식으로서는 다르다. 이 때문에 우리는 처음부터 형식이 아니라 형식의 *공간*을 다루고, symplectic 구조를 하나의 점이 아니라 자료를 갖춘 대상으로 취급한다.
 :::
 
 ## n-shifted symplectic 구조
@@ -92,7 +92,7 @@ $$\omega_0^\flat:T_X\rightarrow L_X[n]$$
 이 $\QCoh(X)$에서 동치인 것을 뜻한다. 이 마지막 조건을 $\omega$의 *nondegeneracy<sub>비퇴화성</sub>*라 부르고, $n$-shifted symplectic 구조를 갖춘 $X$을 $n$-shifted symplectic derived stack이라 한다.
 :::
 
-밑에 깔린 형식 $\omega_0$은 $\wedge^2T_X\rightarrow\mathcal{O}_X[n]$, 곧 접복합체 위의 반대칭 쌍선형 짝짓기를 주며, 이를 한 변수에 대하여 수반으로 옮긴 것이 $\omega_0^\flat:T_X\rightarrow L_X[n]$이다. 따라서 nondegeneracy는 [정의 4](#def4){: data-lid="5y20a" }의 flat 사상이 동형이라는 조건을 복합체 수준으로, 그리고 shift $[n]$을 허용하여 옮긴 것이다. 여기서 닫힘 자료 전체가 아니라 오직 $\omega_0$만이 nondegeneracy에 관여함에 유의한다. 곧 $n$-shifted symplectic 구조는 "비축퇴 형식"이라는 국소적 조건과 "닫힘"이라는 대역적 정합 자료를 함께 묶은 대상이다. Degree $n$을 바꾸면 서로 다른 기하가 나타나는데, 이를 낮은 degree부터 살펴본다.
+밑에 깔린 형식 $\omega_0$은 $\wedge^2T_X\rightarrow\mathcal{O}_X[n]$, 곧 접복합체 위의 반대칭 쌍선형 짝짓기를 주며, 이를 한 변수에 대하여 수반으로 옮긴 것이 $\omega_0^\flat:T_X\rightarrow L_X[n]$이다. 따라서 nondegeneracy는 [정의 4](#def4){: data-lid="5y20a" }의 flat 사상이 동형이라는 조건을 복합체 수준으로, 그리고 shift $[n]$을 허용하여 옮긴 것이다. 여기서 닫힘 자료 전체가 아니라 오직 $\omega_0$만이 nondegeneracy에 관여함에 유의한다. 곧 $n$-shifted symplectic 구조는 비축퇴 형식이라는 국소적 조건과 닫힘이라는 대역적 정합 자료를 함께 묶은 대상이다. Degree $n$을 바꾸면 서로 다른 기하가 나타나는데, 이를 낮은 degree부터 살펴본다.
 
 ::: 예시 6 ($0$-shifted: 고전적 symplectic variety)
 $X$이 smooth 고전적 variety이면 $L_X=\Omega_X$, $T_X=\mathcal{T}_X$이 모두 degree $0$에 집중된 locally free sheaf이다. Degree $0$의 closed $2$-형식은 [참고 3](#rmk3){: data-lid="padbe" }에 의하여 통상적 closed $2$-형식 $\omega\in H^0(X,\Omega_X^2)$, $d_{\dR}\omega=0$과 같고, nondegeneracy $\omega_0^\flat:\mathcal{T}_X\overset{\sim}{\rightarrow}\Omega_X$은 각 점에서 [정의 4](#def4){: data-lid="dyjlk" }의 비축퇴성이다. 따라서 $0$-shifted symplectic derived stack 가운데 smooth 고전적 variety인 것은 정확히 통상적 symplectic variety이다. 예컨대 smooth affine variety $Y$의 cotangent bundle $T^\ast Y$은 canonical Liouville 형식 $\lambda$의 미분 $\omega=\dd{\lambda}$으로 $0$-shifted symplectic이며, 이것이 shifted 세계에서도 가장 기본적인 국소 모형이 된다.
@@ -158,7 +158,7 @@ Darboux 정리는 $(-1)$-shifted symplectic 기하가 왜 열거기하와 맞닿
 
 ## Lagrangian과 mapping stack 구성
 
-$n$-shifted symplectic 대상을 손으로 하나씩 만드는 대신, 우리는 그것을 생산하는 두 가지 보편적 조작을 원한다. 첫째는 부분대상에 해당하는 Lagrangian이고, 둘째는 그 교차와 mapping stack이다. 고전적으로 Lagrangian은 symplectic 형식이 위에서 소멸하는 절반 차원의 부분다양체였다. Derived 세계에서는 "소멸한다"가 다시 성질이 아니라 자료가 된다.
+$n$-shifted symplectic 대상을 손으로 하나씩 만드는 대신, 우리는 그것을 생산하는 두 가지 보편적 조작을 원한다. 첫째는 부분대상에 해당하는 Lagrangian이고, 둘째는 그 교차와 mapping stack이다. 고전적으로 Lagrangian은 symplectic 형식이 위에서 소멸하는 절반 차원의 부분다양체였다. Derived 세계에서는 <em-ko>소멸한다</em-ko>가 다시 성질이 아니라 자료가 된다.
 
 ::: 정의 10
 $(X,\omega)$을 $n$-shifted symplectic derived stack, $g:L\rightarrow X$을 morphism이라 하자. $L$ 위의 *isotropic 구조*란 pullback $g^\ast\omega\in\mathcal{A}^{2,\mathrm{cl}}(L,n)$을 $0$으로 이어 주는 homotopy $\gamma$, 곧 closed $2$-형식으로서의 nullhomotopy $\gamma:g^\ast\omega\sim0$이다. 이 자료는 상대 접복합체 위의 morphism
@@ -189,7 +189,7 @@ $$T_W\rightarrow \pi_1^\ast T_{L_1}\oplus\pi_2^\ast T_{L_2}\rightarrow T_X\vert_
 
 {% diagram Math/Derived_Algebraic_Geometry/Shifted_Symplectic_Structures-2.svg width="9.31em" alt="Crit(f)를 두 Lagrangian의 유도 교차로 본 pullback 사각형" %}
 
-두 번째 보편적 조작은 mapping stack이다. 물리학의 AKSZ 구성을 derived 기하로 옮긴 PTVV의 정리는, source가 적당한 "적분" 자료를 가지면 target의 shifted symplectic 구조가 mapping stack으로 옮겨지되 source의 차원만큼 shift가 내려감을 말한다.
+두 번째 보편적 조작은 mapping stack이다. 물리학의 AKSZ 구성을 derived 기하로 옮긴 PTVV의 정리는, source가 적당한 <em-ko>적분</em-ko> 자료를 가지면 target의 shifted symplectic 구조가 mapping stack으로 옮겨지되 source의 차원만큼 shift가 내려감을 말한다.
 
 ::: 정리 12 (AKSZ mapping stack, PTVV)
 $F$을 *$d$-orientation*을 갖춘 derived stack이라 하자. 곧 $F$은 $\mathcal{O}$-compact이고, 대역 절단 위에 degree $-d$의 비축퇴 적분 morphism

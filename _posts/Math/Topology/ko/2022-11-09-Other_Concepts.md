@@ -138,7 +138,7 @@ $$\partial A=\cl A\setminus\interior A$$
 위상공간 $X$의 임의의 부분집합 $A$가 *dense subset<sub>조밀 부분집합</sub>*이라는 것은 $\cl(A)=X$인 것이다.
 :::
 
-[명제 6](#prop6){: data-lid="yleva" }에 의하여, $A$가 $X$에서 dense라는 것은 공집합이 아닌 $X$의 열린집합이 반드시 $A$와 만난다는 것을 의미한다. 직관적으로 $X$의 dense subset을 찾으면, 약간의 perturbation만 거치면 $X$를 전부 얻어낼 수 있다는 것으로 생각할 수 있다. 이를 더 일상적인 언어로 쓰면 $X$의 dense subset은 $X$의 "거의 모든" 부분을 포함한다고 생각할 수 있다.
+[명제 6](#prop6){: data-lid="yleva" }에 의하여, $A$가 $X$에서 dense라는 것은 공집합이 아닌 $X$의 열린집합이 반드시 $A$와 만난다는 것을 의미한다. 직관적으로 $X$의 dense subset을 찾으면, 약간의 perturbation만 거치면 $X$를 전부 얻어낼 수 있다는 것으로 생각할 수 있다. 이를 더 일상적인 언어로 쓰면 $X$의 dense subset은 $X$의 <em-ko>거의 모든</em-ko> 부분을 포함한다고 생각할 수 있다.
 
 한편, 위상수학에서도 크기의 개념은 base의 크기로 주어지는데, 이는 다음 명제에 따른 것이다.
 

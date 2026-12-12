@@ -221,7 +221,7 @@ $$\Hom(U, X) \rightarrow \prod_i \Hom(U_i, X)\rightrightarrows \prod_{i, j}\Hom(
 이 equalizer라는 것이다. 이는 morphism의 descent 조건에 다름 아니다. Zariski나 étale 위상에서 이것이 성립함은 morphism이 covering 위에서 국소적으로 정해진다는 익숙한 사실이지만, fpqc처럼 거친 covering에 대해서는 결코 자명하지 않으며, 그 성립은 faithfully flat descent의 한 형태이다.
 
 ::: 정리 14
-$\Sch$ (혹은 $\Sch_{/S}$) 위의 fpqc 위상은 subcanonical이다. 즉 임의의 scheme $X$에 대하여 functor of points $h_X=\Hom_{\Sch}(-, X)$은 fpqc sheaf이다. 따라서 Zariski·étale·fppf 위상에서도 모든 representable presheaf는 sheaf이다.
+$\Sch$ (혹은 $\Sch_{/S}$) 위의 fpqc 위상은 subcanonical이다. 즉 임의의 scheme $X$에 대하여 functor of points $h_X=\Hom_{\Sch}(-, X)$은 fpqc sheaf이다. 따라서 Zariski, étale, fppf 위상에서도 모든 representable presheaf는 sheaf이다.
 :::
 
 Scheme $X$의 functor of points $h_X:\Sch^\op \rightarrow \Set$은 representable presheaf이며, big Zariski site에서 $h_X$가 sheaf라는 것은 morphism을 open covering 위에서 붙이면 직접 확인할 수 있다. [정리 14](#thm14){: data-lid="suikx" }의 핵심은 같은 $h_X$가 더 일반적인 fpqc covering에서도 sheaf condition을 만족하여, 정합적으로 주어진 morphism들이 유일하게 내려온다는 것이다. 증명의 개요는 다음과 같다. Fpqc covering은 affine open 위에서 단일 faithfully flat affine covering $\Spec B\rightarrow\Spec A$로 refine할 수 있다. 만일 target $X=\Spec R$도 affine이면 [\[스킴\] §충실평탄하강, ⁋보조정리 3](/ko/math/scheme_theory/faithfully_flat_descent#lem3){: data-lid="8y405" }의 Amitsur equalizer $A\rightarrow B\rightrightarrows B\otimes_A B$가 morphism $\Spec B\rightarrow X$을 유일한 morphism $\Spec A\rightarrow X$으로 내려보낸다. 일반적인 $X$에 대해서는 위의 faithfully flat affine morphism이 universally submersive라는 사실로 underlying continuous map을 내려보낸 뒤, $X$의 affine open들 위에서 같은 논증을 적용하여 얻은 local morphism들을 붙이면 된다.

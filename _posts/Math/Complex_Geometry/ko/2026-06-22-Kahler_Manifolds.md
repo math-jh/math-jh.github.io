@@ -46,7 +46,7 @@ $$
 로 정의한다. 또 복소값 bilinear form $h = g - i\omega$를 $(X, J, g)$의 *Hermitian form<sub>에르미트 형식</sub>*이라 한다.
 :::
 
-기본형식이 반대칭임은 $J$-invariance에서 나온다. $\omega(Y, X) = g(JY, X) = g(J(JY), JX) = g(-Y, JX) = -g(JX, Y) = -\omega(X, Y)$이므로 $\omega$는 반대칭 $2$-형식, 곧 미분 $2$-형식이다. 더 나아가 $\omega$는 $J$-불변이다. $\omega(JX, JY) = g(J^2 X, JY) = g(-X, JY) = -g(JY, X) = -\omega(Y,X) = \omega(X,Y)$이기 때문이다. $J$-불변 $2$-형식은 $(1,1)$-형식이 되며 ([§거의 복소구조, ⁋명제 7](/ko/math/complex_geometry/almost_complex_structures#prop7){: data-lid="xdjbv" }의 차수분해에서 $J$-invariance가 $(2,0)$·$(0,2)$-성분의 소멸을 강제한다), 따라서 $\omega$는 실 $(1,1)$-형식이다. 한편 $h = g - i\omega$는 $T^{1,0}X$ 위에서 Hermitian 내적의 역할을 한다. 곧 $h(X, Y) = g(X,Y) - i\, g(JX, Y)$로서 첫 변수에 $\mathbb{C}$-선형, 둘째에 반선형인 양의 Hermitian form이 되며, 이 점이 "Hermitian"이라는 이름의 근거이다.
+기본형식이 반대칭임은 $J$-invariance에서 나온다. $\omega(Y, X) = g(JY, X) = g(J(JY), JX) = g(-Y, JX) = -g(JX, Y) = -\omega(X, Y)$이므로 $\omega$는 반대칭 $2$-형식, 곧 미분 $2$-형식이다. 더 나아가 $\omega$는 $J$-불변이다. $\omega(JX, JY) = g(J^2 X, JY) = g(-X, JY) = -g(JY, X) = -\omega(Y,X) = \omega(X,Y)$이기 때문이다. $J$-불변 $2$-형식은 $(1,1)$-형식이 되며 ([§거의 복소구조, ⁋명제 7](/ko/math/complex_geometry/almost_complex_structures#prop7){: data-lid="xdjbv" }의 차수분해에서 $J$-invariance가 $(2,0)$·$(0,2)$-성분의 소멸을 강제한다), 따라서 $\omega$는 실 $(1,1)$-형식이다. 한편 $h = g - i\omega$는 $T^{1,0}X$ 위에서 Hermitian 내적의 역할을 한다. 곧 $h(X, Y) = g(X,Y) - i\, g(JX, Y)$로서 첫 변수에 $\mathbb{C}$-선형, 둘째에 반선형인 양의 Hermitian form이 되며, 이 점이 *Hermitian*이라는 이름의 근거이다.
 
 기본형식을 국소좌표로 적으면 계량의 성분이 직접 드러난다. Holomorphic coordinates $z_1, \ldots, z_n$에서 Hermitian metric의 $T^{1,0}X$-성분을
 
@@ -134,7 +134,7 @@ $$
 (2) ⟺ (1)을 본다. Levi-Civita connection은 계량과 호환되고 비틀림이 없다. $g$가 Hermitian이므로 $\omega(X, Y) = g(JX, Y)$이고, $\nabla g = 0$이므로 $\nabla\omega$와 $\nabla J$는 $\nabla\omega(X; Y, Z) = g((\nabla_X J)Y, Z)$로 직접 이어진다. 따라서 $\nabla J = 0$은 $\nabla\omega = 0$과 동치이고, $\nabla\omega = 0$이면 특히 $\omega$의 반대칭화인 $\dd{\omega}$가 소멸한다 ($\dd{\omega}(X,Y,Z) = \sum_{\text{cyc}} (\nabla_X\omega)(Y,Z)$, torsion-free이므로). 곧 (2) ⟹ (1)이다. 역의 함의 (1) ⟹ (2)가 Kähler 기하의 핵심이며, 다음과 같이 본다. $\nabla\omega$는 $g$, $J$, $\dd{\omega}$, 그리고 $N_J$ (Nijenhuis tensor)로 대수적으로 표현되는데, $J$가 적분가능하므로 [§거의 복소구조, ⁋정리 12](/ko/math/complex_geometry/almost_complex_structures#thm12){: data-lid="z86j7" }에 의해 $N_J = 0$이고 가정에서 $\dd{\omega} = 0$이므로 $\nabla\omega = 0$이 따라온다. 정밀하게는, 비틀림 없는 Levi-Civita connection에 대하여 $2\, g\big((\nabla_X J)Y, Z\big)$가 기본형식의 exterior derivative 값 $\dd{\omega}(X, Y, Z)$·$\dd{\omega}(X, JY, JZ)$와 Nijenhuis 항 $g\big(N_J(Y, Z), JX\big)$의 일차결합으로 표현된다 (각 항의 계수는 $\omega$와 $N_J$의 부호 규약에 따라 정해진다). $J$가 적분가능하여 $N_J = 0$이고 가정에서 $\dd{\omega} = 0$이므로 이 결합의 모든 항이 소멸하여 $(\nabla_X J)Y = 0$, 곧 $\nabla J = 0$을 얻는다.
 :::
 
-이 네 동치조건은 Kähler manifold를 보는 네 가지 시점을 준다. 조건 (1)은 사교적, (2)는 리만적, (3)은 국소 해석적, (4)는 복소 해석적 시점이다. 특히 (3)은 Kähler manifold가 각 점에서 평탄한 $\mathbb{C}^n$과 이차까지 구별되지 않음을 뜻하며, 이 "이차 osculation"이 Kähler 항등식과 같은 강력한 국소 공식들이 성립하는 근거이다. 조건 (2)는 holonomy group이 $U(n)$ 안에 들어감을 뜻하여, Kähler manifold를 holonomy 관점에서 특징짓는다. 조건 (4)의 local potential $\varphi$를 *Kähler potential<sub>켈러 퍼텐셜</sub>* 이라 부르며, 다음 절의 Fubini–Study metric 구성에서 핵심 도구가 된다.
+이 네 동치조건은 Kähler manifold를 보는 네 가지 시점을 준다. 조건 (1)은 사교적, (2)는 리만적, (3)은 국소 해석적, (4)는 복소 해석적 시점이다. 특히 (3)은 Kähler manifold가 각 점에서 평탄한 $\mathbb{C}^n$과 이차까지 구별되지 않음을 뜻하며, 이 <em-ko>이차 osculation</em-ko>이 Kähler 항등식과 같은 강력한 국소 공식들이 성립하는 근거이다. 조건 (2)는 holonomy group이 $U(n)$ 안에 들어감을 뜻하여, Kähler manifold를 holonomy 관점에서 특징짓는다. 조건 (4)의 local potential $\varphi$를 *Kähler potential<sub>켈러 퍼텐셜</sub>* 이라 부르며, 다음 절의 Fubini–Study metric 구성에서 핵심 도구가 된다.
 
 ## 예시
 

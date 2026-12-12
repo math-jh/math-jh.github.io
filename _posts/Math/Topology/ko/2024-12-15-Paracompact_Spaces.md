@@ -138,7 +138,7 @@ Paracompact 공간의 가장 풍부한 공급원 가운데 하나는 metric spac
 
 첫째 조건의 국소유한성은 둘째 조건의 합 $\sum_i\phi_i(x)$이 각 점의 어떤 근방에서 유한합으로 환원되어 실제로 의미를 가지도록 보장한다. 종속성 조건 $\supp\phi_i\subseteq U_i$은 각 $\phi_i$가 $U_i$ 바깥에서는 물론 $U_i$의 경계 부근에서까지 소멸함을 뜻하므로, $U_i$ 위에서만 정의된 국소적 자료에 $\phi_i$를 곱하면 그 곱을 $X$ 전체로 $0$을 채워 연속적으로 연장할 수 있게 된다. 이것이 partition of unity가 국소 구성을 대역화하는 원리이다.
 
-존재 증명의 관건은 정규성만으로는 부족하고, 덮개를 두 번 "수축"시켜 닫힌집합이 여전히 전체를 덮게 만드는 데에 있다. 이를 위한 보조정리를 먼저 마련한다. Family $(U_i)_{i\in I}$가 *point-finite<sub>점별유한</sub>*라는 것은 각 점 $x\in X$가 유한 개의 $U_i$에만 속하는 것을 말하며, locally finite family는 언제나 point-finite이다.
+존재 증명의 관건은 정규성만으로는 부족하고, 덮개를 두 번 <em-ko>수축</em-ko>시켜 닫힌집합이 여전히 전체를 덮게 만드는 데에 있다. 이를 위한 보조정리를 먼저 마련한다. Family $(U_i)_{i\in I}$가 *point-finite<sub>점별유한</sub>*라는 것은 각 점 $x\in X$가 유한 개의 $U_i$에만 속하는 것을 말하며, locally finite family는 언제나 point-finite이다.
 
 ::: 보조정리 10 (Shrinking lemma)
 Normal space $X$의 point-finite open covering $(U_\alpha)_{\alpha\in J}$가 주어졌다 하자. 그럼 open covering $(V_\alpha)_{\alpha\in J}$가 존재하여 모든 $\alpha$에 대하여 $\cl(V_\alpha)\subseteq U_\alpha$가 성립한다.

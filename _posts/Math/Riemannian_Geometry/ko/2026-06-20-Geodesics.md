@@ -14,7 +14,7 @@ published: false
 
 ---
 
-[§리만 계량, ⁋정의 2](/ko/math/riemannian_geometry/Riemannian_metric#def2){: data-lid="0oxed" }에서 우리는 Riemannian manifold $(M, g)$ 위의 곡선 $\gamma$에 길이를 부여했다. 유클리드 공간에서 두 점을 잇는 최단 곡선은 직선이며, 직선은 가속도가 $0$인 곡선이기도 하다. 일반적인 Riemannian manifold에서 "가속도가 $0$"이라는 조건을 정식화하려면 곡선을 따른 미분, 즉 [§접속, ⁋정의 1](/ko/math/riemannian_geometry/connection#def1){: data-lid="y5i0b" }의 connection이 필요하다. 이 글에서는 길이와 더불어 다루기 쉬운 *에너지* functional을 도입하고, 그 제1변분을 통해 가속도가 소멸하는 곡선, 즉 *측지선*을 에너지의 임계 곡선으로 특징짓는다.
+[§리만 계량, ⁋정의 2](/ko/math/riemannian_geometry/Riemannian_metric#def2){: data-lid="0oxed" }에서 우리는 Riemannian manifold $(M, g)$ 위의 곡선 $\gamma$에 길이를 부여했다. 유클리드 공간에서 두 점을 잇는 최단 곡선은 직선이며, 직선은 가속도가 $0$인 곡선이기도 하다. 일반적인 Riemannian manifold에서 가속도가 $0$이라는 조건을 정식화하려면 곡선을 따른 미분, 즉 [§접속, ⁋정의 1](/ko/math/riemannian_geometry/connection#def1){: data-lid="y5i0b" }의 connection이 필요하다. 이 글에서는 길이와 더불어 다루기 쉬운 *에너지* functional을 도입하고, 그 제1변분을 통해 가속도가 소멸하는 곡선, 즉 *측지선*을 에너지의 임계 곡선으로 특징짓는다.
 
 ## 길이 범함수와 에너지 범함수
 

@@ -93,7 +93,7 @@ $(1) \Rightarrow (2)$. $f$가 $\Omega$에서 holomorphic이고 $z_0 \in \Omega$�
 $(2) \Rightarrow (1)$. $z_0 \in \Omega$을 임의로 잡으면 가정에 의해 어떤 근방 $D(z_0, r) \subseteq \Omega$에서 $f(z) = \sum_{n} a_n (z - z_0)^n$이 성립한다. 수렴하는 멱급수의 합은 그 수렴원판에서 holomorphic이므로 ([§복소정칙함수, ⁋정리 9](/ko/math/complex_analysis/holomorphic_functions#thm9){: data-lid="nmopn" }) $f$는 $D(z_0, r)$에서, 특히 $z_0$에서 복소미분가능하다. $z_0$이 임의였으므로 $f$는 $\Omega$의 모든 점에서 복소미분가능하고, 따라서 $\Omega$에서 holomorphic이다 ([§복소정칙함수, ⁋정의 2](/ko/math/complex_analysis/holomorphic_functions#def2){: data-lid="iewxu" }).
 :::
 
-[정리 3](#thm3){: data-lid="mca1l" }은 복소해석에서 "holomorphic"와 "해석적"이라는 두 용어가 같은 함수족을 가리킴을 확정한다. Holomorphicity는 한 번의 복소미분가능성이라는 국소적 미분 조건으로 정의되고 해석성은 멱급수 전개라는 대수적·해석적 조건으로 정의되지만, 복소변수에서는 둘이 정확히 겹친다. 이 동치 덕분에 holomorphic function을 다룰 때 미분의 관점과 급수의 관점을 자유로이 오갈 수 있으며, 한쪽에서 자명한 사실이 다른 쪽에서는 비자명한 정리가 되기도 한다. 실변수와의 결정적 차이는 $(2) \Rightarrow (1)$이 아니라 $(1) \Rightarrow (2)$에 있다. 실해석에서는 무한미분가능성이 해석성을 함의하지 않지만, 복소변수에서는 한 번의 미분가능성이 이미 해석성을 강제한다.
+[정리 3](#thm3){: data-lid="mca1l" }은 복소해석에서 holomorphic과 해석적이라는 두 용어가 같은 함수족을 가리킴을 확정한다. Holomorphicity는 한 번의 복소미분가능성이라는 국소적 미분 조건으로 정의되고 해석성은 멱급수 전개라는 대수적·해석적 조건으로 정의되지만, 복소변수에서는 둘이 정확히 겹친다. 이 동치 덕분에 holomorphic function을 다룰 때 미분의 관점과 급수의 관점을 자유로이 오갈 수 있으며, 한쪽에서 자명한 사실이 다른 쪽에서는 비자명한 정리가 되기도 한다. 실변수와의 결정적 차이는 $(2) \Rightarrow (1)$이 아니라 $(1) \Rightarrow (2)$에 있다. 실해석에서는 무한미분가능성이 해석성을 함의하지 않지만, 복소변수에서는 한 번의 미분가능성이 이미 해석성을 강제한다.
 
 ## 항별 미분과 적분
 

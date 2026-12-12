@@ -154,7 +154,7 @@ $$\cdots\overset{\delta}{\rightarrow}L_iF(A)\rightarrow L_iF(B)\rightarrow L_iF(
 Enough projective를 갖는 abelian category $\mathcal{A}$와, 임의의 right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$를 생각하자. 그럼 derived functor들 $L_nF$는 universal $\delta$-functor들이다. 
 :::
 
-위에서의 논의와 마찬가지로, 우리는 left exact functor에 대해서도 right derived functor를 정의할 수 있다. 그 정의는 [정의 4](#def4){: data-lid="2m78g" }의 "dual"이다.
+위에서의 논의와 마찬가지로, 우리는 left exact functor에 대해서도 right derived functor를 정의할 수 있다. 그 정의는 [정의 4](#def4){: data-lid="2m78g" }의 *dual*이다.
 
 ::: 정의 9
 Left exact functor $F:\mathcal{A}\rightarrow \mathcal{B}$가 주어졌다 하고, $\mathcal{A}$가 enough injective를 갖는다 하자. 그럼 $F$의 *right derived functor<sub>오른쪽 유도함자</sub>*들 $R^i F$를 다음의 식

@@ -46,7 +46,7 @@ $\sup S$가 존재하더라도 $S$의 원소일 필요는 없다. $S=[0,1)$의 u
 
 ## 상한의 ε-특성화
 
-[정의 2](#def2){: data-lid="b6t7n" }는 "가장 작은 upper bound"라는 최소성 조건을 담고 있어 직접 쓰기 불편하다. 실제 증명에서는 다음 형태로 바꾸어 쓴다.
+[정의 2](#def2){: data-lid="b6t7n" }는 가장 작은 upper bound라는 최소성 조건을 담고 있어 직접 쓰기 불편하다. 실제 증명에서는 다음 형태로 바꾸어 쓴다.
 
 ::: 명제 4 (상한의 ε-특성화)
 $S\subseteq\mathbb{R}$이 공집합이 아니라 하고 $\alpha\in\mathbb{R}$이라 하자. $\alpha=\sup S$인 것은 다음 두 조건이 모두 성립하는 것과 동치이다.
@@ -88,7 +88,7 @@ q'^2-2 &= \frac{(2q+2)^2-2(q+2)^2}{(q+2)^2} \\
 $S$가 $\mathbb{Q}$ 안에 상한 $\beta$를 가졌다고 하자. $1\in S$이므로 $\beta\geq 1>0$이고, 위에서 $\beta^2\neq 2$이다. $\beta^2<2$이면 $\beta'>\beta$이면서 $\beta'^2<2$이므로 $\beta'\in S$가 되어 $\beta$가 upper bound라는 데 모순이다. $\beta^2>2$이면 $\beta'<\beta$이고 $\beta'^2>2$이다. 이때 $\beta'$은 $S$의 upper bound이다. 실제로 $x\in S$가 양수이면 $x^2<2<\beta'^2$에서 $x<\beta'$이고, $x\leq 0$이면 $x<\beta'$은 자명하다. 이는 $\beta$가 가장 작은 upper bound라는 데 모순이다.
 :::
 
-같은 집합 $S$를 $\mathbb{R}$ 안에서 보면 상한을 가지며, 그 값이 아래에서 구성하는 $\sqrt{2}$이다. $\mathbb{Q}$에서 $S$의 upper bound 전체는 $\sqrt{2}$보다 큰 유리수들의 집합이고, 이 집합에는 가장 작은 원소가 없다. 완비성은 이 "있어야 할 최솟값이 빠져 있는" 상황이 $\mathbb{R}$에서는 일어나지 않는다는 공리이다.
+같은 집합 $S$를 $\mathbb{R}$ 안에서 보면 상한을 가지며, 그 값이 아래에서 구성하는 $\sqrt{2}$이다. $\mathbb{Q}$에서 $S$의 upper bound 전체는 $\sqrt{2}$보다 큰 유리수들의 집합이고, 이 집합에는 가장 작은 원소가 없다. 완비성은 이 <em-ko>있어야 할 최솟값이 빠져 있는</em-ko> 상황이 $\mathbb{R}$에서는 일어나지 않는다는 공리이다.
 
 ## 아르키메데스 성질
 
@@ -102,7 +102,7 @@ $S$가 $\mathbb{Q}$ 안에 상한 $\beta$를 가졌다고 하자. $1\in S$이므
 $\mathbb{N}$이 위로 유계라고 가정하자. $\mathbb{N}$은 공집합이 아니므로 $\alpha=\sup\mathbb{N}$이 존재한다. $\alpha-1<\alpha$이므로 $\alpha-1$은 upper bound가 아니고, $n>\alpha-1$인 자연수 $n$이 있다. 그러면 자연수 $n+1$이 $n+1>\alpha$를 만족하여 $\alpha$가 upper bound라는 데 모순이다. 따라서 $\mathbb{N}$은 위로 유계가 아니고, 임의의 $x$는 $\mathbb{N}$의 upper bound가 될 수 없으므로 $n>x$인 $n\in\mathbb{N}$이 있다. 둘째 주장은 $x=1/\varepsilon$에 적용하면 $n>1/\varepsilon$, 곧 $1/n<\varepsilon$을 얻는다.
 :::
 
-이 증명에서 $\alpha-1$을 쓴 것은 $\mathbb{N}$이 $1$씩 커지는 집합이어서 $\alpha-1$ 바로 위에 원소가 있으면 $\alpha$를 넘는 원소가 만들어지기 때문이다. [정리 6](#thm6){: data-lid="utiwg" }의 둘째 형태는 $\varepsilon$-논증에서 "$\varepsilon$보다 작은 $1/n$을 잡는다"는 단계에 그대로 쓰인다.
+이 증명에서 $\alpha-1$을 쓴 것은 $\mathbb{N}$이 $1$씩 커지는 집합이어서 $\alpha-1$ 바로 위에 원소가 있으면 $\alpha$를 넘는 원소가 만들어지기 때문이다. [정리 6](#thm6){: data-lid="utiwg" }의 둘째 형태는 $\varepsilon$-논증에서 $\varepsilon$보다 작은 $1/n$을 잡는 단계에 그대로 쓰인다.
 
 다음 예시는 상한 성질을 빼면 [정리 6](#thm6){: data-lid="rvwdv" }이 실제로 무너짐을 보인다.
 

@@ -43,7 +43,7 @@ $f$가 retraction인 경우도 symmetric이다. Right inverse $g:N\rightarrow M$
 역으로 $f$가 isomorphism이면 $f$ 자신이 section이자 retraction이므로 조건 (1)이 깨진다. 따라서 indecomposable 사이에서 조건 (1)은 $f$가 isomorphism이 아니라는 것과 같다.
 :::
 
-명제 2는 indecomposable 사이의 morphism을 다룰 때 irreducible morphism의 조건 (1)을 "isomorphism이 아니다"로 단순화할 수 있게 해 준다. 따라서 indecomposable $M,N$에 대하여 irreducible morphism $f:M\rightarrow N$이란, isomorphism이 아니면서 임의의 분해 $f=gh$에서 $h$가 split mono이거나 $g$가 split epi인 nonzero morphism이다. 이러한 morphism들이 module category에서 "한 칸 떨어진" 가장 가까운 이웃 사이의 morphism을 나타내며, Auslander–Reiten quiver의 arrow가 된다.
+명제 2는 indecomposable 사이의 morphism을 다룰 때 irreducible morphism의 조건 (1)을 "isomorphism이 아니다"로 단순화할 수 있게 해 준다. 따라서 indecomposable $M,N$에 대하여 irreducible morphism $f:M\rightarrow N$이란, isomorphism이 아니면서 임의의 분해 $f=gh$에서 $h$가 split mono이거나 $g$가 split epi인 nonzero morphism이다. 이러한 morphism들이 module category에서 <em-ko>한 칸 떨어진</em-ko> 가장 가까운 이웃 사이의 morphism을 나타내며, Auslander–Reiten quiver의 arrow가 된다.
 
 ## Almost split sequence
 

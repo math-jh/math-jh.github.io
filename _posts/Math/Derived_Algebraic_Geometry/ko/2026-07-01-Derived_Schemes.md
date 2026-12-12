@@ -46,7 +46,7 @@ Animated ring $R$에 대하여, 위상공간 $\lvert\Spec R\rvert=\Spec \pi_0(R)
 Localization $R\mapsto R[1/f]$는 $\operatorname{Ani}$에서 유도 localization, 곧 $f$의 lift를 주는 $k[\x]\rightarrow R$을 따라 취한 $R\otimes_{k[\x]}^{\mathbb{L}}k[\x,\x^{-1}]$로 잘 정의되는데, $k[\x,\x^{-1}]$이 $k[\x]$ 위에서 flat하므로 derived tensor product가 higher Tor를 낳지 않아 ([§Simplicial 가환환과 animation, ⁋명제 8](/ko/math/derived_algebraic_geometry/animated_rings#prop8){: data-lid="zmjbz" }) $\pi_i(R[1/f])=\pi_i(R)[1/f]$이다. 따라서 $D(f)\mapsto R[1/f]$의 대응은 basic open들의 교차 $D(fg)=D(f)\cap D(g)$ 위에서 정합적이며, 고전적 structure sheaf가 basis 위의 자료로부터 접착되던 것과 같은 논증으로 ([\[스킴\] §스킴, ⁋보조정리 9](/ko/math/scheme_theory/schemes#lem9){: data-lid="q3609" }) $\lvert\Spec R\rvert$ 위의 sheaf $\mathcal{O}_{\Spec R}$을 준다. 각 $\pi_i(R)$은 $\pi_0(R)$-module이므로 ([§Simplicial 가환환과 animation, ⁋명제 6](/ko/math/derived_algebraic_geometry/animated_rings#prop6){: data-lid="m5b53" }) 그 sheafification $\pi_i\mathcal{O}_{\Spec R}$은 $\Spec \pi_0(R)$ 위의 quasi-coherent sheaf가 된다. $i=0$일 때 $\pi_0(R[1/f])=\pi_0(R)[1/f]$이므로 $\pi_0\mathcal{O}_{\Spec R}$은 고전적 structure sheaf이다.
 :::
 
-[명제 2](#prop2){: data-lid="ry4jr" }는 affine derived scheme을 국소적으로 ring이 얹힌 공간으로 실현한다. 밑공간과 $\pi_0$-sheaf는 고전적 scheme $\Spec \pi_0(R)$의 그것과 정확히 같고, 새로운 정보는 오직 higher homotopy sheaf $\pi_i\mathcal{O}_{\Spec R}$ ($i\geq1$)에 담긴다. 이 sheaf들이 $\Spec \pi_0(R)$ 위의 quasi-coherent sheaf로서 "고전적 그림자 위에 얹힌 유도 두께"를 이룬다. 이제 이 국소 모형을 이어붙인다.
+[명제 2](#prop2){: data-lid="ry4jr" }는 affine derived scheme을 국소적으로 ring이 얹힌 공간으로 실현한다. 밑공간과 $\pi_0$-sheaf는 고전적 scheme $\Spec \pi_0(R)$의 그것과 정확히 같고, 새로운 정보는 오직 higher homotopy sheaf $\pi_i\mathcal{O}_{\Spec R}$ ($i\geq1$)에 담긴다. 이 sheaf들이 $\Spec \pi_0(R)$ 위의 quasi-coherent sheaf로서 <em-ko>고전적 그림자 위에 얹힌 유도 두께</em-ko>를 이룬다. 이제 이 국소 모형을 이어붙인다.
 
 ## Derived scheme과 truncation
 
@@ -167,7 +167,7 @@ $$\operatorname{vdim}(f)=\rank E_0-\rank E_1$$
 으로 정의하고, $X$이 $\Spec k$ 위에서 quasi-smooth할 때 $\operatorname{vdim}(X)=\operatorname{vdim}(X/k)$을 $X$의 *virtual dimension*이라 부른다.
 :::
 
-Tor-amplitude $[-1,0]$은 cohomological 규약의 표현이며, 우리가 쓰는 connective(homological) 규약에서는 $\LL_f$이 degree $0,1$의 두 항에 집중됨을 뜻한다. Degree $0$의 $E_0$은 smooth 접방향, 곧 Kähler differential에 해당하고, degree $1$의 $E_1$은 conormal orientation, 곧 방정식이 만드는 장애에 해당한다. 이 degree $1$ 방향이 변형이론에서 변형의 연장을 막는 장애가 사는 자리이며, quasi-smooth morphism은 그 장애가 여접 복합체 한 단계 안에 완전히 담기는 morphism이다. ([\[스킴\] §변형이론과 여접 복합체, ⁋정리 9](/ko/math/scheme_theory/deformation_theory#thm9){: data-lid="8lbd3" }) 그러므로 $\operatorname{vdim}(f)$은 "접방향의 수에서 방정식의 수를 뺀 것"으로, 고전적 codimension 계산의 유도 판본이다. 이 정의가 실제로 무엇을 재는지는 고전적 lci 및 regular embedding과의 관계에서 분명해진다.
+Tor-amplitude $[-1,0]$은 cohomological 규약의 표현이며, 우리가 쓰는 connective(homological) 규약에서는 $\LL_f$이 degree $0,1$의 두 항에 집중됨을 뜻한다. Degree $0$의 $E_0$은 smooth 접방향, 곧 Kähler differential에 해당하고, degree $1$의 $E_1$은 conormal orientation, 곧 방정식이 만드는 장애에 해당한다. 이 degree $1$ 방향이 변형이론에서 변형의 연장을 막는 장애가 사는 자리이며, quasi-smooth morphism은 그 장애가 여접 복합체 한 단계 안에 완전히 담기는 morphism이다. ([\[스킴\] §변형이론과 여접 복합체, ⁋정리 9](/ko/math/scheme_theory/deformation_theory#thm9){: data-lid="8lbd3" }) 그러므로 $\operatorname{vdim}(f)$은 <em-ko>접방향의 수에서 방정식의 수를 뺀 것</em-ko>으로, 고전적 codimension 계산의 유도 판본이다. 이 정의가 실제로 무엇을 재는지는 고전적 lci 및 regular embedding과의 관계에서 분명해진다.
 
 ::: 명제 13
 $f:X\rightarrow Y$을 derived scheme의 morphism이라 하자.
@@ -263,7 +263,7 @@ $$Z=\{0\}\times_{\mathbb{A}^1}^h\{0\}=\Spec\bigl(k\otimes_{k[\x]}^{\mathbb{L}}k\
 
 $$\operatorname{vdim}(Z)=0+0-1=-1$$
 
-의 quasi-smooth derived scheme이다. $t_0(Z)$은 한 점이지만, $\pi_1\mathcal{O}_Z=k\neq0$이 이 음의 virtual 차원을 실현한다. 곧 두 점이 직선 위에서 일반적으로 만나지 않아 기대 intersection number가 $0$이라는 사실이, Serre 공식 $\operatorname{length}\pi_0-\operatorname{length}\pi_1=1-1=0$으로 정확히 나온다. 고전적 올곱이 이를 "한 점"으로 뭉갠 자리에서, 유도 올곱은 $-1$차원의 virtual 구조를 붙든다.
+의 quasi-smooth derived scheme이다. $t_0(Z)$은 한 점이지만, $\pi_1\mathcal{O}_Z=k\neq0$이 이 음의 virtual 차원을 실현한다. 곧 두 점이 직선 위에서 일반적으로 만나지 않아 기대 intersection number가 $0$이라는 사실이, Serre 공식 $\operatorname{length}\pi_0-\operatorname{length}\pi_1=1-1=0$으로 정확히 나온다. 고전적 올곱이 이를 <em-ko>한 점</em-ko>으로 뭉갠 자리에서, 유도 올곱은 $-1$차원의 virtual 구조를 붙든다.
 
 ::: 예시 17 (derived critical locus)
 Smooth variety $U=\mathbb{A}^n=\Spec k[\x_1,\ldots,\x_n]$ 위의 함수 $f\in \mathcal{O}(U)$에 대하여, 그 미분 $\dd{f}$은 cotangent bundle $\Omega_U\cong \mathcal{O}_U^n$의 절단 $(\partial f/\partial \x_1,\ldots,\partial f/\partial \x_n)$이다. $f$의 *derived critical locus<sub>유도 임계점 자리</sub>* $\operatorname{Crit}(f)$을 $\dd{f}$의 유도 영점자리로 정의한다.

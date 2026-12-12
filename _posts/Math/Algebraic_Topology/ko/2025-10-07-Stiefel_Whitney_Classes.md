@@ -189,7 +189,7 @@ Vector bundle $E \rightarrow B$ of rank $n$과 vector bundle $F\rightarrow B$에
 
 으로 주어지는 것을 확인하면 된다.
 
-흥미로운 관찰은 $S^1$의 line bundle의 isomorphism class는 오직 두 가지, 즉 trivial line bundle과 [예시 3](#ex3){: data-lid="ux9ve" }의 line bundle 뿐이라는 것이며, 실제로 $S^1$ 위에 정의된 line bundle 중, "두 번 꼬아" 얻어지는 line bundle은 trivial line bundle과 isomorphic하다는 것을 확인할 수 있다. 이는 [명제 6](#prop6){: data-lid="grzu1" }을 보면 어느정도 예측가능한 것으로, $S^1$ 위의 line bundle의 Stiefel-Whitney class는 $H^1(S^1;\mathbb{Z}/2)$에 존재해야 하며 이는 $\mathbb{Z}/2$와 isomorphic하기 때문이다. 
+흥미로운 관찰은 $S^1$의 line bundle의 isomorphism class는 오직 두 가지, 즉 trivial line bundle과 [예시 3](#ex3){: data-lid="ux9ve" }의 line bundle 뿐이라는 것이며, 실제로 $S^1$ 위에 정의된 line bundle 중, <em-ko>두 번 꼬아</em-ko> 얻어지는 line bundle은 trivial line bundle과 isomorphic하다는 것을 확인할 수 있다. 이는 [명제 6](#prop6){: data-lid="grzu1" }을 보면 어느정도 예측가능한 것으로, $S^1$ 위의 line bundle의 Stiefel-Whitney class는 $H^1(S^1;\mathbb{Z}/2)$에 존재해야 하며 이는 $\mathbb{Z}/2$와 isomorphic하기 때문이다. 
 
 또 다른 관찰은 이들이 $\RP^1$의 tautological line bundle의 pullback이라는 것이다. $S^1$의 trivial line bundle의 경우, $S^1$의 모든 점을 $\RP^1$의 고정된 점으로 보내는 연속함수로의 pullback이며 nontrivial한 line bundle은 homeomorphism $S^1 \rightarrow \RP^1$을 통한 line bundle의 pullback이다. 
 
@@ -209,7 +209,7 @@ Vector bundle $E \rightarrow B$ of rank $n$과 vector bundle $F\rightarrow B$에
 
 따라서 우리는 (infinite) Grassmannian과 그 위의 universal bundle, 그리고 이 bundle의 Stiefel-Whitney class가 존재하는 infinite Grassmannian의 cohomology ring $H^\bullet(\Gr(k,\mathbb{R}^\infty), \mathbb{Z}/2)$에 대해 살펴보아야 한다. Grassmannian의 성질을 모두 엄밀하게 증명하는 것은 복잡한 일이므로, 이 절에서는 이들 성질에 대한 소개와, (가능하다면) 간단한 설명을 주는 것으로 만족하기로 한다.
 
-우선 우리는 $\Gr(k,\mathbb{R}^n)$의 기본적인 성질들과 cohomology ring을 살펴본다. 정의에 의해 $\Gr(k,\mathbb{R}^{n})$은 $\mathbb{R}^{n}$의 모든 $k$차원 linear subspace들의 공간이다. 예를 들어 $\Gr(1,\mathbb{R}^{n+1})$은 그 정의에 의하여 projective space $\RP^n$이다. $\Gr(k,\mathbb{R}^{n})$의 각각의 점들은 $\mathbb{R}^{n}$의 부분공간이므로, 우리는 두 점 (즉 $\mathbb{R}^{n}$의 두 $k$차원 부분공간)이 서로 얼마나 가까운지를 직관적으로 알고 있다. 이는 가령, $\mathbb{R}^{n+1}$에서 "기울기"가 비슷한 두 직선에 해당하는 점들이 $\RP^n$에서 가까운 점들인 것과 동일한 일이며, 이는 $n\times k$행렬을 이용하여 엄밀하게 정의할 수 있으며, 이 위상구조 하에서 $\Gr(k,\mathbb{R}^{n})$은 $k(n-k)$차원 compact topological manifold가 된다. 
+우선 우리는 $\Gr(k,\mathbb{R}^n)$의 기본적인 성질들과 cohomology ring을 살펴본다. 정의에 의해 $\Gr(k,\mathbb{R}^{n})$은 $\mathbb{R}^{n}$의 모든 $k$차원 linear subspace들의 공간이다. 예를 들어 $\Gr(1,\mathbb{R}^{n+1})$은 그 정의에 의하여 projective space $\RP^n$이다. $\Gr(k,\mathbb{R}^{n})$의 각각의 점들은 $\mathbb{R}^{n}$의 부분공간이므로, 우리는 두 점 (즉 $\mathbb{R}^{n}$의 두 $k$차원 부분공간)이 서로 얼마나 가까운지를 직관적으로 알고 있다. 이는 가령, $\mathbb{R}^{n+1}$에서 <em-ko>기울기</em-ko>가 비슷한 두 직선에 해당하는 점들이 $\RP^n$에서 가까운 점들인 것과 동일한 일이며, 이는 $n\times k$행렬을 이용하여 엄밀하게 정의할 수 있으며, 이 위상구조 하에서 $\Gr(k,\mathbb{R}^{n})$은 $k(n-k)$차원 compact topological manifold가 된다. 
 
 이제 이들의 cohomology ring을 살펴보자. 우리는 어차피 $\mathbb{Z}/2$-coefficient를 사용하고 있으므로, [§푸앵카레 쌍대성, ⁋정리 11](/ko/math/algebraic_topology/Poincare_duality#thm11){: data-lid="xj32j" }에 의하여, $\Gr(k,\mathbb{R}^n)$의 homology cycle을 생각해도 된다.
 

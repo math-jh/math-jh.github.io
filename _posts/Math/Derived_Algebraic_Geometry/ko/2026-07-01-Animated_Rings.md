@@ -30,7 +30,7 @@ Homotopy 이론적 정련의 출발점은 대상을 하나의 고정된 집합�
 $\Delta$의 morphism은 $i$번째 원소를 건너뛰는 단사 *coface<sub>여면</sub>* $\delta^i:[n-1]\rightarrow[n]$과 $i$번째 원소를 겹치는 전사 *codegeneracy<sub>여퇴화</sub>* $\sigma^i:[n+1]\rightarrow[n]$으로 생성되므로, simplicial object $X$는 그 image $X_n$들과 함께 *face map<sub>면 사상</sub>* $d_i=X(\delta^i):X_n\rightarrow X_{n-1}$과 *degeneracy map<sub>퇴화 사상</sub>* $s_i=X(\sigma^i):X_n\rightarrow X_{n+1}$ ($0\leq i\leq n$)으로 완전히 결정되며, 이들은 *simplicial identity<sub>단체 항등식</sub>*, 곧 face 사이의 $d_id_j=d_{j-1}d_i$ ($i<j$), face와 degeneracy 사이의 $d_is_j=s_{j-1}d_i$ ($i<j$)와 $d_js_j=d_{j+1}s_j=\id$와 $d_is_j=s_jd_{i-1}$ ($i>j+1$), 그리고 degeneracy 사이의 $s_is_j=s_{j+1}s_i$ ($i\leq j$)를 만족한다.
 :::
 
-직관적으로 $X_n$은 "$n$-단체들의 모임"이고, face map은 한 단체의 $i$번째 face를 취하며, degeneracy map은 낮은 차원의 단체를 퇴화한 높은 차원 단체로 밀어 넣는다. Ring이나 module 같은 대수적 대상 $\mathcal{C}$에서의 simplicial object는 이렇게 조합적으로 얽힌 대상들의 열로서, 하나의 대상만으로는 볼 수 없는 higher homotopy 정보를 실어 나른다. Simplicial module의 경우 이 정보는 놀랍도록 깔끔한 대수적 형태로 번역되는데, 그 다리가 normalized chain complex이다.
+직관적으로 $X_n$은 <em-ko>$n$-단체들의 모임</em-ko>이고, face map은 한 단체의 $i$번째 face를 취하며, degeneracy map은 낮은 차원의 단체를 퇴화한 높은 차원 단체로 밀어 넣는다. Ring이나 module 같은 대수적 대상 $\mathcal{C}$에서의 simplicial object는 이렇게 조합적으로 얽힌 대상들의 열로서, 하나의 대상만으로는 볼 수 없는 higher homotopy 정보를 실어 나른다. Simplicial module의 경우 이 정보는 놀랍도록 깔끔한 대수적 형태로 번역되는데, 그 다리가 normalized chain complex이다.
 
 ::: 정의 2
 Simplicial $A$-module $M$에 대하여, 각 $n$에서 degeneracy들의 image가 생성하는 부분모듈 $D_n=\sum_{i=0}^{n-1}\im(s_i)\subseteq M_n$을 잡고, *normalized chain complex<sub>정규화 사슬 복합체</sub>* $N(M)$를
@@ -69,7 +69,7 @@ $k$ 위의 finitely generated polynomial ring들이 이루는 범주를 $\operat
 $\operatorname{Poly}_k$에서의 대상, 곧 $k[\x_1,\ldots,\x_n]$을 *free animated ring<sub>자유 애니메이트 환</sub>*이라 부른다. 일반적으로 집합 $S$에 대한 free animated ring은 $S$가 첨자하는 변수들의 polynomial ring $k[\x_s]_{s\in S}$이며, 이는 밑범주로의 forgetful functor의 왼쪽 수반이 주는 자유 대상이다 ([\[범주론\] §수반함자](/ko/math/category_theory/adjoints){: data-lid="n1145" }).
 :::
 
-이 정의의 요체는 "polynomial ring은 이미 완벽하므로 손대지 않고, 나머지 ring은 polynomial ring들의 정합적 colimit으로 재구성한다"는 *nonabelian derived functor<sub>비아벨 유도 함자</sub>*의 철학이다. 한 ordinary ring $B$를 이 $\infty$-범주 안에서 보려면, $B$를 free animated ring들의 simplicial diagram $P_\bullet$의 homotopy colimit으로 실현한다. Sifted colimit을 요구하는 이유는 정확히 이것인데, 유한곱과 정합적인 colimit인 sifted colimit만이 대수 구조 (곱셈)를 colimit 뒤에도 보존하기 때문이다 ([\[범주론\] §극한](/ko/math/category_theory/limits){: data-lid="09zw3" }의 colimit 개념). 실용적으로는 Dold–Kan 대응을 통해, animated $k$-algebra를 "각 항이 polynomial ring인 simplicial commutative ring $P_\bullet$"으로 다루어도 무방하다.
+이 정의의 요체는 "polynomial ring은 이미 완벽하므로 손대지 않고, 나머지 ring은 polynomial ring들의 정합적 colimit으로 재구성한다"는 *nonabelian derived functor<sub>비아벨 유도 함자</sub>*의 철학이다. 한 ordinary ring $B$를 이 $\infty$-범주 안에서 보려면, $B$를 free animated ring들의 simplicial diagram $P_\bullet$의 homotopy colimit으로 실현한다. Sifted colimit을 요구하는 이유는 정확히 이것인데, 유한곱과 정합적인 colimit인 sifted colimit만이 대수 구조 (곱셈)를 colimit 뒤에도 보존하기 때문이다 ([\[범주론\] §극한](/ko/math/category_theory/limits){: data-lid="09zw3" }의 colimit 개념). 실용적으로는 Dold–Kan 대응을 통해, animated $k$-algebra를 각 항이 polynomial ring인 simplicial commutative ring $P_\bullet$으로 다루어도 무방하다.
 
 Animated ring $R$의 밑에 깔린 simplicial set (또는 Dold–Kan을 통한 connective complex)의 homotopy가 그 대상의 가장 기본적인 불변량이다.
 
@@ -81,7 +81,7 @@ $$\pi_i(R)=H_i\bigl(N(R_\bullet)\bigr)\qquad(i\geq0)$$
 을 $R$의 homotopy group이라 부른다. Animated ring morphism $f:R\rightarrow S$가 *약한 동치<sub>weak equivalence</sub>*라는 것은 모든 $i$에 대하여 $\pi_i(f):\pi_i(R)\rightarrow\pi_i(S)$가 isomorphism인 것, 곧 $f$가 $\pi_\ast$-isomorphism인 것을 뜻한다.
 :::
 
-$\pi_i(R)$는 Dold–Kan 대응에 의하여 normalized chain complex $N(R_\bullet)$의 $i$번째 homology이므로, 실현 $R_\bullet$의 선택에 약한 동치를 무시하면 무관한 불변량이다. 특히 $\pi_0$은 $R$이 나르는 "고전적 그림자"에 해당하고, 높은 $\pi_i$들은 ordinary ring에는 없던 순수 homotopy 정보이다. 다음 명제는 이 정보들이 어떤 대수 구조를 이루는지 밝힌다.
+$\pi_i(R)$는 Dold–Kan 대응에 의하여 normalized chain complex $N(R_\bullet)$의 $i$번째 homology이므로, 실현 $R_\bullet$의 선택에 약한 동치를 무시하면 무관한 불변량이다. 특히 $\pi_0$은 $R$이 나르는 <em-ko>고전적 그림자</em-ko>에 해당하고, 높은 $\pi_i$들은 ordinary ring에는 없던 순수 homotopy 정보이다. 다음 명제는 이 정보들이 어떤 대수 구조를 이루는지 밝힌다.
 
 ::: 명제 6
 Animated ring $R$에 대하여 $\pi_0(R)$은 자연스럽게 ordinary commutative ring이 되고, 각 $\pi_i(R)$ ($i\geq1$)은 $\pi_0(R)$-module이 된다. Ordinary ring은 정확히 $\pi_i=0$ ($i\geq1$)인 animated ring, 곧 *discrete*한 animated ring으로서 $\operatorname{Ani}(\mathrm{CRing}_k)$에 완전 충실하게 들어간다.
@@ -123,7 +123,7 @@ $$\pi_n(P_\bullet\otimes_AC)=H_n\bigl(N(P_\bullet)\otimes_AC\bigr)=\Tor_n^A(B,C)
 이다. $n=0$일 때 $\Tor_0^A(B,C)=B\otimes_AC$이고, $B$ 또는 $C$가 flat이면 $\Tor_n^A(B,C)=0$ ($n\geq1$)이므로 derived tensor product가 discrete해져 classical tensor product와 약하게 동치이다.
 :::
 
-곧 derived tensor product는 classical tensor product를 $\pi_0$으로 복원하면서, 그 위에 $\Tor$를 higher homotopy로 자동으로 실어 나른다. 이것이 "Tor가 처음부터 내장되었다"는 말의 정확한 의미이다. 이 현상의 가장 깨끗한 사례는 한 점을 자기 자신과 유도적으로 교차시킬 때 나타난다.
+곧 derived tensor product는 classical tensor product를 $\pi_0$으로 복원하면서, 그 위에 $\Tor$를 higher homotopy로 자동으로 실어 나른다. 이것이 <em-ko>Tor가 처음부터 내장되었다</em-ko>는 말의 정확한 의미이다. 이 현상의 가장 깨끗한 사례는 한 점을 자기 자신과 유도적으로 교차시킬 때 나타난다.
 
 ::: 예시 9 (점의 유도 자기교차)
 $A=k[\x]$ 위에서 원점의 coordinate ring $k=k[\x]/(\x)$을 자기 자신과 유도적으로 텐서한 $k\otimes_{k[\x]}^{\mathbb{L}}k$를 계산한다. $\x$는 $k[\x]$의 nonzerodivisor이므로, [\[호몰로지 대수학\] §Ext와 Tor, ⁋정의 7](/ko/math/homological_algebra/ext_and_tor#def7){: data-lid="buaeo" }의 Koszul resolution
@@ -143,7 +143,7 @@ $$\pi_\ast\bigl(k\otimes_{k[\x]}^{\mathbb{L}}k\bigr)\cong\Lambda_k[\varepsilon],
 
 ## 완전한 여접 복합체
 
-이제 목표였던 여접 복합체를 구성한다. Naive cotangent complex는 $B$를 polynomial algebra의 quotient로 한 번 표현한 뒤 conormal sequence의 두 항을 취한 것이었다 ([\[가환대수학\] §미분, ⁋정의 10](/ko/math/commutative_algebra/differentials#def10){: data-lid="21to7" }). 완전한 여접 복합체는 그 "한 번의 표현"을 simplicial 자유 분해로 승격하여, Kähler differential을 각 항에서 취한 뒤 normalize한다.
+이제 목표였던 여접 복합체를 구성한다. Naive cotangent complex는 $B$를 polynomial algebra의 quotient로 한 번 표현한 뒤 conormal sequence의 두 항을 취한 것이었다 ([\[가환대수학\] §미분, ⁋정의 10](/ko/math/commutative_algebra/differentials#def10){: data-lid="21to7" }). 완전한 여접 복합체는 그 <em-ko>한 번의 표현</em-ko>을 simplicial 자유 분해로 승격하여, Kähler differential을 각 항에서 취한 뒤 normalize한다.
 
 ::: 정의 10
 $A$-algebra $B$에 대하여, 각 항 $P_n$이 polynomial $A$-algebra이고 약한 동치 $P_\bullet\overset{\sim}{\rightarrow}B$를 이루는 free simplicial 분해를 택하자 (곧 $\pi_0(P_\bullet)=B$, $\pi_{>0}(P_\bullet)=0$). 이때 $B$의 $A$ 위에서의 *cotangent complex<sub>여접 복합체</sub>* $\LL_{B/A}$는 각 항의 Kähler differential을 $B$로 base change한 simplicial $B$-module

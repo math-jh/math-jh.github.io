@@ -139,7 +139,7 @@ $$f_1^{\,m_1}\cdots f_N^{\,m_N}\,H_1^{\,p_1}\cdots H_l^{\,p_l}\,e_1^{\,q_1}\cdot
 끝으로 weight 구조를 본다. $f_k\in\mathfrak{g}_{-\beta_k}$이므로 [명제 3](#prop3){: data-lid="sc2jp" }에 의하여 $f_1^{\,m_1}\cdots f_N^{\,m_N}\cdot v_\lambda^+$는 weight $\lambda-\sum_k m_k\beta_k$를 갖는다. 고정된 weight $\mu=\lambda-\sum_k m_k\beta_k$를 주는 지수 $(m_1,\ldots,m_N)$의 개수는 유한하므로 각 weight space는 유한차원이며, $M(\lambda)=\bigoplus_\mu M(\lambda)_\mu$는 weight module이다.
 :::
 
-명제 7은 $M(\lambda)$가 $\sl_2$에서의 highest weight string을 정확히 일반화함을 보여준다. $\sl_2$의 highest weight vector에서 $f$를 반복 적용하여 얻은 사슬이 ([§sl₂의 표현론, ⁋명제 4](/ko/math/lie_theory/representations_of_sl2#prop4){: data-lid="fcuog" }) 여기에서는 여러 lowering operator의 모든 정렬된 곱으로 대체되며, 그 결과 $M(\lambda)$는 infinite-dimensional weight module이 된다. Highest weight space $M(\lambda)_\lambda$는 $v_\lambda^+$ 하나로 생성되는 $1$차원이고, 다른 모든 weight는 $\lambda$에서 positive root들을 빼서 얻어지므로 $\lambda$보다 "아래"에 놓인다.
+명제 7은 $M(\lambda)$가 $\sl_2$에서의 highest weight string을 정확히 일반화함을 보여준다. $\sl_2$의 highest weight vector에서 $f$를 반복 적용하여 얻은 사슬이 ([§sl₂의 표현론, ⁋명제 4](/ko/math/lie_theory/representations_of_sl2#prop4){: data-lid="fcuog" }) 여기에서는 여러 lowering operator의 모든 정렬된 곱으로 대체되며, 그 결과 $M(\lambda)$는 infinite-dimensional weight module이 된다. Highest weight space $M(\lambda)_\lambda$는 $v_\lambda^+$ 하나로 생성되는 $1$차원이고, 다른 모든 weight는 $\lambda$에서 positive root들을 빼서 얻어지므로 $\lambda$보다 <em-ko>아래</em-ko>에 놓인다.
 
 ## Irreducible quotient
 

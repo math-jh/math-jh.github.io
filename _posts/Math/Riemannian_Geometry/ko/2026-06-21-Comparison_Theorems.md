@@ -89,7 +89,7 @@ $$\ddot{J}^i(t) + \sum_{j} a^i_j(t) J^j(t) = 0, \qquad a^i_j(t) = \langle R(E_j,
 라는 선형 이계 상미분방정식 시스템이 되며, 그 계수 $a^i_j$는 $t$에 대해 매끄럽다. 선형 상미분방정식의 표준 이론에 의해 초기조건 $J^i(t_0)$, $\dot{J}^i(t_0)$를 주면 해가 $[a, b]$ 전체에서 유일하게 존재하며, 초기자료 $(J(t_0), D_t J(t_0)) \in T_{\gamma(t_0)} M \times T_{\gamma(t_0)} M$이 $2n$차원을 이루므로 Jacobi field들의 공간도 $2n$차원이다.
 :::
 
-[명제 4](#prop4){: data-lid="lx82e" }는 Jacobi field를 "이웃한 측지선들이 $\gamma$로부터 무한소로 벌어지는 속도"로 해석하게 한다. 곡률이 이 벌어짐을 통제하는 방식이 Jacobi equation에 직접 나타난다. $R(J, \dot{\gamma})\dot{\gamma}$의 부호가 음이면 (sectional curvature가 음이면) 방정식은 $\ddot{J} = (\text{양}) J$ 꼴이 되어 해가 지수적으로 발산하므로 측지선들이 빠르게 벌어지고, 부호가 양이면 (sectional curvature가 양이면) $\ddot{J} = -(\text{양}) J$ 꼴의 진동 방정식이 되어 벌어졌던 측지선들이 다시 모인다. 이 두 양상이 각각 Cartan–Hadamard와 Bonnet–Myers의 기하학적 뿌리이다.
+[명제 4](#prop4){: data-lid="lx82e" }는 Jacobi field를 <em-ko>이웃한 측지선들이 $\gamma$로부터 무한소로 벌어지는 속도</em-ko>로 해석하게 한다. 곡률이 이 벌어짐을 통제하는 방식이 Jacobi equation에 직접 나타난다. $R(J, \dot{\gamma})\dot{\gamma}$의 부호가 음이면 (sectional curvature가 음이면) 방정식은 $\ddot{J} = (\text{양}) J$ 꼴이 되어 해가 지수적으로 발산하므로 측지선들이 빠르게 벌어지고, 부호가 양이면 (sectional curvature가 양이면) $\ddot{J} = -(\text{양}) J$ 꼴의 진동 방정식이 되어 벌어졌던 측지선들이 다시 모인다. 이 두 양상이 각각 Cartan–Hadamard와 Bonnet–Myers의 기하학적 뿌리이다.
 
 측지선을 따라 두 점에서 변분장이 동시에 소멸하는 비자명한 Jacobi field가 있으면, 그 두 점은 측지선을 따라 이웃 측지선들이 다시 한 점으로 모이는 위치이다. 이를 다음과 같이 부른다.
 

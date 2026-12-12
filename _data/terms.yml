@@ -6833,7 +6833,7 @@ E:
     url: /ko/math/manifolds/differential_forms
 - id: extreme_value_theorem
   en: extreme value theorem
-  ko: 최대·최소 정리
+  ko: 최대최소 정리
   primary: ko
   defs:
   - label: '[해석학] §연속함수의 성질'

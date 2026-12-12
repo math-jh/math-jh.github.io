@@ -121,7 +121,7 @@ B-side에서의 $q$는 위에서 살펴봤듯 superpotential의 계수로 나타
 
 $$\alpha \star_q \beta \;=\; \alpha \smile \beta + \sum_{\beta_0 \neq 0} q^{\beta_0} \sum_\gamma \langle \alpha, \beta, \gamma^\vee \rangle_{0, 3, \beta_0}\, \gamma$$
 
-으로 *quantum cup product*를 정의할 수 있고, 이 구조가 $X$의 (small) *quantum cohomology* $QH^\ast(X)$를 준다. 직관적으로, 위의 식에서 $\alpha\smile \beta$가 두 class $\alpha, \beta$의 intersection에 대한 정보를 담는다면, 그 뒤의 항들은 이 intersection이 실제로 일어나지 않고, curve class $\beta_0$을 매개로 만나는 "quantum" intersection들을 함께 고려하는 것이다. 
+으로 *quantum cup product*를 정의할 수 있고, 이 구조가 $X$의 (small) *quantum cohomology* $QH^\ast(X)$를 준다. 직관적으로, 위의 식에서 $\alpha\smile \beta$가 두 class $\alpha, \beta$의 intersection에 대한 정보를 담는다면, 그 뒤의 항들은 이 intersection이 실제로 일어나지 않고, curve class $\beta_0$을 매개로 만나는 *quantum* intersection들을 함께 고려하는 것이다. 
 
 이제 mirror symmetry statement는
 

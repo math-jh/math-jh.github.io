@@ -14,7 +14,7 @@ published: false
 
 ---
 
-지금까지 우리는 derived functor의 일반론을 만들고 ([§유도함자](/ko/math/homological_algebra/derived_functors){: data-lid="38igh" }), 그 대표적인 예시로 $\Ext$와 $\Tor$를 살펴보았다 ([§Ext와 Tor](/ko/math/homological_algebra/ext_and_tor){: data-lid="m5ad7" }). 이번 글에서는 이 기계를 group에 적용한다. Group $G$가 abelian group에 작용하는 상황은 수학 전반에서 등장하는데, 이 때 가장 기본적인 조작인 "$G$-invariant들을 취하는 것"은 exact functor가 아니다. Group cohomology는 정확히 이 functor의 derived functor이다.
+지금까지 우리는 derived functor의 일반론을 만들고 ([§유도함자](/ko/math/homological_algebra/derived_functors){: data-lid="38igh" }), 그 대표적인 예시로 $\Ext$와 $\Tor$를 살펴보았다 ([§Ext와 Tor](/ko/math/homological_algebra/ext_and_tor){: data-lid="m5ad7" }). 이번 글에서는 이 기계를 group에 적용한다. Group $G$가 abelian group에 작용하는 상황은 수학 전반에서 등장하는데, 이 때 가장 기본적인 조작인 $G$-invariant들을 취하는 것은 exact functor가 아니다. Group cohomology는 정확히 이 functor의 derived functor이다.
 
 ## G-가군
 
@@ -189,7 +189,7 @@ $$0\rightarrow M\overset{\sigma-1}{\rightarrow}M\overset{N_M}{\rightarrow}M\over
 이고, [§Ext와 Tor, ⁋명제 3](/ko/math/homological_algebra/ext_and_tor#prop3){: data-lid="zb4wx" }에 의해 이것의 cohomology가 $H^n(G;M)$이다. $\ker(\sigma-1)=M^G$이므로 주장의 식들을 얻는다.
 :::
 
-즉 유한 cyclic group의 cohomology는 주기 $2$를 갖는다. 특히 $H^1$은 "norm이 $0$인 원소들"을 "자명한 이유로 norm이 $0$인 원소들"로 나눈 것으로, 이 quotient가 사라지는지를 묻는 것이 고전적인 Hilbert의 정리 90의 내용이다.
+즉 유한 cyclic group의 cohomology는 주기 $2$를 갖는다. 특히 $H^1$은 norm이 $0$인 원소들을 <em-ko>자명한 이유로</em-ko> norm이 $0$인 원소들로 나눈 것으로, 이 quotient가 사라지는지를 묻는 것이 고전적인 Hilbert의 정리 90의 내용이다.
 
 ::: 참고 9
 Group cohomology의 낮은 degree들은 모두 고전적인 대수학의 문제들과 연결된다. $H^1$이 crossed homomorphism을 분류하는 것을 [명제 6](#prop6){: data-lid="avy5a" }에서 보았고, $H^2(G;M)$은 abelian kernel $M$을 갖는 $G$의 extension들을 분류한다는 것이 알려져 있다. ([\[군론\] §군의 확장](/ko/math/group_theory/extensions){: data-lid="s1ud3" }) 또, Galois extension $\mathbb{L}/\mathbb{K}$에 대하여 $\Gal(\mathbb{L}/\mathbb{K})$가 $\mathbb{L}^\times$에 작용하는 상황의 cohomology를 *Galois cohomology*라 부르며, 이 경우 $H^1$이 자명하다는 것이 Hilbert의 정리 90이다. 이들 각각은 별도의 글에서 다루기로 한다.

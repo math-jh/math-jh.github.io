@@ -98,7 +98,7 @@ $v \in \sigma$를 $v = \sum_{\rho \in \sigma(1)} c_\rho v_\rho$ ($c_\rho \ge 0$)
 
 $$\langle u_{\sigma'}, v\rangle = \sum_{\rho \in \sigma(1)} c_\rho \langle u_{\sigma'}, v_\rho\rangle \ge -\sum_{\rho \in \sigma(1)} c_\rho = \langle u_\sigma, v\rangle$$
 
-이며, 등호는 $c_\rho > 0$인 모든 $\rho$에 대해 $\langle u_{\sigma'}, v_\rho\rangle = -1$, 즉 $u_{\sigma'} \in F_\rho$일 때만 정확하게 성립한다. 그런데 facet의 vertex 구조에 의해 "$u_{\sigma'} \in F_\rho$"는 "$\rho \in \sigma'(1)$"과 동치이므로, 등호 성립 조건은 $v$가 $\sigma \cap \sigma'$의 ray들만으로 결합된다는 것이고 이는 정확히 $v \in \sigma \cap \sigma'$이다. 이로써 strict convexity가 증명된다.
+이며, 등호는 $c_\rho > 0$인 모든 $\rho$에 대해 $\langle u_{\sigma'}, v_\rho\rangle = -1$, 즉 $u_{\sigma'} \in F_\rho$일 때만 정확하게 성립한다. 그런데 facet의 vertex 구조에 의해 $u_{\sigma'} \in F_\rho$는 $\rho \in \sigma'(1)$과 동치이므로, 등호 성립 조건은 $v$가 $\sigma \cap \sigma'$의 ray들만으로 결합된다는 것이고 이는 정확히 $v \in \sigma \cap \sigma'$이다. 이로써 strict convexity가 증명된다.
 
 반대로 $X_\Sigma$가 Gorenstein Fano라고 가정하자. $-K_{X_\Sigma}$가 Cartier이므로 각 maximal cone $\sigma$에 대해 $m_\sigma \in M$이 존재하여 $\langle m_\sigma, v_\rho \rangle = -1$ for all $\rho \in \sigma(1)$이다. 이제
 
@@ -169,7 +169,7 @@ $$K_V = (K_X + V)\vert_V = (K_X - K_X)\vert_V = 0$$
 
 위에서 언급했듯 $X_\Delta$와 $X_{\Delta^\circ}$ 사이의 관계는 쉽게 드러나는 종류의 것이 아니며, 이 글의 남은 부분에서 이를 엄밀하게 설명하는 것 또한 불가능하다. 이 둘은 mirror symmetry를 통해 서로 관련되어 있는데, 이는 한 마디로, 두 개의 (보통 isomorphic하지 않은) Calabi-Yau variety가 Hodge 데이터의 특정 대칭을 통해 *짝지어진다*는 가설이다.
 
-[명제 7](#prop7){: data-lid="cmxaq" }의 결론 $K_V = 0$은 (거의) 정확히 *Calabi-Yau variety*를 특징짓는 대수적인 조건이라는 점에서, $V$가 이 mirror symmetry의 무대 위로 올라올 여지를 준다. 마찬가지로 동일한 construction을 $X_{\Delta^\circ}$에서도 반복하면 우리는 이 $V$의 "mirror pair" $V^\circ$ 또한 정의할 수 있을 것이다. 
+[명제 7](#prop7){: data-lid="cmxaq" }의 결론 $K_V = 0$은 (거의) 정확히 *Calabi-Yau variety*를 특징짓는 대수적인 조건이라는 점에서, $V$가 이 mirror symmetry의 무대 위로 올라올 여지를 준다. 마찬가지로 동일한 construction을 $X_{\Delta^\circ}$에서도 반복하면 우리는 이 $V$의 *mirror pair* $V^\circ$ 또한 정의할 수 있을 것이다. 
 
 그러나 일반적으로 reflexive polytope $\Delta$로부터 만들어진 $X_\Delta$는 singular하며, 이로 인해 두 가지 미묘한 문제가 생긴다.
 

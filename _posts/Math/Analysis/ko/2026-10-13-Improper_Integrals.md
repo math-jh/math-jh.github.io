@@ -51,7 +51,7 @@ $[1,\infty)$ 쪽은 $p \gt 1$, $(0,1]$ 쪽은 $p \lt 1$이므로 경계 $p = 1$�
 $f : [a,\infty) \rightarrow \mathbb{R}$가 모든 $[a,t]$에서 Riemann integrable이라 하자. $\int_a^\infty f$가 수렴하는 것과 다음이 동치이다. 임의의 $\varepsilon \gt 0$에 대하여 $M$이 존재하여 $b \gt c \gt M$이면 $\lvert\int_c^b f\rvert \lt \varepsilon$이다.
 :::
 
-$[a,\beta)$, $\beta$ 유한의 경우에는 "$b \gt c \gt M$"을 "$\beta - \delta \lt c \lt b \lt \beta$"로 바꾸면 증명이 그대로 성립한다.
+$[a,\beta)$, $\beta$ 유한의 경우에는 $b \gt c \gt M$을 $\beta - \delta \lt c \lt b \lt \beta$로 바꾸면 증명이 그대로 성립한다.
 
 ::: 증명
 $F(t) = \int_a^t f$로 두면 $\int_c^b f = F(b) - F(c)$이므로, 주장은 $\lim_{t \rightarrow \infty} F(t)$가 존재하는 것과 $F$가 Cauchy 조건을 만족하는 것의 동치이다.

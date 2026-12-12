@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§적분](/ko/math/manifolds/integration){: data-lid="i9343" }에서 우리는 oriented manifold 위에서 differential form을 적분하는 방법을 살펴보았다. 미적분학의 기본정리를 이 언어로 일반화하기 위해서는 "영역과 그 boundary"를 다룰 수 있어야 하는데, 지금까지의 manifold는 모든 점이 유클리드 공간의 열린집합과 닮아 있어 boundary라 부를 만한 점이 없다. 이번 글에서는 model 공간을 유클리드 공간에서 반공간으로 바꾸어 이 문제를 해결한다.
+[§적분](/ko/math/manifolds/integration){: data-lid="i9343" }에서 우리는 oriented manifold 위에서 differential form을 적분하는 방법을 살펴보았다. 미적분학의 기본정리를 이 언어로 일반화하기 위해서는 영역과 그 boundary를 다룰 수 있어야 하는데, 지금까지의 manifold는 모든 점이 유클리드 공간의 열린집합과 닮아 있어 boundary라 부를 만한 점이 없다. 이번 글에서는 model 공간을 유클리드 공간에서 반공간으로 바꾸어 이 문제를 해결한다.
 
 ## 반공간과 매끄러운 함수
 

@@ -48,7 +48,7 @@ $$0 \rightarrow \mathbb{Z} \rightarrow \mathcal{O}_X \xrightarrow{f\mapsto e^{2\
 의 long exact sequence는 connecting homomorphism $\delta: H^1(X, \mathcal{O}_X^{\ast}) \rightarrow H^2(X, \mathbb{Z})$를 준다. Line bundle은 transition cocycle $\{g_{\alpha\beta}\} \in H^1(X, \mathcal{O}_X^{\ast})$로 분류되며 ([§선다발과 벡터다발](/ko/math/algebraic_varieties/line_bundles){: data-lid="3wquc" }), $c_1(\mathcal{L}) = \delta([\mathcal{L}])$이 위상적 $c_1$과 일치한다. 한편 section $s$를 국소적으로 $s_\alpha$로 적으면 $s_\alpha = g_{\alpha\beta}s_\beta$이고 $D = \divisor(s)$는 국소방정식 $s_\alpha = 0$으로 주어지므로, $\delta$를 추적하면 $\delta([\mathcal{L}])$이 $D$의 cycle class $[D]$와 일치한다. 다른 section $s'$를 택하면 $s'/s$가 전역 유리함수이므로 $\divisor(s') - \divisor(s) = \divisor(s'/s)$는 principal divisor이고, principal divisor의 cycle class는 $0$이므로 $[D]$는 $s$에 무관하다. 위상적 추적의 자세한 계산은 [Hart], [BT]로 미룬다.
 :::
 
-즉 line bundle의 $c_1$은 임의의 section의 영점 자리이며 그 class는 section 선택에 무관한데, 이것이 Chern class의 기하학적 원형이다. 대수적으로는 이 등식이 $A^1(X) = \mathrm{Pic}(X)$에서 성립하고, cycle class map을 거쳐 $H^2(X, \mathbb{Z})$로 보내진 것이 위의 명제이다. 같은 그림이 높은 rank로도 이어진다. Globally generated rank $r$ 다발 $\mathcal{E}$의 generic section $s$는 codimension $r$의 영점자리 $Z(s)$를 가지며 그 class가 top Chern class $c_r(\mathcal{E})$이다. 더 일반적으로 generic section $s_1, \ldots, s_{r-p+1}$을 택하면, 이들이 fiber에서 일차종속이 되는 점들의 자리인 *degeneracy locus*는 codimension $p$의 cycle이고 그 class가 $c_p(\mathcal{E})$이다 ([Ful]). 요컨대 $c_p(\mathcal{E})$는 "$\mathcal{E}$가 $r-p+1$개의 독립 section을 갖지 못하게 하는 obstruction"을 재는 cycle이다.
+즉 line bundle의 $c_1$은 임의의 section의 영점 자리이며 그 class는 section 선택에 무관한데, 이것이 Chern class의 기하학적 원형이다. 대수적으로는 이 등식이 $A^1(X) = \mathrm{Pic}(X)$에서 성립하고, cycle class map을 거쳐 $H^2(X, \mathbb{Z})$로 보내진 것이 위의 명제이다. 같은 그림이 높은 rank로도 이어진다. Globally generated rank $r$ 다발 $\mathcal{E}$의 generic section $s$는 codimension $r$의 영점자리 $Z(s)$를 가지며 그 class가 top Chern class $c_r(\mathcal{E})$이다. 더 일반적으로 generic section $s_1, \ldots, s_{r-p+1}$을 택하면, 이들이 fiber에서 일차종속이 되는 점들의 자리인 *degeneracy locus*는 codimension $p$의 cycle이고 그 class가 $c_p(\mathcal{E})$이다 ([Ful]). 요컨대 $c_p(\mathcal{E})$는 $\mathcal{E}$가 $r-p+1$개의 독립 section을 갖지 못하게 하는 obstruction을 재는 cycle이다.
 
 Line bundle의 tensor product·쌍대는 $c_1$과 다음과 같이 잘 맞물린다.
 
@@ -63,7 +63,7 @@ Line bundle의 tensor product·쌍대는 $c_1$과 다음과 같이 잘 맞물린
 Line bundle은 transition cocycle로 $H^1(X, \mathcal{O}_X^{\ast})$의 원소를 주며, tensor product는 cocycle의 곱(즉 $H^1$에서의 덧셈)에, dual은 역원에 대응한다. [명제 2](#prop2){: data-lid="5aogd" }의 $c_1 = \delta$는 group homomorphism $H^1(X, \mathcal{O}_X^{\ast}) \rightarrow H^2(X, \mathbb{Z})$이므로 곱을 합으로, 역원을 음수로 보낸다. 따라서 1과 2가 성립한다. Divisor의 언어로도 같은 결론을 얻는다. $\mathcal{L} = \mathcal{O}_X(D)$, $\mathcal{M} = \mathcal{O}_X(E)$이면 $\mathcal{L} \otimes \mathcal{M} = \mathcal{O}_X(D+E)$, $\mathcal{L}^{\vee} = \mathcal{O}_X(-D)$이므로 [명제 2](#prop2){: data-lid="p63be" }로부터 $c_1$이 더해지고 부호가 뒤집힌다.
 :::
 
-이처럼 line bundle에서는 $c_1$이 $\mathrm{Pic}(X) \rightarrow H^2(X, \mathbb{Z})$의 group homomorphism으로 완전히 이해된다. 일반적인 vector bundle은 line bundle들의 direct sum으로 분해되지 않지만, 이는 실계수 다항식이 실수 위에서는 인수분해되지 않아도 복소수로 올라가면 일차식들로 쪼개지는 것과 같다. 다음의 splitting principle은 이 "extension"의 기하학적 버전으로, 임의의 다발의 Chern class 계산을 line bundle의 경우로 환원해 준다.
+이처럼 line bundle에서는 $c_1$이 $\mathrm{Pic}(X) \rightarrow H^2(X, \mathbb{Z})$의 group homomorphism으로 완전히 이해된다. 일반적인 vector bundle은 line bundle들의 direct sum으로 분해되지 않지만, 이는 실계수 다항식이 실수 위에서는 인수분해되지 않아도 복소수로 올라가면 일차식들로 쪼개지는 것과 같다. 다음의 splitting principle은 이 *extension*의 기하학적 버전으로, 임의의 다발의 Chern class 계산을 line bundle의 경우로 환원해 준다.
 
 ## Projective bundle 공식과 splitting principle
 
@@ -120,7 +120,7 @@ $$c_\t(\mathcal{E}) = \prod_{i=1}^r (1 + x_i\t)$$
 이며, 따라서 $c_k(\mathcal{E})$는 $x_1, \ldots, x_r$의 $k$차 elementary symmetric polynomial이다.
 :::
 
-Chern root $x_i$ 자체는 $Y$ 위에서만 정의되지만, $c_k(\mathcal{E})$는 이들의 대칭함수이므로 $x_i$의 선택과 순서에 무관하게 $H^{\ast}(X)$로 내려온다. 즉 Chern class를 "root"로 분해해 다항식처럼 다루되, 대칭함수만 취해 $X$로 되돌아오는 것이다. 한편 Chern polynomial의 한 가지 불편은 direct sum이 곱으로 나타난다는 점인데(Whitney), 곱을 합으로 바꾸는 $\exp$를 사용하면 이를 덧셈으로 정리할 수 있다.
+Chern root $x_i$ 자체는 $Y$ 위에서만 정의되지만, $c_k(\mathcal{E})$는 이들의 대칭함수이므로 $x_i$의 선택과 순서에 무관하게 $H^{\ast}(X)$로 내려온다. 즉 Chern class를 *root*로 분해해 다항식처럼 다루되, 대칭함수만 취해 $X$로 되돌아오는 것이다. 한편 Chern polynomial의 한 가지 불편은 direct sum이 곱으로 나타난다는 점인데(Whitney), 곱을 합으로 바꾸는 $\exp$를 사용하면 이를 덧셈으로 정리할 수 있다.
 
 ::: 정의 8
 Chern root $x_1, \ldots, x_r$를 갖는 vector bundle $\mathcal{E}$의 *Chern character<sub>천 지표</sub>*를

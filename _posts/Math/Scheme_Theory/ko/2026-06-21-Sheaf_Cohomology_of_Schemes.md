@@ -155,7 +155,7 @@ $$\x_0^{a_0}\cdots\x_n^{a_n}, \qquad \sum_{j=0}^n a_j=d,\quad a_j\geq 0\ \text{f
 
 로 $A$ 위에서 생성되며, coboundary map 또한 동일한 교대합 공식으로 주어진다. 그곳의 증명은 coboundary map이 monomial의 지수벡터 $a=(a_0,\ldots, a_n)$을 바꾸지 않는다는 것에서 출발하여 Čech complex를 $a$마다의 부분복합체로 쪼갠다. 지수가 음수인 자리들의 집합을 $N_{<0}(a)$라 하면 위의 조건은 $\x^a$가 $D_+(\x_{i_0}\cdots\x_{i_p})$ 위에서 regular한 것이 $N_{<0}(a)\subseteq\{i_0,\ldots, i_p\}$와 동치라는 말이므로, $a$에 대응하는 부분복합체는 $N_{<0}(a)$를 포함하는 첨자 부분집합들이 이루는 simplex의 cochain complex가 된다. 그럼 $N_{<0}(a)$가 공집합인 경우 $q=0$에만, 전체집합인 경우 $q=n$에만 기여하고 그 사이인 경우에는 아무것도 기여하지 않아 세 경우가 한 번에 나온다. 이 논증은 계수가 체라는 것을 전혀 쓰지 않고 각 부분복합체가 자유 $A$-module들로 이루어진다는 것만 쓰므로, 그 증명을 $A$-계수로 그대로 읽으면 위의 결과를 얻는다.
 
-마지막으로 $q=n$, $d\leq -n-1$에서 얻어지는 공간이 표기 $A[\x_0^{-1},\ldots, \x_n^{-1}]_{-d-n-1}$로 적히는 이유는 [\[대수다양체\] §사영공간의 코호몰로지, ⁋명제 1](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop1){: data-lid="7jzn4" } 직후의 설명과 동일하다. 즉 모든 지수가 $-1$ 이하인 $d$차 monomial들을 $\y_j=\x_j^{-1}$로 치환하면 모든 지수가 $1$ 이상인 $\lvert d\rvert$차 monomial들이 되고, 여기에서 공통인수 $\y_0\cdots\y_n$을 덜어내면 $\lvert d\rvert-(n+1)=-d-n-1$차의 "음의 degree" monomial 공간과 일대일로 대응한다.
+마지막으로 $q=n$, $d\leq -n-1$에서 얻어지는 공간이 표기 $A[\x_0^{-1},\ldots, \x_n^{-1}]_{-d-n-1}$로 적히는 이유는 [\[대수다양체\] §사영공간의 코호몰로지, ⁋명제 1](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop1){: data-lid="7jzn4" } 직후의 설명과 동일하다. 즉 모든 지수가 $-1$ 이하인 $d$차 monomial들을 $\y_j=\x_j^{-1}$로 치환하면 모든 지수가 $1$ 이상인 $\lvert d\rvert$차 monomial들이 되고, 여기에서 공통인수 $\y_0\cdots\y_n$을 덜어내면 $\lvert d\rvert-(n+1)=-d-n-1$차의 <em-ko>음의 degree</em-ko> monomial 공간과 일대일로 대응한다.
 :::
 
 ## Noetherian projective scheme 위의 연접층

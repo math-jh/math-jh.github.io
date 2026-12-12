@@ -18,13 +18,13 @@ published: false
 
 [§Verdier duality](/ko/math/sheaf_theory/verdier_duality){: data-lid="9iq7u" }에서 우리는 임의의 morphism에 대해 작동하는 Verdier dual functor $\mathbf{D}_X = R\mathcal{H}om(-, \omega_X)$를 도입하고, constructible complex 위에서 그것이 $\mathbf{D}_X^2 \cong \id$인 anti-equivalence임을 확인하였다. 그 글의 마지막에서 본 node $X = \{xy = 0\} \subseteq \mathbb{C}^2$의 dualizing complex 계산은 특이공간에서 일어나는 결정적인 현상을 드러냈다. ([§Verdier duality, ⁋예시 10](/ko/math/sheaf_theory/verdier_duality#ex10){: data-lid="a80ht" }) smooth variety에서는 $\omega_X \cong k_X[n]$이어서 상수 sheaf의 Verdier dual이 자기 자신의 shift로 돌아오지만, singular point가 있으면 $\omega_X$가 더 이상 shift된 상수 sheaf가 아니므로 $\mathbf{D}_X(k_X) = \omega_X \not\cong k_X[n]$이고, 따라서 통상적 cohomology가 Poincaré duality를 잃는다.
 
-이 글의 목표는 이 결함을 구조적으로 해소하는 것이다. 우리는 constructible derived category $D^b_c(X)$ 안에서, $\mathbf{D}_X$에 대해 자기쌍대이면서 abelian category를 이루는 충만한 부분범주를 찾고자 한다. 그러한 범주의 대상은 상수 sheaf의 단순한 shift가 아니라 singular point에 맞추어 "중간"으로 절단된 complex이며, 그 가운데 자기쌍대인 simple 대상이 바로 intersection cohomology를 계산하는 IC sheaf이다. 이 부분범주를 *perverse sheaf<sub>perverse 층</sub>*의 범주라 부른다. 그것을 정의하는 도구는 triangulated category 위의 새로운 종류의 절단 구조인 t-structure이며, perverse sheaf의 범주는 한 특정한 t-structure의 heart로 나타난다.
+이 글의 목표는 이 결함을 구조적으로 해소하는 것이다. 우리는 constructible derived category $D^b_c(X)$ 안에서, $\mathbf{D}_X$에 대해 자기쌍대이면서 abelian category를 이루는 충만한 부분범주를 찾고자 한다. 그러한 범주의 대상은 상수 sheaf의 단순한 shift가 아니라 singular point에 맞추어 <em-ko>중간</em-ko>으로 절단된 complex이며, 그 가운데 자기쌍대인 simple 대상이 바로 intersection cohomology를 계산하는 IC sheaf이다. 이 부분범주를 *perverse sheaf<sub>perverse 층</sub>*의 범주라 부른다. 그것을 정의하는 도구는 triangulated category 위의 새로운 종류의 절단 구조인 t-structure이며, perverse sheaf의 범주는 한 특정한 t-structure의 heart로 나타난다.
 
 이 글 전체에서 $X$는 complex algebraic variety 또는 복소해석공간이고, 계수는 고정된 field $k$를 택한다. $\dim$은 항상 복소 차원을 가리킨다. 이는 [§Verdier duality](/ko/math/sheaf_theory/verdier_duality){: data-lid="7d934" }이 실 위상 차원으로 shift를 적었던 것과 다른 규약인데, perverse sheaf의 middle perversity는 복소 차원으로 normalize할 때 Verdier duality와 군더더기 없이 맞아떨어지기 때문이다. 복소 $n$차원 smooth variety는 실 $2n$차원이므로 [§Verdier duality, ⁋정리 9](/ko/math/sheaf_theory/verdier_duality#thm9){: data-lid="t3wqo" }의 $\omega_X \cong k_X[2n]$이 성립하고, 따라서 $\mathbf{D}_X(k_X[n]) \cong k_X[2n][-n] = k_X[n]$이 되어 복소 차원만큼 shift한 $k_X[n]$이 자기쌍대가 된다. 이 normalization이 아래 perverse t-structure의 핵심 규약이다.
 
 ## t-structure의 정의
 
-Triangulated category는 그 자체로 abelian category가 아니다. ([\[호몰로지 대수학\] §유도범주, ⁋정의 12](/ko/math/homological_algebra/derived_categories#def12){: data-lid="qa2gj" }) 유도 범주 $D(\mathcal{A})$에는 kernel과 cokernel이 없고, 대신 distinguished triangle이 short exact sequence의 역할을 대신한다. 그러나 $D(\mathcal{A})$에는 원래의 abelian category $\mathcal{A}$가 degree $0$에 집중된 complex로 다시 박혀 있으며, 임의의 complex에서 그 cohomology object $H^i \in \mathcal{A}$를 뽑아내는 functor가 있다. T-structure는 이 "어느 degree에 놓여 있는가"라는 정보와 "cohomology를 뽑아 abelian category로 떨어뜨리는" 조작을 임의의 triangulated category 위에서 공리화한 것이다.
+Triangulated category는 그 자체로 abelian category가 아니다. ([\[호몰로지 대수학\] §유도범주, ⁋정의 12](/ko/math/homological_algebra/derived_categories#def12){: data-lid="qa2gj" }) 유도 범주 $D(\mathcal{A})$에는 kernel과 cokernel이 없고, 대신 distinguished triangle이 short exact sequence의 역할을 대신한다. 그러나 $D(\mathcal{A})$에는 원래의 abelian category $\mathcal{A}$가 degree $0$에 집중된 complex로 다시 박혀 있으며, 임의의 complex에서 그 cohomology object $H^i \in \mathcal{A}$를 뽑아내는 functor가 있다. T-structure는 이 <em-ko>어느 degree에 놓여 있는가</em-ko>라는 정보와 <em-ko>cohomology를 뽑아 abelian category로 떨어뜨리는</em-ko> 조작을 임의의 triangulated category 위에서 공리화한 것이다.
 
 ::: 정의 1
 Triangulated category $\mathcal{T}$ 위의 *t-structure<sub>t-구조</sub>*는 충만한 부분범주들의 쌍 $(\mathcal{T}^{\leq 0}, \mathcal{T}^{\geq 0})$로서, $\mathcal{T}^{\leq n} := \mathcal{T}^{\leq 0}[-n]$, $\mathcal{T}^{\geq n} := \mathcal{T}^{\geq 0}[-n]$으로 적을 때 다음 세 조건을 만족하는 것이다.
@@ -36,7 +36,7 @@ $$A \rightarrow X \rightarrow B \xrightarrow{+1}$$
 이 존재하여 $A \in \mathcal{T}^{\leq 0}$, $B \in \mathcal{T}^{\geq 1}$이다.
 :::
 
-직관적으로 $\mathcal{T}^{\leq 0}$은 "degree $0$ 이하에 놓인" 대상들, $\mathcal{T}^{\geq 0}$은 "degree $0$ 이상에 놓인" 대상들의 모임이다. Shift $[-n]$이 complex를 $n$칸 뒤로 밀므로 ([\[호몰로지 대수학\] §유도범주, ⁋정의 4](/ko/math/homological_algebra/derived_categories#def4){: data-lid="oh6w7" }), $\mathcal{T}^{\leq n} = \mathcal{T}^{\leq 0}[-n]$은 "degree $n$ 이하"를 뜻하고 첫째 조건은 $\mathcal{T}^{\leq 0} \subseteq \mathcal{T}^{\leq 1} \subseteq \cdots$, $\cdots \subseteq \mathcal{T}^{\geq 1} \subseteq \mathcal{T}^{\geq 0}$이라는 단조성을 말한다. 둘째 조건은 낮은 degree의 대상에서 더 높은 degree의 대상으로 가는 morphism이 없다는 것이며, 셋째 조건은 임의의 대상을 낮은 부분 $A$와 높은 부분 $B$로 쪼개는 삼각형의 존재를 보장한다. 이 삼각형은 사실 유일하며, 그로부터 절단 functor가 나온다.
+직관적으로 $\mathcal{T}^{\leq 0}$은 <em-ko>degree $0$ 이하에 놓인</em-ko> 대상들, $\mathcal{T}^{\geq 0}$은 <em-ko>degree $0$ 이상에 놓인</em-ko> 대상들의 모임이다. Shift $[-n]$이 complex를 $n$칸 뒤로 밀므로 ([\[호몰로지 대수학\] §유도범주, ⁋정의 4](/ko/math/homological_algebra/derived_categories#def4){: data-lid="oh6w7" }), $\mathcal{T}^{\leq n} = \mathcal{T}^{\leq 0}[-n]$은 <em-ko>degree $n$ 이하</em-ko>를 뜻하고 첫째 조건은 $\mathcal{T}^{\leq 0} \subseteq \mathcal{T}^{\leq 1} \subseteq \cdots$, $\cdots \subseteq \mathcal{T}^{\geq 1} \subseteq \mathcal{T}^{\geq 0}$이라는 단조성을 말한다. 둘째 조건은 낮은 degree의 대상에서 더 높은 degree의 대상으로 가는 morphism이 없다는 것이며, 셋째 조건은 임의의 대상을 낮은 부분 $A$와 높은 부분 $B$로 쪼개는 삼각형의 존재를 보장한다. 이 삼각형은 사실 유일하며, 그로부터 절단 functor가 나온다.
 
 ::: 명제 2
 $(\mathcal{T}^{\leq 0}, \mathcal{T}^{\geq 0})$이 t-structure이면 포함 functor $\mathcal{T}^{\leq n} \hookrightarrow \mathcal{T}$는 오른쪽 수반 $\tau_{\leq n}: \mathcal{T} \rightarrow \mathcal{T}^{\leq n}$을, 포함 functor $\mathcal{T}^{\geq n} \hookrightarrow \mathcal{T}$는 왼쪽 수반 $\tau_{\geq n}: \mathcal{T} \rightarrow \mathcal{T}^{\geq n}$을 가진다. 각 $X$에 대해 [정의 1](#def1){: data-lid="ld7r9" }의 절단 삼각형은 유일하게 결정되며 $X$에 functorial하고, 표준적으로
@@ -88,7 +88,7 @@ $$\tau_{\leq 0} C^\bullet = (\cdots \rightarrow C^{-1} \rightarrow \ker d^0 \rig
 
 ## Perverse (middle) t-structure
 
-이제 무대를 constructible derived category로 옮긴다. $X$ 위의 bounded constructible complex들이 이루는 충만한 삼각부분범주 $D^b_c(X)$는 [§Verdier duality, ⁋정의 6](/ko/math/sheaf_theory/verdier_duality#def6){: data-lid="os4jo" }에서 정의하였고, 그것이 여섯 functor와 Verdier dual functor $\mathbf{D}_X$ 모두에 대해 닫혀 있음을 그 글에서 확인하였다. Standard t-structure는 cohomology sheaf $\mathcal{H}^i(\mathcal{F})$가 어느 degree에서 살아 있는지만 보지만, constructible 세계에서는 각 $\mathcal{H}^i$가 support를 갖는 부분다양체의 *차원*이라는 추가 정보가 있다. Middle perversity t-structure는 degree와 차원을 한꺼번에 묶어, "cohomology가 높은 degree로 갈수록 support가 그만큼 작아질 것"을 요구한다.
+이제 무대를 constructible derived category로 옮긴다. $X$ 위의 bounded constructible complex들이 이루는 충만한 삼각부분범주 $D^b_c(X)$는 [§Verdier duality, ⁋정의 6](/ko/math/sheaf_theory/verdier_duality#def6){: data-lid="os4jo" }에서 정의하였고, 그것이 여섯 functor와 Verdier dual functor $\mathbf{D}_X$ 모두에 대해 닫혀 있음을 그 글에서 확인하였다. Standard t-structure는 cohomology sheaf $\mathcal{H}^i(\mathcal{F})$가 어느 degree에서 살아 있는지만 보지만, constructible 세계에서는 각 $\mathcal{H}^i$가 support를 갖는 부분다양체의 *차원*이라는 추가 정보가 있다. Middle perversity t-structure는 degree와 차원을 한꺼번에 묶어, cohomology가 높은 degree로 갈수록 support가 그만큼 작아질 것을 요구한다.
 
 ::: 정의 6
 $\mathcal{F}^\bullet \in D^b_c(X)$의 cohomology sheaf의 support를 $\operatorname{supp}\mathcal{H}^i(\mathcal{F}^\bullet) := \overline{\{x \in X \mid \mathcal{H}^i(\mathcal{F}^\bullet)_x \neq 0\}}$로 적는다. *perverse t-structure* (middle perversity)를 다음 충만한 부분범주들로 정의한다.
@@ -107,7 +107,7 @@ Support 조건은 degree $i$가 커질수록 support의 차원이 $-i$ 이하로
 
 {% diagram Math/Sheaf_Theory/Perverse_Sheaves-1.svg width="16.10em" alt="degree i와 cohomology sheaf의 support 차원에서 support 조건이 허용하는 삼각형" %}
 
-Cosupport 조건은 이 제약을 $\mathbf{D}_X$로 옮긴 것으로, biduality $\mathbf{D}_X^2 \cong \id$ ([§Verdier duality, ⁋정리 7](/ko/math/sheaf_theory/verdier_duality#thm7){: data-lid="syppz" }) 덕분에 두 조건이 $\mathbf{D}_X$ 아래에서 정확히 맞교환된다. Smooth connected $n$차원 variety $X$ 위의 finite rank local system $L$에 대해 $L[n]$을 보면, $\mathcal{H}^{-n}(L[n]) = L$의 support가 $X$ 전체이므로 $\dim X = n \leq -(-n) = n$이 등호로 성립하고 다른 degree의 cohomology가 없어 support 조건을 만족하며, $\mathbf{D}_X(L[n]) \cong L^\vee[n]$ 역시 같은 이유로 support 조건을 만족하므로 $L[n] \in \operatorname{Perv}(X)$이다. 이것이 이름의 "middle"이 가리키는 normalization이다.
+Cosupport 조건은 이 제약을 $\mathbf{D}_X$로 옮긴 것으로, biduality $\mathbf{D}_X^2 \cong \id$ ([§Verdier duality, ⁋정리 7](/ko/math/sheaf_theory/verdier_duality#thm7){: data-lid="syppz" }) 덕분에 두 조건이 $\mathbf{D}_X$ 아래에서 정확히 맞교환된다. Smooth connected $n$차원 variety $X$ 위의 finite rank local system $L$에 대해 $L[n]$을 보면, $\mathcal{H}^{-n}(L[n]) = L$의 support가 $X$ 전체이므로 $\dim X = n \leq -(-n) = n$이 등호로 성립하고 다른 degree의 cohomology가 없어 support 조건을 만족하며, $\mathbf{D}_X(L[n]) \cong L^\vee[n]$ 역시 같은 이유로 support 조건을 만족하므로 $L[n] \in \operatorname{Perv}(X)$이다. 이것이 이름의 *middle*이 가리키는 normalization이다.
 
 ::: 정리 7
 $({}^{p}D^{\leq 0}(X), {}^{p}D^{\geq 0}(X))$은 $D^b_c(X)$ 위의 bounded t-structure이다. 따라서 $\operatorname{Perv}(X)$은 abelian category이고, 그 위의 cohomology functor ${}^{p}\mathcal{H}^i: D^b_c(X) \rightarrow \operatorname{Perv}(X)$이 정의된다. 또한 Verdier dual functor는 $\mathbf{D}_X({}^{p}D^{\leq 0}) = {}^{p}D^{\geq 0}$, $\mathbf{D}_X({}^{p}D^{\geq 0}) = {}^{p}D^{\leq 0}$을 만족하므로 $\operatorname{Perv}(X)$을 자기 자신으로 보내며, $\operatorname{Perv}(X)$은 Noetherian이자 Artinian, 즉 모든 대상이 유한 길이를 가진다.
@@ -132,7 +132,7 @@ $$\operatorname{Perv}(\{\ast\}) \cong \operatorname{Vec}^{fd}_k$$
 
 ## IC 층과 intermediate extension
 
-[정리 7](#thm7){: data-lid="0sko1" }에 의해 $\operatorname{Perv}(X)$은 유한 길이의 abelian category이므로, Jordan–Hölder 의미에서 그 simple 대상이 모든 perverse sheaf의 구성 벽돌이 된다. 우리는 이 simple 대상을 명시적으로 구성한다. 그 도구는 열린 부분 위의 perverse sheaf를 전체로 "중간만큼" 연장하는 functor이다. 두 극단적 연장인 $j_!$과 $Rj_\ast$은 일반적으로 perverse sheaf를 perverse sheaf로 보내지 않지만, 그 perverse cohomology 사이의 자연 morphism의 image를 취하면 perverse sheaf가 되며 이것이 intermediate extension이다.
+[정리 7](#thm7){: data-lid="0sko1" }에 의해 $\operatorname{Perv}(X)$은 유한 길이의 abelian category이므로, Jordan–Hölder 의미에서 그 simple 대상이 모든 perverse sheaf의 구성 벽돌이 된다. 우리는 이 simple 대상을 명시적으로 구성한다. 그 도구는 열린 부분 위의 perverse sheaf를 전체로 <em-ko>중간만큼</em-ko> 연장하는 functor이다. 두 극단적 연장인 $j_!$과 $Rj_\ast$은 일반적으로 perverse sheaf를 perverse sheaf로 보내지 않지만, 그 perverse cohomology 사이의 자연 morphism의 image를 취하면 perverse sheaf가 되며 이것이 intermediate extension이다.
 
 ::: 정의 10
 Open embedding $j: U \hookrightarrow X$와 perverse sheaf $\mathcal{F} \in \operatorname{Perv}(U)$에 대해, 표준 morphism $j_! \mathcal{F} \rightarrow Rj_\ast \mathcal{F}$에 perverse cohomology ${}^{p}\mathcal{H}^0$을 적용하여 얻는 $\operatorname{Perv}(X)$ 안의 morphism의 image
@@ -144,7 +144,7 @@ $$\operatorname{IC}_Z(L) := (i_Z)_\ast j_{!\ast}(L[d]) \in \operatorname{Perv}(X
 
 정의에서 $L[d]$는 smooth $d$차원 variety $U_Z$ 위의 perverse sheaf이고 ([예시 8](#ex8){: data-lid="ijdoo" }), closed embedding에 대한 $(i_Z)_\ast$은 perverse sheaf를 perverse sheaf로 보내는 t-exact functor이므로 $\operatorname{IC}_Z(L)$은 $X$ 위의 perverse sheaf이다. Support는 $Z$이며, $Z$의 smooth한 부분으로 제한하면 $L[d]$로 돌아온다. $X$ 자신이 irreducible이고 $L$이 trivial rank $1$ local system이면 $\operatorname{IC}_X := \operatorname{IC}_X(k_{U})$로 적고, 이것이 $X$의 intersection cohomology를 계산하는 complex이다. Smooth한 $X$에서는 $U = X$, $j = \id$이므로 $\operatorname{IC}_X = k_X[\dim X]$이 되어 [예시 8](#ex8){: data-lid="w3dg5" }의 상수 sheaf shift로 환원된다.
 
-Intermediate extension의 결정적 성질은 그것이 열린 부분 위의 자료를 closed 부분으로 "과잉도 부족도 없이" 연장한다는 것이며, 이를 부분대상과 quotient object의 support로 특징짓는다.
+Intermediate extension의 결정적 성질은 그것이 열린 부분 위의 자료를 closed 부분으로 <em-ko>과잉도 부족도 없이</em-ko> 연장한다는 것이며, 이를 부분대상과 quotient object의 support로 특징짓는다.
 
 ::: 명제 11
 Open embedding $j: U \hookrightarrow X$, closed 보충 $i: Z = X \setminus U \hookrightarrow X$와 $\mathcal{F} \in \operatorname{Perv}(U)$에 대해 다음이 성립한다.
@@ -222,7 +222,7 @@ $\Delta^\ast$ 위의 rank $r$ local system $L$의 monodromy를 $T: V \rightarrow
 
 세 자료 모두 $T_\Psi = \id + \operatorname{var}\circ\operatorname{can} = T$이 되어 [정리 15](#thm15){: data-lid="5tvyy" }의 가역성 조건을 만족함을 즉시 확인할 수 있다 (monodromy $T$는 자동으로 automorphism이다). 표준 morphism $j_!(L[1]) \rightarrow Rj_\ast(L[1])$은 자료의 morphism $(\id_V, T - \id): (V, V, \id, T-\id) \rightarrow (V, V, T-\id, \id)$으로 나타나고 ($\Psi$ 위에서는 항등, $\Phi$ 위에서는 $T - \id$), 그 image가 바로 셋째 자료
 $$\big(V,\ \im(T - \id),\ \operatorname{can} = (T - \id)\ \text{(전사)},\ \operatorname{var} = \text{포함}\big)$$
-으로, 곧 $\operatorname{can}$이 전사이고 $\operatorname{var}$이 단사인 intermediate extension이다. 이는 [명제 11](#prop11){: data-lid="m3zgs" }이 추상적으로 기술한 "$Z = \{0\}$에 support를 가진 부분대상·quotient object의 부재"를 선형대수로 본 것인데, $\{0\}$에 support를 가진 자료는 $\Psi = 0$인 것 ($\Phi$만 있는 skyscraper)이고, $\operatorname{can}$ 전사성이 그러한 quotient object를, $\operatorname{var}$ 단사성이 그러한 부분대상을 배제한다. 실제로 stalk와 costalk는 $i^{-1}M$이 complex $[\Psi \xrightarrow{\operatorname{can}} \Phi]$로, $i^! M$이 $[\Phi \xrightarrow{\operatorname{var}} \Psi]$로 계산되므로, $\operatorname{can}$이 isomorphic하면 $i^{-1} = 0$ (extension by zero, 곧 $j_!$)이고 $\operatorname{var}$이 isomorphic하면 $i^! = 0$ (곧 $Rj_\ast$)임이 위 자료와 일관된다.
+으로, 곧 $\operatorname{can}$이 전사이고 $\operatorname{var}$이 단사인 intermediate extension이다. 이는 [명제 11](#prop11){: data-lid="m3zgs" }이 추상적으로 기술한 $Z = \{0\}$에 support를 가진 부분대상·quotient object의 부재를 선형대수로 본 것인데, $\{0\}$에 support를 가진 자료는 $\Psi = 0$인 것 ($\Phi$만 있는 skyscraper)이고, $\operatorname{can}$ 전사성이 그러한 quotient object를, $\operatorname{var}$ 단사성이 그러한 부분대상을 배제한다. 실제로 stalk와 costalk는 $i^{-1}M$이 complex $[\Psi \xrightarrow{\operatorname{can}} \Phi]$로, $i^! M$이 $[\Phi \xrightarrow{\operatorname{var}} \Psi]$로 계산되므로, $\operatorname{can}$이 isomorphic하면 $i^{-1} = 0$ (extension by zero, 곧 $j_!$)이고 $\operatorname{var}$이 isomorphic하면 $i^! = 0$ (곧 $Rj_\ast$)임이 위 자료와 일관된다.
 
 Monodromy가 trivial한 특수한 경우 $T = \id$ (상수 sheaf $k_{\Delta^\ast}$)에서는 $T - \id = 0$이므로 $\im(T - \id) = 0$이고, 따라서 $\operatorname{IC}_\Delta(k) \leftrightarrow (V, 0, 0, 0)$, 곧 vanishing cycle이 없는 자료가 되어 $j_{!\ast}(k_{\Delta^\ast}[1]) = k_\Delta[1]$이 [예시 8](#ex8){: data-lid="fzqr6" }의 smooth한 경우로 환원된다. 반면 $j_!$과 $Rj_\ast$은 이때 $\Phi = V \neq 0$인 자료를 주어, 원점에서 $V$만큼의 잉여를 가진 채 perverse sheaf로 남는다. 이 잉여가 [참고 9](#rmk9){: data-lid="gmbr2" }에서 본 특이공간의 잉여 stalk와 같은 종류의 현상이며, intermediate extension이 그것을 정확히 깎아 내어 자기쌍대 대상을 만든다.
 

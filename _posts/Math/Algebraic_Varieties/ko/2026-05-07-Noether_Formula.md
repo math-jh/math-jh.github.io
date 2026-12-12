@@ -77,7 +77,7 @@ $$12\rchi(\mathcal{O}_S)=K_S^2+\rchi_{\mathrm{top}}(S)$$
 [명제 2](#prop2){: data-lid="e4ewl" }에 의해 $c_2(S)=\rchi_{\mathrm{top}}(S)$이므로, 이를 Noether formula의 $c_2(S)$에 대입하면 즉각적으로 결과를 얻는다. $\square$
 :::
 
-[따름정리 4](#cor4){: data-lid="cyfjv" }는 Noether formula를 기하-위상적 관점에서 재해석한다. $K_S^2$은 surface의 "대수적 복잡도"를, $\rchi_{\mathrm{top}}(S)$는 "위상적 복잡도"를 측정하며, 이들의 합이 항상 $12$의 배수가 된다는 사실은 놀라운 정수성 조건을 제공한다.
+[따름정리 4](#cor4){: data-lid="cyfjv" }는 Noether formula를 기하-위상적 관점에서 재해석한다. $K_S^2$은 surface의 <em-ko>대수적 복잡도</em-ko>를, $\rchi_{\mathrm{top}}(S)$는 <em-ko>위상적 복잡도</em-ko>를 측정하며, 이들의 합이 항상 $12$의 배수가 된다는 사실은 놀라운 정수성 조건을 제공한다.
 
 ## 지표와의 관계
 

@@ -67,7 +67,7 @@ $$0\rightarrow \Hom_{\lMod{A}}(P_0,N)\rightarrow \Hom_{\lMod{A}}(P_1, N)\rightar
 
 $$0\rightarrow \Hom_{\lMod{A}}(M, I^0)\rightarrow \Hom_{\lMod{A}}(M, I^1)\rightarrow\cdots$$
 
-을 생각할 수도 있을 것인데, 이들 두 결과가 같아야 비로소 $\Ext$를 "잘" 정의했다고 할 수 있을 것이다. 마찬가지로 $\Tor$도 다음의 두 chain complex
+을 생각할 수도 있을 것인데, 이들 두 결과가 같아야 비로소 $\Ext$를 <em-ko>잘</em-ko> 정의했다고 할 수 있을 것이다. 마찬가지로 $\Tor$도 다음의 두 chain complex
 
 $$\cdots\rightarrow P_1\otimes_AN \rightarrow P_0\otimes_AN \rightarrow0$$
 

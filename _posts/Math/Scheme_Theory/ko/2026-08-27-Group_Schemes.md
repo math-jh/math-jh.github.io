@@ -141,7 +141,7 @@ $$\ker(-)^n=\Spec\left(\mathbb{Z}[\x,\x^{-1}]\otimes_{\mathbb{Z}[\y,\y^{-1}]}\ma
 
 $$\Delta:B\rightarrow B\otimes_AB,\qquad \epsilon:B\rightarrow A,\qquad \iota:B\rightarrow B$$
 
-으로 나타난다. Group object의 결합법칙·항등원·역원 조건도 각각 coassociativity·counit·antipode 조건으로 뒤집히는데, 우리는 마침 이러한 대상을 정의한 적이 있다. ([\[범주론\] §모노이드 대상, ⁋정의 7](/ko/math/category_theory/monoid_objects#def7){: data-lid="04omd" }) 그럼 symmetric monoidal category $(\rMod{A},\otimes_A,A)$의 Hopf monoid object를 *Hopf algebra<sub>호프 대수</sub>*라고 부르며, 우리가 다루는 경우에서는 $B$가 commutative ring이라 가정하면 충분하다. 그럼 다음을 기대하는 것이 자연스럽다.
+으로 나타난다. Group object의 결합법칙, 항등원, 역원 조건도 각각 coassociativity, counit, antipode 조건으로 뒤집히는데, 우리는 마침 이러한 대상을 정의한 적이 있다. ([\[범주론\] §모노이드 대상, ⁋정의 7](/ko/math/category_theory/monoid_objects#def7){: data-lid="04omd" }) 그럼 symmetric monoidal category $(\rMod{A},\otimes_A,A)$의 Hopf monoid object를 *Hopf algebra<sub>호프 대수</sub>*라고 부르며, 우리가 다루는 경우에서는 $B$가 commutative ring이라 가정하면 충분하다. 그럼 다음을 기대하는 것이 자연스럽다.
 
 ::: 정리 6
 Ring $A$에 대하여, $\Spec$은 commutative Hopf $A$-algebra들의 category와 $\Spec A$ 위의 affine group scheme들의 category 사이의 anti-equivalence를 준다. 이 대응 아래에서 $\Delta,\epsilon,\iota$는 각각 $\mu_G,\epsilon_G,\iota_G$에 대응한다.

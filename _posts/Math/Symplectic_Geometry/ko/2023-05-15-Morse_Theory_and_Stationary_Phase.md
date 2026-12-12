@@ -285,7 +285,7 @@ $$\operatorname{Hess}_p(h) = -\begin{pmatrix} b_1 & -b_2 \\ -b_2 & -b_1 \end{pma
 $n$차원의 경우 [정리 6](#thm6){: data-lid="ibcy7" }의 복소 버전 (holomorphic Morse lemma)에 의해 적당한 좌표에서 $W = W(p) + \left(\sum_{i=1}^n z_i^2\right)/2$로 쓸 수 있고, 위 1차원 계산이 각 $z_i$-direction에 독립적으로 적용되어 signature $(n, n)$, Morse index $n$.
 :::
 
-기하적으로는 complex 구조 $J$ (즉 $i$를 곱하는 operator)가 $\operatorname{Hess}_p(h)$의 양·음 eigenspace를 서로 swap한다는 사실 ($HJ = -JH$, anti-$J$-invariance)로 해석할 수 있으며, 이는 두 eigenspace의 차원이 자동으로 $n$씩 split됨을 강제한다. Holomorphic이라는 가정이 real-valued Morse function이 항상 *saddle* (index $n$)만 갖도록 만들어, real Morse 이론의 "극대점 (index $2n$)"이나 "극소점 (index $0$)" 타입은 holomorphic setting에서 존재할 수 없다.
+기하적으로는 complex 구조 $J$ (즉 $i$를 곱하는 operator)가 $\operatorname{Hess}_p(h)$의 양·음 eigenspace를 서로 swap한다는 사실 ($HJ = -JH$, anti-$J$-invariance)로 해석할 수 있으며, 이는 두 eigenspace의 차원이 자동으로 $n$씩 split됨을 강제한다. Holomorphic이라는 가정이 real-valued Morse function이 항상 *saddle* (index $n$)만 갖도록 만들어, real Morse 이론의 극대점 (index $2n$)이나 극소점 (index $0$) 타입은 holomorphic setting에서 존재할 수 없다.
 
 [명제 15](#prop15){: data-lid="5tlb1" }로부터, $\Gamma_p$는 $X$의 실차원의 절반에 해당하는 real submanifold이며, 정확히 적분의 수렴 조건 $\operatorname{Re}(W/\hbar)\rightarrow -\infty$를 따라가는 경로의 다발이 된다. 정의에 의해 $h$는 $\Gamma_p$ 위에서 $p$에서 최소를 가지므로 $\operatorname{Re}(W/\hbar)$는 $p$에서 최대를 가지며, $\Gamma_p$를 따라 무한대로 가면 $\operatorname{Re}(W/\hbar)\rightarrow-\infty$이다. 따라서 적분
 

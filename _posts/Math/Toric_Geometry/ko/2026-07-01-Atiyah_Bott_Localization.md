@@ -16,7 +16,7 @@ published: false
 
 ---
 
-앞 글에서 torus $T=(S^1)^n$이 작용하는 공간의 equivariant cohomology $H_T^\bullet(X)$이 항상 $H_T^\bullet(\mathrm{pt})=\mathbb{Q}[t_1,\ldots,t_n]$ 위의 algebra이며, fixed point로의 restriction이 그 구조를 거의 결정한다는 현상을 보았다. ([§동변 코호몰로지, ⁋예시 6](/ko/math/toric_geometry/equivariant_cohomology#ex6){: data-lid="5j2lb" }) 이 글의 목표는 그 "거의"를 정확한 정리로 바꾸는 것이다. 곧 $H_T^\bullet(\mathrm{pt})$의 $0$이 아닌 원소들을 모두 가역으로 만들면 (polynomial ring의 field of fractions로 넘어가면) $H_T^\bullet(X)$이 fixed locus $X^T$의 equivariant cohomology와 동형이 됨을 보인다. 이것이 Atiyah–Bott와 Berline–Vergne의 *localization theorem*이며, 그 즉각적 귀결로 콤팩트 variety 위의 equivariant 적분이 fixed point 각각에서의 국소적 기여의 유한합으로 계산된다는 Atiyah–Bott–Berline–Vergne 공식을 얻는다.
+앞 글에서 torus $T=(S^1)^n$이 작용하는 공간의 equivariant cohomology $H_T^\bullet(X)$이 항상 $H_T^\bullet(\mathrm{pt})=\mathbb{Q}[t_1,\ldots,t_n]$ 위의 algebra이며, fixed point로의 restriction이 그 구조를 거의 결정한다는 현상을 보았다. ([§동변 코호몰로지, ⁋예시 6](/ko/math/toric_geometry/equivariant_cohomology#ex6){: data-lid="5j2lb" }) 이 글의 목표는 그 <em-ko>거의</em-ko>를 정확한 정리로 바꾸는 것이다. 곧 $H_T^\bullet(\mathrm{pt})$의 $0$이 아닌 원소들을 모두 가역으로 만들면 (polynomial ring의 field of fractions로 넘어가면) $H_T^\bullet(X)$이 fixed locus $X^T$의 equivariant cohomology와 동형이 됨을 보인다. 이것이 Atiyah–Bott와 Berline–Vergne의 *localization theorem*이며, 그 즉각적 귀결로 콤팩트 variety 위의 equivariant 적분이 fixed point 각각에서의 국소적 기여의 유한합으로 계산된다는 Atiyah–Bott–Berline–Vergne 공식을 얻는다.
 
 이 글 전체에서 $T=(S^1)^n$은 $n$차원 torus, $M$은 $T$가 매끄럽게 작용하는 콤팩트 oriented smooth variety이며, 계수는 $\mathbb{Q}$로 둔다. 그럼 $T$가 connected이므로 작용은 방향을 보존하고, base ring을
 
@@ -165,7 +165,7 @@ $$j_G^\ast J(\beta)=j_G^\ast j_{G\ast}\left(\frac{\beta_G}{e_T(N_G)}\right)=e_T(
 
 $$\alpha=\sum_F j_{F\ast}\left(\frac{i_F^\ast\alpha}{e_T(N_F)}\right)\quad\text{in }H_T^\bullet(M)_{\mathrm{loc}}$$
 
-이 항상 성립한다. 이는 [§동변 코호몰로지, ⁋예시 6](/ko/math/toric_geometry/equivariant_cohomology#ex6){: data-lid="sbhi7" }에서 관찰한 "fixed point로의 restriction이 거의 단사"라는 현상의 정확한 형태이다. Equivariantly formal한 경우 ([§동변 코호몰로지, ⁋정의 8](/ko/math/toric_geometry/equivariant_cohomology#def8){: data-lid="zr79k" }) 에는 restriction map이 localization 이전에도 단사이므로, localization은 단사성을 전사성까지 끌어올리는 역할만 한다.
+이 항상 성립한다. 이는 [§동변 코호몰로지, ⁋예시 6](/ko/math/toric_geometry/equivariant_cohomology#ex6){: data-lid="sbhi7" }에서 관찰한 <em-ko>fixed point로의 restriction이 거의 단사</em-ko>라는 현상의 정확한 형태이다. Equivariantly formal한 경우 ([§동변 코호몰로지, ⁋정의 8](/ko/math/toric_geometry/equivariant_cohomology#def8){: data-lid="zr79k" }) 에는 restriction map이 localization 이전에도 단사이므로, localization은 단사성을 전사성까지 끌어올리는 역할만 한다.
 
 ## Atiyah–Bott–Berline–Vergne integration formula
 
@@ -209,7 +209,7 @@ $$\int_M e_T(TM)=\sum_{p}\frac{e_T(N_p)}{e_T(N_p)}=\sum_p 1=\#M^T$$
 이다. 한편 $\int_M e_T(TM)$은 degree $2m-2m=0$의 $R$-원소, 곧 상수이며, $t_i=0$으로 보내면 보통의 적분 $\int_M e(TM)$가 된다. 보통의 Euler class를 fundamental class 위에서 평가한 값이 Euler characteristic $\chi(M)$이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, §§오일러 특성류](/ko/math/algebraic_topology/characteristic_classes#오일러-특성류){: data-lid="tbj01" }) $\int_M e_T(TM)=\chi(M)$이고, 따라서 $\chi(M)=\#M^T$이다. 양의 차원 성분이 있는 일반적 경우에는 각 성분에서 $i_F^\ast e_T(TM)=e_T(TF)\smile e_T(N_F)$이므로 ($TM\vert_F=TF\oplus N_F$에 대한 Whitney 합 공식) ABBV의 피적분은 $e_T(TF)\smile e_T(N_F)/e_T(N_F)=e_T(TF)$이고, $T$가 $F$ 위에서 자명하게 작용하므로 $\int_F e_T(TF)=\int_F e(TF)=\chi(F)$가 되어 $\chi(M)=\sum_F\chi(F)$를 얻는다.
 :::
 
-곧 Atiyah–Bott–Berline–Vergne 공식은 위상적 불변량인 Euler characteristic을 "fixed point를 세는" 조합적 양으로 바꾸어 주며, 이는 콤팩트 Lie group 작용에 대한 고전적인 결과를 equivariant integration의 특수한 경우로 회수한다.
+곧 Atiyah–Bott–Berline–Vergne 공식은 위상적 불변량인 Euler characteristic을 <em-ko>fixed point를 세는</em-ko> 조합적 양으로 바꾸어 주며, 이는 콤팩트 Lie group 작용에 대한 고전적인 결과를 equivariant integration의 특수한 경우로 회수한다.
 
 ## 예시: 사영공간
 
@@ -251,7 +251,7 @@ $$\int_{\mathbb{P}^n}\zeta^n=\sum_{i=0}^n\frac{(-t_i)^n}{\prod_{j\neq i}(t_j-t_i
 이 되어, $\mathbb{P}^n$의 degree $\int_{\mathbb{P}^n}\zeta^n=1$을 fixed point의 합으로 회복한다.
 :::
 
-이 예시에서 주목할 점은, 우변의 각 항이 $t_i$의 유리함수로 분모를 가짐에도 그 합이 $t$에 무관한 정수가 된다는 것이다. ABBV 공식은 이 "기적적인 약분"이 사실은 $M$ 위의 적분이라는 위상적 양의 그림자임을 설명한다. 또한 [따름정리 9](#cor9){: data-lid="08ozo" }의 Euler characteristic 계산은 여기서 $\chi(\mathbb{P}^n)=\#\{p_0,\ldots,p_n\}=n+1$로 즉시 확인된다.
+이 예시에서 주목할 점은, 우변의 각 항이 $t_i$의 유리함수로 분모를 가짐에도 그 합이 $t$에 무관한 정수가 된다는 것이다. ABBV 공식은 이 <em-ko>기적적인 약분</em-ko>이 사실은 $M$ 위의 적분이라는 위상적 양의 그림자임을 설명한다. 또한 [따름정리 9](#cor9){: data-lid="08ozo" }의 Euler characteristic 계산은 여기서 $\chi(\mathbb{P}^n)=\#\{p_0,\ldots,p_n\}=n+1$로 즉시 확인된다.
 
 ## 예시: Grassmannian
 

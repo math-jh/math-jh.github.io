@@ -151,7 +151,7 @@ $$\tilde{u}(y)(\alpha\cdot_A\beta)=u\bigl((\phi(\alpha)\beta)\cdot_By\bigr)=u\bi
 
 $$u(\alpha\cdot_Ay)=w(\phi(\alpha)\cdot_By)(1)=w(y)(\phi(\alpha))=w(y)(\alpha\cdot_A1)=\alpha\cdot_Au(y)$$
 
-이므로 $u\in\Hom_A(\phi^\ast N,M)$이다. 이 두 대응은 서로의 역인데, $\tilde{u}(y)(1)=u(1\cdot_By)=u(y)$이며, 반대로 $w$로부터 얻은 $u$에 대하여 $\tilde{u}(y)(\beta)=w(\beta\cdot_By)(1)=w(y)(\beta)$이기 때문이다. 마지막으로 두 대응이 모두 $u$·$w$와의 합성으로만 주어지므로 $M$과 $N$ 양쪽에서 natural하다.
+이므로 $u\in\Hom_A(\phi^\ast N,M)$이다. 이 두 대응은 서로의 역인데, $\tilde{u}(y)(1)=u(1\cdot_By)=u(y)$이며, 반대로 $w$로부터 얻은 $u$에 대하여 $\tilde{u}(y)(\beta)=w(\beta\cdot_By)(1)=w(y)(\beta)$이기 때문이다. 마지막으로 두 대응이 모두 $u$나 $w$와의 합성으로만 주어지므로 $M$과 $N$ 양쪽에서 natural하다.
 :::
 
 따라서 $\phi^\ast:\lMod{B} \rightarrow\lMod{A}$는 left adjoint이자 right adjoint이고, 따라서 모든 종류의 limit, colimit과 commute한다. 

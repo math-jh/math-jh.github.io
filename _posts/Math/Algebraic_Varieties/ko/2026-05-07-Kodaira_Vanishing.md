@@ -85,7 +85,7 @@ $$H^q(\mathbb{P}^n, \mathcal{O}(k)) = \begin{cases}
 
 $$\rchi(\mathcal{O}_S(D)) = \frac{1}{2} D \cdot (D - K_S) + \rchi(\mathcal{O}_S)$$
 
-를 준다. ([§곡면에서의 리만-로흐 정리, ⁋명제 4](/ko/math/algebraic_varieties/riemann_roch_surfaces#prop4){: data-lid="wvvyf" }) 이 공식의 강력함은 $\rchi$를 순전히 대수적·위상적 데이터로 계산할 수 있다는 데 있지만, 문제는 $\rchi$가 $h^0, h^1, h^2$의 alternating sum이라는 점이다. 따라서 단순히 $h^0(S, \mathcal{O}_S(D))$만을 알고 싶을 때는 higher cohomology들의 값을 각각 따로 구해야 하므로, Riemann-Roch 공식만으로는 직접적인 답을 얻기 어렵다. 
+를 준다. ([§곡면에서의 리만-로흐 정리, ⁋명제 4](/ko/math/algebraic_varieties/riemann_roch_surfaces#prop4){: data-lid="wvvyf" }) 이 공식의 강력함은 $\rchi$를 순전히 대수적, 위상적 데이터로 계산할 수 있다는 데 있지만, 문제는 $\rchi$가 $h^0, h^1, h^2$의 alternating sum이라는 점이다. 따라서 단순히 $h^0(S, \mathcal{O}_S(D))$만을 알고 싶을 때는 higher cohomology들의 값을 각각 따로 구해야 하므로, Riemann-Roch 공식만으로는 직접적인 답을 얻기 어렵다. 
 
 이런 상황에서 Kodaira vanishing theorem을 사용하기 위해 $\mathcal{L}\cong \mathcal{O}_S(L)$이 ample line bundle라 하면, 우리는
 

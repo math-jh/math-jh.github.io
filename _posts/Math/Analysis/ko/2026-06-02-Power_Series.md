@@ -30,7 +30,7 @@ $$R=\frac{1}{L}\qquad(1/0=\infty,\ 1/\infty=0)$$
 :::
 
 ::: 증명
-$\lvert x-a\rvert<R$인 $x$를 잡는다. $x=a$이면 자명하므로 $x\neq a$로 가정한다. 이때 $L\lvert x-a\rvert<1$이므로 $L\lvert x-a\rvert<\theta<1$인 $\theta$를 하나 고를 수 있다. $L<\theta/\lvert x-a\rvert$이므로 [§상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1){: data-lid="ck7h9" }에 의하여, 충분히 큰 $n\geq N$에 대하여 $\lvert c_n\rvert^{1/n}<\theta/\lvert x-a\rvert$, 곧 $\lvert c_n(x-a)^n\rvert<\theta^n$이다. $0<\theta<1$이므로 등비급수와의 [§무한급수와 수렴판정법, ⁋정리 6](/ko/math/analysis/series#thm6){: data-lid="p0396" }에 의하여 $\sum\lvert c_n(x-a)^n\rvert$이 수렴한다. $\theta$를 $L\lvert x-a\rvert$와 $1$ 사이에서 고르는 이유는 두 가지이다. $\theta<1$이어야 등비급수가 수렴하고, $\theta>L\lvert x-a\rvert$여야 상극한의 정의로부터 "$N$ 이후 모든 $n$"에 대한 부등식을 얻는다.
+$\lvert x-a\rvert<R$인 $x$를 잡는다. $x=a$이면 자명하므로 $x\neq a$로 가정한다. 이때 $L\lvert x-a\rvert<1$이므로 $L\lvert x-a\rvert<\theta<1$인 $\theta$를 하나 고를 수 있다. $L<\theta/\lvert x-a\rvert$이므로 [§상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1){: data-lid="ck7h9" }에 의하여, 충분히 큰 $n\geq N$에 대하여 $\lvert c_n\rvert^{1/n}<\theta/\lvert x-a\rvert$, 곧 $\lvert c_n(x-a)^n\rvert<\theta^n$이다. $0<\theta<1$이므로 등비급수와의 [§무한급수와 수렴판정법, ⁋정리 6](/ko/math/analysis/series#thm6){: data-lid="p0396" }에 의하여 $\sum\lvert c_n(x-a)^n\rvert$이 수렴한다. $\theta$를 $L\lvert x-a\rvert$와 $1$ 사이에서 고르는 이유는 두 가지이다. $\theta<1$이어야 등비급수가 수렴하고, $\theta>L\lvert x-a\rvert$여야 상극한의 정의로부터 $N$ 이후 모든 $n$에 대한 부등식을 얻는다.
 
 $\lvert x-a\rvert>R$이면 $L>0$이고 $L\lvert x-a\rvert>1$이다($L=\infty$ 포함). 상극한의 [§상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1){: data-lid="gjjur" }에 의하여 $\lvert c_n\rvert^{1/n}>1/\lvert x-a\rvert$인 $n$이 무한히 많고, 이런 $n$에서 $\lvert c_n(x-a)^n\rvert>1$이다. 일반항이 $0$으로 수렴하지 않으므로 [§무한급수와 수렴판정법, ⁋명제 2](/ko/math/analysis/series#prop2){: data-lid="ahaue" }에 의하여 급수는 발산한다.
 :::
@@ -57,7 +57,7 @@ $$\lvert f(x)-s_N(x)\rvert=\left\lvert\sum_{n>N}c_n(x-a)^n\right\rvert\leq\sum_{
 $K\subseteq(a-R,a+R)$가 컴팩트이면 [§연속함수의 성질, ⁋따름정리 2](/ko/math/analysis/continuous_functions#cor2){: data-lid="0275w" }에 의하여 $x\mapsto\lvert x-a\rvert$는 $K$에서 최댓값 $r$을 가지고, 최댓값이 $K$의 한 점에서 취해지므로 $r<R$이다. 따라서 $K\subseteq[a-r,a+r]$이고 위의 결과가 적용된다. 연속함수 $s_N$의 균등극한은 [§균등수렴, ⁋정리 6](/ko/math/analysis/uniform_convergence#thm6){: data-lid="s1uu4" }에 의하여 연속이므로, 각 $x\in(a-R,a+R)$에 대하여 $\lvert x-a\rvert<r<R$인 $r$을 잡으면 $f$는 $[a-r,a+r]$ 위에서 연속이고 $x$는 그 interior point이다.
 :::
 
-[정리 2](#thm2){: data-lid="s1hxi" }의 "compact subset"은 빼면 안 되는 조건이다. 수렴구간 전체에서는 균등수렴하지 않을 수 있다.
+[정리 2](#thm2){: data-lid="s1hxi" }의 *compact subset*은 빼면 안 되는 조건이다. 수렴구간 전체에서는 균등수렴하지 않을 수 있다.
 
 ::: 예시 3 (수렴구간 전체에서 균등수렴하지 않는 멱급수)
 $\sum x^n$의 수렴반경은 $1$이고 합은 $1/(1-x)$이다. 부분합은 $s_N(x)=(1-x^{N+1})/(1-x)$이므로

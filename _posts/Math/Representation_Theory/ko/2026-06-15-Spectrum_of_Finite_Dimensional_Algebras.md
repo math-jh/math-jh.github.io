@@ -199,7 +199,7 @@ $$A\rightarrow \prod_\chi A_\chi;\qquad x\mapsto (e_\chi x)_\chi$$
 마지막으로 direct sum 분해로부터 $\dim A=\sum_\chi \dim A_\chi$이고, 각 $A_\chi\neq 0$이므로 $\dim A_\chi\geq 1$이다. 따라서 character의 개수는 $\sum_\chi 1\leq \sum_\chi \dim A_\chi=\dim A$ 이하이다.
 :::
 
-따름정리 9는 정리 8의 분해가 곧 대수의 구조분해 $A\cong\prod_\chi A_\chi$임을 보여 준다. 각 블록 $A_\chi$는 하나의 character를 갖는 local algebra로, character의 "위치"와 그 위에 얹힌 nilpotent 정보 $\mathfrak{n}_\chi$로 이루어진다. 분해가 $1$차원 블록들로, 곧 nilpotent part 없이 깔끔하게 떨어지는 경우를 따로 정의한다.
+따름정리 9는 정리 8의 분해가 곧 대수의 구조분해 $A\cong\prod_\chi A_\chi$임을 보여 준다. 각 블록 $A_\chi$는 하나의 character를 갖는 local algebra로, character의 <em-ko>위치</em-ko>와 그 위에 얹힌 nilpotent 정보 $\mathfrak{n}_\chi$로 이루어진다. 분해가 $1$차원 블록들로, 곧 nilpotent part 없이 깔끔하게 떨어지는 경우를 따로 정의한다.
 
 ::: 정의 10
 대수 $A$가 *reduced<sub>감약</sub>*라는 것은 $A$의 nonzero nilpotent 원소가 존재하지 않는 것, 곧 $a^n=0$이면 $a=0$인 것이다.
@@ -233,7 +233,7 @@ $k$가 algebraically closed이고 $A$가 유한차원 commutative $k$-algebra이
 
 ## Spectrum
 
-지금까지의 사전을 기하학적인 언어로 다시 쓰면, character들은 대수의 "점"을 이루고 대수는 그 점들 위의 function ring처럼 행동한다.
+지금까지의 사전을 기하학적인 언어로 다시 쓰면, character들은 대수의 <em-ko>점</em-ko>을 이루고 대수는 그 점들 위의 function ring처럼 행동한다.
 
 ::: 정의 12
 유한차원 commutative $k$-algebra $A$에 대하여, $A$의 character들의 집합을 $A$의 *maximal spectrum<sub>극대 스펙트럼</sub>* $\MaxSpec A$라 부른다.

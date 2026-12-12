@@ -159,7 +159,7 @@ $$\rchi(\mathcal{O}(D)) = \frac{1}{2}D\cdot(D-K_S) + \rchi(\mathcal{O}_S)$$
 를 얻는다.
 :::
 
-Curve의 경우와 마찬가지로, 만약 $D$가 충분히 "양의" 방향이라면 $h^1$과 $h^2$가 사라져 $\rchi(\mathcal{O}_S(D)) = h^0(S, \mathcal{O}_S(D))$가 된다. 이는 [§선형계, ⁋정의 10](/ko/math/algebraic_varieties/linear_systems#def10){: data-lid="19vsc" }에서 정의한 ampleness 개념과 밀접하게 관련되어 있다.
+Curve의 경우와 마찬가지로, 만약 $D$가 충분히 <em-ko>양의</em-ko> 방향이라면 $h^1$과 $h^2$가 사라져 $\rchi(\mathcal{O}_S(D)) = h^0(S, \mathcal{O}_S(D))$가 된다. 이는 [§선형계, ⁋정의 10](/ko/math/algebraic_varieties/linear_systems#def10){: data-lid="19vsc" }에서 정의한 ampleness 개념과 밀접하게 관련되어 있다.
 
 ::: 예시 5 ($\mathbb{P}^2$)
 우리는 $\mathbb{P}^2$에서 hyperplane class $H$를 고정하면
@@ -178,7 +178,7 @@ $$\rchi(\mathcal{O}_{\mathbb{P}^2}(d)) = \frac{1}{2}dH \cdot (dH + 3H) + 1 = \fr
 
 $$K_{\widetilde{\mathbb{P}}^2} = \pi^\ast K_{\mathbb{P}^2} + E = -3H + E$$
 
-으로 주어진다. $\mathbb{P}^2$에서는 hyperplane class $H$가 점 $p$를 피하도록 잡을 수 있으므로 $H \cdot E = 0$이다. 한편 $E \cong \mathbb{P}^1$이며, $E$의 normal bundle $\mathcal{N}_{E/\widetilde{\mathbb{P}}^2}$는 $\mathcal{O}_{\mathbb{P}^1}(-1)$와 isomorphic하며 이로부터 self-intersection number $E^2 = \deg(\mathcal{N}_{E/\widetilde{\mathbb{P}}^2}) = -1$이며, 기하학적으로 이는 $E$가 한 점으로 collapse되면서 주변에서 "접혀 들어가" negativity를 갖게 됨을 의미한다. 따라서 일반적인 divisor $D = dH - kE$에 대해서는
+으로 주어진다. $\mathbb{P}^2$에서는 hyperplane class $H$가 점 $p$를 피하도록 잡을 수 있으므로 $H \cdot E = 0$이다. 한편 $E \cong \mathbb{P}^1$이며, $E$의 normal bundle $\mathcal{N}_{E/\widetilde{\mathbb{P}}^2}$는 $\mathcal{O}_{\mathbb{P}^1}(-1)$와 isomorphic하며 이로부터 self-intersection number $E^2 = \deg(\mathcal{N}_{E/\widetilde{\mathbb{P}}^2}) = -1$이며, 기하학적으로 이는 $E$가 한 점으로 collapse되면서 주변에서 <em-ko>접혀 들어가</em-ko> negativity를 갖게 됨을 의미한다. 따라서 일반적인 divisor $D = dH - kE$에 대해서는
 
 $$\rchi(\mathcal{O}_{\widetilde{\mathbb{P}}^2}(dH - kE)) = \frac{1}{2}(dH - kE) \cdot (dH - kE + 3H - E) + 1 = \frac{1}{2}d(d+3) - \frac{1}{2}k(k+1) + 1$$
 
@@ -199,12 +199,12 @@ $$H^i(X, \omega_X \otimes L) = 0$$
 가 모든 $i > 0$에 대해 성립한다.
 :::
 
-Kodaira vanishing theorem의 본격적인 응용은 다음 글에서 다룬다. 이 공식의 유용성을 이해하기 위해 두 극단적인 경우를 생각해 보자. 만일 $D$가 "충분히 양수", 즉 $D \cdot H$가 ample divisor $H$에 대해 충분히 크다면, $K_S - D$는 "음수" 방향이 되어 $h^0(\omega_S(-D)) = 0$이 되고 Riemann–Roch는 $h^0$에 대한 하한을 준다. 반대로 $D$가 "충분히 음수"이면 $h^0(\mathcal{O}(D)) = 0$이 되고 $K_S - D$의 정보를 얻는다. 이러한 "양수와 음수의 대칭"은 Serre duality가 만들어내는 현상이다.
+Kodaira vanishing theorem의 본격적인 응용은 다음 글에서 다룬다. 이 공식의 유용성을 이해하기 위해 두 극단적인 경우를 생각해 보자. 만일 $D$가 <em-ko>충분히 양수</em-ko>, 즉 $D \cdot H$가 ample divisor $H$에 대해 충분히 크다면, $K_S - D$는 <em-ko>음수</em-ko> 방향이 되어 $h^0(\omega_S(-D)) = 0$이 되고 Riemann–Roch는 $h^0$에 대한 하한을 준다. 반대로 $D$가 <em-ko>충분히 음수</em-ko>이면 $h^0(\mathcal{O}(D)) = 0$이 되고 $K_S - D$의 정보를 얻는다. 이러한 <em-ko>양수와 음수의 대칭</em-ko>은 Serre duality가 만들어내는 현상이다.
 
 $\mathbb{P}^2$에 대한 Riemann–Roch 계산은 이미 [예시 5](#ex5){: data-lid="2z7ju" }에서 다루었다. 여기서는 다른 근본적인 예시를 살펴본다.
 
 ::: 예시 8 ($\mathbb{P}^1 \times \mathbb{P}^1$)
-$\mathbb{P}^1 \times \mathbb{P}^1$을 생각하자. 이 surface의 divisor class group은 $\mathbb{Z} \oplus \mathbb{Z}$이며, 각 factor의 hyperplane class $H_1, H_2$가 generator로, 이들은 첫 번째와 두 번째 factor를 고정하고 $\mathbb{P}^1$의 copy를 붙인 것들이다. 즉 기하학적으로 $H_1$은 첫 번째 factor의 점들에 대응하는 "수평" fiber들이고, $H_2$는 두 번째 factor의 점들에 대응하는 "수직" fiber들이다. 두 수평 fiber는 서로 평행이므로 만나지 않아 $H_1^2 = 0$이고, 마찬가지로 $H_2^2 = 0$이다. 반면 수평 fiber와 수직 fiber는 항상 한 점에서 만나므로 $H_1 \cdot H_2 = 1$이다.
+$\mathbb{P}^1 \times \mathbb{P}^1$을 생각하자. 이 surface의 divisor class group은 $\mathbb{Z} \oplus \mathbb{Z}$이며, 각 factor의 hyperplane class $H_1, H_2$가 generator로, 이들은 첫 번째와 두 번째 factor를 고정하고 $\mathbb{P}^1$의 copy를 붙인 것들이다. 즉 기하학적으로 $H_1$은 첫 번째 factor의 점들에 대응하는 <em-ko>수평</em-ko> fiber들이고, $H_2$는 두 번째 factor의 점들에 대응하는 <em-ko>수직</em-ko> fiber들이다. 두 수평 fiber는 서로 평행이므로 만나지 않아 $H_1^2 = 0$이고, 마찬가지로 $H_2^2 = 0$이다. 반면 수평 fiber와 수직 fiber는 항상 한 점에서 만나므로 $H_1 \cdot H_2 = 1$이다.
 
 Canonical divisor는 $K = -2H_1 - 2H_2$이며, 이는 $\mathbb{P}^1$의 canonical divisor $-2H$로부터 오는 것이다. 한편 structure sheaf의 Euler characteristic의 경우, Künneth formula를 사용하여
 
@@ -287,7 +287,7 @@ $\Num(S) \otimes \mathbb{R}$ 위의 intersection form은 signature $(1, \rho - 1
 Ample divisor $H$에 대해 $H^2 > 0$이므로 intersection form은 적어도 하나의 positive direction을 갖는다. 그런데 [명제 10](#prop10){: data-lid="ce2n7" }에 의해 $H$에 orthogonal인 모든 nonzero 방향은 음의 self-intersection을 가지므로 증명이 완료된다. 
 :::
 
-즉, surface 위의 "양수" 방향은 본질적으로 하나뿐이며, 다른 모든 방향은 어떤 의미에서 "음수"로 생각할 수 있다. 이 결과는 surface의 birational geometry에서 minimal model의 유일성과 같은 깊은 결과들을 이끌어낸다.
+즉, surface 위의 <em-ko>양수</em-ko> 방향은 본질적으로 하나뿐이며, 다른 모든 방향은 어떤 의미에서 <em-ko>음수</em-ko>로 생각할 수 있다. 이 결과는 surface의 birational geometry에서 minimal model의 유일성과 같은 깊은 결과들을 이끌어낸다.
 
 ## Plurigenera
 

@@ -37,13 +37,13 @@ $$\Hom_{\mathbf{K}(\mathcal{A})}(A^\bullet, B^\bullet) = \Hom_{\Ch(\mathcal{A})}
 Abelian category $\mathcal{A}$의 *derived category* $D(\mathcal{A})$는 homotopy category $\mathbf{K}(\mathcal{A})$에서 quasi-isomorphism의 모임 $S$에 대한 Verdier quotient $\mathbf{K}(\mathcal{A})/S$이다.
 :::
 
-우리는 이 정의를 아주 엄밀하게 다루지는 않지만, 이는 기본적으로 [\[대수적 구조\] §분수체, ⁋정의 2](/ko/math/algebraic_structures/field_of_fractions#def2){: data-lid="hng0g" }의 구성과 다르지 않다. 다른 점은 대상들이 non-commutative하다는 것으로, 이것만 주의하면 우리는 $\mathbf{K}(\mathcal{A})$의 "localization" $D(\mathcal{A})$를 얻어낼 수 있다.
+우리는 이 정의를 아주 엄밀하게 다루지는 않지만, 이는 기본적으로 [\[대수적 구조\] §분수체, ⁋정의 2](/ko/math/algebraic_structures/field_of_fractions#def2){: data-lid="hng0g" }의 구성과 다르지 않다. 다른 점은 대상들이 non-commutative하다는 것으로, 이것만 주의하면 우리는 $\mathbf{K}(\mathcal{A})$의 *localization* $D(\mathcal{A})$를 얻어낼 수 있다.
 
 조금 더 구체적으로, $D(\mathcal{A})$의 morphism을 설명할 때 우리는 종종 roof diagram을 사용하여 설명한다. $X$에서 $Y$로의 $D(\mathcal{A})$에서의 morphism은 다음의 diagram
 
 $$X\overset{s}{\leftarrow} X'\overset{f}{\rightarrow}Y$$
 
-으로 표현되며, 여기서 $s$는 quasi-isomorphism이고, $f$는 chain map이다. 즉, $D(\mathcal{A})$ 안에서, $X$에서 $Y$로의 map은 실제 map이 아니라, $X$의 quasi-isomorphism class에 속하는 $X'$에서 $Y$로의 chain map (정확히는 up to chain homotopy)인 것으로 생각할 수 있다. 이 과정에서 우리는 실제로 chain map으로서 존재하지는 않을 수도 있는 $s^{-1}$을 추가하게 되어 위의 설명에서의 "localization" analogue가 생기게 되는 것이다.
+으로 표현되며, 여기서 $s$는 quasi-isomorphism이고, $f$는 chain map이다. 즉, $D(\mathcal{A})$ 안에서, $X$에서 $Y$로의 map은 실제 map이 아니라, $X$의 quasi-isomorphism class에 속하는 $X'$에서 $Y$로의 chain map (정확히는 up to chain homotopy)인 것으로 생각할 수 있다. 이 과정에서 우리는 실제로 chain map으로서 존재하지는 않을 수도 있는 $s^{-1}$을 추가하게 되어 위의 설명에서의 *localization* analogue가 생기게 되는 것이다.
 
 이러한 관점에서, 어떤 roof들이 서로 equivalent한 roof를 정의하는지 또한 살펴볼 수 있다. 이는 localization 세팅에서는
 
@@ -142,7 +142,7 @@ Additive functor $F : \mathcal{A} \rightarrow \mathcal{B}$가 주어졌다고 �
 
 $$H^i(R F(A[0])) = (R^i F)(A)$$
 
-이 성립하므로 우리는 $RF$가 원래의 right derived functor들을 잘 복원하는 것을 안다. 더 직관적으로 말하자면, 이 right derived functor의 모든 정보는 사실상 $R^iF$들 각각이 아닌, $RF$라는 단일한 derived functor에 들어있는 것이며 이를 "classical"한 세계로 가져오기 위한 도구가 cohomology일 뿐이다. 비슷하게 $H_i(L F(A[0])) = (L_i F)(A)$인 것도 자명하다.
+이 성립하므로 우리는 $RF$가 원래의 right derived functor들을 잘 복원하는 것을 안다. 더 직관적으로 말하자면, 이 right derived functor의 모든 정보는 사실상 $R^iF$들 각각이 아닌, $RF$라는 단일한 derived functor에 들어있는 것이며 이를 *classical*한 세계로 가져오기 위한 도구가 cohomology일 뿐이다. 비슷하게 $H_i(L F(A[0])) = (L_i F)(A)$인 것도 자명하다.
 
 ::: 명제 9
 $R F$와 $L F$는 derived category에서의 functor이다. 즉 quasi-isomorphism을 quasi-isomorphism으로 보낸다.
@@ -220,7 +220,7 @@ $$A \overset{f}{\rightarrow} B \overset{g}{\rightarrow} C \overset{h}{\rightarro
   {% diagram Math/Homological_Algebra/Derived_Categories-3.svg width="13.44em" alt="octahedral axiom" %}
 :::
 
-Distinguished triangle의 직관은 short exact sequence의 "derived version"이라는 것이다. Abelian category에서 short exact sequence $0 \rightarrow A' \overset{f}{\rightarrow} A \overset{g}{\rightarrow} A'' \rightarrow 0$이 있으면, $f$를 complex 사이의 map $A'[0] \rightarrow A[0]$로 볼 수 있고, 이때 mapping cone $C(f)$는 $A''[0]$과 quasi-isomorphic하다. ([§긴 완전열, ⁋정의 8](/ko/math/homological_algebra/long_exact_sequence#def8){: data-lid="3mq91" }) 즉 short exact sequence는 derived category에서 distinguished triangle
+Distinguished triangle의 직관은 short exact sequence의 *derived version*이라는 것이다. Abelian category에서 short exact sequence $0 \rightarrow A' \overset{f}{\rightarrow} A \overset{g}{\rightarrow} A'' \rightarrow 0$이 있으면, $f$를 complex 사이의 map $A'[0] \rightarrow A[0]$로 볼 수 있고, 이때 mapping cone $C(f)$는 $A''[0]$과 quasi-isomorphic하다. ([§긴 완전열, ⁋정의 8](/ko/math/homological_algebra/long_exact_sequence#def8){: data-lid="3mq91" }) 즉 short exact sequence는 derived category에서 distinguished triangle
 
 $$A'[0] \overset{f}{\rightarrow} A[0] \rightarrow A''[0] \rightarrow A'[1]$$
 
@@ -249,7 +249,7 @@ $A \rightarrow B$를 map으로 보고, 이들의 $K$-injective resolution들을 
 
 ## Derived Adjunction
 
-Category theory에서 adjunction은 두 functor 사이의 가장 중요한 관계 중 하나이다. Derived category에서도 adjunction이 성립하며, 이를 *derived adjunction*이라 부른다. Derived adjunction $L F \dashv R G$는 일반적인 adjoint 관계를 derived category로 끌어올린 것으로, $F$, $G$가 exact하지 않아도 resolution을 통해 "올바르게" 계산한 결과끼리 여전히 adjoint 관계를 이룬다. Naive하게 $F$나 $G$를 적용하면 exactness가 깨져서 잘못된 homology가 나올 수 있지만, derived version을 사용하면 이 문제를 해결하면서 원래의 adjoint 구조도 유지된다.
+Category theory에서 adjunction은 두 functor 사이의 가장 중요한 관계 중 하나이다. Derived category에서도 adjunction이 성립하며, 이를 *derived adjunction*이라 부른다. Derived adjunction $L F \dashv R G$는 일반적인 adjoint 관계를 derived category로 끌어올린 것으로, $F$, $G$가 exact하지 않아도 resolution을 통해 <em-ko>올바르게</em-ko> 계산한 결과끼리 여전히 adjoint 관계를 이룬다. Naive하게 $F$나 $G$를 적용하면 exactness가 깨져서 잘못된 homology가 나올 수 있지만, derived version을 사용하면 이 문제를 해결하면서 원래의 adjoint 구조도 유지된다.
 
 ::: 명제 14
 $\mathcal{A}$가 enough projective를, $\mathcal{B}$가 enough injective를 갖는 abelian category라고 하고, 이들 사이의 additive functor들 $F : \mathcal{A} \rightarrow \mathcal{B}$ (right exact), $G : \mathcal{B} \rightarrow \mathcal{A}$ (left exact)가 adjoint pair $F \dashv G$를 이룬다고 하자. 그럼 derived category에서

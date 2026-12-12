@@ -114,7 +114,7 @@ $$S - \eta C \leq L(P, f, \alpha) \leq U(P, f, \alpha) \leq S + \eta C$$
 이다. 그럼 $S - \eta C \leq \underline{\int} f\dd{\alpha} \leq \overline{\int} f\dd{\alpha} \leq S + \eta C$이고 $\eta$가 임의이므로 두 적분은 모두 $S$이다.
 :::
 
-이 정리에서 $f$의 연속성은 $\alpha$가 점프하는 점에서만 필요하고, 다른 점에서 $f$가 얼마나 거칠어도 상관없다. 이는 $\alpha$가 그 밖의 점에서는 증분을 만들지 않기 때문이다. 가령 $\alpha = \lfloor x \rfloor$를 $[0, n]$ 위에서 생각하면 $\alpha$는 $1, 2, \ldots, n$에서 크기 1로 점프하므로, $f(x) = x^2$에 대하여 $\int_0^n x^2\dd{\lfloor x \rfloor} = 1 + 4 + \cdots + n^2$이다. $\lfloor x \rfloor$는 거의 모든 점에서 도함수가 0이지만 이 적분은 0이 아니다. $\int f\dd{\alpha}$를 "$\int f\alpha'\dd{x}$"로 읽는 것은 $\alpha$가 미분가능할 때만 허용된다.
+이 정리에서 $f$의 연속성은 $\alpha$가 점프하는 점에서만 필요하고, 다른 점에서 $f$가 얼마나 거칠어도 상관없다. 이는 $\alpha$가 그 밖의 점에서는 증분을 만들지 않기 때문이다. 가령 $\alpha = \lfloor x \rfloor$를 $[0, n]$ 위에서 생각하면 $\alpha$는 $1, 2, \ldots, n$에서 크기 1로 점프하므로, $f(x) = x^2$에 대하여 $\int_0^n x^2\dd{\lfloor x \rfloor} = 1 + 4 + \cdots + n^2$이다. $\lfloor x \rfloor$는 거의 모든 점에서 도함수가 0이지만 이 적분은 0이 아니다. $\int f\dd{\alpha}$를 $\int f\alpha'\dd{x}$로 읽는 것은 $\alpha$가 미분가능할 때만 허용된다.
 
 [정리 6](#thm6){: data-lid="606t8" }의 가정 "$f$가 점프하는 점에서 연속"을 단순히 "$f$와 $\alpha$가 같은 점에서 동시에 불연속이 아님"으로 읽어서는 안 된다. 실제로 필요한 조건은 방향까지 고려한 것이고, 이를 두 단계로 나누어 확인한다. 먼저 같은 쪽으로 불연속이면 적분이 존재하지 않는다.
 

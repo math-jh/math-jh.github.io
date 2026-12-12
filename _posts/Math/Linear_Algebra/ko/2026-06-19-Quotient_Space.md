@@ -193,7 +193,7 @@ $W=\ker L$로 두면 [명제 6](#prop6){: data-lid="hbvay" }에 의하여 $\bar{
 
 $$\rank L=\dim\im L=\dim(V/\ker L)=\dim V-\dim\ker L=\dim V-\nullity L$$
 
-이 성립하며, 이는 정확히 [§동형사상, ⁋정리 7](/ko/math/linear_algebra/isomorphic_vector_spaces#thm7){: data-lid="nhl7t" }의 식이다. 즉 rank-nullity 정리는 $L$이 $\ker L$을 "접어버린" 후에는 단사가 된다는 사실을 차원의 언어로 옮긴 것에 지나지 않는다. 
+이 성립하며, 이는 정확히 [§동형사상, ⁋정리 7](/ko/math/linear_algebra/isomorphic_vector_spaces#thm7){: data-lid="nhl7t" }의 식이다. 즉 rank-nullity 정리는 $L$이 $\ker L$을 <em-ko>접어버린</em-ko> 후에는 단사가 된다는 사실을 차원의 언어로 옮긴 것에 지나지 않는다. 
 
 ---
 

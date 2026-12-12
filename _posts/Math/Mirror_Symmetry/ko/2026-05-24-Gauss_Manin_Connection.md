@@ -109,7 +109,7 @@ $$\{\mathcal{H}_{(q, z)}\}_{(q, z) \in B}$$
 
 를 생각한다. 각각의 점 $(q,z)$에서 이들은 위의 cohomology의 원소로서, rapidly decay homology의 원소와 pairing되어 값을 주는 것이 그 본질이다. Rapid decay homology는 Lefschetz thimble들을 그 basis로 가지므로, [정의 2](#def2){: data-lid="j8afh" }를 생각하면 위의 cohomology의 원소는 $[e^{W_q/z}\omega]$로 그 representative를 잡는 것이 자연스럽다. 
 
-이 family는 만일 $W_q$가 Morse type이라면 $B$ 위에 정의된 vector bundle $\mathcal{H}$를 정의한다는 것이 알려져 있다. 특히 이들 각각의 fiber가 잘 붙는다는 것은 앞서 Lefschetz thimble을 택할 때 $(q,z)$에 따라 continuously isotoped될 수 있는 것들을 모았기 때문에 가능하다. 즉, cycle $\Gamma$가 $(q, z)$의 변화에 따라 연속적으로 움직일 때 그와 pairing되는 cohomology class도 함께 "따라가도록" 평행 이동시킬 수 있고, 이 평행 이동을 connection 형태로 정리한 것이 *Gauss-Manin connection*이다.
+이 family는 만일 $W_q$가 Morse type이라면 $B$ 위에 정의된 vector bundle $\mathcal{H}$를 정의한다는 것이 알려져 있다. 특히 이들 각각의 fiber가 잘 붙는다는 것은 앞서 Lefschetz thimble을 택할 때 $(q,z)$에 따라 continuously isotoped될 수 있는 것들을 모았기 때문에 가능하다. 즉, cycle $\Gamma$가 $(q, z)$의 변화에 따라 연속적으로 움직일 때 그와 pairing되는 cohomology class도 함께 <em-ko>따라가도록</em-ko> 평행 이동시킬 수 있고, 이 평행 이동을 connection 형태로 정리한 것이 *Gauss-Manin connection*이다.
 
 ::: 정의 4 (Gauss-Manin connection)
 Vector bundle $\mathcal{H} \rightarrow (\mathbb{C}^\ast)^r \times \mathbb{C}^\ast$ 위의 *Gauss-Manin connection<sub>가우스-마닌 접속</sub>* $\nabla^{GM}$은 다음 조건으로 유일하게 결정되는 flat connection이다.

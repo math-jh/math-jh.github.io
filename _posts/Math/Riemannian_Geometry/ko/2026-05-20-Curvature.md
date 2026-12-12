@@ -77,7 +77,7 @@ $$R(X, Y)(fZ) = f \cdot R(X, Y) Z$$
 가 되어 $Z$에 대한 $C^\infty$-linearity를 얻는다. $X, Y$에 대한 $C^\infty$-linearity는 비슷한 방식으로 (혹은 $R(X, Y)Z = -R(Y, X)Z$ 대칭과 결합해) 확인된다.
 :::
 
-[정의 2](#def2){: data-lid="anhdu" }의 $\nabla_{[X, Y]} Z$항이 정확히 위 증명에서 $[X, Y]f$를 통해 등장하는 $Z$에 대한 비-$C^\infty$-linearity를 *상쇄*시키는 역할을 한다. 만약 이 항이 없다면 $\nabla_X \nabla_Y - \nabla_Y \nabla_X$는 점별 정보만으로 결정되지 않는 자료가 되고, "$X, Y$가 펼치는 작은 평행사변형 loop 위의 holonomy"라는 점별 정보로서의 의미가 사라진다.
+[정의 2](#def2){: data-lid="anhdu" }의 $\nabla_{[X, Y]} Z$항이 정확히 위 증명에서 $[X, Y]f$를 통해 등장하는 $Z$에 대한 비-$C^\infty$-linearity를 *상쇄*시키는 역할을 한다. 만약 이 항이 없다면 $\nabla_X \nabla_Y - \nabla_Y \nabla_X$는 점별 정보만으로 결정되지 않는 자료가 되고, $X, Y$가 펼치는 작은 평행사변형 loop 위의 holonomy라는 점별 정보로서의 의미가 사라진다.
 
 ## Path-dependence와의 관계
 

@@ -151,7 +151,7 @@ $$\sum_{i, j} \Gamma_{ij}^k(p) v^i v^j = 0$$
 이고, 이는 모든 $v = (v^1, \ldots, v^n) \in \mathbb{R}^n$ (충분히 작은 $v$, 따라서 척도조정으로 모든 $v$)에 대해 성립한다. 각 $k$에 대해 $\sum_{i, j} \Gamma_{ij}^k(p) v^i v^j$는 $v$에 대한 이차형식이고, Levi-Civita connection은 torsion-free이므로 [§레비-치비타 접속, ⁋정의 3](/ko/math/riemannian_geometry/Levi-Civita_connection#def3){: data-lid="w9r31" }에 의해 $\Gamma_{ij}^k(p) = \Gamma_{ji}^k(p)$로 대칭이다. 대칭인 이차형식이 항등적으로 $0$이면 그 계수가 모두 $0$이므로 ($v = E_i + E_j$ 등을 대입해 편극화하면), $\Gamma_{ij}^k(p) = 0$을 얻는다.
 :::
 
-[명제 7](#prop7){: data-lid="ue559" }은 normal coordinate가 점 $p$에서 manifold를 "유클리드 공간에 일차근사적으로 가장 가깝게" 펴는 좌표임을 말해 준다. $g_{ij}(p) = \delta_{ij}$와 $\Gamma_{ij}^k(p) = 0$은 곡률을 계산할 때 한 점에서의 계산을 크게 단순화하는 도구가 된다. 다만 이 성질들은 일반적으로 점 $p$에서만 성립하며, $p$를 벗어나면 $g_{ij}$의 일차 도함수가 다시 나타날 수 있다 (오직 $M$이 평탄할 때만 좌표 전체에서 $g_{ij} = \delta_{ij}$로 둘 수 있다).
+[명제 7](#prop7){: data-lid="ue559" }은 normal coordinate가 점 $p$에서 manifold를 <em-ko>유클리드 공간에 일차근사적으로 가장 가깝게</em-ko> 펴는 좌표임을 말해 준다. $g_{ij}(p) = \delta_{ij}$와 $\Gamma_{ij}^k(p) = 0$은 곡률을 계산할 때 한 점에서의 계산을 크게 단순화하는 도구가 된다. 다만 이 성질들은 일반적으로 점 $p$에서만 성립하며, $p$를 벗어나면 $g_{ij}$의 일차 도함수가 다시 나타날 수 있다 (오직 $M$이 평탄할 때만 좌표 전체에서 $g_{ij} = \delta_{ij}$로 둘 수 있다).
 
 ## Gauss lemma
 

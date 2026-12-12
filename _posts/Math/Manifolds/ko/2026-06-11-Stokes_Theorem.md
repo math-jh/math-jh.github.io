@@ -18,7 +18,7 @@ published: false
 
 $$\int_a^bf'(t)\dd{t}=f(b)-f(a)$$
 
-를 manifold의 언어로 일반화하는 것이다. 좌변은 "도함수를 영역 위에서 적분한 것"이고 우변은 "원래 함수를 영역의 boundary에서 (부호를 붙여) 읽은 것"이므로, [§적분](/ko/math/manifolds/integration){: data-lid="t6xpx" }과 [§경계가 있는 다양체](/ko/math/manifolds/manifolds_with_boundary){: data-lid="irych" }의 언어로는 다음과 같이 일반화되어야 할 것이다. 도함수의 역할은 exterior derivative $d$가, 영역의 역할은 oriented manifold with boundary가, 부호의 역할은 induced orientation이 맡는다.
+를 manifold의 언어로 일반화하는 것이다. 좌변은 도함수를 영역 위에서 적분한 것이고 우변은 원래 함수를 영역의 boundary에서 (부호를 붙여) 읽은 것이므로, [§적분](/ko/math/manifolds/integration){: data-lid="t6xpx" }과 [§경계가 있는 다양체](/ko/math/manifolds/manifolds_with_boundary){: data-lid="irych" }의 언어로는 다음과 같이 일반화되어야 할 것이다. 도함수의 역할은 exterior derivative $d$가, 영역의 역할은 oriented manifold with boundary가, 부호의 역할은 induced orientation이 맡는다.
 
 ## 경계가 있는 다양체 위에서의 적분
 
@@ -129,7 +129,7 @@ $$\int_{[0,1]}\dd{f}=f(1)-f(0)$$
 :::
 
 ::: 참고 4
-미적분학에서 다루는 Green 정리, divergence 정리, 고전적인 Stokes 정리는 모두 [정리 1](#thm1){: data-lid="rz61c" }의 특수한 경우이다. 가령 $\mathbb{R}^2$의 (boundary가 smooth한) bounded domain $D$와 $1$-form $\omega=P\dd{x}+Q\dd{y}$에 대하여 $\dd{\omega}=(\partial Q/\partial x-\partial P/\partial y)\dd{x}\wedge \dd{y}$이므로 [정리 1](#thm1){: data-lid="rhctz" }은 Green 정리가 된다. 이들 고전적 정리들에서 등장하는 "반시계 방향"이나 "바깥쪽 법선" 같은 조건들이 정확히 induced orientation의 내용이다.
+미적분학에서 다루는 Green 정리, divergence 정리, 고전적인 Stokes 정리는 모두 [정리 1](#thm1){: data-lid="rz61c" }의 특수한 경우이다. 가령 $\mathbb{R}^2$의 (boundary가 smooth한) bounded domain $D$와 $1$-form $\omega=P\dd{x}+Q\dd{y}$에 대하여 $\dd{\omega}=(\partial Q/\partial x-\partial P/\partial y)\dd{x}\wedge \dd{y}$이므로 [정리 1](#thm1){: data-lid="rhctz" }은 Green 정리가 된다. 이들 고전적 정리들에서 등장하는 반시계 방향이나 바깥쪽 법선 같은 조건들이 정확히 induced orientation의 내용이다.
 :::
 
 ---

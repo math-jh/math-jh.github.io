@@ -76,7 +76,7 @@ Goursat 정리는 삼각형이라는 특정 경로에 대한 진술이지만, �
 영역 $\Omega \subseteq \mathbb{C}$가 *star-shaped<sub>별모양</sub>*라는 것은, 어떤 점 $z_\ast \in \Omega$이 있어 임의의 $z \in \Omega$에 대하여 $z_\ast$와 $z$를 잇는 선분 $[z_\ast, z] = \{(1-t)z_\ast + tz \mid t \in [0, 1]\}$이 통째로 $\Omega$에 들어 있는 것이다. 이러한 $z_\ast$를 $\Omega$의 *star center<sub>별중심</sub>*라 한다.
 :::
 
-직관적으로 star-shaped 영역이란 어떤 한 점에서 영역 전체가 "보이는" 영역, 곧 그 점에서 임의의 점으로 똑바로 선을 그어도 영역 밖으로 나가지 않는 영역이다. 임의의 *convex<sub>볼록</sub>* 영역(임의의 두 점을 잇는 선분이 영역에 들어 있는 영역)은 모든 점이 별중심이 되므로 star-shaped이다. 가령 열린 원판이나 평면 전체, 또는 한 직선을 떼어 낸 반평면이 그러하다. 반면 원점을 뺀 평면 $\mathbb{C}\setminus\{0\}$은 star-shaped가 아닌데, 어떤 중심을 잡아도 그 중심과 원점을 잇는 직선의 반대쪽 점으로 가는 선분이 원점을 지나 영역을 벗어나기 때문이다. 이 차이가 바로 $1/z$의 적분이 소멸하지 않는 ([§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="qukep" }) 위상적 이유이다.
+직관적으로 star-shaped 영역이란 어떤 한 점에서 영역 전체가 <em-ko>보이는</em-ko> 영역, 곧 그 점에서 임의의 점으로 똑바로 선을 그어도 영역 밖으로 나가지 않는 영역이다. 임의의 *convex<sub>볼록</sub>* 영역(임의의 두 점을 잇는 선분이 영역에 들어 있는 영역)은 모든 점이 별중심이 되므로 star-shaped이다. 가령 열린 원판이나 평면 전체, 또는 한 직선을 떼어 낸 반평면이 그러하다. 반면 원점을 뺀 평면 $\mathbb{C}\setminus\{0\}$은 star-shaped가 아닌데, 어떤 중심을 잡아도 그 중심과 원점을 잇는 직선의 반대쪽 점으로 가는 선분이 원점을 지나 영역을 벗어나기 때문이다. 이 차이가 바로 $1/z$의 적분이 소멸하지 않는 ([§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="qukep" }) 위상적 이유이다.
 
 ::: 정리 3 (star-shaped 영역의 원시함수)
 $\Omega \subseteq \mathbb{C}$가 star-shaped 영역이고 $f$가 $\Omega$에서 holomorphic이라 하자. 그러면 $f$는 $\Omega$에서 원시함수 $F$를 가진다. 곧 $\Omega$에서 holomorphic이고 $F' = f$인 $F$가 존재한다.
@@ -176,7 +176,7 @@ Null-homotopic한 closed 곡선의 경우, closed 곡선에 대한 homotopy를 �
 영역 $\Omega \subseteq \mathbb{C}$가 *simply connected<sub>단순연결</sub>*라는 것은, $\Omega$ 안의 임의의 closed 곡선이 $\Omega$ 안에서 null-homotopic한 것이다. 곧 어떤 closed 곡선도 $\Omega$ 안에 머물면서 한 점으로 연속적으로 수축될 수 있는 것이다.
 :::
 
-단순연결 영역은 직관적으로 "구멍이 없는" 영역으로, 그 안의 어떤 고리도 영역을 벗어나지 않고 졸라매어 점으로 만들 수 있다. Star-shaped 영역은 모두 단순연결이며, 따라서 열린 원판이나 평면 전체, 반평면이 단순연결의 예이다. 반면 원점을 뺀 평면이나 환형 영역(annulus)은 구멍을 감는 고리가 수축되지 못하므로 단순연결이 아니다. [정리 6](#thm6){: data-lid="lj98q" }을 이 정의에 적용하면 Cauchy 정리의 가장 표준적인 형태가 나온다.
+단순연결 영역은 직관적으로 <em-ko>구멍이 없는</em-ko> 영역으로, 그 안의 어떤 고리도 영역을 벗어나지 않고 졸라매어 점으로 만들 수 있다. Star-shaped 영역은 모두 단순연결이며, 따라서 열린 원판이나 평면 전체, 반평면이 단순연결의 예이다. 반면 원점을 뺀 평면이나 환형 영역(annulus)은 구멍을 감는 고리가 수축되지 못하므로 단순연결이 아니다. [정리 6](#thm6){: data-lid="lj98q" }을 이 정의에 적용하면 Cauchy 정리의 가장 표준적인 형태가 나온다.
 
 ::: 따름정리 8 (Cauchy 정리, 단순연결 형태)
 $\Omega \subseteq \mathbb{C}$가 단순연결 영역이고 $f$가 $\Omega$에서 holomorphic이라 하자. 그러면 자취가 $\Omega$에 들어 있는 임의의 closed piecewise $C^1$ curve $\gamma$에 대하여

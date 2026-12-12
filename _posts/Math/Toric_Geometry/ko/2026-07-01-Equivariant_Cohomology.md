@@ -20,7 +20,7 @@ published: false
 
 전형적인 예가 원군 $S^1$이 $2$-구면 $S^2$ 위에 수직축을 중심으로 회전하며 작용하는 경우이다. 이 작용의 orbit는 위도원들이며, 북극과 남극의 두 fixed point가 있다. 따라서 orbit space는 위도를 좌표로 갖는 닫힌 구간 $S^2/S^1\cong[-1,1]$이 되고, 이는 contractible이므로 $H^\bullet(S^2/S^1)$은 $0$차에 $\mathbb{Z}$ 하나만 남는다. 곧 naive quotient는 $S^2$의 위상과 회전 작용을 모두 망각한다.
 
-우리가 원하는 것은 (i) 작용이 어떻든 항상 "좋은 quotient"의 cohomology처럼 행동하고, (ii) 작용이 free일 때는 $H^\bullet(X/G)$로 환원되는 불변량이다. 해결의 열쇠는 $X$를 그와 homotopy equivalent하면서 $G$가 free하게 작용하는 공간으로 바꾸는 것이다. Universal bundle의 total space $EG$는 contractible이고 그 위에서 $G$가 free하게 작용하므로, 곱 $EG\times X$ 위에서도 $G$가 free하게 작용한다. $EG$가 contractible이라 $EG\times X$는 $X$와 같은 homotopy type을 가지면서도, 이제 작용이 free이므로 그 quotient는 특이성을 갖지 않는다. 이 quotient의 cohomology를 취하는 것이 Borel의 구성이며, 이 글의 주제인 *equivariant cohomology*이다. 앞으로 $G$는 topological group, $X$는 paracompact $G$-space (별다른 언급이 없는 한 CW complex)를 뜻하고, $R$은 계수환을 뜻한다.
+우리가 원하는 것은 (i) 작용이 어떻든 항상 <em-ko>좋은 quotient</em-ko>의 cohomology처럼 행동하고, (ii) 작용이 free일 때는 $H^\bullet(X/G)$로 환원되는 불변량이다. 해결의 열쇠는 $X$를 그와 homotopy equivalent하면서 $G$가 free하게 작용하는 공간으로 바꾸는 것이다. Universal bundle의 total space $EG$는 contractible이고 그 위에서 $G$가 free하게 작용하므로, 곱 $EG\times X$ 위에서도 $G$가 free하게 작용한다. $EG$가 contractible이라 $EG\times X$는 $X$와 같은 homotopy type을 가지면서도, 이제 작용이 free이므로 그 quotient는 특이성을 갖지 않는다. 이 quotient의 cohomology를 취하는 것이 Borel의 구성이며, 이 글의 주제인 *equivariant cohomology*이다. 앞으로 $G$는 topological group, $X$는 paracompact $G$-space (별다른 언급이 없는 한 CW complex)를 뜻하고, $R$은 계수환을 뜻한다.
 
 ## Borel 구성
 

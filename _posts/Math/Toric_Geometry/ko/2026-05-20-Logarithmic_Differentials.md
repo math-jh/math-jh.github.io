@@ -157,7 +157,7 @@ $$\Phi: M \otimes_\mathbb{Z} \mathcal{O}_{X_\Sigma} \rightarrow \Omega^1_{X_\Sig
 
 $$0 \rightarrow \Omega^1_{\mathbb{P}^n} \rightarrow \mathcal{O}_{\mathbb{P}^n}(-1)^{\oplus(n+1)} \rightarrow \mathcal{O}_{\mathbb{P}^n} \rightarrow 0$$
 
-으로부터 $\Omega^1_{\mathbb{P}^n}$이 trivial bundle이 아니라는 것을 안다. ([\[대수다양체\] §표준선다발, ⁋명제 7](/ko/math/algebraic_varieties/canonical_bundle#prop7){: data-lid="eeu7r" }) 실제로 $\Gamma(\mathbb{P}^n, \Omega^1_{\mathbb{P}^n}) = 0$임이 알려져 있는데도, $\log D$ twist를 가한 $\Omega^1_{\mathbb{P}^n}(\log D)$는 위 명제에 의해 trivial bundle 즉 $\mathcal{O}_{\mathbb{P}^n}^{\oplus n}$이 되어 $n$차원의 global section 공간을 가진다. 이러한 극적인 변화가 정확히 boundary $D = \sum D_\rho$에 "logarithmic" 정보를 허용한 대가이다.
+으로부터 $\Omega^1_{\mathbb{P}^n}$이 trivial bundle이 아니라는 것을 안다. ([\[대수다양체\] §표준선다발, ⁋명제 7](/ko/math/algebraic_varieties/canonical_bundle#prop7){: data-lid="eeu7r" }) 실제로 $\Gamma(\mathbb{P}^n, \Omega^1_{\mathbb{P}^n}) = 0$임이 알려져 있는데도, $\log D$ twist를 가한 $\Omega^1_{\mathbb{P}^n}(\log D)$는 위 명제에 의해 trivial bundle 즉 $\mathcal{O}_{\mathbb{P}^n}^{\oplus n}$이 되어 $n$차원의 global section 공간을 가진다. 이러한 극적인 변화가 정확히 boundary $D = \sum D_\rho$에 *logarithmic* 정보를 허용한 대가이다.
 
 ::: 예시 9
 $X_\Sigma = \mathbb{P}^1$의 경우, fan은 $N = \mathbb{Z}$에서 두 ray $\rho_+ = \mathbb{R}_{\ge 0} \cdot 1$과 $\rho_- = \mathbb{R}_{\ge 0} \cdot (-1)$로 이루어지며 boundary는 $D = D_{\rho_+} + D_{\rho_-} = \{0\} + \{\infty\}$이다. $M = \mathbb{Z}$의 generator $1 \in M$에 대해 $\rchi^1 = \x$가 $\mathbb{P}^1$의 standard inhomogeneous 좌표이며

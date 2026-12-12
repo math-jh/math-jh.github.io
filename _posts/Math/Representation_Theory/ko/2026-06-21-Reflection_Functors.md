@@ -84,7 +84,7 @@ $$W_{\bar{\alpha}}:V_{t(\alpha)}\xrightarrow{\ \iota_\alpha\ }\bigoplus_{\alpha:
 곧 $\alpha$-성분으로의 포함과 cokernel로의 projection의 합성을 둔다. Morphism에 대해서는 $S_k^+$와 symmetric으로 cokernel로 내려가는 유도사상을 둔다.
 :::
 
-$\sigma_k Q$에서 source였던 $k$는 sink가 되며, 이번에는 $k$로 들어오는 arrow들에 morphism을 배정해야 한다. 정의의 $W_{\bar{\alpha}}:V_{t(\alpha)}\rightarrow W_k$가 바로 그 morphism이다. $S_k^+$가 kernel을 취해 정보를 "되돌려 받았다"면, $S_k^-$는 cokernel을 취해 "내보내고 남은" 부분을 vertex $k$ 위에 둔다. 두 구성이 서로 쌍대이며, 다음 절에서 이들이 dimension vector 위에서 같은 reflection을 일으키고 서로 거의 역임을 본다.
+$\sigma_k Q$에서 source였던 $k$는 sink가 되며, 이번에는 $k$로 들어오는 arrow들에 morphism을 배정해야 한다. 정의의 $W_{\bar{\alpha}}:V_{t(\alpha)}\rightarrow W_k$가 바로 그 morphism이다. $S_k^+$가 kernel을 취해 정보를 <em-ko>되돌려 받았다</em-ko>면, $S_k^-$는 cokernel을 취해 <em-ko>내보내고 남은</em-ko> 부분을 vertex $k$ 위에 둔다. 두 구성이 서로 쌍대이며, 다음 절에서 이들이 dimension vector 위에서 같은 reflection을 일으키고 서로 거의 역임을 본다.
 
 ## Dimension vector와 simple reflection
 

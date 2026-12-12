@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="lnyuz" }에서 실수의 Cauchy sequence는 항상 수렴함을 보았다. 이 성질은 극한값을 미리 알지 못해도 수렴을 판정할 수 있게 해 주며, 실수의 순서 구조가 아니라 거리만으로 서술되므로 일반적인 [§거리공간과 열린집합·닫힌집합, ⁋정의 1](/ko/math/analysis/metric_spaces#def1){: data-lid="rlghh" }의 거리공간으로 그대로 옮겨진다. 이 글에서는 이 성질을 가진 거리공간을 완비 거리공간으로 부르고, 그 위에서 성립하는 두 가지 정리를 증명한다. 하나는 축소사상이 유일한 fixed point을 가지며 그 fixed point이 반복으로 계산된다는 Banach fixed point 정리이고, 다른 하나는 완비 거리공간이 가산 개의 '얇은' 집합으로 덮이지 않는다는 Baire 범주정리이다.
+[§Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="lnyuz" }에서 실수의 Cauchy sequence는 항상 수렴함을 보았다. 이 성질은 극한값을 미리 알지 못해도 수렴을 판정할 수 있게 해 주며, 실수의 순서 구조가 아니라 거리만으로 서술되므로 일반적인 [§거리공간과 열린집합·닫힌집합, ⁋정의 1](/ko/math/analysis/metric_spaces#def1){: data-lid="rlghh" }의 거리공간으로 그대로 옮겨진다. 이 글에서는 이 성질을 가진 거리공간을 완비 거리공간으로 부르고, 그 위에서 성립하는 두 가지 정리를 증명한다. 하나는 축소사상이 유일한 fixed point을 가지며 그 fixed point이 반복으로 계산된다는 Banach fixed point 정리이고, 다른 하나는 완비 거리공간이 가산 개의 <em-ko>얇은</em-ko> 집합으로 덮이지 않는다는 Baire 범주정리이다.
 
 ## 완비 거리공간
 

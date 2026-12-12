@@ -77,7 +77,7 @@ $$
 이 [정의 2](#def2){: data-lid="6kepa" }의 의미로 holomorphic인 것이다. 이때 두 holomorphic atlas는 합집합이 다시 holomorphic atlas이면 서로 *compatible<sub>양립가능</sub>*하다 하고, 양립가능성에 의한 equivalence class, 곧 maximal holomorphic atlas를 $M$의 *complex structure<sub>복소구조</sub>*라 한다. 복소구조를 갖춘 topological manifold를 *complex manifold<sub>복소다양체</sub>*라 하고, 국소 모형 $\mathbb{C}^n$의 $n$을 그 *complex dimension<sub>복소차원</sub>* $\dim_{\mathbb{C}} M = n$이라 한다.
 :::
 
-Transition function $\varphi_\beta \circ \varphi_\alpha^{-1}$의 역사상 $\varphi_\alpha \circ \varphi_\beta^{-1}$ 또한 [정의 3](#def3){: data-lid="dpzgz" }이 holomorphic이기를 요구하는 transition function이므로, 두 차트 $\varphi_\alpha, \varphi_\beta$ 사이의 관계는 biholomorphic이다. $\mathbb{C}^n$을 표준 동일시 $z_j = x_j + i y_j$로 $\mathbb{R}^{2n}$과 동일시하면 holomorphic transition function은 특히 매끄럽고, 따라서 모든 복소차원 $n$의 complex manifold는 실차원 $2n$의 smooth manifold를 바탕으로 한다. 이 바탕 위에 얹힌 "holomorphic transition function"라는 조건이 복소구조이며, 같은 smooth manifold가 서로 다른 복소구조를 가질 수도, 아예 하나도 갖지 못할 수도 있다.
+Transition function $\varphi_\beta \circ \varphi_\alpha^{-1}$의 역사상 $\varphi_\alpha \circ \varphi_\beta^{-1}$ 또한 [정의 3](#def3){: data-lid="dpzgz" }이 holomorphic이기를 요구하는 transition function이므로, 두 차트 $\varphi_\alpha, \varphi_\beta$ 사이의 관계는 biholomorphic이다. $\mathbb{C}^n$을 표준 동일시 $z_j = x_j + i y_j$로 $\mathbb{R}^{2n}$과 동일시하면 holomorphic transition function은 특히 매끄럽고, 따라서 모든 복소차원 $n$의 complex manifold는 실차원 $2n$의 smooth manifold를 바탕으로 한다. 이 바탕 위에 얹힌 holomorphic transition function이라는 조건이 복소구조이며, 같은 smooth manifold가 서로 다른 복소구조를 가질 수도, 아예 하나도 갖지 못할 수도 있다.
 
 Complex manifold 사이의 morphism에 대한 holomorphicity도 국소 차트로 옮겨 정의한다.
 

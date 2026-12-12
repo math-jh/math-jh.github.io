@@ -24,7 +24,7 @@ weight: 4
 
 Dubrovin에 따르면 $\nabla$와 $\circ$은 *Dubrovin connection*이라 부르는, $M\times \mathbb{C}^\ast$ 위의 flat connection $\nabla^z$로 연결되며, 이 connection은 $z\rightarrow 0$일 때 $\circ$을, $z\rightarrow\infty$일 때 $\nabla$를 복원한다. 이것이 말이 되기 위해서는 $\circ$을 connection처럼 취급하는 것이 어떤 것인지를 다소 정당화해야 한다.
 
-일반적으로 connection은 local frame에서 $\nabla_{\partial_\alpha} = \partial_\alpha + A_\alpha$ 꼴로 적히며, 여기서 $A_\alpha$는 fiber 위의 endomorphism인 connection $1$-form으로, 그 성분이 [\[리만기하학\] §접속, ⁋정의 3](/ko/math/riemannian_geometry/connection#def3){: data-lid="livj4" }의 connection coefficient이다. 핵심적인 관찰은 product $\circ$가 각 방향 $\partial_\alpha$에 대해 "$\partial_\alpha$를 곱하는" endomorphism $\mathcal{C}_\alpha = \partial_\alpha \circ -$을 생각하면 그 행렬 성분이 바로 product의 structure constant $c_{\alpha\beta}^\gamma$라는 점이다. 즉, 엄밀히는 $\circ$ 그 자체가 connection인 것이 아니라, 그 structure constant들이 Christoffel symbol의 역할을 맡는 것이다. ([\[리만기하학\] §레비-치비타 접속, ⁋명제 6](/ko/math/riemannian_geometry/Levi-Civita_connection#prop6){: data-lid="0dhqm" })
+일반적으로 connection은 local frame에서 $\nabla_{\partial_\alpha} = \partial_\alpha + A_\alpha$ 꼴로 적히며, 여기서 $A_\alpha$는 fiber 위의 endomorphism인 connection $1$-form으로, 그 성분이 [\[리만기하학\] §접속, ⁋정의 3](/ko/math/riemannian_geometry/connection#def3){: data-lid="livj4" }의 connection coefficient이다. 핵심적인 관찰은 product $\circ$가 각 방향 $\partial_\alpha$에 대해 <em-ko>$\partial_\alpha$를 곱하는</em-ko> endomorphism $\mathcal{C}_\alpha = \partial_\alpha \circ -$을 생각하면 그 행렬 성분이 바로 product의 structure constant $c_{\alpha\beta}^\gamma$라는 점이다. 즉, 엄밀히는 $\circ$ 그 자체가 connection인 것이 아니라, 그 structure constant들이 Christoffel symbol의 역할을 맡는 것이다. ([\[리만기하학\] §레비-치비타 접속, ⁋명제 6](/ko/math/riemannian_geometry/Levi-Civita_connection#prop6){: data-lid="0dhqm" })
 
 실제로, (flat) coordinate $\{ t^\alpha \}$를 택하면
 

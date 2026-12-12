@@ -16,7 +16,7 @@ weight: 14
 
 ## 오일러 특성류
 
-지금까지 우리는 $\mathbb{Z}/2$-coefficient를 사용하여 orientability의 문제를 효과적으로 피해왔다. 이제 우리는 orientation까지 고려하기로 한다. $\mathbb{Z}/2$-coefficient에서는 부호를 구별할 수 없어 모든 fiber가 자동으로 "방향"을 가졌지만, $\mathbb{Z}$-coefficient로 넘어가면 $1$과 $-1$이 분명히 다른 원소가 되므로 각 fiber에 방향을 일관되게 줄 수 있는지가 문제가 되고, 그것이 가능한 경우 top Stiefel-Whitney class $w_n$을 정수로 들어올린 더 섬세한 불변량이 나타난다. 이것이 Euler class이다.
+지금까지 우리는 $\mathbb{Z}/2$-coefficient를 사용하여 orientability의 문제를 효과적으로 피해왔다. 이제 우리는 orientation까지 고려하기로 한다. $\mathbb{Z}/2$-coefficient에서는 부호를 구별할 수 없어 모든 fiber가 자동으로 <em-ko>방향</em-ko>을 가졌지만, $\mathbb{Z}$-coefficient로 넘어가면 $1$과 $-1$이 분명히 다른 원소가 되므로 각 fiber에 방향을 일관되게 줄 수 있는지가 문제가 되고, 그것이 가능한 경우 top Stiefel-Whitney class $w_n$을 정수로 들어올린 더 섬세한 불변량이 나타난다. 이것이 Euler class이다.
 
 ::: 정의 1
 Rank $n$ vector bundle $p:E\rightarrow B$의 *orientation<sub>방향</sub>*이란, 각 fiber $p^{-1}(x)$에 방향, 즉 $H^n(p^{-1}(x), p^{-1}(x)\setminus 0;\mathbb{Z})\cong\mathbb{Z}$의 한 generator $u_x$의 선택을 각 local trivialization에서 연속적으로 부여하는 것이다. 이러한 방향이 존재하는 bundle을 *oriented vector bundle*이라 한다.

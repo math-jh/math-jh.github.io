@@ -121,7 +121,7 @@ $$\y_0^{\lvert a_0\rvert}\cdots \y_n^{\lvert a_n\rvert}\qquad \lvert a_i\rvert\g
 
 $$\y_0^{b_0}\cdots \y_n^{b_n},\qquad b_i\geq 0,\quad \sum b_i=\lvert d\rvert-(n+1)$$
 
-들의 공간으로 생각할 수 있다. 즉, 이 공간은 degree $-d-n-1$ "negative degree" monomial들의 공간으로 생각할 수 있고, 이러한 이유로 이 공간을
+들의 공간으로 생각할 수 있다. 즉, 이 공간은 degree $-d-n-1$ *negative degree* monomial들의 공간으로 생각할 수 있고, 이러한 이유로 이 공간을
 
 $$\mathbb{K}[\x_0^{-1}, \ldots, \x_n^{-1}]_{-d-n-1}$$
 
@@ -288,7 +288,7 @@ $$\check{C}^p(\{\pi^{-1}(U_j)\}, \mathcal{F}) = \prod_{j_0 < \cdots < j_p} \math
 
 [명제 7](#prop7){: data-lid="un8a4" }은 higher cohomology가 충분히 큰 twisting 후 vanish한다는 qualitative한 결과를 주었다. Regularity는 이를 정량화하여, 구체적으로 얼마만큼의 twisting이 필요한지를 측정하는 개념이다.
 
-직관적으로 higher cohomology는 낮은 degree cohomology에서의 실패로 인해 생기는 것이므로, 이 twisting은 높은 degree에서는 "덜" 필요하다. 이를 염두에 두면 다음의 정의가 자연스럽다.
+직관적으로 higher cohomology는 낮은 degree cohomology에서의 실패로 인해 생기는 것이므로, 이 twisting은 높은 degree에서는 <em-ko>덜</em-ko> 필요하다. 이를 염두에 두면 다음의 정의가 자연스럽다.
 
 ::: 정의 9
 Projective variety $X$와 그 위의 very ample line bundle $\mathcal{L}$이 고정되었다고 하자. 그럼 $X$ 위의 coherent sheaf $\mathcal{F}$가 *$m$-regular*라는 것은 모든 $i>0$에 대하여

@@ -145,7 +145,7 @@ Brouwer 정리는 $D^{n+1}$이 convex하고 콤팩트하다는 위상적 성질�
 
 ## Hairy ball 정리
 
-이제 degree의 homotopy invariance를 벡터장 문제에 적용한다. 구 $S^n$ 위의 tangent vector field란, 각 점 $x\in S^n$에 그 점에서의 tangent space의 벡터, 곧 $x$와 수직인 벡터 $v(x)\in\mathbb{R}^{n+1}$을 연속적으로 대응시키는 것이다. "어디서도 $0$이 아닌" tangent vector field가 존재하는가라는 물음은 구를 빗질하여 가마 없이 매끈하게 눕힐 수 있는가라는 직관적 물음과 같으며, 그 답은 오직 degree에 의해 결정된다.
+이제 degree의 homotopy invariance를 벡터장 문제에 적용한다. 구 $S^n$ 위의 tangent vector field란, 각 점 $x\in S^n$에 그 점에서의 tangent space의 벡터, 곧 $x$와 수직인 벡터 $v(x)\in\mathbb{R}^{n+1}$을 연속적으로 대응시키는 것이다. <em-ko>어디서도 $0$이 아닌</em-ko> tangent vector field가 존재하는가라는 물음은 구를 빗질하여 가마 없이 매끈하게 눕힐 수 있는가라는 직관적 물음과 같으며, 그 답은 오직 degree에 의해 결정된다.
 
 ::: 정리 8 (Hairy ball 정리)
 $S^n$ 위에 어디서도 $0$이 아닌 연속 tangent vector field가 존재할 필요충분조건은 $n$이 홀수인 것이다.

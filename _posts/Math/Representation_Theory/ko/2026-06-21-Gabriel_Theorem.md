@@ -56,7 +56,7 @@ $$(e_i,e_j)=-\bigl(\#\{\alpha:i\rightarrow j\}+\#\{\alpha:j\rightarrow i\}\bigr)
 마지막으로 $q$가 positive definite인 ADE의 경우 $\{d\in\mathbb{Z}^n\mid q(d)=1\}$이 root 전체와 일치함을 본다. $q(d)=(d,d)/2$이므로 $q(d)=1$은 $(d,d)=2$와 같다. Simply-laced root system에서는 모든 root $\alpha$가 $(\alpha,\alpha)=2$를 만족하고, 거꾸로 root lattice $\bigoplus_k\mathbb{Z}e_k$ 안에서 길이의 제곱이 $2$인 벡터는 정확히 root뿐이다 (positive definite lattice에서 norm $2$인 벡터가 유한개이고, 각 root에 대한 reflection으로 생성되는 Weyl group의 orbit이 이들을 모두 채운다). 따라서 $q(d)=1$인 정수 벡터의 집합은 root 전체와 일치한다.
 :::
 
-명제 2는 Gabriel 정리에서 "ADE"라는 조건이 등장하는 근원을 설명한다. Quiver의 representation 이론이 직접 보는 것은 그 차원벡터 lattice 위의 이차형식 $q$ 하나이며, 이 $q$가 positive definite인가 아닌가가 모든 것을 가른다. $q$가 positive definite이면 명제의 마지막 주장에 의하여 $q(d)=1$인 차원벡터가 유한개뿐이고, 이들이 root와 일대일로 대응한다. 다음 절에서 indecomposable의 차원벡터가 항상 $q(d)=1$을 만족함을 보이면, indecomposable이 유한개일 수밖에 없다는 결론으로 이어진다. $q$가 positive definite가 아닌 경우, 곧 underlying graph가 ADE가 아닌 경우에는 $q(d)\leq 0$인 차원벡터가 무한히 많은 indecomposable을 허용하며, 이것이 representation-infinite의 근원이다.
+명제 2는 Gabriel 정리에서 ADE라는 조건이 등장하는 근원을 설명한다. Quiver의 representation 이론이 직접 보는 것은 그 차원벡터 lattice 위의 이차형식 $q$ 하나이며, 이 $q$가 positive definite인가 아닌가가 모든 것을 가른다. $q$가 positive definite이면 명제의 마지막 주장에 의하여 $q(d)=1$인 차원벡터가 유한개뿐이고, 이들이 root와 일대일로 대응한다. 다음 절에서 indecomposable의 차원벡터가 항상 $q(d)=1$을 만족함을 보이면, indecomposable이 유한개일 수밖에 없다는 결론으로 이어진다. $q$가 positive definite가 아닌 경우, 곧 underlying graph가 ADE가 아닌 경우에는 $q(d)\leq 0$인 차원벡터가 무한히 많은 indecomposable을 허용하며, 이것이 representation-infinite의 근원이다.
 
 ## Indecomposable의 차원벡터
 

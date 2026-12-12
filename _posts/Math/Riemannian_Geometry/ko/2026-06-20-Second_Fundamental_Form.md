@@ -14,7 +14,7 @@ published: false
 
 ---
 
-[§리만 계량, §§Normal bundle](/ko/math/riemannian_geometry/Riemannian_metric#normal-bundle){: data-lid="25fqe" }에서 우리는 Riemannian manifold $(\bar{M}, \bar{g})$의 submanifold $M$ 위에 restriction metric $g = \iota^\ast \bar{g}$를 주고, 각 점에서 tangent space $T_p M$의 orthogonal complement로 normal bundle $NM$을 정의했다. 이 글에서는 이러한 embedding이 $M$에 부여하는 *외재적<sub>extrinsic</sub>* 기하를 다룬다. 핵심 도구는 주변 공간 $\bar{M}$의 Levi-Civita connection $\bar{\nabla}$를 접성분과 법성분으로 쪼개는 일이며, 그 법성분이 곧 *제2기본형식*이다. 이를 통해 우리는 $M$의 내재적 곡률과 $\bar{M}$의 곡률을 잇는 Gauss 방정식을 얻고, [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="geyue" }에서 구면의 대원이 측지선임을 보일 때 사용한 "주변 가속도를 tangent space로 orthogonal projection"하는 논증의 일반적 배경을 마련한다.
+[§리만 계량, §§Normal bundle](/ko/math/riemannian_geometry/Riemannian_metric#normal-bundle){: data-lid="25fqe" }에서 우리는 Riemannian manifold $(\bar{M}, \bar{g})$의 submanifold $M$ 위에 restriction metric $g = \iota^\ast \bar{g}$를 주고, 각 점에서 tangent space $T_p M$의 orthogonal complement로 normal bundle $NM$을 정의했다. 이 글에서는 이러한 embedding이 $M$에 부여하는 *외재적<sub>extrinsic</sub>* 기하를 다룬다. 핵심 도구는 주변 공간 $\bar{M}$의 Levi-Civita connection $\bar{\nabla}$를 접성분과 법성분으로 쪼개는 일이며, 그 법성분이 곧 *제2기본형식*이다. 이를 통해 우리는 $M$의 내재적 곡률과 $\bar{M}$의 곡률을 잇는 Gauss 방정식을 얻고, [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="geyue" }에서 구면의 대원이 측지선임을 보일 때 사용한, 주변 가속도를 tangent space로 orthogonal projection하는 논증의 일반적 배경을 마련한다.
 
 이 글 전체에서 $M \subseteq \bar{M}$은 embedding된 submanifold이고, $\bar{g}$는 $\bar{M}$의 Riemannian metric, $g = \iota^\ast \bar{g}$는 그 restriction이며, $\bar{\nabla}, \nabla$는 각각 $(\bar{M}, \bar{g})$와 $(M, g)$의 Levi-Civita connection을 가리킨다. 또 $X, Y, Z, W$ 등은 $M$ 위의 벡터장을 가리키며, 필요할 때 이를 $\bar{M}$ 위로 확장하여 $\bar{\nabla}_X Y$ 등을 계산한다. $\dd{\iota}$를 통한 동일시 $T_p M \subseteq T_p \bar{M}$은 따로 명시하지 않고 사용한다.
 
@@ -191,7 +191,7 @@ $\mathrm{II}$가 텐서이고 trace가 basis 선택에 무관하므로 $H$는 we
 
 ## 측지선과의 관계
 
-제2기본형식은 [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="5qw8j" }에서 구면의 대원을 다룰 때 암묵적으로 사용한 "주변 가속도의 접성분"이라는 개념을 정확히 메운다. $M$ 위의 곡선 $\gamma$의 주변 가속도 $\bar{D}_t \dot{\gamma}$와 내재적 가속도 $D_t \dot{\gamma}$ 사이의 간격이 곧 제2기본형식이다.
+제2기본형식은 [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="5qw8j" }에서 구면의 대원을 다룰 때 암묵적으로 사용한 주변 가속도의 접성분이라는 개념을 정확히 메운다. $M$ 위의 곡선 $\gamma$의 주변 가속도 $\bar{D}_t \dot{\gamma}$와 내재적 가속도 $D_t \dot{\gamma}$ 사이의 간격이 곧 제2기본형식이다.
 
 ::: 명제 9
 Embedding된 submanifold $M \subseteq \bar{M}$ 위의 곡선 $\gamma : I \rightarrow M$에 대해, $\gamma$를 $\bar{M}$의 곡선으로 본 주변 가속도 $\bar{D}_t \dot{\gamma}$는
@@ -211,7 +211,7 @@ $$\bar{D}_t \dot{\gamma} = D_t \dot{\gamma} + \mathrm{II}(\dot{\gamma}, \dot{\ga
 $\gamma$가 $M$의 측지선인 것은 [§측지선, ⁋정의 4](/ko/math/riemannian_geometry/geodesics#def4){: data-lid="8czwo" }에 의해 $D_t \dot{\gamma} = 0$인 것, 즉 위 분해의 접성분이 소멸하는 것과 동치이다. 접성분이 소멸하는 것은 $\bar{D}_t \dot{\gamma} = \mathrm{II}(\dot{\gamma}, \dot{\gamma})$가 법선인 것과 동치이므로, $\gamma$가 측지선인 것과 주변 가속도가 매 점에서 법선인 것이 동치이다.
 :::
 
-[명제 9](#prop9){: data-lid="hw73e" }는 측지선의 외재적 특징을 분명히 한다. $M$의 측지선이란 "$M$ 안에서는 가속도가 없으나 $\bar{M}$ 안에서는 $M$을 벗어나지 않으려 법선 방향으로만 휘는" 곡선이다. $\bar{M} = \mathbb{R}^{n+1}$인 경우 주변 가속도 $\bar{D}_t \dot{\gamma}$는 보통의 이계 도함수 $\ddot{\gamma}$이므로, $\gamma$가 측지선인 것은 $\ddot{\gamma}$가 매 점에서 $M$에 법선인 것과 같다. 이것이 [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="mhy15" }에서 사용한 판정법이다.
+[명제 9](#prop9){: data-lid="hw73e" }는 측지선의 외재적 특징을 분명히 한다. $M$의 측지선이란 $M$ 안에서는 가속도가 없으나 $\bar{M}$ 안에서는 $M$을 벗어나지 않으려 법선 방향으로만 휘는 곡선이다. $\bar{M} = \mathbb{R}^{n+1}$인 경우 주변 가속도 $\bar{D}_t \dot{\gamma}$는 보통의 이계 도함수 $\ddot{\gamma}$이므로, $\gamma$가 측지선인 것은 $\ddot{\gamma}$가 매 점에서 $M$에 법선인 것과 같다. 이것이 [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="mhy15" }에서 사용한 판정법이다.
 
 이 관점을 구면에 적용해 제2기본형식을 명시적으로 계산하자.
 

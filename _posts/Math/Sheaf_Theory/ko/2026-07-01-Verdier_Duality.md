@@ -34,7 +34,7 @@ $$\omega_X := a_X^! k$$
 
 $\omega_X$는 일반적으로 한 degree에 집중되지 않는 $D(\Sh(X))$의 대상이며, 그 cohomology sheaf $\mathcal{H}^{-i}(\omega_X)$의 stalk는 $X$의 국소적인 Borel–Moore homology를 계산한다. 이 해석은 [예시 10](#ex10){: data-lid="4bflb" }에서 구체적으로 확인한다. 한편 $X$가 방향지어진 $n$차원 topological manifold이면 [§고유 받음과 여섯 함자, ⁋정리 7](/ko/math/sheaf_theory/six_functors#thm7){: data-lid="nxmh7" }을 $Y = \{\ast\}$에 적용하여 $\omega_X \cong k_X[n]$을 얻는데, 이 특수한 경우가 곧 Poincaré duality의 sheaf 차원 표현이며 [정리 9](#thm9){: data-lid="mu33j" }에서 다룬다.
 
-Dualizing complex를 축으로 삼아 sheaf complex 하나하나에 그 "쌍대"를 대응시키는 functor를 정의한다. 이는 [§층의 유도 범주와 유도 functor, ⁋정의 7](/ko/math/sheaf_theory/derived_category_of_sheaves#def7){: data-lid="yyfvg" }의 derived sheaf-Hom $R\mathcal{H}om$의 둘째 변수에 $\omega_X$를 고정한 것이다.
+Dualizing complex를 축으로 삼아 sheaf complex 하나하나에 그 <em-ko>쌍대</em-ko>를 대응시키는 functor를 정의한다. 이는 [§층의 유도 범주와 유도 functor, ⁋정의 7](/ko/math/sheaf_theory/derived_category_of_sheaves#def7){: data-lid="yyfvg" }의 derived sheaf-Hom $R\mathcal{H}om$의 둘째 변수에 $\omega_X$를 고정한 것이다.
 
 ::: 정의 2
 $X$ 위의 *Verdier dual functor<sub>Verdier 쌍대 함자</sub>* $\mathbf{D}_X: D(\Sh(X))^{\op} \rightarrow D(\Sh(X))$를
@@ -42,7 +42,7 @@ $$\mathbf{D}_X(\mathcal{F}^\bullet) := R\mathcal{H}om(\mathcal{F}^\bullet, \omeg
 로 정의한다. $\mathbf{D}_X(\mathcal{F}^\bullet)$을 $\mathcal{F}^\bullet$의 *Verdier dual<sub>베르디에 쌍대</sub>*이라 부른다.
 :::
 
-정의에서 $\mathcal{F}^\bullet = k_X$로 두면 $\mathbf{D}_X(k_X) = R\mathcal{H}om(k_X, \omega_X) \cong \omega_X$이므로, 상수 sheaf의 Verdier dual이 dualizing complex 자신이다. 또 점 $\{\ast\}$ 위에서는 $a_{\{\ast\}} = \id$이므로 $\omega_{\{\ast\}} = k$이고, 따라서 점 위에서 $\mathbf{D}_{\{\ast\}}(\mathcal{F}^\bullet) = R\Hom_k(\mathcal{F}^\bullet, k) = (\mathcal{F}^\bullet)^\vee$이 통상적인 $k$-vector space complex의 dual로 환원된다. 이것이 $\mathbf{D}_X$를 "쌍대"라 부르는 근거이며, 아래에서 이 점별 dual이 compactly supported cohomology를 통해 대역적 cohomology와 짝지어짐을 본다.
+정의에서 $\mathcal{F}^\bullet = k_X$로 두면 $\mathbf{D}_X(k_X) = R\mathcal{H}om(k_X, \omega_X) \cong \omega_X$이므로, 상수 sheaf의 Verdier dual이 dualizing complex 자신이다. 또 점 $\{\ast\}$ 위에서는 $a_{\{\ast\}} = \id$이므로 $\omega_{\{\ast\}} = k$이고, 따라서 점 위에서 $\mathbf{D}_{\{\ast\}}(\mathcal{F}^\bullet) = R\Hom_k(\mathcal{F}^\bullet, k) = (\mathcal{F}^\bullet)^\vee$이 통상적인 $k$-vector space complex의 dual로 환원된다. 이것이 $\mathbf{D}_X$를 쌍대라 부르는 근거이며, 아래에서 이 점별 dual이 compactly supported cohomology를 통해 대역적 cohomology와 짝지어짐을 본다.
 
 쌍대 functor가 잘 행동하기 위해 먼저 확인할 형식적 성질은, dualizing complex가 열린 부분공간으로의 restriction과 호환된다는 사실이다. 이는 $\omega_X$가 본질적으로 국소적인 객체임을 말하며, [예시 10](#ex10){: data-lid="6gej7" }의 stalk 계산을 정당화한다.
 
@@ -191,7 +191,7 @@ $$0 = H^0_c(V) \rightarrow H^0_c(U) = 0 \rightarrow H^0(\{0\}) = k \xrightarrow{
 이제 stalk 공식 $\mathcal{H}^j(\omega_X)_0 \cong H^{-j}_c(U, k)^\vee$에 대입하면 $\mathcal{H}^{-2}(\omega_X)_0 \cong H^2_c(U)^\vee \cong k^2$, $\mathcal{H}^{-1}(\omega_X)_0 \cong H^1_c(U)^\vee \cong k$을 얻어 [예시 10](#ex10){: data-lid="tp499" }의 주장이 확인된다. 최고차 stalk $\mathcal{H}^{-2}(\omega_X)_0 \cong k^2$의 차원 $2$는 node를 지나는 국소 분지(branch)의 수와 정확히 일치하며, $0$이어야 할 $\mathcal{H}^{-1}(\omega_X)_0$에 추가로 나타나는 $k$가 singular point가 만들어 내는 잉여 항이다. Smooth한 variety였다면 [정리 9](#thm9){: data-lid="c5l4d" }에 의해 $\omega_X$이 한 degree에 집중되었을 것이나, node에서는 두 degree에 퍼진다.
 
 ::: 참고 11
-[예시 10](#ex10){: data-lid="79ktp" }이 보여 주는 현상은 특이공간의 cohomology theory를 다시 설계해야 할 필요를 시사한다. $\omega_X$가 shift된 상수 sheaf가 아니므로 $\mathbf{D}_X k_X = \omega_X \not\cong k_X[n]$이고, 따라서 [정리 9](#thm9){: data-lid="dtghp" }의 유도가 무너져 통상적 cohomology $H^\bullet(X)$은 더 이상 Poincaré duality를 만족하지 않는다. 이를 복구하려면 $k_X$를 대신할, 그 자체로 self-dual에 가까운 constructible complex를 찾아야 한다. 그러한 complex를 stratification에 적합한 "중간" 받음과 절단으로 구성하여 특이공간에서 Poincaré duality를 회복하는 것이 intersection cohomology와 그 sheaf 차원 정식화의 출발점이며, 이는 constructible complex의 추가 구조를 다룬 뒤에 본격적으로 전개된다.
+[예시 10](#ex10){: data-lid="79ktp" }이 보여 주는 현상은 특이공간의 cohomology theory를 다시 설계해야 할 필요를 시사한다. $\omega_X$가 shift된 상수 sheaf가 아니므로 $\mathbf{D}_X k_X = \omega_X \not\cong k_X[n]$이고, 따라서 [정리 9](#thm9){: data-lid="dtghp" }의 유도가 무너져 통상적 cohomology $H^\bullet(X)$은 더 이상 Poincaré duality를 만족하지 않는다. 이를 복구하려면 $k_X$를 대신할, 그 자체로 self-dual에 가까운 constructible complex를 찾아야 한다. 그러한 complex를 stratification에 적합한 <em-ko>중간</em-ko> 받음과 절단으로 구성하여 특이공간에서 Poincaré duality를 회복하는 것이 intersection cohomology와 그 sheaf 차원 정식화의 출발점이며, 이는 constructible complex의 추가 구조를 다룬 뒤에 본격적으로 전개된다.
 :::
 
 ---

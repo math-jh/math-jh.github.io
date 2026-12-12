@@ -185,7 +185,7 @@ Category $\mathcal{C}$ 위의 CFG들이 이루는 2-category와 pseudofunctor $\
 
 우리는 이에 대한 증명은 생략하지만, pseudofunctor $F$에 대응되는 *Grothendieck construction* $\int_\mathcal{C}F$ 자체는 이미 친숙한 것이다. ([\[범주론\] §표현가능한 함자, ⁋정의 7](/ko/math/category_theory/representable_functors#def7){: data-lid="7rb34" }) 이 category의 대상은 $U\in \mathcal{C}$, $x\in F(U)$의 pair $(U, x)$이고, $(U, x)$에서 $(V, y)$로의 morphism은 $f: U \rightarrow V$, $\alpha: x\xrightarrow{\sim}f^\ast y$ in $F(U)$의 pair $(f, \alpha)$이며, projection $(U, x)\mapsto U$이 이를 CFG로 만든다.
 
-어쨌든 [정리 8](#thm8){: data-lid="riaxf" }에 의하여 우리는 "base category 위에서 변하는 groupoid"를 pseudofunctor로도, CFG로도 자유롭게 기술할 수 있다. 이후로는 두 언어를 맥락에 따라 섞어 쓰며, 특히 정의는 CFG로 깔끔하게 하되 구체적 계산은 pseudofunctor의 pullback $f^\ast$과 $x\vert_V$ 같은 표기로 수행한다. 다음 예시들이 이 글의 주요 대상이다.
+어쨌든 [정리 8](#thm8){: data-lid="riaxf" }에 의하여 우리는 <em-ko>base category 위에서 변하는 groupoid</em-ko>를 pseudofunctor로도, CFG로도 자유롭게 기술할 수 있다. 이후로는 두 언어를 맥락에 따라 섞어 쓰며, 특히 정의는 CFG로 깔끔하게 하되 구체적 계산은 pseudofunctor의 pullback $f^\ast$과 $x\vert_V$ 같은 표기로 수행한다. 다음 예시들이 이 글의 주요 대상이다.
 
 ::: 예시 9
 1. 고정된 대상 $X\in \mathcal{C}$에 대하여 slice category $\mathcal{C}_{/X}$에 projection $P:(T \rightarrow X)\mapsto T$를 준 구조는 CFG이다. 이 때, $T$ 위의 fiber $\mathcal{C}_{/X}(T)$는 그 정의에 의해 morphism들의 집합 $\Hom_\mathcal{C}(T, X)$를 discrete groupoid로 본 것이며, 이는 functor of points $h_X$에 대응하는 CFG이다.

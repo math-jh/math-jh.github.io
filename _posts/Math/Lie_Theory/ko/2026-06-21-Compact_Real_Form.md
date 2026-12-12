@@ -57,13 +57,13 @@ $\mathfrak{g}_0$의 $\mathbb{R}$-basis $(x_1,\ldots,x_n)$을 택하면, 이는 �
 
 ## Compact real form
 
-Real form의 이름에 붙은 "compact"는 그 real form에 대응하는 connected simply connected Lie group이 compact라는 데에서 온다. 이 군론적 조건이 Lie algebra 차원에서는 Killing form의 부호로 정확히 번역되며, 우리는 후자를 정의로 삼는다.
+Real form의 이름에 붙은 *compact*는 그 real form에 대응하는 connected simply connected Lie group이 compact라는 데에서 온다. 이 군론적 조건이 Lie algebra 차원에서는 Killing form의 부호로 정확히 번역되며, 우리는 후자를 정의로 삼는다.
 
 ::: 정의 4
 복소 semisimple Lie algebra $\mathfrak{g}$의 real form $\mathfrak{u}$가 *compact real form<sub>콤팩트 실형식</sub>*이라는 것은 $\mathfrak{u}$의 Killing form $\kappa_{\mathfrak{u}}$가 음의 정부호, 곧 모든 $0\neq x\in\mathfrak{u}$에 대하여 $\kappa_{\mathfrak{u}}(x,x)<0$인 것이다.
 :::
 
-음의 정부호인 Killing form은 그 자체로 nondegenerate이므로, compact real form $\mathfrak{u}$는 [§Killing 형식과 Cartan 판정법, ⁋정리 9](/ko/math/lie_theory/killing_form_and_cartan_criterion#thm9){: data-lid="1wul2" }에 의해 semisimple이다. 이 정의가 "compact"라는 이름을 정당화하는 까닭은 다음과 같다. $\mathfrak{u}$의 connected simply connected Lie group을 $U$라 하면 ([§리 군, ⁋정리 15](/ko/math/lie_theory/Lie_groups#thm15){: data-lid="7dzbr" }), $-\kappa_{\mathfrak{u}}$는 $\mathfrak{u}$ 위의 양의 정부호 inner product이고 Killing form이 $\Aut(\mathfrak{u})$-불변이므로 ([§Killing 형식과 Cartan 판정법, ⁋명제 3](/ko/math/lie_theory/killing_form_and_cartan_criterion#prop3){: data-lid="vzo3f" }) $\Ad(U)$-불변이다. 따라서 $\Ad:U\rightarrow\GL(\mathfrak{u})$의 image는 직교군 $\mathrm{O}(\mathfrak{u},-\kappa_{\mathfrak{u}})$ 안에 들어가는 closed subgroup이고, 이는 compact이다. Semisimple의 경우 $\ker\Ad=Z(U)$가 이산이고 유한하므로 $U$ 자신도 compact가 된다. 우리는 이 군론적 사실을 동기로만 사용하고, 이후의 논증은 Killing form의 부호 조건만으로 진행한다.
+음의 정부호인 Killing form은 그 자체로 nondegenerate이므로, compact real form $\mathfrak{u}$는 [§Killing 형식과 Cartan 판정법, ⁋정리 9](/ko/math/lie_theory/killing_form_and_cartan_criterion#thm9){: data-lid="1wul2" }에 의해 semisimple이다. 이 정의가 *compact*라는 이름을 정당화하는 까닭은 다음과 같다. $\mathfrak{u}$의 connected simply connected Lie group을 $U$라 하면 ([§리 군, ⁋정리 15](/ko/math/lie_theory/Lie_groups#thm15){: data-lid="7dzbr" }), $-\kappa_{\mathfrak{u}}$는 $\mathfrak{u}$ 위의 양의 정부호 inner product이고 Killing form이 $\Aut(\mathfrak{u})$-불변이므로 ([§Killing 형식과 Cartan 판정법, ⁋명제 3](/ko/math/lie_theory/killing_form_and_cartan_criterion#prop3){: data-lid="vzo3f" }) $\Ad(U)$-불변이다. 따라서 $\Ad:U\rightarrow\GL(\mathfrak{u})$의 image는 직교군 $\mathrm{O}(\mathfrak{u},-\kappa_{\mathfrak{u}})$ 안에 들어가는 closed subgroup이고, 이는 compact이다. Semisimple의 경우 $\ker\Ad=Z(U)$가 이산이고 유한하므로 $U$ 자신도 compact가 된다. 우리는 이 군론적 사실을 동기로만 사용하고, 이후의 논증은 Killing form의 부호 조건만으로 진행한다.
 
 ::: 예시 5
 $\su(n)$은 trace가 $0$인 skew-Hermitian 복소행렬들의 실 Lie algebra, 곧

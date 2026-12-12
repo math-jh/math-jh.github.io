@@ -347,7 +347,7 @@ $$U_1\subseteq U_1\cup U_2\subseteq U_1\cup U_2\cup U_3\cdots$$
 
 ## 뒤틀린 푸앵카레 쌍대성
 
-$M$이 $A$-orientable이 아닐 경우 [정리 11](#thm11){: data-lid="kxxf7" }이 성립하지 않는 가장 큰 이유는, 근본적으로, $\omega_M^A$가 constant sheaf가 되는 것에 실패하고 오직 locally constant이기만 하기 때문이다. 이는 covering space의 언어로 하자면, monodromy action이 stalk $A$에 nontrivial하게 작용하기 때문에, "한 바퀴"를 돌아왔을 때 stalk $A$가 꼬여서 붙게 되는 것으로 생각할 수 있다. 이 꼬임은 $A$의 automorphism이므로, 우리는 이를 보기 위해 $A$의 unit group $A^\times$의 원소를 생각하면 충분했다.
+$M$이 $A$-orientable이 아닐 경우 [정리 11](#thm11){: data-lid="kxxf7" }이 성립하지 않는 가장 큰 이유는, 근본적으로, $\omega_M^A$가 constant sheaf가 되는 것에 실패하고 오직 locally constant이기만 하기 때문이다. 이는 covering space의 언어로 하자면, monodromy action이 stalk $A$에 nontrivial하게 작용하기 때문에, <em-ko>한 바퀴</em-ko>를 돌아왔을 때 stalk $A$가 꼬여서 붙게 되는 것으로 생각할 수 있다. 이 꼬임은 $A$의 automorphism이므로, 우리는 이를 보기 위해 $A$의 unit group $A^\times$의 원소를 생각하면 충분했다.
 
 이제 이 꼬임을 duality에서 함께 고려하기 위해 우리는 *homology with local coefficient*을 정의한다. 
 
