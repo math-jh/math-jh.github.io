@@ -1,7 +1,7 @@
 ---
 title: "Vector Fields"
-description: "Introduces vector fields that assign a vector to each point in space, along with gradient fields, conservative fields, and potentials. Defines the divergence and curl of a vector field, examines their meaning, and establishes differential identities and the irrotationality of conservative fields."
-excerpt: "Gradient and conservative vector fields, potentials, divergence, curl, and differential identities"
+description: "Introduces vector fields that assign a vector to each point in space, and defines gradient fields, conservative fields, and potentials. Defines the divergence and curl of a vector field, examines their meaning, and establishes differential identities and the irrotationality of conservative fields."
+excerpt: "Vector fields, gradient and conservative fields, potentials, divergence, curl, and differential identities"
 
 categories: [Math / Calculus]
 permalink: /en/math/calculus/vector_fields
@@ -12,27 +12,29 @@ date: 2026-07-06
 weight: 16
 translated_at: 2026-12-10T23:18:47+00:00
 translation_source: antigravity-gemini-3.8-flash-high
+last_polished_at: 2026-12-12T19:15:06+00:00
+translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-What we ultimately wish to study is the calculus of general functions $\mathbb{R}^m\rightarrow\mathbb{R}^n$. We first prepared for this by raising the dimension of the codomain in [§Curves and Vector Functions](/en/math/calculus/vector_functions){: data-lid="glm3l" }, and then raising the dimension of the domain from [§Multivariable Functions and Partial Derivatives](/en/math/calculus/partial_derivatives){: data-lid="q8s28" } onward. We now combine both directions to begin the general case in which both the domain and the codomain are multidimensional. In particular, the most natural object is a function $\mathbb{R}^n\rightarrow\mathbb{R}^n$ whose domain and codomain have the same dimension, which takes an $n$-dimensional vector and outputs an $n$-dimensional vector.
+What we ultimately wish to study is the calculus of general functions $\mathbb{R}^m\rightarrow\mathbb{R}^n$. We first prepared for this by raising the dimension of the codomain in [§Curves and Vector Functions](/en/math/calculus/vector_functions){: data-lid="glm3l" }, and raising the dimension of the domain from [§Multivariable Functions and Partial Derivatives](/en/math/calculus/partial_derivatives){: data-lid="q8s28" } onward. We now combine the two directions into one to begin the general case in which both the domain and the codomain are multidimensional. In particular, the most natural object is a function $\mathbb{R}^n\rightarrow\mathbb{R}^n$ whose domain and codomain have the same dimension; it then takes an $n$-dimensional vector and outputs an $n$-dimensional vector.
 
 ## Vector Fields
 
-In practice, within the scope of calculus, we will mostly work in $3$ dimensions and its $2$-dimensional subspace, but the following definitions make sense in arbitrary dimension.
+In practice, within the scope of calculus, we will mostly work in $3$ dimensions and its $2$-dimensional subspace, but in any case the following definitions make sense in general dimensions.
 
 ::: Definition 1
-Given a domain $D \subseteq \mathbb{R}^n$, a rule assigning to each point $\mathbf{x}$ a vector $\mathbf{F}(\mathbf{x}) \in \mathbb{R}^n$ (that is, a function $\mathbf{F}\colon D \rightarrow \mathbb{R}^n$) is called a *vector field*. In the plane we write $\mathbf{F}(x,y)=(P(x,y), Q(x,y))$, and in space we write $\mathbf{F}(x,y,z)=(P, Q, R)$; if each component function is $C^1$, we call $\mathbf{F}$ a $C^1$ vector field.
+Given a domain $D \subseteq \mathbb{R}^n$, a function assigning to each point $\mathbf{x}$ a vector $\mathbf{F}(\mathbf{x}) \in \mathbb{R}^n$, namely $\mathbf{F}\colon D \rightarrow \mathbb{R}^n$, is called a *vector field*. In the plane we write $\mathbf{F}(x,y)=(P(x,y), Q(x,y))$, and in space we write $\mathbf{F}(x,y,z)=(P, Q, R)$; if each component function is $C^1$, we call $\mathbf{F}$ a $C^1$ vector field.
 :::
 
-The most intuitive way to understand a vector field is as a picture with an arrow attached at each point, emanating from that point. For example, in a fluid flow, the velocity at each point forms a vector field. We already know one such object ([§Multivariable Functions and Partial Derivatives, ⁋Definition 2](/en/math/calculus/partial_derivatives#def2){: data-lid="8byij" }).
+The most intuitive way to understand a vector field is as a picture with an arrow attached at each point, emanating from that point. For example, in a fluid flow, representing the fluid velocity at each point forms a vector field. We already know one such object ([§Multivariable Functions and Partial Derivatives, ⁋Definition 2](/en/math/calculus/partial_derivatives#def2){: data-lid="8byij" }).
 
 ::: Definition 2
 The vector field given by the gradient of a $C^1$ scalar field $f$, namely $\nabla f=(\partial f/\partial x_1, \ldots, \partial f/\partial x_n)$, is called the *gradient field* of $f$. If for some scalar field $f$ we can write $\mathbf{F}=\nabla f$, then the vector field $\mathbf{F}$ is called a *conservative field*, and $f$ is called a *potential* of $\mathbf{F}$.
 :::
 
-To give some physical intuition, a conservative field $\mathbf{F}$ represents a force acting at each point in space, and the potential $f$ corresponds (up to a sign) to the potential energy defined by this force. Gravitational and electric fields are prime examples.
+To give some physical intuition, a conservative field $\mathbf{F}$ represents a force acting at each point in space, and the potential function $f$ corresponds (up to a sign) to the potential defined by this force. Gravitational and electric fields are prime examples.
 
 ::: Example 3
-The vector field defined on space minus the origin by
+The vector field defined on space excluding the origin by
 
 $$\mathbf{F}(\mathbf{x})=-\frac{\mathbf{x}}{\lVert\mathbf{x}\rVert^3} \qquad (\mathbf{x}\neq 0)$$
 
@@ -40,12 +42,12 @@ is conservative. Indeed, differentiating $f(\mathbf{x})=1/\lVert\mathbf{x}\rVert
 
 $$\frac{\partial f}{\partial x_i}=-\frac{1}{2}(x_1^2+\cdots+x_n^2)^{-3/2}(2x_i)=-\frac{x_i}{\lVert\mathbf{x}\rVert^3}$$
 
-so we verify that $\nabla f=\mathbf{F}$.
+so we can verify that $\nabla f=\mathbf{F}$.
 :::
 
 ## Divergence and Curl
 
-On the other hand, not every vector field is conservative, so determining whether a given $\mathbf{F}$ is the gradient of some $f$ becomes a central problem. The operations used for this criterion are those in the following definition; in particular, since defining $\curl$ requires the cross product, we are forced to restrict ourselves to $3$ dimensions.
+On the other hand, not every vector field is conservative, so determining whether a given $\mathbf{F}$ is the gradient of some $f$ becomes a central problem. The operations used for this determination are those in the following definition; in particular, since defining $\curl$ requires the cross product, we have no choice but to restrict ourselves to $3$ dimensions.
 
 ::: Definition 4
 The *divergence* of a $C^1$ vector field $\mathbf{F}=(P, Q, R)$ is the scalar field
@@ -66,7 +68,7 @@ The radially outward vector field $\mathbf{F}(x,y,z)=(x, y, z)$ has $\divergence
 
 {% diagram Math/Calculus/Vector_Fields-1.svg width="14.01em" alt="Vector field F=(x,y,z) on the xy-plane" %}
 
-In contrast, the vector field rotating around the $z$-axis, $\mathbf{G}(x,y,z)=(-y, x, 0)$, has $\divergence \mathbf{G}=0$ but $\curl \mathbf{G}=(0, 0, 2)$, showing that it is a vector field circulating about the $z$-axis.
+As a contrasting example, the vector field rotating around the $z$-axis, $\mathbf{G}(x,y,z)=(-y, x, 0)$, has $\divergence \mathbf{G}=0$ but $\curl \mathbf{G}=(0, 0, 2)$, showing that it is a vector field rotating about the $z$-axis.
 
 {% diagram Math/Calculus/Vector_Fields-2.svg width="14.01em" alt="Vector field G=(-y,x,0) on the xy-plane" %}
 :::
@@ -86,7 +88,7 @@ The first component of the curl of $\nabla f=(f_x, f_y, f_z)$ is $\partial_y f_z
 
 $$\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=(R_{yx}-R_{xy})+(P_{zy}-P_{yz})+(Q_{xz}-Q_{zx})$$
 
-and applying [§Multivariable Functions and Partial Derivatives, ⁋Theorem 7](/en/math/calculus/partial_derivatives#thm7){: data-lid="o06o9" } to each parenthesized term shows that this is $0$.
+and applying [§Multivariable Functions and Partial Derivatives, ⁋Theorem 7](/en/math/calculus/partial_derivatives#thm7){: data-lid="o06o9" } again to each parenthesized expression shows that it is $0$.
 :::
 
 The first identity gives a necessary condition for a vector field to be conservative. If a $C^1$ vector field $\mathbf{F}$ satisfies $\mathbf{F}=\nabla f$, then all first-order partial derivatives of the potential function $f$ are $C^1$, meaning that $f$ is $C^2$, and hence, by [Proposition 6](#prop6){: data-lid="sf1fu" }, $\curl \mathbf{F}=\curl(\nabla f)=0$. Therefore, a vector field whose curl is not $0$ can never be conservative. From this we obtain the following.
@@ -95,7 +97,7 @@ The first identity gives a necessary condition for a vector field to be conserva
 Every conservative vector field is irrotational. That is, if a $C^1$ vector field $\mathbf{F}$ is conservative, then $\curl \mathbf{F}=0$. For a planar vector field $\mathbf{F}=(P, Q)$, this is equivalent to $\partial Q/\partial x=\partial P/\partial y$.
 :::
 
-However, this condition is only necessary, and its converse does not hold. Interestingly, the converse depends on the shape of the domain: if the domain has no *holes*, the converse holds as well, whereas if it has holes, there exist vector fields that are irrotational yet not conservative.
+However, this condition is only necessary, and its converse does not hold. Interestingly, this converse depends on the shape of the domain: if the domain has no *holes*, the converse holds as well, whereas if it has holes, there exist vector fields that are irrotational yet not conservative.
 
 ::: Example 8
 Consider $\mathbf{F}=(2xy, x^2+z, y)$. Computing its curl gives
@@ -104,7 +106,7 @@ $$\curl \mathbf{F}=(\partial_y y-\partial_z(x^2+z), \partial_z(2xy)-\partial_x y
 
 so it may be conservative. Let us therefore check whether $\mathbf{F}=\nabla f$ can be solved for $f$.
 
-First, by the first component, such an $f$ must satisfy $f_x=2xy$, so it must be of the form $f=x^2 y+g(y, z)$. Differentiating this with respect to $y$ yields $f_y=x^2+g_y$, and if $\mathbf{F}$ is conservative, this must match the second component of $\mathbf{F}$, namely $x^2+z$, so $g_y=z$, i.e., $g=yz+h(z)$. Finally, substituting this back into $f$, differentiating with respect to $z$, and matching coefficients gives $f_z=y+h'(z)=y$, so $h'=0$. Thus $f=x^2 y+yz$ serves as a potential function, and indeed $\mathbf{F}=\nabla f$.
+Such an $f$ must first satisfy $f_x=2xy$ by the first component, so it must be of the form $f=x^2 y+g(y, z)$. Now differentiating this with respect to $y$ gives $f_y=x^2+g_y$, and if $\mathbf{F}$ is conservative, this value must match the second component of $\mathbf{F}$, namely $x^2+z$, so we must have $g_y=z$, that is, $g=yz+h(z)$. Finally, substituting this back into $f$, differentiating with respect to $z$, and matching coefficients requires $f_z=y+h'(z)=y$, so $h'=0$. Thus $f=x^2 y+yz$ can serve as a potential function, and indeed $\mathbf{F}=\nabla f$ holds.
 :::
 
 ---
