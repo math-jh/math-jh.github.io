@@ -309,7 +309,7 @@ $$\nabla f(\mathbf{a})=\lambda \nabla g(\mathbf{a})$$
 가 성립한다.
 :::
 ::: 증명
-제약면 $\{g=c\}$ 위에서 $\mathbf{a}$를 지나는 임의의 미분가능한 곡선 $\mathbf{x}(t)$ ($\mathbf{x}(0)=\mathbf{a}$)를 잡자. $g(\mathbf{x}(t))=c$가 상수이므로 [정리 6](#thm6){: data-lid="glr5z" }으로 미분하면 $\nabla g(\mathbf{a}) \cdot \mathbf{x}'(0)=0$이고, 한편 $\mathbf{a}$가 제약 아래에서 $f$의 극값을 주므로 $t \mapsto f(\mathbf{x}(t))$도 $t=0$에서 극값을 가지고, 따라서 $\nabla f(\mathbf{a}) \cdot \mathbf{x}'(0)=0$이다. 즉, 두 벡터 $\nabla f(\mathbf{a})$와 $\nabla g(\mathbf{a})$ 모두가 제약면의 접공간에 직교한다. 그런데 전체 공간이 $m$차원이고, $\nabla g(\mathbf{a})\neq 0$이므로 제약면의 접공간이 $m-1$차원이어서 이러한 방향은 하나뿐이다. $\nabla g(\mathbf{a})$는 이 방향의 $0$이 아닌 벡터이므로, $\nabla f(\mathbf{a})=\lambda \nabla g(\mathbf{a})$인 실수 $\lambda$가 존재한다.
+제약면 $\{g=c\}$ 위에서 $\mathbf{a}$를 지나는 임의의 미분가능한 곡선 $\mathbf{x}(t)$ ($\mathbf{x}(0)=\mathbf{a}$)를 잡자. $g(\mathbf{x}(t))=c$가 상수이므로 [정리 6](#thm6){: data-lid="glr5z" }으로 미분하면 $\nabla g(\mathbf{a}) \cdot \mathbf{x}'(0)=0$이고, 한편 $\mathbf{a}$가 제약 아래에서 $f$의 극값을 주므로 $t \mapsto f(\mathbf{x}(t))$도 $t=0$에서 극값을 가지고, 따라서 $\nabla f(\mathbf{a}) \cdot \mathbf{x}'(0)=0$이다. 즉, 두 벡터 $\nabla f(\mathbf{a})$와 $\nabla g(\mathbf{a})$ 모두가 제약면의 접공간에 직교한다. 그런데 전체 공간이 $m$차원이고, $g$가 $C^1$급이며 $\nabla g(\mathbf{a})\neq 0$이므로 음함수 정리에 의해 제약면의 접공간이 $m-1$차원이어서 이러한 방향은 하나뿐이다. $\nabla g(\mathbf{a})$는 이 방향의 $0$이 아닌 벡터이므로, $\nabla f(\mathbf{a})=\lambda \nabla g(\mathbf{a})$인 실수 $\lambda$가 존재한다.
 :::
 
 실제 계산에서는 새로 도입된 실수 $\lambda$를 미지수로 추가하여 $\nabla f=\lambda \nabla g$와 제약식 $g=c$를 함께 연립하여 푸는데, 이 $\lambda$를 *라그랑주 승수<sub>Lagrange multiplier</sub>*라 부른다.
@@ -322,7 +322,7 @@ y &= 2\lambda x, \\
 x &= 2\lambda y
 \end{aligned}$$
 
-이다. 두 식을 곱하면 $xy=4\lambda^2 xy$이므로 $xy=0$이거나 $\lambda^2=1/4$이다. $xy=0$이면 두 식에서 $x=y=0$이 강제되어 제약식을 만족할 수 없으므로 이 경우는 배제된다. $\lambda=\pm 1/2$이면 $y=\pm x$이고 제약식 $2x^2=1$에서 $x=\pm 1/\sqrt{2}$이므로 $f=xy=\pm 1/2$이다. 따라서 단위원 위에서 $f=xy$의 최댓값은 $1/2$, 최솟값은 $-1/2$이다.
+이다. 두 식을 곱하면 $xy=4\lambda^2 xy$이므로 $xy=0$이거나 $\lambda^2=1/4$이다. $xy=0$이면 두 식에서 $x=y=0$이 강제되어 제약식을 만족할 수 없으므로 이 경우는 배제된다. $\lambda=\pm 1/2$이면 $y=\pm x$이고 제약식 $2x^2=1$에서 $x=\pm 1/\sqrt{2}$이므로 $f=xy=\pm 1/2$이다. 단위원 위에서 $f$가 갖는 값은 닫힌구간 $[0,2\pi]$ 위의 연속함수 $t\mapsto f(\cos t,\sin t)$의 값이므로 [§연속함수, ⁋정리 4](/ko/math/calculus/continuity#thm4)에 의해 $f$는 단위원 위에서 최댓값과 최솟값을 가지고, 단위원 위 모든 점에서 $\nabla g=(2x,2y)\neq 0$이므로 [명제 11](#prop11)에 의해 이들은 위 후보들 중에 있다. 따라서 단위원 위에서 $f=xy$의 최댓값은 $1/2$, 최솟값은 $-1/2$이다.
 
 {% interactive Math/Calculus/Partial_Derivatives-4 width="22em" alt="단위원과 등위선 xy=c, 접할 때 평행한 두 기울기" %}
 :::
