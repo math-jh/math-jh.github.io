@@ -10,7 +10,7 @@ view:
   aspect: 1
   axes: none
 params:
-  t: { slider: [0, '2*pi'], step: 0.01, value: 4.4 }
+  t: { slider: [0, '2*pi'], step: 'pi / 100', value: '1.4*pi', unit: 'π' }
 let:
   c: '-2.5 + 0.7*i'
   X(q): '-0.4 + 0.68*q'
@@ -98,4 +98,4 @@ draw:
     style: accent
   - point: ['X(t)', 'Y(p)']
     style: accent2
-readout: 'z = e^{it}, \quad t = \val[3]{t}, \quad \operatorname{Arg} z = \val[3]{p}'
+readout: 'z = e^{it}, \quad t = \val[π]{t}, \quad \operatorname{Arg} z = \val[π]{p}'
