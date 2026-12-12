@@ -36,6 +36,7 @@ $$\int_C \mathbf{F} \cdot d\mathbf{r}=\int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \
 이다. 
 :::
 
+곡선 $C$가 유한 개의 $C^1$ 곡선을 이어 붙인 것, 즉 *조각마다 $C^1$*인 곡선인 경우에는 위의 두 선적분을 각 조각 위에서의 선적분을 더한 것으로 정의한다.
 
 $\mathbf{F}$가 힘을 나타내는 벡터장인 경우, 위의 적분은 그 힘이 곡선 $C$를 따라 움직이는 물체에 한 *일<sub>work</sub>*이 된다. 이는 각 순간 힘이 $\mathbf{F}$이고 변위가 $\mathbf{d}$일 때의 일 $\mathbf{F}\cdot \mathbf{d}$을 곡선 전체를 따라가며 더한 것이 위의 정의이기 때문이다. 스칼라 선적분과 달리 벡터 선적분은 곡선의 방향에 의존하므로, 같은 곡선을 반대 방향으로 적분하면 치환적분에 의해 적분값의 부호가 바뀐다.
 
@@ -54,18 +55,18 @@ $$\int_C \mathbf{F}\cdot d\mathbf{r}=\int_C P\dd{x}+Q\dd{y}$$
 우리의 핵심 정리는 위에서 예고했듯 보존장의 선적분이 끝점에서의 함숫값 차이로 환원된다는 것이다. 
 
 ::: 정리 3 (선적분의 기본정리)
-$f$가 $C^1$이고 $C$가 $\mathbf{r}(a)=\mathbf{p}$에서 $\mathbf{r}(b)=\mathbf{q}$로 가는 $C^1$ 곡선이면
+$f$가 $C^1$이고 $C$가 $\mathbf{r}(a)=\mathbf{p}$에서 $\mathbf{r}(b)=\mathbf{q}$로 가는 조각마다 $C^1$인 곡선이면
 
 $$\int_C \nabla f \cdot d\mathbf{r}=f(\mathbf{q})-f(\mathbf{p})$$
 
 이다. 특히 보존장의 선적분은 양 끝점에만 의존한다.
 :::
 ::: 증명
-[§다변수함수와 편미분, ⁋정리 6](/ko/math/calculus/partial_derivatives#thm6){: data-lid="vuire" }으로 $\frac{d}{\dd{t}} f(\mathbf{r}(t))=\nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$이다. 따라서 [§미적분의 기본정리, ⁋정리 4](/ko/math/calculus/fundamental_theorem_of_calculus#thm4){: data-lid="59ek9" }를 적용하면 
+우선 $C$가 $C^1$ 곡선이라 하자. [§다변수함수와 편미분, ⁋정리 6](/ko/math/calculus/partial_derivatives#thm6){: data-lid="vuire" }으로 $\frac{d}{\dd{t}} f(\mathbf{r}(t))=\nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$이다. 따라서 [§미적분의 기본정리, ⁋정리 4](/ko/math/calculus/fundamental_theorem_of_calculus#thm4){: data-lid="59ek9" }를 적용하면 
 
 $$\int_C \nabla f \cdot d\mathbf{r}=\int_a^b \nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\dd{t}=\int_a^b \frac{d}{\dd{t}} f(\mathbf{r}(t))\dd{t}=f(\mathbf{r}(b))-f(\mathbf{r}(a))$$
 
-를 얻는다.
+를 얻는다. 일반적인 경우에는 각 조각에 이 식을 적용하여 더하면, 이어지는 점에서의 함숫값이 상쇄되어 같은 결과를 얻는다.
 :::
 
 [정리 3](#thm3){: data-lid="p22mi" }은 보존장의 선적분이 경로에 무관함을 말한다. 놀랍게도 그 역도 성립한다.
@@ -74,8 +75,8 @@ $$\int_C \nabla f \cdot d\mathbf{r}=\int_a^b \nabla f(\mathbf{r}(t)) \cdot \math
 $\mathbf{F}$가 연결된 열린 영역 $D$에서 연속일 때, 다음은 동치이다.
 
 1. $\mathbf{F}$는 $D$에서 보존장이다.
-2. $D$ 안의 모든 닫힌 곡선 $C$에 대해 $\int_C \mathbf{F} \cdot d\mathbf{r}=0$이다.
-3. $\int_C \mathbf{F}\cdot d\mathbf{r}$는 $C$의 양 끝점에만 의존하고 경로에는 무관하다.
+2. $D$ 안의 조각마다 $C^1$인 모든 닫힌 곡선 $C$에 대해 $\int_C \mathbf{F} \cdot d\mathbf{r}=0$이다.
+3. $D$ 안의 조각마다 $C^1$인 곡선 $C$에 대해 $\int_C \mathbf{F}\cdot d\mathbf{r}$는 $C$의 양 끝점에만 의존하고 경로에는 무관하다.
 :::
 ::: 증명
 셋째 주장과 둘째 주장 사이의 동치관계는 닫힌 곡선 위의 서로 다른 두 점을 잡아 이를 두 경로로 나누고, 한 경로를 거꾸로 이으면 닫힌 곡선이 되는 것에서 따라온다. 반대 방향 경로 위의 적분은 원래 적분에 부호를 붙인 것이므로, 닫힌 곡선에서의 적분이 $0$이라는 것과 두 경로에서의 적분이 서로 같다는 것이 같은 말이 되기 때문이다. 

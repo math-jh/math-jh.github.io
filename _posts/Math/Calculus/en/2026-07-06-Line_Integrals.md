@@ -37,6 +37,8 @@ For a $C^1$ curve $\mathbf{r}\colon [a, b] \rightarrow \mathbb{R}^n$, the *line 
 $$\int_C \mathbf{F} \cdot d\mathbf{r}=\int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\dd{t}$$
 :::
 
+When a curve $C$ is formed by joining finitely many $C^1$ curves, that is, a *piecewise $C^1$* curve, we define the two line integrals above as the sum of the line integrals over each piece.
+
 When $\mathbf{F}$ is a vector field representing a force, the integral above is the *work* done by that force on an object moving along the curve $C$. This is because the definition above sums along the entire curve the work at each instant when the force is $\mathbf{F}$ and the displacement is $\mathbf{d}$, namely $\mathbf{F}\cdot \mathbf{d}$. Unlike scalar line integrals, vector line integrals depend on the orientation of the curve, so integrating along the same curve in the opposite direction reverses the sign of the integral by substitution.
 
 When $\mathbf{r}$ is a continuously differentiable regular curve, using the unit tangent vector $\mathbf{T}=\mathbf{r}'/\lVert \mathbf{r}'\rVert$, we can verify that
@@ -54,16 +56,18 @@ is also commonly used. Moreover, $\oint$ is sometimes used to indicate an integr
 Our main theorem, as foreshadowed above, states that the line integral of a conservative vector field reduces to the difference of the function values at the endpoints.
 
 ::: Theorem 3 (Fundamental Theorem of Line Integrals)
-If $f$ is $C^1$ and $C$ is a curve from $\mathbf{r}(a)=\mathbf{p}$ to $\mathbf{r}(b)=\mathbf{q}$ of class $C^1$, then
+If $f$ is $C^1$ and $C$ is a piecewise $C^1$ curve from $\mathbf{r}(a)=\mathbf{p}$ to $\mathbf{r}(b)=\mathbf{q}$, then
 
 $$\int_C \nabla f \cdot d\mathbf{r}=f(\mathbf{q})-f(\mathbf{p})$$
 
 In particular, the line integral of a conservative vector field depends only on its endpoints.
 :::
 ::: Proof
-By [§Multivariable Functions and Partial Derivatives, ⁋Theorem 6](/en/math/calculus/partial_derivatives#thm6){: data-lid="vuire" }, we have $\frac{d}{\dd{t}} f(\mathbf{r}(t))=\nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$. Applying [§Fundamental Theorem of Calculus, ⁋Theorem 4](/en/math/calculus/fundamental_theorem_of_calculus#thm4){: data-lid="59ek9" } therefore yields
+First suppose $C$ is a $C^1$ curve. By [§Multivariable Functions and Partial Derivatives, ⁋Theorem 6](/en/math/calculus/partial_derivatives#thm6){: data-lid="vuire" }, we have $\frac{d}{\dd{t}} f(\mathbf{r}(t))=\nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$. Applying [§Fundamental Theorem of Calculus, ⁋Theorem 4](/en/math/calculus/fundamental_theorem_of_calculus#thm4){: data-lid="59ek9" } therefore yields
 
 $$\int_C \nabla f \cdot d\mathbf{r}=\int_a^b \nabla f(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\dd{t}=\int_a^b \frac{d}{\dd{t}} f(\mathbf{r}(t))\dd{t}=f(\mathbf{r}(b))-f(\mathbf{r}(a))$$
+
+In the general case, if we apply this formula to each piece and sum them, the function values at the joining points cancel out, yielding the same result.
 :::
 
 [Theorem 3](#thm3){: data-lid="p22mi" } states that the line integral of a conservative vector field is independent of the path. Remarkably, the converse also holds.
@@ -72,8 +76,8 @@ $$\int_C \nabla f \cdot d\mathbf{r}=\int_a^b \nabla f(\mathbf{r}(t)) \cdot \math
 When $\mathbf{F}$ is continuous on a connected open domain $D$, the following are equivalent.
 
 1. $\mathbf{F}$ is conservative on $D$.
-2. Within $D$, every closed curve $C$ satisfies $\int_C \mathbf{F} \cdot d\mathbf{r}=0$.
-3. $\int_C \mathbf{F}\cdot d\mathbf{r}$ depends only on the endpoints of $C$ and is independent of the path.
+2. Within $D$, every piecewise $C^1$ closed curve $C$ satisfies $\int_C \mathbf{F} \cdot d\mathbf{r}=0$.
+3. For any piecewise $C^1$ curve $C$ in $D$, $\int_C \mathbf{F}\cdot d\mathbf{r}$ depends only on the endpoints of $C$ and is independent of the path.
 :::
 ::: Proof
 The equivalence between the third and second statements follows from the fact that choosing two distinct points on a closed curve divides it into two paths, and joining one path in reverse forms a closed curve. Since the integral along the oppositely oriented path is the negative of the original integral, the integral along a closed curve being $0$ is equivalent to the integrals along the two paths being equal.
