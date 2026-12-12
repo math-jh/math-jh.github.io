@@ -5,7 +5,7 @@
 // svg 로 바꾼 뒤 조작부(슬라이더)와 readout 을 붙인다. 어디서든 실패하면 정적 그림을
 // 그대로 두고 콘솔에만 남긴다 — 글은 그림 없이도 읽혀야 한다.
 
-import { compileSpec, initialState, render, makeFrame, clipDefs, snap, formatParam, SWATCH, legendTex, nearestOnCurve } from './engine.js';
+import { compileSpec, initialState, render, makeFrame, clipDefs, snap, formatParam, showParam, SWATCH, legendTex, nearestOnCurve } from './engine.js';
 
 const MODULE_RE = /^[a-z][a-z0-9_]*$/;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -135,10 +135,67 @@ async function mount(root) {
   panel.appendChild(controls);
   root.appendChild(panel);
 
+  // 재생 (slider 의 play): 값을 1 초에 play 만큼 늘리다가 범위 끝에서 멈춘다. 한 번에 하나만 돈다.
+  // fresh — 다음 재생을 범위의 처음부터 시작한다: 처음 상태, 고르기를 바꾼 뒤, 끝까지 간 뒤.
+  // 멈췄다 다시 누르거나 슬라이더로 값을 고른 뒤에는 그 자리에서 이어 간다.
+  const player = {
+    fresh: true,
+    now: null, // { p, v, last } — v 는 step 으로 반올림하기 전의 값
+    buttons: new Map(),
+    button(p) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ix-play';
+      b.addEventListener('click', () => { if (this.now?.p === p) this.stop(); else this.start(p); });
+      this.buttons.set(p, b);
+      this.mark(p);
+      return b;
+    },
+    mark(p) {
+      const b = this.buttons.get(p), on = this.now?.p === p;
+      // 글자(▶)는 기기에 따라 이모지로 바뀌므로 svg 로 그린다
+      b.innerHTML = `<svg viewBox='0 0 10 10' aria-hidden='true'><path fill='currentColor' d='${on ? 'M1.5 1h2.5v8h-2.5zM6 1h2.5v8h-2.5z' : 'M2 0.8L9 5L2 9.2z'}'/></svg>`;
+      b.title = isKo() ? (on ? '멈춤' : '재생') : (on ? 'Pause' : 'Play');
+      b.setAttribute('aria-label', `${b.title} (${p.name})`);
+    },
+    start(p) {
+      this.stop();
+      const now = { p, v: this.fresh || state[p.name] >= p.max ? p.min : state[p.name], last: null };
+      this.now = now;
+      this.fresh = false;
+      this.mark(p);
+      // step 이 촘촘하면(1 초에 10 칸 이상) 반올림하지 않는다 — 칸마다 멈칫거리지 않게. 정수 n 같은 것은 칸대로 간다.
+      const smooth = p.play >= 10 * p.step;
+      const tick = (time) => {
+        if (this.now !== now) return;
+        // 탭을 떠났다 오면 간격이 길어진다 — 한 번에 건너뛰지 않게 자른다
+        if (now.last != null) now.v += p.play * Math.min(0.1, (time - now.last) / 1000);
+        now.last = time;
+        set(p, now.v, smooth);
+        if (now.v >= p.max) { this.stop(); this.fresh = true; } else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },
+    stop() {
+      const p = this.now?.p;
+      this.now = null;
+      if (p) this.mark(p);
+    },
+    rewind() {
+      this.fresh = true;
+      if (this.now) this.start(this.now.p);
+    },
+  };
+
   const outputs = {};
   const sliders = {};
   const radios = {};
   for (const p of model.params) {
+    if (p.newRow && controls.childElementCount) {
+      const br = document.createElement('span');
+      br.className = 'ix-break';
+      controls.appendChild(br);
+    }
     if (p.kind === 'choice') {
       // 고르기: 단추 묶음 (라디오 — 화살표 키로 옮겨 다닌다)
       const group = document.createElement('div');
@@ -152,7 +209,7 @@ async function mount(root) {
         input.type = 'radio';
         input.name = `${prefix}${p.name}`;
         input.value = String(i);
-        input.addEventListener('change', () => { if (input.checked) set(p, i); });
+        input.addEventListener('change', () => { if (input.checked) { set(p, i); player.rewind(); } });
         const text = document.createElement('span');
         rich(text, c);
         opt.append(input, text);
@@ -179,17 +236,23 @@ async function mount(root) {
     tex(nameEl, p.label ?? (GREEK.has(p.name) ? `\\${p.name}` : p.name.length > 1 ? `\\mathit{${p.name}}` : p.name));
     const input = document.createElement('input');
     input.type = 'range';
-    input.min = p.min; input.max = p.max; input.step = p.step > 0 ? p.step : 'any';
+    // step 이 정수가 아니면 최댓값에 조금 여유를 둔다 — 브라우저가 칸의 합을 최댓값보다 크다고 보아 마지막 칸을 버리지 않게 (값은 snap 이 자른다)
+    input.min = p.min; input.max = p.max + (Number.isInteger(p.step) ? 0 : p.step * 1e-6); input.step = p.step > 0 ? p.step : 'any';
     input.value = state[p.name];
     input.setAttribute('aria-label', p.name);
-    input.addEventListener('input', () => set(p, Number(input.value)));
+    input.addEventListener('input', () => { player.stop(); player.fresh = false; set(p, Number(input.value)); });
     const out = document.createElement('output');
     out.className = 'ix-value';
     // 숫자 칸은 가장 긴 값의 폭으로 고정한다 (3 → 12 처럼 자릿수가 바뀌어도 줄이 흔들리지 않게)
     const samples = [p.min, p.max, (p.min + p.max) / 2, p.min + (p.max - p.min) / 3];
-    out.style.width = `${Math.max(...samples.map((v) => formatParam(p, snap(p, v)).length)) + (p.step > 0 ? 0 : 1)}ch`;
+    out.style.width = `${Math.max(...samples.map((v) => showParam(p, snap(p, v)).length)) + (p.step > 0 ? 0 : 1)}ch`;
     label.append(nameEl, input, out);
-    controls.appendChild(label);
+    if (p.play) {
+      const field = document.createElement('span');
+      field.className = 'ix-play-field';
+      field.append(player.button(p), label);
+      controls.appendChild(field);
+    } else controls.appendChild(label);
     outputs[p.name] = out; sliders[p.name] = input;
   }
 
@@ -207,6 +270,16 @@ async function mount(root) {
     g.setAttribute('aria-label', h.kind === 'plane' ? `(${ps[0].name}, ${ps[1].name})` : ps[0].name);
     if (h.kind !== 'plane') { g.setAttribute('aria-valuemin', ps[0].min); g.setAttribute('aria-valuemax', ps[0].max); }
     g.innerHTML = `<circle class='ix-hit' r='30' fill='#fff' fill-opacity='0'/>${knobSvg(h)}`;
+    if (h.pick) {
+      // 범위 안의 빈 곳을 누르면 점이 그리로 간다. click 이라 손가락으로 미는 것은 그대로 스크롤이다
+      const area = document.createElementNS(SVG_NS, 'rect');
+      area.setAttribute('class', 'ix-pick');
+      const [x0, x1, y1, y0] = [frame.sx(ps[0].min), frame.sx(ps[0].max), frame.sy(ps[1].min), frame.sy(ps[1].max)];
+      const pad = 12; // 범위 끝을 겨눈 것도 받는다 (값은 set 이 범위로 자른다)
+      for (const [k, v] of Object.entries({ x: x0 - pad, y: y0 - pad, width: x1 - x0 + 2 * pad, height: y1 - y0 + 2 * pad, fill: '#fff', 'fill-opacity': 0 })) area.setAttribute(k, v);
+      area.addEventListener('click', (e) => moveTo(e));
+      handleG.prepend(area);
+    }
     handleG.appendChild(g);
     let dragging = false;
     const toView = (e) => {
@@ -232,7 +305,7 @@ async function mount(root) {
     g.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
     g.addEventListener('pointermove', (e) => { if (dragging) moveTo(e); });
     const end = () => { dragging = false; g.classList.remove('ix-dragging'); };
-    g.addEventListener('pointerup', end);
+    g.addEventListener('pointerup', (e) => { if (dragging && h.pick) moveTo(e); end(); }); // 손잡이 바로 옆을 누른 것도 옮긴다
     g.addEventListener('pointercancel', end);
     // 키보드: 화살표 한 칸 = step (없으면 범위의 1%), Shift 는 10 칸. 평면 점은 ←→ 가 u, ↑↓ 가 v.
     g.addEventListener('keydown', (e) => {
@@ -257,7 +330,7 @@ async function mount(root) {
   reset.textContent = '↺';
   reset.title = isKo() ? '처음 상태로' : 'Reset';
   reset.setAttribute('aria-label', reset.title);
-  reset.addEventListener('click', () => { Object.assign(state, initial); draw(); });
+  reset.addEventListener('click', () => { player.stop(); player.fresh = true; Object.assign(state, initial); draw(); });
   figure.appendChild(reset); // 그림 오른쪽 위에 겹친다 (처음 상태에서는 숨김 — 줄을 밀지 않으므로 나타나도 된다)
 
   // 범례: 그림 상자 안, svg 바로 아래. 견본이 팔레트 속성 색이라 figure.diagram 안에 있어야 테마 색을 받는다.
@@ -291,8 +364,8 @@ async function mount(root) {
   readoutBox.append(...readoutEls);
 
   let pending = false;
-  function set(p, v) {
-    const next = snap(p, v);
+  function set(p, v, exact = false) {
+    const next = exact ? Math.min(p.max, Math.max(p.min, v)) : snap(p, v);
     if (next === state[p.name]) return;
     state[p.name] = next;
     if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; draw(); }); }
@@ -339,7 +412,7 @@ async function mount(root) {
       if (!input) continue;
       input.value = state[p.name];
       input.style.setProperty('--ix-fill', `${(100 * (state[p.name] - p.min)) / (p.max - p.min)}%`);
-      outputs[p.name].textContent = formatParam(p, state[p.name]);
+      outputs[p.name].textContent = showParam(p, state[p.name]);
     }
     out.readouts.forEach((t, i) => { if (lastTex[i] !== t) { lastTex[i] = t; tex(readoutEls[i], t); } });
     out.legend.forEach((t, i) => { if (lastLegend[i] !== t) { lastLegend[i] = t; tex(legendEls[i].label, t); } });

@@ -145,20 +145,37 @@ export function compileSpec(spec, modules) {
   // params — 상태(조작 값)는 모두 스칼라다. 평면 위 점 하나는 스칼라 둘((u, v))로 들어간다.
   // 화면 조작은 handles 가 따로 갖는다: 슬라이더는 조작부, 손잡이(axis·curve·plane)는 그림 위.
   const params = [], handles = [];
-  const scalar = (name, where, kind, range, step, value) => {
+  const scalar = (name, where, kind, range, stepExpr, value) => {
+    const step = typeof stepExpr === 'string' ? constNum(stepExpr, `${where}.step`) : stepExpr;
     if (typeof step !== 'number' || step < 0) fail(where, 'step 은 0 이상의 수');
     const v = constNum(value, `${where}.value`);
     if (v < range[0] || v > range[1]) fail(where, `value 는 [${range[0]}, ${range[1]}] 안의 수`);
     params.push({ name, kind, min: range[0], max: range[1], step, value: v });
+  };
+  // row: new — 조작부에서 이 항목부터 새 줄 (스펙에는 불리언을 쓰지 않는다 — interactive_tag.rb 의 check_scalars)
+  const startsRow = (p, where) => {
+    if (p.row != null && p.row !== 'new') fail(where, 'row 는 new');
+    return p.row === 'new';
   };
   for (const [key, p] of Object.entries(spec.params ?? {})) {
     const where = `params.${key}`;
     if (!p || typeof p !== 'object' || Array.isArray(p)) fail(where, '맵이어야 한다');
     const pairKey = /^\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)$/.exec(key);
     if ('slider' in p) {
-      checkKeys(p, ['slider', 'step', 'value', 'label'], where);
+      checkKeys(p, ['slider', 'step', 'value', 'label', 'play', 'unit', 'row'], where);
       claim(key, where);
       scalar(key, where, 'slider', constPair(p.slider, `${where}.slider`), p.step ?? 0, p.value);
+      // 재생: 1 초에 값이 느는 양. 있으면 슬라이더 앞에 재생 단추가 붙는다.
+      if (p.play != null) {
+        if (typeof p.play !== 'number' || !(p.play > 0)) fail(where, 'play 는 양수 (1 초에 값이 느는 양)');
+        params[params.length - 1].play = p.play;
+      }
+      // 숫자 바로 뒤에 붙는 글자 (° 등). π 는 값을 π 의 배수로 보인다 (showParam)
+      if (p.unit != null) {
+        if (typeof p.unit !== 'string' || !p.unit) fail(where, 'unit 은 글자');
+        params[params.length - 1].unit = p.unit;
+      }
+      if (startsRow(p, where)) params[params.length - 1].newRow = true;
       // 조작부에 보일 이름 (KaTeX). 없으면 이름 그대로 — 그리스 문자 이름(theta, epsilon …)은 그 글자로.
       if (p.label != null) {
         if (typeof p.label !== 'string' || !p.label.trim()) fail(where, 'label 은 KaTeX 문자열');
@@ -179,8 +196,10 @@ export function compileSpec(spec, modules) {
       scalar(key, where, 'drag', constPair(p.range, `${where}.range`), p.step ?? 0, p.value);
       handles.push({ kind: 'curve', param: key, knob: knobOf(p.knob ?? 'dot', where), size: knobSize(p.size, where), atSrc: p.at, where });
     } else if (p.drag === 'plane') {
-      // '(u, v)': 평면 위 점 하나. 범위 range: [[u 최소, 최대], [v 최소, 최대]] (기본 = 보이는 영역)
-      checkKeys(p, ['drag', 'range', 'step', 'value', 'knob', 'size'], where);
+      // '(u, v)': 평면 위 점 하나. 범위 range: [[u 최소, 최대], [v 최소, 최대]] (기본 = 보이는 영역).
+      // pick: click 이면 범위 안의 아무 데나 눌러도 점이 그리로 간다
+      checkKeys(p, ['drag', 'range', 'step', 'value', 'knob', 'size', 'pick'], where);
+      if (p.pick != null && p.pick !== 'click') fail(where, 'pick 은 click');
       if (!pairKey) fail(where, `평면 끌기는 이름 둘을 '(u, v)' 꼴의 키로 쓴다`);
       const [, u, v] = pairKey;
       claim(u, where); claim(v, where);
@@ -189,11 +208,11 @@ export function compileSpec(spec, modules) {
       if (!Array.isArray(range) || range.length !== 2) fail(where, 'range: [[u 최소, 최대], [v 최소, 최대]]');
       scalar(u, `${where}(${u})`, 'drag', constPair(range[0], `${where}.range[0]`), p.step ?? 0, p.value[0]);
       scalar(v, `${where}(${v})`, 'drag', constPair(range[1], `${where}.range[1]`), p.step ?? 0, p.value[1]);
-      handles.push({ kind: 'plane', params: [u, v], knob: knobOf(p.knob ?? 'dot', where), size: knobSize(p.size, where), where });
+      handles.push({ kind: 'plane', params: [u, v], knob: knobOf(p.knob ?? 'dot', where), size: knobSize(p.size, where), pick: p.pick, where });
     } else if ('choice' in p) {
       // 고르기: choice: [이름, …] — 조작부의 단추 묶음. 식에서는 고른 것의 번호(0 부터)다.
       // 이름은 그대로 글자로 보이고, $…$ 안은 수식으로 그린다.
-      checkKeys(p, ['choice', 'value', 'label'], where);
+      checkKeys(p, ['choice', 'value', 'label', 'row'], where);
       if (p.label != null && (typeof p.label !== 'string' || !p.label.trim())) fail(where, 'label 은 KaTeX 문자열');
       claim(key, where);
       if (!Array.isArray(p.choice) || p.choice.length < 2 || !p.choice.every((c) => typeof c === 'string' || typeof c === 'number'))
@@ -202,7 +221,7 @@ export function compileSpec(spec, modules) {
       if (new Set(choices).size !== choices.length) fail(where, 'choice 의 이름이 겹친다');
       const v = p.value == null ? 0 : choices.indexOf(String(p.value));
       if (v < 0) fail(where, `value 는 choice 의 이름 중 하나 (${choices.join(', ')})`);
-      params.push({ name: key, kind: 'choice', min: 0, max: choices.length - 1, step: 1, value: v, choices, ...(p.label != null ? { label: p.label } : {}) });
+      params.push({ name: key, kind: 'choice', min: 0, max: choices.length - 1, step: 1, value: v, choices, ...(p.label != null ? { label: p.label } : {}), ...(startsRow(p, where) ? { newRow: true } : {}) });
     } else if ('drag' in p) {
       fail(where, `drag 는 x-axis · curve · plane 중 하나 (받은 값 ${JSON.stringify(p.drag)})`);
     } else fail(where, '종류(slider · drag · choice)가 없다');
@@ -397,7 +416,7 @@ function swatchLine(style) {
   return `<line x1='2' y1='6' x2='22' y2='6' stroke='${c}' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/>`;
 }
 
-// readout·label 문자열: KaTeX 원문 안의 \val{식} · \val[자릿수]{식} 을 값으로 바꾼다.
+// readout·label 문자열: KaTeX 원문 안의 \val{식} · \val[자릿수]{식} 을 값으로 바꾼다. \val[π]{식} 은 π 의 배수로 쓴다.
 function compileTemplate(tex, where, expr) {
   if (typeof tex !== 'string') fail(where, '문자열이어야 한다');
   const parts = [];
@@ -408,7 +427,8 @@ function compileTemplate(tex, where, expr) {
     parts.push(tex.slice(i, j));
     let k = j + 4, digits = 4;
     const m = /^\[(\d+)\]/.exec(tex.slice(k));
-    if (m) { digits = Number(m[1]); k += m[0].length; if (digits < 1 || digits > 15) fail(where, '자릿수는 1–15'); }
+    if (tex.startsWith('[π]', k)) { digits = 'π'; k += 3; }
+    else if (m) { digits = Number(m[1]); k += m[0].length; if (digits < 1 || digits > 15) fail(where, '자릿수는 1–15'); }
     if (tex[k] !== '{') fail(where, `\\val 다음에 {식} 이 와야 한다 (${j}번째 글자)`);
     let depth = 0, e = k;
     for (; e < tex.length; e++) { if (tex[e] === '{') depth++; else if (tex[e] === '}' && --depth === 0) break; }
@@ -429,6 +449,11 @@ export function initialState(model) {
 
 export function snap(p, v) {
   v = Math.min(p.max, Math.max(p.min, v));
+  // π 단위: 칸 번호의 비율로 나누어 0, π 같은 값이 정확히 나오게 한다 (반올림 오차만큼 넘으면 arg 나 t > pi 가 뒤집힌다)
+  if (p.unit === 'π' && p.step > 0) {
+    const span = p.max - p.min, n = Math.round(span / p.step), k = Math.round((v - p.min) / p.step);
+    return Math.abs(span / p.step - n) < 1e-6 ? p.min + span * (k / n) : Math.min(p.max, p.min + k * p.step);
+  }
   if (p.step > 0) v = Math.min(p.max, p.min + Math.round((v - p.min) / p.step) * p.step);
   return Number(v.toPrecision(12));
 }
@@ -494,7 +519,7 @@ function axes(f) {
 }
 
 export function fillTemplate(parts, env) {
-  return parts.map((p) => (typeof p === 'string' ? p : formatNumber(p.c.run(env), p.digits))).join('');
+  return parts.map((p) => (typeof p === 'string' ? p : p.digits === 'π' ? formatPi(p.c.run(env), '\\pi') : formatNumber(p.c.run(env), p.digits))).join('');
 }
 
 // 장면 하나: 축 + draw 층(클립) + 그림 속 글자 + 손잡이 위치 + 범례·readout TeX.
@@ -575,17 +600,21 @@ const TEX_SYMBOLS = {
   infty: '∞', cdot: '·', times: '×', pm: '±', mp: '∓', to: '→', mapsto: '↦', le: '≤', leq: '≤', ge: '≥', geq: '≥',
   ne: '≠', neq: '≠', approx: '≈', ldots: '…', dots: '…', cdots: '⋯', prime: '′', partial: '∂', nabla: '∇',
   in: '∈', subset: '⊂', cup: '∪', cap: '∩', circ: '∘', ell: 'ℓ', sqrt: '√', lvert: '|', rvert: '|', langle: '⟨', rangle: '⟩',
-  lVert: '‖', rVert: '‖', perp: '⊥', parallel: '∥', int: '∫', sum: 'Σ', prod: 'Π', mid: '|', setminus: '∖',
+  lVert: '‖', rVert: '‖', perp: '⊥', parallel: '∥', int: '∫', sum: 'Σ', prod: 'Π', mid: '|', setminus: '∖', cong: '≅',
+  // 블로그 매크로: 다항식의 변수와 Spec (assets/js/katex-macros.js)
+  x: 'x', y: 'y', z: 'z', t: 't', Spec: 'Spec ',
   // 연산자 이름은 글자 그대로 (뒤에 한 칸)
   ...Object.fromEntries(['ln', 'log', 'exp', 'sin', 'cos', 'tan', 'sinh', 'cosh', 'tanh', 'min', 'max', 'lim', 'det', 'arg',
     'Re', 'Im', 'sup', 'inf'].map((w) => [w, `${w} `])),
 };
-const BB = { R: 'ℝ', C: 'ℂ', Z: 'ℤ', Q: 'ℚ', N: 'ℕ', P: 'ℙ', A: '𝔸', F: '𝔽' };
+const BB = { R: 'ℝ', C: 'ℂ', Z: 'ℤ', Q: 'ℚ', N: 'ℕ', P: 'ℙ', A: '𝔸', F: '𝔽', K: '𝕂' };
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export function texToText(t) {
   return t
     .replace(/\\mathbb\{(\w)\}/g, (_, c) => BB[c] ?? c)
+    .replace(/\\mathfrak\{([a-z])\}/g, (_, c) => String.fromCodePoint(0x1d51e + c.charCodeAt(0) - 97))
     .replace(/\\(?:operatorname|mathrm|text|mathit|mathbf)\{([^{}]*)\}/g, '$1')
+    .replace(/\\dot\{(\w)\}/g, '$1\u0307')
     .replace(/\\(?:,|;|:|!|quad|qquad)/g, ' ')
     .replace(/\\([A-Za-z]+) ?/g, (m, w) => TEX_SYMBOLS[w] ?? '')
     .replace(/\\(.)/g, '$1')
@@ -594,7 +623,7 @@ export function texToText(t) {
     .trim();
 }
 function labelSVG(l) {
-  // ^·_ 뒤 한 덩어리는 위·아래 첨자로
+  // ^·_ 뒤 한 덩어리는 위·아래 첨자로. 첨자 속 첨자는 한 단으로 편다
   const parts = [];
   const re = /([\^_])(\{[^{}]*\}|\\[A-Za-z]+|.)/g;
   let i = 0, m;
@@ -605,7 +634,7 @@ function labelSVG(l) {
   }
   if (i < l.tex.length) parts.push({ t: l.tex.slice(i) });
   const body = parts.map((q) => {
-    const txt = esc(texToText(q.t));
+    const txt = esc(q.sh ? texToText(q.t).replace(/[\^_]/g, '') : texToText(q.t));
     if (!txt) return '';
     return q.sh ? `<tspan baseline-shift='${q.sh}' font-size='${LABEL_FS * 0.7}'>${txt}</tspan>` : `<tspan>${txt}</tspan>`;
   }).join('');
@@ -657,4 +686,18 @@ export function formatParam(p, v) {
     return v.toFixed(Math.min(d, 6));
   }
   return formatNumber(v, 3);
+}
+
+// v 를 π 의 배수로: 0.31π. 정수배는 소수점 없이 0, π, -π, 2π.
+export function formatPi(v, sym = 'π', digits = 2) {
+  if (typeof v !== 'number') throw new ExprError('\\val[π] 는 수여야 한다');
+  if (!Number.isFinite(v)) return formatNumber(v);
+  const s = (v / Math.PI).toFixed(digits), k = Number(s);
+  if (!Number.isInteger(k)) return s + sym;
+  return k === 0 ? '0' : k === 1 ? sym : k === -1 ? `-${sym}` : k + sym;
+}
+
+// 슬라이더 옆의 값 + 단위 (unit: 'π' 면 π 의 배수)
+export function showParam(p, v) {
+  return p.unit === 'π' ? formatPi(v) : formatParam(p, v) + (p.unit ?? '');
 }

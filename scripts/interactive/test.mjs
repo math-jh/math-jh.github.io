@@ -2,7 +2,7 @@
 // 수식 언어·jet·엔진 단위 시험.  node scripts/interactive/test.mjs
 import assert from 'node:assert/strict';
 import { parse, compile, ExprError, Fn, BUILTINS } from '../../assets/js/interactive/expr.js';
-import { compileSpec, initialState, render, makeFrame, formatNumber, evaluate, legendTex, nearestOnCurve } from '../../assets/js/interactive/engine.js';
+import { compileSpec, initialState, render, makeFrame, formatNumber, showParam, snap, evaluate, legendTex, nearestOnCurve } from '../../assets/js/interactive/engine.js';
 import * as engineMod from '../../assets/js/interactive/engine.js';
 import calculus from '../../assets/js/interactive/modules/calculus.js';
 import plot from '../../assets/js/interactive/modules/plot.js';
@@ -237,6 +237,9 @@ t('complex: 그리기 자리', () => {
     draw: [{ point: 'z^2' }, { curve: 'exp(i*t)', over: ['t', 0, '2*pi'] }, { segment: [0, 'z'] }, { path: 'z^k', over: ['k', 0, 4] },
       { text: '\\val{z^2}', at: 'z^2' }] });
   const m = compileSpec({ ...base, import: ['plot', 'complex'], params: { '(u, v)': { drag: 'plane', value: [1, 1] } }, let: { z: 'u + i*v' }, draw: [{ point: 'z^2' }] }, modules);
+  const plane = (extra) => compileSpec({ ...base, params: { '(u, v)': { drag: 'plane', value: [1, 1], ...extra } } }, modules).handles[0];
+  assert.equal(plane({}).pick, undefined); assert.equal(plane({ pick: 'click' }).pick, 'click');
+  assert.throws(() => plane({ pick: 'drag' }), /pick/);
   const f = makeFrame(m, 't-');
   assert.match(render(m, { u: 1, v: 1 }, f).scene, new RegExp(`cx='${Math.round(f.sx(0) * 100) / 100}' cy='${Math.round(f.sy(2) * 100) / 100}'`)); // (1+i)^2 = 2i
   assert.ok(sc.includes('<path'));
@@ -268,6 +271,26 @@ t('조작 이름(label) · 선 굵기(width) · 연산자 이름 글자', () => 
   assert.match(render(m, initialState(m), makeFrame(m, 't-')).scene, /stroke-width='5'/);
   assert.throws(() => compileSpec({ ...base, import: ['geom'], draw: [{ segment: [[0, 0], [1, 0]], width: 0 }] }, modules), /width/);
   assert.throws(() => compileSpec({ ...base, params: { e1: { slider: [0, 1], value: 0, label: 3 } }, draw: [] }, modules), /label/);
-  assert.equal(engineMod.texToText('\\ln 2'), 'ln 2');
+  assert.equal(engineMod.texToText('\\ln 2'), 'ln 2'); assert.equal(engineMod.texToText('\\dot{z}'), 'z\u0307');
+  assert.equal(engineMod.texToText('\\Spec\\mathbb{K}[\\x,\\y]/\\mathfrak{q}'), 'Spec 𝕂[x,y]/𝔮');
+});
+t('재생(play)', () => {
+  const of = (play) => compileSpec({ ...base, params: { t: { slider: [0, 1], value: 0, play } }, draw: [] }, modules).params[0];
+  assert.equal(of(0.5).play, 0.5);
+  assert.equal(of(undefined).play, undefined);
+  for (const bad of [0, -1, '1']) assert.throws(() => of(bad), /play/);
+});
+t('단위(unit) · 줄바꿈(row)', () => {
+  const of = (extra) => compileSpec({ ...base, params: { a: { slider: [0, 90], value: 0, ...extra }, r: { choice: ['p', 'q'], row: 'new' } }, draw: [] }, modules).params;
+  assert.equal(of({ unit: '°' })[0].unit, '°');
+  assert.equal(of({})[0].newRow, undefined);
+  assert.equal(of({})[1].newRow, true);
+  assert.throws(() => of({ unit: 3 }), /unit/);
+  const [p] = of({ slider: ['-pi', 'pi'], step: 'pi / 100', unit: 'π' });
+  assert.deepEqual([0, 0.31, 0.5, 1, -1, -0.25, 0.999, 2].map((k) => showParam(p, k * Math.PI)), ['0', '0.31π', '0.50π', 'π', '-π', '-0.25π', 'π', '2π']);
+  assert.deepEqual([snap(p, 0.001), snap(p, 3.14), snap(p, -3.14)], [0, Math.PI, -Math.PI]);
+  assert.equal(snap(of({ slider: [0, '2 * pi'], step: 'pi / 100', unit: 'π' })[0], 3.14), Math.PI);
+  assert.equal(showParam(of({ step: 1, unit: '°' })[0], 45), '45°');
+  assert.throws(() => of({ row: 'yes' }), /row/);
 });
 console.log(process.exitCode ? `실패 있음 (통과 ${n})` : `통과 ${n}`);

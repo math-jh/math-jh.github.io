@@ -78,6 +78,8 @@
   &:hover .ix-knob, &.ix-dragging .ix-knob { transform: scale(1.3); }
 }
 
+.ix-pick { cursor: crosshair; } // 빈 곳을 눌러 점을 옮기는 영역 (평면 끌기의 pick: click)
+
 // 조작부: 윗줄(readout, 한 줄에 하나)과 아랫줄(슬라이더)을 따로 가운데 정렬한다.
 // 길이가 변하는 것(readout·숫자)이 다른 요소를 밀지 않게 하는 것이 이 배치의 목적이다.
 .ix-panel {
@@ -95,6 +97,7 @@
   justify-content: center;
   gap: 0.2em 1.2em;
 }
+.ix-break { flex-basis: 100%; height: 0; } // params 의 row: new — 여기서 줄을 바꾼다
 
 // 고르기 (params 의 choice): 붙어 있는 단추 묶음. 라디오 입력은 보이지 않게 두고 키보드 초점만 받는다.
 .ix-choice-field {
@@ -204,9 +207,35 @@ $ix-thumb: 0.8em;
   }
 }
 
+// 재생 단추 (slider 의 play): 슬라이더 앞, 초기화 버튼과 같은 색
+.ix-play-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.ix-play {
+  display: inline-flex;
+  padding: 0.35em;
+  border: 0;
+  border-radius: 0.3em;
+  background: transparent;
+  color: mix($text-color, $background-color, 55%);
+  font: inherit;
+  cursor: pointer;
+
+  svg { display: block; width: 0.85em; height: 0.85em; }
+  &:hover, &:focus-visible { color: $diag-accent1; }
+  &:focus { outline: none; } // 테마의 :focus 테두리는 마우스로 눌러도 남는다
+  &:focus-visible { outline: 2px solid mix($diag-accent1, $background-color, 45%); outline-offset: 0; }
+}
+
 .ix-value {
-  font-family: KaTeX_Main, serif; // 옆의 KaTeX 이름·readout 과 같은 숫자 글꼴 (숫자 폭이 모두 같다)
+  // 옆의 KaTeX 이름·readout 과 같은 숫자 글꼴 (숫자 폭이 모두 같다). π 는 KaTeX_Main 에 없어 KaTeX_Math 에서 온다 —
+  // 빼면 기기의 serif 로 넘어가고, π 가 전각인 글꼴이면 칸을 넘친다
+  font-family: KaTeX_Main, KaTeX_Math, serif;
   text-align: left;
+  white-space: nowrap;
   // 폭은 core.js 가 가장 긴 값 기준 ch 로 고정한다
 }
 
