@@ -416,7 +416,7 @@ $$\langle \alpha,\beta\rangle =2\frac{(\alpha,\beta)}{\lvert\beta\rvert^2}=\frac
 
 과 같으며, 이들을 각각 $A_2$, $B_2$, $G_2$ type이라 부른다.
 
-한편 [정의 15](#def15)의 $\Phi^+$는 $\Phi$에 대하여 하나로 정해지는 것이 아니다.
+한편 [정의 15](#def15){: data-lid="xkv60" }의 $\Phi^+$는 $\Phi$에 대하여 하나로 정해지는 것이 아니다.
 
 {% interactive Math/Lie_Theory/Root_Systems-2 width="22em" alt="v를 돌릴 때 함께 바뀌는 positive root와 simple root" %}
 

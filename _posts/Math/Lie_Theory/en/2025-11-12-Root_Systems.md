@@ -413,7 +413,7 @@ All of these angles and length ratios actually occur. If we take two roots $\alp
 
 and these are said to be of type $A_2$, $B_2$, and $G_2$, respectively.
 
-Meanwhile, the subset $\Phi^+$ of [Definition 15](#def15) is not uniquely determined by $\Phi$.
+Meanwhile, the subset $\Phi^+$ of [Definition 15](#def15){: data-lid="xkv60" } is not uniquely determined by $\Phi$.
 
 {% interactive Math/Lie_Theory/Root_Systems-2 width="22em" alt="Positive roots and simple roots changing together as v rotates" %}
 

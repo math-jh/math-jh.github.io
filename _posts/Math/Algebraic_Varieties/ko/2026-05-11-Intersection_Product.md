@@ -126,7 +126,7 @@ Closed embedding $i: Y \hookrightarrow X$에 대해, $\mathbb{A}^1$을 매개변
 
 이 방법의 아이디어는 $X$를 연속적으로 변형하여 $Y$의 normal cone으로 수축시키는 것이다. 기하적으로, $t=1$에서는 원래 공간 $X$를 보고, $t$가 $0$으로 갈수록 $X$가 $Y$를 따라 점점 더 <em-ko>펴지면서</em-ko> 결국 $t=0$에서는 $Y$를 따라 벌어진 normal cone이 된다. [§유리사상, ⁋예시 12](/ko/math/algebraic_varieties/rational_maps#ex12){: data-lid="sium0" }의 blow-up이 한 점을 $\mathbb{P}^1$로 펼쳐 놓는 변형이었다면, deformation to normal cone은 이를 더 일반적인 embedding에 대해 수행하는 것이다.
 
-가령 $X=Z(\y^2-\x^2(\x+1))$이고 $Y$가 원점이라면, $t\neq 0$에서의 $M_t$는 $X$를 $1/t$배로 확대한 $Z(\y^2-\x^2(t\x+1))$이고 $t=0$에서는 [§접공간과 매끄러움, ⁋예시 14](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#ex14)의 tangent cone이 된다.
+가령 $X=Z(\y^2-\x^2(\x+1))$이고 $Y$가 원점이라면, $t\neq 0$에서의 $M_t$는 $X$를 $1/t$배로 확대한 $Z(\y^2-\x^2(t\x+1))$이고 $t=0$에서는 [§접공간과 매끄러움, ⁋예시 14](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#ex14){: data-lid="a29ys" }의 tangent cone이 된다.
 
 {% interactive Math/Algebraic_Varieties/Intersection_Product-1 width="20em" alt="nodal curve의 원점에서의 deformation to normal cone" %}
 
