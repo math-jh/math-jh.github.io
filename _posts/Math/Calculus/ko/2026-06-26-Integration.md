@@ -233,7 +233,7 @@ $$\int_a^b f(x)\dd{x}=S$$
 로 적는다. $a$와 $b$를 각각 적분의 아래끝과 위끝이라 한다.
 :::
 
-이 정의를 직접 적용해 정적분을 계산할 수 있다. $[0,1]$을 $n$등분하고 오른쪽 끝점 $c_i=i/n$을 택하면, 
+곧 살펴볼 [정리 12](#thm12)에 의해 $x$와 $x^2$은 $[0,1]$에서 적분가능하므로, 이 정의를 직접 적용해 그 정적분을 계산할 수 있다. $[0,1]$을 $n$등분하고 오른쪽 끝점 $c_i=i/n$을 택하면, 
 
 $$\int_0^1 x\dd{x}$$
 
@@ -281,7 +281,7 @@ $$S(P, \alpha f+\beta g)=\alpha S(P, f)+\beta S(P, g)$$
 
 $$m(b-a) \leq \int_a^b f(x)\dd{x} \leq M(b-a)$$
 
-이며, 이 계산을 $-\lvert f\rvert \leq f \leq \lvert f\rvert$에 적용하면 삼각부등식의 적분판
+이며, 셋째 결과를 $-\lvert f\rvert \leq f \leq \lvert f\rvert$에 적용하고 첫째 결과를 쓰면 삼각부등식의 적분판
 
 $$\left\lvert \int_a^b f(x)\dd{x}\right\rvert  \leq \int_a^b \lvert f(x)\rvert \dd{x}$$
 

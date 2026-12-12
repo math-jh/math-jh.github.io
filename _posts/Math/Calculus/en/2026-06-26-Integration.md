@@ -218,7 +218,7 @@ $$\int_a^b f(x)\dd{x}=S$$
 Here $a$ and $b$ are called the lower and upper limits of integration, respectively.
 :::
 
-We can compute definite integrals by applying this definition directly. If we divide $[0,1]$ into $n$ equal subintervals and choose the right endpoints $c_i=i/n$, then the Riemann sum for
+By [Theorem 12](#thm12), which we will see shortly, $x$ and $x^2$ are integrable on $[0,1]$, so we can compute their definite integrals by applying this definition directly. If we divide $[0,1]$ into $n$ equal subintervals and choose the right endpoints $c_i=i/n$, then the Riemann sum for
 
 $$\int_0^1 x\dd{x}$$
 
@@ -266,7 +266,7 @@ If we set $\int_a^a f(x)\dd{x}=0$ and $\int_b^a f(x)\dd{x}=-\int_a^b f(x)\dd{x}$
 
 $$m(b-a) \leq \int_a^b f(x)\dd{x} \leq M(b-a)$$
 
-and applying this calculation to $-\lvert f\rvert \leq f \leq \lvert f\rvert$ yields the integral version of the triangle inequality,
+and applying the third result to $-\lvert f\rvert \leq f \leq \lvert f\rvert$ and using the first result yields the integral version of the triangle inequality,
 
 $$\left\lvert \int_a^b f(x)\dd{x}\right\rvert  \leq \int_a^b \lvert f(x)\rvert \dd{x}$$
 
