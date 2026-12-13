@@ -31,7 +31,7 @@ If we fix $u$ and vary only $v$, we trace out a curve on the surface whose tange
 
 $$\mathbf{N}=\mathbf{r}_u \times \mathbf{r}_v$$
 
-is a normal vector to the surface. We call a parametrized surface *regular* if, for all $(u,v) \in D$, we have $\mathbf{N}(u,v) \neq \mathbf{0}$.
+is a normal vector to the surface. We call a parametrized surface *regular* if, on the interior of $D$, it is one-to-one and satisfies $\mathbf{N}(u,v) \neq \mathbf{0}$.
 
 ## Surface Area
 
@@ -62,7 +62,7 @@ $$\iint_S f\dd{S}=\iint_D f(\mathbf{r}(u,v))\lVert \mathbf{r}_u \times \mathbf{r
 
 :::
 
-Just as line integrals are independent of the parametrization of the curve, surface integrals are also independent of the parametrization of the surface because we integrate against the area element. Indeed, if two parametrized surfaces $\mathbf{r}(u,v)$ and $\tilde{\mathbf{r}}(s,t)$ give the same image and are related by a $C^1$ change of variables $(u,v) \mapsto (s,t)$, then by the chain rule,
+Just as line integrals are independent of the parametrization of the curve, surface integrals are also independent of the parametrization of the surface because we integrate against the area element. Indeed, if two regular parametrized surfaces $\mathbf{r}(u,v)$ and $\tilde{\mathbf{r}}(s,t)$ give the same image and are related by a $C^1$ change of variables $(u,v) \mapsto (s,t)$, then by the chain rule,
 
 $$\mathbf{r}_u \times \mathbf{r}_v=\frac{\partial(s,t)}{\partial(u,v)}(\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t)$$
 
