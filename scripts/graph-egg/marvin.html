@@ -1,0 +1,116 @@
+<canvas id=c></canvas><script>
+const FS=`precision highp float;
+uniform vec2 uRes;uniform vec4 uView;uniform float uLift;   // uLift 0: 고개 숙임, 1: 고개 듦
+const float PI=3.14159265;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float cap(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(r1,r2,h);}
+float cyl(vec3 p,vec3 a,vec3 b,float r,float k){vec3 ba=b-a,pa=p-a;float l=length(ba);vec3 u=ba/l;float t=dot(pa,u);
+ vec2 d=vec2(length(pa-u*t)-r,abs(t-l*.5)-l*.5)+k;return length(max(d,0.))+min(max(d.x,d.y),0.)-k;}
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float tri(vec2 p,vec2 a,vec2 b,vec2 c){vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;
+ vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.),q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.),q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);
+ float s=sign(e0.x*e2.y-e0.y*e2.x);vec2 d=min(min(vec2(dot(q0,q0),s*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(q1,q1),s*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(q2,q2),s*(v2.x*e2.y-v2.y*e2.x)));return -sqrt(d.x)*sign(d.y);}
+const float YAW=.20;const float Z=.76;             // Z: 플래카드에 대한 몸의 크기. 몸의 치수는 Z 로 줄이기 전의 값이다
+const float YL=.0;const vec3 NECK=vec3(0.,1.72,.05);
+vec3 body(vec3 p){p.xz=rot(YAW)*p.xz;return p;}
+vec3 head(vec3 q){q-=NECK;q.xy=rot(mix(-.07,.05,uLift))*q.xy;q.yz=rot(mix(.27,.04,uLift))*q.yz;q.xz=rot(mix(-.09,-.24,uLift))*q.xz;return q-vec3(0.,.90,.10);}
+// 눈꺼풀 선은 바깥으로 갈수록 처지고, 눈의 아래 꼭짓점도 바깥쪽에 있다. 둘 다 안쪽이면 화난 얼굴이 된다.
+float lidY(float x){return YL+.05-.24*x*x;}
+float eyeTri(vec3 h){vec2 e=vec2(abs(h.x),h.y-lidY(h.x));return tri(e,vec2(.17,.05),vec2(.67,.05),vec2(.59,-.325));}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+// 재질: 0 진주빛 금속, 1 검은 고무, 2 눈, 4 플래카드
+// 플래카드: 두 손이 위쪽 모서리를 잡은 천. 윗단은 손 사이에서 처지고, 아래로 갈수록 세로 주름이 깊어진다. (몸 좌표)
+const vec3 HOLD=vec3(0.,.562,.62);const vec2 CLOTH=vec2(1.28,.515);
+vec3 cloth(vec3 q){vec3 g=q-HOLD;g.xy=rot(.035)*g.xy;float x=g.x/CLOTH.x,down=smoothstep(.52,-.54,g.y);
+ g.y+=mix(.080,.040,down)*(1.-x*x)+.012*down*sin(g.x*5.2+.9);
+ g.z+=.04*(1.-x*x)-(.006+.034*down)*sin(g.x*6.4+.5)-.016*sin((abs(g.x)-g.y*.9)*13.)*(1.-down)*smoothstep(.35,1.,abs(x));return g;}
+vec2 map(vec3 w){
+ vec3 q=body(w)/Z;vec2 r=vec2(1e3,0.);float s=q.x<0.?-1.:1.;vec3 m=vec3(abs(q.x),q.yz);
+ // 머리: 눈꺼풀 위쪽 껍데기가 아래쪽보다 조금 크다
+ vec3 h=head(q);float R=length(h);
+ float front=smoothstep(-.42,-.30,h.z);
+ float upper=smax(R-.985,-(h.y-lidY(h.x)),.018);float lower=R-mix(.985,.955,front);
+ float hole=max(eyeTri(h),-h.z);lower=smax(lower,-hole,.012);
+ r=U(r,vec2(min(upper,lower),0.));
+ r=U(r,vec2(max(R-.90,-h.z),2.));
+ // 목
+ float neck=cap(q,vec3(0.,1.40,.0),vec3(0.,1.86,.10),.19,.17)+.012*sin(q.y*70.);r=U(r,vec2(neck,1.));
+ // 몸통
+ float chest=ell(q-vec3(0.,1.24,-.01),vec3(.47,.40,.38)),belly=ell(q-vec3(0.,.83,.03),vec3(.50,.43,.45));
+ float torso=smin(chest,belly,.22);
+ float belt=abs(q.y-(.98-.10*q.x*q.x))-.011;torso=smax(torso,-max(belt,-(q.z-.05)),.02);
+ float plate=abs(box(vec3(q.x,q.y-1.27,0.),vec3(.23,.15,1.),.05))-.005;torso=smax(torso,-max(plate,max(-q.z,-(torso+.016))),.008);
+ r=U(r,vec2(torso,0.));
+ r=U(r,vec2(ell(q-vec3(0.,.50,.0),vec3(.36,.16,.32)),1.));
+ // 다리와 발
+ r=U(r,vec2(cap(m,vec3(.215,.50,0.),vec3(.225,.26,.0),.12,.11)+.008*sin(q.y*80.),1.));
+ float foot=smax(ell(m-vec3(.245,.06,.13),vec3(.235,.27,.40)),-q.y,.03);r=U(r,vec2(foot,0.));
+ // 두 팔을 앞으로 내밀어 플래카드의 양 끝을 잡는다
+  r=U(r,vec2(length((m-vec3(.47,1.33,-.02))*vec3(1.15,1.,1.))-.155,1.));
+ r.x*=Z;q*=Z;                                     // 여기부터는 팔과 플래카드라 본래 크기로 잰다
+ vec3 S=vec3(s*.455,.995,0.),E=vec3(s*.80,.66,.06),H=HOLD+vec3(s*1.10,.468+s*.038,.0),W=H+vec3(-s*.02,-.03,-.19);
+ vec3 u1=normalize(E-S),f1=normalize(W-E);
+ float upA=cap(q,S,E-u1*.08,.128,.104);r=U(r,vec2(upA,0.));
+ r=U(r,vec2(length(q-E)-.098,1.));
+ float fore=cap(q,E+f1*.10,W-f1*.03,.104,.132);r=U(r,vec2(fore,0.));
+ r=U(r,vec2(cyl(q,W,H+vec3(0.,0.,-.09),.080+.008*sin(q.z*110.),.008),1.));
+ r=U(r,vec2(cyl(q,W-f1*.045,W+f1*.012,.114,.012),0.));
+ // 천의 윗단을 넘겨 잡은 손. 손가락 셋이 나란히 놓이고, 손가락마다 금속 마디 셋을 검은 관절 둘이 잇는다. g.x 는 위쪽이 +
+ vec3 g=(q-H)/.88;g=vec3(g.y,s*g.x,g.z);vec2 o=r;r=vec2(1e3,0.);
+ r=U(r,vec2(box(g-vec3(.075,0.,-.115),vec3(.092,.158,.062),.035),0.));
+ r=U(r,vec2(box(g-vec3(.100,0.,-.030),vec3(.052,.140,.050),.02),1.));
+ for(int i=0;i<3;i++){vec3 k=g-vec3(0.,.112-.112*float(i),0.);
+  float a=cyl(k,vec3(.172,0.,-.055),vec3(.166,0.,.082),.046,.016);
+  float b=cyl(k,vec3(.104,0.,.106),vec3(.006,0.,.108),.047,.012);
+  float c=cyl(k,vec3(-.040,0.,.104),vec3(-.125,0.,.080),.043,.018);
+  r=U(r,vec2(min(a,min(b,c)),0.));
+  float j=min(cyl(k,vec3(.134,-.039,.098),vec3(.134,.039,.098),.034,.006),cyl(k,vec3(-.017,-.039,.104),vec3(-.017,.039,.104),.035,.006));
+  r=U(r,vec2(j,1.));}
+ r.x*=.88;r=U(o,r);
+ vec3 c=cloth(q);r=U(r,vec2(box(c,vec3(CLOTH,.012),.008)*.8,4.));
+ return r;}
+vec3 nor(vec3 p){vec2 e=vec2(.0012,-.0012);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+float shadow(vec3 p,vec3 l,float k){float res=1.,t=.03;for(int i=0;i<44;i++){float h=map(p+l*t).x;res=min(res,k*h/t);t+=clamp(h,.02,.18);if(res<.004||t>5.)break;}return clamp(res,0.,1.);}
+float occ(vec3 p,vec3 n){float o=0.,s=1.;for(int i=0;i<6;i++){float h=.02+.11*float(i);o+=(h-map(p+n*h).x)*s;s*=.78;}return clamp(1.-1.15*o,0.,1.);}
+// 스튜디오 조명: 위쪽의 넓은 소프트박스, 앞쪽의 약한 면, 뒤에서 비추는 푸른 우주 빛
+vec3 env(vec3 d,float rough){float s=mix(26.,5.,rough);
+ vec3 c=mix(vec3(.13,.125,.125),vec3(.52,.51,.50),smoothstep(-.8,.8,d.y));
+ c+=vec3(1.,.965,.90)*2.5*exp(-s*(1.-max(dot(d,normalize(vec3(-.42,.62,.66))),-1.)));
+ c+=vec3(1.,.97,.93)*.95*exp(-s*.7*(1.-dot(d,normalize(vec3(-.95,.10,.25)))));
+ c+=vec3(.42,.56,1.)*1.5*exp(-s*.8*(1.-dot(d,normalize(vec3(.88,.16,-.42)))));
+ c+=vec3(.50,.45,.40)*.35*exp(-3.*(1.-dot(d,normalize(vec3(.2,-1.,.5)))));return c;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes;vec3 rd=normalize(vec3(0.,-.07,-1.));vec3 ro=vec3(mix(uView.x,uView.y,uv.x),mix(uView.z,uView.w,uv.y)+.07*8.,8.);
+ float t=5.,hit=0.;vec2 m;for(int i=0;i<150;i++){m=map(ro+rd*t);if(m.x<.0006){hit=1.;break;}t+=m.x*.82;if(t>12.)break;}
+ if(hit<.5){gl_FragColor=vec4(0.);return;}
+ vec3 p=ro+rd*t,n=nor(p),v=-rd,q=body(p),h=head(q/Z);float id=m.y;
+ vec3 L=normalize(vec3(-.42,.70,.60));float nl=max(dot(n,L),0.),sh=shadow(p+n*.004,L,9.);float ao=occ(p,n);float nv=max(dot(n,v),0.);float fr=pow(1.-nv,4.);
+ vec3 alb=vec3(.93,.89,.81);float rough=.42,metal=.72;
+ if(id<.5){float R=length(h);
+  if(R<1.02){ // 귀 쪽 이음매와 눈꺼풀 밑의 검은 틈
+   float seam=abs(h.z+.34);alb*=mix(.35,1.,smoothstep(.004,.010,seam));
+   if(h.z>-.33){float lid=lidY(h.x)-h.y;alb*=mix(.04,1.,smoothstep(.018,.026,abs(lid-.008)));alb*=mix(.05,1.,max(smoothstep(.016,.026,eyeTri(h)),step(.02,-lid)));}
+  }}
+ else if(id<1.5){alb=vec3(.030,.030,.034);rough=.75;metal=.12;}
+ else if(id<2.5){alb=vec3(.02,.12,.07);rough=.5;metal=.25;}
+ else{vec3 c=cloth(q);float edge=min(CLOTH.x-abs(c.x),CLOTH.y-abs(c.y));
+  alb=vec3(.88,.84,.75)*(.97+.03*sin(c.x*190.)*sin(c.y*190.));alb*=mix(.74,1.,smoothstep(.004,.016,abs(edge-.040)));rough=.95;metal=.02;}
+ vec3 dif=vec3(1.,.97,.92)*nl*sh*1.15+mix(vec3(.15,.145,.15),vec3(.30,.31,.34),.5+.5*n.y)*ao+vec3(.32,.44,.85)*.30*max(dot(n,normalize(vec3(.85,.1,-.35))),0.)*ao;
+ vec3 r=reflect(rd,n);vec3 spec=env(r,rough)*mix(.35+.65*sh,1.,.35)*mix(.45,1.,ao);
+ vec3 c=alb*dif*(1.-metal*.62)+spec*mix(vec3(.05),alb,metal)*mix(.55,1.35,fr)*(metal+.12);
+ c+=vec3(.55,.66,1.)*fr*.22*ao*step(id,.5);
+ if(id>1.5&&id<2.5){vec2 e=vec2(abs(h.x),h.y);float mesh=.80+.20*sin(h.x*150.)*sin(h.y*150.);float deep=smoothstep(.02,-.34,h.y-lidY(h.x));
+  c+=mix(vec3(.010,.10,.055),vec3(.07,.56,.31),deep)*mesh*(1.+.35*uLift)*smoothstep(.0,.05,-eyeTri(h)+.012);}
+ c=c*(1.+c*.12)/(1.+c*.42);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}
+`;
+function render(w,h,view,lift){const c=document.getElementById('c');c.width=w;c.height=h;const gl=c.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:true,antialias:false});
+ const P=gl.createProgram();
+ [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]].forEach(([t,s])=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(P,o);});
+ gl.linkProgram(P);gl.useProgram(P);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ gl.viewport(0,0,w,h);gl.uniform2f(gl.getUniformLocation(P,'uRes'),w,h);gl.uniform4f(gl.getUniformLocation(P,'uView'),...view);gl.uniform1f(gl.getUniformLocation(P,'uLift'),lift);
+ gl.enable(gl.SCISSOR_TEST);const px1=new Uint8Array(4),S=64;for(let y=0;y<h;y+=S)for(let x=0;x<w;x+=S*2){gl.scissor(x,y,S*2,S);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px1);}
+ return c.toDataURL('image/png');}
+</script>

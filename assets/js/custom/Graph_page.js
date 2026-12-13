@@ -361,9 +361,11 @@
     }
     function refocus() {
       var node = activeFocus();
-      if (selected && pairWith) { focusPair(); updateLinearStyles(); repaint(); return; }
-      if (layoutMode === 'linear') focusLinear(node);
+      if (selected && pairWith) focusPair();
+      else if (layoutMode === 'linear') focusLinear(node);
       else focusForce(node);
+      // 이스터에그가 덮고 있는 동안에는 강조를 그쪽에만 그린다.
+      if (egg) { egg.mark(marks()); return; }
       updateLinearStyles();
       repaint();
     }
@@ -754,7 +756,10 @@
       })
       .onNodeClick(selectNode)
       .onBackgroundClick(clearSelection)
-      .onZoom(function (t) { zoomLevel = t.k; })
+      .onZoom(function (t) {
+        zoomLevel = t.k;
+        if (cfg.layoutToggle && layoutMode === 'force' && fitted && t.k < fitZoom() * GALAXY_AT) openGalaxy();
+      })
       .graphData(data);
 
     // 기존 graph 페이지는 force-graph의 기본 실선을 그대로 사용한다.
@@ -816,6 +821,7 @@
       graph.width(w).height(h);
     }
     function centerActive() {
+      if (egg) return;                             // 이스터에그는 고른 글로 제 카메라를 옮긴다
       var node = activeFocus();
       if (layoutMode === 'linear') {
         if (!linearGeometry || !node) {
@@ -828,9 +834,9 @@
       } else if (node) graph.centerAt(node.x, node.y, 450);
       else graph.zoomToFit(450, 30);
     }
-    function fitForceSelection() {
+    function fitForceSelection(ms) {
       if (!selected) {
-        graph.zoomToFit(450, 30);
+        graph.zoomToFit(ms, 30);
         return;
       }
       var visibleIds = new Set([selected.id]);
@@ -846,8 +852,8 @@
         Math.max(1, (canvasViewport.clientWidth - padding * 2) / width),
         Math.max(1, (canvasViewport.clientHeight - padding * 2) / height)
       );
-      graph.centerAt((bbox.x[0] + bbox.x[1]) / 2, (bbox.y[0] + bbox.y[1]) / 2, 450);
-      graph.zoom(zoom, 450);
+      graph.centerAt((bbox.x[0] + bbox.x[1]) / 2, (bbox.y[0] + bbox.y[1]) / 2, ms);
+      graph.zoom(zoom, ms);
     }
     function afterLayout(fn) {
       window.requestAnimationFrame(function () { window.requestAnimationFrame(fn); });
@@ -879,12 +885,202 @@
       }
     }
 
+    /* ---------- 이스터에그: 은하와 웜홀 ----------
+       힘 기반 보기를 전체가 작은 점이 될 때까지 축소하면 은하가, 선형 보기의 왼쪽 끝에서 한 번 더
+       밀면 웜홀이 무대를 덮는다. 보기의 코드는 처음 열 때만 불러온다. 덮고 있는 동안에도 고르기·
+       짚기·검색·필터는 모두 이 카드의 상태이고, 강조를 그리는 곳만 보기로 바뀐다. */
+    var EGG_DIR = '/assets/js/custom/graph-egg/';
+    var GALAXY_AT = 0.4;                           // 전체가 꼭 맞는 배율의 몇 배까지 줄이면 여는지
+    // egg: 강조를 그릴 보기 · eggBusy: 불러오기 시작해서 다 걷힐 때까지
+    var egg = null, eggBusy = false;
+
+    function loadEgg(files, done, fail) {
+      var file = files.shift();
+      if (!file) return done();
+      var script = document.createElement('script');
+      script.src = EGG_DIR + file;
+      script.onload = function () { loadEgg(files, done, fail); };
+      script.onerror = function () { script.remove(); fail(); };
+      document.head.appendChild(script);
+    }
+    /* View 는 window 에 올라오는 보기의 이름, extra() 는 그 보기에만 넘길 값이다.
+       WebGL 이 없거나 셰이더가 돌지 않는 기기에서는 eggBusy 를 켠 채로 두어 다시 시도하지 않는다. */
+    function openEgg(View, file, extra) {
+      if (eggBusy) return;
+      var mode = layoutMode, files = [];
+      function giveUp() { eggBusy = false; stretch(0); }
+      eggBusy = true;
+      if (!window.MarvinExit) files.push('marvin.js');
+      if (!window.EggMarks) files.push('marks.js');
+      if (!window[View]) files.push(file);
+      loadEgg(files, function () {
+        if (layoutMode !== mode || (mode === 'linear' && !linearGeometry)) return giveUp();
+        var view = null;
+        try {
+          view = window[View].open(Object.assign({
+            stage: stage, nodes: data.nodes, cited: citations(),
+            exit: window.MarvinExit.create(stage.dataset.lang), avoid: [pop],
+            onHover: function (id) { hovered = id ? byId[id] : null; refocus(); if (hoverCb) hoverCb(id); },
+            onPick: function (id) { selectNode(id ? byId[id] : null); },
+            onGone: function () { stage.classList.remove('egg', 'egg-out'); eggBusy = false; }
+          }, extra()));
+        } catch (e) {
+          stage.querySelectorAll('.gx').forEach(function (el) { el.remove(); });
+        }
+        if (!view) return;
+        egg = view; hovered = null;
+        stage.classList.add('egg');
+        clearSelection();
+      }, giveUp);
+    }
+    // 걷히기 시작할 때 밑의 2D 화면을 같은 선택으로 다시 칠해 둔다.
+    function leaveEgg() {
+      egg = null; hovered = null;
+      stage.classList.add('egg-out');
+      refocus();
+      if (hoverCb) hoverCb(null);
+    }
+    // 글마다 그 글을 참조하는 글의 수. required·weak 는 참조된 글 → 참조하는 글, forward 는 그 반대다.
+    function citations() {
+      var count = {};
+      data.links.concat(data.hiddenLinks || []).forEach(function (l) {
+        var id = endpoints(l)[l.relation === 'forward' ? 1 : 0];
+        count[id] = (count[id] || 0) + 1;
+      });
+      return count;
+    }
+    /* 지금의 강조를 보기가 그릴 수 있는 꼴로 적는다 (꼴은 graph-egg/marks.js 머리). 이름의 순서는
+       선형 보기의 라벨과 같다: 고르거나 짚은 글 > 검색어에 맞는 글 > 바로 이어진 글 > 그 밖의 켜진 글. */
+    function marks() {
+      var focus = activeFocus(), main = new Set(), direct = new Set(), links = [], names = [];
+      [focus, hovered, pairWith && selected, pairWith].forEach(function (n) { if (n) main.add(n.id); });
+      data.links.forEach(function (l) {
+        var key = lid(l), e = endpoints(l), on = hlLinks.has(key);
+        if (!on && !hlSoftLinks.has(key)) return;
+        var out = focus && l.relation === 'forward' && e[0] === focus.id;
+        links.push({ id: key, a: e[0], b: e[1], kind: !on ? 'soft' : out ? 'out' : 'on' });
+        if (on && focus && e[0] === focus.id) direct.add(e[1]);
+        if (on && focus && e[1] === focus.id) direct.add(e[0]);
+      });
+      data.nodes.forEach(function (n) {
+        var tier = -1;
+        if (main.has(n.id)) tier = 0;
+        else if (nodeState(n) === 'off') return;
+        else if (query && n.title.toLowerCase().indexOf(query) >= 0) tier = 1;
+        else if (direct.has(n.id)) tier = 2;
+        else if (hlNodes.has(n.id)) tier = 3;
+        if (tier >= 0) names.push({ id: n.id, title: n.title, main: tier === 0, tier: tier });
+      });
+      names.sort(function (a, b) {
+        return a.tier - b.tier || (deg[b.id] || 0) - (deg[a.id] || 0) || (a.id < b.id ? -1 : 1);
+      });
+      return {
+        focus: focus ? focus.id : null, selected: selected ? selected.id : null, pair: pairWith ? pairWith.id : null,
+        lit: new Set(hlNodes), state: nodeState, links: links, names: names
+      };
+    }
+
+    // zoomToFit(_, 30) 이 고르는 배율. 무대 크기와 배치에 따라 바뀌므로 그때그때 잰다.
+    function fitZoom() {
+      var box = graph.getGraphBbox();
+      if (!box) return 0;
+      return Math.min((canvasViewport.clientWidth - 60) / Math.max(1, box.x[1] - box.x[0]),
+        (canvasViewport.clientHeight - 60) / Math.max(1, box.y[1] - box.y[0]));
+    }
+    function forceView() { var c = graph.centerAt(); return { x: c.x, y: c.y, k: graph.zoom() }; }
+    function openGalaxy() {
+      openEgg('GalaxyView', 'galaxy.js', function () {
+        return {
+          links: data.links, view: forceView(),
+          onClose: function () { leaveEgg(); fitForceSelection(0); return forceView(); }
+        };
+      });
+    }
+
+    function openWormhole() {
+      openEgg('WormholeView', 'wormhole.js', function () {
+        var trunk = data.nodes.find(function (n) { return linearGeometry.lane[n.id] === 0; });
+        window.clearTimeout(push.timer); push.sum = 0;
+        linearSvg.style.transition = 'none'; linearSvg.style.transform = linearSvg.style.willChange = '';
+        return {
+          positions: linearGeometry.positions, trunkY: linearGeometry.positions[trunk.id].y, laneGap: linearGeometry.laneGap,
+          curves: linearLinkEls.filter(function (entry) { return entry.spine; }).map(function (entry) {
+            return { id: lid(entry.link), color: byId[endpoints(entry.link)[1]].__c, points: tracePath(entry.path) };
+          }),
+          scroll: { x: canvasViewport.scrollLeft, y: canvasViewport.scrollTop },
+          onClose: function (x) {
+            leaveEgg();
+            canvasViewport.scrollLeft = x - canvasViewport.clientWidth / 2;
+            return { x: canvasViewport.scrollLeft, y: canvasViewport.scrollTop };
+          }
+        };
+      });
+    }
+    // 화면의 선을 따라 점을 찍는다. 휘는 곳은 촘촘히, 곧은 곳은 40px 마다 남긴다.
+    function tracePath(path) {
+      var total = path.getTotalLength(), parts = Math.max(1, Math.ceil(total / 4)), points = [], kept = null;
+      for (var i = 0; i <= parts; i++) {
+        var p = path.getPointAtLength(total * i / parts);
+        if (kept && i < parts && Math.abs(p.y - kept[1]) < 0.05 && Math.abs(p.x - kept[0]) < 40) continue;
+        kept = [p.x, p.y]; points.push(kept);
+      }
+      return points;
+    }
+
+    /* 선형 보기의 왼쪽 끝에서 더 밀기. 끝까지 던진 스크롤의 관성과 가르기 위해, 끝에 닿아 REST 만큼
+       멎은 뒤 새로 시작한 밀기만 센다. 느린 기기에서는 이어서 미는 중에도 입력 간격이 벌어지므로
+       시작한 밀기는 HOLD 까지 잇는다. */
+    var PUSH = 420, REST = 260, HOLD = 700, push = { at: 0, sum: 0, armed: false, timer: 0 }, touch = null;
+    function atStart() { return layoutMode === 'linear' && !eggBusy && canvasViewport.scrollLeft <= 1; }
+    function stretch(amount) {
+      linearSvg.style.transition = amount ? 'none' : 'transform 260ms cubic-bezier(.22,.61,.36,1)';
+      linearSvg.style.willChange = amount ? 'transform' : '';
+      linearSvg.style.transform = amount ? 'translateX(' + amount * 0.12 + 'px)' : '';
+    }
+    function letGo() { if (push.sum) { push.sum = 0; stretch(0); } }
+    function pushStart(amount, now) {              // amount: 왼쪽으로 민 거리
+      var idle = now - push.at;
+      push.at = now;
+      if (!atStart() || amount <= 0) { push.armed = false; letGo(); return; }
+      if (idle > HOLD || (idle > REST && !push.armed)) { push.armed = true; push.sum = 0; }
+      if (!push.armed) return;
+      push.sum += amount;
+      stretch(push.sum);
+      window.clearTimeout(push.timer);
+      push.timer = window.setTimeout(letGo, HOLD);
+      if (push.sum > PUSH) { push.armed = false; openWormhole(); }
+    }
+    if (cfg.layoutToggle) {
+      canvasViewport.addEventListener('wheel', function (e) {
+        var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+        if (layoutMode !== 'linear' || (Math.abs(dx) <= Math.abs(e.deltaY) && !e.shiftKey)) return;
+        // 왼쪽 끝에서 더 밀면 Chromium 이 뒤로 가기로 받는다. overscroll-behavior 로는 막히지 않는다.
+        if (dx < 0 && canvasViewport.scrollLeft <= 1 && e.cancelable) e.preventDefault();
+        pushStart(-dx, e.timeStamp);
+      }, { passive: false });
+      canvasViewport.addEventListener('touchstart', function (e) {
+        touch = atStart() && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      }, { passive: true });
+      canvasViewport.addEventListener('touchmove', function (e) {
+        if (!touch || !atStart()) return;
+        var pull = e.touches[0].clientX - touch.x;
+        // 안쪽으로 끌거나 세로로 움직이면 평소 스크롤에 맡긴다.
+        if (pull <= 0 || Math.abs(e.touches[0].clientY - touch.y) > pull) return;
+        if (e.cancelable) e.preventDefault();      // 브라우저가 스크롤로 가져가면 touchcancel 로 끊긴다
+        stretch(pull * 2.5);
+        if (pull > 130) { touch = null; openWormhole(); }
+      }, { passive: false });
+      ['touchend', 'touchcancel'].forEach(function (type) {
+        canvasViewport.addEventListener(type, function () { if (touch) { touch = null; stretch(0); } }, { passive: true });
+      });
+    }
+
     top.querySelectorAll('.gc-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         if (b.dataset.act === 'layout') setLayout(layoutMode === 'force' ? 'linear' : 'force', b);
         else if (b.dataset.act === 'fit') {
           if (layoutMode === 'linear') centerActive();
-          else fitForceSelection();
+          else fitForceSelection(450);
         }
         else if (cfg.onReset) { cfg.onReset(); if (layoutMode === 'force') graph.zoomToFit(450, 30); }
         else if (layoutMode === 'force') graph.zoomToFit(450, 30);
