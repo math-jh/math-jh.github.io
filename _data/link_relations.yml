@@ -8483,6 +8483,7 @@
 "xkrij": {relation: required, reviewed: true}
 "xkslm": {relation: weak, reviewed: true}
 "xkuvx": {relation: weak, reviewed: true}
+"xkv60": {relation: required, reviewed: true}
 "xl2zv": {relation: forward, reviewed: true}
 "xlgon": {relation: required, reviewed: true}
 "xlgts": {relation: required, reviewed: true}
