@@ -28,7 +28,7 @@ $u$를 고정하고 $v$만 움직이면 곡면 위의 곡선이 그려지고 그
 
 $$\mathbf{N}=\mathbf{r}_u \times \mathbf{r}_v$$
 
-가 곡면의 법선벡터이다. 우리는 모든 $(u,v) \in D$에 대하여 $\mathbf{N}(u,v) \neq \mathbf{0}$인 매개곡면을 *regular<sub>정칙</sub>*이라 한다.
+가 곡면의 법선벡터이다. 우리는 $D$의 내부에서 일대일이고 $\mathbf{N}(u,v) \neq \mathbf{0}$인 매개곡면을 *regular<sub>정칙</sub>*이라 한다.
 
 ## 곡면넓이
 
@@ -60,7 +60,7 @@ $$\iint_S f\dd{S}=\iint_D f(\mathbf{r}(u,v))\lVert \mathbf{r}_u \times \mathbf{r
 이다.
 :::
 
-선적분이 곡선의 매개화에 무관했듯, 면적분도 면적원소로 적분하여 곡면의 매개화에 무관하다. 실제로 두 매개곡면 $\mathbf{r}(u,v)$와 $\tilde{\mathbf{r}}(s,t)$가 같은 image를 주고, 이들이 $C^1$ 변수변환 $(u,v) \mapsto (s,t)$로 이어져 있으면, 연쇄법칙에서 
+선적분이 곡선의 매개화에 무관했듯, 면적분도 면적원소로 적분하여 곡면의 매개화에 무관하다. 실제로 정칙인 두 매개곡면 $\mathbf{r}(u,v)$와 $\tilde{\mathbf{r}}(s,t)$가 같은 image를 주고, 이들이 $C^1$ 변수변환 $(u,v) \mapsto (s,t)$로 이어져 있으면, 연쇄법칙에서 
 
 $$\mathbf{r}_u \times \mathbf{r}_v=\frac{\partial(s,t)}{\partial(u,v)}(\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t)$$
 
