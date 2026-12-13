@@ -13644,6 +13644,8 @@ M:
   defs:
   - label: '[대수다양체] §사영다양체'
     url: /ko/math/algebraic_varieties/projective_varieties
+  - label: '[환론] §다항식환'
+    url: /ko/math/ring_theory/polynomial_rings
 - id: monomorphism
   en: monomorphism
   ko: ''
