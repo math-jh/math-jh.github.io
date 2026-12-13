@@ -1,0 +1,8 @@
+.doodle{position:relative;display:flex;align-items:center;height:70px;color:#f3f1ea;font-family:"MySerifFont",Georgia,Times,serif;font-weight:400;font-size:24px;letter-spacing:4.8px;line-height:1.5;white-space:nowrap;text-decoration:none;text-transform:none}
+.doodle svg{flex:none;max-width:none}
+.doodle__wide,.doodle__phone{display:flex;align-items:baseline}
+.doodle__wide:has(>svg:only-child),.doodle__phone:has(>svg:only-child){align-items:center}
+.doodle__phone{display:none;font-size:15px}
+.doodle__digits{width:340px;margin-left:22px;overflow:hidden;font-family:KaTeX_Main,serif;font-size:18px;letter-spacing:.02em;color:#a98245;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent);mask-image:linear-gradient(90deg,#000 50%,transparent)}
+@media (max-width:1023px){.doodle__digits{display:none}}
+@media (prefers-reduced-motion:reduce){.dd-mv{animation:none!important}}

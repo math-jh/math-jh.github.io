@@ -1,0 +1,9 @@
+.site-title--doodle{height:0;overflow:visible;align-items:center}
+.masthead .site-title--doodle .doodle{display:flex;margin:0;flex:none;height:69px;transform-origin:0 50%;clip-path:inset(0 -90px 0 -40px);color:#f3f1ea}
+@media (max-width:1279px){.masthead .site-title--doodle .doodle{transform:scale(.89)}}
+@media (max-width:1023px){.masthead .site-title--doodle .doodle{transform:scale(.785)}}
+@media (max-width:767px){.masthead .site-title--doodle .doodle{height:50px;transform:none}.masthead .doodle__wide{display:none}.masthead .doodle__phone{display:flex}}
+@media (max-width:374px){.masthead .site-title--doodle .doodle{width:140px;transform:scale(.9);clip-path:inset(-3px -90px -3px -40px)}}
+@media (max-width:349px){.masthead .site-title--doodle .doodle{width:110px;transform:scale(.72);clip-path:inset(-10px -90px -10px -40px)}}
+.masthead .site-title--doodle .doodle--noether{transform-origin:0 0}
+.masthead .site-title--doodle .doodle--riemann{transform-origin:0 100%}

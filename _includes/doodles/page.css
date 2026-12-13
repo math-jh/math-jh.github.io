@@ -1,0 +1,79 @@
+/* 이야기 페이지. [data-day] 는 ?date= 로 하루만 보는 화면 */
+[data-day] .days__title,[data-day] .day-item,html:not([data-day]) .day-band--art,[data-day] .day-item--art .day-band--logo{display:none}
+
+.days__title,.day-band__inner,.day{box-sizing:border-box;max-width:770px;margin:0 auto;padding-left:25px;padding-right:25px}
+.days__title{padding-top:44px;padding-bottom:32px;font-size:1.9em;line-height:1.3}
+.day-band{position:relative;overflow:hidden;background:#0a1120;color:#f3f1ea}
+[data-theme="dark"] .day-band{background:#05080f}
+
+:root{--fit:720}
+@media (max-width:769px){:root{--fit:340}}
+/* 로고 미리보기. 로고의 원래 폭 --w 를 본문 폭 --fit 의 80% 로 키운다 (--fit 은 Doodle.js 가 좁은 화면에서 잰다) */
+.day-band--logo .day-band__inner{--k:calc(var(--fit)*.8/var(--w));height:calc(70px*var(--k))}
+.day-band--logo .doodle{width:max-content;transform:scale(var(--k));transform-origin:0 0}
+.day-band--logo .doodle__digits{display:none}
+/* 모든 날을 볼 때는 본문 폭의 상자 가운데에 로고를 둔다. 하루 보기에서는 화면 폭 띠다 */
+html:not([data-day]) .day-band--logo{width:calc(100% - 50px);max-width:720px;margin:0 auto}
+html:not([data-day]) .day-band--logo .day-band__inner{padding-left:calc(var(--fit)*.1px);padding-right:0}
+html:not([data-day])[data-theme="dark"] .day-band--logo{box-shadow:0 0 0 1px #2a2f3a}
+html:not([data-day]) .day{padding-top:28px}
+.is-waiting .dd-mv{animation-play-state:paused!important}
+.day-band--art .day-band__inner{padding-top:40px;padding-bottom:36px}
+
+.day{padding-top:44px;padding-bottom:64px}
+.day__date{margin:0 0 .5em;font-family:"MySansSerifFont",sans-serif;font-weight:700;font-size:.8em;letter-spacing:.08em;color:#7d5518}
+[data-theme="dark"] .day__date{color:#c89441}
+.day__title{margin:0 0 .8em;padding:0;border:0;font-size:1.9em;line-height:1.3}
+.day .page__content{float:none;width:auto;margin:0;padding:0}
+.day .day__links{margin:2em 0 0;padding-top:1em;border-top:1px solid #cfc9ba;font-size:.95em}
+[data-theme="dark"] .day .day__links{border-color:#2a2f3a}
+.day__links a{display:inline-block;margin-right:1.6em;padding:.4em 0}
+
+/* 뇌터: 끝 글자가 상자나 좁은 화면 밖으로 나가지 않게 작게 흔든다 */
+html:not([data-day]) .day-item--noether g.dd-mv:first-child{animation-name:dd-swing-l-s!important}
+html:not([data-day]) .day-item--noether g.dd-mv:last-child{animation-name:dd-swing-r-s!important}
+@media (max-width:1099px){
+.day-item--noether .doodle__wide g.dd-mv:first-child{animation-name:dd-swing-l-s!important}
+.day-item--noether .doodle__wide g.dd-mv:last-child{animation-name:dd-swing-r-s!important}
+}
+@media (prefers-reduced-motion:reduce){.day-item--noether .doodle__wide g.dd-mv:first-child{transform:rotate(12deg)!important}}
+
+/* 파이 */
+.day-band__row{display:flex;align-items:center;gap:24px 44px;width:calc(100vw - (100vw - 100%)/2 - 25px)}
+.day-band__line{flex:0 1 600px;min-width:0;width:100%;height:auto}
+.day-band__digits{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;font-family:KaTeX_Main,serif;font-size:34px;line-height:1.5;color:#a98245;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent);mask-image:linear-gradient(90deg,#000 50%,transparent)}
+
+/* 리 */
+.day-band__roots{display:flex;justify-content:space-between;gap:24px}
+.day-band__roots figure{display:block;flex:0 1 206px;min-width:0;margin:0}
+.day-band__roots svg{display:block;width:100%;height:auto}
+.day-band__roots figcaption{margin:10px 0 0;text-align:center;font-family:KaTeX_Math,serif;font-size:23px;line-height:1.3;color:#f3f1ea}
+.day-band__roots sub{font-family:KaTeX_Main,serif;font-size:.7em;color:inherit}
+
+/* 사원수: 다리의 돌 */
+.day-item--quaternion .day-band--art,[data-theme="dark"] .day-item--quaternion .day-band--art{background:#8f8d84}
+
+/* 갈루아: 그날만 볼 때는 테마와 무관하게 화면 전체가 밤이다 */
+[data-day="galois"] .initial-content{overflow:hidden;background:#070911}
+[data-day="galois"] .page__footer{margin-top:0}
+[data-day="galois"] .day-main{display:flex;flex-wrap:wrap;align-items:flex-end;gap:48px 80px;box-sizing:border-box;max-width:1010px;margin:0 auto;padding:84px 25px 90px;color:#ddd0b4}
+[data-day="galois"] .day-band--art{flex:none;overflow:visible;background:none}
+[data-day="galois"] .day-band__inner{padding:0}
+[data-day="galois"] .day-band__candle{display:block;width:150px;height:auto;overflow:visible}
+[data-day="galois"] .day{position:relative;flex:1 1 340px;min-width:0;max-width:none;margin:0;padding:0}
+[data-day="galois"] .page__content,[data-day="galois"] .page__content p{color:#ddd0b4}
+[data-day="galois"] .day .day__date{color:#d9a651}
+[data-day="galois"] .day__title{margin-bottom:.5em;color:#f6e8c8}
+[data-day="galois"] .page__content .day__quote{color:#f0cf8e}
+[data-day="galois"] .page__content a{color:#e3b567}
+[data-day="galois"] .day .page__content .day__links{border-color:#3a3222}
+.page__content .day__quote{font-size:1.45em;line-height:1.4}
+
+@media (max-width:767px){
+.day-band__row{width:auto}
+.day-band__digits{display:none}
+.day-band__roots{gap:12px}
+.day-band__roots figcaption{font-size:19px}
+[data-day="galois"] .day-band__candle{width:96px}
+[data-day="galois"] .day-main{padding:56px 25px 64px}
+}

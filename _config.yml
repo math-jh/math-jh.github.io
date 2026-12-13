@@ -323,3 +323,4 @@ head_scripts:
   - /assets/js/custom/Print_fit.js
   - /assets/js/custom/Local_graph.js
   - /assets/js/custom/Copy_tex.js
+  - /assets/js/custom/Doodle.js

@@ -1,0 +1,65 @@
+# 마스트헤드 기념일 로고. 방문자의 현지 날짜가 days 에 있으면 그날의 로고를 띄우고, 누르면
+# /{ko,en}/days?date=MM-DD 에서 그날 이야기를 보여 준다 (assets/js/custom/Doodle.js).
+# 아무 주소에나 ?date=12-17 을 붙이면 그날 화면을 볼 수 있다.
+#
+# 날을 더하려면
+#   1. 여기에 한 항목. days 는 "MM-DD" (여러 날이면 여럿), 이름은 ko·en 둘 다
+#   2. 로고: scripts/doodles/doodles.py 에 함수 하나 → 실행하면 _includes/doodles/<id>.html
+#      width 는 넓은 화면용 로고의 폭(px). 이야기 페이지에서 로고들의 폭을 똑같이 맞출 때 쓴다
+#      그날만 볼 때 로고 대신 다른 그림을 둘 날은 band: true 와 <id>-band.html
+#   3. 이야기: _includes/doodles/{ko,en}/<id>.md
+
+- id: logic
+  days: ["01-14"]
+  width: 165
+  ko: {day: "1월 14일", title: "세계 논리의 날"}
+  en: {day: "January 14", title: "World Logic Day"}
+- id: pi
+  days: ["03-14"]
+  width: 225
+  band: true
+  ko: {day: "3월 14일", title: "파이 데이"}
+  en: {day: "March 14", title: "Pi Day"}
+- id: noether
+  days: ["03-23"]
+  width: 163
+  ko: {day: "3월 23일", title: "에미 뇌터의 생일"}
+  en: {day: "March 23", title: "Emmy Noether’s Birthday"}
+- id: galois
+  days: ["05-29", "05-30"]
+  width: 167
+  band: true
+  ko: {day: "5월 29일과 30일", title: "갈루아의 마지막 밤"}
+  en: {day: "May 29 and 30", title: "Galois’s Last Night"}
+- id: maclane
+  days: ["08-04"]
+  width: 218
+  ko: {day: "8월 4일", title: "손더스 매클레인의 생일"}
+  en: {day: "August 4", title: "Saunders Mac Lane’s Birthday"}
+- id: stokes
+  days: ["08-13"]
+  width: 180
+  ko: {day: "8월 13일", title: "조지 스토크스의 생일"}
+  en: {day: "August 13", title: "George Stokes’s Birthday"}
+- id: riemann
+  days: ["09-17"]
+  width: 163
+  ko: {day: "9월 17일", title: "베른하르트 리만의 생일"}
+  en: {day: "September 17", title: "Bernhard Riemann’s Birthday"}
+- id: quaternion
+  days: ["10-16"]
+  width: 311
+  band: true
+  ko: {day: "10월 16일", title: "사원수의 날"}
+  en: {day: "October 16", title: "Quaternion Day"}
+- id: hausdorff
+  days: ["11-08"]
+  width: 190
+  ko: {day: "11월 8일", title: "펠릭스 하우스도르프의 생일"}
+  en: {day: "November 8", title: "Felix Hausdorff’s Birthday"}
+- id: lie
+  days: ["12-17"]
+  width: 168
+  band: true
+  ko: {day: "12월 17일", title: "소푸스 리의 생일"}
+  en: {day: "December 17", title: "Sophus Lie’s Birthday"}

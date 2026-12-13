@@ -22,7 +22,7 @@ function lang_select() {
         newpathname += "/";
         newpathname += pathname[i];
     }
-    window.location.href = newlang + newpathname;
+    window.location.href = newlang + newpathname + window.location.search;
 }
 
 // Current page language ('ko' default).
@@ -97,7 +97,7 @@ function goLang(target, event) {
     if (pathname[1] === target) return; // already on this language
     var rest = '';
     for (var i = 2; i < pathname.length; i++) { rest += '/' + pathname[i]; }
-    window.location.href = '/' + target + rest;
+    window.location.href = '/' + target + rest + window.location.search;
 }
 
 // ---- Theme accordion labels (localized; selection logic is in Color_scheme.js) ----

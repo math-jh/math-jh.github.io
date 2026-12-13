@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- comment -%}
+  마스트헤드 기념일 로고의 이야기 페이지 (/{ko,en}/days). _data/doodles.yml 의 모든 날이 로고
+  미리보기와 이야기의 짝으로 이어져 있다. ?date= 가 있으면 assets/js/custom/Doodle.js 가
+  <html data-day="<id>"> 를 달아 그날만 보이고, band: true 인 날은 미리보기 대신 큰 그림을 둔다.
+  Doodle.js 는 기념일에 이 페이지를 받아 #doodle-css 와 그날의 .doodle 을 마스트헤드에 끼운다.
+{%- endcomment -%}
+{%- assign lang = page.url | slice: 1, 2 -%}
+<style>
+{% include doodles/common.css %}
+{% include doodles/page.css %}
+{% for d in site.data.doodles -%}
+[data-day="{{ d.id }}"] .day-item.day-item--{{ d.id }}{% unless forloop.last %},{% endunless %}
+{%- endfor %}{display:block}
+</style>
+<template id="doodle-css"><style>
+{% include doodles/common.css %}
+{% include doodles/masthead.css %}
+</style></template>
+
+<div class="days" role="main">
+  <h1 class="days__title">{{ page.title }}</h1>
+  {% for d in site.data.doodles %}
+  {%- assign name = d[lang] -%}
+  <section class="day-item day-item--{{ d.id }}{% if d.band %} day-item--art{% endif %}" data-doodle="{{ d.id }}" data-label="{{ name.day }} {{ name.title }}" data-title="{{ name.title }}">
+    <div class="day-band day-band--logo">
+      <div class="day-band__inner" style="--w:{{ d.width }}">
+        <div class="doodle" aria-hidden="true">{% include doodles/{{ d.id }}.html %}</div>
+      </div>
+    </div>
+    <div class="day-main">
+      {% if d.band %}<div class="day-band day-band--art"><div class="day-band__inner">{% include doodles/{{ d.id }}-band.html %}</div></div>{% endif %}
+      <article class="day">
+        <p class="day__date">{{ name.day }}</p>
+        <h2 class="day__title">{{ name.title }}</h2>
+        <div class="page__content">
+          {%- capture story %}{% include doodles/{{ lang }}/{{ d.id }}.md %}{% endcapture %}
+          {{ story | markdownify }}
+        </div>
+      </article>
+    </div>
+  </section>
+  {% endfor %}
+</div>

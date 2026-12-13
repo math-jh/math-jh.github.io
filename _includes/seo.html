@@ -80,6 +80,8 @@ site.google_noindex_en_posts 가 켜져 있으면 영어 글(posts 컬렉션의 
     {%- assign google_noindex = true -%}
   {%- endif -%}
 {%- endif -%}
+{%- comment -%} front matter 의 noindex: true 는 모든 검색엔진에 색인하지 말라고 알린다. {%- endcomment -%}
+{%- if page.noindex -%}{%- assign emit_hreflang = false -%}{%- endif -%}
 
 {%- assign author = page.author | default: page.authors[0] | default: site.author -%}
 {%- assign author = site.data.authors[author] | default: author -%}
@@ -189,7 +191,9 @@ site.google_noindex_en_posts 가 켜져 있으면 영어 글(posts 컬렉션의 
 {% endif %}
 
 <link rel="canonical" href="{{ canonical_url }}">
-{%- if google_noindex %}
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- elsif google_noindex %}
 <meta name="googlebot" content="noindex">
 {%- endif %}
 
