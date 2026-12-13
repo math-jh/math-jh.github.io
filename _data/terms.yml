@@ -3211,6 +3211,13 @@ C:
   defs:
   - label: '[대수적 구조] §환의 정의'
     url: /ko/math/algebraic_structures/rings
+- id: commutative_semigroup
+  en: commutative semigroup
+  ko: 가환 반군
+  primary: en
+  defs:
+  - label: '[대수적 구조] §Grothendieck 군'
+    url: /ko/math/algebraic_structures/Grothendieck_groups
 - id: commutativity
   en: commutativity
   ko: 교환성
@@ -18766,6 +18773,13 @@ S:
   see:
   - label: Group algebra
     id: group_algebra
+- id: semigroup_homomorphism
+  en: semigroup homomorphism
+  ko: 반군 준동형사상
+  primary: en
+  defs:
+  - label: '[대수적 구조] §Grothendieck 군'
+    url: /ko/math/algebraic_structures/Grothendieck_groups
 - id: semilocal_ring
   en: semilocal ring
   ko: 반국소환
