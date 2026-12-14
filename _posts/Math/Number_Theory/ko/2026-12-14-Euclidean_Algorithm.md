@@ -8,7 +8,7 @@ permalink: /ko/math/number_theory/euclidean_algorithm
 sidebar: 
     nav: "number_theory-ko"
 
-date: 2026-10-14
+date: 2026-12-14
 weight: 1
 
 published: false
@@ -69,25 +69,42 @@ $$a-bk=a+b\lvert a\rvert \geq a+\lvert a\rvert \geq 0$$
 이고, 이로부터 $S$는 공집합이 아닌 것을 안다. 이제 공집합이 아닌 음이 아닌 정수의 집합은 최소원소 $r=a-bq$을 가지며 ([\[집합론\] §서수와 정렬집합, ⁋예시 3](/ko/math/set_theory/ordinals#ex3){: data-lid="w8vti" }) 남는 것은 $r$이 정리의 부등식을 만족하는 것이다. 결론에 반해 $r \geq b$라 가정하면 $r-b=a-b(q+1) \geq 0$이므로 $r-b \in S$인데 $r-b<r$이므로 이는 $r$의 최소성에 모순이다. 따라서 $r\geq b$는 불가능하고, 이로부터 $0\leq r<b$여야 함을 안다. 
 :::
 
-$b$가 음의 정수인 경우에도 $\lvert b\rvert=-b>0$에 [정리 3](#thm3){: data-lid="blz1f" }을 적용하여 $a=(-b)q'+r$을 얻은 뒤 $q=-q'$로 두면, $a=bq+r$과 $0 \leq r<\lvert b\rvert$를 만족하는 정수 $q, r$이 유일하게 존재함을 알 수 있다. 어느 경우든 나머지는 항상 $0$ 이상이므로 음수를 나눌 때 주의가 필요하다. 가령 $-47$을 $8$로 나누면 $-47=8 \cdot (-6)+1$이므로 $q=-6$, $r=1$이고, $-47=8 \cdot (-5)+(-7)$은 $r<0$이므로 나눗셈 정리의 표현이 아니다. 또 $r=0$인 것은 $b \mid a$인 것과 동치이다.
+만일 $b$가 음의 정수라면, 그 절댓값 $\lvert b\rvert=-b>0$에 [정리 3](#thm3){: data-lid="blz1f" }을 적용하여 
+
+$$a=(-b)q'+r,\qquad 0\leq r<b$$
+
+을 얻고, 이 경우 $q=-q'$로 두면 마찬가지로 원하는 조건을 만족하는 정수 $q, r$이 유일하게 존재함을 알 수 있다. 다소 주의할 것은 이 경우에도 나머지는 $0$ 이상으로 고정하였다는 것으로, 예를 들어 $-15$을 $4$로 나누면 $-15=4 \cdot (-4)+1$가 이 정리를 통해 얻는 꼴이며, 이를 $-15=4\cdot (-3)-3$과 같이 쓰는 것은 우리가 원하는 바가 아니다.
 
 ## 최대공약수
+
+이제 우리는 다음을 정의한다.
 
 ::: 정의 4
 둘 다 $0$은 아닌 정수 $a, b$에 대하여, $a$와 $b$의 공약수 중 가장 큰 정수를 *최대공약수<sub>greatest common divisor</sub>*라 하고 $\gcd(a, b)$로 적는다. $\gcd(a, b)=1$일 때 $a, b$는 *서로소*라 한다.
 :::
 
-$1$은 항상 공약수이고, [명제 2](#prop2){: data-lid="fgbuv" }의 (3)에 의하여 공약수는 $\max(\lvert a\rvert, \lvert b\rvert)$를 넘지 못하므로 최대공약수는 잘 정의된다. 정의에서 곧바로 $\gcd(a, b)=\gcd(b, a)=\gcd(\lvert a\rvert, \lvert b\rvert)$이고, $a \neq 0$이면 $\gcd(a, 0)=\lvert a\rvert$이며, $b \mid a$이면 $\gcd(a, b)=\lvert b\rvert$이다. 따라서 이하에서는 필요하면 $a, b$를 양의 정수로 바꾸어 생각한다. $\gcd(12, 18)=6$처럼 작은 수는 약수를 나열하여 구할 수 있지만, 수가 커지면 이는 사실상 소인수분해를 요구하여 현실적이지 않다. 다음 보조정리가 그 대안의 출발점이다.
+둘 다 $0$은 아닌 정수 $a,b$에 대하여 $1$은 항상 이들의 공약수이다. 또, [명제 2](#prop2){: data-lid="fgbuv" }의 (3)에 의하여 공약수는 $\max(\lvert a\rvert, \lvert b\rvert)$를 넘지 못하므로 최대공약수의 개념이 잘 정의된다. 정의에서 등식
+
+$$\gcd(a, b)=\gcd(b, a)=\gcd(\lvert a\rvert, \lvert b\rvert)$$
+
+은 자명하고, 만일 $a \neq 0$이면 $\gcd(a, 0)=\lvert a\rvert$이며, $b \mid a$이면 $\gcd(a, b)=\lvert b\rvert$인 것을 쉽게 확인할 수 있다. 따라서 [정의 4](#def4) 자체는 일반적인 경우로 주어졌지만, 실질적으로는 $a,b$가 모두 양의 정수라 생각해도 큰 문제는 없다. 
+
+최대공약수를 구하는 가장 확실한 방법은 두 정수의 소인수분해를 각각 구하는 것이다. 그러나 일반적으로 아주 큰 정수의 소인수분해는 구하는 것이 힘들기 때문에 이는 현명한 전략이 아니다. ([Wikipedia, Integer factorization](https://en.wikipedia.org/wiki/Integer_factorization#Difficulty_and_complexity)) 그 대신, [정리 3](#thm3)과 다음의 보조정리를 활용하면 소인수분해 없이도 최대공약수를 구할 수 있다. 
 
 ::: 보조정리 5
-정수 $a, b$와 $a=bq+r$인 정수 $q, r$에 대하여 $b \neq 0$이면 $\gcd(a, b)=\gcd(b, r)$이다.
+두 정수 $a, b$와 $a=bq+r$인 정수 $q, r$에 대하여 $b \neq 0$이면 $\gcd(a, b)=\gcd(b, r)$이다.
 :::
-
 ::: 증명
-$a, b$의 공약수 전체의 집합과 $b, r$의 공약수 전체의 집합이 같음을 보이면 충분하다. $d \mid a$, $d \mid b$이면 $r=a \cdot 1+b \cdot (-q)$이므로 [명제 2](#prop2){: data-lid="er4va" }의 (2)에 의하여 $d \mid r$이다. 역으로 $d \mid b$, $d \mid r$이면 $a=b \cdot q+r \cdot 1$이므로 $d \mid a$이다. 두 집합이 같으므로 그 최댓값도 같다. $b \neq 0$이므로 두 쌍 모두 둘 다 $0$인 경우가 아니다.
-:::
+우선 $b\neq 0$이므로 $\gcd(a,b)$와 $\gcd(b,r)$이 모두 잘 정의된다. 이제 주장을 보이기 위해서는 $a, b$의 공약수 전체의 집합과 $b, r$의 공약수 전체의 집합이 같음을 보이면 충분하다. 우선 만일 $d$가 $a$와 $b$를 모두 나눈다면 
 
-여기서 $q$는 나눗셈 정리의 몫일 필요가 없고 임의의 정수여도 된다.
+$$r=a \cdot 1+b \cdot (-q)$$
+
+로 두어 [명제 2](#prop2){: data-lid="er4va" }의 (2)를 적용하면 $d \mid r$이고, 따라서 $d$는 $b$와 $r$의 공약수이기도 하다. 반대로 $d$가 $b$와 $r$을 모두 나눈다면 
+
+$$a=b \cdot q+r \cdot 1$$
+
+에서 $d \mid a$이고, 따라서 $d$는 $a$와 $b$의 공약수이기도 하다. 
+:::
 
 ## 유클리드 호제법
 
