@@ -7944,6 +7944,13 @@ F:
   defs:
   - label: '[미적분학] §미적분의 기본정리'
     url: /ko/math/calculus/fundamental_theorem_of_calculus
+- id: fundamental_theorem_of_galois_theory
+  en: fundamental theorem of Galois theory
+  ko: 갈루아 이론의 기본정리
+  primary: en
+  defs:
+  - label: '[체론] §갈루아 이론의 기본정리'
+    url: /ko/math/field_theory/fundamental_theorem_of_galois_theory
 - id: fundamental_theorem_of_line_integrals
   en: fundamental theorem of line integrals
   ko: 선적분의 기본정리
