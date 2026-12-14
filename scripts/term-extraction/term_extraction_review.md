@@ -5514,3 +5514,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-02 11:15
 
 - _posts/Math/Toric_Geometry/ko/2026-07-01-Atiyah_Bott_Localization.md: 주요 용어 'Gysin morphism' ko 미상 — 보류
+
+## term_extract_worker 2026-12-14 11:15
+
+- _posts/Math/Homological_Algebra/ko/2026-04-08-Spectral_Sequences.md: 주요 용어 'first quadrant spectral sequence' ko 미상 — 보류
