@@ -7,8 +7,8 @@
     "thumbnails": "node scripts/generate-thumbnails.js"
   },
   "devDependencies": {
-    "canvas": "^3.2.3",
-    "js-yaml": "^5.5.0",
+    "canvas": "^3.2.5",
+    "js-yaml": "^5.6.0",
     "pagefind": "^1.6.0"
   }
 }
