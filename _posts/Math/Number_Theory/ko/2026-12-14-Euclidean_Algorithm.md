@@ -87,9 +87,9 @@ $$a=(-b)q'+r,\qquad 0\leq r<b$$
 
 $$\gcd(a, b)=\gcd(b, a)=\gcd(\lvert a\rvert, \lvert b\rvert)$$
 
-은 자명하고, 만일 $a \neq 0$이면 $\gcd(a, 0)=\lvert a\rvert$이며, $b \mid a$이면 $\gcd(a, b)=\lvert b\rvert$인 것을 쉽게 확인할 수 있다. 따라서 [정의 4](#def4) 자체는 일반적인 경우로 주어졌지만, 실질적으로는 $a,b$가 모두 양의 정수라 생각해도 큰 문제는 없다. 
+은 자명하고, 만일 $a \neq 0$이면 $\gcd(a, 0)=\lvert a\rvert$이며, $b \mid a$이면 $\gcd(a, b)=\lvert b\rvert$인 것을 쉽게 확인할 수 있다. 따라서 [정의 4](#def4){: data-lid="d36br" } 자체는 일반적인 경우로 주어졌지만, 실질적으로는 $a,b$가 모두 양의 정수라 생각해도 큰 문제는 없다. 
 
-최대공약수를 구하는 가장 확실한 방법은 두 정수의 소인수분해를 각각 구하는 것이다. 그러나 일반적으로 아주 큰 정수의 소인수분해는 구하는 것이 힘들기 때문에 이는 현명한 전략이 아니다. ([Wikipedia, Integer factorization](https://en.wikipedia.org/wiki/Integer_factorization#Difficulty_and_complexity)) 그 대신, [정리 3](#thm3)과 다음의 보조정리를 활용하면 소인수분해 없이도 최대공약수를 구할 수 있다. 
+최대공약수를 구하는 가장 확실한 방법은 두 정수의 소인수분해를 각각 구하는 것이다. 그러나 일반적으로 아주 큰 정수의 소인수분해는 구하는 것이 힘들기 때문에 이는 현명한 전략이 아니다. ([Wikipedia, Integer factorization](https://en.wikipedia.org/wiki/Integer_factorization#Difficulty_and_complexity)) 그 대신, [정리 3](#thm3){: data-lid="mrmb9" }과 다음의 보조정리를 활용하면 소인수분해 없이도 최대공약수를 구할 수 있다. 
 
 ::: 보조정리 5
 두 정수 $a, b$와 $a=bq+r$인 정수 $q, r$에 대하여 $b \neq 0$이면 $\gcd(a, b)=\gcd(b, r)$이다.
