@@ -10850,6 +10850,13 @@ I:
   see:
   - label: Reduced
     id: reduced
+- id: irreducible_character
+  en: irreducible character
+  ko: 기약지표
+  primary: en
+  defs:
+  - label: '[표현론] §표현의 지표'
+    url: /ko/math/representation_theory/character_theory
 - id: irreducible_component
   en: irreducible component
   ko: 기약성분
