@@ -7958,6 +7958,13 @@ F:
   defs:
   - label: '[미적분학] §미적분의 기본정리'
     url: /ko/math/calculus/fundamental_theorem_of_calculus
+- id: fundamental_theorem_of_covering_spaces
+  en: fundamental theorem of covering spaces
+  ko: 피복공간의 기본정리
+  primary: en
+  defs:
+  - label: '[대수적 위상수학] §피복공간'
+    url: /ko/math/algebraic_topology/covering_spaces
 - id: fundamental_theorem_of_galois_theory
   en: fundamental theorem of Galois theory
   ko: 갈루아 이론의 기본정리
