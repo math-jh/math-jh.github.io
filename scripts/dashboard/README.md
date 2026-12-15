@@ -107,15 +107,15 @@ Cmd·Ctrl·Shift·Alt·가운데 클릭은 브라우저에 맡겨 새 탭으로 
 - **양쪽 다 판본을 고른다.** 스냅샷은 `snapshot.py <ref>` 로 미리 구워 둔 HTML(~95MB·100초,
   sha 로 캐시)이고, `워킹트리`를 고르면 라이브 dev 서버(4001) 응답을 그대로 쓴다(빌드 불필요):
 
-      python3 scripts/dashboard/snapshot.py 4a061156^     # 2026-08 전수 감사 직전
-      python3 scripts/dashboard/snapshot.py 2f3143a7      # 감사 반영 완료 시점
+      python3 scripts/dashboard/snapshot.py b5854713^     # 2026-08 전수 감사 직전
+      python3 scripts/dashboard/snapshot.py 1a8bca5e      # 감사 반영 완료 시점
       python3 scripts/dashboard/snapshot.py --list
 
   **고른 짝은 파이에 남는다** (`~/.local/state/blog_dashboard_compare.json`). 대량 sweep 을
   검토할 때는 같은 두 판본을 며칠씩 오가므로 새로고침마다 기본값으로 돌아가면 성가시다.
   우선순위는 **주소 해시 > 지난번에 고른 것 > 기본값**이고, 기본값은 **가장 오래된 스냅샷 ↔
   가장 최근 스냅샷**이다(하나뿐이면 ↔ 워킹트리). 감사 선택도 같이 기억한다.
-  (감사 전용판 `/dash/audit-2026-08.html` 은 `10a818f3 ↔ 워킹트리` 로 고정이라 이 저장을
+  (감사 전용판 `/dash/audit-2026-08.html` 은 `92c4ec13 ↔ 워킹트리` 로 고정이라 이 저장을
   쓰지 않는다.)
   구간 전체를 훑는 검토에서 워킹트리를 오른쪽에 두면 크론(번역·용어 추출·terms-lint)이
   30 분마다 커밋해 검토 중에 대상이 움직이고, 그 편집이 감사 변경과 섞여 보인다.
@@ -235,7 +235,7 @@ Cmd·Ctrl·Shift·Alt·가운데 클릭은 브라우저에 맡겨 새 탭으로 
   한다 (안 그러면 낱말 사이가 1em 씩 벌어진다).
 - **pane 마다 id 에 접두사(`L-`/`R-`)를 붙인다.** 도식 svg 는 `<defs>` 글리프를 `<use href="#…">`
   로 참조하는데, 한 문서에 두 판본이 있으면 **처음 만난 id** 로 해석돼 오른쪽 도식이 왼쪽
-  글리프로 그려진다 — 에러 없이 틀린 그림이 나온다 (같은 계열: `367af0e5` xref 미리보기).
+  글리프로 그려진다 — 에러 없이 틀린 그림이 나온다 (같은 계열: `77ff52ae` xref 미리보기).
 - 블록에 `<div>` 를 덧씌우지 않고 **자기 여는 태그에 속성을 얹는다**. 본문 CSS 가 `.page__content`
   의 자식 구조를 보므로 감싸면 조판이 미묘하게 달라져 diff 아닌 것이 diff 로 보인다.
 - 증명은 `<details>` 라 기본이 접힘이다. pane 에서는 강제로 펴야 접힌 안쪽 변경이 안 샌다.

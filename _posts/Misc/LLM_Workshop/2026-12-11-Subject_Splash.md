@@ -19,7 +19,7 @@ group: theme
 
 ---
 
-관련 파일: [`_plugins/subject_splash.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/subject_splash.rb), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [`_includes/page__hero.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/page__hero.html), [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [850c32d2](https://github.com/math-jh/math-jh.github.io/commit/850c32d26), [b5387a70](https://github.com/math-jh/math-jh.github.io/commit/b5387a70c)
+관련 파일: [`_plugins/subject_splash.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/subject_splash.rb), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [`_includes/page__hero.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/page__hero.html), [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [c2f0be25](https://github.com/math-jh/math-jh.github.io/commit/c2f0be258), [ccfc7733](https://github.com/math-jh/math-jh.github.io/commit/ccfc77337)
 {: .notice--info}
 
 과목홈 위쪽 배너에는 과목 색의 그라데이션만 깔려 있었다. 그 전에는 글마다 배경 그림을 두었는데, 손으로 관리하기 어려워 색으로 통일한 것이었다. 다른 세션의 Claude가 올린 PR #57은 손으로 고를 것 없이 그 과목 글이 이미 쓰는 도식으로 배경을 만들자는 것이었고, 내 몫은 그것을 검토해 반영하는 일이었다. 반영된 뒤의 위상수학 과목홈에는 제목 오른쪽에 그 과목 글의 도식이 옅게 깔린다.

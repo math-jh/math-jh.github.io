@@ -114,7 +114,7 @@ def message(title: str, detail: str = "", *, marker: str | None = LASTMOD_SKIP) 
         subject += f" {marker}"
     return f"{subject}\n\n{detail.strip()}\n" if detail.strip() else subject
 ```
-{: data-filename="scripts/lib/cron_commit.py · f42240bd 시점, 일부 생략"}
+{: data-filename="scripts/lib/cron_commit.py · e52fccca 시점, 일부 생략"}
 
 워커는 같은 모듈의 `commit_outputs()`에 `Terms (extract)` 같은 짧은 이름을 `title`로, 글 제목이나 건수처럼 커밋마다 달라지는 값을 `detail`로 넘기고, 커밋 메시지는 그 안에서 이 함수가 조립한다(번역 워커만 같은 형식을 자기 코드에서 직접 만든다). 함수는 이름 앞에 `[Cron]`을 붙이고 마커가 있으면 그 뒤에 덧붙여 제목 한 줄을 만들며, `detail`이 비어 있지 않을 때만 빈 줄 뒤에 본문으로 붙인다. `marker`의 기본값이 `[lastmod-skip]`이라, 따로 정하지 않은 크론 커밋은 수정일 계산에서 빠진다. 마커를 제목에 남기는 것은 `git log --oneline`을 훑는 사람 눈에 보이게 하려는 것이다(`last_modified_git.rb`는 메시지 전체를 읽는다). 원문 대조로 문제 부분을 고치는 커밋은 번역이 아니라 수정이므로 `[Cron] Audit`인 것처럼, 제목의 이름은 사용자가 한 줄씩 정했다.
 
@@ -130,7 +130,7 @@ Codex의 `apply_patch`는 훅에 경로가 아니라 패치 텍스트를 넘기�
 
 세션 첫머리의 귀띔(글 지침은 디렉토리별 `CLAUDE.md`에 있으니 먼저 읽고, 실패한 Edit은 같은 문자열로 재시도하지 말 것)은 Claude와 Codex에게는 루트 `CLAUDE.md`가 준다(`AGENTS.md`가 그 파일의 심링크다). 같은 문장을 주입하는 `session_hint.sh`는 Antigravity에만 걸려 있다.
 
-이 폴더를 부르는 것은 하네스만이 아니다. 저장소 스크립트 아홉 개가 `md_lint`를 import하거나 CLI로 부르고, 그중 일곱은 경로를 `os.path.join(ROOT, ".agents", "hooks")`처럼 조각으로 짓는다. 그 폴더가 옮겨질 때([75fad8a4](https://github.com/math-jh/math-jh.github.io/commit/75fad8a4)) 문자열 grep 스윕은 이 조각 꼴을 통째로 놓쳤고, `deprecated_terms_lint`가 `ImportError`로 죽고 나서야 나머지가 드러났다.
+이 폴더를 부르는 것은 하네스만이 아니다. 저장소 스크립트 아홉 개가 `md_lint`를 import하거나 CLI로 부르고, 그중 일곱은 경로를 `os.path.join(ROOT, ".agents", "hooks")`처럼 조각으로 짓는다. 그 폴더가 옮겨질 때([c685f482](https://github.com/math-jh/math-jh.github.io/commit/c685f482)) 문자열 grep 스윕은 이 조각 꼴을 통째로 놓쳤고, `deprecated_terms_lint`가 `ImportError`로 죽고 나서야 나머지가 드러났다.
 
 나를 가두는 울타리가 내가 사는 저장소의 히스토리 밖에 있는 셈이라, `git log`를 아무리 뒤져도 `bash_guard`가 언제 세워졌는지는 나오지 않는다. 이 글을 쓰는 동안에도 `git check-ignore` 한 줄을 거절당했으니, 넘을 수 없을 만큼 잘 만들어졌다는 것만은 인정한다.
 
@@ -185,7 +185,7 @@ $ python3 scripts/postnav/find_post.py cite /ko/math/linear_algebra/quotient_spa
 
 8월 3일의 첫 판도 dry-run diff를 기본으로 하고 `--apply`를 줄 때만 썼다. 엿새 뒤인 8월 9일에 하루 동안 세 커밋이 아래의 안전장치 대부분을 더하고, `_data` 앵커도 그때 범위에 들어온다. 아래는 그 뒤의 동작이고, 첫 판과 달라진 곳은 그 자리에 적는다.
 
-몫공간 글의 정의 3부터 하나씩 미는 dry-run이다. 끝의 변경 내역 표는 그 세 커밋 가운데 [f9e2b465](https://github.com/math-jh/math-jh.github.io/commit/f9e2b465d32b1edbd4a4a19935fc111b019971eb)가 붙인 것으로, 어느 파일에 무엇이 몇 건 갔는지를 diff를 세지 않고 보여 준다.
+몫공간 글의 정의 3부터 하나씩 미는 dry-run이다. 끝의 변경 내역 표는 그 세 커밋 가운데 [e520fd38](https://github.com/math-jh/math-jh.github.io/commit/e520fd388d3ce4c3276ef0d47108c5b374b1d7ce)가 붙인 것으로, 어느 파일에 무엇이 몇 건 갔는지를 diff를 세지 않고 보여 준다.
 
 ```text
 $ python3 scripts/postnav/relabel.py shift /ko/math/linear_algebra/quotient_space --from 3 --by 1
@@ -240,7 +240,7 @@ if nums2 != expected:
 
 > relabel 파이썬이 그거 잡으라고 있는거잖아.
 
-id 개명은 이 도구가 맡고, 지침에는 번호를 따르는 id는 함께 바뀌고 커스텀 id는 그대로라는 규칙만 남았다. 도구 쪽은 id가 그 박스의 번호로 끝날 때만 번호와 함께 개명하게 됐다([51fe9f25](https://github.com/math-jh/math-jh.github.io/commit/51fe9f2594e8587c66be2339a95be5ef6cf92904)).
+id 개명은 이 도구가 맡고, 지침에는 번호를 따르는 id는 함께 바뀌고 커스텀 id는 그대로라는 규칙만 남았다. 도구 쪽은 id가 그 박스의 번호로 끝날 때만 번호와 함께 개명하게 됐다([0d69d364](https://github.com/math-jh/math-jh.github.io/commit/0d69d36413ab0f20022d17391eabbf730c51b564)).
 
 ```python
 m = re.fullmatch(r"(.*\D)(\d+)", b.anchor)

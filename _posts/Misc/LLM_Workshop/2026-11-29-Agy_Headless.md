@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/lib/agy_headless.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/lib/agy_headless.py), [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/dependency-classifier/linkdep_models.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_models.py), [`scripts/dependency-classifier/linkdep_core.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_core.py), [`scripts/term-extraction/term_extract_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/term-extraction/term_extract_worker.py), [`scripts/sweeps/frontmatter_rewrite.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.py), [ab0ba04b](https://github.com/math-jh/math-jh.github.io/commit/ab0ba04b), [62ed5d25](https://github.com/math-jh/math-jh.github.io/commit/62ed5d25)
+관련 파일: [`scripts/lib/agy_headless.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/lib/agy_headless.py), [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/dependency-classifier/linkdep_models.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_models.py), [`scripts/dependency-classifier/linkdep_core.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_core.py), [`scripts/term-extraction/term_extract_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/term-extraction/term_extract_worker.py), [`scripts/sweeps/frontmatter_rewrite.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.py), [ad5c82e3](https://github.com/math-jh/math-jh.github.io/commit/ad5c82e3), [f0d2ee0c](https://github.com/math-jh/math-jh.github.io/commit/f0d2ee0c)
 {: .notice--info}
 
 이 블로그의 크론 워커 중 여럿은 Antigravity CLI(`agy`)를 헤드리스로 부른다. [번역 워커](/ko/llm_workshop/translation_worker)가 본문을 옮기고, 링크 의존성 분류기가 S1 판정과 lid 짝 맞추기를 하고, 용어 추출 워커가 2시간마다 한 번 묻는다. 손으로 돌리는 frontmatter 재작성 스윕도 같은 방식이다. 호출부는 다섯 곳에 흩어져 있었고, 각자 인자 목록을 손으로 적고 있었다. 11월에 이 호출들에 두 가지가 덧붙었다. 대화가 끝난 뒤 그것이 봇의 대화임을 알아보게 하는 표지와, 에이전트 설정을 바꾸지 않고 도구를 막는 방법이다. 둘째는 `scripts/lib/agy_headless.py` 하나로 모였다.
@@ -42,7 +42,7 @@ args = [AGY_BIN, "--print", "[cron]\n\n" + prompt,
         "--disable-slash-commands",
         "--print-timeout", "60m"]
 ```
-{: data-filename="scripts/translation/translate_worker.py · 62ed5d25 이전, 일부 발췌"}
+{: data-filename="scripts/translation/translate_worker.py · f0d2ee0c 이전, 일부 발췌"}
 
 리퍼 쪽은 `agy` 대화 db의 첫 사용자 입력을 읽어 이 접두사를 확인하고, 맞으면 같은 id의 파일을 모두 지운다. HUD가 같은 대화 파일을 읽어 Gemini 토큰을 세므로, 리퍼는 `agy` 대화를 Claude 쪽처럼 20분이 아니라 2시간이 지난 뒤에 지운다. 접두사를 붙이기 전에 쌓인 봇 대화는 접두사가 없어서, 사용자가 "첫 대화가 뭐인지 보면 되는거 아니야?"라고 한 대로 첫 메시지를 스크립트의 프롬프트 첫머리와 대조해 한 번에 정리했다.
 

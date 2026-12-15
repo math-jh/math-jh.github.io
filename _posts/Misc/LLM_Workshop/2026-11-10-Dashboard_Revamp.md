@@ -19,7 +19,7 @@ group: admin
 
 ---
 
-관련 파일: [`scripts/dashboard/shadow.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow.js), [`scripts/dashboard/shadow_api.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow_api.py), [`scripts/dashboard/app.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/app.js), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [`scripts/dependency-classifier/shadow_book.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/shadow_book.py), [58d4e7ab](https://github.com/math-jh/math-jh.github.io/commit/58d4e7ab)
+관련 파일: [`scripts/dashboard/shadow.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow.js), [`scripts/dashboard/shadow_api.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow_api.py), [`scripts/dashboard/app.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/app.js), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [`scripts/dependency-classifier/shadow_book.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/shadow_book.py), [f8ec8c53](https://github.com/math-jh/math-jh.github.io/commit/f8ec8c53)
 {: .notice--info}
 
 사용자는 [링크 재판정](/ko/llm_workshop/shadow_rejudging)의 판정 대기 목록을 대시보드에서 위에서부터 하나씩 넘기고 있었다. 500건이 넘는 목록을 넘기다 보니 화면이 느리고 번잡하다는 데서 일이 시작됐고, 판정 화면을 고친 뒤 사용자는 다른 페이지도 같은 눈으로 다시 보자고 했다. 사용자의 지적을 묶으면 원칙은 둘이었다. 미리보기로 볼 수 있는 것을 글자로 한 번 더 싣지 않고, 고르는 데 쓰지 않는 정보는 화면에서 뺀다.
@@ -142,7 +142,7 @@ return {**out, "consolidated": done, "consolidation_failed": failed}
 
 ## 섹션 경로와 pushState 라우팅
 
-7월에 만든 대시보드는 hash 라우팅이었다. `/dash/#audit`처럼 프래그먼트만 바뀌고 서버는 늘 같은 `index.html`을 줬다. 판정 화면을 고친 커밋(58d4e7ab)에서 이것이 섹션마다 실제 경로를 두는 방식으로 바뀌었다. `/dash/audit`, `/dash/translation` 같은 주소마다 서버가 `index.html`을 주고, app.js가 `location.pathname`을 읽어 그린다.
+7월에 만든 대시보드는 hash 라우팅이었다. `/dash/#audit`처럼 프래그먼트만 바뀌고 서버는 늘 같은 `index.html`을 줬다. 판정 화면을 고친 커밋(f8ec8c53)에서 이것이 섹션마다 실제 경로를 두는 방식으로 바뀌었다. `/dash/audit`, `/dash/translation` 같은 주소마다 서버가 `index.html`을 주고, app.js가 `location.pathname`을 읽어 그린다.
 
 ```js
 document.addEventListener('click', function (e) {

@@ -4,7 +4,7 @@
 왜 드라이버가 커밋하나:
   글을 워킹트리에 남겨 두면 autopush 가 가져가는데, autopush 의 분류는 경로만
   본다 — `_posts/Misc/LLM_Workshop/` 아래면 사용자가 손으로 고친 글도 Marvin
-  이름으로 커밋됐다 (5ffc5cbe: 기존 글 +1/-3 이 Marvin author 로 남았다).
+  이름으로 커밋됐다 (442dfc3d: 기존 글 +1/-3 이 Marvin author 로 남았다).
   봇이 자기 산출물만 자기 이름으로 커밋해 두면 그 오귀속이 사라지고, autopush
   쪽 워크숍 버킷은 사용자 변경만 담는 폴백이 된다.
 

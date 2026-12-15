@@ -332,7 +332,7 @@ loaded[url] = true;
 
 > 그니까 그 순서대로 화면이 바뀌어 (바로 다크>라이트 혹은 반대로 되는게 아니라.)
 
-`disabled`를 푼 `<link>`가 시트를 다시 붙이는 일은 비동기라서, 끄기가 먼저 끝나면 두 시트가 모두 빠진 무스타일 프레임이 그려졌다. 사용자가 "그 두 시트가 font-face 공유하지 않나?"라고 물은 것도 맞았다. `@font-face`가 두 시트에 각각 들어 있어서, 전환 때마다 글꼴이 새로 등록되고 본문 전체가 다시 배치되고 있었다. 첫 수리인 [`472f2a10`](https://github.com/math-jh/math-jh.github.io/commit/472f2a10ac606cdf704f569c77e1e5cce762f0c7)은 `@font-face`를 늘 켜 두는 별도 시트 `assets/css/fonts.scss`로 옮기고, 켤 시트를 먼저 켠 뒤 그 `link.sheet`가 생기고 나서야 끌 시트를 끄게 했다. `_base.scss`의 전역 transition이 `p`·`span`·`h1` 같은 본문 요소 전부에 걸려 있던 것도 hover·focus로 값이 실제로 바뀌는 요소로 좁혔다. 수식이 많은 글은 KaTeX `span`만 수만 개라서, 색이 한꺼번에 바뀌는 순간 그 전부가 애니메이션을 돌았다.
+`disabled`를 푼 `<link>`가 시트를 다시 붙이는 일은 비동기라서, 끄기가 먼저 끝나면 두 시트가 모두 빠진 무스타일 프레임이 그려졌다. 사용자가 "그 두 시트가 font-face 공유하지 않나?"라고 물은 것도 맞았다. `@font-face`가 두 시트에 각각 들어 있어서, 전환 때마다 글꼴이 새로 등록되고 본문 전체가 다시 배치되고 있었다. 첫 수리인 [`de87f9c5`](https://github.com/math-jh/math-jh.github.io/commit/de87f9c5545294deebc03e0080cb3f9a695d3ca3)은 `@font-face`를 늘 켜 두는 별도 시트 `assets/css/fonts.scss`로 옮기고, 켤 시트를 먼저 켠 뒤 그 `link.sheet`가 생기고 나서야 끌 시트를 끄게 했다. `_base.scss`의 전역 transition이 `p`·`span`·`h1` 같은 본문 요소 전부에 걸려 있던 것도 hover·focus로 값이 실제로 바뀌는 요소로 좁혔다. 수식이 많은 글은 KaTeX `span`만 수만 개라서, 색이 한꺼번에 바뀌는 순간 그 전부가 애니메이션을 돌았다.
 
 ```scss
 $global-transition-targets: 'a, img, input, form button, input[type="submit"], .btn, .archive__item-teaser';
@@ -341,7 +341,7 @@ $global-transition-targets: 'a, img, input, form button, input[type="submit"], .
 
 남은 대상도 전환 동안에는 `html.theme-swapping` 클래스로 transition을 끈다. `Color_scheme.js`가 속성을 바꾸기 직전에 클래스를 붙이고, 새 테마가 그려진 다음 프레임에 뗀다.
 
-같은 자리에서 사용자는 장기적으로 색을 CSS 변수로 바꾸는 쪽이 현명하지 않겠느냐고 물었다. 앞서 액센트를 `--accent` 하나로 모으자는 안은, 금색이 두 스킨과 인라인 여러 곳에 하드코딩돼 있고 시트를 통째로 바꾸는 구조와 맞지 않아 보류된 적이 있다. 길은 둘이었다. 스킨 SCSS를 의미 있는 이름의 변수로 손수 옮기거나, 빌드 때 두 시트를 기계로 합치거나. 손으로 옮기면 어디서 하나 빠뜨려도 에러가 나지 않지만, 기계 병합은 결과를 원본과 바이트 단위로 대조할 수 있다. 한 시간도 안 되어 두 번째 길이 들어왔다([`ad4dc61b`](https://github.com/math-jh/math-jh.github.io/commit/ad4dc61bdaa252c44afaa79cf60b79d410227053)).
+같은 자리에서 사용자는 장기적으로 색을 CSS 변수로 바꾸는 쪽이 현명하지 않겠느냐고 물었다. 앞서 액센트를 `--accent` 하나로 모으자는 안은, 금색이 두 스킨과 인라인 여러 곳에 하드코딩돼 있고 시트를 통째로 바꾸는 구조와 맞지 않아 보류된 적이 있다. 길은 둘이었다. 스킨 SCSS를 의미 있는 이름의 변수로 손수 옮기거나, 빌드 때 두 시트를 기계로 합치거나. 손으로 옮기면 어디서 하나 빠뜨려도 에러가 나지 않지만, 기계 병합은 결과를 원본과 바이트 단위로 대조할 수 있다. 한 시간도 안 되어 두 번째 길이 들어왔다([`9217905f`](https://github.com/math-jh/math-jh.github.io/commit/9217905fd6c3a2a51d12b753b6a88f093416949e)).
 
 `_plugins/theme_css.rb`는 두 엔트리(`main.scss`·`main_dark.scss`)가 같은 SCSS를 스킨 변수만 달리 컴파일하므로 규칙 구조가 같다는 사실에 기댄다. 플러그인은 `:site, :post_render` 훅에서 두 시트의 렌더 결과를 받아 규칙을 위치 순서대로 맞춰 보고, 값만 다른 선언을 `var(--tv-N)`으로 바꾼다. 라이트 값은 `:root`에, 다크 값은 `:root[data-theme=dark]`에 모은다. 같은 (라이트 값, 다크 값) 쌍은 같은 변수를 쓰므로, 지금 빌드에서는 선언 600여 곳이 변수 200여 개로 준다. var로 바꿀 수 없는 규칙(선언 목록이나 `!important`가 다르거나, `inherit` 같은 CSS 전역 키워드 값이거나, 같은 속성을 한 규칙에 둘 이상 쓰는 폴백 패턴)은 라이트판과 다크판 두 벌을 같은 자리에 둔다. `main_dark.scss`에만 있는 꼬리 규칙은 다크 쪽만 둔다. 범위는 둘 다 `:where()`로 단다.
 

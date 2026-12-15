@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`assets/js/_main.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/_main.js), [`_sass/minimal-mistakes/_navigation.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_navigation.scss), [커밋 432aa9a5](https://github.com/math-jh/math-jh.github.io/commit/432aa9a5), [커밋 b7fb2984](https://github.com/math-jh/math-jh.github.io/commit/b7fb2984), [커밋 725bc413](https://github.com/math-jh/math-jh.github.io/commit/725bc413)
+관련 파일: [`assets/js/_main.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/_main.js), [`_sass/minimal-mistakes/_navigation.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_navigation.scss), [커밋 ae826eab](https://github.com/math-jh/math-jh.github.io/commit/ae826eab), [커밋 0203fedc](https://github.com/math-jh/math-jh.github.io/commit/0203fedc), [커밋 2375059f](https://github.com/math-jh/math-jh.github.io/commit/2375059f)
 {: .notice--info}
 
 ## 기존 목차와 현재 절 강조

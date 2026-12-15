@@ -125,7 +125,7 @@ group: features
 
 최근 글·댓글을 왼쪽으로 옮긴 뒤에도 오른쪽에는 옛 높이 제한이 남았다. 사이드바는 화면 높이만 한 flex 칼럼이고, 목차는 그 안의 33vh를 차지했다. 목차가 길어지면 페이지 스크롤과 별도로 그 작은 영역 안에서도 스크롤해야 했다.
 
-9월 2일 커밋 [b7fb2984](https://github.com/math-jh/math-jh.github.io/commit/b7fb29845aa07671398d58d6a9615a7570e215d6)는 목차가 내용만큼 자라도록 이 제한을 없앴다. `_layouts/single.html`에서는 목차를 본문 앞의 형제 요소인 `.sidebar__right-slot` 안으로 옮겼다. 이 슬롯은 글 전체 높이를 확보하고, 그 안의 실제 목차가 스크롤을 따라 움직인다.
+9월 2일 커밋 [0203fedc](https://github.com/math-jh/math-jh.github.io/commit/0203fedc340455c70626341085cbec3d62e9bc71)는 목차가 내용만큼 자라도록 이 제한을 없앴다. `_layouts/single.html`에서는 목차를 본문 앞의 형제 요소인 `.sidebar__right-slot` 안으로 옮겼다. 이 슬롯은 글 전체 높이를 확보하고, 그 안의 실제 목차가 스크롤을 따라 움직인다.
 
 ```scss
 @media (min-width: 1024px) {
@@ -190,7 +190,7 @@ group: features
 
 따라서 일반 카테고리에서는 새 글의 frontmatter만 갖추면 사이드바에도 정해진 순서로 나타난다.
 
-LLM Workshop처럼 글이 쉰 편을 넘으면 `weight` 한 줄로는 목록이 너무 길다. 11월 12일에 사용자는 글을 소 카테고리로 묶는 `group` 필드를 더했다([929db548](https://github.com/math-jh/math-jh.github.io/commit/929db548221c88f0a05f0a1fc7c4d6ab41dee6a1)). 글 frontmatter에 `group: theme`처럼 key를 적고, 카테고리별 묶음의 순서와 표시명은 `_data/post_groups.yml`이 갖는다. 이 파일에 카테고리가 없으면 위의 단일 `weight` 목록 그대로이고, 있으면 `nav_list`가 묶음 소제목을 달아 나눈다.
+LLM Workshop처럼 글이 쉰 편을 넘으면 `weight` 한 줄로는 목록이 너무 길다. 11월 12일에 사용자는 글을 소 카테고리로 묶는 `group` 필드를 더했다([199a23e3](https://github.com/math-jh/math-jh.github.io/commit/199a23e36537f362fa1a00d744baad7fd2cbf469)). 글 frontmatter에 `group: theme`처럼 key를 적고, 카테고리별 묶음의 순서와 표시명은 `_data/post_groups.yml`이 갖는다. 이 파일에 카테고리가 없으면 위의 단일 `weight` 목록 그대로이고, 있으면 `nav_list`가 묶음 소제목을 달아 나눈다.
 
 {% raw %}
 ```liquid

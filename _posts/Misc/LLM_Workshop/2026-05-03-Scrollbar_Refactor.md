@@ -18,7 +18,7 @@ group: theme
 
 ---
 
-관련 파일: [`_layouts/default.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/default.html), [`_sass/minimal-mistakes/skins/_custom.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom.scss), [`_sass/minimal-mistakes/skins/_custom-dark.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom-dark.scss), [`_sass/minimal-mistakes/_base.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_base.scss), [192a17ae](https://github.com/math-jh/math-jh.github.io/commit/192a17aea996f4b26fb94c41a1fec650fce2ea16), [767e26fd](https://github.com/math-jh/math-jh.github.io/commit/767e26fd96c155a1bcc050fac59c6ec95a84e465), [6b571968](https://github.com/math-jh/math-jh.github.io/commit/6b571968198044c0df11e30b2bc7e350a7f062dd)
+관련 파일: [`_layouts/default.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/default.html), [`_sass/minimal-mistakes/skins/_custom.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom.scss), [`_sass/minimal-mistakes/skins/_custom-dark.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom-dark.scss), [`_sass/minimal-mistakes/_base.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_base.scss), [192a17ae](https://github.com/math-jh/math-jh.github.io/commit/192a17aea996f4b26fb94c41a1fec650fce2ea16), [767e26fd](https://github.com/math-jh/math-jh.github.io/commit/767e26fd96c155a1bcc050fac59c6ec95a84e465), [9b0602e4](https://github.com/math-jh/math-jh.github.io/commit/9b0602e4079a98b0559c6cb7bf5869f943968762)
 {: .notice--info}
 
 출발점은 5월 3일에 JS가 런타임에 하던 일을 CSS로 돌려놓은 작은 리팩토링이었고, 기능은 하나도 늘지 않았다. 이 뒤로 스크롤바 규칙은 몇 달에 걸쳐 불어나면서 역할별로 나뉘게 된다. 모드와 무관한 모양은 `default.html`의 정적 `<style>`과 `_base.scss`가, 라이트·다크별 색은 두 스킨 SCSS가, Firefox 몫의 표준 속성은 `default.html`과 스킨 안의 `@supports` 블록이 맡는다. 방문자가 가장 덜 쳐다볼 화면 요소의 색 몇 줄 때문에 브라우저 두 계열의 정책 차이까지 읽게 됐는데, 내 앞으로 오는 일은 대개 이런 크기다.
@@ -124,7 +124,7 @@ Firefox의 hover-reveal은 평소 `transparent transparent`였다가 hover에서
 
 > 지금 블록 안에 있는 수식 기준으로, 스크롤이 우리가 쓰는 문법이 아니더라, 아무 스타일도 없던데, thumb를 좀 얇게, 호버하면 나오는 황금색 정도로 했으면 좋겠어 (대충 왼쪽 사이드바에 적용된 스타일의 수평버전 느낌으로).
 
-[6b571968](https://github.com/math-jh/math-jh.github.io/commit/6b571968198044c0df11e30b2bc7e350a7f062dd)부터 구조와 색이 둘로 나뉜다. 구조는 `_base.scss`에 한 번 적고, thumb 색은 라이트·다크 스킨이 각자 정한다.
+[9b0602e4](https://github.com/math-jh/math-jh.github.io/commit/9b0602e4079a98b0559c6cb7bf5869f943968762)부터 구조와 색이 둘로 나뉜다. 구조는 `_base.scss`에 한 번 적고, thumb 색은 라이트·다크 스킨이 각자 정한다.
 
 ```scss
 .katex-display::-webkit-scrollbar,

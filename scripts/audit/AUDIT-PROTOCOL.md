@@ -51,7 +51,7 @@ notes/audit-2026-11/audit.scheme_theory.json
   "schema": "blog-audit/1",
   "slug": "2026-11",
   "title": "가환대수 카테고리 감사",
-  "base_ref": "10a818f378bd8c884cf34d40b489f78217c4f867",  // 감사 대상 판본 (수정 전)
+  "base_ref": "92c4ec13876bd33378feb6cb60cb9259916f83c2",  // 감사 대상 판본 (수정 전)
   "generated_at": "2026-11-03T14:00:00+09:00",
   "posts": [
     {

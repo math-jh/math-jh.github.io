@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/dependency-classifier/shadow_digest.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/shadow_digest.py), [`scripts/dashboard/shadow_api.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow_api.py), [`scripts/dashboard/shadow.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow.js), [`test_shadow.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/test_shadow.py), [커밋 35c8042b](https://github.com/math-jh/math-jh.github.io/commit/35c8042b)
+관련 파일: [`scripts/dependency-classifier/shadow_digest.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/shadow_digest.py), [`scripts/dashboard/shadow_api.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow_api.py), [`scripts/dashboard/shadow.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/shadow.js), [`test_shadow.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/test_shadow.py), [커밋 87598c44](https://github.com/math-jh/math-jh.github.io/commit/87598c44)
 {: .notice--info}
 
 판례 초안을 승인했더니 대시보드에 정리안 적용 실패가 세 줄 올라왔다. 사용자는 에러 문구를 그대로 붙여 확인을 요청했다.
@@ -41,7 +41,7 @@ for c in sorted(props, key=lambda c: c.get("kind") != "promote"):
     except (ValueError, RuntimeError, KeyError) as e:
         failed.append({"kind": c.get("kind"), "ids": c.get("ids"), "error": str(e)})
 ```
-{: data-filename="scripts/dashboard/shadow_api.py · 35c8042b 이전, 일부 발췌"}
+{: data-filename="scripts/dashboard/shadow_api.py · 87598c44 이전, 일부 발췌"}
 
 승격이 먼저 적용되도록 정렬한다. 그런데 `merge`는 대상이 모두 `book.live("P")`에 있어야 하고, 이 목록은 상태가 `active`인 판례만 담는다. 승격된 판례는 `promoted`라서 목록에서 빠진다. 같은 초안이 어떤 판례를 승격하면서 그 판례가 든 병합도 함께 제안하면, 승격이 끝난 순간 병합의 전제가 사라지고 에러 문구는 "살아 있는 판례 둘 이상이어야 한다"가 된다. 사용자가 붙인 세 줄이 이 구조에서 나올 수 있는 모양이다.
 
@@ -65,7 +65,7 @@ for c in sorted(rows, key=lambda c: c.get("kind") != "promote"):
     used.update(ids)
     out.append({**c, "ids": ids})
 ```
-{: data-filename="scripts/dependency-classifier/shadow_digest.py · e338d029 이전, clean_proposals, 일부 발췌"}
+{: data-filename="scripts/dependency-classifier/shadow_digest.py · fd825cc5 이전, clean_proposals, 일부 발췌"}
 
 승격을 먼저 훑어 `used`에 판례를 채워 두고, 병합은 대상이 하나라도 이미 쓰였거나 살아 있지 않으면 통째로 버린다. 승격은 판례 단위여서 쓸 수 있는 id만 남기고 계속 진행한다. 병합은 둘 이상이 모두 살아 있어야 뜻이 있으므로 일부만 남기지 않는다. `dict.fromkeys`는 순서를 지킨 채 중복 id를 지우고, 순서만 다른 같은 병합(`P-A+P-B`, `P-B+P-A`)은 두 번째가 `used`에 걸려 떨어진다.
 
@@ -84,7 +84,7 @@ def _stamp(entry: book.Entry | None) -> str | None:
         return None
     return hashlib.sha1(entry.path.read_bytes()).hexdigest()
 ```
-{: data-filename="scripts/dependency-classifier/shadow_digest.py · e338d029 이전, 일부 발췌"}
+{: data-filename="scripts/dependency-classifier/shadow_digest.py · fd825cc5 이전, 일부 발췌"}
 
 `base`는 `{판례 id: 파일 SHA-1}`이다. 병합 초안은 흡수하는 쪽과 흡수되는 쪽 판례 전부의 지문을 담는다. `apply_draft`는 쓰기 전에 지문을 현재 파일과 비교하고, 달라진 판례가 있으면 초안(`action`이 `none`인 것은 제외)을 버린 뒤 원래의 digest 작업을 `redrafted` 횟수를 올려 큐에 다시 넣는다. 반환값은 `{"written": None, "requeued": [...]}`이고, 대시보드는 "판례 P-… 가 그새 바뀌어 초안을 다시 만든다"로 알려 준다. 사용자가 고른 선택이나 편집은 낡은 본문에 쓴 것이므로 같이 버려지고, 새 초안은 바뀐 본문에서 다시 시작한다. 낡은 초안에 딸려 있던 정리안도 이 초안과 함께 사라졌다가 다시 만들어진 초안에서 새로 제안된다(`shadow_api.draft`는 `requeued`일 때 일찍 반환한다).
 
@@ -109,6 +109,6 @@ def sync_principle(pid: str) -> bool:
         store.write_text(path, new)
     return new != old
 ```
-{: data-filename="scripts/dependency-classifier/shadow_digest.py · e338d029 이전, 독스트링 생략"}
+{: data-filename="scripts/dependency-classifier/shadow_digest.py · fd825cc5 이전, 독스트링 생략"}
 
 승격된 판례가 `amend`나 `conflict`로 같은 id를 유지하면 `apply_draft`가 `sync_principle`로 줄의 문구를 갱신한다. 새 판례로 대체되는 `supersede`와 대시보드의 `revoke`는 `drop_principle`로 줄을 지운다. 줄은 `- (P-0016)`으로 시작하는 것만 대상이므로 다른 판례의 줄과 절 밖의 내용은 건드리지 않는다.

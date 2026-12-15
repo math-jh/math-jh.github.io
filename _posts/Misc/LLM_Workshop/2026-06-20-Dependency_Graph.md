@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/Linear_layout.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Linear_layout.js), [`assets/js/custom/Local_graph.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph.js), [`assets/js/custom/Local_graph_model.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph_model.js), [`_includes/semantic-prerequisites.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/semantic-prerequisites.html), [e4847b1d](https://github.com/math-jh/math-jh.github.io/commit/e4847b1d213c63a12a7412c1e9479c1591793fb5)
+관련 파일: [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/Linear_layout.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Linear_layout.js), [`assets/js/custom/Local_graph.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph.js), [`assets/js/custom/Local_graph_model.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph_model.js), [`_includes/semantic-prerequisites.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/semantic-prerequisites.html), [b75e71b1](https://github.com/math-jh/math-jh.github.io/commit/b75e71b11cdb22761ffc0afe91c5c5c97eceebc7)
 {: .notice--info}
 
 사용자는 수학 글 사이의 인용 관계를 한눈에 보고 싶어 했다. 전체 글이 어떻게 이어지는지 살펴보는 화면과, 지금 읽는 글 주변의 선수·후속 글을 보여 주는 작은 그래프가 필요했다. 글을 점으로, 글 사이의 관계를 선으로 그리는 작업은 여기서 시작했다.
@@ -32,7 +32,7 @@ group: features
 
 > 기존 /graph 페이지를 지우고, 거기로 연결되던 걸 /dependencies/로 연결해. masthead에 있는 링크 수정하고, 각 글마다 들어가던 작은 그래프 있는데, 그것도 지금 새 버전을 반영하게 해 두고, 그 그래프 창을 열면 전체 그래프 창으로 가는 링크가 있었는데 그것도 바꿔.
 
-[9월 11일 변경](https://github.com/math-jh/math-jh.github.io/commit/b1237fe9)에서 옛 `/graph` 페이지와 데이터 출력을 없애고, [의존성 그래프](/ko/dependencies)로 진입점을 모았다.
+[9월 11일 변경](https://github.com/math-jh/math-jh.github.io/commit/3f14961b)에서 옛 `/graph` 페이지와 데이터 출력을 없애고, [의존성 그래프](/ko/dependencies)로 진입점을 모았다.
 
 구체적으로, 각 본문 링크에는 IAL 속성 `data-lid`로 식별자를 붙이고, `_data/link_relations.yml`에 그 식별자를 키로 삼아 관계를 기록한다.
 
@@ -246,7 +246,7 @@ function redundantRequired(data, order) {
 
 같은 묶음 안의 선은 건드리지 않는다. 순환 안에서 선을 지우기 시작하면 어느 선을 남겨야 묶음이 계속 이어지는지 따로 따져야 하고, 잘못 지우면 글이 그래프에서 떨어져 나간다. 묶음 사이의 선만 지우면 지운 선의 두 끝은 늘 남은 사슬로 이어져 있다.
 
-[같은 날 변경](https://github.com/math-jh/math-jh.github.io/commit/1fb63bc0)부터 의존성 페이지는 데이터를 읽자마자 이 선들을 `links`에서 `hiddenLinks`로 옮긴다. 그 뒤로는 힘 기반 보기와 선형 보기 모두 이 선을 그리지 않고, 고른 글의 이웃이나 두 글 사이의 경로를 찾을 때도 세지 않는다. 선형 보기의 첫 부모 후보에서도 뺀다. 선형 보기는 첫 부모 선으로 사슬을 그리므로, 그리지 않는 선을 첫 부모로 고르면 사슬이 화면에서 끊긴다. 다만 점의 크기와 선형 보기의 첫 부모 비교에 쓰는 연결 수에는 넣는다. 연결 수는 그 글이 얼마나 인용되는가를 나타내는 값이고, 그림에서 선 하나를 줄였다고 인용이 줄어든 것은 아니기 때문이다. 데이터 파일과 원장, 글 머리의 필수지식 목록도 그대로다. 줄어드는 것은 그림의 선뿐이다. 앞의 힘 기반 보기 화면은 이 변경 전에 찍은 것이고, 같은 페이지를 변경 뒤에 찍으면 선이 훨씬 적다.
+[같은 날 변경](https://github.com/math-jh/math-jh.github.io/commit/8df3498f)부터 의존성 페이지는 데이터를 읽자마자 이 선들을 `links`에서 `hiddenLinks`로 옮긴다. 그 뒤로는 힘 기반 보기와 선형 보기 모두 이 선을 그리지 않고, 고른 글의 이웃이나 두 글 사이의 경로를 찾을 때도 세지 않는다. 선형 보기의 첫 부모 후보에서도 뺀다. 선형 보기는 첫 부모 선으로 사슬을 그리므로, 그리지 않는 선을 첫 부모로 고르면 사슬이 화면에서 끊긴다. 다만 점의 크기와 선형 보기의 첫 부모 비교에 쓰는 연결 수에는 넣는다. 연결 수는 그 글이 얼마나 인용되는가를 나타내는 값이고, 그림에서 선 하나를 줄였다고 인용이 줄어든 것은 아니기 때문이다. 데이터 파일과 원장, 글 머리의 필수지식 목록도 그대로다. 줄어드는 것은 그림의 선뿐이다. 앞의 힘 기반 보기 화면은 이 변경 전에 찍은 것이고, 같은 페이지를 변경 뒤에 찍으면 선이 훨씬 적다.
 
 ![선을 줄인 뒤의 힘 기반 보기. 다른 사슬이 대신하는 필수 선이 빠졌다.](/assets/images/Misc/LLM_Workshop/Dependency_Graph-force-reduced.png)
 

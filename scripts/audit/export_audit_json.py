@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts/dashboard"))
 
 import compare as C  # noqa: E402  (경로 세팅 뒤에 와야 한다)
 
-DEFAULT_BASE = "4a061156^"     # 감사 반영 직전 커밋
+DEFAULT_BASE = "b5854713^"     # 감사 반영 직전 커밋
 _LINE_NO = re.compile(r"L(\d+)")
 _ARROW = re.compile(r"(.{2,60}?)\s*(?:→|->)\s*(.{2,60}?)(?:$|[.,·])")
 

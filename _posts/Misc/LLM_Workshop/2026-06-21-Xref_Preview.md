@@ -85,7 +85,7 @@ SVG는 `<defs>` 안에 글자 모양 등을 정의하고, `<use xlink:href="#…
 
 중복을 없애려다가 내용도 없앴다. 정리 작업은 이런 식으로 예상보다 철저해지곤 한다.
 
-[도식 미리보기 수정](https://github.com/math-jh/math-jh.github.io/commit/367af0e5a)에서는 SVG 안의 요소는 `id`를 지우는 대상에서 제외했다. 박스를 카드에 복제한 직후 실행하는 코드는 다음과 같다.
+[도식 미리보기 수정](https://github.com/math-jh/math-jh.github.io/commit/77ff52ae2)에서는 SVG 안의 요소는 `id`를 지우는 대상에서 제외했다. 박스를 카드에 복제한 직후 실행하는 코드는 다음과 같다.
 
 ```js
 c.querySelectorAll('[id]').forEach(function (e) {

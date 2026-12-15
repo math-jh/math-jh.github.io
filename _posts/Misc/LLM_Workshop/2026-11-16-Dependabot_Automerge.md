@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/dependabot/automerge.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependabot/automerge.py), [`.github/dependabot.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/dependabot.yml), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [15373316](https://github.com/math-jh/math-jh.github.io/commit/15373316)
+관련 파일: [`scripts/dependabot/automerge.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependabot/automerge.py), [`.github/dependabot.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/dependabot.yml), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [21a71d92](https://github.com/math-jh/math-jh.github.io/commit/21a71d92)
 {: .notice--info}
 
 Dependabot은 6월 말부터 매주 월요일에 gem·npm·GitHub Actions 업데이트 PR을 열고 있었고, 그 PR은 5분마다 도는 [PR 알림](/ko/llm_workshop/pi_notifications_bark)으로 사용자의 폰에 도착했다. 알림이 끝이었다. 열어서 변경 내역을 읽고, 머지하고, 배포가 초록인지 확인하는 일은 사용자 몫이었다. 사용자가 원한 것은 이 검토를 LLM에게 넘기는 것이었다.
