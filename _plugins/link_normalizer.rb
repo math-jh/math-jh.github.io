@@ -16,16 +16,19 @@
 #   5. `§Title, §§H2 section`               — page+H2, no category bracket
 #   6. `§Title`                             — bare page link
 #   7. `Label N` with `(#labelN)` anchor    — in-document self-reference
-#   8. plain term (e.g. `Set Theory`)       — category landing pages / terms
+#   8. plain term (e.g. `Set Theory`)       — category landing pages only;
+#                                             plain text linking to a post is
+#                                             the author's prose, left as is
 #
 # Resolution rules:
 #   - title:    target post's frontmatter title
 #   - category: categories.yml subjects display name (ko field / EN key tail)
 #               — OMITTED if source and target are in the same category
 #   - label:    `<ins id="…">**Label N**</ins>` text in the target post
-#   - §§ H2:    `## …` heading text in the target post (slug match)
+#   - §§ H2:    `## …` heading text in the target post (id as kramdown gives it)
 #   - footnote: `[^N]:` definitions in the target post (#fn:N anchors);
-#               the author's ", footnote N" / ", 각주 N" tail is kept verbatim
+#               the author's ", footnote N" / ", 각주 N" tail is kept, minus a
+#               stray `⁋` before it
 #   - in-doc:   look up label / H2 in the *source* doc itself
 #
 # Fenced code blocks and inline code spans are masked out before rewriting,
@@ -63,6 +66,8 @@
 
 require "json"
 require "fileutils"
+require "kramdown"
+require "kramdown-parser-gfm"
 
 module LinkNormalizer
   TRACKER_REL = File.join("scripts", "audit", "link-overrides.log")
@@ -94,10 +99,9 @@ module LinkNormalizer
         body.scan(/<ins\b[^>]*?\bid="([^"]+)"[^>]*>\s*\*\*([^*]+?)\*\*\s*<\/ins>/) do |id, label|
           @label_by_anchor["#{url}##{id}"] = label.strip
         end
-        body.scan(H2_RE) do |h2|
-          text = h2[0].strip
-          slug = kramdown_slug(text)
-          @h2_by_anchor["#{url}##{slug}"] = text
+        header_ids(body).each do |line, id|
+          h2 = line[H2_RE, 1]
+          @h2_by_anchor["#{url}##{id}"] = h2.strip if h2
         end
         body.scan(/^[ \t]{0,3}\[\^([^\]\s]+)\]:/) do |name|
           @footnote_anchors["#{url}#fn:#{name[0]}"] = true
@@ -107,16 +111,37 @@ module LinkNormalizer
       build_category_map(site)
     end
 
-    # Approximate kramdown auto_ids slug: lowercase, spaces -> '-', drop most
-    # punctuation, keep Hangul + Han ideographs (the blog actually uses these
-    # in anchors, e.g. `#극한의-보편성질`).
-    def kramdown_slug(text)
-      s = text.dup
-      s.gsub!(/[^[:alnum:][:space:]一-鿿가-힯\-]+/, "")
-      s.strip!
-      s.gsub!(/\s+/, "-")
-      s.downcase!
-      s
+    # [header line, id] for every ATX header of the body, in order, with the
+    # ids the build gives them. kramdown's GFM parser makes the id from the
+    # header's parsed text (markup gone, `--` already a dash, math source
+    # kept): lowercase, drop everything but word characters, '-', spaces and
+    # tabs, turn each space or tab into '-', and suffix a repeat within the
+    # document with -1, -2, … counting headers of every level. Parsing just the
+    # header lines, in order, with that parser gives the same ids, e.g.
+    # `## 가환군 $\Hom_\Ab(G,H)$` → `가환군-hom_abgh`.
+    def header_ids(body)
+      lines = header_lines(body)
+      return [] if lines.empty?
+      root = Kramdown::Document.new(lines.join("\n\n"), input: "GFM", auto_ids: true).root
+      headers = root.children.select { |el| el.type == :header }
+      return [] unless headers.size == lines.size
+      lines.zip(headers.map { |el| el.attr["id"] })
+    end
+
+    # ATX header lines outside fenced code, as kramdown's GFM parser reads
+    # them (`#`…`######` at the start of the line, then a space or tab).
+    def header_lines(body)
+      fence = nil
+      body.each_line.with_object([]) do |line, acc|
+        line = line.chomp
+        if fence
+          fence = nil if line =~ /\A {0,3}(`{3,}|~{3,})[ \t]*\z/ && line.lstrip.start_with?(fence)
+        elsif (m = line.match(/\A {0,3}(`{3,}|~{3,})/))
+          fence = m[1]
+        elsif line =~ /\A\#{1,6}[ \t]+\S/
+          acc << line
+        end
+      end
     end
 
     def self.normalize_url(url)
@@ -131,14 +156,15 @@ module LinkNormalizer
 
     # Category display names come from _data/categories.yml `subjects`
     # (the category master file): key tail after " / " is the EN name, the
-    # `ko` field is the KO name. URL slug = EN name with non-alphanumerics
-    # collapsed to "_" (e.g. "Gromov-Witten Theory" → gromov_witten_theory).
+    # `ko` field is the KO name. URL slug = EN name lowercased with spaces
+    # turned into "_", the rule of slug_for in hide_empty_subject_pages.rb
+    # (e.g. "Gromov-Witten Theory" → gromov-witten_theory).
     def build_category_map(site)
       subjects = (site.data["categories"] || {})["subjects"] || {}
       subjects.each do |key, meta|
         en_name = key.to_s.split(" / ").last.to_s.strip
         next if en_name.empty?
-        slug = en_name.downcase.gsub(/[^a-z0-9]+/, "_").gsub(/\A_|_\z/, "")
+        slug = en_name.downcase.tr(" ", "_")
         @category_by_lang["en"][slug] = en_name
         ko_name = meta.is_a?(Hash) ? (meta["ko"] || "").to_s.strip : ""
         @category_by_lang["ko"][slug] = ko_name unless ko_name.empty?
@@ -175,7 +201,7 @@ module LinkNormalizer
         # Existing footnotes keep their tail (canonical_external checks the
         # footnote map), so reaching here means the #fn:N footnote is gone
         # from the target. Tag separately from label/H2 anchor breaks.
-        return "title-drift/footnote-stripped" if o_tail =~ /\A(footnote|각주)\b/i
+        return "title-drift/footnote-stripped" if strip_marker(o_tail) =~ /\A(footnote|각주)\b/i
         return "anchor-dropped"
       end
 
@@ -187,6 +213,8 @@ module LinkNormalizer
       if o_tail != c_tail
         ot = strip_marker(o_tail.to_s)
         ct = strip_marker(c_tail.to_s)
+        # Only the marker differs (a `⁋` before a footnote tail).
+        return "cosmetic" if ot == ct
         return paren_subbucket(ot, ct) if paren_add?(ot, ct)
         return "title-drift/label-renamed"
       end
@@ -227,7 +255,7 @@ module LinkNormalizer
     attr_accessor :maps, :tracker_io, :bucket_counts
 
     def category_slug_from_url(url)
-      m = url.to_s.match(%r{\A/(?:ko|en)/(?:math/)?([A-Za-z0-9_]+)(?:/|$|#)})
+      m = url.to_s.match(%r{\A/(?:ko|en)/(?:math/)?([A-Za-z0-9_-]+)(?:/|$|#)})
       m ? m[1] : nil
     end
 
@@ -277,12 +305,14 @@ module LinkNormalizer
         url = Regexp.last_match(2)
         canonical = canonical_display(display, url, source_cat, source_url_norm)
         if canonical && canonical != display
+          # The log shows the text as written, code spans included.
+          original = unmask_code(display, stash)
           diffs << {
             "source" => source_path,
             "url" => url,
-            "original" => display,
+            "original" => original,
             "canonical" => canonical,
-            "bucket" => Triage.classify(display, canonical),
+            "bucket" => Triage.classify(original, canonical),
           }
           "[#{canonical}](#{url})"
         else
@@ -333,6 +363,11 @@ module LinkNormalizer
       has_section = display =~ /(^|[^§])§[^§]/ ? true : false
       has_label   = display.include?("⁋")
 
+      # No marker at all: the text is the author's own prose ("[번역 워커](…)가"),
+      # so it stays as written. Only a category landing page (above) takes its
+      # name in place of plain text.
+      return nil if !has_cat && !has_section && !has_label && !has_h2
+
       # Same-category source/target: drop the [Category] bracket.
       same_cat = source_cat && target_cat && source_cat == target_cat
 
@@ -340,12 +375,7 @@ module LinkNormalizer
       if has_cat && cat_name && !same_cat
         pieces << "\\[#{cat_name}\\]"
       end
-      if has_section
-        pieces << "§#{target_title}"
-      elsif !has_cat && !has_label && !has_h2
-        # Plain term — just the title.
-        pieces << target_title
-      end
+      pieces << "§#{target_title}" if has_section
 
       if has_h2 && h2_text
         pieces << target_title if pieces.empty?
@@ -355,11 +385,12 @@ module LinkNormalizer
         pieces[-1] = "#{pieces[-1]}, ⁋#{label_text}"
       elsif anchor&.start_with?("fn:") && maps.footnote_anchors["#{url_path}##{anchor}"]
         # Existing footnote: keep the author's ", footnote N" / ", 각주 N"
-        # tail verbatim (there is no canonical text to enrich it with).
-        fn_tail = display[/,\s*(?:footnote|각주)\b[^,]*\z/i]
+        # tail (there is no canonical text to enrich it with). A `⁋` written
+        # before it is dropped: ⁋ marks a box label, and a footnote has none.
+        fn_tail = display[/,\s*⁋?\s*(?:footnote|각주)\b[^,]*\z/i]
         if fn_tail
           pieces << target_title if pieces.empty?
-          pieces[-1] = "#{pieces[-1]}#{fn_tail}"
+          pieces[-1] = "#{pieces[-1]}#{fn_tail.sub(/⁋\s*/, '')}"
         end
       end
       pieces.empty? ? nil : pieces.join(" ")

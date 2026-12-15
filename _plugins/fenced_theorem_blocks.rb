@@ -34,16 +34,17 @@
 #
 #   부착형 증명(제목 자동):
 #     ::: 증명        →  <details class="proof" markdown="1">
-#     본문…              <summary>증명</summary>
+#     본문…              <summary><span class="thm-tag">증명</span></summary>
 #     :::
 #                        본문…
 #
 #                        </details>
-#     (영어: ::: Proof  →  <summary>Proof</summary>)
+#     (영어: ::: Proof  →  <summary><span class="thm-tag">Proof</span></summary>)
+#     dev 서버·스냅샷 빌드에서는 <details> 에 open 이 붙는다(PROOF_OPEN_ATTR).
 #
-#   단독형 증명(summary 자동 생성):
-#     ::: 증명 (정리 4)   →  <summary>정리 4의 증명</summary>   (class="proof--alone")
-#     ::: Proof (Theorem 4) →  <summary>Proof of Theorem 4</summary>
+#   단독형 증명(summary 자동 생성, class="proof--alone"):
+#     ::: 증명 (정리 4)     →  <summary><span class="thm-tag">정리 4의 증명</span></summary>
+#     ::: Proof (Theorem 4) →  <summary><span class="thm-tag">Proof of Theorem 4</span></summary>
 #
 # ── 설계 노트 ──────────────────────────────────────────────────────────────
 # - **라인 스캔 파서** (정규식 일괄치환 아님). ``` / ~~~ 코드펜스와 {% raw %} 구간
@@ -106,7 +107,9 @@ module FencedTheoremBlocks
   def convert(content)
     return content unless content.include?(":::")
 
-    lines = content.split("\n", -1)
+    # CRLF 로 저장된 글도 같은 줄로 읽는다. 바꾼 글은 LF 로 나가는데, kramdown 도
+    # 읽을 때 줄 끝을 LF 로 맞추므로 렌더는 같다.
+    lines = content.split(/\r?\n/, -1)
     out = []
     block = nil # nil 또는 { kind:, raw:, ...meta, body: [] }
 
@@ -292,7 +295,10 @@ if defined?(Jekyll::Hooks)
   Jekyll::Hooks.register :site, :post_read do |site|
     site.data["theorem_kinds"] = {
       # 정규식 alternation 용 — 긴 것 우선(보조정리가 정리보다 먼저 매치되도록).
-      "labels" => FencedTheoremBlocks::KIND_MAP.keys.sort_by { |k| -k.length },
+      # 길이가 같으면 KIND_MAP 순서를 지킨다. sort_by 는 같은 값끼리의 순서를 보장하지
+      # 않는데, 이 배열은 모든 페이지 머리에 실리는 바이트다.
+      "labels" => FencedTheoremBlocks::KIND_MAP.keys.each_with_index
+                    .sort_by { |k, i| [-k.length, i] }.map(&:first),
       # 라벨을 감싸는 div class
       "boxes" => FencedTheoremBlocks::EXPLICIT_CLASSES,
       # <details> 로 나오는 접기 박스 (라벨 번호가 없다)
