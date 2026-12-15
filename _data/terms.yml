@@ -1926,6 +1926,20 @@ C:
   - label: 일급
     lang: ko
     id: c_1
+- id: c_k_-differentiable_manifold
+  en: $C^k$-differentiable manifold
+  ko: $k$급 미분다양체
+  primary: en
+  defs:
+  - label: '[미분다양체] §미분다양체'
+    url: /ko/math/manifolds/smooth_manifolds
+- id: c_k_-differentiable_structure
+  en: $C^k$-differentiable structure
+  ko: $k$급 미분구조
+  primary: en
+  defs:
+  - label: '[미분다양체] §미분다양체'
+    url: /ko/math/manifolds/smooth_manifolds
 - id: calabi-yau_hypersurface
   en: Calabi-Yau hypersurface
   ko: 칼라비-야우 초곡면
@@ -19697,6 +19711,13 @@ S:
   defs:
   - label: '[스킴] §매끄러운 사상과 에탈 사상'
     url: /ko/math/scheme_theory/smooth_and_etale_morphisms
+- id: smooth_partition_of_unity
+  en: smooth partition of unity
+  ko: 매끄러운 단위분할
+  primary: en
+  defs:
+  - label: '[미분다양체] §미분다양체'
+    url: /ko/math/manifolds/smooth_manifolds
 - id: smooth_point
   en: smooth point
   ko: 매끄러운 점
