@@ -11930,6 +11930,13 @@ L:
   defs:
   - label: '[해석학] §실수의 완비성'
     url: /ko/math/analysis/completeness_of_reals
+- id: lebesgue_number
+  en: Lebesgue number
+  ko: 르베그 수
+  primary: en
+  defs:
+  - label: '[해석학] §컴팩트성'
+    url: /ko/math/analysis/compactness
 - id: lebesgue_number_lemma
   en: Lebesgue number lemma
   ko: Lebesgue 수 보조정리
