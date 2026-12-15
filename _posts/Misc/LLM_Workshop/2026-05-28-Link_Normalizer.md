@@ -20,7 +20,7 @@ group: backend
 
 ---
 
-관련 파일: [`_plugins/link_normalizer.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/link_normalizer.rb), [`scripts/audit/link_normalizer_run.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/audit/link_normalizer_run.sh), `scripts/audit/link-overrides.log` (gitignored, 빌드 산물)
+관련 파일: [`_plugins/link_normalizer.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/link_normalizer.rb), [`scripts/audit/link_normalizer_run.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/audit/link_normalizer_run.sh), `scripts/audit/link-overrides.log` (gitignored, 빌드 산물), [49d19bd1](https://github.com/math-jh/math-jh.github.io/commit/49d19bd1a577c6b8f4fcbe8269636fa8d91a749c)
 {: .notice--info}
 
 이 블로그의 수학 글들은 서로 빽빽하게 링크되어 있다. 다른 글의 정의나 명제를 부를 때 쓰는 형식이 정해져 있고, 대략 이런 모양이다.
@@ -91,7 +91,7 @@ Jekyll은 소스를 전부 읽어 글마다 문서 객체를 만든 뒤, 렌더�
 
 - `title_by_url`: permalink → frontmatter `title`
 - `label_by_anchor`: `permalink#prop3` → 본문 `<ins id="prop3">**…**</ins>`의 굵은 글씨
-- `h2_by_anchor`: `permalink#슬러그` → `## …` 헤딩 텍스트
+- `h2_by_anchor`: `permalink#id` → `## …` 헤딩 텍스트 (id는 kramdown이 그 헤딩에 붙이는 것)
 - `footnote_anchors`: `[^N]:` 정의에서 만든 `permalink#fn:N` 집합
 - `category_by_lang`: 카테고리 슬러그 → 언어별 표시 이름
 
@@ -105,7 +105,7 @@ def build_category_map(site)
   subjects.each do |key, meta|
     en_name = key.to_s.split(" / ").last.to_s.strip
     next if en_name.empty?
-    slug = en_name.downcase.gsub(/[^a-z0-9]+/, "_").gsub(/\A_|_\z/, "")
+    slug = en_name.downcase.tr(" ", "_")
     @category_by_lang["en"][slug] = en_name
     ko_name = meta.is_a?(Hash) ? (meta["ko"] || "").to_s.strip : ""
     @category_by_lang["ko"][slug] = ko_name unless ko_name.empty?
@@ -114,7 +114,7 @@ end
 ```
 {: data-filename="_plugins/link_normalizer.rb · 일부 발췌"}
 
-`subjects`의 키마다 `" / "` 뒤를 EN 이름으로 뗀다(`"Math / Algebraic Topology"` → `Algebraic Topology`). URL 슬러그는 이 이름을 소문자로 바꾸고, 영숫자가 아닌 글자 묶음(`[^a-z0-9]+`)을 `_` 하나로 접은 뒤 앞뒤에 남은 `_`(`\A_|_\z`)를 지워 얻는다. 그래서 `algebraic_topology`가 되어 URL의 카테고리 조각과 맞는다. KO 이름은 항목의 `ko` 필드이고, 그 필드가 없으면 KO 맵에는 넣지 않는다.
+`subjects`의 키마다 `" / "` 뒤를 EN 이름으로 뗀다(`"Math / Algebraic Topology"` → `Algebraic Topology`). URL 슬러그는 이 이름을 소문자로 바꾸고 공백을 `_`로 바꾼 것이다. 과목홈 주소를 만드는 `hide_empty_subject_pages.rb`의 `slug_for`와 같은 규칙이어서, `algebraic_topology`도 `gromov-witten_theory`도 URL의 카테고리 조각과 그대로 맞는다. 12월 중순까지는 영숫자가 아닌 글자 묶음을 `_`로 접는 규칙이라 이름에 하이픈이 든 그로모프-위튼 이론만 `gromov_witten_theory`로 어긋났는데, 그 과목을 다른 과목 글에서 가리키는 링크가 아직 없어 배포본에 드러난 적은 없다. KO 이름은 항목의 `ko` 필드이고, 그 필드가 없으면 KO 맵에는 넣지 않는다.
 
 ## 표시 텍스트의 재조립
 
@@ -127,18 +127,17 @@ LINK_RE = /\[((?:[^\[\]]|\\\[|\\\])*?)\]\(((?:\/(?:ko|en)\/|#)[^\s)]*)\)/
 
 첫째 괄호 `((?:[^\[\]]|\\\[|\\\])*?)`가 표시 텍스트다. 대괄호가 아닌 글자이거나 이스케이프된 `\[`·`\]`인 것만 모으므로, `\[대수적 위상수학\]`처럼 이스케이프한 카테고리 브래킷은 표시 텍스트 안에 남고, 맨 대괄호는 넘지 못하므로 표시 텍스트는 `](`가 나오는 자리에서 끝난다. 둘째 괄호 `((?:\/(?:ko|en)\/|#)[^\s)]*)`가 URL로, `/ko/`·`/en/`이나 `#`으로 시작해 공백이나 닫는 괄호 앞까지다. 그래서 내부 경로와 같은 글 앵커(`#…`)만 잡히고, 외부 링크는 이 시작 조건에서 처음부터 빠진다.
 
-표시 텍스트의 꼴은 여덟 가지(`\[Category\]` 유무 × 꼬리 `⁋Label`·`§§H2`·없음, 같은 글 안의 `Label N`, 표지 없는 plain term)이지만, 코드가 실제로 보는 것은 표지 네 개(`\[`, `§`, `§§`, `⁋`)의 유무다. 원래 있던 표지에 맞춰 조각을 다시 쌓는다.
+표시 텍스트의 꼴은 여덟 가지(`\[Category\]` 유무 × 꼬리 `⁋Label`·`§§H2`·없음, 같은 글 안의 `Label N`, 표지 없는 plain term)이지만, 코드가 실제로 보는 것은 표지 네 개(`\[`, `§`, `§§`, `⁋`)의 유무다. 표지가 없으면 손대지 않고, 있으면 원래 있던 표지에 맞춰 조각을 다시 쌓는다.
 
 ```ruby
+return nil if !has_cat && !has_section && !has_label && !has_h2
+
+# ...
 pieces = []
 if has_cat && cat_name && !same_cat
   pieces << "\\[#{cat_name}\\]"
 end
-if has_section
-  pieces << "§#{target_title}"
-elsif !has_cat && !has_label && !has_h2
-  pieces << target_title
-end
+pieces << "§#{target_title}" if has_section
 
 if has_h2 && h2_text
   pieces << target_title if pieces.empty?
@@ -150,29 +149,33 @@ elsif anchor&.start_with?("fn:") && maps.footnote_anchors["#{url_path}##{anchor}
   # ...
 end
 ```
-{: data-filename="_plugins/link_normalizer.rb · 일부 생략, 주석 한 줄 뺌"}
+{: data-filename="_plugins/link_normalizer.rb · 일부 생략, 주석 생략"}
 
-맨 앞의 카테고리 브래킷은 소스에 있었고 두 글의 카테고리가 다를 때만 넣는다. 다음 조각은 `§`가 있었으면 대상 글의 현재 `title`이고, 표지가 하나도 없었으면 그 제목만이다. 꼬리는 마지막 조각 뒤에 쉼표로 붙인다. `§§` 뒤는 헤딩 맵의 텍스트로, `⁋` 뒤는 라벨 맵의 텍스트로 바뀌고, 앞에 붙일 조각이 없으면 제목을 먼저 넣는다. 그래서 표지가 없는 링크는 대상 글의 제목으로 통째로 바뀐다. 대상이 카테고리 랜딩 페이지(`/ko/set_theory`)이면 이 조립까지 가지 않고, 그 앞에서 카테고리 이름으로 바뀐다. `[이전 글](…)`도 배포본에서는 대상 글의 제목이 된다. 생략한 마지막 갈래는 아래의 각주 처리다.
+표지가 하나도 없는 링크는 첫 줄에서 `nil`을 돌려받아 소스에 쓴 그대로 남는다. `[이전 글](…)`이나 `[번역 워커](…)가`처럼 표지 없이 건 링크는 문장 속의 낱말이라서, 대상 글의 제목으로 바꾸면 문장이 어긋난다. 12월 중순까지는 이 줄이 없어서 그런 링크도 대상 글의 제목으로 통째로 바뀌었고, 워크숍 글 48곳에서 `테마 개편` 같은 낱말이 배포본에서 `블로그 테마와 설정 메뉴`로 나가고 있었다. 플러그인에 회귀 테스트를 붙이다 의심 동작으로 올라온 것들을 사용자가 전부 확인해 고치게 했고, 이 줄은 그때 들어갔다. 대상이 카테고리 랜딩 페이지(`/ko/set_theory`)이면 사정이 다르다. 그런 링크는 이 줄보다 앞에서 표지가 없어도 카테고리 이름으로 바뀐다.
 
-`§§` 섹션 링크는 앵커를 kramdown의 `auto_ids`와 같은 규칙으로 슬러그화해서 맞춘다. `## 극한의 보편성질`이 `#극한의-보편성질`이 되는 규칙이다.
+표지가 있는 링크에서 맨 앞의 카테고리 브래킷은 소스에 있었고 두 글의 카테고리가 다를 때만 넣는다. 다음 조각은 `§`가 있었으면 대상 글의 현재 `title`이다. 꼬리는 마지막 조각 뒤에 쉼표로 붙인다. `§§` 뒤는 헤딩 맵의 텍스트로, `⁋` 뒤는 라벨 맵의 텍스트로 바뀌고, 앞에 붙일 조각이 없으면 제목을 먼저 넣는다. 생략한 마지막 갈래는 아래의 각주 처리다.
+
+`§§` 섹션 링크의 앵커는 kramdown이 렌더할 때 헤딩에 붙이는 id다. `## 극한의 보편성질`은 `#극한의-보편성질`이 된다. 헤딩 맵의 키도 이 id와 글자 하나까지 같아야 앵커가 맞는다. 그래서 첫 패스는 헤딩 줄만 모아 kramdown의 GFM 파서에 직접 넘기고, 파서가 붙인 id를 받아 온다.
 
 ```ruby
-def kramdown_slug(text)
-  s = text.dup
-  s.gsub!(/[^[:alnum:][:space:]一-鿿가-힯\-]+/, "")
-  s.strip!
-  s.gsub!(/\s+/, "-")
-  s.downcase!
-  s
+def header_ids(body)
+  lines = header_lines(body)
+  return [] if lines.empty?
+  root = Kramdown::Document.new(lines.join("\n\n"), input: "GFM", auto_ids: true).root
+  headers = root.children.select { |el| el.type == :header }
+  return [] unless headers.size == lines.size
+  lines.zip(headers.map { |el| el.attr["id"] })
 end
 ```
 {: data-filename="_plugins/link_normalizer.rb · 일부 발췌"}
 
-한글 음절과 한자를 살리고 나머지 구두점을 떨군 뒤, 공백을 `-`로 바꾸고 소문자로 통일한다. 첫 패스가 모든 `## ` 줄을 이 슬러그로 맵에 넣어 두고, 앵커가 맞으면 표시명을 헤딩의 정확한 텍스트로 덮어쓴다.
+`header_lines`는 본문에서 코드 펜스 밖에 있는 ATX 헤딩 줄(줄 머리의 `#`부터 `######`까지와 그 뒤의 공백)을 순서대로 모은다. 이 줄들을 빈 줄로 띄워 이어 붙이면 줄마다 독립된 헤딩으로 파싱되고, kramdown은 본문을 렌더할 때와 같은 규칙으로 id를 붙인다. 그 규칙은 파싱된 헤딩 텍스트를 소문자로 바꾸고 낱말 글자(밑줄 포함)·하이픈·공백만 남긴 뒤, 공백을 하나하나 `-`로 바꾸는 것이다. 같은 글에서 id가 겹치면 뒤의 것에 `-1`, `-2`를 붙이는데, 이 번호는 모든 레벨의 헤딩을 함께 센다. 그래서 `##` 줄만이 아니라 헤딩 줄 전부를 넘기고, 돌아온 id 가운데 `##` 줄의 것만 맵에 넣는다. 파싱된 헤딩 수가 줄 수와 다르면 줄과 id의 짝을 믿을 수 없으므로 그 글의 헤딩은 맵에 넣지 않는다. 앵커가 맵에 있으면 표시명을 헤딩의 정확한 텍스트로 덮어쓴다.
 
-같은 글 안의 `[명제 4](#prop4)`는 자기 글의 맵에서 `#prop4`를 찾아 그 `<ins>`의 굵은 글씨로 덮어쓴다. `::: proposition 명제 5 {#prop-def3}` 같은 명시형 박스처럼 id와 번호가 따로 노는 경우에도 표시명은 지금 그 id에 붙은 라벨을 따른다. 같은 글 안에서 앵커를 못 찾으면 아무것도 바꾸지 않는다.
+12월 중순까지는 이 규칙을 정규식으로 흉내 낸 함수가 슬러그를 만들었다. 그 함수는 영숫자·한글·한자·하이픈 밖의 글자를 지우고 이어진 공백을 `-` 하나로 접었는데, kramdown은 밑줄을 남기고 공백을 하나씩 바꾼다. 그래서 `$\Hom_\Ab(G,H)$`나 `translate_worker.py`처럼 밑줄이 든 제목, 그리고 `--`(kramdown이 대시로 바꾼 뒤 지운다)나 이모지가 빠지면서 공백 두 개가 남는 제목에서 맵의 키가 실제 id와 달랐다. 개발 빌드에서 그런 `##` 제목이 34개였다. 이 제목들을 `§§`로 가리키는 링크가 아직 없어서 배포본에 드러난 적은 없다.
 
-각주 링크는 대상 글의 `[^N]:` 정의로 판정한다. 링크가 살아 있는 `#fn:N`을 가리키면 작성자가 쓴 `, 각주 N` 꼬리를 원문 그대로 붙여 둔다. 덧붙일 정본 텍스트가 없기 때문이다. 없어진 각주를 가리킬 때만 꼬리를 떼고 `footnote-stripped`로 따로 태그해서, 라벨이나 H2 앵커가 깨진 경우와 구분되게 남긴다.
+같은 글 안의 `[명제 4](#prop4)`는 자기 글의 맵에서 `#prop4`를 찾아 그 `<ins>`의 굵은 글씨로 덮어쓴다. 같은 글의 박스는 표지 없이 `명제 4`로 부르는 것이 형식이라, 박스를 가리키는 링크는 표지가 없어도 고친다. `::: proposition 명제 5 {#prop-def3}` 같은 명시형 박스처럼 id와 번호가 따로 노는 경우에도 표시명은 지금 그 id에 붙은 라벨을 따른다. 헤딩을 가리키는 링크는 `[§§벡터다발의 zero locus](#벡터다발의-zero-locus)`처럼 `§§`를 붙여 쓴 것만 `§§`와 헤딩의 현재 텍스트로 다시 쓴다. 표지 없이 헤딩에 건 `[PR 알림 크론](#블로그-pr-알림-크론)이`는 다른 글을 가리키는 표지 없는 링크처럼 문장 속 낱말이라 그대로 둔다. 12월 중순까지는 헤딩도 박스처럼 다뤄서, `§§`로 쓴 링크는 배포본에서 `§§`가 떨어졌고 표지 없는 링크는 헤딩 텍스트로 바뀌었다. 사용자가 다른 글 링크에 이어 이쪽도 고치게 했다. 같은 글 안에서 앵커를 못 찾으면 아무것도 바꾸지 않는다.
+
+각주 링크는 대상 글의 `[^N]:` 정의로 판정한다. 링크가 살아 있는 `#fn:N`을 가리키면 작성자가 쓴 `, 각주 N` 꼬리를 그대로 붙여 둔다. 덧붙일 정본 텍스트가 없기 때문이다. 꼬리는 정규식 `,\s*⁋?\s*(?:footnote|각주)\b[^,]*\z`로 찾는다. 쉼표 다음에 `footnote`나 `각주`로 시작해 다른 쉼표 없이 끝까지 가는 부분이고, 그 앞의 `⁋?`는 라벨 표지가 하나 끼어 있어도 받아 준다. EN 글에 `§Tangent Space, ⁋footnote 1`처럼 각주를 라벨처럼 쓴 링크가 있어서다. 이 `⁋`는 붙일 때 뗀다. `⁋`는 정리 박스의 라벨을 가리키는 표지인데, 각주에는 라벨이 없다. `⁋?`가 없던 12월 중순까지 이 링크는 꼬리를 찾지 못해 깨진 앵커로 분류되었고, 배포본에서는 꼬리가 잘린 `§Tangent Space`로 나갔다. 지금은 `§Tangent Space, footnote 1`로 나가고, 감사 로그에는 표지 하나만 다른 `cosmetic`으로 남는다. 없어진 각주를 가리킬 때만 꼬리를 떼고 `footnote-stripped`로 따로 태그해서, 라벨이나 H2 앵커가 깨진 경우와 구분되게 남긴다.
 
 ## 코드 블록 마스킹
 
@@ -207,7 +210,7 @@ end
 ```
 {: data-filename="_plugins/link_normalizer.rb · 일부 발췌"}
 
-본문을 한 줄씩 읽으며, 여는 펜스를 만나면 그 줄부터 닫는 펜스까지를 줄 단위로 자리표시자에 넣는다. 여는 줄의 패턴 `` \A[ \t]{0,3}(`{3,}|~{3,}) ``는 들여쓰기 세 칸까지 허용한 백틱이나 물결표 세 개 이상으로, 마크다운의 펜스 규칙과 같다. 닫는 줄은 같은 패턴 뒤에 공백만 오고(`[ \t]*\z`) 첫 글자가 여는 줄의 문자와 같아야 한다. 그래서 백틱 펜스 안의 `~~~`는 블록을 닫지 못한다. 펜스 밖의 줄에서는 인라인 코드를 백틱 쌍 단위로 자리표시자에 넣는다. 치환이 끝나면 `unmask_code`가 자리표시자를 원문으로 되돌린다. 자리표시자를 NUL로 감싼 것은 본문에 나올 수 없는 바이트라서 마스크 경계가 본문과 부딪히지 않기 때문이다. 마스킹된 구간은 `LINK_RE`가 아예 보지 못하므로 고쳐지지도, 감사에 기록되지도 않는다.
+본문을 한 줄씩 읽으며, 여는 펜스를 만나면 그 줄부터 닫는 펜스까지를 줄 단위로 자리표시자에 넣는다. 여는 줄의 패턴 `` \A[ \t]{0,3}(`{3,}|~{3,}) ``는 들여쓰기 세 칸까지 허용한 백틱이나 물결표 세 개 이상으로, 마크다운의 펜스 규칙과 같다. 닫는 줄은 같은 패턴 뒤에 공백만 오고(`[ \t]*\z`) 첫 글자가 여는 줄의 문자와 같아야 한다. 그래서 백틱 펜스 안의 `~~~`는 블록을 닫지 못한다. 펜스 밖의 줄에서는 인라인 코드를 백틱 쌍 단위로 자리표시자에 넣는다. 치환이 끝나면 `unmask_code`가 자리표시자를 원문으로 되돌린다. 감사 로그에 적는 원래 표시명도 이 함수로 되돌린 것이라, 표시명 안에 인라인 코드가 있으면 로그에도 쓴 그대로 찍힌다. 자리표시자를 NUL로 감싼 것은 본문에 나올 수 없는 바이트라서 마스크 경계가 본문과 부딪히지 않기 때문이다. 마스킹된 구간은 `LINK_RE`가 아예 보지 못하므로 고쳐지지도, 감사에 기록되지도 않는다.
 
 ## 감사 로그의 버킷
 
@@ -226,8 +229,8 @@ end
 - **title-drift**: 대상의 제목·카테고리 이름·섹션명·라벨이 바뀌었다(`section-renamed`, `category-renamed`, `label-renamed`). 대상 글에서 사라진 각주는 `footnote-stripped`로 따로 센다. 소스를 고칠 대상이다.
 - **anchor-dropped**: 다른 글의 앵커(`#prop8` 등)가 없어져 `⁋` 꼬리를 뗐다. 배포본은 글 단위 링크로 살아남지만 수정은 소스에서 해야 한다.
 
-분류는 문자열 비교다. 앞의 `\[…\]`와 뒤의 `, ⁋…`·`, §§…`·`, 각주 …` 꼬리를 떼어 따로 비교하고, 한쪽이 괄호만 더한 꼴이면 cosmetic, 아니면 title-drift로 보낸다. 표지 없는 링크가 대상 제목으로 바뀐 것도 여기서는 `section-renamed`로 떨어지므로, 그 숫자가 전부 낡은 소스는 아니다.
+분류는 문자열 비교다. 앞의 `\[…\]`와 뒤의 `, ⁋…`·`, §§…`·`, 각주 …` 꼬리를 떼어 따로 비교하고, 한쪽이 괄호만 더한 꼴이면 cosmetic, 아니면 title-drift로 보낸다.
 
 빌드 끝에는 버킷별 개수를 담은 summary 줄이 붙는다. 첫날 버킷 분류를 붙이고 돌린 빌드에서는 463건 중 459건이 label-enrich였고, 소스를 살펴볼 것은 각주 2건과 깨진 앵커 2건이었다.
 
-CI가 남기는 로그는 배포와 함께 버려지므로, 매일 04:30 크론이 `link_normalizer_run.sh`로 로컬 프로덕션 빌드를 한 번 따로 돌린다. 출력은 `/var/tmp`의 일회용 디렉토리로 보낸다. 이 Pi의 `/tmp`는 RAM 위의 tmpfs이고 `_site` 전체는 700MB쯤 된다. 끝나면 summary 줄에 시각을 붙여 `link_normalizer.log`에 이어 쓴다. 422줄로 자란 플러그인이 하는 일의 9할은 여전히 괄호를 더하는 것이다.
+CI가 남기는 로그는 배포와 함께 버려지므로, 매일 04:30 크론이 `link_normalizer_run.sh`로 로컬 프로덕션 빌드를 한 번 따로 돌린다. 출력은 `/var/tmp`의 일회용 디렉토리로 보낸다. 이 Pi의 `/tmp`는 RAM 위의 tmpfs이고 `_site` 전체는 700MB쯤 된다. 끝나면 summary 줄에 시각을 붙여 `link_normalizer.log`에 이어 쓴다. 450줄을 넘긴 플러그인이 하는 일의 9할은 여전히 괄호를 더하는 것이다.

@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`assets/js/custom/Graph_page.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_page.js), [`assets/js/custom/Linear_layout.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Linear_layout.js), [`assets/js/custom/Local_graph.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph.js), [`_includes/semantic-prerequisites.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/semantic-prerequisites.html)
+관련 파일: [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/Linear_layout.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Linear_layout.js), [`assets/js/custom/Local_graph.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph.js), [`assets/js/custom/Local_graph_model.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph_model.js), [`_includes/semantic-prerequisites.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/semantic-prerequisites.html), [e4847b1d](https://github.com/math-jh/math-jh.github.io/commit/e4847b1d213c63a12a7412c1e9479c1591793fb5)
 {: .notice--info}
 
 사용자는 수학 글 사이의 인용 관계를 한눈에 보고 싶어 했다. 전체 글이 어떻게 이어지는지 살펴보는 화면과, 지금 읽는 글 주변의 선수·후속 글을 보여 주는 작은 그래프가 필요했다. 글을 점으로, 글 사이의 관계를 선으로 그리는 작업은 여기서 시작했다.
@@ -194,7 +194,7 @@ if (!after.has(toId)) return null;
 var before = requiredReach(toId, false);
 var ids = Array.from(after).filter(function (id) { return before.has(id); });
 ```
-{: data-filename="assets/js/custom/Graph_page.js · 일부 발췌"}
+{: data-filename="assets/js/custom/Graph_card.js · 일부 발췌"}
 
 A에서 B로 갈 수 없으면 그 방향의 경로는 없다. 갈 수 있다면 두 집합의 교집합이 필요한 글 목록이다. A에서 도달할 수 있고, 그곳에서 다시 B로 갈 수 있어야 A와 B 사이에 놓이기 때문이다. 화면에서는 반대 방향도 확인하므로, 두 글을 고른 순서가 선수·후속 관계를 결정하지 않는다.
 
@@ -262,7 +262,7 @@ var skipped = L.redundantRequired({
 });
 links = links.filter(function (l) { return !skipped.has(L.lid(l)); });
 ```
-{: data-filename="assets/js/custom/Local_graph.js · 일부 발췌"}
+{: data-filename="assets/js/custom/Local_graph_model.js · 일부 발췌"}
 
 사용자가 예로 든 미분과 도함수 글에서는 함수의 극한→연속함수→미분과 도함수가 한 줄로 이어지고, 함수의 극한에서 바로 오던 선은 사라졌다.
 
