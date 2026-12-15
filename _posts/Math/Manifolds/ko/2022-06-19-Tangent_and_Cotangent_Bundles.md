@@ -117,7 +117,7 @@ $$\mathbf{FVect}_\text{iso}\times\cdots\times\mathbf{FVect}_\text{iso}\rightarro
 ::: 예시 5
 $\Hom(-,-)$은 smooth functor이다. 임의의 두 isomorphism $f:V\rightarrow V'$, $g:W\rightarrow W'$이 주어져 있다 하자. 그럼 $\Hom(f,g)$는 $\Hom(V,W)$에서 $\Hom(V',W')$로의 linear map이며 아래 diagram
 
-{% diagram Math/Manifolds/Tangent_and_Cotangent_Bundles-2.svg width="7.22em" alt="Hom_functor" %}
+{% diagram Math/Manifolds/Tangent_and_Cotangent_Bundles-2.svg width="10.49em" alt="Hom_functor" %}
 
 을 commute하도록 한다. 이를 식으로 쓰면 $\Hom(f,g)(u)=g\circ u\circ f^{-1}$이라 할 수 있다. $\Hom(f,g)$가 $g$에 smooth하게 의존한다는 것을 쉽게 확인할 수 있다. 대응 $g\mapsto \Hom(f,g)$를 생각하자. 그럼 $\Hom(W,W')$의 basis $w_i^j$에 대하여,
 
