@@ -290,8 +290,8 @@ defaults:
       # keep their hero.)
 
 # Footer scripts — jquery + plugins 6종 + _main.js 를 이 순서대로 직접 서빙한다.
-# jQuery 가 head_scripts 와 여기서 두 번 로드되는 것은 의도된 구조다
-# (Blog_Development/Back_to_Top 글 참고).
+# jQuery 는 여기서 한 번만 부른다. 쓰는 곳이 이 플러그인들과 _main.js 뿐이고,
+# head_scripts 의 커스텀 스크립트는 jQuery 없이 돈다.
 footer_scripts:
   - /assets/js/vendor/jquery-min/jquery-3.6.0.min.js
   - /assets/js/plugins/jquery.fitvids.js
@@ -304,7 +304,6 @@ footer_scripts:
 
 # Head scripts
 head_scripts:
-  - /assets/js/vendor/jquery-min/jquery-3.6.0.min.js
   # katex-macros 는 커스텀 스크립트보다 먼저 — Xref_preview 가 parse 시점에
   # window.KATEX_DELIMITERS 를 읽는다
   - /assets/js/katex-macros.js
@@ -312,6 +311,7 @@ head_scripts:
   - /assets/js/custom/Latin_hyphens.js
   - /assets/js/custom/Color_scheme.js
   - /assets/js/custom/HiddenTopButton.js
+  - /assets/js/custom/Comments_view.js
   - /assets/js/custom/Comments.js
   - /assets/js/custom/Citation.js
   - /assets/js/custom/Multilingual.js

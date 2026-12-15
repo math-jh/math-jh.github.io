@@ -1,5 +1,5 @@
 /* marks.js — 두 이스터에그 보기(은하·웜홀)가 같이 쓰는 강조 표시.
- * 무엇을 켤지는 카드(../Graph_page.js 의 marks())가 정해 넘기고, 여기서는 별의 밝기·색과 글 이름만 다룬다.
+ * 무엇을 켤지는 카드(../Graph_card.js 의 marks())가 정해 넘기고, 여기서는 별의 밝기·색과 글 이름만 다룬다.
  *
  * marks = { focus, selected, pair: 글 id 또는 null, lit: Set(켜진 글), state(node): 'on'|'idle'|'off',
  *           links: [{ id, a, b, kind: 'on'|'soft'|'out' }], names: [{ id, title, main }] (중요한 것부터) }

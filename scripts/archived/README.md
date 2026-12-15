@@ -17,5 +17,15 @@ Moved here 2026-07-17 (dead-device sweep):
   triage snapshot from the 2026-05-28 link-normalizer work (see the
   Link_Normalizer workshop post). Frozen since; nothing calls them.
 
+Moved here 2026-12-15 (finished term-English sweep records):
+
+- `gloss_apply_20260721.md` + `gloss_backfill_review_recommendations.md` — the
+  2026-07-21 gloss backfill: the 346-item recommendation sheet and the apply log.
+  The live generator `scripts/term-extraction/gloss_backfill.py` writes only
+  `gloss_backfill_review.md`, which stays there.
+- `gen_flip_review.py` + `primary_flip_review.md` — one-time en→ko primary flip
+  candidate report (2026-07-18). The script imports `terms_usage_lint` from
+  `scripts/term-extraction/` and writes the report next to itself.
+
 Live tooling stays under `scripts/` (translation, comments, audit, diagrams/build.sh,
 index-monitor, dev, favicons, generate-thumbnails.js, reindex-pagefind.sh).

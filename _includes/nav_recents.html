@@ -26,7 +26,7 @@
 
 <li class="nav__recents-section nav__recents-section--comments">
   <span class="nav__sub-title nav__sub-title--no-link"><span class="material-icons md-12" style="vertical-align:-.2em">comment</span> {{ site.data.ui-text[_lang].recent_comments | default: "Recent comments" }}</span>
-  {%- comment -%} 항목(작성자 이름 포함)은 /comments/recent-<언어>.html 조각에서 Comments.js 가
+  {%- comment -%} 항목(작성자 이름 포함)은 /comments/recent-<언어>.html 조각에서 Comments_view.js 가
   불러와 채운다 — 모든 페이지의 HTML 에 댓글 작성자가 들어가지 않게 (_plugins/comment_fragments.rb,
   항목 마크업은 comments-recent.html). {%- endcomment %}
   <ul class="js-recent-comments" data-src="{{ '/comments/recent-' | append: _lang | append: '.html' | relative_url }}?v={{ site.time | date: '%s' }}"></ul>

@@ -17,6 +17,11 @@ _site/
 # 홈 타일 — 빌드 때 scripts/generate-thumbnails.js 가 다시 굽는다
 assets/images/Pages/Thumbnails/Files/*.jpeg
 
+# 루트의 이미지 — 작업 중 찍은 화면이 autopush 의 `git add -A` 에 실려 배포되지 않게
+/*.png
+/*.jpg
+/*.jpeg
+
 # Jekyll 초안
 _drafts/
 

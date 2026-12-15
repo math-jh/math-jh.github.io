@@ -28,7 +28,7 @@
       {%- if _c.date -%}
         {%- comment -%}
           서버 조판은 site.timezone(Asia/Seoul) 이라 KST 가 fallback 이다. JS 가
-          datetime 을 읽어 방문자 시간대로 다시 쓴다 (Comments.js :: localizeDates).
+          datetime 을 읽어 방문자 시간대로 다시 쓴다 (Comments_view.js :: localizeDates).
         {%- endcomment -%}
         <a class="comment__date" href="#comment-{{ _c.id | escape }}" itemprop="url">
           {%- comment -%} 저장된 date 는 UTC 문자열(...Z)이다. `date:` 필터는 site.timezone 을

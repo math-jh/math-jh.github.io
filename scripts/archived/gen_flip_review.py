@@ -9,7 +9,8 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "term-extraction"))
 from terms_usage_lint import (ROOT, POST_GLOB, load_entries, build_matcher,
                               boundary_ok, prose_lines, is_draft)
 import glob

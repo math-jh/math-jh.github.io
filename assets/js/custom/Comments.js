@@ -1,6 +1,7 @@
 // Anonymous static comments: submission, one-level replies, structured mentions,
 // edit requests, and deletion-key UI. No jQuery and no third-party comment-provider
-// assumptions.
+// assumptions. Fetching and displaying the comment list lives in Comments_view.js
+// (window.CommentsView), loaded before this file.
 window.commentsTurnstileLoaded = function () {
   document.dispatchEvent(new Event("comments:turnstile-ready"));
 };
@@ -8,58 +9,10 @@ window.commentsTurnstileLoaded = function () {
 (function () {
   "use strict";
 
-  // --- 안내(ⓘ): 호버·포커스는 CSS 가 연다. 여기서는 터치 기기용 클릭 토글만.
-  function initInfoToggles() {
-    document.querySelectorAll(".js-comment-info").forEach(function (info) {
-      var infoToggle = info.querySelector(".js-comment-info-toggle");
-      if (!infoToggle || infoToggle.dataset.bound) return;
-      infoToggle.dataset.bound = "true";
-      infoToggle.addEventListener("click", function () {
-        var open = info.hasAttribute("data-open");
-        if (open) info.removeAttribute("data-open");
-        else info.setAttribute("data-open", "");
-        infoToggle.setAttribute("aria-expanded", open ? "false" : "true");
-      });
-      document.addEventListener("click", function (event) {
-        if (!info.contains(event.target)) {
-          info.removeAttribute("data-open");
-          infoToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          info.removeAttribute("data-open");
-          infoToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-    });
-  }
-
-  // 댓글 목록과 사이드바 '최근 댓글'은 글 HTML 밖의 조각(/comments/…)에 있다. robots.txt 가
-  // 그 경로를 막아 검색엔진은 댓글을 보지 못하고, 브라우저에서는 여기서 불러와 끼운다
-  // (_plugins/comment_fragments.rb). data-src 가 없는 목록은 HTML 에 이미 들어 있는 것이다.
-  function loadFragment(el) {
-    return fetch(el.dataset.src, { credentials: "same-origin" }).then(function (response) {
-      if (!response.ok) throw new Error("fragment " + response.status);
-      return response.text();
-    }).then(function (html) {
-      el.innerHTML = html;
-      return el;
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
-    initInfoToggles();
-
-    // 사이드바는 댓글 영역이 없는 페이지(목록·홈)에도 있으므로 root 검사보다 앞에 둔다.
-    document.querySelectorAll(".js-recent-comments[data-src]").forEach(function (list) {
-      loadFragment(list).catch(function () {
-        list.innerHTML = '<li><span class="nav__recents-empty">—</span></li>';
-      });
-    });
-
     var root = document.querySelector(".js-comment-system");
     if (!root) return;
+    var V = window.CommentsView;
 
     var endpoint = (root.dataset.endpoint || "").replace(/\/$/, "");
     // dev 빌드(preview)에만 있다 — 있으면 쓰기·수정·삭제를 Worker 대신 대시보드 서버의
@@ -154,37 +107,7 @@ window.commentsTurnstileLoaded = function () {
       else delete element.dataset.state;
     }
 
-    // --- 작성 시각: 서버 조판은 KST(site.timezone)이고, 여기서 방문자 시간대로
-    // 다시 쓴다. Intl 이 없거나 datetime 이 깨져 있으면 KST 표기가 그대로 남는다.
-    function localizeDates() {
-      if (typeof Intl === "undefined" || !Intl.DateTimeFormat) return;
-      var formatter;
-      var full;
-      try {
-        formatter = new Intl.DateTimeFormat("en-CA", {
-          year: "numeric", month: "2-digit", day: "2-digit",
-          hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-        });
-        full = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", {
-          dateStyle: "long", timeStyle: "long"
-        });
-      } catch (_error) {
-        return;
-      }
-      root.querySelectorAll(".js-comment-time").forEach(function (node) {
-        var value = new Date(node.getAttribute("datetime"));
-        if (isNaN(value.getTime())) return;
-        var parts = {};
-        formatter.formatToParts(value).forEach(function (part) { parts[part.type] = part.value; });
-        if (!parts.year || !parts.hour) return;
-        node.textContent = parts.year + "-" + parts.month + "-" + parts.day +
-          " " + parts.hour + ":" + parts.minute;
-        node.title = full.format(value);
-      });
-    }
-    localizeDates();
-
-
+    V.localizeDates(root, lang);
 
     // --- Turnstile: interaction-only 라 사람으로 판정된 방문자에겐 위젯이 뜨지 않고,
     // 확인이 필요할 때만 이 자리에 나타난다.
@@ -530,35 +453,15 @@ window.commentsTurnstileLoaded = function () {
     });
     }
 
-    // 조각으로 들어온 목록은 페이지의 KaTeX auto-render(scripts.html, DOMContentLoaded)보다
-    // 늦으므로 따로 렌더한다. 옵션은 scripts.html 과 같게 둔다.
-    function renderMath(scope) {
-      if (typeof window.renderMathInElement !== "function") return;
-      window.renderMathInElement(scope, {
-        delimiters: window.KATEX_DELIMITERS,
-        macros: window.KATEX_MACROS,
-        ignoredClasses: ["no-math"],
-        strict: false,
-        throwOnError: false
-      });
-    }
-
-    // #comment-<id> 로 들어온 경우(사이드바 최근 댓글·알림 메일) 목록이 들어온 뒤에야 대상이 생긴다.
-    function revealTarget() {
-      if (location.hash.indexOf("#comment-") !== 0) return;
-      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) target.scrollIntoView();
-    }
-
     var list = root.querySelector(".js-comments");
     if (list && list.dataset.src) {
       list.setAttribute("aria-busy", "true");
-      loadFragment(list).then(function () {
+      V.loadFragment(list).then(function () {
         list.removeAttribute("aria-busy");
-        localizeDates();
+        V.localizeDates(root, lang);
         bindCommentForms(list);
-        renderMath(list);
-        revealTarget();
+        V.renderMath(list);
+        V.revealTarget();
       }).catch(function () {
         list.removeAttribute("aria-busy");
         var failed = document.createElement("p");

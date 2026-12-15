@@ -6,7 +6,7 @@
 #   /comments/recent-<ko|en>.html  사이드바 '최근 댓글' (_includes/comments-recent.html)
 #
 # 글 페이지(_includes/comments-providers/custom.html)와 사이드바(_includes/nav_recents.html)는
-# 이 주소만 data-src 로 들고, Comments.js 가 불러와 끼운다. robots.txt 가 /comments/ 를 막으므로
+# 이 주소만 data-src 로 들고, Comments_view.js 의 loadFragment 가 불러와 끼운다. robots.txt 가 /comments/ 를 막으므로
 # Googlebot 의 렌더러는 조각을 가져오지 않고, 렌더된 글에도 댓글이 없다. 경로는 이 파일·두
 # include 의 data-src·robots.txt 네 곳이 같이 안다 — 어긋나면 댓글이 조용히 사라지거나(404)
 # 다시 색인된다 (service-map contracts.comment-fragments).
