@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`_includes/social-share.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/social-share.html), [`_includes/brand-icon.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/brand-icon.html), [`_sass/minimal-mistakes/_page.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_page.scss), [`_sass/minimal-mistakes/_buttons.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_buttons.scss), [4c5e16f9](https://github.com/math-jh/math-jh.github.io/commit/4c5e16f9)
+관련 파일: [`_includes/social-share.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/social-share.html), [`_includes/brand-icon.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/brand-icon.html), [`_sass/minimal-mistakes/_page.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_page.scss), [`_sass/minimal-mistakes/_buttons.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_buttons.scss), [2fa0e14e](https://github.com/math-jh/math-jh.github.io/commit/2fa0e14e)
 {: .notice--info}
 
 글 아래의 공유 버튼은 minimal-mistakes 테마가 주는 그대로 Twitter, Facebook, LinkedIn 세 개였다. 사용자는 이 레포를 upstream과 견주어 보다가 이 버튼들을 손보기로 했고, 요청은 X로 이름을 바꾸고 LinkedIn 대신 다른 곳을 넣는 것이었다. 로고를 그리던 Font Awesome을 계속 부를 이유가 있는지도 같이 확인하게 했다.
@@ -31,7 +31,7 @@ group: features
 ```liquid
 <a href="https://twitter.com/intent/tweet?..." class="btn btn--twitter" ...><i class="fab fa-fw fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
 ```
-{: data-filename="_includes/social-share.html · 4c5e16f9 이전, 일부 생략"}
+{: data-filename="_includes/social-share.html · 2fa0e14e 이전, 일부 생략"}
 
 `fab fa-twitter`라는 클래스는 Font Awesome CSS가 있어야 그림이 된다. 그 CSS는 `head.html`이 jsDelivr CDN에서 `preload`로 따로 받고 있었다. 글 한 편을 열 때마다 외부 도메인 요청과 글꼴 파일이 하나 더 붙는데, 사이트에서 이 글꼴이 그리는 것은 공유 버튼과 footer의 GitHub 링크 정도였다. 아이콘 글꼴은 이미 Material Symbols를 쓰고 있었으므로 사용자는 그쪽으로 대체할 수 있는지 확인해 달라고 했다.
 

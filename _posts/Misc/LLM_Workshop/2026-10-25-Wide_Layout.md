@@ -19,7 +19,7 @@ group: theme
 
 ---
 
-관련 파일: [`_sass/minimal-mistakes/_variables.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_variables.scss), [`_sass/minimal-mistakes/_navigation.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_navigation.scss), [`_sass/minimal-mistakes/_sidebar.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_sidebar.scss), [`_sass/minimal-mistakes/_page.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_page.scss), [2456d06e](https://github.com/math-jh/math-jh.github.io/commit/2456d06e), [135af2ef](https://github.com/math-jh/math-jh.github.io/commit/135af2ef)
+관련 파일: [`_sass/minimal-mistakes/_variables.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_variables.scss), [`_sass/minimal-mistakes/_navigation.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_navigation.scss), [`_sass/minimal-mistakes/_sidebar.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_sidebar.scss), [`_sass/minimal-mistakes/_page.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_page.scss), [71713cf0](https://github.com/math-jh/math-jh.github.io/commit/71713cf0), [2c756526](https://github.com/math-jh/math-jh.github.io/commit/2c756526)
 {: .notice--info}
 
 여느 블로그처럼 이 사이트도 넓은 화면에서는 본문 양옆에 여백이 많이 남았다. 바탕으로 쓰는 minimal-mistakes 테마가 전체 너비를 제한하는 영향도 있었다. 사용자는 큰 모니터에서 그 여백이 다소 과하다고 느꼈고, 본문 폭은 유지하면서 양쪽 사이드바를 넓히자고 했다. 함께 살펴보니 사이드바와 목차의 글자도 의도보다 작았다.

@@ -20,7 +20,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/dependency-classifier/criteria.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/criteria.md), [`linkdep_pipeline.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_pipeline.py), [`linkdep_prompts.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_prompts.py), [`linkdep_tick.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_tick.py), [`linkdep_models.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_models.py), [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`scripts/dashboard/linkdeps.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/linkdeps.js), [커밋 c07ba1ef](https://github.com/math-jh/math-jh.github.io/commit/c07ba1ef), [커밋 449885ee](https://github.com/math-jh/math-jh.github.io/commit/449885ee), [커밋 4ae2de33](https://github.com/math-jh/math-jh.github.io/commit/4ae2de33), [커밋 fd825cc5](https://github.com/math-jh/math-jh.github.io/commit/fd825cc5)
+관련 파일: [`scripts/dependency-classifier/criteria.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/criteria.md), [`linkdep_pipeline.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_pipeline.py), [`linkdep_prompts.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_prompts.py), [`linkdep_tick.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_tick.py), [`linkdep_models.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/linkdep_models.py), [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`scripts/dashboard/linkdeps.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/linkdeps.js), [커밋 7749cf68](https://github.com/math-jh/math-jh.github.io/commit/7749cf68), [커밋 d3cdbfff](https://github.com/math-jh/math-jh.github.io/commit/d3cdbfff), [커밋 16543918](https://github.com/math-jh/math-jh.github.io/commit/16543918), [커밋 7580eefb](https://github.com/math-jh/math-jh.github.io/commit/7580eefb)
 {: .notice--info}
 
 시작은 엉뚱한 질문이었다. 사용자가 Laya라는 판정 모델을 이 Pi에서 돌릴 수 있느냐고 물었는데, 물은 이유는 따로 있었다.
@@ -57,7 +57,7 @@ if len(set(votes.values())) == 1 and not precedent_split:
     rec["final"] = {"relation": relation, "by": "unanimous", "at": now}
     records[lid] = dc.ledger.Record(relation, True)
 ```
-{: data-filename="scripts/dependency-classifier/shadow_pipeline.py · 449885ee 시점, 일부 발췌"}
+{: data-filename="scripts/dependency-classifier/shadow_pipeline.py · d3cdbfff 시점, 일부 발췌"}
 
 `vote`는 차수마다 Step 4를 거쳤으면 그 답을, 아니면 Step 1의 답을 그 차수의 표로 친다. `precs`에는 Step 4를 거친 차수만 들어가므로, 판례 선택이 갈렸는지는 그런 차수가 둘 이상일 때만 따지고, "해당 없음"(`none`)을 고른 것도 하나의 선택으로 센다. 표 셋이 같고 판례도 갈리지 않으면 그 관계가 `reviewed: true`로 섀도 원장에 들어간다. 표가 하나라도 다르거나 판례가 갈리면 링크는 표와 판례, 걸린 쟁점을 달고 사람의 판정 대기로 간다. 11월 10일부터는 판례 선택이 갈려도 표 셋이 같으면 확정하고, 판례를 쓴 링크는 뒤에 나오는 감사 표본에서 더 자주 뽑는다.
 
@@ -145,7 +145,7 @@ _credit_cli("exhausted", "--kind", refusal, "--detail", detail[:300], "--by", CR
 ```
 {: data-filename="scripts/dependency-classifier/linkdep_models.py · 일부 생략, 주석 번역·요약"}
 
-거절 판정(`_credit_refusal`)은 HTTP 401·403이면 `auth`, 응답이나 stderr에 `credit balance`·`purchase credits`·`add funds`가 있으면 `credit`이고, 그 밖의 실패는 거절이 아니라 평소의 오류로 넘어간다. 거절이면 라우터에 `exhausted`를 알리고 같은 요청을 구독으로 다시 부르므로 크레딧이 바닥나도 S2는 멈추지 않는다. 어느 쪽이 냈는지는 `usage["billing"]`에 `credit`이나 `subscription`으로 남는다([커밋 cc4b92fa](https://github.com/math-jh/math-jh.github.io/commit/cc4b92fa)).
+거절 판정(`_credit_refusal`)은 HTTP 401·403이면 `auth`, 응답이나 stderr에 `credit balance`·`purchase credits`·`add funds`가 있으면 `credit`이고, 그 밖의 실패는 거절이 아니라 평소의 오류로 넘어간다. 거절이면 라우터에 `exhausted`를 알리고 같은 요청을 구독으로 다시 부르므로 크레딧이 바닥나도 S2는 멈추지 않는다. 어느 쪽이 냈는지는 `usage["billing"]`에 `credit`이나 `subscription`으로 남는다([커밋 9632b3e7](https://github.com/math-jh/math-jh.github.io/commit/9632b3e7)).
 
 S1에도 같은 꼴의 대체 경로가 11월 28일부터 있다. 쿼터 게이트가 Antigravity를 닫고 있으면 `available("S1")`은 `gemini-credit usable`이 참인지(키가 있고 거절 뒤 재확인을 기다리는 상태가 아닌지)를 보고, 참이면 같은 프롬프트를 `gemini-credit generate`로 Gemini API의 선불 크레딧에 보낸다. agy와 달리 API는 모델 ID가 필요해서 agy가 이 에이전트에 쓰는 `gemini-4-neon`을 적고, agy의 effort를 사고 수준으로, 에이전트 파일을 시스템 지시로 넘기며, Flex 티어를 먼저 쓰다가 Flex가 바쁘면 표준 티어로 간다. 거절되거나 깨진 호출은 닫힌 게이트처럼 차수를 멈추고 다음 실행이 이어받는다. 분류기 쪽에는 지출 상한이 없고, `usage["billing"]`은 `gemini-api`로 티어와 비용(USD)이 같이 남는다.
 
@@ -177,7 +177,7 @@ def relation_of(site, lid)
   nil
 end
 ```
-{: data-filename="_plugins/graph_data.rb · 4ae2de33 이전, 일부 발췌"}
+{: data-filename="_plugins/graph_data.rb · 16543918 이전, 일부 발췌"}
 
 두 원장을 프로덕션, 섀도 순으로 보면서, 레코드가 없거나 값이 `requires-review`처럼 세 관계가 아니면 다음 원장으로 넘어간다. 프로덕션에 받을 값이 있으면 거기서 끝나므로 승격 전까지는 프로덕션이 이긴다. 빈 섀도 원장으로 클린 빌드한 `dependencies-{ko,en}.json`은 바꾸기 전과 바이트 단위로 같았다.
 

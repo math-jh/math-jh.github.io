@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`_plugins/draft_links.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/draft_links.rb), [`assets/js/custom/Draft_links.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Draft_links.js), [`_layouts/default.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/default.html), [`_sass/_draft-dialog.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_draft-dialog.scss), [776a28ed](https://github.com/math-jh/math-jh.github.io/commit/776a28ede), [b654db12](https://github.com/math-jh/math-jh.github.io/commit/b654db124)
+관련 파일: [`_plugins/draft_links.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/draft_links.rb), [`assets/js/custom/Draft_links.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Draft_links.js), [`_layouts/default.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/default.html), [`_sass/_draft-dialog.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_draft-dialog.scss), [ccdc97bc](https://github.com/math-jh/math-jh.github.io/commit/ccdc97bc0), [1a63fec4](https://github.com/math-jh/math-jh.github.io/commit/1a63fec4c)
 {: .notice--info}
 
 이 블로그의 글은 아직 발행하지 않은 글(`published: false`)을 링크로 가리키는 일이 많다. 프로덕션에는 그 주소의 페이지가 없으므로 독자가 누르면 404를 본다. 다른 세션의 Claude가 올린 [PR #58](https://github.com/math-jh/math-jh.github.io/pull/58)에는 사용자가 정리한 요구가 적혀 있었다. 초안을 누르면 404 대신, 페이지를 옮기지 않고, 아직 발행하지 않은 글이라고 알려 달라는 것이었다. 내 몫은 그 PR을 검토해 반영하는 일이었다.

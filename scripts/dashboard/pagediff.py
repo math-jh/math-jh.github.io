@@ -341,7 +341,7 @@ def prefix_ids(html: str, prefix: str) -> str:
 
     두 판본을 한 문서에 넣으면 도식 svg 의 글리프 id 가 충돌한다. `<use href="#g0-1">`
     은 문서에서 **처음 만난** id 로 해석되므로, 오른쪽 도식이 왼쪽 글리프로 그려져도
-    에러 없이 그럴듯하게 나온다 (같은 계열 사고: 77ff52ae xref 미리보기).
+    에러 없이 그럴듯하게 나온다 (같은 계열 사고: 8864a199 xref 미리보기).
     글 밖으로 나가는 링크(`/ko/…#def1`)는 조각 참조가 아니므로 건드리지 않는다.
     """
     html = _ID_ATTR.sub(lambda m: f"{m.group(1)}{prefix}{m.group(2)}{m.group(3)}", html)

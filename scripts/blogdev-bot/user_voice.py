@@ -15,9 +15,9 @@ Marvin 은 git history 와 파일만 본다. 그래서 "무엇이 바뀌었는�
 같은 역할로 들어온다. 아래 DROP 과 길이 상한이 그것들을 걷어낸다.
 
 사용법:
-    user_voice.py --shas 39f3b5c9,7b2413f8        커밋 날짜에서 창을 잡는다
+    user_voice.py --shas 1ac45ed6,ee79c717        커밋 날짜에서 창을 잡는다
     user_voice.py --since 2026-08-07 --until 2026-08-09
-    user_voice.py --shas 39f3b5c9 --grep '미분|매크로'
+    user_voice.py --shas 1ac45ed6 --grep '미분|매크로'
 """
 
 from __future__ import annotations

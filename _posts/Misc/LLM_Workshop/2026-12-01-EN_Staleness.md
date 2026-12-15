@@ -19,7 +19,7 @@ group: admin
 
 ---
 
-관련 파일: [`scripts/translation/en_staleness.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/en_staleness.py), [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/translation/ko_followup_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/ko_followup_worker.py), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [`scripts/dashboard/app.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/app.js), [0182c449](https://github.com/math-jh/math-jh.github.io/commit/0182c449456094ecf90b81a9dd530f7777a8f6a4)
+관련 파일: [`scripts/translation/en_staleness.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/en_staleness.py), [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/translation/ko_followup_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/ko_followup_worker.py), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [`scripts/dashboard/app.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/app.js), [a3a37560](https://github.com/math-jh/math-jh.github.io/commit/a3a3756055415b99283fca3de93f5db71034e32f)
 {: .notice--info}
 
 12월 1일, 사용자는 Pi에 LLM을 더 붙일 자리를 찾다가 이미 번역된 EN 글 몇 편을 표본으로 읽혀 보라고 했다. 번역 품질에는 손볼 것이 거의 없었다. 대신 멱급수 글의 EN이 9월 판본에 멈춰 있었다. KO는 11월 말에 수렴역 예시 네 개와 코시 곱 문단이 더해졌는데, EN에는 그 어느 것도 없었다.

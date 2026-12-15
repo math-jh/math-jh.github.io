@@ -215,7 +215,7 @@ def list_snapshots() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("ref", nargs="?", help="git ref (예: b5854713^)")
+    ap.add_argument("ref", nargs="?", help="git ref (예: 2b09d310^)")
     ap.add_argument("--force", action="store_true", help="이미 있어도 다시 빌드")
     ap.add_argument("--keep", action="store_true", help="빌드 트리를 지우지 않는다 (디버깅)")
     ap.add_argument("--list", action="store_true", help="스냅샷 목록")

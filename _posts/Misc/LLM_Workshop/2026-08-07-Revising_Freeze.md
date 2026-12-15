@@ -183,7 +183,7 @@ freeze: --apply 는 clean 워킹트리에서만 동작한다. 커밋되지 않�
  M assets/images/Pages/Thumbnails/Files/Homological_Algebra.jpeg
  M assets/images/Pages/Thumbnails/Files/Linear_Algebra.jpeg
 ```
-{: data-filename="freeze_revising_posts.py --apply · efc7b0f0 시점, 출력 예시"}
+{: data-filename="freeze_revising_posts.py --apply · 3d8d4e5f 시점, 출력 예시"}
 
 build가 exit 1로 죽고 deploy는 skip됐다. 같은 이유로 두 번 연속 실패한 뒤에 두 군데를 고쳤다. 동결은 git 이력만 있으면 되는 작업이라 단계를 Checkout 바로 다음으로 올렸고, 가드의 검사 범위는 `git status --porcelain -- _posts`로 좁혔다.
 

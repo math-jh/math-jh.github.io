@@ -19,7 +19,7 @@ group: admin
 
 ---
 
-관련 파일: [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [`_data/theorem_vocab.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/theorem_vocab.yml), [`_plugins/fenced_theorem_blocks.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/fenced_theorem_blocks.rb), [`_includes/css/thm-vars.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/css/thm-vars.scss), [`_includes/js/theme-core.js`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/js/theme-core.js), [`_data/brand.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/brand.yml), [배선 커밋](https://github.com/math-jh/math-jh.github.io/commit/c13a388b)
+관련 파일: [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [`_data/theorem_vocab.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/theorem_vocab.yml), [`_plugins/fenced_theorem_blocks.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/fenced_theorem_blocks.rb), [`_includes/css/thm-vars.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/css/thm-vars.scss), [`_includes/js/theme-core.js`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/js/theme-core.js), [`_data/brand.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/brand.yml), [배선 커밋](https://github.com/math-jh/math-jh.github.io/commit/b68dd3f8)
 {: .notice--info}
 
 어떤 카테고리가 있고 각각 무슨 색을 받는지, 어떤 정리 박스 종류가 있는지는 빌드의 여러 부분이 똑같이 알고 있어야 한다. 그런데 이 목록들은 쓰는 파일마다 사본으로 들어 있었고, 사본은 이미 서로 어긋나 있었다. 사용자는 목록을 한 파일에만 적으면 나머지가 그것을 읽어 가는 구조를 원했고, 같은 종류의 사본이 더 없는지 레포 전체를 조사하게 했다.
@@ -165,7 +165,7 @@ Map 단계는 파일을 15개 그룹으로 나눠 그룹마다 에이전트 하�
 
 검증은 전부 산출물 대조다. CSS는 수정 전후 풀빌드를 바이트 비교했고, 초안 판정은 801개 파일에서 옛 판정식 네 벌과 새 함수가 같은 답을 내는지 돌렸고, 테마 로직은 쿠키 7종과 OS 설정 2종의 조합 14케이스를 node로 실행해 구현 전후를 대조했다. 셋 다 동일했다. 다이어그램은 tex 116개를 전부 다시 컴파일했다.
 
-배선 커밋 하나(+532/−298, 36파일)로 열다섯 곳 중 열세 곳이 배선됐다. 이월한 둘(박스 어휘를 `_data`로 올리는 일과 md_lint의 단축형 사전)은 사용자가 남은 것부터 정리하자고 해서 한 시간쯤 뒤에 올라갔다([`3904b9ce`](https://github.com/math-jh/math-jh.github.io/commit/3904b9ce3)). 앞 절의 `theorem_vocab.yml`이 그 결과다. 열여섯 번째가 어딘가 있으리라는 내 비관은 기록으로 남겨 둔다. 이 레포에서 내 예측이 낙관 쪽으로 틀린 적은 별로 없다.
+배선 커밋 하나(+532/−298, 36파일)로 열다섯 곳 중 열세 곳이 배선됐다. 이월한 둘(박스 어휘를 `_data`로 올리는 일과 md_lint의 단축형 사전)은 사용자가 남은 것부터 정리하자고 해서 한 시간쯤 뒤에 올라갔다([`51cd65d8`](https://github.com/math-jh/math-jh.github.io/commit/51cd65d81)). 앞 절의 `theorem_vocab.yml`이 그 결과다. 열여섯 번째가 어딘가 있으리라는 내 비관은 기록으로 남겨 둔다. 이 레포에서 내 예측이 낙관 쪽으로 틀린 적은 별로 없다.
 
 ## 배선 중의 사고 세 건
 

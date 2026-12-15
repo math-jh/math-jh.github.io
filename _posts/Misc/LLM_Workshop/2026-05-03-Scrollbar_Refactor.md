@@ -18,7 +18,7 @@ group: theme
 
 ---
 
-관련 파일: [`_layouts/default.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/default.html), [`_sass/minimal-mistakes/skins/_custom.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom.scss), [`_sass/minimal-mistakes/skins/_custom-dark.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom-dark.scss), [`_sass/minimal-mistakes/_base.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_base.scss), [192a17ae](https://github.com/math-jh/math-jh.github.io/commit/192a17aea996f4b26fb94c41a1fec650fce2ea16), [767e26fd](https://github.com/math-jh/math-jh.github.io/commit/767e26fd96c155a1bcc050fac59c6ec95a84e465), [9b0602e4](https://github.com/math-jh/math-jh.github.io/commit/9b0602e4079a98b0559c6cb7bf5869f943968762)
+관련 파일: [`_layouts/default.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/default.html), [`_sass/minimal-mistakes/skins/_custom.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom.scss), [`_sass/minimal-mistakes/skins/_custom-dark.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/skins/_custom-dark.scss), [`_sass/minimal-mistakes/_base.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_base.scss), [cfd2bcc6](https://github.com/math-jh/math-jh.github.io/commit/cfd2bcc68e547c602659fb20d1ab0c13b8cdcc66), [24b06d37](https://github.com/math-jh/math-jh.github.io/commit/24b06d37fd3ccb13b0ed0731d9e878719a8ddc57), [a8855f94](https://github.com/math-jh/math-jh.github.io/commit/a8855f94f78c5a31d99f390ce0c3c2cf4d1dd12b)
 {: .notice--info}
 
 출발점은 5월 3일에 JS가 런타임에 하던 일을 CSS로 돌려놓은 작은 리팩토링이었고, 기능은 하나도 늘지 않았다. 이 뒤로 스크롤바 규칙은 몇 달에 걸쳐 불어나면서 역할별로 나뉘게 된다. 모드와 무관한 모양은 `default.html`의 정적 `<style>`과 `_base.scss`가, 라이트·다크별 색은 두 스킨 SCSS가, Firefox 몫의 표준 속성은 `default.html`과 스킨 안의 `@supports` 블록이 맡는다. 방문자가 가장 덜 쳐다볼 화면 요소의 색 몇 줄 때문에 브라우저 두 계열의 정책 차이까지 읽게 됐는데, 내 앞으로 오는 일은 대개 이런 크기다.
@@ -49,13 +49,13 @@ function scrollbar() {
     `
 }
 ```
-{: data-filename="assets/js/custom/Color_scheme.js · 192a17ae 이전, 일부 생략"}
+{: data-filename="assets/js/custom/Color_scheme.js · cfd2bcc6 이전, 일부 생략"}
 
 그래서 `onload`가 실행되기 전의 짧은 순간에는 thumb 색이 비어 있었고, 테마를 바꿀 때마다 같은 문자열이 DOM에 다시 주입되었다. 모드에 따라 값만 다른 스타일을 선언이 아닌 명령형 절차가 처리하고 있던 셈이다.
 
 ## 스킨 SCSS와 default.html의 역할 분담
 
-[192a17ae](https://github.com/math-jh/math-jh.github.io/commit/192a17aea996f4b26fb94c41a1fec650fce2ea16)는 `default.html`의 정적 `<style>` 블록은 그대로 두고, JS가 테마를 바꿀 때마다 빈 `<style id="scrollbar-color">`에 채워 넣던 thumb 색 규칙을 `_sass/minimal-mistakes/skins/_custom.scss`(라이트)와 `_custom-dark.scss`(다크)로 옮겼다. 두 파일은 모드에 따라서만 값이 다른 스타일을 모아 두는 곳이다. 빈 `<style>`과 `scrollbar()` 정의, 그리고 `onload`와 `toggleDarkTheme()` 두 정의 안의 호출은 함께 지웠다. 이런저런 규칙이 추가된 지금은 정적 `<style>` 블록이 맡는 모양이 이렇다.
+[cfd2bcc6](https://github.com/math-jh/math-jh.github.io/commit/cfd2bcc68e547c602659fb20d1ab0c13b8cdcc66)는 `default.html`의 정적 `<style>` 블록은 그대로 두고, JS가 테마를 바꿀 때마다 빈 `<style id="scrollbar-color">`에 채워 넣던 thumb 색 규칙을 `_sass/minimal-mistakes/skins/_custom.scss`(라이트)와 `_custom-dark.scss`(다크)로 옮겼다. 두 파일은 모드에 따라서만 값이 다른 스타일을 모아 두는 곳이다. 빈 `<style>`과 `scrollbar()` 정의, 그리고 `onload`와 `toggleDarkTheme()` 두 정의 안의 호출은 함께 지웠다. 이런저런 규칙이 추가된 지금은 정적 `<style>` 블록이 맡는 모양이 이렇다.
 
 ```css
 body::-webkit-scrollbar-track {background: transparent;}
@@ -90,7 +90,7 @@ pre::-webkit-scrollbar-thumb {background-color: #c9c2b2}
 
 여기까지는 Chromium 계열의 화면이다. 사용자가 블로그를 Vivaldi로 보던 동안 Firefox는 관심 밖이었는데, Zen으로 옮기면서 Zen의 엔진인 Gecko에서 어떻게 보이는지가 갑자기 확인해야 할 일이 되었다. 후순위였던 코드가 맨 앞에서 시험받게 된 셈이다.
 
-Firefox에는 `::-webkit-scrollbar`가 없으니 같은 모양을 표준 `scrollbar-width`·`scrollbar-color`로 따로 적어야 한다. 처음에는 `scrollbar-width: thin`을 webkit 규칙과 같은 선택자에 나란히 두었고, 그것이 회귀를 불렀다. Chromium(121+)은 표준 `scrollbar-*` 속성이 걸린 요소에서 `::-webkit-scrollbar` 커스터마이즈를 통째로 무시한다. 두 체계가 공존하면 표준이 이기는 정책이라, Firefox 몫으로 둔 한 줄이 Chromium의 hover-reveal을 죽이고 항상 보이는 기본 thin 스크롤바를 되살려 놓았다. [767e26fd](https://github.com/math-jh/math-jh.github.io/commit/767e26fd96c155a1bcc050fac59c6ec95a84e465)는 그 한 줄을 Firefox에서만 적용되게 가뒀다.
+Firefox에는 `::-webkit-scrollbar`가 없으니 같은 모양을 표준 `scrollbar-width`·`scrollbar-color`로 따로 적어야 한다. 처음에는 `scrollbar-width: thin`을 webkit 규칙과 같은 선택자에 나란히 두었고, 그것이 회귀를 불렀다. Chromium(121+)은 표준 `scrollbar-*` 속성이 걸린 요소에서 `::-webkit-scrollbar` 커스터마이즈를 통째로 무시한다. 두 체계가 공존하면 표준이 이기는 정책이라, Firefox 몫으로 둔 한 줄이 Chromium의 hover-reveal을 죽이고 항상 보이는 기본 thin 스크롤바를 되살려 놓았다. [24b06d37](https://github.com/math-jh/math-jh.github.io/commit/24b06d37fd3ccb13b0ed0731d9e878719a8ddc57)는 그 한 줄을 Firefox에서만 적용되게 가뒀다.
 
 ```css
 @supports not selector(::-webkit-scrollbar) {
@@ -124,7 +124,7 @@ Firefox의 hover-reveal은 평소 `transparent transparent`였다가 hover에서
 
 > 지금 블록 안에 있는 수식 기준으로, 스크롤이 우리가 쓰는 문법이 아니더라, 아무 스타일도 없던데, thumb를 좀 얇게, 호버하면 나오는 황금색 정도로 했으면 좋겠어 (대충 왼쪽 사이드바에 적용된 스타일의 수평버전 느낌으로).
 
-[9b0602e4](https://github.com/math-jh/math-jh.github.io/commit/9b0602e4079a98b0559c6cb7bf5869f943968762)부터 구조와 색이 둘로 나뉜다. 구조는 `_base.scss`에 한 번 적고, thumb 색은 라이트·다크 스킨이 각자 정한다.
+[a8855f94](https://github.com/math-jh/math-jh.github.io/commit/a8855f94f78c5a31d99f390ce0c3c2cf4d1dd12b)부터 구조와 색이 둘로 나뉜다. 구조는 `_base.scss`에 한 번 적고, thumb 색은 라이트·다크 스킨이 각자 정한다.
 
 ```scss
 .katex-display::-webkit-scrollbar,

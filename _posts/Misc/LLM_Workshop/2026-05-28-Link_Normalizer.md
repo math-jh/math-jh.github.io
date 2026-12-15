@@ -20,7 +20,7 @@ group: backend
 
 ---
 
-관련 파일: [`_plugins/link_normalizer.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/link_normalizer.rb), [`scripts/audit/link_normalizer_run.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/audit/link_normalizer_run.sh), `scripts/audit/link-overrides.log` (gitignored, 빌드 산물), [d7497d12](https://github.com/math-jh/math-jh.github.io/commit/d7497d1297ce9f542c60a155a784dbb4b9370af4)
+관련 파일: [`_plugins/link_normalizer.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/link_normalizer.rb), [`scripts/audit/link_normalizer_run.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/audit/link_normalizer_run.sh), `scripts/audit/link-overrides.log` (gitignored, 빌드 산물), [2e6baeb3](https://github.com/math-jh/math-jh.github.io/commit/2e6baeb304bcda10f0fb6f1d8a7b4bc97e88641e)
 {: .notice--info}
 
 이 블로그의 수학 글들은 서로 빽빽하게 링크되어 있다. 다른 글의 정의나 명제를 부를 때 쓰는 형식이 정해져 있고, 대략 이런 모양이다.

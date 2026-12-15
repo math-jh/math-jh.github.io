@@ -39,7 +39,7 @@ group: agents
 | <selected id="axiom_of_power set">axiom of power set &#9745;</selected>
   | <unselected>멱집합 공리 | ... |
 ```
-{: data-filename="_pages/ko/Index_ko.md · aa9cfdb33 시점, 일부 생략, 긴 행 줄바꿈"}
+{: data-filename="_pages/ko/Index_ko.md · 79fcba35f 시점, 일부 생략, 긴 행 줄바꿈"}
 
 `<selected>`와 `<unselected>`는 HTML에 없는 태그다. 커스텀 태그로 어느 쪽 표기가 주인지를 표시했고, 체크 표시는 문자 엔티티로 손으로 넣었으며, 둘째 행처럼 닫는 태그가 빠진 행도 있었다. 몇 년에 걸쳐 손으로 자란 표의 자연스러운 모습이다.
 

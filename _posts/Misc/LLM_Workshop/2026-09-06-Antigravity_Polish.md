@@ -20,7 +20,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/translation/ko_followup_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/ko_followup_worker.py), [`scripts/translation/section_anchor_gate.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/section_anchor_gate.py), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [`scripts/dashboard/app.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/app.js), [`_config.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_config.yml), [bae7209a](https://github.com/math-jh/math-jh.github.io/commit/bae7209a), [1b843225](https://github.com/math-jh/math-jh.github.io/commit/1b843225), [ee57d48d](https://github.com/math-jh/math-jh.github.io/commit/ee57d48d)
+관련 파일: [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/translation/ko_followup_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/ko_followup_worker.py), [`scripts/translation/section_anchor_gate.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/section_anchor_gate.py), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [`scripts/dashboard/app.js`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/app.js), [`_config.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_config.yml), [4ce6215f](https://github.com/math-jh/math-jh.github.io/commit/4ce6215f), [91391a5f](https://github.com/math-jh/math-jh.github.io/commit/91391a5f), [6429b860](https://github.com/math-jh/math-jh.github.io/commit/6429b860)
 {: .notice--info}
 
 폴리싱 패스를 붙일 때 EN 코퍼스는 전부 Kimi의 번역이었다. 사용자는 같은 엔진으로 자기 결과를 검토시키는 구도를 피했다.
@@ -100,7 +100,7 @@ minimal Korean correction or addition
 
 후보는 `review_ko_findings`가 `codex exec --sandbox read-only --ephemeral`에 KO 전문과 함께 넘겨, 후보마다 `VALID`·`FALSE`·`UNSURE`와 최소 수정안을 받는다. 여기서도 전후 해시를 비교한다. 호출이나 파싱이 실패한 후보는 판정 없이 남긴다. 숨기면 오류가 없다는 뜻으로 읽힌다.
 
-무엇을 지적할 수 있는지는 9월 29일에 사용자가 대시보드 대기열을 보다가 짚었다([97a73ec1](https://github.com/math-jh/math-jh.github.io/commit/97a73ec1)).
+무엇을 지적할 수 있는지는 9월 29일에 사용자가 대시보드 대기열을 보다가 짚었다([012af0f8](https://github.com/math-jh/math-jh.github.io/commit/012af0f8)).
 
 > 지금 번역 크론이 돌면서 원문 지적을 하는데, 공통적으로 (1) \x,\y 등은 이 블로그에서 사용하는 표준적인 매크로인데 계속 지적을 한다. 프롬프트 수정이 필요하다. 이런 식으로 매크로 몇개 넣기보다는, 프롬프트에 GUIDELINE-Translate 혹은 GUIDELINE-Edit 등을 보게 하면 될 것 같다. (2) 지금 대기중인 Derivatives 글 같은 경우에는 애초에 얘가 지적할 사안이 아니다. 수학적인 내용이 아니고, 애초에 이건 우리가 terms.yml에서 derivatives를 등재할 때, primary:en으로 썼지만, calculus 카테고리는 교양수학인 걸 고려해서 한글로 쓰기로 합의 본 사안이다.
 
@@ -192,7 +192,7 @@ return _diff("".join(scoped), current, f"a/{path}", f"b/{path}")
 
 바뀌지 않은 덩어리는 기준 판본의 줄을 그대로 옮긴다. 바뀐 덩어리가 어느 지적의 줄 범위 앞뒤 두 줄(`FINDING_CHANGE_RADIUS`) 안에 걸치면 기준 판본의 줄을 남기고, 걸치지 않으면 현재 판본의 줄로 채운다. 이렇게 만든 `scoped`를 옛 쪽, 현재 KO를 새 쪽으로 diff를 뜨면 지적 근처의 수정만 변경으로 나온다. 범위 밖에서 고친 곳은 양쪽 줄이 같아서 diff에 나타나지 않고, 맥락 줄도 어디서나 현재 문구가 된다. 범위 밖을 거꾸로 기준 판본으로 채우면, 반경 바로 밖에서 고쳐진 정의가 맥락 줄에 옛 문구로 실린다. diff가 조각인 만큼 두 모델에게 현재 KO 전문도 `CURRENT KO`로 준다.
 
-Antigravity가 치환 블록을 내면 `validate_translation`과 새로 생긴 `lint_latex`·`lint_structure` 지적이 결정론 게이트가 된다. 통과한 후보는 Codex가 원 지적, KO·EN diff, `CURRENT KO`, `FINAL EN`으로 판정한다. EN diff가 비면 `FINAL EN`이 고친 뜻을 이미 담는지를 본다. 이 판정을 두 질문으로 나눈 것은 10월 31일 밤 사용자의 지적 뒤다([c3cc3ba2](https://github.com/math-jh/math-jh.github.io/commit/c3cc3ba2)).
+Antigravity가 치환 블록을 내면 `validate_translation`과 새로 생긴 `lint_latex`·`lint_structure` 지적이 결정론 게이트가 된다. 통과한 후보는 Codex가 원 지적, KO·EN diff, `CURRENT KO`, `FINAL EN`으로 판정한다. EN diff가 비면 `FINAL EN`이 고친 뜻을 이미 담는지를 본다. 이 판정을 두 질문으로 나눈 것은 10월 31일 밤 사용자의 지적 뒤다([5a2df2b0](https://github.com/math-jh/math-jh.github.io/commit/5a2df2b0)).
 
 > 하나 후속워커에서 거절당했어. 근데 왜 후속워커가 영어를 기준으로 생각하는지 모르겠네. 영어는 자기가 수정해야 하는거지 기준이 아닌데.
 
@@ -230,6 +230,6 @@ reason the post supports. ...
 
 10월 10일부터는 `_record_wait`가 `ko_followup_wait` = {request, count, at, reason}을 state에 쓰고, 횟수는 같은 요청 키 동안만 이어진다. 서버는 횟수가 `FOLLOWUP_STUCK_AFTER = 2` 이상이면 행에 `후속 처리 막힘 N회: 사유`를 붙인다. 한 번은 정상이다(체크해 두고 KO를 고치기 전에 워커가 먼저 도는 일이 흔하다). 색은 거절의 `--bad`와 갈라 `--warn`이다. 거절은 사람이, 막힘은 조건(KO 변경, 락, 치환 실패)이 풀어야 한다. 체크를 풀어도 다음 실행까지는 서버가 막힘을 내보내므로, 태그는 항상 렌더하고 체크 상태로 `hidden`만 토글한다.
 
-10월 31일부터 감사 필드를 지우는 곳은 후속 판정 통과 하나다([24838908](https://github.com/math-jh/math-jh.github.io/commit/24838908)). 대시보드는 `verify_ko_typos`가 비면 해소로 읽으므로(`ko_typos.py` 계약), 다른 경로가 비우면 지적이 에러 없이 사라진다. Phase 4 재검증이 `None`으로 덮던 경로와 drift 재번역이 항목을 새 dict로 갈아 끼우던 경로가 그랬다. 이때부터 아홉 필드를 `KO_AUDIT_FIELDS`로 모아 `_clear_completed`가 쓰고, 나머지 경로는 `merge_ko_audit`을 거친다.
+10월 31일부터 감사 필드를 지우는 곳은 후속 판정 통과 하나다([d455c5a1](https://github.com/math-jh/math-jh.github.io/commit/d455c5a1)). 대시보드는 `verify_ko_typos`가 비면 해소로 읽으므로(`ko_typos.py` 계약), 다른 경로가 비우면 지적이 에러 없이 사라진다. Phase 4 재검증이 `None`으로 덮던 경로와 drift 재번역이 항목을 새 dict로 갈아 끼우던 경로가 그랬다. 이때부터 아홉 필드를 `KO_AUDIT_FIELDS`로 모아 `_clear_completed`가 쓰고, 나머지 경로는 `merge_ko_audit`을 거친다.
 
 `merge_ko_audit`은 FALSE가 아닌 지적이 남은 감사를 그대로 옮기므로 요청 키가 유지된다. 새 판정과 합칠 때는 옛 지적 중 FALSE가 아니고 인용이 현재 KO에 남은 것만 남기고(사라졌으면 사용자가 고친 것이다), 현재 KO를 새 기준 판본으로 삼아 감사 시각을 새로 찍는다. 옛 키의 체크는 다음 후속 실행에서 stale로 정리되므로, 사용자는 새 행을 다시 체크해야 한다.

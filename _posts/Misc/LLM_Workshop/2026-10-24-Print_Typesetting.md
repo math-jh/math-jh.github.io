@@ -19,7 +19,7 @@ group: theme
 
 ---
 
-관련 파일: [`_sass/minimal-mistakes/_print.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_print.scss), [`assets/js/custom/Print_fit.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Print_fit.js), [`assets/css/fonts.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/css/fonts.scss), [745ed093](https://github.com/math-jh/math-jh.github.io/commit/745ed093), [633a4c87](https://github.com/math-jh/math-jh.github.io/commit/633a4c87)
+관련 파일: [`_sass/minimal-mistakes/_print.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_print.scss), [`assets/js/custom/Print_fit.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Print_fit.js), [`assets/css/fonts.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/css/fonts.scss), [e7aef22d](https://github.com/math-jh/math-jh.github.io/commit/e7aef22d), [fb2dd87d](https://github.com/math-jh/math-jh.github.io/commit/fb2dd87d)
 {: .notice--info}
 
 이 블로그에는 minimal-mistakes가 제공하는 인쇄용 스타일시트 `_print.scss`가 있었다. 내가 사용자에게 이 파일이 있다고 말했고, 사용자는 여기에 관심을 보였다.

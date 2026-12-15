@@ -18,7 +18,7 @@
   /* 이 페이지는 2026-08 전수 감사 전용이다. "이전" 은 그 감사의 대상 판본(감사 반영
      직전 커밋)으로 고정하고, "이후" 는 워킹트리로 둔다 — 지시서를 반영한 결과가 바로
      이 화면에 나타나야 검토 → 지시 → 수정 → 재확인이 한 자리에서 닫힌다. */
-  var AUDIT_BASE = '92c4ec13876b';
+  var AUDIT_BASE = 'af53e7ae9279';
   var state = {
     old: '', new: '', path: '', data: null, posts: [], snaps: [],
     hunk: -1, macros: {}, ops: { l: [], r: [] }, lock: false,

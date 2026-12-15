@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/sweeps/frontmatter_rewrite.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.py), [`scripts/sweeps/frontmatter_apply.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_apply.py), [`scripts/sweeps/frontmatter_rewrite.prompt.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.prompt.md), [`scripts/sweeps/frontmatter_rewrite.english.prompt.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.english.prompt.md) ([f75df5b6](https://github.com/math-jh/math-jh.github.io/commit/f75df5b67b67108d70825d580d20a46e3e2f3687), [731cd465](https://github.com/math-jh/math-jh.github.io/commit/731cd46519b96836ff001cda2513b0579e52361d), [e4e73db4](https://github.com/math-jh/math-jh.github.io/commit/e4e73db4fbc62d0c6eff638d780d59d349f748db))
+관련 파일: [`scripts/sweeps/frontmatter_rewrite.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.py), [`scripts/sweeps/frontmatter_apply.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_apply.py), [`scripts/sweeps/frontmatter_rewrite.prompt.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.prompt.md), [`scripts/sweeps/frontmatter_rewrite.english.prompt.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/frontmatter_rewrite.english.prompt.md) ([9865d354](https://github.com/math-jh/math-jh.github.io/commit/9865d354227bd838087e5ee66915cac4b7721530), [0c003425](https://github.com/math-jh/math-jh.github.io/commit/0c0034254505b44897152a2da9e70d21de60cffe), [9f7fd262](https://github.com/math-jh/math-jh.github.io/commit/9f7fd262a1f204165410114e57d49ab24e8f1f62))
 {: .notice--info}
 
 사용자는 11월 22일 저녁에 구글·네이버·빙의 웹마스터 도구를 열어 놓고 블로그의 검색 유입을 점검했다. 영어판은 잘 올라가지 않고 한글판 위주로 노출된다는 판정이 앞서 있었고, 그 점검 끝에 한글 글의 `excerpt`와 `description`을 손보는 일이 남았다.
@@ -105,7 +105,7 @@ if alien:
 
 ## 영어 용어를 그대로 두는 과목
 
-한글 용어표를 정답으로 주는 방식은 대학원 과목에서 맞지 않았다. 이런 글은 본문이 `perfect obstruction theory`나 `stable map`을 영어로 쓰는데, 프롬프트가 용어표의 한글을 쓰라고 하면 부제만 혼자 번역어를 쓰게 된다. 그래서 이후 환경변수 `FM_PROFILE=english`로 고르는 프로필이 더해졌다 ([731cd465](https://github.com/math-jh/math-jh.github.io/commit/731cd46519b96836ff001cda2513b0579e52361d)).
+한글 용어표를 정답으로 주는 방식은 대학원 과목에서 맞지 않았다. 이런 글은 본문이 `perfect obstruction theory`나 `stable map`을 영어로 쓰는데, 프롬프트가 용어표의 한글을 쓰라고 하면 부제만 혼자 번역어를 쓰게 된다. 그래서 이후 환경변수 `FM_PROFILE=english`로 고르는 프로필이 더해졌다 ([0c003425](https://github.com/math-jh/math-jh.github.io/commit/0c0034254505b44897152a2da9e70d21de60cffe)).
 
 프로필이 `english`이면 프롬프트 파일이 `frontmatter_rewrite.english.prompt.md`로 바뀐다. 이 프롬프트는 본문이 영어로 쓰는 용어와 인명을 본문 표기 그대로 두고, 한글로 쓰는 것은 용어표에 있는 용어와 본문이 이미 한글로 쓰는 말뿐이며, 문장의 뼈대(조사, 서술어)만 한국어로 쓰라고 한다. 용어표도 좁힌다.
 
@@ -118,11 +118,11 @@ if any(d.get("url", "").rstrip("/") == post["permalink"] for d in e.get("defs") 
 if PROFILE == "english":
     continue
 ```
-{: data-filename="scripts/sweeps/frontmatter_rewrite.py · 731cd465 시점, 일부 생략"}
+{: data-filename="scripts/sweeps/frontmatter_rewrite.py · 0c003425 시점, 일부 생략"}
 
 `terms.yml`에서 한글이 확정된 항목(`primary: ko`)만 남기고, 그중에서도 이 글이 `defs`로 가리키는 것만 쓴다. 본문에 영어로 나오는 다른 용어까지 한글 표를 만들어 주면, 영어 그대로 두려는 용어에 다른 뜻의 한글이 끌려오기 때문이다. 일반 프로필의 "본문에 많이 나오는 용어" 목록은 이 프로필에서 만들지 않는다.
 
-그 뒤에는 이 기준이 `<sub>` 병기 용어에도 적용되었다 ([e4e73db4](https://github.com/math-jh/math-jh.github.io/commit/e4e73db4fbc62d0c6eff638d780d59d349f748db)). 병기는 영어 옆에 한글을 곁들였을 뿐이라 한글 확정을 뜻하지 않는다. 그래서 `english` 프로필에서는 병기한 용어도 `terms.yml`에서 `primary: ko`인 것만 용어표에 올리고, 나머지는 영어로 남긴다.
+그 뒤에는 이 기준이 `<sub>` 병기 용어에도 적용되었다 ([9f7fd262](https://github.com/math-jh/math-jh.github.io/commit/9f7fd262a1f204165410114e57d49ab24e8f1f62)). 병기는 영어 옆에 한글을 곁들였을 뿐이라 한글 확정을 뜻하지 않는다. 그래서 `english` 프로필에서는 병기한 용어도 `terms.yml`에서 `primary: ko`인 것만 용어표에 올리고, 나머지는 영어로 남긴다.
 
 ## 검수본의 적용
 
@@ -149,4 +149,4 @@ def key_block(lines, key):
 
 쓰기 전에 거는 안전장치는 세 겹이다. 하나, 글의 지금 값이 검수 때 본 `old`와 다르면 그 필드는 건너뛰고 문제로 보고한다. 검수하는 사이 사용자가 글을 직접 고쳤을 때 그 수정을 덮어쓰지 않기 위해서다. 이미 `final`과 같은 값이면 "이미 적용됨"으로 건너뛴다. 둘, 새 front matter를 `yaml.safe_load`로 다시 파싱해 두 키가 적용안과 같은지, 그 밖의 키는 하나도 바뀌지 않았는지 확인한다. 셋, 본문이 바이트 단위로 같은지 확인한다. 둘째나 셋째가 어긋나면 `SystemExit`으로 끝나고 아무 파일도 쓰지 않는다. 같은 글이 입력에 두 번 들어 있어도 중단한다. 실제로 쓸 때는 바뀌기 전의 줄을 `FM_BACKUP`(기본 `/var/tmp/blog-frontmatter-apply-backup.json`)에 글별로 남긴다.
 
-검수본은 11월 23일 오후에 적용되었다 ([13b19e6cd](https://github.com/math-jh/math-jh.github.io/commit/13b19e6cd)). 적용 커밋에는 `[lastmod-skip]`이 붙어 글의 수정일은 움직이지 않았다. 적용 결과로는 `Grothendieck group과 정수의 정의`가 `그로텐디크 군과 정수의 정의`로, `Direct product of groups`가 `군들의 곱과 보편 성질, 직접곱군의 구성`으로 바뀌는 식이었고, description은 기존 문장에 글이 실제로 다루는 내용을 한 문장 덧붙이는 경우가 많았다.
+검수본은 11월 23일 오후에 적용되었다 ([ec23afb74](https://github.com/math-jh/math-jh.github.io/commit/ec23afb74)). 적용 커밋에는 `[lastmod-skip]`이 붙어 글의 수정일은 움직이지 않았다. 적용 결과로는 `Grothendieck group과 정수의 정의`가 `그로텐디크 군과 정수의 정의`로, `Direct product of groups`가 `군들의 곱과 보편 성질, 직접곱군의 구성`으로 바뀌는 식이었고, description은 기존 문장에 글이 실제로 다루는 내용을 한 문장 덧붙이는 경우가 많았다.

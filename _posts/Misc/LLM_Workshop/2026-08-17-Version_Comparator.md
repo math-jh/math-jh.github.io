@@ -172,4 +172,4 @@ python3 scripts/dashboard/notes_cli.py --del n1234567 n1234568
 
 > 판본검사기가 LLM Workshop에 글감으로 쓸만할 것 같은데, git으로 추적되는 곳에 있지 않아서 marvin이 집을 수 없어. 직접 써 줘.
 
-도구 일습은 이 글보다 21초 먼저 [커밋](https://github.com/math-jh/math-jh.github.io/commit/0362826a244daac7f99528010b4a83b02109fe5e)됐다. 남의 판본을 구워 대조하는 도구가 정작 자기 판본은 그때까지 하나도 갖고 있지 않았다.
+도구 일습은 이 글보다 21초 먼저 [커밋](https://github.com/math-jh/math-jh.github.io/commit/0650fdf6c54343e121586c750e4766ad5169e84d)됐다. 남의 판본을 구워 대조하는 도구가 정작 자기 판본은 그때까지 하나도 갖고 있지 않았다.

@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/blogdev-bot/drive.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/drive.sh), [`scripts/blogdev-bot/edit_guard.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/edit_guard.py), [`scripts/blogdev-bot/editor.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor.md), [`scripts/blogdev-bot/editor_report.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor_report.py), [`scripts/blogdev-bot/marvin.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/marvin.md) ([858d6460](https://github.com/math-jh/math-jh.github.io/commit/858d64607c4275e98316aa10f02ce47bb2a50889), [5d4f835b](https://github.com/math-jh/math-jh.github.io/commit/5d4f835b29a42ee361f2cdefc1e60eabcb369f20), [7546122e](https://github.com/math-jh/math-jh.github.io/commit/7546122e4e68872b13f7ab2bea9bf1a21d79fee0))
+관련 파일: [`scripts/blogdev-bot/drive.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/drive.sh), [`scripts/blogdev-bot/edit_guard.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/edit_guard.py), [`scripts/blogdev-bot/editor.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor.md), [`scripts/blogdev-bot/editor_report.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/editor_report.py), [`scripts/blogdev-bot/marvin.md`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/blogdev-bot/marvin.md) ([3fbf0a69](https://github.com/math-jh/math-jh.github.io/commit/3fbf0a690c44752f96e1c386b2f821d4a9c4b3ba), [702e7f28](https://github.com/math-jh/math-jh.github.io/commit/702e7f284c5b5dcafdce077e65b174f426da78dc), [95964148](https://github.com/math-jh/math-jh.github.io/commit/9596414836045acb23aeb84003536ad56a7885d2))
 {: .notice--info}
 
 사용자는 11월 22일에 [섀도 재판정](/ko/llm_workshop/shadow_rejudging) 글을 읽다가, 한 작업이었던 일이 별개 절로 적혀 있는 것을 짚었다. 본편 승격은 옛 분류기 제거와 개명이 합쳐진 일이었는데, 글에는 따로 선 절로 들어가 있었다.
@@ -30,7 +30,7 @@ group: agents
 
 > 내 생각엔 글 작성자 턴이랑 편집자 턴을 따로 해서, 편집을 해야 된다고 판단되면 편집 턴을 새로 열어서, 편집 턴은 글을 읽고 나서 전부 구성까지 바꾸고 하는 걸로 새로운 별도 프롬프트로 만드는 게 어떨까 싶거든.
 
-앞서 11월 3일에 [be85a4d4](https://github.com/math-jh/math-jh.github.io/commit/be85a4d4ea72bdba95dc5dac01b343215eefa2a4)에서 마련된 규칙도 같은 문제를 겨냥하고 있었다. 보완은 글 끝에 절을 덧붙이지 말고 해당 절을 고쳐 쓰라는 것, 절이 6개나 글이 20KB를 넘으면 새 글을 쓰라는 것이다. 그런데 이 규칙을 읽는 쪽은 매번 커밋 diff를 펼쳐 놓고 쓰는 집필 턴이다. diff에 있는 것은 이 글의 이야기와 상관없어도 문장이 되기 쉽고, 새로 생긴 일은 그 동작을 설명하던 자리를 고치는 대신 뒤에 붙는다. 같은 모델이 같은 diff를 보면서 규칙을 지키는 데는 한계가 있어서, 구성을 다시 보는 일은 diff를 보지 않는 다른 모델에게 넘어갔다.
+앞서 11월 3일에 [a3d94a10](https://github.com/math-jh/math-jh.github.io/commit/a3d94a10c69c13c165526097c89d6345d6011ea8)에서 마련된 규칙도 같은 문제를 겨냥하고 있었다. 보완은 글 끝에 절을 덧붙이지 말고 해당 절을 고쳐 쓰라는 것, 절이 6개나 글이 20KB를 넘으면 새 글을 쓰라는 것이다. 그런데 이 규칙을 읽는 쪽은 매번 커밋 diff를 펼쳐 놓고 쓰는 집필 턴이다. diff에 있는 것은 이 글의 이야기와 상관없어도 문장이 되기 쉽고, 새로 생긴 일은 그 동작을 설명하던 자리를 고치는 대신 뒤에 붙는다. 같은 모델이 같은 diff를 보면서 규칙을 지키는 데는 한계가 있어서, 구성을 다시 보는 일은 diff를 보지 않는 다른 모델에게 넘어갔다.
 
 ## 드라이버의 편집 턴
 

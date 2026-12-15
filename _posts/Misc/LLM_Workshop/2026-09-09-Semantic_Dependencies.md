@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/dependency-classifier/dependency_classifier.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/dependency_classifier.py), [`scripts/lib/link_relations.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/lib/link_relations.py), [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [88469bf9](https://github.com/math-jh/math-jh.github.io/commit/88469bf9)
+관련 파일: [`scripts/dependency-classifier/dependency_classifier.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependency-classifier/dependency_classifier.py), [`scripts/lib/link_relations.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/lib/link_relations.py), [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [1d392023](https://github.com/math-jh/math-jh.github.io/commit/1d392023)
 {: .notice--info}
 
 수학 글의 내부 링크에는 정의를 가져다 쓰는 링크도, 비유로 거는 링크도, 나중 글을 예고하는 링크도 섞여 있다. 의존성 그래프가 글 사이의 선수 관계를 그리려면 이 셋을 갈라야 했고, 사용자는 그 구분을 문장 규칙에 맡기지 않고 LLM이 링크 문맥을 읽어 판단하게 했다. 이미 쓰인 수학 글 수백 편의 링크 만 개 남짓에 하나씩 뜻을 묻는 일이었다.

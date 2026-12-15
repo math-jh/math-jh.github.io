@@ -33,7 +33,7 @@ group: typesetting
 
 </div>
 ```
-{: data-filename="_posts/Math/Algebraic_Topology/ko/2025-10-07-Characteristic_Classes.md · b07d82dc 이전 형식의 예시"}
+{: data-filename="_posts/Math/Algebraic_Topology/ko/2025-10-07-Characteristic_Classes.md · e3e8714c 이전 형식의 예시"}
 
 Jekyll은 마크다운 안에 있는 HTML 태그를 충실히 옮겨주므로 잘못된 접근은 아니지만, 소스를 읽을 때 불필요한 HTML 태그들이 가독성을 해치는 것 또한 사실이다. 본문 내용을 감싸는 데만 다섯 줄의 HTML 태그와 빈 줄이 들어가고, 같은 정보가 여러 자리에 흩어져 있다. 즉 종류가 "정리"라는 정보는 id 접두사(`thm`)와 라벨, 번호 2 역시 라벨과 id(`thm2`) 각각에 들어가며, 규칙상 명제, 정리, 보조정리 등의 "정리"류는 `class="proposition"`을 쓰므로 이 다섯 줄의 반복은 사실상 "정리 2"라는 것으로부터 모두 유도될 수 있다. 더 좋지 않은 것은 예를 들어, class를 `proposition`이라 적고 라벨에 "정의"라 적어도 빌드는 아무 말을 하지 않고, 틀어진 박스가 그대로 렌더된다는 것이다.
 

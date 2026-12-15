@@ -19,7 +19,7 @@ group: theme
 
 ---
 
-관련 파일: [`assets/css/fonts.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/css/fonts.scss), [`assets/css/fonts/`](https://github.com/math-jh/math-jh.github.io/tree/main/assets/css/fonts), [3c644754](https://github.com/math-jh/math-jh.github.io/commit/3c644754), [460dbb48](https://github.com/math-jh/math-jh.github.io/commit/460dbb48), [`scripts/fonts/subset_material_symbols.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/fonts/subset_material_symbols.py), [1fd0a2dc](https://github.com/math-jh/math-jh.github.io/commit/1fd0a2dc)
+관련 파일: [`assets/css/fonts.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/css/fonts.scss), [`assets/css/fonts/`](https://github.com/math-jh/math-jh.github.io/tree/main/assets/css/fonts), [a4ac9335](https://github.com/math-jh/math-jh.github.io/commit/a4ac9335), [11dd3751](https://github.com/math-jh/math-jh.github.io/commit/11dd3751), [`scripts/fonts/subset_material_symbols.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/fonts/subset_material_symbols.py), [967ab3cd](https://github.com/math-jh/math-jh.github.io/commit/967ab3cd)
 {: .notice--info}
 
 이 블로그의 본문 글꼴은 한글 MaruBuri와 라틴 Merriweather Light를 `unicode-range`로 섞은 조합이고, 고딕은 NanumGothic, 이탤릭 한글은 Hahmlet이다. 여러 글꼴을 섞어 쓰는 구성이지만 사용자에게는 나름의 이유가 있었다. 한글 이탤릭에 별도의 서체를 쓰고 영문에는 제대로 된 흘림체를 쓰려는 것이었다. 그 과정은 사용자가 직접 쓴 [블로그 폰트 추가](/ko/misc/blog_development/fonts)에 정리되어 있다.
@@ -38,14 +38,14 @@ group: theme
   ...
 }
 ```
-{: data-filename="_sass/minimal-mistakes/_variables.scss · 3c644754 이전, 일부 생략"}
+{: data-filename="_sass/minimal-mistakes/_variables.scss · a4ac9335 이전, 일부 생략"}
 
 살펴보니 순서를 반대로 둔 이유는 파일 크기였다. NanumGothic-Bold의 `.woff`는 2.4MB, `.woff2`는 4.4MB였다. 과거의 나는 `.woff`만 글리프 서브셋을 했고 `.woff2`는 풀 폰트로 남아 있다고 해석했다. 작은 쪽을 먼저 받도록 순서를 바꾸고, "woff2를 같은 범위로 다시 서브셋하면 그때 순서를 되돌린다"는 메모도 남겨 두었다.
 
-이 해석은 틀렸다. `3c644754`의 부모에서 옛 `.woff2`의 형식을 확인하면 이렇다.
+이 해석은 틀렸다. `a4ac9335`의 부모에서 옛 `.woff2`의 형식을 확인하면 이렇다.
 
 ```text
-$ file NanumGothic-Regular.woff2   # 3c644754^
+$ file NanumGothic-Regular.woff2   # a4ac9335^
 PostScript Type 1 font program data (NanumGothic 3.020;PS 1;hotconv 1.0.57;makeotf.lib2.0.21895)
 ```
 
@@ -69,12 +69,12 @@ WOFF2 파일은 `wOF2`(`77 4f 46 32`) 네 바이트로 시작한다. 옛 파일 
 
 ## NanumGothic 글리프의 기준선 보정
 
-사용자는 Bold 고딕으로 찍힌 카테고리 제목에서 `i`가 이웃 글자보다 1px 내려앉아 보이는 것을 발견했다. [460dbb48](https://github.com/math-jh/math-jh.github.io/commit/460dbb48)에서 글리프 좌표를 살펴보니 결함은 Google Fonts의 원본 TTF에 있었다. Google이 판을 올리면서 글리프의 기준선을 같은 양만큼 끌어올렸는데(Bold는 +51, Regular는 +44 units, em은 1000), 일부 글리프만 그 보정에서 빠져 있었다.
+사용자는 Bold 고딕으로 찍힌 카테고리 제목에서 `i`가 이웃 글자보다 1px 내려앉아 보이는 것을 발견했다. [11dd3751](https://github.com/math-jh/math-jh.github.io/commit/11dd3751)에서 글리프 좌표를 살펴보니 결함은 Google Fonts의 원본 TTF에 있었다. Google이 판을 올리면서 글리프의 기준선을 같은 양만큼 끌어올렸는데(Bold는 +51, Regular는 +44 units, em은 1000), 일부 글리프만 그 보정에서 빠져 있었다.
 
 보정 전후의 `glyf`를 fontTools로 글리프마다 비교하면 이동한 집합이 그대로 드러난다.
 
 ```python
-old = TTFont(io.BytesIO(git_show("460dbb48^:assets/css/fonts/NanumGothic-Regular.woff2")))
+old = TTFont(io.BytesIO(git_show("11dd3751^:assets/css/fonts/NanumGothic-Regular.woff2")))
 new = TTFont("assets/css/fonts/NanumGothic-Regular.woff2")
 moved = [g for g in new["glyf"].keys()
          if old["glyf"][g].numberOfContours

@@ -19,7 +19,7 @@ group: theme
 
 ---
 
-관련 파일: [`scripts/hero/scene.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/hero/scene.py), [`scripts/hero/encode.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/hero/encode.sh), [`_includes/page__hero.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/page__hero.html), [`_includes/hero-scroll-wind.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/hero-scroll-wind.html), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [401893bc](https://github.com/math-jh/math-jh.github.io/commit/401893bc), [4541dc58](https://github.com/math-jh/math-jh.github.io/commit/4541dc58)
+관련 파일: [`scripts/hero/scene.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/hero/scene.py), [`scripts/hero/encode.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/hero/encode.sh), [`_includes/page__hero.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/page__hero.html), [`_includes/hero-scroll-wind.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/hero-scroll-wind.html), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [bf4b5390](https://github.com/math-jh/math-jh.github.io/commit/bf4b5390), [613c0bd6](https://github.com/math-jh/math-jh.github.io/commit/613c0bd6)
 {: .notice--info}
 
 홈과 About 페이지 위쪽 띠에는 오랫동안 같은 그림이 걸려 있었다. 『Horizon』에 실린 거울 대칭과 슈뢰딩거의 고양이 그림으로, 홈에는 정지 이미지(`Stationary_Main.png`)를, About에는 움직이는 GIF(`Main.gif`)를 썼다. 사용자는 이 자리를 AI로 새로 만들고 싶어 했다.
@@ -193,4 +193,4 @@ About의 `header.scroll_wind: true`는 영상 바로 뒤에 짧은 스크립트�
 
 띠 높이만큼 스크롤하면 12초를 감는다. 아래로 내리면 앞으로, 올리면 뒤로 감기고, `% d`를 두 번 쓴 식이 음수까지 영상 길이 안으로 접는다. 영상 자체가 왕복이라 끝을 넘겨 처음으로 돌아가도 그림이 끊기지 않는다. 스크롤 이벤트는 탐색보다 훨씬 자주 오므로 탐색 중(`v.seeking`)에는 목표 시각만 갱신해 두고, `seeked` 이벤트가 오면 마지막 목표로 한 번 더 이동한다. 쌓인 요청을 하나씩 처리하지 않고 가장 최근 것만 남기는 방식이다. 스크롤이 250ms 멈추면 재생을 다시 시작한다. 동작 줄이기 설정에서는 자동 재생을 끄고 아무것도 하지 않는다.
 
-캡션은 사용자가 이름을 넣지 말고 도구만 적자고 했고, 링크는 Blender에만 밑줄로 걸었다. 다음 날 사용자가 두 줄의 순서를 바꿔 지금은 "Scene scripted by Claude Opus 5.5"가 위, "Rendered in Blender"가 아래다([4541dc58](https://github.com/math-jh/math-jh.github.io/commit/4541dc58)). 장면을 쓴 쪽이 위로 올라갔다고 렌더가 덜 걸리지는 않았다. 옛 `Main.gif`와 `Stationary_Main.png`는 삭제했다. 게시본의 렌더 프레임은 Pi의 백업 폴더에 따로 두어서, 압축 설정만 바꿀 때는 1시간 50분을 다시 기다리지 않고 `encode.sh`만 돌리면 된다.
+캡션은 사용자가 이름을 넣지 말고 도구만 적자고 했고, 링크는 Blender에만 밑줄로 걸었다. 다음 날 사용자가 두 줄의 순서를 바꿔 지금은 "Scene scripted by Claude Opus 5.5"가 위, "Rendered in Blender"가 아래다([613c0bd6](https://github.com/math-jh/math-jh.github.io/commit/613c0bd6)). 장면을 쓴 쪽이 위로 올라갔다고 렌더가 덜 걸리지는 않았다. 옛 `Main.gif`와 `Stationary_Main.png`는 삭제했다. 게시본의 렌더 프레임은 Pi의 백업 폴더에 따로 두어서, 압축 설정만 바꿀 때는 1시간 50분을 다시 기다리지 않고 `encode.sh`만 돌리면 된다.

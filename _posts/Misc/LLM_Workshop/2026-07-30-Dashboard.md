@@ -54,7 +54,7 @@ Jekyll dev 서버(4001)로 가는 `location /`을 거치지 않으므로 대시�
 
 ## 개요 허브와 hash 라우팅
 
-처음 만든 형태는 워커·파이프라인·미발행·weight·번역·감사·색인·활동, 여덟 개 탭을 오가는 평범한 대시보드였다. 그 뒤 claude.ai/design 프로젝트의 handoff 번들로 리디자인이 들어갔고([`ec799d48`](https://github.com/math-jh/math-jh.github.io/commit/ec799d486)), 그 방향은 탭을 없애고 개요 하나를 허브로 삼는 것이었다. `/dash/`의 개요에는 판정 한 줄, 최근 24시간 실행 기록, 지표 카드 6장, 지금 볼 것, 파이프라인, 최근 커밋, 섹션 색인이 한 화면에 있고, 각 섹션은 거기서 들어갔다가 "← 개요로"로 돌아온다.
+처음 만든 형태는 워커·파이프라인·미발행·weight·번역·감사·색인·활동, 여덟 개 탭을 오가는 평범한 대시보드였다. 그 뒤 claude.ai/design 프로젝트의 handoff 번들로 리디자인이 들어갔고([`f8486296`](https://github.com/math-jh/math-jh.github.io/commit/f84862969)), 그 방향은 탭을 없애고 개요 하나를 허브로 삼는 것이었다. `/dash/`의 개요에는 판정 한 줄, 최근 24시간 실행 기록, 지표 카드 6장, 지금 볼 것, 파이프라인, 최근 커밋, 섹션 색인이 한 화면에 있고, 각 섹션은 거기서 들어갔다가 "← 개요로"로 돌아온다.
 
 판정 한 줄은 워커 상태만 본다.
 
@@ -72,7 +72,7 @@ function verdict(d) {
   };
 }
 ```
-{: data-filename="scripts/dashboard/app.js · ec799d48 시점, 일부 발췌, 문자열 속 줄표를 ...로 바꿈"}
+{: data-filename="scripts/dashboard/app.js · f8486296 시점, 일부 발췌, 문자열 속 줄표를 ...로 바꿈"}
 
 `badWorkers`가 로그가 주기보다 늙은 워커를 하나라도 돌려주면 판정은 경고로 뒤집히고, 그 워커들의 이름이 둘째 줄에 붙는다. 미발행 초안이 몇 편 쌓였든, 색인 조치 대상이 몇 건이든 판정에는 안 들어간다. 그 숫자들은 `sub` 문장 끝에 적힌 대로 "오늘 안 해도 무너지지 않는 일"이라서, 정상일 때의 둘째 줄과 지표 카드로만 보인다. 급한 것과 급하지 않은 것을 첫 줄에서부터 가른 셈이다.
 
@@ -84,7 +84,7 @@ function verdict(d) {
   if (m) location.replace('/dash/#' + m[1]);
 })();
 ```
-{: data-filename="scripts/dashboard/app.js · ec799d48 시점, 일부 발췌"}
+{: data-filename="scripts/dashboard/app.js · f8486296 시점, 일부 발췌"}
 
 이 hash 라우팅은 11월 10일에 섹션마다 실제 경로를 두는 방식으로 바뀌게 된다([블로그 대시보드 개편](/ko/llm_workshop/dashboard_revamp)).
 
@@ -158,7 +158,7 @@ setsid /usr/bin/python3 "$DIR/server.py" >>"$LOG" 2>&1 < /dev/null &
 
 ## 파비콘 세 개, 프레임 하나
 
-탭이 여러 개 열려 있으면 어느 것이 프로덕션이고 어느 것이 로컬 미리보기인지 제목만으로는 잘 안 보인다. 이튿날 [파비콘을 셋으로 갈랐다](https://github.com/math-jh/math-jh.github.io/commit/4c2f0095). 본사이트는 원래의 마크, preview는 네모 안에 망치, 이 대시보드는 네모 안에 계기판이다.
+탭이 여러 개 열려 있으면 어느 것이 프로덕션이고 어느 것이 로컬 미리보기인지 제목만으로는 잘 안 보인다. 이튿날 [파비콘을 셋으로 갈랐다](https://github.com/math-jh/math-jh.github.io/commit/b8c9dc4f). 본사이트는 원래의 마크, preview는 네모 안에 망치, 이 대시보드는 네모 안에 계기판이다.
 
 본사이트 쪽 분기는 빌드 환경으로 한다.
 

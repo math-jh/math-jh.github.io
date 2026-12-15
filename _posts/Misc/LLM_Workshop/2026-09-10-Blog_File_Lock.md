@@ -28,7 +28,7 @@ group: agents
 
 ## 경로마다 하나씩 잡는 flock
 
-`scripts/lib/blog_file_lock.py`는 잠그는 단위를 파일로 내렸다 ([f9004369](https://github.com/math-jh/math-jh.github.io/commit/f9004369)). 락 파일은 `/tmp/blog-file-locks/` 아래 **절대경로의 SHA-256** 이름으로 만들고, 여러 파일은 한 번에 잡는다.
+`scripts/lib/blog_file_lock.py`는 잠그는 단위를 파일로 내렸다 ([fe77a652](https://github.com/math-jh/math-jh.github.io/commit/fe77a652)). 락 파일은 `/tmp/blog-file-locks/` 아래 **절대경로의 SHA-256** 이름으로 만들고, 여러 파일은 한 번에 잡는다.
 
 ```python
 def _canonical(paths):

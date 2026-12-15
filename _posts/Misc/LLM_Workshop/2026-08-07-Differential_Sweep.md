@@ -21,7 +21,7 @@ group: typesetting
 
 ---
 
-관련 파일: [`scripts/sweeps/dd_extract.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/dd_extract.py), [`scripts/sweeps/dd_apply.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/dd_apply.py), [`scripts/sweeps/dd_despace.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/dd_despace.py), [보강 커밋](https://github.com/math-jh/math-jh.github.io/commit/39f3b5c9), [`assets/js/katex-macros.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/katex-macros.js), [`_posts/Math/Set_Theory/ko/2021-08-22-Order_Relations.md`](https://github.com/math-jh/math-jh.github.io/blob/main/_posts/Math/Set_Theory/ko/2021-08-22-Order_Relations.md), [커밋 7c528128](https://github.com/math-jh/math-jh.github.io/commit/7c528128), [커밋 da9e48b5](https://github.com/math-jh/math-jh.github.io/commit/da9e48b5), [`_sass/_diagram-colors.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_diagram-colors.scss), [커밋 b973a7f0](https://github.com/math-jh/math-jh.github.io/commit/b973a7f0), [커밋 e92e735a](https://github.com/math-jh/math-jh.github.io/commit/e92e735a)
+관련 파일: [`scripts/sweeps/dd_extract.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/dd_extract.py), [`scripts/sweeps/dd_apply.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/dd_apply.py), [`scripts/sweeps/dd_despace.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/sweeps/dd_despace.py), [보강 커밋](https://github.com/math-jh/math-jh.github.io/commit/1ac45ed6), [`assets/js/katex-macros.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/katex-macros.js), [`_posts/Math/Set_Theory/ko/2021-08-22-Order_Relations.md`](https://github.com/math-jh/math-jh.github.io/blob/main/_posts/Math/Set_Theory/ko/2021-08-22-Order_Relations.md), [커밋 e59f7212](https://github.com/math-jh/math-jh.github.io/commit/e59f7212), [커밋 8073ec12](https://github.com/math-jh/math-jh.github.io/commit/8073ec12), [`_sass/_diagram-colors.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_diagram-colors.scss), [커밋 46156d24](https://github.com/math-jh/math-jh.github.io/commit/46156d24), [커밋 69e9b8c9](https://github.com/math-jh/math-jh.github.io/commit/69e9b8c9)
 {: .notice--info}
 
 ## 미분 표기: 후보 추출
@@ -142,13 +142,13 @@ defineMacro("\\not", '\\html@mathml{\\mathrel{\\mathrlap\\@not}}{\\char"338}');
 ```js
 "\\not":"\\html@mathml{\\mathrel{\\mathrlap{\\@not}\\mathord{#1}}}{\\mathrel{\\char\"338 \\mathord{#1}}}",
 ```
-{: data-filename="assets/js/katex-macros.js · da9e48b5 이후, 일부 발췌"}
+{: data-filename="assets/js/katex-macros.js · 8073ec12 이후, 일부 발췌"}
 
-여기서 `\mathord{#1}`은 인자를 일반 기호 atom인 mord로 취급하게 한 것이다. 감싸지 않으면 사선(`\mathrlap`이 만든 mord)과 인자 `\in`(mrel) 사이에 TeX 간격 규칙에 따라 thick space(0.2778em)가 들어가 둘이 벌어진다. 인자를 `\mathord`로 감싸면 mord 둘 사이에는 자동 간격이 붙지 않아, 사선이 인자와 간격 없이 겹친다. 이 처리는 8월 27일 커밋 da9e48b5에서 폴리싱을 하며 추가된 것이다.
+여기서 `\mathord{#1}`은 인자를 일반 기호 atom인 mord로 취급하게 한 것이다. 감싸지 않으면 사선(`\mathrlap`이 만든 mord)과 인자 `\in`(mrel) 사이에 TeX 간격 규칙에 따라 thick space(0.2778em)가 들어가 둘이 벌어진다. 인자를 `\mathord`로 감싸면 mord 둘 사이에는 자동 간격이 붙지 않아, 사선이 인자와 간격 없이 겹친다. 이 처리는 8월 27일 커밋 8073ec12에서 폴리싱을 하며 추가된 것이다.
 
 HTML 쪽은 `\mathrlap{\@not}` 뒤에 인자를 이어 붙여, 사선과 인자가 같은 `\mathrel{...}` 안에 들어간다. `buildHTML`이 볼 때는 처음부터 쪼갤 자리가 없는 단일 atom이다. `\nobreak`에 기대는 대신, 끊을 수 있는 경계 자체를 지운 셈이다. MathML 쪽은 원래 조합 문자 U+0338(`\char"338`) 하나만 얹었는데, 이 매크로는 인자까지 같은 `\mathrel` 안에 넣는다. `x\not\in A`의 MathML 출력은 `<mo>` 하나 안의 `∉`다.
 
-7c528128의 커밋 메시지는 검증 결과를 이렇게 적어 뒀다. 코퍼스의 `\not` 포함 수식 482개를 구·신 매크로로 대조해 448개에서 base 수가 줄었고 신규 파싱 실패는 0건, 나머지 34개는 `cases` 셀·`\text`·아래첨자 안이라 애초에 안전했다는 것이다. diff에서 직접 확인되는 것은 인자 문법이 바뀌면서 깨진 네 곳이다. 매크로 인자 `#1`은 토큰 하나를 받는데, `\mathrel`은 그 자체로 제어열 토큰 하나이고 `{R}`은 별개다. `\not\mathrel{R}`이라 쓰면 `#1`엔 `\mathrel` 하나만 들어가고 뒤의 `{R}`은 인자 바깥에 남아 파싱이 깨진다. 묶으려면 전체를 중괄호로 싸서 한 그룹, 곧 하나의 토큰으로 만들어야 한다.
+e59f7212의 커밋 메시지는 검증 결과를 이렇게 적어 뒀다. 코퍼스의 `\not` 포함 수식 482개를 구·신 매크로로 대조해 448개에서 base 수가 줄었고 신규 파싱 실패는 0건, 나머지 34개는 `cases` 셀·`\text`·아래첨자 안이라 애초에 안전했다는 것이다. diff에서 직접 확인되는 것은 인자 문법이 바뀌면서 깨진 네 곳이다. 매크로 인자 `#1`은 토큰 하나를 받는데, `\mathrel`은 그 자체로 제어열 토큰 하나이고 `{R}`은 별개다. `\not\mathrel{R}`이라 쓰면 `#1`엔 `\mathrel` 하나만 들어가고 뒤의 `{R}`은 인자 바깥에 남아 파싱이 깨진다. 묶으려면 전체를 중괄호로 싸서 한 그룹, 곧 하나의 토큰으로 만들어야 한다.
 
 ```diff
 - $y\not\mathrel{R}x$
@@ -180,11 +180,11 @@ Order_Relations 글 두 언어판(en·ko)의 asymmetric 정의와 그 증명, �
 ```js
 "\\at":"\\underset{\\rule{0pt}{0.8em}\\textcolor{##a56f14}{#1}}{\\mkern1mu\\vphantom{X_{X/X}}\\smash[b]{#2}\\mkern1mu}",
 ```
-{: data-filename="assets/js/katex-macros.js · e92e735a 시점, 일부 발췌"}
+{: data-filename="assets/js/katex-macros.js · 69e9b8c9 시점, 일부 발췌"}
 
 `#`이 KaTeX 매크로 인자 기호와 겹치므로 색의 리터럴 `#`은 TeX 관례대로 `##`로 두 번 적는다. 밑에 붙는 쪽의 `\rule{0pt}{0.8em}`은 폭 0짜리 strut으로, 항과 숫자 사이에 세로 간격을 준다.
 
-항 쪽의 장치는 두 번째 커밋 e92e735a에서 들어왔다. 첫 정의는 `#2`를 그대로 받았는데, $\mathfrak{a}/\mathfrak{a}^2$처럼 아래첨자 없는 항과 $\Omega_{B/A}\otimes_BC$처럼 아래첨자가 있는 항을 나란히 두면 후자의 depth가 더 깊어 밑에 붙는 숫자의 높이가 어긋났다. 두 번째 커밋 뒤에는 `\vphantom{X_{X/X}}`가 이중 아래첨자 깊이의 보이지 않는 버팀대를 세워 모든 항의 depth를 그 값으로 고정하고, `\smash[b]`가 실제 항의 depth를 무시하게 만든다. 양옆의 `\mkern1mu`는 항 주위에 좁은 수평 여백을 낸다. 그래서 
+항 쪽의 장치는 두 번째 커밋 69e9b8c9에서 들어왔다. 첫 정의는 `#2`를 그대로 받았는데, $\mathfrak{a}/\mathfrak{a}^2$처럼 아래첨자 없는 항과 $\Omega_{B/A}\otimes_BC$처럼 아래첨자가 있는 항을 나란히 두면 후자의 depth가 더 깊어 밑에 붙는 숫자의 높이가 어긋났다. 두 번째 커밋 뒤에는 `\vphantom{X_{X/X}}`가 이중 아래첨자 깊이의 보이지 않는 버팀대를 세워 모든 항의 depth를 그 값으로 고정하고, `\smash[b]`가 실제 항의 depth를 무시하게 만든다. 양옆의 `\mkern1mu`는 항 주위에 좁은 수평 여백을 낸다. 그래서 
 
 $$\NL_{C/A}=[\at{1}{\mathfrak{a}/\mathfrak{a}^2}\to\at{0}{\Omega_{B/A}\otimes_BC}]$$
 

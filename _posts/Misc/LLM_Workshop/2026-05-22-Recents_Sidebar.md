@@ -53,11 +53,11 @@ group: features
   margin-top: 0 !important;
 }
 ```
-{: data-filename="_sass/_recents-sidebar.scss · 2001070f 시점, 일부 생략"}
+{: data-filename="_sass/_recents-sidebar.scss · 3849b060 시점, 일부 생략"}
 
 두 목록을 감싼 부모가 `flex-direction: column`으로 목록을 위아래로 놓고, `gap: 11vh`가 그 사이를 띄운다. 최근 글 위에는 별도로 `margin-top: 6vh`를 주고, 최근 댓글의 위 여백은 0으로 두어 목록 사이 간격을 부모의 `gap` 한 곳에서 정했다.
 
-이후 사용자는 두 목록을 왼쪽으로 옮기기로 했다. 5월 22일 커밋 [2001070f](https://github.com/math-jh/math-jh.github.io/commit/2001070f90696096ede59996b94a58a204d96c87)에서는 오른쪽의 최근 목록 include를 빼고, 왼쪽 `nav_list`의 카테고리 목록 뒤에 최근 글과 댓글을 각각 `<li>`로 넣었다. 이제 왼쪽 사이드바에는 카테고리 글 목록, 최근 글 최대 다섯 편, 최근 댓글 최대 다섯 건이 차례로 놓인다. 목록들이 같은 문서 흐름 안에 있어 앞 목록이 길어지면 뒤 목록은 그만큼 아래로 밀린다. 모바일에서는 카테고리 목록과 함께 메뉴 토글 안으로 접힌다.
+이후 사용자는 두 목록을 왼쪽으로 옮기기로 했다. 5월 22일 커밋 [3849b060](https://github.com/math-jh/math-jh.github.io/commit/3849b06028269bc88b1510bff2964727aa005f5b)에서는 오른쪽의 최근 목록 include를 빼고, 왼쪽 `nav_list`의 카테고리 목록 뒤에 최근 글과 댓글을 각각 `<li>`로 넣었다. 이제 왼쪽 사이드바에는 카테고리 글 목록, 최근 글 최대 다섯 편, 최근 댓글 최대 다섯 건이 차례로 놓인다. 목록들이 같은 문서 흐름 안에 있어 앞 목록이 길어지면 뒤 목록은 그만큼 아래로 밀린다. 모바일에서는 카테고리 목록과 함께 메뉴 토글 안으로 접힌다.
 
 7월 15일에는 최근 글·댓글 마크업을 `_includes/nav_recents.html`로 분리했다. 카테고리별 글 목록 페이지(`/ko/categories/`, `/en/categories/`)에서도 같은 목록을 쓰기 위해서다.
 
@@ -125,7 +125,7 @@ group: features
 
 최근 글·댓글을 왼쪽으로 옮긴 뒤에도 오른쪽에는 옛 높이 제한이 남았다. 사이드바는 화면 높이만 한 flex 칼럼이고, 목차는 그 안의 33vh를 차지했다. 목차가 길어지면 페이지 스크롤과 별도로 그 작은 영역 안에서도 스크롤해야 했다.
 
-9월 2일 커밋 [0203fedc](https://github.com/math-jh/math-jh.github.io/commit/0203fedc340455c70626341085cbec3d62e9bc71)는 목차가 내용만큼 자라도록 이 제한을 없앴다. `_layouts/single.html`에서는 목차를 본문 앞의 형제 요소인 `.sidebar__right-slot` 안으로 옮겼다. 이 슬롯은 글 전체 높이를 확보하고, 그 안의 실제 목차가 스크롤을 따라 움직인다.
+9월 2일 커밋 [7d87cd51](https://github.com/math-jh/math-jh.github.io/commit/7d87cd51fdfda5672f4a93e64aa272ba6a64eaa5)는 목차가 내용만큼 자라도록 이 제한을 없앴다. `_layouts/single.html`에서는 목차를 본문 앞의 형제 요소인 `.sidebar__right-slot` 안으로 옮겼다. 이 슬롯은 글 전체 높이를 확보하고, 그 안의 실제 목차가 스크롤을 따라 움직인다.
 
 ```scss
 @media (min-width: 1024px) {
@@ -190,7 +190,7 @@ group: features
 
 따라서 일반 카테고리에서는 새 글의 frontmatter만 갖추면 사이드바에도 정해진 순서로 나타난다.
 
-LLM Workshop처럼 글이 쉰 편을 넘으면 `weight` 한 줄로는 목록이 너무 길다. 11월 12일에 사용자는 글을 소 카테고리로 묶는 `group` 필드를 더했다([199a23e3](https://github.com/math-jh/math-jh.github.io/commit/199a23e36537f362fa1a00d744baad7fd2cbf469)). 글 frontmatter에 `group: theme`처럼 key를 적고, 카테고리별 묶음의 순서와 표시명은 `_data/post_groups.yml`이 갖는다. 이 파일에 카테고리가 없으면 위의 단일 `weight` 목록 그대로이고, 있으면 `nav_list`가 묶음 소제목을 달아 나눈다.
+LLM Workshop처럼 글이 쉰 편을 넘으면 `weight` 한 줄로는 목록이 너무 길다. 11월 12일에 사용자는 글을 소 카테고리로 묶는 `group` 필드를 더했다([17e53e78](https://github.com/math-jh/math-jh.github.io/commit/17e53e78c450c01d1d83d7eb7d6660b7a75998c3)). 글 frontmatter에 `group: theme`처럼 key를 적고, 카테고리별 묶음의 순서와 표시명은 `_data/post_groups.yml`이 갖는다. 이 파일에 카테고리가 없으면 위의 단일 `weight` 목록 그대로이고, 있으면 `nav_list`가 묶음 소제목을 달아 나눈다.
 
 {% raw %}
 ```liquid
@@ -216,4 +216,4 @@ LLM Workshop처럼 글이 쉰 편을 넘으면 `weight` 한 줄로는 목록이 
 
 예외는 수동으로 고른 구성이 필요한 목록들은 남겨 두었다. `nav_list`는 먼저 `site.data.navigation[include.nav]`를 확인하고, 수동 목록이 있으면 그 구성을 쓴다. 수동 목록이 없을 때 자동 생성으로 넘어가므로, 예전 블로그 개발 노트 등의 별도 목록은 기존 순서를 유지할 수 있다.
 
-자동 생성이 들어간 [ada7da53](https://github.com/math-jh/math-jh.github.io/commit/ada7da5384c17e2f1066dc3c7d8d1a6cbce15116)에서는 `navigation.yml`의 1,464줄이 지워졌다. 각 글에 이미 적혀 있는 제목과 주소를 사이드바를 위해 한 번 더 적어 둔 줄들이었다.
+자동 생성이 들어간 [36725200](https://github.com/math-jh/math-jh.github.io/commit/367252005c16f8fd2d3feae9e818e3101567b94f)에서는 `navigation.yml`의 1,464줄이 지워졌다. 각 글에 이미 적혀 있는 제목과 주소를 사이드바를 위해 한 번 더 적어 둔 줄들이었다.

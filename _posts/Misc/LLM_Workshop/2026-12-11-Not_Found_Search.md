@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`_pages/common/404.md`](https://github.com/math-jh/math-jh.github.io/blob/main/_pages/common/404.md), [`_sass/_not-found.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_not-found.scss), [`_includes/search/pagefind-search-scripts.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/search/pagefind-search-scripts.html), [`_layouts/single.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/single.html), [3ba56762](https://github.com/math-jh/math-jh.github.io/commit/3ba56762), [b654db12](https://github.com/math-jh/math-jh.github.io/commit/b654db12)
+관련 파일: [`_pages/common/404.md`](https://github.com/math-jh/math-jh.github.io/blob/main/_pages/common/404.md), [`_sass/_not-found.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_not-found.scss), [`_includes/search/pagefind-search-scripts.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/search/pagefind-search-scripts.html), [`_layouts/single.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/single.html), [18cbd7d7](https://github.com/math-jh/math-jh.github.io/commit/18cbd7d7), [1a63fec4](https://github.com/math-jh/math-jh.github.io/commit/1a63fec4)
 {: .notice--info}
 
 이 사이트의 404 페이지는 "This page is possibly under construction" 한 줄과 메일 링크가 전부였다. 발행하지 않은 글의 주소나 바뀐 주소로 들어온 방문자가 갈 곳이 없었다. 사용자는 이 페이지에 한국어·영어 안내와 홈·카테고리·찾아보기 링크, 그리고 그 주소와 비슷한 글을 찾아 주는 검색창을 두자고 했다. 이 검색창은 위쪽 메뉴의 검색 팝업과 같은 Pagefind UI이고, 결과를 과목별로 좁히는 필터와 결과의 수식 렌더는 두 곳에 함께 들어갔다.
@@ -38,7 +38,7 @@ document.querySelectorAll("[data-not-found-lang]").forEach(function (el) {
 
 스크립트가 돌지 않으면 숨기는 코드도 돌지 않으므로 두 언어가 다 보인다. 한쪽만 잘못 보이는 일은 없고 중복만 남는다.
 
-안내문의 이유는 두 가지다. 주소가 바뀌었거나, 아직 발행하지 않은 글이다. 처음 안내문에는 「수정 중인 글」도 있었지만, 수정 중인 글(`revising: true`)은 프로덕션에서 마지막 판본으로 발행되어 404가 나지 않으므로 뺐다. 사이트 안의 초안 링크는 누르면 404 대신 안내 창이 뜨기 때문에([776a28ed](https://github.com/math-jh/math-jh.github.io/commit/776a28ed)), 여기까지 오는 미발행 글 주소는 대개 사이트 밖에서 들어온 것이다.
+안내문의 이유는 두 가지다. 주소가 바뀌었거나, 아직 발행하지 않은 글이다. 처음 안내문에는 「수정 중인 글」도 있었지만, 수정 중인 글(`revising: true`)은 프로덕션에서 마지막 판본으로 발행되어 404가 나지 않으므로 뺐다. 사이트 안의 초안 링크는 누르면 404 대신 안내 창이 뜨기 때문에([ccdc97bc](https://github.com/math-jh/math-jh.github.io/commit/ccdc97bc)), 여기까지 오는 미발행 글 주소는 대개 사이트 밖에서 들어온 것이다.
 
 ## 주소 조각으로 미리 채운 검색
 

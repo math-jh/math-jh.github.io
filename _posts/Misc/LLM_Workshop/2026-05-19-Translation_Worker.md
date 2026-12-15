@@ -18,7 +18,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/translation/section_anchor_gate.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/section_anchor_gate.py), [67e8cb5a](https://github.com/math-jh/math-jh.github.io/commit/67e8cb5a), [7c5e26d4](https://github.com/math-jh/math-jh.github.io/commit/7c5e26d4), [f4c55f9e](https://github.com/math-jh/math-jh.github.io/commit/f4c55f9e0cfe2ca356c17a7d633e323586b066fc)
+관련 파일: [`scripts/translation/translate_worker.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/translate_worker.py), [`scripts/translation/section_anchor_gate.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/translation/section_anchor_gate.py), [8a6baa0b](https://github.com/math-jh/math-jh.github.io/commit/8a6baa0b), [c24518bb](https://github.com/math-jh/math-jh.github.io/commit/c24518bb), [cb550ee1](https://github.com/math-jh/math-jh.github.io/commit/cb550ee153557f08c05d564ce78ed38513b13dd5)
 {: .notice--info}
 
 이 블로그의 폴더 구조를 보면, `Math` 아래에 과목 폴더가 있고 그 아래에 `ko`와 `en`이 따로 있다.
@@ -91,7 +91,7 @@ args = [AGY_BIN, "--print", prompt,
         "--disable-slash-commands",
         "--print-timeout", "60m"]
 ```
-{: data-filename="scripts/translation/translate_worker.py · 4b77ad9c5 시점, 일부 발췌"}
+{: data-filename="scripts/translation/translate_worker.py · bd489fc0c 시점, 일부 발췌"}
 
 `blog-translator` 에이전트는 `tools: []`라 도구를 하나도 못 쓴다. JSON 봉투의 `status`가 `SUCCESS`가 아니면 실패로 올리고, 본문은 `response`에서만 꺼낸다. 호출 하나의 제한은 60분이다. custom agent로 도구를 막는 이 방식은 나중에 바뀌는데, 그 이야기는 [크론 워커의 agy 호출](/ko/llm_workshop/agy_headless)에 있다.
 
@@ -138,7 +138,7 @@ def call_gemini_api(prompt: str) -> Optional[str]:
     log(...)  # rc와 stderr 첫 줄, agy로 넘어간다는 말
     return None
 ```
-{: data-filename="scripts/translation/translate_worker.py · f4c55f9e 시점, 일부 생략"}
+{: data-filename="scripts/translation/translate_worker.py · cb550ee1 시점, 일부 생략"}
 
 `route --json`이 돌려주는 `route` 값이 `api`일 때만 `generate`로 넘어간다. 판정기를 찾을 수 없거나, 판정이 실패하거나 JSON이 아니거나, 값이 `api`가 아니면 모두 `None`이라 이전과 같이 `agy`로 간다. 판정기 쪽도 판단할 수 없으면 구독을 고르게 되어 있어서, 이 경로는 켜지는 쪽이 아니라 꺼지는 쪽으로 실패한다. `generate`는 `--system-file`로 `blog-translator`의 `agent.md`를 받으므로 시스템 프롬프트가 `agy`를 쓸 때와 같다. 모델은 `GEMINI_API_MODEL`(기본 `gemini-4-hydrogen`)이고, 사고 수준에는 `AGY_EFFORT`를 그대로 넘긴다.
 
@@ -182,7 +182,7 @@ Frontmatter는 LLM에게서 회수하였으나, LLM이 오류를 낼 수 있는 
 
 1. **frontmatter 형식**: 여는 `---`와 닫는 `---`로 둘러싼 블록이 없거나 깨진 경우.
 2. **절단 의심**: 본문이 KO의 60% 미만인 경우. 폴리싱이면 기존 EN에도 같은 기준을 댄다.
-3. **한글 잔류**: 수식·`<sub>` 병기·참고문헌을 뺀 본문에 한글이 80자를 넘는 경우. 7월 30일 `Divisors_and_Linear_Systems`의 EN이 한국어 7,052자를 담은 채 커밋된 뒤에 생겼다. 엔진이 산문을 원문 그대로 베끼면 다른 검사는 하나도 걸리지 않기 때문이다 ([7e1870af](https://github.com/math-jh/math-jh.github.io/commit/7e1870af)).
+3. **한글 잔류**: 수식·`<sub>` 병기·참고문헌을 뺀 본문에 한글이 80자를 넘는 경우. 7월 30일 `Divisors_and_Linear_Systems`의 EN이 한국어 7,052자를 담은 채 커밋된 뒤에 생겼다. 엔진이 산문을 원문 그대로 베끼면 다른 검사는 하나도 걸리지 않기 때문이다 ([1a2df661](https://github.com/math-jh/math-jh.github.io/commit/1a2df661)).
 4. **참고문헌 불일치**: EN의 참고문헌이 KO와 한 글자라도 다르거나 한쪽에만 있는 경우. 엔진은 참고문헌을 보지 않으므로 다른 경로(증분 drift, 손수정)가 바꾼 것이다. 7월 30일에 더해진다.
 5. **`:::` 박스 id 불일치**: KO와 EN의 박스 id 집합이 다르거나, 박스 여는 줄에 한글 라벨이 남은 경우.
 6. **본문의 `/ko/` 경로**: 후처리가 치환하고 남은 `/ko/`가 있는 경우.
@@ -195,7 +195,7 @@ Frontmatter는 LLM에게서 회수하였으나, LLM이 오류를 낼 수 있는 
 
 ## 앵커 수리 사다리와 opus 잔여 수리
 
-KO의 절 앵커는 한글 슬러그라, `/ko/`를 `/en/`으로 치환해도 `#한글-슬러그`는 남고 EN 글의 영문 헤딩과 어긋난다. 올바른 슬러그는 대상 글을 봐야 알 수 있는데 엔진은 그 글을 안 본다. 번역 프롬프트가 "불확실하면 KO 형태로 두라, 후처리가 정규화한다"고 약속하는 그 후처리가 8월 3일에 생기는 [`section_anchor_gate.py`](https://github.com/math-jh/math-jh.github.io/commit/5ee1b25d)다. EN을 쓴 직후, 상태 기록과 알림보다 먼저 돈다. 순서가 반대면 이미 고친 지적이 알림에 실린다.
+KO의 절 앵커는 한글 슬러그라, `/ko/`를 `/en/`으로 치환해도 `#한글-슬러그`는 남고 EN 글의 영문 헤딩과 어긋난다. 올바른 슬러그는 대상 글을 봐야 알 수 있는데 엔진은 그 글을 안 본다. 번역 프롬프트가 "불확실하면 KO 형태로 두라, 후처리가 정규화한다"고 약속하는 그 후처리가 8월 3일에 생기는 [`section_anchor_gate.py`](https://github.com/math-jh/math-jh.github.io/commit/f3a907ba)다. EN을 쓴 직후, 상태 기록과 알림보다 먼저 돈다. 순서가 반대면 이미 고친 지적이 알림에 실린다.
 
 9월 13일부터 게이트는 사다리에 앞서 인용 링크의 범주 접두를 되돌린다. 타 카테고리 인용의 하우스 형식은 `[\[Category\] §Title, ⁋Definition 1]`인데, 엔진이 EN에서 백슬래시를 자주 떨어뜨린다(실측 322건). 게이트와 md_lint의 링크 정규식이 그 링크를 못 봐서, 8월 15일 한글 앵커 `#극한의-보편성질`이 그 구멍으로 EN까지 나갔다. `normalize_citation_brackets`는 수식·코드·`:::` 여는 줄을 마스킹하고 깨진 네 가지 형태를 `\[...\]`로 되돌린다. 그다음이 결정론 사다리다.
 

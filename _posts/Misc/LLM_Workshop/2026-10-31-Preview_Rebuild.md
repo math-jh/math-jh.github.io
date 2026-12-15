@@ -63,7 +63,7 @@ pending.each { |f, (newest, _)| resolved[f] = newest }
 
 `git log`는 최신 커밋부터 내보낸다. 경로를 처음 만나면 `pending`에 그 커밋의 시각과 지금까지 본 커밋 수를 적고, 마커가 없는 커밋을 만나는 순간 그 시각을 수정일로 확정해 `resolved`로 옮긴다. 확정된 경로는 더 오래된 커밋에서 다시 보지 않는다. 마커 커밋만 80개를 지나거나 이력이 끝날 때까지 확정되지 않은 경로는 처음 본 커밋, 곧 가장 최신 커밋의 시각을 받는다. 파일마다 이력을 80개까지 받아 첫 비마커 커밋을 고르던 예전 규칙을, 한 번의 순회 안에서 경로마다 따로 따라가는 셈이다. `--no-renames`는 이름이 바뀐 커밋이 옛 경로와 새 경로를 둘 다 건드린 것으로 나오게 해서, 경로를 지정한 `git log -- <파일>`이 그 커밋을 보는 방식과 맞춘다.
 
-검증은 예전 방식을 기준으로 삼았다. 추적 중인 `.md`·`.html` 959개를 두 방식으로 대조해 불일치는 0건이었다. 시작 빌드는 120초에서 15초로, clean build는 150초에서 75초로 줄었다 ([5211140d](https://github.com/math-jh/math-jh.github.io/commit/5211140d)). 맥 미니로 넘길 이유는 이것으로 대부분 사라졌다.
+검증은 예전 방식을 기준으로 삼았다. 추적 중인 `.md`·`.html` 959개를 두 방식으로 대조해 불일치는 0건이었다. 시작 빌드는 120초에서 15초로, clean build는 150초에서 75초로 줄었다 ([0fed40f7](https://github.com/math-jh/math-jh.github.io/commit/0fed40f7)). 맥 미니로 넘길 이유는 이것으로 대부분 사라졌다.
 
 ## 리빌드마다 남는 문서 830개
 
@@ -97,7 +97,7 @@ end
 
 > 그게 그리고 30초 디바운스가 본질적으로 그 메모리 누수 때문에 만든게 컸거든? 그래서 혹시 완전히 해결됐다면 디바운싱은 지워도 돼.
 
-이제 리빌드는 파일이 바뀌고 0.5초 뒤에 시작한다 ([b705bdfa](https://github.com/math-jh/math-jh.github.io/commit/b705bdfa)).
+이제 리빌드는 파일이 바뀌고 0.5초 뒤에 시작한다 ([39584ed5](https://github.com/math-jh/math-jh.github.io/commit/39584ed5)).
 
 ## watch 리빌드 12초의 내역
 
@@ -132,15 +132,15 @@ end
 
 그렇게 하자 비용이 하나 더 보였다. 값이 비어 있는 문서에는 `jekyll-last-modified-at` gem의 지연 계산 객체(`Determinator`)가 남아, 최근 글 목록이 날짜를 읽을 때 글마다 `git log -n 1`을 띄웠다(리빌드당 13번, 1.64초). gem도 결국 파일 mtime으로 떨어지므로 지금은 훅이 그 값을 바로 넣는다.
 
-`_data`는 리빌드마다 전부 다시 파싱됐다(`terms.yml`·`link_relations.yml`이 각각 0.5초). `data_read_cache.rb`는 serve일 때만, mtime(ns)·크기·inode가 지난번과 같은 파일에 그때 파싱한 결과의 `Marshal` 사본을 돌려준다. 매번 새 사본이라 빌드 중에 누가 데이터를 고쳐도 다음 빌드로 새지 않는다. 1.19초가 0.06초가 됐고 ([daf4d02c](https://github.com/math-jh/math-jh.github.io/commit/daf4d02c)), 여기까지로 12.1초는 5.0초가 됐다.
+`_data`는 리빌드마다 전부 다시 파싱됐다(`terms.yml`·`link_relations.yml`이 각각 0.5초). `data_read_cache.rb`는 serve일 때만, mtime(ns)·크기·inode가 지난번과 같은 파일에 그때 파싱한 결과의 `Marshal` 사본을 돌려준다. 매번 새 사본이라 빌드 중에 누가 데이터를 고쳐도 다음 빌드로 새지 않는다. 1.19초가 0.06초가 됐고 ([300fb8db](https://github.com/math-jh/math-jh.github.io/commit/300fb8db)), 여기까지로 12.1초는 5.0초가 됐다.
 
 ## SCSS 컴파일 메모와 hreflang URL 집합
 
-SCSS 두 벌(`main`·`main_dark`)은 Jekyll incremental이 partial 의존성을 몰라 리빌드마다 다시 컴파일된다. converter 전체를 건너뛰면 소스맵 페이지를 `site.pages`에 넣는 부수 효과까지 사라지므로 `Sass.compile_string` 호출 하나만 메모한다. 입력과 옵션이 같고, 지난 컴파일이 불러온 파일(`CompileResult#loaded_urls`)과 load path 아래 디렉토리의 mtime이 그대로일 때만 재사용한다. 디렉토리 쪽은 새 partial이 생겨 `@import`가 다른 파일로 풀리는 경우를 잡는다 ([d39e4d2d](https://github.com/math-jh/math-jh.github.io/commit/d39e4d2d)).
+SCSS 두 벌(`main`·`main_dark`)은 Jekyll incremental이 partial 의존성을 몰라 리빌드마다 다시 컴파일된다. converter 전체를 건너뛰면 소스맵 페이지를 `site.pages`에 넣는 부수 효과까지 사라지므로 `Sass.compile_string` 호출 하나만 메모한다. 입력과 옵션이 같고, 지난 컴파일이 불러온 파일(`CompileResult#loaded_urls`)과 load path 아래 디렉토리의 mtime이 그대로일 때만 재사용한다. 디렉토리 쪽은 새 partial이 생겨 `@import`가 다른 파일로 풀리는 경우를 잡는다 ([29d89cb7](https://github.com/math-jh/math-jh.github.io/commit/29d89cb7)).
 
 Liquid 프로파일러는 `seo.html`이 페이지당 13ms를 쓴다고 짚었다. 나는 이것도 gem의 git 호출 탓이라고 짐작했는데, git을 없앤 뒤에도 그대로였다. 원인은 hreflang(다른 언어판) 링크를 찾느라 페이지마다 `site.posts` 830편을 끝까지 돌고, 못 찾으면 `site.pages`를 또 도는 반복문이었다. 쓰는 것은 "그 URL을 가진 글이나 페이지가 있는가"뿐이라, 지금은 `page_url_index.rb`가 렌더 직전에 URL 집합을 한 번 만들어 `site.data.page_urls`로 넘기고 템플릿은 조회만 한다.
 
-이 템플릿은 프로덕션에도 나가므로, production 설정으로 변경 전후 clean build를 해서 출력 1,517개를 비교했다. 다른 것은 `feed.xml`의 빌드 시각 한 줄이었다 ([28b269c5](https://github.com/math-jh/math-jh.github.io/commit/28b269c5)). 리빌드는 3.9초가 됐다.
+이 템플릿은 프로덕션에도 나가므로, production 설정으로 변경 전후 clean build를 해서 출력 1,517개를 비교했다. 다른 것은 `feed.xml`의 빌드 시각 한 줄이었다 ([f84e28ba](https://github.com/math-jh/math-jh.github.io/commit/f84e28ba)). 리빌드는 3.9초가 됐다.
 
 ## 목록 페이지 65개의 지문
 
@@ -160,11 +160,11 @@ Liquid 프로파일러는 `seo.html`이 페이지당 13ms를 쓴다고 짚었다
 STRUCTURE_FIELDS = %w[title categories category weight date permalink header link
                       published sitemap read_time show_date words_per_minute].freeze
 ```
-{: data-filename="_plugins/listing_regen_gate.rb · 763c084d 시점, 일부 발췌"}
+{: data-filename="_plugins/listing_regen_gate.rb · 35fe08a1 시점, 일부 발췌"}
 
 구조 묶음의 지문은 글마다 경로와 URL, 그리고 이 필드만 잘라 낸 frontmatter를 이어 붙여 만든다. 여기에 두 묶음이 함께 쓰는 입력이 더해진다. `_layouts`·`_includes` 파일의 수정 시각, 전체 글과 페이지의 URL 목록, 용어·표기 데이터와 링크 관계 원장을 뺀 `_data`다. 제목을 바꾸면 이 필드가 바뀌고, 글을 더하거나 지우면 URL 목록이 바뀌므로 그 리빌드에서 바로 다시 그린다. 수정일과 요약문은 지문에 들어가지 않으니, 그것만 바뀐 리빌드는 목록을 건너뛴다.
 
-지문은 다른 렌더 전 훅이 끝난 뒤 계산하고, 쓰기까지 끝난 빌드에서만 확정한다. 프로세스의 첫 빌드와 실패한 빌드 다음 빌드는 비교 없이 전부 그린다. 복사본에서 열 가지 변경을 일으키며 강제로 다시 그린 결과와 바이트 단위로 비교했더니, 본문 수정과 `touch`는 0/65를 렌더하고도 같았고 제목·`_data`·템플릿 변경과 글 추가·삭제는 다시 그려서 같았다. 다른 것은 정한 대로 늦게 반영되는 곳뿐이다. 비공개 글의 날짜와 글 요약문은 `/en/recent/`·`/sitemap.xml`·`/ko/categories/` 같은 목록에서 정기 재시작(3시간)이나 full rebuild 때까지 옛것으로 남는다. 목록 게이트의 첫 커밋은 `fenced_theorem_blocks.rb`의 변환도 글별 입력이 같으면 지난 결과를 재사용하게 했다 ([7dd7338a](https://github.com/math-jh/math-jh.github.io/commit/7dd7338a), [7e05744c](https://github.com/math-jh/math-jh.github.io/commit/7e05744c), [763c084d](https://github.com/math-jh/math-jh.github.io/commit/763c084d)).
+지문은 다른 렌더 전 훅이 끝난 뒤 계산하고, 쓰기까지 끝난 빌드에서만 확정한다. 프로세스의 첫 빌드와 실패한 빌드 다음 빌드는 비교 없이 전부 그린다. 복사본에서 열 가지 변경을 일으키며 강제로 다시 그린 결과와 바이트 단위로 비교했더니, 본문 수정과 `touch`는 0/65를 렌더하고도 같았고 제목·`_data`·템플릿 변경과 글 추가·삭제는 다시 그려서 같았다. 다른 것은 정한 대로 늦게 반영되는 곳뿐이다. 비공개 글의 날짜와 글 요약문은 `/en/recent/`·`/sitemap.xml`·`/ko/categories/` 같은 목록에서 정기 재시작(3시간)이나 full rebuild 때까지 옛것으로 남는다. 목록 게이트의 첫 커밋은 `fenced_theorem_blocks.rb`의 변환도 글별 입력이 같으면 지난 결과를 재사용하게 했다 ([bb6b94ad](https://github.com/math-jh/math-jh.github.io/commit/bb6b94ad), [94035f24](https://github.com/math-jh/math-jh.github.io/commit/94035f24), [35fe08a1](https://github.com/math-jh/math-jh.github.io/commit/35fe08a1)).
 
 ## 남은 2초와 옮기지 않은 프레임워크
 

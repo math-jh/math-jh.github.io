@@ -21,7 +21,7 @@ group: theme
 
 ---
 
-관련 파일: [`_sass/minimal-mistakes/_page.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_page.scss), [`assets/js/custom/Latin_hyphens.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Latin_hyphens.js), [`_plugins/inline_code_wbr.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/inline_code_wbr.rb), [`_layouts/single.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/single.html), [KO 조판](https://github.com/math-jh/math-jh.github.io/commit/17635d7d), [EN 조판](https://github.com/math-jh/math-jh.github.io/commit/ccddfe71)
+관련 파일: [`_sass/minimal-mistakes/_page.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/minimal-mistakes/_page.scss), [`assets/js/custom/Latin_hyphens.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Latin_hyphens.js), [`_plugins/inline_code_wbr.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/inline_code_wbr.rb), [`_layouts/single.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/single.html), [KO 조판](https://github.com/math-jh/math-jh.github.io/commit/1ec4762e), [EN 조판](https://github.com/math-jh/math-jh.github.io/commit/9deda8f2)
 {: .notice--info}
 
 사용자는 글 본문에 양끝맞춤을 넣으라고 했다. 이 블로그에는 코드블럭이 자주 들어가는 개발 관련 글도 있으므로 모든 글에 같은 조판을 적용하기보다는 수학 글에만 양끝맞춤을 두기로 했다. 기준으로 삼은 것은 CSS 관행이 아니라 kotex이다. 사용자가 논문을 그것으로 조판하니, 한국어 조판이 어때야 하는지에 대한 기준이 이미 그쪽에 있었다.
@@ -80,7 +80,7 @@ var SKIP = '.katex, code, pre, [lang="en"]';
 ```
 {: data-filename="_sass/minimal-mistakes/_page.scss · 일부 발췌"}
 
-[스팬 안에서만 `inter-word`로 되돌리면](https://github.com/math-jh/math-jh.github.io/commit/b083a72a) 낱말 내부에 늘어날 자리가 없어지고, 남는 폭은 전부 한글 글자 사이로 간다. `display: inline-block`으로도 같은 결과가 나오지만 그러면 낱말이 원자가 되어 하이픈 개행까지 죽는다. 스팬을 씌운 목적이 하이픈이었으니 그쪽은 쓸 수 없다.
+[스팬 안에서만 `inter-word`로 되돌리면](https://github.com/math-jh/math-jh.github.io/commit/ce4be8a8) 낱말 내부에 늘어날 자리가 없어지고, 남는 폭은 전부 한글 글자 사이로 간다. `display: inline-block`으로도 같은 결과가 나오지만 그러면 낱말이 원자가 되어 하이픈 개행까지 죽는다. 스팬을 씌운 목적이 하이픈이었으니 그쪽은 쓸 수 없다.
 
 처음에는 하이픈이 필요한 긴 낱말만 감싸려고 여섯 자 이상이라는 길이 조건을 두었다. 그런데 사용자가 `trivial bundle의 total space를`이라는 문장에서 `total space`만 글자 사이가 벌어진다고 짚었다. `total`과 `space`는 다섯 자라 스팬 밖에 남아 부모의 `inter-character`를 그대로 받은 것이다. 짧은 낱말에도 `inter-word`를 적용해야 하므로 `WORD`에서 길이 조건을 뺐다. 짧은 낱말에 `hyphens: auto`가 붙어도 브라우저가 쪼개지는 않는다.
 

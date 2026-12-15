@@ -28,13 +28,13 @@ group: admin
 
 워커 정의는 `WORKERS` 목록 한 곳에 있다. 워커마다 cron 주기 `interval`(초)과 로그 경로를 두고, 마지막 실행 뒤 지난 시간이 `1.2×interval`을 넘으면 `late`, `2.5×interval`을 넘으면 `stale`, 로그가 아예 없으면 `missing`이다.
 
-이 판정은 워커가 돌 때마다 로그에 흔적을 남긴다는 약속 위에 서 있다. 로그가 늙어 가는 것만 보는 쪽에서는 할 일이 없어 조용히 끝난 워커와 죽은 워커를 구분할 수 없다. [찾아보기 자동 갱신](/ko/llm_workshop/term_extraction)의 `term_extract_worker.py`에는 그 약속을 어기는 경로가 둘 있었다. 고를 글이 없는 틱은 `return 0`으로 곧장 끝났고, 감사가 `terms.yml`을 실제로 고친 성공 경로는 알림만 보내고 로그에는 아무것도 적지 않았다. 그래서 정상으로 도는 워커가 빨간불로 떴다. 할 일 없는 틱도 `대상 없음` 한 줄을 남기고, `terms.yml`을 쓴 감사도 바꾼 게 없는 틱과 같은 형식의 `감사 {letter}: …` 줄을 남기게 고쳤다([커밋](https://github.com/math-jh/math-jh.github.io/commit/6af948ac9ed00693a7b369c968cb0b29e74eb284)).
+이 판정은 워커가 돌 때마다 로그에 흔적을 남긴다는 약속 위에 서 있다. 로그가 늙어 가는 것만 보는 쪽에서는 할 일이 없어 조용히 끝난 워커와 죽은 워커를 구분할 수 없다. [찾아보기 자동 갱신](/ko/llm_workshop/term_extraction)의 `term_extract_worker.py`에는 그 약속을 어기는 경로가 둘 있었다. 고를 글이 없는 틱은 `return 0`으로 곧장 끝났고, 감사가 `terms.yml`을 실제로 고친 성공 경로는 알림만 보내고 로그에는 아무것도 적지 않았다. 그래서 정상으로 도는 워커가 빨간불로 떴다. 할 일 없는 틱도 `대상 없음` 한 줄을 남기고, `terms.yml`을 쓴 감사도 바꾼 게 없는 틱과 같은 형식의 `감사 {letter}: …` 줄을 남기게 고쳤다([커밋](https://github.com/math-jh/math-jh.github.io/commit/926f285348d4ae7fa389442f692fe72488a988cf)).
 
-번역 워커와 한글 수정 후속 워커는 `translation.log` 하나를 같이 쓴다. 둘을 한 항목으로 묶으면 후속 워커만 멈춰도 본 워커가 로그를 갱신해 정지가 안 보이므로, 두 워커는 별개 항목이고(`fc6022a2`) `worker_log_lines()`가 공유 로그를 `KO-FOLLOWUP:` 접두사로 나눠 읽는다. 타임스탬프로 시작하는 줄에서 접두사를 보고 그 뒤의 연속 줄을 같은 쪽에 붙이며, 마지막 실행 시각도 파일 mtime이 아니라 자기 몫 줄의 마지막 타임스탬프에서 읽는다. 이 귀속 규칙은 번역 워커의 로그 문구에 기대므로, 워커가 접두사를 바꾸면 한쪽으로 쏠린다.
+번역 워커와 한글 수정 후속 워커는 `translation.log` 하나를 같이 쓴다. 둘을 한 항목으로 묶으면 후속 워커만 멈춰도 본 워커가 로그를 갱신해 정지가 안 보이므로, 두 워커는 별개 항목이고(`d3fb1f51`) `worker_log_lines()`가 공유 로그를 `KO-FOLLOWUP:` 접두사로 나눠 읽는다. 타임스탬프로 시작하는 줄에서 접두사를 보고 그 뒤의 연속 줄을 같은 쪽에 붙이며, 마지막 실행 시각도 파일 mtime이 아니라 자기 몫 줄의 마지막 타임스탬프에서 읽는다. 이 귀속 규칙은 번역 워커의 로그 문구에 기대므로, 워커가 접두사를 바꾸면 한쪽으로 쏠린다.
 
 ## 마지막 실행분만 보는 오류 판정
 
-워커 카드의 오류 표시는 로그에서 오류 문구를 찾아 켠다. 범위가 로그 꼬리 10줄이던 때는 사흘 전에 한 번 죽고 그 뒤로 멀쩡히 도는 워커도 그 트레이스백이 꼬리에 남아 있는 한 빨간불이었다. 그래서 범위를 마지막 실행분으로 좁혔다([커밋](https://github.com/math-jh/math-jh.github.io/commit/0306654c)).
+워커 카드의 오류 표시는 로그에서 오류 문구를 찾아 켠다. 범위가 로그 꼬리 10줄이던 때는 사흘 전에 한 번 죽고 그 뒤로 멀쩡히 도는 워커도 그 트레이스백이 꼬리에 남아 있는 한 빨간불이었다. 그래서 범위를 마지막 실행분으로 좁혔다([커밋](https://github.com/math-jh/math-jh.github.io/commit/82684156)).
 
 ```python
 _ERR_RE = re.compile(r"traceback|\bexception\b|\bfail(ed|ure)\b|\berrors?\s*[:=]\s*[1-9]"
@@ -65,7 +65,7 @@ def _last_run_lines(path, interval, n=10, lines=None):
 
 정규식을 더 좁히는 대신 모델이 쓴 줄을 스캔에서 뺐다. 워커는 모델의 verdict를 한 줄씩 `VERIFY (...) attempt N: ` 접두사를 달아 찍고, 자기 상태 줄은 `attempt N/3:`처럼 분모를 함께 적는다. `_LOG_ECHO_RE`의 `attempt \d+: `는 숫자 바로 뒤에 콜론이 와야 하므로 `attempt 2/3:`에서는 `/`에서 매치가 끊긴다. 그래서 모델이 뭐라고 썼든 그 줄은 스캔에서 빠지고, 워커 자신의 상태 줄만 판정에 남는다.
 
-이 판정은 워커가 줄마다 날짜와 시각을 찍는다는 약속에도 기댄다. 타임스탬프가 하나도 없는 로그는 마지막 10줄로 돌아가므로, 시각만 찍던 `blogdev-bot/lib.sh`의 `log()`에 날짜를 붙이고 접두사가 없던 `audit/check_links.py`에는 시작 줄을 넣었다. 시작 줄이 있어야 도중에 죽어 남은 트레이스백이 그 실행에 붙는다. 반대로 시각 없는 오류 줄은 엉뚱한 실행에 붙는다. 지금은 없어진 댓글 수집 워커가 GitHub API의 503을 시각 없이 찍었을 때 그 오류가 직전 성공 실행 몫으로 잡혔다. 오류 줄에도 성공 줄과 같은 형식의 시각을 찍게 고친 뒤로는 그 오류가 실패한 실행의 몫으로 잡히므로, 재시도가 성공하면 판정에서 빠진다([커밋](https://github.com/math-jh/math-jh.github.io/commit/af3bd055)).
+이 판정은 워커가 줄마다 날짜와 시각을 찍는다는 약속에도 기댄다. 타임스탬프가 하나도 없는 로그는 마지막 10줄로 돌아가므로, 시각만 찍던 `blogdev-bot/lib.sh`의 `log()`에 날짜를 붙이고 접두사가 없던 `audit/check_links.py`에는 시작 줄을 넣었다. 시작 줄이 있어야 도중에 죽어 남은 트레이스백이 그 실행에 붙는다. 반대로 시각 없는 오류 줄은 엉뚱한 실행에 붙는다. 지금은 없어진 댓글 수집 워커가 GitHub API의 503을 시각 없이 찍었을 때 그 오류가 직전 성공 실행 몫으로 잡혔다. 오류 줄에도 성공 줄과 같은 형식의 시각을 찍게 고친 뒤로는 그 오류가 실패한 실행의 몫으로 잡히므로, 재시도가 성공하면 판정에서 빠진다([커밋](https://github.com/math-jh/math-jh.github.io/commit/bbb82b3a)).
 
 ## cron-gate 정지 버튼과 hold 소유권
 
@@ -75,7 +75,7 @@ def _last_run_lines(path, interval, n=10, lines=None):
 
 잡을 멈추는 주체는 둘이다. 대시보드 버튼, 그리고 모델 쿼터의 5시간·7일 사용률이 기준을 넘으면 그 모델을 쓰는 블로그 크론을 리셋 시각까지 멈추는 `quota-reset-watch.py`(quota governor)다. 둘이 같은 잡을 각자 멈출 수 있으므로 상태 파일은 owner별 hold map(`"holds": {owner: {paused_at, until, reason}}`)이고, hold가 하나라도 살아 있으면 정지다. 대시보드 hold의 owner는 `blog-dash`, governor의 것은 `quota-governor:<provider>:<window>`이고, 서버는 이것을 `userPaused`와 `quotaPaused`로 갈라 받는다.
 
-재개 버튼은 `--resume <id> --by blog-dash`로 자기가 건 hold만 풀고, governor의 hold는 그것이 계산한 리셋 시각까지 남긴다. 쿼터로 멈춘 잡을 리셋 전에 깨우는 것은 `quotaPaused`인 잡에만 나타나는 `강제재개` 버튼이고, `cron-gate`가 아니라 `quota-reset-watch.py --force-resume <id>`를 부른다. governor가 지금 hold를 풀고 그 provider의 리셋까지 다시 걸지 않으므로 효력은 이번 리셋에서 끝난다. 초록(`var(--ok)`)은 `강제재개`에만 있고 평범한 `재개`·`정지`는 회색이다. 되돌릴 수 있는 정상 재개와 governor 판단을 덮어쓰는 강제재개를 같은 색으로 두지 않으려는 것이다([커밋](https://github.com/math-jh/math-jh.github.io/commit/c3d797dc), [버튼 색 분리](https://github.com/math-jh/math-jh.github.io/commit/3165a7fa)).
+재개 버튼은 `--resume <id> --by blog-dash`로 자기가 건 hold만 풀고, governor의 hold는 그것이 계산한 리셋 시각까지 남긴다. 쿼터로 멈춘 잡을 리셋 전에 깨우는 것은 `quotaPaused`인 잡에만 나타나는 `강제재개` 버튼이고, `cron-gate`가 아니라 `quota-reset-watch.py --force-resume <id>`를 부른다. governor가 지금 hold를 풀고 그 provider의 리셋까지 다시 걸지 않으므로 효력은 이번 리셋에서 끝난다. 초록(`var(--ok)`)은 `강제재개`에만 있고 평범한 `재개`·`정지`는 회색이다. 되돌릴 수 있는 정상 재개와 governor 판단을 덮어쓰는 강제재개를 같은 색으로 두지 않으려는 것이다([커밋](https://github.com/math-jh/math-jh.github.io/commit/598b1dbf), [버튼 색 분리](https://github.com/math-jh/math-jh.github.io/commit/c556521b)).
 
 정지된 워커는 로그가 늙는 것이 당연하다. 서버는 크론 잡을 워커 키별 리스트(`cron_by_worker`)로 모으고, 워커에 걸린 크론이 정지면 `status`를 `paused`로 바꾸고 `err`를 끈다.
 
@@ -89,7 +89,7 @@ if paused:
 ```
 {: data-filename="scripts/dashboard/server.py · 일부 생략"}
 
-화면의 `badWorkers`가 `w.paused`를 거르는 것만으로는 `status`가 `stale`로 남아 그 필드를 읽는 다른 소비자에게 정지가 고장으로 보였다([커밋](https://github.com/math-jh/math-jh.github.io/commit/3241c93f)). 정지는 그 워커의 크론 **전부**가 정지일 때만 참이다(하나라도 돌면 로그가 갱신될 수 있다). 한때 `blog-translation`과 `blog-translation-followup`이 같은 `worker="translation"`을 달고 있었는데, `{j["worker"]: j for j in …}` 꼴의 dict는 나중 잡이 앞 잡을 덮어써서 `paused`가 크론 목록의 순서로 정해졌다([커밋](https://github.com/math-jh/math-jh.github.io/commit/20ecc560)). 두 잡의 워커 키는 9월 16일에 갈라졌지만(`fc6022a2`), 한 워커를 여러 스케줄이 깨우는 구성이 다시 생겨도 덮어쓰기로 돌아가지 않도록 집계는 리스트로 남겼다.
+화면의 `badWorkers`가 `w.paused`를 거르는 것만으로는 `status`가 `stale`로 남아 그 필드를 읽는 다른 소비자에게 정지가 고장으로 보였다([커밋](https://github.com/math-jh/math-jh.github.io/commit/d435fea9)). 정지는 그 워커의 크론 **전부**가 정지일 때만 참이다(하나라도 돌면 로그가 갱신될 수 있다). 한때 `blog-translation`과 `blog-translation-followup`이 같은 `worker="translation"`을 달고 있었는데, `{j["worker"]: j for j in …}` 꼴의 dict는 나중 잡이 앞 잡을 덮어써서 `paused`가 크론 목록의 순서로 정해졌다([커밋](https://github.com/math-jh/math-jh.github.io/commit/2e806466)). 두 잡의 워커 키는 9월 16일에 갈라졌지만(`d3fb1f51`), 한 워커를 여러 스케줄이 깨우는 구성이 다시 생겨도 덮어쓰기로 돌아가지 않도록 집계는 리스트로 남겼다.
 
 ## 상태 전이만 알리는 감시기
 
@@ -97,7 +97,7 @@ if paused:
 
 > 음... 이걸 pi-health-monitor보다는 별도 blog 크론으로 붙이는 게 맞는 것 같아, 둘 다.
 
-그래서 `worker_health.py`가 따로 생겼다(`fdf80a36`). 5분마다 `cron-gate blog-worker-health` 뒤에서 돌고, 알림은 전부 `notify -g blog`로 보낸다. 감시기는 워커 로그 대신 대시보드의 `/api/summary`를 읽는다. 같은 판정을 두 번 구현하면 둘이 어긋나기 때문이다. 보는 것은 워커 정지(`stale`·`missing`), 워커 오류(`err`), 크론 등록 누락과 `blog-autopush.timer` 비활성이다. 대시보드가 응답하지 않으면 로그만 남기고 끝나고, 대시보드 중단은 `pi-health-monitor`가 알린다.
+그래서 `worker_health.py`가 따로 생겼다(`7894d1c2`). 5분마다 `cron-gate blog-worker-health` 뒤에서 돌고, 알림은 전부 `notify -g blog`로 보낸다. 감시기는 워커 로그 대신 대시보드의 `/api/summary`를 읽는다. 같은 판정을 두 번 구현하면 둘이 어긋나기 때문이다. 보는 것은 워커 정지(`stale`·`missing`), 워커 오류(`err`), 크론 등록 누락과 `blog-autopush.timer` 비활성이다. 대시보드가 응답하지 않으면 로그만 남기고 끝나고, 대시보드 중단은 `pi-health-monitor`가 알린다.
 
 모든 조건은 같은 상태 기계를 탄다. 아래는 복구 확정 대기(`CLEAR_SEC`)가 들어간 10월 31일 이후의 코드다. `THRESHOLD`는 2, `CLEAR_SEC`는 3시간이다.
 
@@ -113,7 +113,7 @@ if old.get("alerted") and not old.get("muted"):
     if time.time() - since < CLEAR_SEC:
         return                          # 복구 확정 대기
 ```
-{: data-filename="scripts/worker-health/worker_health.py · dd61b347 이후, 일부 생략"}
+{: data-filename="scripts/worker-health/worker_health.py · ffb395b4 이후, 일부 생략"}
 
 나쁜 판정이 나올 때마다 그 조건의 `count`가 하나 오르고, 2에 닿았는데 아직 알리지 않았으면 알린다. 5분 간격 점검에서 두 번 연속 나쁘면 한 번 알리는 셈이다. 멈춘 워커 소식을 10분 안에 들고 오는 감시기라니, 나보다 성실하다. 나는 불려야 온다. `alerted`는 전송이 성공해야 서므로, 전송이 실패하면 다음 점검에서 다시 시도한다. 상태 파일이 없는 첫 실행에서 이미 나빠 있는 조건은 `muted`로 기준선에 넣어, 설치하는 순간 있던 이상이 한꺼번에 울리지 않게 한다.
 

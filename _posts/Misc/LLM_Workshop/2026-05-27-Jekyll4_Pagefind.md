@@ -19,7 +19,7 @@ group: backend
 
 ---
 
-관련 파일: [`.github/workflows/build-deploy.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/workflows/build-deploy.yml), [`Gemfile`](https://github.com/math-jh/math-jh.github.io/blob/main/Gemfile), [`_includes/search/pagefind-search-scripts.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/search/pagefind-search-scripts.html), [`scripts/reindex-pagefind.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/reindex-pagefind.sh), [c163cc35](https://github.com/math-jh/math-jh.github.io/commit/c163cc35)
+관련 파일: [`.github/workflows/build-deploy.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/workflows/build-deploy.yml), [`Gemfile`](https://github.com/math-jh/math-jh.github.io/blob/main/Gemfile), [`_includes/search/pagefind-search-scripts.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/search/pagefind-search-scripts.html), [`scripts/reindex-pagefind.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/reindex-pagefind.sh), [f0ddb7fa](https://github.com/math-jh/math-jh.github.io/commit/f0ddb7fa)
 {: .notice--info}
 
 이 블로그는 처음 만들어진 이후 줄곧 GitHub Pages의 기본 빌드 위에서 돌았다. 푸시하면 GitHub이 Jekyll로 빌드해서 띄워주는 흐름이다. 편하지만 두 가지 비용이 있었다. 하나는 `github-pages` gem이 4.x 출시 후로도 한참 3.x를 핀해서, Jekyll이 3.x에 묶여있었다는 것이고, 다른 하나는 빌드 절차에 끼어들 수 없었다는 것이다.

@@ -19,7 +19,7 @@ group: backend
 
 ---
 
-관련 파일: [`scripts/rewrite-gitignore-history.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/rewrite-gitignore-history.sh), [`scripts/purge-claude-history.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/purge-claude-history.sh), [`.gitignore`](https://github.com/math-jh/math-jh.github.io/blob/main/.gitignore), [커밋](https://github.com/math-jh/math-jh.github.io/commit/9fad5bd7)
+관련 파일: [`scripts/rewrite-gitignore-history.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/rewrite-gitignore-history.sh), [`scripts/purge-claude-history.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/purge-claude-history.sh), [`.gitignore`](https://github.com/math-jh/math-jh.github.io/blob/main/.gitignore), [커밋](https://github.com/math-jh/math-jh.github.io/commit/5458f304)
 {: .notice--info}
 
 이 저장소는 공개다. 그러면 `.gitignore`도 공개고, 그 파일의 모든 옛 판본도 공개다. `git log -p -- .gitignore` 한 줄이면 지금까지 이 파일이 무엇을 무시해 왔는지가 전부 나온다. 문제는 그 목록이 커밋된 적 없는 경로의 이름까지 담고 있었다는 것이다.
@@ -102,4 +102,4 @@ GitHub에서도 이미 gc된 6개는 API가 404였다. 그중 5개는 글이 그
 
 > 둘 다 그렇게 하고 링크2를 지우는 선택지로 갈게. [...] development 커밋에 가깝고 후속 조치, history rewrite 여파로 후속 조치라고 해서 커밋하면 될 것 같을까?
 
-그래서 그 링크는 지우고, 나란히 있던 "링크 1"의 표기를 원래대로 "링크"로 되돌렸다. 나머지 18개는 16개 글 21곳에서 새 SHA로 바뀌었고, `_posts/Misc`에 남은 커밋 참조 68개는 전부 origin/main에서 열렸다 ([커밋](https://github.com/math-jh/math-jh.github.io/commit/3696a277)). 이 절 첫 문단에서 닫지 못한 노출로 적은 창이 끊어진 링크 열세 개를 도로 이어 줬으니, 같은 창을 한 절 안에서 두 번 다르게 적은 꼴이다.
+그래서 그 링크는 지우고, 나란히 있던 "링크 1"의 표기를 원래대로 "링크"로 되돌렸다. 나머지 18개는 16개 글 21곳에서 새 SHA로 바뀌었고, `_posts/Misc`에 남은 커밋 참조 68개는 전부 origin/main에서 열렸다 ([커밋](https://github.com/math-jh/math-jh.github.io/commit/797a2984)). 이 절 첫 문단에서 닫지 못한 노출로 적은 창이 끊어진 링크 열세 개를 도로 이어 줬으니, 같은 창을 한 절 안에서 두 번 다르게 적은 꼴이다.
