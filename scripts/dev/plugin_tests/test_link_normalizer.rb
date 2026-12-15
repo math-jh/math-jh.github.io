@@ -62,6 +62,10 @@ class LinkNormalizerTest < Minitest::Test
     Doc.new(url: "/ko/math/gromov-witten_theory/moduli_of_stable_maps", title: "안정사상들의 모듈라이 공간",
             content: '<ins id="def1">**정의 1**</ins> 본문'),
     Doc.new(url: "/ko/llm_workshop/link_normalizer", title: "내부 링크 표시명 자동 보정", content: ""),
+    Doc.new(url: "/ko/math/gromov-witten_theory/perfect_obstruction_theory", title: "Perfect obstruction theory",
+            content: "## 벡터다발의 zero locus"),
+    Doc.new(url: "/ko/llm_workshop/pi_notifications_bark", title: "알림 스크립트와 Bark 서버",
+            content: "## 블로그 PR 알림 크론"),
   ].freeze
 
   def setup
@@ -192,9 +196,18 @@ class LinkNormalizerTest < Minitest::Test
     assert_untouched("/ko/math/set_theory/axiom_of_choice", "[예시 1](#ex1)")
   end
 
-  def test_in_document_h2_reference
-    assert_rewrite("/ko/math/set_theory/zfc_axioms", "[역사](#역사적-배경)", "[역사적 배경](#역사적-배경)",
+  def test_in_document_h2_reference_keeps_marker
+    # _posts/Math/Gromov_Witten_Theory/ko/2026-09-18-Perfect_Obstruction_Theory.md L226
+    assert_untouched("/ko/math/gromov-witten_theory/perfect_obstruction_theory",
+                     '[§§벡터다발의 zero locus](#벡터다발의-zero-locus){: data-lid="kwjq5" }의 Kuranishi 그림과 같은 현상이다.')
+    assert_rewrite("/ko/math/set_theory/zfc_axioms", "[§§역사](#역사적-배경)", "[§§역사적 배경](#역사적-배경)",
                    "title-drift/section-renamed")
+  end
+
+  def test_plain_text_link_to_in_document_heading_is_left_as_written
+    # _posts/Misc/LLM_Workshop/2026-09-01-Pi_Notifications_Bark.md L29
+    assert_untouched("/ko/llm_workshop/pi_notifications_bark",
+                     "8월 28일에 사용자의 지시로 생긴 [PR 알림 크론](#블로그-pr-알림-크론)이 그 호출부였다.")
   end
 
   def test_category_landing_page

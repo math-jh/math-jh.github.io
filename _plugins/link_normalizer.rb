@@ -15,10 +15,12 @@
 #   4. `§Title, ⁋Label N`                   — page+label, no category bracket
 #   5. `§Title, §§H2 section`               — page+H2, no category bracket
 #   6. `§Title`                             — bare page link
-#   7. `Label N` with `(#labelN)` anchor    — in-document self-reference
+#   7. `Label N` with `(#labelN)` anchor    — in-document box reference
+#      `§§H2` with `(#h2-id)` anchor        — in-document section reference
 #   8. plain term (e.g. `Set Theory`)       — category landing pages only;
-#                                             plain text linking to a post is
-#                                             the author's prose, left as is
+#                                             plain text linking to a post or
+#                                             to an in-document heading is the
+#                                             author's prose, left as is
 #
 # Resolution rules:
 #   - title:    target post's frontmatter title
@@ -29,7 +31,8 @@
 #   - footnote: `[^N]:` definitions in the target post (#fn:N anchors);
 #               the author's ", footnote N" / ", 각주 N" tail is kept, minus a
 #               stray `⁋` before it
-#   - in-doc:   look up label / H2 in the *source* doc itself
+#   - in-doc:   look up label / H2 in the *source* doc itself (H2 only for a
+#               `§§` display, which keeps the marker)
 #
 # Fenced code blocks and inline code spans are masked out before rewriting,
 # so links quoted inside code are never normalized or logged.
@@ -330,11 +333,16 @@ module LinkNormalizer
       end
     end
 
-    # In-document refs: just the label text or H2 heading text.
-    def canonical_indoc(_display, url, source_url)
-      anchor = url[1..]
-      key = "#{source_url}##{anchor}"
-      maps.label_by_anchor[key] || maps.h2_by_anchor[key]
+    # In-document refs. A box label is written bare ("명제 4") and takes the
+    # label text. A heading takes its text only when written as `§§…`, and
+    # keeps the marker; plain text pointing at a heading is the author's
+    # prose ("[PR 알림 크론](#블로그-pr-알림-크론)이"), left as is.
+    def canonical_indoc(display, url, source_url)
+      key = "#{source_url}##{url[1..]}"
+      label = maps.label_by_anchor[key]
+      return label if label
+      h2 = maps.h2_by_anchor[key]
+      h2 && display.start_with?("§§") ? "§§#{h2}" : nil
     end
 
     def canonical_external(display, url, source_cat)
