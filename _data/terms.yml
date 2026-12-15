@@ -398,6 +398,13 @@ A:
   defs:
   - label: '[스킴] §스킴 사상의 성질들'
     url: /ko/math/scheme_theory/properties_of_scheme_morphisms
+- id: affine_n_-space
+  en: affine $n$-space
+  ko: $n$차원 아핀공간
+  primary: en
+  defs:
+  - label: '[대수다양체] §아핀다양체'
+    url: /ko/math/algebraic_varieties/affine_varieties
 - id: affine_open_cover
   en: affine open cover
   ko: 아핀 열린덮개
