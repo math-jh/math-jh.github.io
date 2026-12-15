@@ -109,7 +109,7 @@ For $n\geq 1$, consider the ring $\mathbb{Z}/n\mathbb{Z}$. For an element $a+n\m
 
 $$(a+n\mathbb{Z})(x+n\mathbb{Z})=1+n\mathbb{Z}$$
 
-holds, that is, $ax-kn=1$ holds for some integers $x,k$. By [\[Number Theory\] §Division and the Euclidean Algorithm, ⁋Corollary 9](/en/math/number_theory/euclidean_algorithm#cor9){: data-lid="svu88" }, the existence of such $x,k$ is equivalent to $\gcd(a,n)=1$, that is, $a$ being coprime to $n$, so
+holds, that is, $ax-kn=1$ holds for some integers $x,k$. By [\[Number Theory\] §Division and the Euclidean Algorithm, ⁋Corollary 10](/en/math/number_theory/euclidean_algorithm#cor10){: data-lid="svu88" }, the existence of such $x,k$ is equivalent to $\gcd(a,n)=1$, that is, $a$ being coprime to $n$, so
 
 $$(\mathbb{Z}/n\mathbb{Z})^\times=\{a+n\mathbb{Z}\mid\gcd(a,n)=1\}$$
 

@@ -86,7 +86,7 @@ $$ax_0 = (g - nv)\frac{b}{g} = b - n\frac{vb}{g}$$
 
 이다. $b/g$가 정수이므로 $ax_0 \equiv b \pmod{n}$이다.
 
-(b) $x_0$가 해라 하자. 정수 $x$에 대해 $ax \equiv b \equiv ax_0$이고 이는 $a(x - x_0) \equiv 0 \pmod{n}$과 동치이다. $a = ga'$, $n = gn'$으로 쓰면 [§나눗셈과 유클리드 호제법, ⁋따름정리 9](/ko/math/number_theory/euclidean_algorithm#cor9){: data-lid="ry2tq" }에 의하여 $\gcd(a', n')=1$이고, $n \mid a(x-x_0)$는 $n' \mid a'(x - x_0)$와 동치이므로 [§나눗셈과 유클리드 호제법, ⁋명제 11](/ko/math/number_theory/euclidean_algorithm#prop11){: data-lid="lakex" }에 의하여 $n' \mid (x - x_0)$와 동치이다. 즉 해 전체는 $x_0 + n'k$이다. 이 중 두 해 $x_0 + n'k$, $x_0 + n'l$이 법 $n = gn'$에 대해 합동인 것은 $g \mid (k-l)$인 것과 동치이므로, 서로 다른 residue class는 $k = 0, 1, \dots, g-1$로 정확히 $g$개이다.
+(b) $x_0$가 해라 하자. 정수 $x$에 대해 $ax \equiv b \equiv ax_0$이고 이는 $a(x - x_0) \equiv 0 \pmod{n}$과 동치이다. $a = ga'$, $n = gn'$으로 쓰면 [§나눗셈과 유클리드 호제법, ⁋따름정리 10](/ko/math/number_theory/euclidean_algorithm#cor10){: data-lid="ry2tq" }에 의하여 $\gcd(a', n')=1$이고, $n \mid a(x-x_0)$는 $n' \mid a'(x - x_0)$와 동치이므로 [§나눗셈과 유클리드 호제법, ⁋명제 11](/ko/math/number_theory/euclidean_algorithm#prop11){: data-lid="lakex" }에 의하여 $n' \mid (x - x_0)$와 동치이다. 즉 해 전체는 $x_0 + n'k$이다. 이 중 두 해 $x_0 + n'k$, $x_0 + n'l$이 법 $n = gn'$에 대해 합동인 것은 $g \mid (k-l)$인 것과 동치이므로, 서로 다른 residue class는 $k = 0, 1, \dots, g-1$로 정확히 $g$개이다.
 :::
 
 [정리 5](#thm5){: data-lid="3aad0" }의 해가 $g$개라는 것은 법 $n$에서 센 것이다. 법 $n/g$에서 보면 해는 단 하나의 class $x_0 \bmod (n/g)$이며, 이것이 [명제 3](#prop3){: data-lid="ita8a" }에서 법이 $n/g$로 줄어드는 이유와 같다.
@@ -99,7 +99,7 @@ $$ax_0 = (g - nv)\frac{b}{g} = b - n\frac{vb}{g}$$
 [정리 5](#thm5){: data-lid="adom6" }에서 $b = 1$로 두면 $g \mid 1$, 곧 $g = 1$일 때 해가 존재하고 그 개수는 $g = 1$이다.
 :::
 
-특히 $n = p$가 prime이면 $0$이 아닌 모든 class가 역원을 가지므로 $\mathbb{Z}/p\mathbb{Z}$는 체이다. 역원의 구체적 계산에는 [§나눗셈과 유클리드 호제법, ⁋예시 10](/ko/math/number_theory/euclidean_algorithm#ex10){: data-lid="bpiem" }처럼 유클리드 호제법을 거꾸로 푸는 방법을 쓴다. 가령 $7^{-1} \bmod 50$을 구하려면 $50 = 7 \cdot 7 + 1$에서 $1 = 50 - 7\cdot 7$이므로 $7 \cdot (-7) \equiv 1 \pmod{50}$이고, $7^{-1} \equiv -7 \equiv 43 \pmod{50}$이다.
+특히 $n = p$가 prime이면 $0$이 아닌 모든 class가 역원을 가지므로 $\mathbb{Z}/p\mathbb{Z}$는 체이다. 역원의 구체적 계산에는 [§나눗셈과 유클리드 호제법, ⁋예시 9](/ko/math/number_theory/euclidean_algorithm#ex9){: data-lid="bpiem" }처럼 유클리드 호제법을 거꾸로 푸는 방법을 쓴다. 가령 $7^{-1} \bmod 50$을 구하려면 $50 = 7 \cdot 7 + 1$에서 $1 = 50 - 7\cdot 7$이므로 $7 \cdot (-7) \equiv 1 \pmod{50}$이고, $7^{-1} \equiv -7 \equiv 43 \pmod{50}$이다.
 
 ::: 예시 7
 $14x \equiv 30 \pmod{100}$을 푼다. $\gcd(14, 100) = 2$이고 $2 \mid 30$이므로 해가 존재하고 법 $100$에서 $2$개이다. 양변과 법을 $2$로 나누면 $7x \equiv 15 \pmod{50}$인데, 이 변형은 [명제 3](#prop3){: data-lid="dx2e7" }과 같은 논증으로 동치가 보장된다. $7^{-1} \equiv 43 \pmod{50}$이므로 $x \equiv 15 \cdot 43 = 645 \equiv 45 \pmod{50}$이다. 법 $100$으로는 $x \equiv 45, 95 \pmod{100}$이다. 확인하면 $14 \cdot 45 = 630 \equiv 30$, $14 \cdot 95 = 1330 \equiv 30 \pmod{100}$이다. 법을 $100$으로 둔 채 양변을 $2$로 나누어 $7x \equiv 15 \pmod{100}$으로 쓰면 해 $x \equiv 45$ 하나만 얻어 $95$를 놓친다.
@@ -118,7 +118,7 @@ $$x \equiv a_1 \pmod{n_1}, \quad \dots, \quad x \equiv a_k \pmod{n_k}$$
 :::
 
 ::: 증명
-존재를 보인다. 각 $i$에 대해 $N_i = N/n_i$라 두면, $N_i$는 $n_i$와 다른 $n_j$들의 곱이고 이들은 각각 $n_i$와 서로소이다. 곱이 $n_i$와 서로소임은 [§나눗셈과 유클리드 호제법, ⁋따름정리 9](/ko/math/number_theory/euclidean_algorithm#cor9){: data-lid="o6trg" }에 의하여 $1 = n_i u_j + n_j v_j$ ($j \ne i$)를 모두 곱하면 $1 = n_i(\cdots) + N_i \prod_{j \ne i} v_j$로 쓰이는 데서 따른다. 따라서 $\gcd(N_i, n_i) = 1$이고, [따름정리 6](#cor6){: data-lid="q0ej2" }에 의하여 $N_i y_i \equiv 1 \pmod{n_i}$인 정수 $y_i$가 있다. 이제
+존재를 보인다. 각 $i$에 대해 $N_i = N/n_i$라 두면, $N_i$는 $n_i$와 다른 $n_j$들의 곱이고 이들은 각각 $n_i$와 서로소이다. 곱이 $n_i$와 서로소임은 [§나눗셈과 유클리드 호제법, ⁋따름정리 10](/ko/math/number_theory/euclidean_algorithm#cor10){: data-lid="o6trg" }에 의하여 $1 = n_i u_j + n_j v_j$ ($j \ne i$)를 모두 곱하면 $1 = n_i(\cdots) + N_i \prod_{j \ne i} v_j$로 쓰이는 데서 따른다. 따라서 $\gcd(N_i, n_i) = 1$이고, [따름정리 6](#cor6){: data-lid="q0ej2" }에 의하여 $N_i y_i \equiv 1 \pmod{n_i}$인 정수 $y_i$가 있다. 이제
 
 $$x_0 = a_1 N_1 y_1 + a_2 N_2 y_2 + \cdots + a_k N_k y_k$$
 
