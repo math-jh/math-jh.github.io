@@ -291,7 +291,7 @@ The saddle point that arises when the discriminant is negative can be thought of
 ::: Example 10 (Saddle point)
 For $f(x,y)=x^2-y^2$, solving $\nabla f=(2x, -2y)=0$ yields the critical point $(0,0)$. Its Hessian matrix is $\begin{pmatrix} 2 & 0 \\ 0 & -2\end{pmatrix}$ with $\det H=-4<0$, so this point is a saddle point. Indeed, moving along the $x$-axis gives $f=x^2$ (a local minimum), whereas moving along the $y$-axis gives $f=-y^2$ (a local maximum), forming a saddle shape that rises or falls depending on the direction. The figure below shows this surface $z=x^2-y^2$, with the origin (black dot) as its saddle point.
 
-{% diagram Math/Calculus/Partial_Derivatives-3.svg width="21.37em" alt="saddle_surface" %}
+{% diagram Math/Calculus/Partial_Derivatives-3.svg width="21.48em" alt="saddle_surface" %}
 :::
 
 Note, however, that when $D=0$, the test above provides no information. In such cases, we must use an appropriate method suited to each situation.
