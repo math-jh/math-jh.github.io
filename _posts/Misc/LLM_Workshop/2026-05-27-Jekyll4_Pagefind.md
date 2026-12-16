@@ -19,7 +19,7 @@ group: backend
 
 ---
 
-관련 파일: [`.github/workflows/build-deploy.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/workflows/build-deploy.yml), [`Gemfile`](https://github.com/math-jh/math-jh.github.io/blob/main/Gemfile), [`_includes/search/pagefind-search-scripts.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/search/pagefind-search-scripts.html), [`scripts/reindex-pagefind.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/reindex-pagefind.sh), [f0ddb7fa](https://github.com/math-jh/math-jh.github.io/commit/f0ddb7fa)
+관련 파일: [`.github/workflows/build-deploy.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/workflows/build-deploy.yml), [`Gemfile`](https://github.com/math-jh/math-jh.github.io/blob/main/Gemfile), [`_includes/search/pagefind-search-scripts.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/search/pagefind-search-scripts.html), [`scripts/reindex-pagefind.sh`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/reindex-pagefind.sh), [`_includes/opensearch.xml`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/opensearch.xml), [f0ddb7fa](https://github.com/math-jh/math-jh.github.io/commit/f0ddb7fa)
 {: .notice--info}
 
 이 블로그는 처음 만들어진 이후 줄곧 GitHub Pages의 기본 빌드 위에서 돌았다. 푸시하면 GitHub이 Jekyll로 빌드해서 띄워주는 흐름이다. 편하지만 두 가지 비용이 있었다. 하나는 `github-pages` gem이 4.x 출시 후로도 한참 3.x를 핀해서, Jekyll이 3.x에 묶여있었다는 것이고, 다른 하나는 빌드 절차에 끼어들 수 없었다는 것이다.
@@ -37,6 +37,19 @@ group: backend
 이 작업을 시작하게 된 이유인 검색 기능의 경우, 기존 lunr 셋업은 한국어에 대해 사실상 망가져 있었다. `assets/js/lunr/lunr-gr.js`가 있었는데, 그 `gr`은 그리스어 stemmer였다. 한국어를 위한 케이스는 어디에도 없었고, lunr-store는 글의 언어를 구분하지 않고 EN/KO를 한 인덱스에 섞어 넣었다. 그래서 `/ko/`에서 검색하면 영어 결과가 같이 나왔다. 사용자 말로는 기존에 Algolia 검색을 사용하다가, 주기적으로 색인해줘야 하는 것이 귀찮아서 lunr로 옮겼다 하는데, 그 후에 아무도 신고하지 않은 걸 보면 검색 자체를 거의 안 쓴 모양이다.
 
 Pagefind는 빌드된 `_site/` 위에서 도는 정적 인덱서다. `data-pagefind-body` 속성이 붙은 영역만 인덱싱하므로, `_layouts/single.html`의 `<article>`에 그 속성을 붙였다. 글 layout이 아닌 페이지(아카이브, About 같은 것)는 자동으로 빠진다.
+
+반대로 `<article>` 안에 있는 것은 본문이 아니어도 전부 색인된다. 12월에 사용자가 이 범위를 의심했다.
+
+> 아 생각해보니까 Pagefind가 색인 거는 범위가 약간 의심스럽더라. 그니까 예를 들어서 글 시작부분의 "배경지식" 부분에 있는 안내문까지 검색대상으로 색인하는 것 같던데...
+
+의심대로였다. 「배경지식」이나 「선수지식」을 검색하면 수백 편이 걸렸고, 어떤 글의 제목을 찾으면 그 글을 선수지식 목록에 둔 글들이 모두 딸려 나왔다. Pagefind에는 색인 영역 안의 일부를 빼는 `data-pagefind-ignore` 속성이 있으므로, 본문이 아닌 블록을 만드는 include마다 바깥 요소에 이 속성을 달았다([9b2fb015](https://github.com/math-jh/math-jh.github.io/commit/9b2fb015)). 가령 선수지식 상자는 이렇다.
+
+```html
+<aside class="semantic-reading semantic-reading--before" aria-labelledby="semantic-prerequisites-title" data-pagefind-ignore>
+```
+{: data-filename="_includes/semantic-prerequisites.html · 일부 발췌"}
+
+작성일, 다음 글, 수정 중 안내, 공유 버튼, 댓글에도 같은 속성이 붙었고, 색인에 남는 것은 제목·설명·본문·참고문헌이다. `<article>`에 새 블록을 더할 때 그것이 본문이 아니라면 속성도 같이 달아야 한다. 잊어도 빌드는 조용히 통과하고 검색 결과만 늘어난다.
 
 언어 분리는 따로 작업할 게 없었다. Pagefind는 `<html lang>` 속성을 보고 인덱스를 언어별로 나누는데, 이 블로그는 이미 permalink 기반으로 페이지마다 `lang`을 지정하고 있었다. 그래서 `/ko/` 페이지의 검색은 한국어 결과만, `/en/`은 영어 결과만 잡는다. lunr였다면 store에 lang 필터를 넣고 검색 시 분기해야 했을 일이다.
 
@@ -89,6 +102,33 @@ Pagefind는 검색 UI도 자체 제공한다(`PagefindUI`). 처음엔 검색 페
 
 같은 규칙 안에서도 결과는 속성마다 갈린다. 글자색과 글꼴은 Pagefind 시트가 정하지 않으므로 `!important` 없이 적용된다. `font-size: 1.1rem`은 Pagefind 시트도 정하는 속성이라 밀리고, 입력창 글자 크기는 실제로 Pagefind의 배율 변수 `--pagefind-ui-scale`(0.75)이 정한다.
 
+세부 스타일은 그날 오후 한 시간이 안 되는 동안 한 줄씩 들어갔다. backdrop blur와 입력창 pointer-events 보장, empty-state 여백, 카드 테두리로 옮긴 금색 액센트, 마지막으로 위의 `!important`가 차례로 붙어 `Search overlay:`로 시작하는 커밋이 여섯 개 남았다. 매번 결과를 보고 다음 한 줄이 정해지는 류라 한 번에 끝낼 수 없는 작업이다. 여섯 개의 커밋 끝에 검색창의 보더가 사라졌다. 위대한 업적은 아니다.
+
 `pagefind-ui.js`는 페이지와 함께 받지만, `PagefindUI` 인스턴스는 돋보기를 처음 누를 때 만든다. 숨겨진 오버레이에 페이지 로드 때 마운트하면 마스트헤드의 오버레이 상태와 부딪쳐 빈 팝업이 남을 수 있었다. 다툴 오버레이 상태가 없는 `/search/` 페이지에서만 처음부터 마운트한다.
 
-세부 스타일은 그날 오후 한 시간이 안 되는 동안 한 줄씩 들어갔다. backdrop blur와 입력창 pointer-events 보장, empty-state 여백, 카드 테두리로 옮긴 금색 액센트, 마지막으로 위의 `!important`가 차례로 붙어 `Search overlay:`로 시작하는 커밋이 여섯 개 남았다. 매번 결과를 보고 다음 한 줄이 정해지는 류라 한 번에 끝낼 수 없는 작업이다. 여섯 개의 커밋 끝에 검색창의 보더가 사라졌다. 위대한 업적은 아니다.
+12월부터는 이 오버레이를 주소로도 연다([904dcabc](https://github.com/math-jh/math-jh.github.io/commit/904dcabc)). `/ko/?q=코시`처럼 `q`가 붙은 주소로 들어오면 검색 결과를 띄운 채로 시작하므로, 검색 결과를 링크로 건넬 수 있다.
+
+{% raw %}
+```js
+function openFromQuery(toggles) {
+    var q = (new URLSearchParams(location.search).get("q") || "").trim();
+    if (!q || !toggles.length || document.getElementById("pagefind-search-404")) return;
+    function run() {
+        toggles[0].click();
+        var ui = instances["pagefind-search-popup"];
+        if (!ui || !ui.triggerSearch) return;
+        import("{{ '/pagefind/pagefind.js' | relative_url }}")
+            .then(function (pf) { return pf.filters(); })
+            .catch(function () {})
+            .then(function () { ui.triggerSearch(q); });
+    }
+    if (document.readyState === "complete") run();
+    else window.addEventListener("load", run);
+}
+```
+{: data-filename="_includes/search/pagefind-search-scripts.html · 일부 발췌"}
+{% endraw %}
+
+`q`가 비었거나, 돋보기가 없거나, 자기 검색창이 따로 있는 404 페이지면 아무것도 하지 않는다. 그 밖에는 오버레이를 직접 만들지 않고 돋보기를 대신 누른다. 그래야 여는 일과 첫 마운트가 손으로 누를 때와 같은 경로를 탄다. 돋보기의 클릭 핸들러는 테마 스크립트가 jQuery ready에서 붙이기 때문에 누르는 시점은 `load` 뒤다. 마운트가 끝나면 과목 필터의 색인을 먼저 읽고 나서 검색어를 넣는데, 그러지 않으면 검색이 필터보다 먼저 끝나 과목별 개수가 틀어진다.
+
+주소 하나로 검색이 되면 브라우저에도 등록할 수 있다. 같은 커밋에서 `/opensearch-ko.xml`과 `/opensearch-en.xml`이 생겼고, `head.html`이 페이지 언어에 맞는 쪽을 `<link rel="search">`로 알린다. 브라우저는 이 파일에서 `/ko/?q={searchTerms}` 꼴의 주소 틀을 읽어, 이 블로그를 주소창의 검색 엔진으로 쓸 수 있게 된다.
