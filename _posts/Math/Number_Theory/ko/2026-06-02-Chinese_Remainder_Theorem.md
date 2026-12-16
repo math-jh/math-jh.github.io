@@ -118,7 +118,7 @@ $$x \equiv a_1 \pmod{n_1}, \quad \dots, \quad x \equiv a_k \pmod{n_k}$$
 :::
 
 ::: 증명
-존재를 보인다. 각 $i$에 대해 $N_i = N/n_i$라 두면, $N_i$는 $n_i$와 다른 $n_j$들의 곱이고 이들은 각각 $n_i$와 서로소이다. 곱이 $n_i$와 서로소임은 [§나눗셈과 유클리드 호제법, ⁋따름정리 10](/ko/math/number_theory/euclidean_algorithm#cor10){: data-lid="o6trg" }에 의하여 $1 = n_i u_j + n_j v_j$ ($j \ne i$)를 모두 곱하면 $1 = n_i(\cdots) + N_i \prod_{j \ne i} v_j$로 쓰이는 데서 따른다. 따라서 $\gcd(N_i, n_i) = 1$이고, [따름정리 6](#cor6){: data-lid="q0ej2" }에 의하여 $N_i y_i \equiv 1 \pmod{n_i}$인 정수 $y_i$가 있다. 이제
+존재를 보인다. 각 $i$에 대해 $N_i = N/n_i$라 두면, $N_i$는 $n_i$와 다른 $n_j$들의 곱이고 이들은 각각 $n_i$와 서로소이다. 곱이 $n_i$와 서로소임은 [§나눗셈과 유클리드 호제법, ⁋정리 8](/ko/math/number_theory/euclidean_algorithm#thm8){: data-lid="o6trg" }에 의하여 $1 = n_i u_j + n_j v_j$ ($j \ne i$)를 모두 곱하면 $1 = n_i(\cdots) + N_i \prod_{j \ne i} v_j$로 쓰이는 데서 따른다. 따라서 $\gcd(N_i, n_i) = 1$이고, [따름정리 6](#cor6){: data-lid="q0ej2" }에 의하여 $N_i y_i \equiv 1 \pmod{n_i}$인 정수 $y_i$가 있다. 이제
 
 $$x_0 = a_1 N_1 y_1 + a_2 N_2 y_2 + \cdots + a_k N_k y_k$$
 
