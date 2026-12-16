@@ -102,13 +102,22 @@
     title.classList.add('site-title--doodle');
     title.appendChild(link);
     title.appendChild(info);
-    // 로고는 transform(왼쪽 끝 기준)으로 줄어서 자리 폭이 그대로 남는다. 줄어든 만큼 ? 를
-    // 당겨 보이는 로고 끝에 붙인다(masthead.css 의 --pull).
+    // 로고는 transform(왼쪽 끝 기준)으로 줄고, 좁은 폰에서는 폭이 고정되어 내용이 넘친다.
+    // 로고 자리의 끝과 보이는 내용의 끝의 차이만큼 ? 를 옮긴다(masthead.css 의 --pull).
     function snug() {
-      info.style.setProperty('--pull', (link.getBoundingClientRect().width - link.offsetWidth) + 'px');
+      var box = link.getBoundingClientRect(), end = box.left;
+      Array.prototype.forEach.call(link.children, function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width) end = Math.max(end, r.right);
+      });
+      info.style.setProperty('--pull', (end - box.left - link.offsetWidth) + 'px');
     }
     window.addEventListener('resize', snug);
-    if (document.fonts) document.fonts.ready.then(snug); // 글꼴이 늦게 오면 로고 폭이 바뀐다
+    // 내용의 폭이 바뀌면(늦게 온 글꼴, 매클레인의 자라는 화살표) 따라간다
+    if (window.ResizeObserver) {
+      var grow = new ResizeObserver(snug);
+      Array.prototype.forEach.call(link.children, function (el) { grow.observe(el); });
+    }
     window.dispatchEvent(new Event('resize')); // snug, 그리고 greedy-nav 가 남은 폭을 다시 잰다
   }
 })();
