@@ -1399,6 +1399,13 @@ B:
     id: ample_line_bundle
   - label: Basepoint-free
     id: basepoint-free
+- id: basepoint-free_linear_system
+  en: basepoint-free linear system
+  ko: 기저점 없는 선형계
+  primary: en
+  defs:
+  - label: '[대수다양체] §선형계'
+    url: /ko/math/algebraic_varieties/linear_systems
 - id: basis
   en: basis
   ko: 기저 (선형대수학)
