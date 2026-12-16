@@ -6,10 +6,11 @@
  * 날은 ?date=MM-DD 로, 없으면 방문자의 현지 날짜로 정한다.
  *
  * 이야기 페이지 밖: 그날이 날짜표에 있을 때만 이야기 페이지를 받아, 그 안의 로고를
- *   워드마크 자리에 끼운다. 다른 날에는 아무것도 받지 않는다.
+ *   워드마크 자리에 끼우고 오른쪽에 그날 이야기로 가는 ? 를 단다. 다른 날에는 아무것도
+ *   받지 않는다.
  * 이야기 페이지: ?date= 의 날 하나, 없으면 모든 날을 보인다(_layouts/doodle.html). 본문이
  *   그려지기 전에 정해야 깜빡이지 않으므로 이 파일은 head 에서 실행된다. 워드마크는 평소
- *   모양으로 두어 홈으로 돌아갈 길을 남긴다.
+ *   모양으로 둔다.
  */
 (function () {
   var DAYS = { {% for d in site.data.doodles %}{% for day in d.days %}"{{ day }}": "{{ d.id }}"{% unless forloop.last %}, {% endunless %}{% endfor %}{% unless forloop.last %}, {% endunless %}{% endfor %} };
@@ -73,23 +74,41 @@
     .catch(function () { /* 평소 워드마크로 남는다 */ })
     .then(reveal);
 
+  // 로고는 평소 워드마크처럼 홈으로 가고, 그 오른쪽의 작은 ? 가 그날 이야기로 간다.
+  // ? 에 마우스를 올리면 그날 이름이 뜬다(masthead.css).
   function place(page) {
     var css = page.getElementById('doodle-css');
     var item = page.querySelector('[data-doodle="' + id + '"]');
     var title = document.querySelector('.masthead .site-title');
     if (!css || !item || !title) return;
+    var lang = location.pathname.split('/')[1];
     var link = document.createElement('a');
     link.className = 'doodle doodle--' + id;
-    link.href = url + '?date=' + date;
-    link.setAttribute('aria-label', 'BLACKBOX, ' + item.getAttribute('data-label'));
+    link.href = lang === 'ko' || lang === 'en' ? '/' + lang + '/' : '/'; // lang_home 과 같은 곳
+    link.setAttribute('aria-label', 'BLACKBOX');
     link.appendChild(document.importNode(css.content, true));
     item.querySelector('.doodle').childNodes.forEach(function (node) {
       link.appendChild(document.importNode(node, true));
     });
-    link.addEventListener('click', function (e) { e.stopPropagation(); }); // 워드마크의 홈 이동(lang_home)을 막는다
+    var info = document.createElement('a');
+    info.className = 'doodle-info';
+    info.href = url + '?date=' + date;
+    info.textContent = '?';
+    info.setAttribute('data-tip', item.getAttribute('data-title'));
+    info.setAttribute('aria-label', item.getAttribute('data-label'));
+    // 워드마크 자리의 onclick(lang_home)이 링크 이동과 겹치지 않게 한다
+    [link, info].forEach(function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
     title.textContent = '';
     title.classList.add('site-title--doodle');
     title.appendChild(link);
-    window.dispatchEvent(new Event('resize')); // greedy-nav 가 남은 폭을 다시 잰다
+    title.appendChild(info);
+    // 로고는 transform(왼쪽 끝 기준)으로 줄어서 자리 폭이 그대로 남는다. 줄어든 만큼 ? 를
+    // 당겨 보이는 로고 끝에 붙인다(masthead.css 의 --pull).
+    function snug() {
+      info.style.setProperty('--pull', (link.getBoundingClientRect().width - link.offsetWidth) + 'px');
+    }
+    window.addEventListener('resize', snug);
+    if (document.fonts) document.fonts.ready.then(snug); // 글꼴이 늦게 오면 로고 폭이 바뀐다
+    window.dispatchEvent(new Event('resize')); // snug, 그리고 greedy-nav 가 남은 폭을 다시 잰다
   }
 })();

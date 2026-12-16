@@ -7,3 +7,10 @@
 @media (max-width:349px){.masthead .site-title--doodle .doodle{width:110px;transform:scale(.72);clip-path:inset(-10px -90px -10px -40px)}}
 .masthead .site-title--doodle .doodle--noether{transform-origin:0 0}
 .masthead .site-title--doodle .doodle--riemann{transform-origin:0 100%}
+.masthead .site-title--doodle .doodle-info{position:relative;flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:17px;height:17px;margin:0 0 0 calc(var(--pull,0px) + 10px);padding:0;border:1px solid rgba(243,241,234,.3);border-radius:50%;font-family:"MySansSerifFont",sans-serif;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;color:rgba(243,241,234,.55);transition:color .2s ease,border-color .2s ease}
+.masthead .site-title--doodle .doodle-info::before{content:"";position:absolute;inset:-9px}
+.masthead .site-title--doodle .doodle-info:hover,.masthead .site-title--doodle .doodle-info:focus-visible{color:#a9874a;border-color:#a9874a}
+.masthead .site-title--doodle .doodle-info::after{content:attr(data-tip);position:absolute;left:-1px;top:calc(50% + 36px);padding:5px 10px;white-space:nowrap;font-family:"MySansSerifFont",sans-serif;font-size:13px;line-height:1.4;letter-spacing:.02em;text-transform:none;color:#f3f1ea;background:#0a1120;border:1px solid rgba(243,241,234,.18);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s}
+[data-theme="dark"] .masthead .site-title--doodle .doodle-info::after{background:#05080f}
+@media (hover:hover){.masthead .site-title--doodle .doodle-info:hover::after{opacity:1;visibility:visible}}
+.masthead .site-title--doodle .doodle-info:focus-visible::after{opacity:1;visibility:visible}
