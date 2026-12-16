@@ -7591,6 +7591,13 @@ F:
   defs:
   - label: '[리 이론] §Weyl character formula'
     url: /ko/math/lie_theory/weyl_character_formula
+- id: formal_deformation
+  en: formal deformation
+  ko: 형식 변형
+  primary: en
+  defs:
+  - label: '[스킴] §변형이론과 여접 복합체'
+    url: /ko/math/scheme_theory/deformation_theory
 - id: formal_power_series
   en: formal power series
   ko: 형식 멱급수
@@ -14328,6 +14335,8 @@ N:
   defs:
   - label: '[사교기하학] §Stable maps의 moduli space'
     url: /ko/math/symplectic_geometry/stable_maps
+  - label: '[그로모프-위튼 이론] §마디 곡선의 변형'
+    url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
 - id: noether_formula
   en: Noether formula
   ko: 뇌터 공식
