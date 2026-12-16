@@ -22127,6 +22127,13 @@ U:
   defs:
   - label: '[대수적 위상수학] §피복공간'
     url: /ko/math/algebraic_topology/covering_spaces
+- id: universal_curve
+  en: universal curve
+  ko: 보편 곡선
+  primary: en
+  defs:
+  - label: '[그로모프-위튼 이론] §안정사상들의 모듈라이 공간'
+    url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
 - id: universal_delta_-functor
   en: universal $\delta$-functor
   ko: 보편 $\delta$-함자
