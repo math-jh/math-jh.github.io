@@ -5528,3 +5528,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-16 19:17
 
 - _posts/Math/Gromov_Witten_Theory/ko/2026-09-13-Deformations_of_Nodal_Curves.md: 주요 용어 'normal crossings divisor' ko 미상 — 보류
+
+## term_extract_worker 2026-12-17 05:17
+
+- _posts/Math/Lie_Theory/ko/2026-02-28-Borel_Subgroup.md: 주요 용어 'simply-laced root system' ko 미상 — 보류

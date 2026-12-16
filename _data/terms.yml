@@ -292,6 +292,13 @@ A:
   defs:
   - label: '[스킴] §군 스킴'
     url: /ko/math/scheme_theory/group_schemes
+- id: ade_classification
+  en: ADE classification
+  ko: ADE 분류
+  primary: en
+  defs:
+  - label: '[표현론] §Gabriel 정리'
+    url: /ko/math/representation_theory/gabriel_theorem
 - id: adjoint
   en: adjoint
   ko: 수반
