@@ -5532,3 +5532,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-17 05:17
 
 - _posts/Math/Lie_Theory/ko/2026-02-28-Borel_Subgroup.md: 주요 용어 'simply-laced root system' ko 미상 — 보류
+
+## term_extract_worker 2026-12-18 01:15
+
+- _posts/Math/Scheme_Theory/ko/2025-02-21-Properties_of_Scheme_Morphisms.md: 주요 용어 'dominant morphism' ko 미상 — 보류
