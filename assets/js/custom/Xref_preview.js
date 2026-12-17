@@ -2,7 +2,8 @@
  *
  * 본문의 #앵커 링크(정의/명제/정리/증명 …을 가리키는 교차참조)에 마우스를 올리면,
  * 그 대상 박스를 작은 카드로 띄운다. 스크롤해서 위로 올라가거나 다른 글로 넘어가지
- * 않고도 무엇을 가리키는지 바로 확인할 수 있다.
+ * 않고도 무엇을 가리키는지 바로 확인할 수 있다. 각주 번호(#fn:…)는 같은 카드에
+ * 각주 내용을 띄운다.
  *
  *  - 같은 페이지: 이미 KaTeX 가 렌더된 DOM 박스를 그대로 복제.
  *  - 다른 글: 그 페이지 HTML 을 fetch(캐시)해서 박스를 뽑고 KaTeX 를 재렌더.
@@ -46,9 +47,20 @@
     }, 180);
   }
 
+  // kramdown 각주 <li id="fn:…"> 의 내용에서 되돌아가기 링크(↩)를 뺀 것
+  function footnoteFrom(el) {
+    if (!el.matches('.footnotes li')) return null;
+    var wrap = document.createElement('div');
+    wrap.className = 'xref-preview__footnote';
+    wrap.innerHTML = el.innerHTML;
+    wrap.querySelectorAll('.reversefootnote').forEach(function (b) { b.remove(); });
+    return wrap;
+  }
+
   function boxFrom(doc, id) {
     var el = doc.getElementById(id);
-    return el ? el.closest(BOX_SEL) : null;
+    if (!el) return null;
+    return footnoteFrom(el) || el.closest(BOX_SEL);
   }
 
   function fetchDoc(path) {
