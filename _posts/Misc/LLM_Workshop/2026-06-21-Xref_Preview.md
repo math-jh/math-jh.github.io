@@ -53,6 +53,30 @@ function fetchDoc(path) {
 
 다른 글에서 가져온 HTML은 그 페이지를 브라우저로 열어 실행한 결과가 아니다. 따라서 문서 구조를 파싱하는 것만으로는 수식 렌더링이 실행되지 않는다. 대상 박스를 카드에 넣은 다음 그 안에 KaTeX를 적용해야 한다. 이때 본문과 같은 수식 구분자와 매크로를 쓰도록 `window.KATEX_DELIMITERS`와 `window.KATEX_MACROS`를 읽는다. 두 설정의 원본은 `assets/js/katex-macros.js`이고, 미리보기 스크립트보다 먼저 로드한다. 이 또한 같은 수식이 본문과 카드에서 다르게 해석되지 않게 하는 것이다.
 
+박스 안에 있지 않은 앵커에는 카드를 띄우지 않는다는 규칙에는 예외가 하나 있다. 각주 번호다. 12월에 사용자가 "그 우리 footnote가 가끔 있거든 포스트에. 그것도 호버하면 내용 보이게 해주면 좋을 것 같아."라고 하면서 이 카드가 각주도 보여 주게 되었다. kramdown이 각주를 문서 끝의 `.footnotes` 목록에 `<li id="fn:…">`로 내보내므로, 앵커가 가리키는 요소가 그 목록의 항목이면 박스를 찾아 올라가지 않고 항목의 내용을 꺼내 쓴다.
+
+```js
+function footnoteFrom(el) {
+  if (!el.matches('.footnotes li')) return null;
+  var wrap = document.createElement('div');
+  wrap.className = 'xref-preview__footnote';
+  wrap.innerHTML = el.innerHTML;
+  wrap.querySelectorAll('.reversefootnote').forEach(function (b) { b.remove(); });
+  return wrap;
+}
+
+function boxFrom(doc, id) {
+  var el = doc.getElementById(id);
+  if (!el) return null;
+  return footnoteFrom(el) || el.closest(BOX_SEL);
+}
+```
+{: data-filename="assets/js/custom/Xref_preview.js · 일부 발췌"}
+
+항목 끝에는 본문의 각주 번호로 되돌아가는 링크(`.reversefootnote`, 화면에는 ↩)가 붙어 있다. 카드 안에서는 갈 곳이 없는 링크라 복제본에서 지운다. 감싼 `div`에는 `.xref-preview__footnote` 클래스를 달아, 각주 문단의 여백만 `_notices.scss`에서 따로 정한다. 이후 카드에 넣고 `id`를 지우고 수식을 렌더하는 과정은 정리 박스와 같다. 다른 글의 각주를 가리키는 링크도 같은 경로로 처리된다. 순서쌍 글에서 첫 각주 번호에 마우스를 올리면, 문서 끝에 있는 각주의 내용이 ↩ 없이 카드로 뜬다.
+
+![순서쌍 글의 각주 번호 1에 마우스를 올리면 그 각주의 내용이 카드로 나타난다.](/assets/images/Misc/LLM_Workshop/Xref_Preview-footnote.png)
+
 ## 카드 표시와 배치
 
 링크에 마우스가 들어오자마자 카드를 띄우면, 본문을 가로질러 움직일 때마다 카드가 나타난다. 그래서 140ms 동안 머물렀을 때만 표시한다. 링크를 벗어나면 바로 없애지 않고 180ms 뒤에 숨긴다. 그 사이 카드 안으로 마우스를 옮기면 숨기기를 취소하므로, 카드 안의 긴 내용을 읽거나 스크롤할 수 있다. 카드는 `body`에 하나만 만들고, 다른 링크를 짚으면 내용을 바꿔 쓴다.
