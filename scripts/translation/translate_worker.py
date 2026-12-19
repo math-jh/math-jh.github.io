@@ -137,6 +137,22 @@ FIXUP_MODEL       = "opus"
 FIXUP_TIMEOUT_SEC = 600                      # 도구 사용 세션이라 verify 보다 넉넉히
 FIXUP_MAX_FINDINGS = 12                      # 이보다 많으면 번역 자체가 틀어진 것 — 사람 몫
 
+# 이 워커의 `claude -p` 세 곳(verify·fixup·KO 오타 검토)은 `claude-credit run` 을 거친다:
+# route 가 credit 이면 Max 플랜 API 크레딧으로, 아니면 원래 명령 그대로 구독으로 부른다
+# (규칙은 claude-credit 머리 주석, service-map claude-credit). 크레딧 쪽이 거절·실패하면
+# 실행기가 같은 명령을 구독으로 한 번 더 부른다 — fixup 도 그렇게 둔다: 지적만 고치는
+# 패스라 반쯤 고친 EN 위에서 다시 돌아도 남은 지적만 고치고, 끝나면 게이트가 재검사한다.
+CLAUDE_CREDIT_BIN = Path.home() / ".local/bin/claude-credit"
+
+
+def _claude_argv(by: str, claude_args: List[str]) -> List[str]:
+    """`claude <claude_args>` 를 과금 경로 실행기에 싸서 돌려준다(실행기가 없으면 그대로)."""
+    claude_bin = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
+    if not os.access(CLAUDE_CREDIT_BIN, os.X_OK):
+        return [claude_bin, *claude_args]
+    return [str(CLAUDE_CREDIT_BIN), "run", "--by", by, "--", claude_bin, *claude_args]
+
+
 # Set True once a verify session is used in a run; main() tears the session down
 # at the end of the run (it is reused across calls *within* a run, then killed so
 # it never lingers idle between cron ticks — re-created lazily on the next verify).
@@ -2427,7 +2443,6 @@ def call_claude_verify(prompt: str) -> str:
         "`FINDINGS:` — no preamble, no explanation, no code fence). "
         "Do not use any tools.\n"
     )
-    claude_bin = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
     # 2026-08-08: ~/.claude/settings.json 의 advisorModel(fable)이 전역 기본값이라,
     # 막지 않으면 haiku(advisor_rank 1) 세션인 이 verify 에도 Fable 상담이 붙는다
     # (부착 조건은 base_rank <= advisor_rank). 정해진 정책은 "cron 은 research
@@ -2436,7 +2451,8 @@ def call_claude_verify(prompt: str) -> str:
     # 하고, `--advisor <더 약한 모델>` 방식은 rank 1 인 haiku 를 값으로 못 쓴다.
     env = {**os.environ, "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"}
     proc = subprocess.run(
-        [claude_bin, "-p", "--model", "haiku", "--output-format", "text"],
+        _claude_argv("translate-verify",
+                     ["-p", "--model", "haiku", "--output-format", "text"]),
         # 첫 user 메시지를 리터럴 `[cron]` 으로 시작시킨다 — 세션 트랜스크립트
         # 리퍼가 봇 턴을 식별하는 단일 규약 (프롬프트 문구 변경에 영향받지 않음).
         # verdict 블록만 출력하라는 지시와 섞이지 않도록 단독 줄로 둔다.
@@ -2505,14 +2521,14 @@ def call_claude_fixup(en_path: Path, ko_path: Path, findings: List[str]) -> str:
               .replace("@@KO_PATH@@", str(ko_path.relative_to(BLOG_ROOT)))
               .replace("@@FINDINGS@@",
                        "\n".join(f"- {f}" for f in findings)))
-    claude_bin = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
     # advisorModel(fable) 이 전역 기본값이라, 막지 않으면 opus 세션에도 상담이
     # 붙는다 (부착 조건 base_rank <= advisor_rank). cron 은 advisor 를 쓰지 않는다
     # — call_claude_verify 의 같은 주석 참고.
     env = {**os.environ, "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"}
     proc = subprocess.run(
-        [claude_bin, "-p", "--model", FIXUP_MODEL,
-         "--permission-mode", "bypassPermissions", "--output-format", "text"],
+        _claude_argv("translate-fixup",
+                     ["-p", "--model", FIXUP_MODEL,
+                      "--permission-mode", "bypassPermissions", "--output-format", "text"]),
         # 첫 user 메시지의 리터럴 `[cron]` 은 세션 트랜스크립트 리퍼의 봇 턴
         # 식별 규약이다 (call_claude_verify 와 동일).
         input="[cron]\n\n" + prompt, capture_output=True, text=True,
@@ -2578,10 +2594,10 @@ def call_claude_ko_typo_review(ko_path: Path, claims: List[str]) -> List[str]:
               .replace("@@KO_BODY@@", body[:KO_TYPO_BODY_MAX])
               .replace("@@CLAIMS@@",
                        "\n".join(f"{i}. {c}" for i, c in enumerate(claims, 1))))
-    claude_bin = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
     env = {**os.environ, "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"}
     proc = subprocess.run(
-        [claude_bin, "-p", "--model", FIXUP_MODEL, "--output-format", "text"],
+        _claude_argv("translate-ko-typo",
+                     ["-p", "--model", FIXUP_MODEL, "--output-format", "text"]),
         input="[cron]\n\n" + prompt + "\n\nDo not use any tools.\n",
         capture_output=True, text=True, timeout=FIXUP_TIMEOUT_SEC,
         cwd=str(BLOG_ROOT), env=env,

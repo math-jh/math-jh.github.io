@@ -60,6 +60,10 @@ WORK_ROOT = Path.home() / ".cache/blog-dependabot"
 GH = "/usr/bin/gh"
 GIT = "/usr/bin/git"
 CLAUDE = Path.home() / ".local/bin/claude"
+# 판정 호출은 claude-credit run 을 거친다: route 가 credit 이면 Max 플랜 API 크레딧으로, 아니면
+# 원래 명령 그대로 구독으로. 크레딧 쪽이 실패하면 같은 명령을 구독으로 한 번 더 부른다 — 도구가
+# 읽기 전용이라 다시 불러도 남는 것이 없다(service-map claude-credit).
+CLAUDE_CREDIT = Path.home() / ".local/bin/claude-credit"
 NOTIFY = Path.home() / ".local/bin/notify"
 BUNDLE = "/usr/local/bin/bundle"
 WORKFLOW = "build-deploy.yml"
@@ -478,6 +482,8 @@ def judge(targets: list[tuple[dict, dict]]) -> dict[int, dict]:
                "--permission-mode", "dontAsk",
                "--model", MODEL, "--effort", EFFORT,
                "--output-format", "json", "--json-schema", json.dumps(VERDICT_SCHEMA)]
+        if os.access(CLAUDE_CREDIT, os.X_OK):
+            cmd = [str(CLAUDE_CREDIT), "run", "--by", "dependabot-judge", "--", *cmd]
         env = dict(os.environ)
         env["PATH"] = f"{Path.home()}/.local/bin:/usr/local/bin:/usr/bin:/bin"
         log(f"Claude({MODEL}) 판정 시작: {names}")

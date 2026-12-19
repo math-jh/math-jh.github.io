@@ -41,7 +41,17 @@ trap 'rm -f "$BEFORE_DIRTY" "$WRITE_REPORT"' EXIT
 # advisor 를 쓰기로 했으므로 여기서는 끈다. 이 env 가 유일하게 확실한 off 다
 # (게이트 함수의 첫 검사라 settings 의 advisorModel 보다 먼저 short-circuit).
 export CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1
-if ! timeout 2400 "$CLAUDE_BIN" -p --model sonnet \
+# 과금 경로: 두 턴 모두 claude-credit run 을 거친다 — route 가 credit 이면 Max 플랜 API
+# 크레딧으로(hooks·CLAUDE.md 는 그대로 읽는다), 아니면 원래 명령 그대로 구독으로.
+# --side-effects: 크레딧 쪽에서 비용이 난 뒤 끊기면 구독으로 다시 돌리지 않고 실패로 둔다
+# — 반쯤 쓴 글 위에서 처음부터 다시 쓰지 않게(service-map claude-credit).
+WRITE_RUN=()
+EDIT_RUN=()
+if [ -x "$HOME/.local/bin/claude-credit" ]; then
+  WRITE_RUN=("$HOME/.local/bin/claude-credit" run --by marvin-write --side-effects --)
+  EDIT_RUN=("$HOME/.local/bin/claude-credit" run --by marvin-editor --side-effects --)
+fi
+if ! timeout 2400 "${WRITE_RUN[@]}" "$CLAUDE_BIN" -p --model sonnet \
       --permission-mode bypassPermissions \
       "[cron] Read $HERE/marvin.md and execute it now." \
       | tee "$WRITE_REPORT"; then
@@ -64,7 +74,7 @@ if [ -n "${EDIT_TARGETS// /}" ]; then
   log "launching claude -p (opus) for editor: $EDIT_TARGETS"
   # 보고는 run.log 에 그대로 찍고, 끝의 '사용자가 정할 것:'(editor.md 6번)은
   # editor_report.py 가 읽어 알림으로 보낸다. 사용자는 run.log 를 읽지 않는다.
-  if timeout 2400 "$CLAUDE_BIN" -p --model opus \
+  if timeout 2400 "${EDIT_RUN[@]}" "$CLAUDE_BIN" -p --model opus \
         --permission-mode bypassPermissions \
         "[cron] Read $HERE/editor.md and execute it now. 대상 글: $EDIT_TARGETS 집필 턴 보고: $WRITE_REPORT" \
         | tee "$EDIT_REPORT"; then
