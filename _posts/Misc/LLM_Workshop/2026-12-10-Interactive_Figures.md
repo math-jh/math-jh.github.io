@@ -189,7 +189,7 @@ async function boot() {
 ```js
     // 숫자 칸은 가장 긴 값의 폭으로 고정한다 (3 → 12 처럼 자릿수가 바뀌어도 줄이 흔들리지 않게)
     const samples = [p.min, p.max, (p.min + p.max) / 2, p.min + (p.max - p.min) / 3];
-    out.style.width = `${Math.max(...samples.map((v) => formatParam(p, snap(p, v)).length)) + (p.step > 0 ? 0 : 1)}ch`;
+    out.style.width = `${Math.max(...samples.map((v) => showParam(p, snap(p, v)).length)) + (p.step > 0 ? 0 : 1)}ch`;
 ```
 {: data-filename="assets/js/interactive/core.js · 일부 발췌"}
 
