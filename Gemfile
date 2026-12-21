@@ -24,7 +24,6 @@ end
 
 # Plugin regression tests: bundle exec ruby scripts/dev/plugin_tests/run_all.rb
 # minitest is a bundled (not default) gem, so Bundler only sees it when declared.
-# Held at 5.x: 6.x pulls in prism (native extension) and drb.
 group :test do
   gem "minitest", "~> 6.1"
 end
