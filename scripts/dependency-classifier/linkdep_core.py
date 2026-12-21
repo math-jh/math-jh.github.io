@@ -30,6 +30,7 @@ import re
 import secrets
 import subprocess
 import sys
+import threading
 import time
 from dataclasses import dataclass
 from datetime import datetime
@@ -937,4 +938,34 @@ def pair_with_model(queue: list[Path], draw: Callable[[], str], *, commit: bool)
     return False
 
 
+def _posts_signature() -> tuple:
+    """수학 글 .md 들의 (경로, mtime). 글을 더하거나 지우거나 이름을 바꾸면, front matter(permalink·제목)를 고치면 바뀐다."""
+    sig = []
+    for top, _dirs, names in os.walk(MATH_POST_ROOT):
+        for name in names:
+            if name.endswith(".md"):
+                path = os.path.join(top, name)
+                try:
+                    sig.append((path, os.stat(path).st_mtime_ns))
+                except OSError:
+                    pass
+    return tuple(sorted(sig))
+
+
+_POSTS_SIG = _posts_signature()
 _POSTS = [post for post in iter_posts() if post.path.is_relative_to(MATH_POST_ROOT)]
+_POSTS_LOCK = threading.Lock()
+
+
+def refresh_posts() -> bool:
+    """_POSTS 를 다시 읽는다 — 글 목록이나 front matter 가 바뀌었을 때만(True). 며칠씩 떠 있는 대시보드용(12-22:
+    기동 뒤에 생긴 글의 링크가 permalink 없이 떠서 클릭이 안 됐다). 같은 list 를 제자리에서 바꾸므로 core._POSTS 를
+    읽는 곳(linkdep_units·linkdeps_api)도 따라온다. 크론 한 번 도는 프로세스는 부를 필요 없다."""
+    global _POSTS_SIG
+    with _POSTS_LOCK:
+        sig = _posts_signature()
+        if sig == _POSTS_SIG:
+            return False
+        _POSTS[:] = [post for post in iter_posts() if post.path.is_relative_to(MATH_POST_ROOT)]
+        _POSTS_SIG = sig
+        return True

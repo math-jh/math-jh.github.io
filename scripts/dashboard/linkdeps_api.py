@@ -49,7 +49,23 @@ def _locked():
 
 # ── 읽기 ──────────────────────────────────────────────────────────────────
 
+_POSTS_CHECKED = 0.0
+
+
+def _fresh_posts() -> None:
+    """대시보드는 며칠씩 떠 있다 — 기동 뒤에 생기거나 이름·permalink 가 바뀐 글도 보이게 글 목록을 다시 본다
+    (바뀐 게 없으면 stat 만, 3초에 한 번까지)."""
+    global _POSTS_CHECKED
+    now = time.monotonic()
+    if now - _POSTS_CHECKED < 3:
+        return
+    _POSTS_CHECKED = now
+    if core.refresh_posts():
+        _post_label.cache_clear()
+
+
 def _unit_paths() -> dict[str, list[Path]]:
+    _fresh_posts()
     return {core.unit_key(paths): paths for paths in units.all_units()}
 
 
@@ -88,6 +104,7 @@ def _context(u: units.Unit | None, lid: str) -> dict:
 
 def _permalinks() -> dict[str, str]:
     """소스 경로 → 그 글의 permalink. 미리보기가 dev 서버의 구워진 글을 띄울 때 쓴다."""
+    _fresh_posts()
     return {post.rel: post.permalink for post in core._POSTS}
 
 
