@@ -5199,6 +5199,7 @@
 "klth0": {relation: required, reviewed: true}
 "klvpt": {relation: weak, reviewed: true}
 "km0dh": {relation: required, reviewed: true}
+"km690": {relation: required, reviewed: true}
 "km9ia": {relation: required, reviewed: true}
 "kmapg": {relation: required, reviewed: true}
 "kmlyw": {relation: weak, reviewed: true}
@@ -8183,6 +8184,7 @@
 "w8k31": {relation: required, reviewed: true}
 "w8nhv": {relation: required, reviewed: true}
 "w8o8z": {relation: required, reviewed: true}
+"w8vti": {relation: weak, reviewed: true}
 "w8ypx": {relation: required, reviewed: true}
 "w91yv": {relation: weak, reviewed: true}
 "w94sj": {relation: weak, reviewed: true}
