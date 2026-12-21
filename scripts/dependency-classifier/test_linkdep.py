@@ -22,6 +22,9 @@ os.environ["DEPENDENCY_BOOK_DIR"] = str(Path(TMP) / "book")
 os.environ["DEPENDENCY_NOTIFY_BIN"] = "/bin/true"
 # S1's Gemini API path must not reach the real gemini-credit (and the shared balance).
 os.environ["GEMINI_CREDIT_BIN"] = str(Path(TMP) / "no-gemini-credit")
+# The nightly tiebreak calls Fable and writes the Exchange review file: off in tests.
+os.environ["DEPENDENCY_TIEBREAK_HOURS"] = ""
+os.environ["DEPENDENCY_TIEBREAK_REVIEW"] = str(Path(TMP) / "tiebreak-review.md")
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "dashboard"))

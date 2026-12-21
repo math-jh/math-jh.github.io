@@ -10,6 +10,9 @@ Order of business:
    a pending issue to turn into a precedent).
 3. one recheck, once the ledger is full (``fill_complete``).  Until then
    approved rechecks wait in the queue.
+3½. at night, one tiebreak batch: Fable rules the human queue's disputes that
+   the precedents settle and leaves the rest to the user (``linkdep_tiebreak``,
+   2026-12-22 사용자 — 그 전엔 세션에서 손으로 했다).
 4. one stage of one unit.  A unit whose round is under way comes first, oldest
    first, as soon as the provider of its next stage is open — rounds are
    finished before new ones start, so the calibration and the precedents see
@@ -231,6 +234,21 @@ def run_digest() -> bool:
     return linkdep_digest.run_one()
 
 
+def run_tiebreak(commit: bool) -> bool:
+    """The night's tiebreak step.  True when it spent this tick on a Fable call."""
+    import linkdep_tiebreak
+    try:
+        applied = linkdep_tiebreak.run_one()
+    except Exception as exc:  # noqa: BLE001 — a broken tiebreak must not stop the tick
+        log(f"ERROR tiebreak: {exc}")
+        return False
+    if applied is None:
+        return False
+    if applied:
+        commit_ledger(f"타이브레이크 {applied}건", commit)
+    return True
+
+
 def fill_complete(state: dict) -> bool:
     """Whether every post in scope has finished a round, i.e. the ledger is full.
 
@@ -350,6 +368,8 @@ def tick(*, commit: bool = True) -> int:
         if run_digest():
             return 0
         if run_recheck(commit):
+            return 0
+        if run_tiebreak(commit):
             return 0
         state = store.load_state()
         state.setdefault("started_at", int(time.time()))
