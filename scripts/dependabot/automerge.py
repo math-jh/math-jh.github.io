@@ -14,6 +14,7 @@
          허용하되 바뀐 줄이 전부 `uses: owner/action@ref` 여야 한다
        - 커밋 본문의 updated-dependencies 메타데이터가 있을 것
        - PR 체크가 있으면 전부 성공(실패=보류, 진행 중=대기), GitHub 가 MERGEABLE/CLEAN
+         (UNKNOWN 이면 계산이 끝날 때까지 MERGEABLE_PAUSE 초 간격으로 다시 묻는다)
   2. 통과한 PR 중 그 head 에 대한 판정이 없는 것을 Claude 한 세션에 묶어 판정받는다(하루 1회 상한,
      state.last_judge_date). Claude 는 `--restricted` 로 돌고 도구는 Read·Grep·Glob 과 도메인을
      제한한 WebFetch 뿐이다. 읽을 수 있는 것은 작업 디렉터리 하나 — 호출부가 GitHub API 로 모은
@@ -100,6 +101,9 @@ NO_RUN_TIMEOUT = 30 * 60     # 머지 뒤 이만큼 지나도 main 실행이 안
 AUTOPUSH_WAIT = 20 * 60
 BUNDLE_TIMEOUT = 40 * 60     # force_ruby_platform 이라 네이티브 gem 은 소스에서 컴파일된다
 BUNDLE_MAX_TRIES = 2
+# GitHub 는 mergeable 을 조회받은 뒤에야 계산한다 — base 가 움직인 뒤 첫 조회는 UNKNOWN 이다.
+MERGEABLE_TRIES = 6
+MERGEABLE_PAUSE = 5
 STATE_TTL = 30 * 86400
 MAX_LISTED = 14
 
@@ -231,6 +235,27 @@ def open_dependabot_pulls() -> list[dict]:
              "number,title,url,body,headRefName,headRefOid,baseRefOid,author,isDraft,"
              "isCrossRepository,mergeable,mergeStateStatus,statusCheckRollup")
     return sorted(json.loads(out or "[]"), key=lambda p: p["number"])
+
+
+def settle_mergeable(pr: dict) -> None:
+    """mergeable·mergeStateStatus 가 UNKNOWN 이면 계산이 끝날 때까지 다시 물어 pr 에 채운다.
+
+    UNKNOWN 은 GitHub 가 그 조회를 받고서야 백그라운드 계산을 시작했다는 뜻이다. main 에 두 시간마다
+    커밋이 들어가므로 하루 한 번의 첫 조회는 거의 늘 UNKNOWN 을 받는다.
+    """
+    for attempt in range(1, MERGEABLE_TRIES + 1):
+        if "UNKNOWN" not in (pr.get("mergeable"), pr.get("mergeStateStatus")):
+            if attempt > 1:
+                log(f"#{pr['number']} 머지 상태 {(attempt - 1) * MERGEABLE_PAUSE}s 뒤 확정: "
+                    f"{pr.get('mergeable')}/{pr.get('mergeStateStatus')}")
+            return
+        if attempt == MERGEABLE_TRIES:
+            return
+        time.sleep(MERGEABLE_PAUSE)
+        view = json.loads(gh("pr", "view", str(pr["number"]), "--repo", REPO,
+                             "--json", "mergeable,mergeStateStatus") or "{}")
+        pr["mergeable"] = view.get("mergeable")
+        pr["mergeStateStatus"] = view.get("mergeStateStatus")
 
 
 # ── lockfile 비교 ─────────────────────────────────────────────────────────────
@@ -415,8 +440,9 @@ def gate(pr: dict) -> dict:
         result["action"] = "wait"
         reasons.append("PR 체크 진행 중: " + ", ".join(names[:6]))
         return result
+    settle_mergeable(pr)
     if pr.get("mergeable") != "MERGEABLE" or pr.get("mergeStateStatus") != "CLEAN":
-        # UNKNOWN 은 GitHub 가 아직 계산 중, CONFLICTING 은 dependabot 이 스스로 rebase 한다.
+        # 다시 물어도 남은 UNKNOWN 은 다음 실행에서, CONFLICTING 은 dependabot 이 스스로 rebase 한다.
         result["action"] = "wait"
         reasons.append(f"머지 상태 {pr.get('mergeable')}/{pr.get('mergeStateStatus')}")
         return result
