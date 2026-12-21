@@ -26,5 +26,5 @@ end
 # minitest is a bundled (not default) gem, so Bundler only sees it when declared.
 # Held at 5.x: 6.x pulls in prism (native extension) and drb.
 group :test do
-  gem "minitest", "~> 5.20"
+  gem "minitest", "~> 6.1"
 end
