@@ -1,0 +1,48 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 이차체의 unit과 logarithm에 의한 image (Unit_Theorem-1.svg)
+\begin{tikzpicture}
+	% K=Q(sqrt2), e=1+sqrt2. 왼쪽 iota(a+b sqrt2)=(a+b sqrt2, a-b sqrt2), 오른쪽 l(e^k)=(k log e, -k log e), log e=0.88137.
+	\begin{scope}[scale=0.85]
+		\draw[black!50] (-3.4,0) -- (3.4,0);
+		\draw[black!50] (0,-3.4) -- (0,3.4);
+		\foreach \s in {1,-1} {
+			\draw[scale=\s] plot[domain=0.3:3.33, samples=70] (\x,{1/\x});
+			\draw[scale=\s] plot[domain=0.3:3.33, samples=70] (\x,{-1/\x});
+		}
+		\foreach \x/\y in {-3/-3, -2/-2, -2.828/2.828, -1.414/1.414, 0/0, 1.414/-1.414, 2.828/-2.828, 2/2, 3/3}
+			\fill[black!50] (\x,\y) circle (1.6pt);
+		\foreach \x/\y in {1/1, 2.414/-0.414, 0.414/-2.414, -1/-1, -2.414/0.414, -0.414/2.414}
+			\fill[accent1] (\x,\y) circle (2.2pt);
+		\node[above right, inner sep=2pt] at (1,1) {$1$};
+		\node[below, inner sep=4pt] at (2.414,-0.414) {$\varepsilon$};
+		\node[right, inner sep=4pt] at (0.414,-2.414) {$\varepsilon^{-1}$};
+		\node[below left, inner sep=2pt] at (-1,-1) {$-1$};
+		\node[above, inner sep=4pt] at (-2.414,0.414) {$-\varepsilon$};
+		\node[left, inner sep=4pt] at (-0.414,2.414) {$-\varepsilon^{-1}$};
+		\node at (0,-4) {$\iota(\mathcal{O}_\mathbb{K})$};
+	\end{scope}
+	\draw[->] (3.35,0) -- node[above] {$\ell$} (4.35,0);
+	\begin{scope}[shift={(7.35,0)}, scale=1.05]
+		\draw[black!50] (-2.6,0) -- (2.6,0);
+		\draw[black!50] (0,-2.6) -- (0,2.6);
+		\draw (-2.4,2.4) -- (2.4,-2.4);
+		\foreach \k in {-2,-1,0,1,2}
+			\fill[accent1] ({\k*0.88137},{-\k*0.88137}) circle (2pt);
+		\node[above right, inner sep=3pt] at (0,0) {$0$};
+		\node[above right, inner sep=3pt] at (0.88137,-0.88137) {$\ell(\varepsilon)$};
+		\node[above right, inner sep=3pt] at (1.76275,-1.76275) {$\ell(\varepsilon^2)$};
+		\node[below left, inner sep=2pt] at (-0.88137,0.88137) {$\ell(\varepsilon^{-1})$};
+		\node[above right, inner sep=3pt] at (-2.2,2.2) {$H$};
+		\node at (0,-3.238) {$\ell(\mathcal{O}_\mathbb{K}^\times)$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

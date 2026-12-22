@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Hilbert class field에서 prime이 분해되는 세 가지 모양 (Hilbert_Class_Fields-1.svg)
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+	% K=Q(sqrt(-23)). 59: K 에서 split, 각각 H 에서 split. 2: K 에서 split, 각각 H 에서 inert. 5: K 에서 inert, H 에서 split.
+	\node[right] at (-2.6,3.4) {$\mathcal{O}_\mathbb{H}$};
+	\node[right] at (-2.6,1.7) {$\mathcal{O}_\mathbb{K}$};
+	\node[right] at (-2.6,0) {$\mathbb{Z}$};
+	\foreach \xa/\ya/\xb/\yb in {
+		0/0/-0.9/1.7, 0/0/0.9/1.7,
+		-0.9/1.7/-1.4/3.4, -0.9/1.7/-0.9/3.4, -0.9/1.7/-0.4/3.4,
+		0.9/1.7/0.4/3.4, 0.9/1.7/0.9/3.4, 0.9/1.7/1.4/3.4,
+		4/0/3.3/1.7, 4/0/4.7/1.7, 3.3/1.7/3.3/3.4, 4.7/1.7/4.7/3.4,
+		7.6/0/7.6/1.7, 7.6/1.7/7.0/3.4, 7.6/1.7/7.6/3.4, 7.6/1.7/8.2/3.4} {
+		\draw (\xa,\ya) -- (\xb,\yb);
+		\fill (\xb,\yb) circle (1.8pt);
+	}
+	\foreach \x/\p in {0/59, 4/2, 7.6/5} {
+		\fill (\x,0) circle (1.8pt);
+		\node[below] at (\x,-0.05) {$\p$};
+	}
+	\node[left, accent2] at (3.3,2.55) {$f=3$};
+	\node[right, accent2] at (4.7,2.55) {$f=3$};
+	\node[right, accent2] at (7.6,0.85) {$f=2$};
+\end{tikzpicture}
+
+\end{document}

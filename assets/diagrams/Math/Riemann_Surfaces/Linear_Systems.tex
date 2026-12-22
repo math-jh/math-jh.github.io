@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 복소토러스에서 p+q+r=0인 세 점과, embedding φ_{3(0)}에 의하여 한 직선 위에 놓이는 이들의 image (Linear_Systems-1.svg)
+\begin{tikzpicture}[ax/.style={black!50, line width=0.5pt, ->}]
+	% Lambda = Z+Zi, h = x^3-x. p = 0.9389+i/2, q = 0.3520+i/2, r = 0.7091 이고 p+q+r = 2+i
+	% p, q, r 의 image: (-0.95,-0.3043), (-0.15,0.3829), (1.8380,2.0908). 직선 y = 0.8591x+0.5118
+	\begin{scope}[scale=3]
+		\draw[thick] (0,0) rectangle (1,1);
+		\draw[thick, accent1] (0,0) -- (1,0) (0,1) -- (1,1);
+		\draw[thick, accent2] (0,0.5) -- (1,0.5);
+		\fill (0,0) circle[radius=0.55pt] node[below left=-1pt] {$0$};
+		\fill (0.9389,0.5) circle[radius=0.55pt] node[above left=-1pt] {$p$};
+		\fill (0.3520,0.5) circle[radius=0.55pt] node[above] {$q$};
+		\fill (0.7091,0) circle[radius=0.55pt] node[above] {$r$};
+		\node at (0.5,-0.22) {$X=\mathbb{C}/\Lambda$};
+	\end{scope}
+	\draw[->] (3.5,1.5) -- node[above] {$\varphi_{3(0)}$} (4.7,1.5);
+	\begin{scope}[xshift=6.6cm, yshift=1.5cm, x=1.1cm, y=0.62cm]
+		\draw[ax] (-1.5,0) -- (2.6,0) node[right] {$x$};
+		\draw[ax] (0,-3.1) -- (0,3.4) node[left] {$y$};
+		\draw[thick, accent2, domain=0:180, samples=81] plot ({-sin(\x)^2}, {sin(\x)*cos(\x)*sqrt(1+sin(\x)^2)});
+		\draw[thick, accent1, domain=-1.08:1.08, samples=81] plot ({1+\x*\x}, {\x*sqrt((1+\x*\x)*(2+\x*\x))});
+		\draw[thick, domain=-1.45:2.5, samples=2] plot (\x, {0.859075*\x+0.511778});
+		\fill (-0.95,-0.3043) circle[radius=1.65pt];
+		\node at (-0.95,-0.92) {$p$};
+		\fill (-0.15,0.3829) circle[radius=1.65pt] node[above left=-1pt] {$q$};
+		\fill (1.8380,2.0908) circle[radius=1.65pt] node[below right=-1pt] {$r$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

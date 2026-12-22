@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 6의 두 분해를 이루는 prime ideal의 묶음 (Number_Fields-1.svg)
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+	% 행의 곱은 (2), (3) 이고 열의 곱은 (1+sqrt(-5)), (1-sqrt(-5)) 이다.
+	\node at (0,1.5) {$\mathfrak{p}$};
+	\node at (2.4,1.5) {$\mathfrak{p}$};
+	\node at (0,0) {$\mathfrak{q}$};
+	\node at (2.4,0) {$\mathfrak{q}'$};
+	\draw[accent1, rounded corners=6pt] (-0.75,1.12) rectangle (3.15,1.88);
+	\draw[accent1, rounded corners=6pt] (-0.75,-0.38) rectangle (3.15,0.38);
+	\draw[accent2, dashed, rounded corners=6pt] (-0.45,-0.7) rectangle (0.45,2.2);
+	\draw[accent2, dashed, rounded corners=6pt] (1.95,-0.7) rectangle (2.85,2.2);
+	\node[right, accent1] at (3.25,1.5) {$(2)$};
+	\node[right, accent1] at (3.25,0) {$(3)$};
+	\node[below, accent2] at (0,-0.75) {$(1+\sqrt{-5})$};
+	\node[below, accent2] at (2.4,-0.75) {$(1-\sqrt{-5})$};
+\end{tikzpicture}
+
+\end{document}

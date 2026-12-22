@@ -1,0 +1,72 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG f(m, n)의 값과 가로줄과 세로줄의 합 (Product_Measures-1.svg)
+\begin{tikzpicture}[x=1.05cm, y=0.8cm]
+\tikzset{
+  rule/.style={black!50, line width=0.4pt},
+}
+  \foreach \m in {1,...,4} \foreach \n in {1,...,5} {
+    \ifnum\n=\m \node at (\n,-\m) {$1$};
+    \else \ifnum\n=\numexpr\m+1\relax \node[accent1] at (\n,-\m) {$-1$};
+    \else \node[black!50] at (\n,-\m) {$0$};
+    \fi\fi
+  }
+  \foreach \m in {1,...,4} {
+    \node at (6,-\m) {$\cdots$};
+    \node at (0,-\m) {$\m$};
+    \node at (7.8,-\m) {$0$};
+  }
+  \foreach \n in {1,...,5} {
+    \node at (\n,-5) {$\vdots$};
+    \node at (\n,0) {$\n$};
+  }
+  \node at (0,-5) {$\vdots$};
+  \node at (7.8,-5) {$\vdots$};
+  \node at (6,0) {$\cdots$};
+  \node at (6,-6.1) {$\cdots$};
+  \node at (1,-6.1) {$1$};
+  \foreach \n in {2,...,5} \node at (\n,-6.1) {$0$};
+  \draw[rule] (0.45,0.4) -- (0.45,-6.5) (6.6,0.4) -- (6.6,-6.5);
+  \draw[rule] (-0.45,-0.5) -- (8.6,-0.5) (-0.45,-5.6) -- (8.6,-5.6);
+  \node at (-0.02,0) {$m\backslash n$};
+  \node at (7.8,0) {$\sum_nf(m,n)$};
+  \node[left] at (0.4,-6.1) {$\sum_mf(m,n)$};
+\end{tikzpicture}
+
+%%FIG f의 그래프 아래의 집합 E와 그 세로 방향, 가로 방향의 section (Product_Measures-2.svg)
+\begin{tikzpicture}[x=1.35cm, y=1.35cm]
+\tikzset{
+  axes/.style={-stealth, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  level/.style={black!50, dotted, line width=0.4pt},
+  area/.style={accent1, fill opacity=0.15},
+  section/.style={line width=1.4pt},
+}
+  % f(4.6)=1.7919, f=1.1인 점: 0.9997, 2.0093, 3.2235, 4.9745
+  \fill[area] (0,0) -- plot[domain=0:6, samples=120, variable=\t]
+    (\t, {0.2+1.5*exp(-((\t-1.5)/0.7)*((\t-1.5)/0.7))+2.1*exp(-((\t-4.1)/0.95)*((\t-4.1)/0.95))}) -- (6,0) -- cycle;
+  \draw[level] (0,1.1) -- (0.9997,1.1) (2.0093,1.1) -- (3.2235,1.1);
+  \foreach \p in {0.9997,2.0093,3.2235,4.9745} \draw[level] (\p,1.1) -- (\p,0);
+  \draw[axes] (-0.2,0) -- (6.5,0) node[right, black] {$X$};
+  \draw[axes] (0,-0.2) -- (0,2.75);
+  \draw[graph] plot[domain=0:6, samples=120, variable=\t]
+    (\t, {0.2+1.5*exp(-((\t-1.5)/0.7)*((\t-1.5)/0.7))+2.1*exp(-((\t-4.1)/0.95)*((\t-4.1)/0.95))});
+  \draw[section, accent1] (0.9997,0) -- (2.0093,0) (3.2235,0) -- (4.9745,0);
+  \draw[section, accent1] (0.9997,1.1) -- (2.0093,1.1) (3.2235,1.1) -- (4.9745,1.1);
+  \draw[section] (4.6,0) -- (4.6,1.7919);
+  \node[left] at (0,1.1) {$t$};
+  \node[below] at (4.6,-0.03) {$x$};
+  \node[right] at (4.75,1.85) {$[0,f(x))$};
+  \node[below, accent1] at (2.6,-0.03) {$\{x\mid f(x)>t\}$};
+  \node at (3.75,1.55) {$E$};
+  \node[above] at (3.55,2.1) {$f$};
+\end{tikzpicture}
+
+\end{document}

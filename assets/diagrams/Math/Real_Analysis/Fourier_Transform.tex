@@ -1,0 +1,85 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 불연속인 함수와 0에서 꺾인 함수, 그리고 각각의 Fourier transform (Fourier_Transform-1.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={-stealth, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  trans/.style={accent1, line width=0.8pt},
+  jump/.style={black!50, dotted, line width=0.4pt},
+}
+\begin{scope}[x=0.75cm, y=1.1cm]
+  \draw[jump] (-1,0) -- (-1,1) (1,0) -- (1,1);
+  \draw[axes] (-3.2,0) -- (3.5,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.3) -- (0,2.4);
+  \draw[graph] (-3,0) -- (-1,0) (-1,1) -- (1,1) (1,0) -- (3,0);
+  \foreach \p in {(-1,1),(1,1)} \fill \p circle[radius=1.6pt];
+  \foreach \p in {(-1,0),(1,0)} \draw[black, fill=white, line width=0.6pt] \p circle[radius=1.6pt];
+  \node[below] at (-1.1,-0.05) {$-1$};
+  \node[below] at (1,-0.05) {$1$};
+  \node[above left] at (0,1) {$1$};
+  \node[right] at (1.1,1) {$\chi_{[-1,1]}(x)$};
+\end{scope}
+\begin{scope}[xshift=7.2cm, x=0.22cm, y=1.1cm]
+  \draw[axes] (-16.5,0) -- (17.8,0) node[right, black] {$t$};
+  \draw[axes] (0,-0.6) -- (0,2.4);
+  \draw[trans] plot[domain=-15.7:-0.01, samples=200, variable=\t] (\t, {2*sin(\t r)/\t})
+    -- plot[domain=0.01:15.7, samples=200, variable=\t] (\t, {2*sin(\t r)/\t});
+  \node[left] at (-0.3,2.05) {$2$};
+  \node[right, accent1] at (2.3,1.4) {$2\sin t/t$};
+\end{scope}
+\begin{scope}[yshift=-4cm, x=0.75cm, y=1.1cm]
+  \draw[axes] (-3.2,0) -- (3.5,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.3) -- (0,2.4);
+  \draw[graph] plot[domain=-3:0, samples=60, variable=\t] (\t, {exp(\t)})
+    -- plot[domain=0:3, samples=60, variable=\t] (\t, {exp(-\t)});
+  \node[above left] at (0,1) {$1$};
+  \node[right] at (0.6,0.8) {$e^{-\lvert x\rvert}$};
+\end{scope}
+\begin{scope}[xshift=7.2cm, yshift=-4cm, x=0.22cm, y=1.1cm]
+  \draw[axes] (-16.5,0) -- (17.8,0) node[right, black] {$t$};
+  \draw[axes] (0,-0.3) -- (0,2.4);
+  \draw[trans] plot[domain=-15.7:15.7, samples=301, variable=\t] (\t, {2/(1+\t*\t)});
+  \node[left] at (-0.3,2.05) {$2$};
+  \node[right, accent1] at (1.6,1.2) {$2/(1+t^2)$};
+\end{scope}
+\end{tikzpicture}
+
+%%FIG s가 작아질 때 0 근처로 모이는 G^(s)와 1로 가는 그 Fourier transform (Fourier_Transform-2.svg)
+\begin{tikzpicture}
+\tikzset{
+  axes/.style={-stealth, black!50, line width=0.4pt},
+  graph/.style={line width=0.8pt},
+  level/.style={black!50, dotted, line width=0.4pt},
+}
+\begin{scope}[x=0.95cm, y=1.9cm]
+  \draw[axes] (-3.2,0) -- (3.5,0) node[right, black] {$x$};
+  \draw[axes] (0,-0.12) -- (0,1.85);
+  \draw[graph, black!50] plot[domain=-3:3, samples=120, variable=\t] (\t, {0.398942*exp(-\t*\t/2)});
+  \draw[graph] plot[domain=-3:3, samples=160, variable=\t] (\t, {0.797885*exp(-2*\t*\t)});
+  \draw[graph, accent1] plot[domain=-3:3, samples=240, variable=\t] (\t, {1.595769*exp(-8*\t*\t)});
+  \node[right, accent1] at (0.3,1.2) {$s=1/4$};
+  \node[right] at (0.55,0.62) {$s=1/2$};
+  \node[right, black!50] at (1.2,0.3) {$s=1$};
+  \node[left] at (-0.5,1.5) {$G^{(s)}(x)$};
+\end{scope}
+\begin{scope}[xshift=7.9cm, x=0.42cm, y=1.9cm]
+  \draw[level] (-7,1) -- (7,1);
+  \draw[axes] (-7.2,0) -- (7.9,0) node[right, black] {$t$};
+  \draw[axes] (0,-0.12) -- (0,1.85);
+  \draw[graph, black!50] plot[domain=-7:7, samples=160, variable=\t] (\t, {exp(-\t*\t/2)});
+  \draw[graph] plot[domain=-7:7, samples=160, variable=\t] (\t, {exp(-\t*\t/8)});
+  \draw[graph, accent1] plot[domain=-7:7, samples=160, variable=\t] (\t, {exp(-\t*\t/32)});
+  \node[above left] at (0,1) {$1$};
+  \node[left] at (-1.1,1.5) {$e^{-s^2t^2/2}$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

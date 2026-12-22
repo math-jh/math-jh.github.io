@@ -1,0 +1,59 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG n-cell을 붙이는 pushout (CW_Complexes-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+\coprod_\alpha \partial D^n_\alpha \arrow[r, "(\varphi_\alpha)"] \arrow[d, hook] & X^{n-1} \arrow[d, hook] \\
+\coprod_\alpha D^n_\alpha \arrow[r, "(\Phi_\alpha)"'] & X^n
+\end{tikzcd}
+
+%%FIG cellular boundary의 정의 (CW_Complexes-2.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+H_n(X^n,X^{n-1}) \arrow[r, "\partial"] \arrow[dr, "d_n"'] & H_{n-1}(X^{n-1}) \arrow[d] \\
+ & H_{n-1}(X^{n-1},X^{n-2})
+\end{tikzcd}
+
+%%FIG D^n×I의 밑면과 옆면으로의 retraction (CW_Complexes-3.svg)
+\begin{tikzpicture}[>=stealth]
+  \fill[accent1!10] (-1.5,0) rectangle (1.5,1.6);
+  \draw[black!50] (-1.5,1.6) -- (1.5,1.6);
+  \draw[accent1, line width=1.6pt] (-1.5,1.6) -- (-1.5,0) -- (1.5,0) -- (1.5,1.6);
+  \fill (0,3.2) circle (1.6pt) node[right=2pt] {$c$};
+  \draw[black!50, dashed] (0,3.2) -- (-0.45,1.6);
+  \draw[black!50, dashed] (0,3.2) -- (0.30,1.6);
+  \draw[black!50, dashed] (0,3.2) -- (1.125,1.6);
+  \draw[black!50, dashed] (0,3.2) -- (-1.2,1.6);
+  \draw[->] (-0.45,1.6) -- (-0.88,0.07);
+  \draw[->] (0.30,1.6) -- (0.587,0.07);
+  \draw[->] (1.125,1.6) -- (1.45,1.138);
+  \draw[->] (-1.2,1.6) -- (-1.46,1.253);
+  \node[below] at (0,-0.05) {$D^n\times\{0\}$};
+  \node[right] at (1.55,0.7) {$\partial D^n\times I$};
+\end{tikzpicture}
+
+%%FIG f_1(D^k)가 지나지 않는 점 q에서 boundary로 밀어내는 것 (CW_Complexes-4.svg)
+\begin{tikzpicture}[>=stealth]
+  % 곡선은 두 cubic Bezier, 화살표는 q 에서 곡선 위의 점을 지나 원에 닿는 선분 (계산값)
+  \fill[accent1!10] (0,0) circle (2);
+  \draw[line width=1.2pt] (0,0) circle (2);
+  \draw[black!50, dashed] (0,0) circle (1);
+  \foreach \a/\b/\c/\d in {-1.318/-0.277/-1.982/-0.267, -0.911/-0.071/-1.995/0.143, -0.467/0.372/-1.491/1.333,
+      0/0.55/-0.414/1.957, 0.739/0.187/1.665/1.108, 1.111/-0.314/1.973/-0.328} {
+    \draw[black!50, dashed, line width=0.5pt] (0.25,-0.3) -- (\a,\b);
+    \draw[->] (\a,\b) -- (\c,\d);}
+  \draw[accent1, line width=1.6pt] (-1.932,0.518) .. controls (-1.1,-1.3) and (-0.9,0.55) .. (0,0.55)
+    .. controls (1,0.55) and (0.9,-0.75) .. (1.879,-0.684);
+  \fill (0.25,-0.3) circle (1.8pt) node[below=2pt] {$q$};
+  \node[black!50] at (-0.45,-1.25) {$B_{1/2}$};
+  \node at (0.75,-1.45) {$e^m$};
+  \node[accent1, right] at (1.95,-0.75) {$f_1(D^k)$};
+  \node at (1.75,1.75) {$W$};
+\end{tikzpicture}
+
+\end{document}

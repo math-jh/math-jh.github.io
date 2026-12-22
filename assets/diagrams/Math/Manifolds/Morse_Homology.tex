@@ -1,0 +1,134 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG torus를 펼친 정사각형 위의 trajectory: 왼쪽은 세워 놓은 torus로 두 saddle p와 q가 trajectory로 연결되고, 오른쪽은 기울인 torus로 p에서 나온 trajectory가 모두 최소점으로 간다 (Morse_Homology-1.svg)
+\begin{tikzpicture}[scale=0.55]
+	\begin{scope}
+		\foreach \t in {0,3.1416} \draw[black!50, thick] (\t,-1.571) -- (\t,4.712);
+		\draw[black!50, thick] (-1.571,0) -- (4.712,0);
+		\draw[accent1, very thick] (-1.571,3.1416) -- (4.712,3.1416);
+		\draw (-1.571,-1.571) rectangle (4.712,4.712);
+		\draw[-stealth, black!50, thick] (1.5,0) -- (1.7,0);
+		\draw[-stealth, black!50, thick] (-0.75,0) -- (-0.95,0);
+		\draw[-stealth, accent1, very thick] (1.5,3.1416) -- (1.7,3.1416);
+		\draw[-stealth, accent1, very thick] (-0.75,3.1416) -- (-0.95,3.1416);
+		\draw[-stealth, black!50, thick] (0,1.5) -- (0,1.7);
+		\draw[-stealth, black!50, thick] (0,-0.75) -- (0,-0.95);
+		\draw[-stealth, black!50, thick] (3.1416,1.7) -- (3.1416,1.5);
+		\draw[-stealth, black!50, thick] (3.1416,-0.95) -- (3.1416,-0.75);
+		\foreach \x/\y in {0/0, 3.1416/0, 0/3.1416, 3.1416/3.1416} \fill (\x,\y) circle (2.4pt);
+		\node[above right] at (0,0) {$\max$};
+		\node[above right] at (3.1416,0) {$\min$};
+		\node[above right] at (0,3.1416) {$p$};
+		\node[above right] at (3.1416,3.1416) {$q$};
+		\node[below] at (1.571,-1.65) {$\theta$};
+		\node[left] at (-1.65,1.571) {$\phi$};
+	\end{scope}
+	\begin{scope}[xshift=8.4cm]
+		\foreach \t in {0,3.1416} \draw[black!50, thick] (\t,-1.571) -- (\t,4.712);
+		\draw[accent1, very thick] (-1.571,3.738) -- (-1.387,3.661) -- (-1.194,3.603) -- (-0.998,3.560) -- (-0.800,3.528) -- (-0.601,3.505) -- (-0.402,3.490) -- (-0.201,3.481) -- (0,3.478) -- (0.201,3.481) -- (0.402,3.490) -- (0.601,3.505) -- (0.800,3.528) -- (0.998,3.560) -- (1.194,3.603) -- (1.387,3.661) -- (1.572,3.738) -- (1.746,3.838) -- (1.904,3.962) -- (2.042,4.109) -- (2.157,4.273) -- (2.254,4.449) -- (2.337,4.633) -- (2.367,4.712);
+		\draw[accent1, very thick] (4.712,3.738) -- (4.537,3.838) -- (4.379,3.962) -- (4.241,4.109) -- (4.126,4.273) -- (4.029,4.449) -- (3.946,4.633) -- (3.916,4.712);
+		\draw[accent1, very thick] (2.367,-1.571) -- (2.409,-1.463) -- (2.476,-1.273) -- (2.540,-1.083) -- (2.606,-0.894) -- (2.679,-0.707) -- (2.771,-0.529) -- (2.909,-0.384) -- (3.1416,-0.337) -- (3.374,-0.384) -- (3.512,-0.529) -- (3.604,-0.707) -- (3.677,-0.894) -- (3.743,-1.083) -- (3.807,-1.273) -- (3.874,-1.463) -- (3.916,-1.571);
+		\draw[accent2, very thick] (-1.571,2.545) -- (-1.396,2.445) -- (-1.238,2.321) -- (-1.100,2.174) -- (-0.985,2.010) -- (-0.888,1.834) -- (-0.805,1.650) -- (-0.733,1.463) -- (-0.666,1.273) -- (-0.602,1.083) -- (-0.536,0.894) -- (-0.463,0.707) -- (-0.371,0.529) -- (-0.233,0.384) -- (0,0.337) -- (0.233,0.384) -- (0.371,0.529) -- (0.463,0.707) -- (0.536,0.894) -- (0.602,1.083) -- (0.666,1.273) -- (0.733,1.463) -- (0.805,1.650) -- (0.888,1.834) -- (0.985,2.010) -- (1.100,2.174) -- (1.238,2.321) -- (1.396,2.445) -- (1.570,2.545) -- (1.755,2.622) -- (1.948,2.680) -- (2.144,2.723) -- (2.342,2.755) -- (2.541,2.778) -- (2.740,2.793) -- (2.941,2.802) -- (3.1416,2.805) -- (3.343,2.802) -- (3.544,2.793) -- (3.743,2.778) -- (3.942,2.755) -- (4.140,2.723) -- (4.336,2.680) -- (4.529,2.622) -- (4.712,2.545);
+		\draw (-1.571,-1.571) rectangle (4.712,4.712);
+		\draw[dashed, thin] (-1.571,3.1416) -- (4.712,3.1416) (-1.571,0) -- (4.712,0);
+		\draw[-stealth, accent1, very thick] (1.194,3.603) -- (1.387,3.661);
+		\draw[-stealth, accent1, very thick] (-1.0,3.560) -- (-1.194,3.603);
+		\draw[-stealth, accent2, very thick] (1.755,2.622) -- (1.948,2.680);
+		\draw[-stealth, accent2, very thick] (4.335,2.680) -- (4.139,2.724);
+		\draw[-stealth, black!50, thick] (0,1.6) -- (0,1.8);
+		\draw[-stealth, black!50, thick] (0,-0.75) -- (0,-0.95);
+		\draw[-stealth, black!50, thick] (3.1416,1.7) -- (3.1416,1.5);
+		\draw[-stealth, black!50, thick] (3.1416,-1.15) -- (3.1416,-0.95);
+		\foreach \x/\y in {0/0.337, 3.1416/-0.337, 0/3.478, 3.1416/2.805} \fill (\x,\y) circle (2.4pt);
+		\node[below right] at (0,0) {$\max$};
+		\node[above right] at (3.1416,0) {$\min$};
+		\node[above right] at (0,3.478) {$p$};
+		\node[below right] at (3.1416,2.805) {$q$};
+		\node[right] at (4.75,3.1416) {$\phi=\pi$};
+		\node[right] at (4.75,0) {$\phi=0$};
+		\node[below] at (1.571,-1.65) {$\theta$};
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG critical point r의 근방: 위쪽 면의 S와 오른쪽 면의 S'을 잇는 trajectory c(t)들이 t가 커지면 broken trajectory로 수렴한다 (Morse_Homology-2.svg)
+\begin{tikzpicture}[scale=1.35]
+	\draw[black!50] (-2,-2) rectangle (2,2);
+	\draw[black!50] (-2.4,0) -- (0,0) (0,-2.4) -- (0,0);
+	\foreach \k in {0.16,0.4,0.8} {
+		\draw[thick, black!50] plot[domain=\k:2, samples=60, variable=\t] ({\t},{2*\k/\t});
+	}
+	\draw[-stealth, thick, black!50] (0.857,0.933) -- (0.9,0.889);
+	\draw[thick] (0,2.7) -- (0,0) -- (2.7,0);
+	\draw[-stealth, thick] (0,1.3) -- (0,1.05);
+	\draw[-stealth, thick] (1.05,0) -- (1.3,0);
+	\draw[accent1, line width=1.8pt] (-0.9,2) -- (0.9,2);
+	\draw[accent2, line width=1.8pt] (2,-0.9) -- (2,0.9);
+	\fill (0,0) circle (1.6pt) node[below left] {$r$};
+	\fill (0,2) circle (1.6pt) node[above right] {$(0,y_0)$};
+	\fill (2,0) circle (1.6pt) node[below right] {$(x_0,0)$};
+	\node[left] at (0,2.55) {$\gamma_1$};
+	\node[above] at (2.6,0) {$\gamma_2$};
+	\node[accent1, above] at (-0.75,2.02) {$S$};
+	\node[accent2, right] at (2.02,-0.75) {$S'$};
+	\node[right] at (1.1,1.55) {$c(t)$};
+	\node[black!50, below right] at (-2,-1.45) {$B$};
+\end{tikzpicture}
+
+%%FIG RP^2를 원판의 경계점을 antipodal하게 동일시한 것으로 나타내었을 때의 trajectory: 가운데의 p_2에서 p_0으로 가는 trajectory들이 두 개의 족을 이룬다 (Morse_Homology-3.svg)
+\begin{tikzpicture}[scale=2.4]
+	\foreach \k in {-3.5,-1.6,-0.7,0,0.7,1.6,3.5} {
+		\draw[accent1, thick] plot[domain=0:90, samples=80, variable=\t] ({cos(\t)^2/sqrt(cos(\t)^4+(\k*sin(\t)*cos(\t))^2+sin(\t)^4)},{\k*sin(\t)*cos(\t)/sqrt(cos(\t)^4+(\k*sin(\t)*cos(\t))^2+sin(\t)^4)});
+		\draw[accent2, thick] plot[domain=0:90, samples=80, variable=\t] ({-cos(\t)^2/sqrt(cos(\t)^4+(\k*sin(\t)*cos(\t))^2+sin(\t)^4)},{\k*sin(\t)*cos(\t)/sqrt(cos(\t)^4+(\k*sin(\t)*cos(\t))^2+sin(\t)^4)});
+	}
+	\draw[-stealth, accent1, thick] (0.5,0) -- (0.58,0);
+	\draw[-stealth, accent2, thick] (-0.5,0) -- (-0.58,0);
+	\draw[very thick] (0,0) circle (1);
+	\draw[very thick] (0,-1) -- (0,1);
+	\draw[-stealth, very thick] (0,0.5) -- (0,0.62);
+	\draw[-stealth, very thick] (0,-0.5) -- (0,-0.62);
+	\foreach \a/\b in {50/46, 130/134, 230/226, 310/314} \draw[-stealth, very thick] (\a:1) -- (\b:1);
+	\fill (0,0) circle (1pt) (0,1) circle (1pt) (0,-1) circle (1pt) (1,0) circle (1pt) (-1,0) circle (1pt);
+	\node[above left] at (0,0.02) {$p_2$};
+	\node[above] at (0,1.02) {$p_1$};
+	\node[below] at (0,-1.02) {$p_1$};
+	\node[right] at (1.02,0) {$p_0$};
+	\node[left] at (-1.02,0) {$p_0$};
+\end{tikzpicture}
+
+%%FIG M×[0,1] 위의 두 종류의 broken trajectory: (r,0)을 지나는 것과 (r',1)을 지나는 것이 (p,0)에서 (q,1)로 가는 trajectory들의 극한이다 (Morse_Homology-4.svg)
+\begin{tikzpicture}
+	\tikzset{mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=6pt,width=5pt]}}}}}
+	\draw[black!50] (-3.3,0) -- (4.2,0);
+	\draw[black!50] (-3.3,3) -- (4.2,3);
+	\node[left] at (-3.3,0) {$s=0$};
+	\node[left] at (-3.3,3) {$s=1$};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (0.29,0.40) (0.56,0.67) (0.84,0.92) (1.12,1.14) (1.43,1.38) (1.73,1.59) (2.04,1.79) (2.36,1.99) (2.67,2.18) (2.99,2.37) (3.31,2.56) (3.62,2.76) (3.90,3.00)};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (0.39,0.31) (0.71,0.51) (1.04,0.70) (1.36,0.90) (1.67,1.08) (1.98,1.28) (2.29,1.49) (2.59,1.71) (2.88,1.94) (3.17,2.17) (3.45,2.43) (3.69,2.69) (3.90,3.00)};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (0.48,0.18) (0.85,0.29) (1.22,0.41) (1.57,0.55) (1.91,0.72) (2.22,0.94) (2.51,1.19) (2.77,1.47) (3.02,1.76) (3.27,2.06) (3.52,2.35) (3.74,2.66) (3.90,3.00)};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (-0.46,0.14) (-0.80,0.23) (-1.15,0.32) (-1.50,0.43) (-1.83,0.56) (-2.14,0.74) (-2.40,0.98) (-2.55,1.30) (-2.55,1.66) (-2.45,2.00) (-2.31,2.32) (-2.19,2.65) (-2.10,3.00)};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (-0.33,0.25) (-0.59,0.40) (-0.86,0.55) (-1.12,0.69) (-1.40,0.86) (-1.63,1.04) (-1.84,1.25) (-2.02,1.51) (-2.12,1.79) (-2.14,2.09) (-2.12,2.39) (-2.11,2.70) (-2.10,3.00)};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (-0.17,0.33) (-0.33,0.55) (-0.52,0.77) (-0.70,0.97) (-0.88,1.18) (-1.06,1.38) (-1.25,1.59) (-1.43,1.81) (-1.59,2.03) (-1.74,2.26) (-1.89,2.50) (-2.01,2.74) (-2.10,3.00)};
+	\draw[black!50, mid=0.7] plot[smooth] coordinates {(0.00,0.00) (0.04,0.42) (0.08,0.73) (0.12,1.05) (0.10,1.36) (-0.03,1.66) (-0.23,1.90) (-0.47,2.10) (-0.73,2.27) (-1.00,2.41) (-1.29,2.55) (-1.56,2.68) (-1.84,2.83) (-2.10,3.00)};
+	\draw[accent2, line width=1.3pt, mid=0.55] plot[smooth] coordinates {(0.00,0.00) (0.09,0.27) (0.18,0.47) (0.32,0.72) (0.43,0.90) (0.59,1.14) (0.69,1.33) (0.81,1.59) (0.86,1.79) (0.90,2.07) (0.90,2.29) (0.90,2.57) (0.90,2.79) (0.90,3.00)};
+	\draw[accent1, line width=1.3pt, mid=0.55] plot[smooth] coordinates {(3.00,0.00) (3.00,0.29) (3.00,0.51) (3.00,0.79) (3.01,1.01) (3.06,1.29) (3.12,1.49) (3.25,1.75) (3.35,1.93) (3.47,2.12) (3.62,2.35) (3.75,2.60) (3.84,2.80) (3.90,3.00)};
+	\draw[accent1, line width=1.3pt, mid=0.55] plot[smooth] coordinates {(-3.00,0.00) (-3.00,0.29) (-3.00,0.51) (-3.00,0.79) (-2.99,1.01) (-2.94,1.29) (-2.88,1.49) (-2.75,1.75) (-2.65,1.93) (-2.53,2.12) (-2.38,2.35) (-2.25,2.60) (-2.16,2.80) (-2.10,3.00)};
+	\draw[accent1, line width=1.3pt, mid=0.55] (0,0) -- (3,0);
+	\draw[accent1, line width=1.3pt, mid=0.55] (0,0) -- (-3,0);
+	\draw[accent2, line width=1.3pt, mid=0.55] (0.9,3) -- (3.9,3);
+	\draw[accent2, line width=1.3pt, mid=0.55] (0.9,3) -- (-2.1,3);
+	\fill (0,0) circle (1.8pt) node[below] {$(p,0)$};
+	\fill (3,0) circle (1.8pt) node[below] {$(r,0)$};
+	\fill (-3,0) circle (1.8pt) node[below] {$(r,0)$};
+	\fill (0.9,3) circle (1.8pt) node[above] {$(r',1)$};
+	\fill (3.9,3) circle (1.8pt) node[above] {$(q,1)$};
+	\fill (-2.1,3) circle (1.8pt) node[above] {$(q,1)$};
+\end{tikzpicture}
+
+\end{document}

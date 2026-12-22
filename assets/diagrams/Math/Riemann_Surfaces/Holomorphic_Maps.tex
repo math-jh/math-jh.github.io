@@ -1,0 +1,67 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 중복도가 3, 1, 2인 세 점의 근방 U_1', U_2', U_3'이 W로 가는 모습: q'의 preimage는 각각 세 개, 한 개, 두 개이다 (Holomorphic_Maps-1.svg)
+\begin{tikzpicture}
+	% q' = 0.45 e^{i 40}, U_i' 안의 preimage 는 0.45^{1/m} e^{i(40+360k)/m} (반지름은 모두 1 로 그림)
+	\foreach \c/\m/\i in {-3.4/3/1, 0/1/2, 3.4/2/3} {
+		\begin{scope}[xshift=\c cm]
+			\draw[thick] (0,0) circle[radius=1cm];
+			\fill (0,0) circle[radius=1.6pt];
+			\node[below=-1pt] at (0,0) {$p_{\i}$};
+			\node at (125:1.35) {$U_{\i}'$};
+			\foreach \k in {1,...,\m}
+				\fill[accent1] ({(40+360*(\k-1))/\m}:{0.45^(1/\m)}) circle[radius=2pt];
+		\end{scope}
+	}
+	\begin{scope}[yshift=-3.6cm]
+		\draw[thick] (0,0) circle[radius=1cm];
+		\fill (0,0) circle[radius=1.6pt];
+		\node[below=-1pt] at (0,0) {$q$};
+		\fill[accent1] (40:0.45) circle[radius=2pt] node[above=-1pt] {$q'$};
+		\node at (-35:1.35) {$W$};
+	\end{scope}
+	\draw[->, shorten >=4pt, shorten <=4pt] (-2.75,-0.95) -- node[below left=-2pt] {$z_1\mapsto z_1^3$} (-0.95,-2.95);
+	\draw[->, shorten >=4pt, shorten <=4pt] (0,-1) -- node[right] {$z_2\mapsto z_2$} (0,-2.6);
+	\draw[->, shorten >=4pt, shorten <=4pt] (2.75,-0.95) -- node[below right=-2pt] {$z_3\mapsto z_3^2$} (0.95,-2.95);
+\end{tikzpicture}
+
+%%FIG branch point q를 vertex로 갖는 세 2-simplex와, 중복도가 2인 점 p의 근방에서 이들을 들어올린 여섯 개의 2-simplex (Holomorphic_Maps-2.svg)
+\begin{tikzpicture}
+	% 아래: 꼭짓점 90, 210, 330 도인 정삼각형. 변의 극방정식은 r = cos60/cos(theta - 150) 등.
+	% 위의 변들은 z^2 의 preimage: 각도 phi, 반지름 sqrt(0.5/cos(2phi - 중심각))
+	\begin{scope}[scale=1.55]
+		\fill[accent1!20] (0,0) -- (45:1) -- plot[domain=45:105, samples=31] (\x:{sqrt(0.5/cos(2*\x-150))}) -- cycle;
+		\fill[accent1!20] (0,0) -- (225:1) -- plot[domain=225:285, samples=31] (\x:{sqrt(0.5/cos(2*\x-510))}) -- cycle;
+		\foreach \a in {45,105,...,345}
+			\draw[thick, domain=\a:\a+60, samples=31] plot (\x:{sqrt(0.5/cos(2*\x-2*\a-60))});
+		\foreach \a in {45,105,...,345} {
+			\draw[thick] (0,0) -- (\a:1);
+			\fill (\a:1) circle[radius=1.03pt];
+		}
+		\fill[accent1] (0,0) circle[radius=1.5pt];
+		\node[accent1] at (0:0.26) {$p$};
+		\node at (75:0.52) {$\widetilde{\sigma}$};
+		\node at (255:0.52) {$\widetilde{\sigma}$};
+	\end{scope}
+	\draw[->] (2.1,0) -- node[above] {$z\mapsto z^2$} (4.1,0);
+	\begin{scope}[xshift=6.1cm, yshift=-0.35cm, scale=1.55]
+		\fill[accent1!20] (0,0) -- (90:1) -- (210:1) -- cycle;
+		\draw[thick] (90:1) -- (210:1) -- (330:1) -- cycle;
+		\foreach \a in {90,210,330} {
+			\draw[thick] (0,0) -- (\a:1);
+			\fill (\a:1) circle[radius=1.03pt];
+		}
+		\fill[accent1] (0,0) circle[radius=1.5pt];
+		\node[accent1] at (30:0.24) {$q$};
+		\node at (150:0.27) {$\sigma$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

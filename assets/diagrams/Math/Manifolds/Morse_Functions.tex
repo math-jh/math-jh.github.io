@@ -1,0 +1,26 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 타원과 그 evolute: evolute 안쪽의 점 q에서는 타원에 내린 normal line의 발이 네 개이고, 바깥쪽의 점 q'에서는 두 개이다 (Morse_Functions-1.svg)
+\begin{tikzpicture}[scale=1.35]
+	\draw[very thick] (0,0) ellipse (2 and 1.5);
+	\draw[accent1, very thick, domain=0:360, samples=181, variable=\t] plot ({0.875*cos(\t)^3},{-1.16667*sin(\t)^3});
+	\foreach \x/\y in {0.4856/1.4551, -1.9822/-0.1996, 0.6994/-1.4053, 1.9401/-0.3645} {
+		\draw[accent2] (0.25,0.2) -- (\x,\y);
+		\fill[accent2] (\x,\y) circle (1.3pt);
+	}
+	\foreach \x/\y in {-1.3001/1.1398, 1.9168/-0.4282} {
+		\draw[black!50, dashed] (-1.05,0.75) -- (\x,\y);
+		\fill[black!50] (\x,\y) circle (1.3pt);
+	}
+	\fill (0.25,0.2) circle (1.5pt) node[above left] {$q$};
+	\fill (-1.05,0.75) circle (1.5pt) node[below left] {$q'$};
+\end{tikzpicture}
+
+\end{document}

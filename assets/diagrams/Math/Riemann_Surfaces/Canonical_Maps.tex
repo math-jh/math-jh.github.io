@@ -1,0 +1,36 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG genus 3인 canonical curve 위의 세 점: 한 직선 위에 있지 않으면 이들을 포함하는 linear subspace는 평면 전체이고, 한 직선 위에 있으면 그 직선이다 (Canonical_Maps-1.svg)
+\begin{tikzpicture}[declare function={
+	A(\t)=cos(\t)^2/4+sin(\t)^2; B(\t)=cos(\t)^2+sin(\t)^2/4;
+	R(\t,\s)=sqrt((A(\t)+B(\t)+\s*sqrt((A(\t)-B(\t))^2+0.8*A(\t)*B(\t)))/(2*A(\t)*B(\t)));}]
+	% X: (x^2/4+y^2-1)(x^2+y^2/4-1) = 1/5. nonsingular 임은 groebner 로 확인
+	% 오른쪽 직선 y = x/4+1/5 는 X 와 x = -1.9807, -0.8680, 0.8134, 1.6907 에서 만난다
+	\foreach \c in {0,6} {
+		\begin{scope}[xshift=\c cm]
+			\draw[thick, domain=0:360, samples=181] plot (\x:{R(\x,1)});
+			\draw[thick, domain=0:360, samples=181] plot (\x:{R(\x,-1)});
+			\node at (45:1.9) {$X$};
+		\end{scope}
+	}
+	\fill[accent1] (-0.3441,1.9515) circle[radius=2pt] node[below=1pt] {$p_1$};
+	\fill[accent1] (-0.7609,-0.5328) circle[radius=2pt] node[above right=-1pt] {$p_2$};
+	\fill[accent1] (1.4165,-0.8178) circle[radius=2pt] node[below right=-1pt] {$p_3$};
+	\node at (0,-2.55) {$\langle D\rangle=\mathbb{P}^2$, $\dim\lvert D\rvert=0$};
+	\begin{scope}[xshift=6cm]
+		\draw[thick, accent2, domain=-2.5:2.4, samples=2] plot (\x,{\x/4+1/5}) node[right] {$\langle D\rangle$};
+		\fill[accent1] (-1.9807,-0.2952) circle[radius=2pt] node[above left=0pt] {$p_1$};
+		\fill[accent1] (-0.8680,-0.0170) circle[radius=2pt] node[below right=0pt] {$p_2$};
+		\fill[accent1] (0.8134,0.4034) circle[radius=2pt] node[below right=0pt] {$p_3$};
+		\node at (0,-2.55) {$\langle D\rangle\cong\mathbb{P}^1$, $\dim\lvert D\rvert=1$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

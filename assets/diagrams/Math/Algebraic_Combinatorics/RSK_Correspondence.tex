@@ -1,0 +1,80 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG tableau에 2를 row insertion하는 과정 (RSK_Correspondence-1.svg)
+\begin{tikzpicture}[x=0.55cm, y=0.55cm]
+	\newcommand{\cell}[3]{\draw (#1,-#2) rectangle (#1+1,-#2-1); \node at (#1+0.5,-#2-0.5) {$#3$};}
+	\newcommand{\hit}[3]{\fill[accent1!20] (#1,-#2) rectangle (#1+1,-#2-1); \cell{#1}{#2}{#3}}
+	\cell{0}{0}{1} \cell{1}{0}{2} \cell{2}{0}{2} \hit{3}{0}{3}
+	\cell{0}{1}{2} \cell{1}{1}{3} \cell{2}{1}{5}
+	\cell{0}{2}{4} \cell{1}{2}{4}
+	\node at (4.9,-0.5) {$\leftarrow 2$};
+	\begin{scope}[shift={(6.7,0)}]
+	\cell{0}{0}{1} \cell{1}{0}{2} \cell{2}{0}{2} \cell{3}{0}{2}
+	\cell{0}{1}{2} \cell{1}{1}{3} \hit{2}{1}{5}
+	\cell{0}{2}{4} \cell{1}{2}{4}
+	\node at (3.9,-1.5) {$\leftarrow 3$};
+	\end{scope}
+	\begin{scope}[shift={(12.6,0)}]
+	\cell{0}{0}{1} \cell{1}{0}{2} \cell{2}{0}{2} \cell{3}{0}{2}
+	\cell{0}{1}{2} \cell{1}{1}{3} \cell{2}{1}{3}
+	\cell{0}{2}{4} \cell{1}{2}{4}
+	\node at (2.9,-2.5) {$\leftarrow 5$};
+	\end{scope}
+	\begin{scope}[shift={(17.4,0)}]
+	\cell{0}{0}{1} \cell{1}{0}{2} \cell{2}{0}{2} \cell{3}{0}{2}
+	\cell{0}{1}{2} \cell{1}{1}{3} \cell{2}{1}{3}
+	\cell{0}{2}{4} \cell{1}{2}{4} \hit{2}{2}{5}
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG 셋째 단계부터 일곱째 단계까지의 P와 Q (RSK_Correspondence-2.svg)
+\begin{tikzpicture}[x=0.55cm, y=0.55cm]
+	\newcommand{\cell}[3]{\draw (#1,-#2) rectangle (#1+1,-#2-1); \node at (#1+0.5,-#2-0.5) {$#3$};}
+	\newcommand{\hit}[3]{\fill[accent1!20] (#1,-#2) rectangle (#1+1,-#2-1); \cell{#1}{#2}{#3}}
+	\node at (-1,-1.5) {$P$}; \node at (-1,-6) {$Q$};
+	% step 3
+	\cell{0}{0}{1} \cell{1}{0}{3} \hit{2}{0}{3}
+	\begin{scope}[shift={(0,-4.5)}] \cell{0}{0}{1} \cell{1}{0}{1} \hit{2}{0}{1} \end{scope}
+	% step 4
+	\begin{scope}[shift={(3.6,0)}] \cell{0}{0}{1} \cell{1}{0}{2} \cell{2}{0}{3} \hit{0}{1}{3} \end{scope}
+	\begin{scope}[shift={(3.6,-4.5)}] \cell{0}{0}{1} \cell{1}{0}{1} \cell{2}{0}{1} \hit{0}{1}{2} \end{scope}
+	% step 5
+	\begin{scope}[shift={(7.2,0)}] \cell{0}{0}{1} \cell{1}{0}{2} \cell{2}{0}{2} \cell{0}{1}{3} \hit{1}{1}{3} \end{scope}
+	\begin{scope}[shift={(7.2,-4.5)}] \cell{0}{0}{1} \cell{1}{0}{1} \cell{2}{0}{1} \cell{0}{1}{2} \hit{1}{1}{2} \end{scope}
+	% step 6
+	\begin{scope}[shift={(10.8,0)}] \cell{0}{0}{1} \cell{1}{0}{1} \cell{2}{0}{2} \cell{0}{1}{2} \cell{1}{1}{3} \hit{0}{2}{3} \end{scope}
+	\begin{scope}[shift={(10.8,-4.5)}] \cell{0}{0}{1} \cell{1}{0}{1} \cell{2}{0}{1} \cell{0}{1}{2} \cell{1}{1}{2} \hit{0}{2}{3} \end{scope}
+	% step 7
+	\begin{scope}[shift={(14.4,0)}] \cell{0}{0}{1} \cell{1}{0}{1} \cell{2}{0}{2} \hit{3}{0}{2} \cell{0}{1}{2} \cell{1}{1}{3} \cell{0}{2}{3} \end{scope}
+	\begin{scope}[shift={(14.4,-4.5)}] \cell{0}{0}{1} \cell{1}{0}{1} \cell{2}{0}{1} \hit{3}{0}{3} \cell{0}{1}{2} \cell{1}{1}{2} \cell{0}{2}{3} \end{scope}
+\end{tikzpicture}
+
+%%FIG 2413에 대한 partition λ(i,j)들의 표 (RSK_Correspondence-3.svg)
+\begin{tikzpicture}[x=1.05cm, y=1.05cm]
+	% \yd{j}{i}{열 수}{행 수}{각 행의 길이}: 표의 i행 j열에 Young diagram
+	\newcommand{\yd}[5]{%
+		\foreach \len [count=\r from 0] in {#5}
+			\foreach \c in {1,...,\len}
+				\draw[line width=0.5pt, shift={(#1,-#2)}] (-0.13*#3+0.26*\c-0.26, 0.13*#4-0.26*\r) rectangle ++(0.26,-0.26);}
+	\newcommand{\emp}[2]{\node at (#1,-#2) {$\varnothing$};}
+	% sigma(i)=j 인 칸
+	\foreach \j/\i in {2/1, 4/2, 1/3, 3/4} \fill[accent1!20] (\j-0.5,-\i+0.5) rectangle ++(1,-1);
+	\foreach \k in {0,...,5} \draw[black!50, line width=0.5pt] (\k-0.5,0.5) -- ++(0,-5) (-0.5,0.5-\k) -- ++(5,0);
+	\foreach \k in {0,...,4} { \node at (\k,0.8) {$\k$}; \node at (-0.8,-\k) {$\k$}; }
+	\node at (2,1.35) {$j$}; \node at (-1.35,-2) {$i$};
+	\foreach \k in {0,...,4} {\emp{\k}{0}}
+	\foreach \k in {1,...,4} {\emp{0}{\k}}
+	\emp{1}{1} \yd{2}{1}{1}{1}{1} \yd{3}{1}{1}{1}{1} \yd{4}{1}{1}{1}{1}
+	\emp{1}{2} \yd{2}{2}{1}{1}{1} \yd{3}{2}{1}{1}{1} \yd{4}{2}{2}{1}{2}
+	\yd{1}{3}{1}{1}{1} \yd{2}{3}{1}{2}{1,1} \yd{3}{3}{1}{2}{1,1} \yd{4}{3}{2}{2}{2,1}
+	\yd{1}{4}{1}{1}{1} \yd{2}{4}{1}{2}{1,1} \yd{3}{4}{2}{2}{2,1} \yd{4}{4}{2}{2}{2,2}
+\end{tikzpicture}
+
+\end{document}

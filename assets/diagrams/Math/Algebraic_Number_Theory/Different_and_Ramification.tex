@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 이차체의 합성에서 각 단계의 ramified prime (Different_and_Ramification-1.svg)
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+	% 변 위의 수는 그 확대에서 ramified 인 prime ideal 아래의 prime.
+	% N(d_{L/Q(i)}) = 400/16 = 5^2, N(d_{L/Q(sqrt5)}) = 400/25 = 2^4, N(d_{L/K}) = 1.
+	\node (L) at (0,3.4) {$\mathbb{L}=\mathbb{Q}(i,\sqrt{5})$};
+	\node (A) at (-3,1.7) {$\mathbb{Q}(i)$};
+	\node (B) at (0,1.7) {$\mathbb{Q}(\sqrt{5})$};
+	\node (K) at (3,1.7) {$\mathbb{K}=\mathbb{Q}(\sqrt{-5})$};
+	\node (Q) at (0,0) {$\mathbb{Q}$};
+	\draw (Q) -- node[below left, accent1] {$2$} (A);
+	\draw (Q) -- node[right, accent1] {$5$} (B);
+	\draw (Q) -- node[below right, accent1] {$2,5$} (K);
+	\draw (A) -- node[above left, accent1] {$5$} (L);
+	\draw (B) -- node[right, accent1] {$2$} (L);
+	\draw[accent2, line width=1.4pt] (K) -- node[above right] {unramified} (L);
+\end{tikzpicture}
+
+\end{document}

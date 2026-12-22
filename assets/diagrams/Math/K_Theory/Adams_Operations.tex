@@ -1,0 +1,37 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 정사각형의 네 변이 D_+와 D_-로 번갈아 가는 Hopf construction (Adams_Operations-1.svg)
+\begin{tikzpicture}
+  \tikzset{mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=6pt,width=5pt]}}}}}
+  \draw[accent1, line width=1.4pt, mid=0.3] (1.5,-1.5) -- (1.5,1.5);
+  \draw[accent1, line width=1.4pt, mid=0.3] (-1.5,1.5) -- (-1.5,-1.5);
+  \draw[accent2, line width=1.4pt, mid=0.3] (1.5,1.5) -- (-1.5,1.5);
+  \draw[accent2, line width=1.4pt, mid=0.3] (-1.5,-1.5) -- (1.5,-1.5);
+  \foreach \x in {-1.5,1.5} \foreach \y in {-1.5,1.5} \fill (\x,\y) circle (1.8pt);
+  \node at (0,0) {$D\times D$};
+  \node[accent1, right] at (1.6,0) {$\partial D\times D$};
+  \node[accent2, above] at (0,1.55) {$D\times\partial D$};
+  \draw[->] (3.7,0) -- node[above] {$\widehat{g}$} (4.7,0);
+  \begin{scope}[shift={(7,0)}]
+    \draw[accent1, line width=1.4pt, mid=0.3] (180:1.4) arc (180:0:1.4);
+    \draw[accent2, line width=1.4pt, mid=0.3] (0:1.4) arc (0:-180:1.4);
+    \fill (-1.4,0) circle (1.8pt) (1.4,0) circle (1.8pt);
+    \node[accent1] at (0,1.75) {$D_+$};
+    \node[accent2] at (0,-1.75) {$D_-$};
+  \end{scope}
+\end{tikzpicture}
+
+%%FIG Hopf construction과 relative product (Adams_Operations-2.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+K^0(C_f,D_+)\otimes K^0(C_f,D_-) \ar[r] \ar[d,"\Phi^\ast\otimes\Phi^\ast"] & K^0(C_f,S^{2n}) \ar[r] \ar[d,"\cong","\Phi^\ast"'] & \widetilde{K}^0(C_f) \\
+K^0(D\times D,\partial D\times D)\otimes K^0(D\times D,D\times\partial D) \ar[r] & K^0(D\times D,\partial(D\times D)) &
+\end{tikzcd}
+
+\end{document}

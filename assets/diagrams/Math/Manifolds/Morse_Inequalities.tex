@@ -1,0 +1,62 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 타원 위의 L_q와 L_q'의 그래프: L_q에서는 두 component가 낮은 극대점을 지날 때 연결되고, L_q'에서는 critical point 한 쌍이 사라졌다 (Morse_Inequalities-1.svg)
+\begin{tikzpicture}
+	\draw[black!50] (0,0) -- (5.4,0);
+	\draw[domain=150:510, samples=145, variable=\t, line width=0.9pt] plot ({(\t-150)*0.015},{0.62*((2*cos(\t)-0.25)^2+(1.5*sin(\t)-0.2)^2)});
+	\draw[black!50, dashed] (0,1.841) -- (5.4,1.841) node[right, black] {$a$};
+	\draw[accent1, line width=2pt, domain=269.06:317.27, samples=30, variable=\t] plot ({(\t-150)*0.015},{0.62*((2*cos(\t)-0.25)^2+(1.5*sin(\t)-0.2)^2)});
+	\draw[accent1, line width=2pt, domain=369.51:484.16, samples=50, variable=\t] plot ({(\t-150)*0.015},{0.62*((2*cos(\t)-0.25)^2+(1.5*sin(\t)-0.2)^2)});
+	\fill[accent1] (2.107,1.723) circle (1.8pt) node[below] {$\mu_0^+$};
+	\fill[accent1] (4.289,1.011) circle (1.8pt) node[below] {$\mu_0^+$};
+	\fill[accent2] (0.565,3.188) circle (1.8pt) node[above] {$\mu_1^+$};
+	\fill[accent2] (2.939,1.968) circle (1.8pt) node[above] {$\mu_1^-$};
+	\node at (2.7,-0.45) {$L_q$};
+	\begin{scope}[shift={(7.4,0)}]
+		\draw[black!50] (0,0) -- (5.4,0);
+		\draw[domain=150:510, samples=145, variable=\t, line width=0.9pt] plot ({(\t-150)*0.015},{0.31*((2*cos(\t)+1.05)^2+(1.5*sin(\t)-0.75)^2)});
+		\fill[accent1] (5.108,0.066) circle (1.8pt) node[above] {$\mu_0^+$};
+		\fill[accent2] (2.901,3.159) circle (1.8pt) node[above] {$\mu_1^+$};
+		\node at (2.7,-0.45) {$L_{q'}$};
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG M을 이루는 두 원판 M^{1-ε}, N과 그 boundary를 붙이는 h (Morse_Inequalities-2.svg)
+\begin{tikzpicture}
+	\fill[black!50, opacity=0.12] (-1.375,1) arc (143.97:396.03:1.7) arc (0:-180:1.375 and 0.28) -- cycle;
+	\fill[accent1, opacity=0.18] (-1.375,1) arc (143.97:36.03:1.7) arc (0:-180:1.375 and 0.28) -- cycle;
+	\draw (0,0) circle (1.7);
+	\draw[black!50, dashed] (1.375,1) arc (0:180:1.375 and 0.28);
+	\draw[accent1, line width=1.2pt] (1.375,1) arc (0:-180:1.375 and 0.28);
+	\fill (0,-1.7) circle (1.6pt) node[below] {$p$};
+	\fill (0,1.7) circle (1.6pt) node[above] {$q$};
+	\node at (0,-0.7) {$M^{1-\varepsilon}$};
+	\node at (0,1.02) {$N$};
+	\fill (-0.6,0.748) circle (1.6pt) node[below] {$\varphi_2(u)$};
+	\begin{scope}[shift={(-5.4,1.5)}]
+		\fill[accent1, opacity=0.18] (0,0) circle (0.95);
+		\draw[accent1, line width=1.2pt] (0,0) circle (0.95);
+		\draw (0,0) -- (-30:0.95);
+		\fill (0,0) circle (1.2pt) (-30:0.95) circle (1.6pt) node[right] {$u$};
+		\node[left] at (-1,0) {$D^m$};
+	\end{scope}
+	\begin{scope}[shift={(-5.4,-1.5)}]
+		\fill[black!50, opacity=0.12] (0,0) circle (0.95);
+		\draw[accent1, line width=1.2pt] (0,0) circle (0.95);
+		\draw (0,0) -- (30:0.95);
+		\fill (0,0) circle (1.2pt) (30:0.95) circle (1.6pt) node[right] {$h(u)$};
+		\node[left] at (-1,0) {$D^m$};
+	\end{scope}
+	\draw[->] (-5.4,0.4) -- node[left] {$h$} (-5.4,-0.4);
+	\draw[->] (-3.9,1.6) -- node[above] {$\varphi_2$} (-1.75,1.35);
+	\draw[->] (-3.9,-1.5) -- node[below] {$\varphi_1$} (-2.0,-0.9);
+\end{tikzpicture}
+
+\end{document}

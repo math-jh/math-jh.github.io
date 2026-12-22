@@ -1,0 +1,94 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 정사각형에서의 K_p와 G_p (Homotopy_Excision-1.svg)
+\begin{tikzpicture}[>=stealth]
+  \begin{scope}
+    \fill[accent1!10] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+    \draw (0,0) rectangle (2,2);
+    \draw[dashed, black!50] (1,1) -- (2,1) (1,1) -- (1,2);
+    \node[below] at (1,-0.05) {$K_1(W)$};
+  \end{scope}
+  \begin{scope}[xshift=2.9cm]
+    \fill[accent1!10] (0,0) rectangle (1,1);
+    \draw (0,0) rectangle (2,2);
+    \draw[dashed, black!50] (0,1) -- (1,1) -- (1,0);
+    \node[below] at (1,-0.05) {$K_2(W)$};
+  \end{scope}
+  \begin{scope}[xshift=5.8cm]
+    \fill[accent2!25] (2,2) -- (0,2) -- (0,1) -- (1,1) -- (1,0) -- (2,0) -- cycle;
+    \draw (0,0) rectangle (2,2);
+    \draw[dashed, black!50] (0,1) -- (1,1) -- (1,0);
+    \node[below] at (1,-0.05) {$G_1(W)$};
+  \end{scope}
+  \begin{scope}[xshift=8.7cm]
+    \fill[accent2!25] (1,1) rectangle (2,2);
+    \draw (0,0) rectangle (2,2);
+    \draw[dashed, black!50] (1,2) -- (1,1) -- (2,1);
+    \node[below] at (1,-0.05) {$G_2(W)$};
+  \end{scope}
+\end{tikzpicture}
+
+%%FIG [0,1/2]^2을 정사각형 전체로 늘이는 h (Homotopy_Excision-2.svg)
+\begin{tikzpicture}[>=stealth]
+  % x=(1/4,1/4), 한 변의 길이 3. 반직선의 방향 (1,0.35), (0.25,1), (-1,-0.4)
+  \begin{scope}
+    \fill[accent1!20] (0,0) rectangle (1.5,1.5);
+    \draw[black!50] (0,1.5) -- (1.5,1.5) -- (1.5,0);
+    \draw (0,0) rectangle (3,3);
+    \draw[accent1, line width=1.4pt] (0.75,0.75) -- (1.5,1.0125) (0.75,0.75) -- (0.9375,1.5) (0.75,0.75) -- (0,0.45);
+    \draw[dashed] (1.5,1.0125) -- (3,1.5375) (0.9375,1.5) -- (1.3125,3);
+    \fill (0.75,0.75) circle (1.6pt) node[below=1pt] {$x$};
+    \fill (1.5,1.0125) circle (1.6pt) node[below right=-1pt] {$P$};
+    \fill (3,1.5375) circle (1.6pt) node[right] {$Q$};
+    \fill (0.9375,1.5) circle (1.6pt) (1.3125,3) circle (1.6pt) (0,0.45) circle (1.6pt);
+    \node[below] at (1.5,-0.05) {$1/2$};
+  \end{scope}
+  \draw[->] (3.8,1.5) -- node[above] {$h$} (4.9,1.5);
+  \begin{scope}[xshift=5.3cm]
+    \fill[accent1!20] (0,0) rectangle (3,3);
+    \draw (0,0) rectangle (3,3);
+    \draw[accent1, line width=1.4pt] (0.75,0.75) -- (3,1.5375) (0.75,0.75) -- (1.3125,3) (0.75,0.75) -- (0,0.45);
+    \fill (0.75,0.75) circle (1.6pt) node[below=1pt] {$x$};
+    \fill (3,1.5375) circle (1.6pt) node[right] {$Q$};
+    \fill (1.3125,3) circle (1.6pt) (0,0.45) circle (1.6pt);
+  \end{scope}
+\end{tikzpicture}
+
+%%FIG 서로 만나지 않는 두 projection (Homotopy_Excision-3.svg)
+\begin{tikzpicture}[>=stealth]
+  \draw (0,0) rectangle (6.4,2.8);
+  \draw[accent1, fill=accent1!10] (1.6,1.35) ellipse (1.2 and 0.65);
+  \draw[accent2, fill=accent2!25] (3.4,0) .. controls (3.4,1.6) and (6,1.6) .. (6,0);
+  \node at (1.6,1.35) {$g^{-1}(Y\setminus Y_2)$};
+  \node at (4.7,0.5) {$g^{-1}(Y\setminus Y_1)$};
+  \node[above] at (3.2,2.8) {$\ast$};
+  \node[left] at (0,1.4) {$\ast$};
+  \node[right] at (6.4,1.4) {$\ast$};
+  \draw[dashed, black!50] (0.4,1.35) -- (0.4,-1) (2.8,1.35) -- (2.8,-1);
+  \draw[dashed, black!50] (3.4,0) -- (3.4,-1) (6,0) -- (6,-1);
+  \draw (0,-1) -- (6.4,-1);
+  \draw[accent1, line width=1.8pt] (0.4,-1) -- (2.8,-1);
+  \draw[accent2, line width=1.8pt] (3.4,-1) -- (6,-1);
+  \node[below] at (1.6,-1.05) {$A_1$};
+  \node[below] at (4.7,-1.05) {$A_2$};
+  \node[right] at (6.45,-1) {$I^{i-1}$};
+  \draw[->] (6.8,-0.05) -- node[right] {$\pi$} (6.8,-0.65);
+  \draw[->] (3.95,1.35) -- (3.95,2.55);
+  \draw[->] (4.7,1.35) -- (4.7,2.55);
+  \draw[->] (5.45,1.35) -- (5.45,2.55);
+\end{tikzpicture}
+
+%%FIG suspension homomorphism과 excision (Homotopy_Excision-4.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+\pi_{i+1}(C_+,X) \arrow[r] \arrow[d, "\partial"'] & \pi_{i+1}(\Sigma X,C_-) \\
+\pi_i(X) \arrow[r, "E"'] & \pi_{i+1}(\Sigma X) \arrow[u]
+\end{tikzcd}
+
+\end{document}

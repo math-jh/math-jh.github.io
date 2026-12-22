@@ -1,0 +1,23 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 두 exact sequence 사이의 Chern character (Chern_Character-1.svg)
+\begin{tikzcd}[column sep=normal, row sep=large]
+K^{-n-1}(A)_\mathbb{Q} \ar[r,"\delta"] \ar[d,"\operatorname{ch}"] & K^{-n}(X,A)_\mathbb{Q} \ar[r] \ar[d,"\operatorname{ch}"] & K^{-n}(X)_\mathbb{Q} \ar[r] \ar[d,"\operatorname{ch}"] & K^{-n}(A)_\mathbb{Q} \ar[r,"\delta"] \ar[d,"\operatorname{ch}"] & K^{-n+1}(X,A)_\mathbb{Q} \ar[d,"\operatorname{ch}"] \\
+h^{-n-1}(A) \ar[r,"\delta"] & h^{-n}(X,A) \ar[r] & h^{-n}(X) \ar[r] & h^{-n}(A) \ar[r,"\delta"] & h^{-n+1}(X,A)
+\end{tikzcd}
+
+%%FIG d_r을 정의하는 두 exact sequence (Chern_Character-2.svg)
+\begin{tikzcd}[column sep=normal, row sep=large]
+ & K^{p+q}(X^{p+r},X^{p-1}) \ar[d] & \\
+K^{p+q}(X^{p+r-1},X^p) \ar[r] & K^{p+q}(X^{p+r-1},X^{p-1}) \ar[r] \ar[d,"\delta"] & K^{p+q}(X^p,X^{p-1}) \\
+ & K^{p+q+1}(X^{p+r},X^{p+r-1}) &
+\end{tikzcd}
+
+\end{document}

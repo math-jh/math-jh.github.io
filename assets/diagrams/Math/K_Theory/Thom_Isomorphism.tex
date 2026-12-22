@@ -1,0 +1,31 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 한 fiber에서 v에 대응되는 E⊕ε^1의 직선 φ(v) (Thom_Isomorphism-1.svg)
+\begin{tikzpicture}[scale=1.9]
+  \draw[black!50] (-1.75,0) -- (1.9,0) node[right, black] {$E_x$};
+  \draw[black!50] (0,-0.25) -- (0,1.4) node[above, black] {$\mathbb{C}$};
+  \draw (1,0) arc (0:180:1);
+  \draw[line width=1.6pt] (-1,0) -- (1,0);
+  \fill[accent2] (1,0) circle (1pt) (-1,0) circle (1pt);
+  \draw[accent1, line width=1.1pt] (-0.1875,-0.25) -- (1.05,1.4) node[right] {$\varphi(v)$};
+  \draw[black!50, dashed] (0.6,0) -- (0.6,0.8);
+  \fill (0.6,0) circle (1pt) node[below] {$v$};
+  \fill (0.6,0.8) circle (1pt) node[right, xshift=1pt, yshift=1pt] {$\bigl(v,\sqrt{1-\lvert v\rvert^2}\bigr)$};
+  \node[below] at (-0.5,0) {$D(E)$};
+  \node[above left, accent2, xshift=1pt] at (-1,0) {$S(E)$};
+\end{tikzpicture}
+
+%%FIG K-theory의 Gysin sequence (Thom_Isomorphism-2.svg)
+\begin{tikzcd}[column sep=huge, row sep=large]
+K^0(X) \ar[r,"\cdot\lambda_{-1}(E)"] & K^0(X) \ar[r,"\pi^\ast"] & K^0(S(E)) \ar[d] \\
+K^{1}(S(E)) \ar[u] & K^{1}(X) \ar[l,"\pi^\ast"] & K^{1}(X) \ar[l,"\cdot\lambda_{-1}(E)"]
+\end{tikzcd}
+
+\end{document}

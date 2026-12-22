@@ -1,0 +1,33 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG shape이 (2,1)이고 숫자가 3 이하인 여덟 tableau와 그 weight (Schur_Weyl_Duality-1.svg)
+\begin{tikzpicture}[x=1cm, y=1cm]
+	% weight mu 의 위치는 sum mu_i e_i, e_1=(1,.577), e_2=(-1,.577), e_3=(0,-1.155) 에 2.1/2 를 곱한 것
+	\newcommand{\tab}[5]{%
+		\begin{scope}[shift={(#1,#2)}, x=0.5cm, y=0.5cm]
+		\draw (-1,1) rectangle (0,0) (0,1) rectangle (1,0) (-1,0) rectangle (0,-1);
+		\node at (-0.5,0.5) {$#3$}; \node at (0.5,0.5) {$#4$}; \node at (-0.5,-0.5) {$#5$};
+		\end{scope}}
+	% 육각형의 변에서 tableau 와 겹치지 않는 부분만
+	\foreach \s in {1,-1} {
+		\draw[black!50, dashed, line width=0.5pt] (-0.43,1.819*\s) -- (0.43,1.819*\s);
+		\foreach \u in {1,-1}
+			\draw[black!50, dashed, line width=0.5pt] (1.408*\u,1.199*\s) -- (1.742*\u,0.62*\s);}
+	\tab{1.05}{1.819}{1}{1}{2}
+	\tab{2.1}{0}{1}{1}{3}
+	\tab{-1.05}{1.819}{1}{2}{2}
+	\tab{1.05}{-1.819}{1}{3}{3}
+	\tab{-2.1}{0}{2}{2}{3}
+	\tab{-1.05}{-1.819}{2}{3}{3}
+	\tab{-0.6}{0}{1}{2}{3}
+	\tab{0.6}{0}{1}{3}{2}
+\end{tikzpicture}
+
+\end{document}

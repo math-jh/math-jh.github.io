@@ -1,0 +1,56 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG closed convex set E의 두 점 u, v와 x를 중심으로 하고 반지름이 δ인 원 (Hilbert_Spaces-1.svg)
+\begin{tikzpicture}[x=1.4cm, y=1.4cm]
+\tikzset{
+  edge/.style={black, line width=0.8pt},
+  dist/.style={black!50, line width=0.5pt},
+  area/.style={accent1, fill opacity=0.15},
+}
+  % E: 중심 (0,0), 반지름 2.1. x=(3.3,0)이므로 δ=1.2
+  \fill[area] (0,0) circle[radius=2.1];
+  \draw[edge] (0,0) circle[radius=2.1];
+  \draw[edge, dashed] (3.3,0) circle[radius=1.2];
+  \draw[dist] (3.3,0) -- (1.35,1.5) (3.3,0) -- (1.9,-0.55) (3.3,0) -- (1.625,0.475);
+  \draw[accent1, line width=0.8pt] (1.35,1.5) -- (1.9,-0.55);
+  \draw[-stealth, black!50, line width=0.5pt] (3.3,0) -- ({3.3+1.2*cos(35)},{1.2*sin(35)});
+  \foreach \p in {(1.35,1.5),(1.9,-0.55),(3.3,0)} \fill \p circle[radius=1.6pt];
+  \fill[accent1] (1.625,0.475) circle[radius=1.8pt];
+  \node[left] at (1.3,1.45) {$u$};
+  \node[left] at (1.85,-0.6) {$v$};
+  \node[left, accent1] at (1.55,0.45) {$(u+v)/2$};
+  \node[below] at (3.35,-0.05) {$x$};
+  \node[above] at (3.7,0.32) {$\delta$};
+  \node at (-1.1,0.2) {$E$};
+\end{tikzpicture}
+
+%%FIG 1/2에서 불연속인 함수에 다가가는 E의 원소 f_η들 (Hilbert_Spaces-2.svg)
+\begin{tikzpicture}[x=6.5cm, y=1.35cm]
+\tikzset{
+  axes/.style={-stealth, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  level/.style={black!50, dotted, line width=0.4pt},
+}
+  \draw[level] (0.2,1.4286) -- (0.2,0) (0.8,-1.4286) -- (0.8,0);
+  \draw[axes] (-0.04,0) -- (1.12,0) node[right, black] {$x$};
+  \draw[axes] (0,-1.7) -- (0,1.85);
+  \draw[accent1, dashed, line width=0.9pt] (0,1) -- (0.5,1) (0.5,-1) -- (1,-1);
+  \foreach \e in {0.05,0.15}
+    \draw[black!50, line width=0.8pt] (0,{1/(1-\e)}) -- (0.5-\e,{1/(1-\e)}) -- (0.5+\e,{-1/(1-\e)}) -- (1,{-1/(1-\e)});
+  \draw[graph] (0,1.4286) -- (0.2,1.4286) -- (0.8,-1.4286) -- (1,-1.4286);
+  \node[left] at (0,1.4286) {$1/(1-\eta)$};
+  \node[left, accent1] at (0,0.95) {$1$};
+  \node[right, accent1] at (1,-0.95) {$-1$};
+  \node[below] at (0.2,0) {$1/2-\eta$};
+  \node[above] at (0.8,0) {$1/2+\eta$};
+  \node[above right] at (0.21,1.4286) {$f_\eta$};
+\end{tikzpicture}
+
+\end{document}

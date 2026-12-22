@@ -1,0 +1,16 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Grothendieck–Riemann–Roch의 commutative square (Algebraic_K_Theory-1.svg)
+\begin{tikzcd}[column sep=huge, row sep=large]
+K_0(X) \ar[r,"\operatorname{ch}(-)\operatorname{td}(T_X)"] \ar[d,"\varphi_!"'] & A^\bullet(X)_\mathbb{Q} \ar[d,"\varphi_\ast"] \\
+K_0(Y) \ar[r,"\operatorname{ch}(-)\operatorname{td}(T_Y)"'] & A^\bullet(Y)_\mathbb{Q}
+\end{tikzcd}
+
+\end{document}

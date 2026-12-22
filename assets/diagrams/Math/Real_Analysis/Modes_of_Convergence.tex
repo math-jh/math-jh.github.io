@@ -1,0 +1,44 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 네 가지 수렴 사이의 함의 (Modes_of_Convergence-1.svg)
+\begin{tikzcd}[row sep=5.5em, column sep=9em]
+  \text{$L^p$에서 수렴} \arrow[r] & \text{convergence in measure} \arrow[d, shift right=1.25ex, "\text{부분수열}"']\\
+  \text{균등수렴} \arrow[r]\arrow[u, "\mu(X)<\infty"] & \text{a.e. 점별수렴} \arrow[u, shift right=1.25ex, "\mu(X)<\infty"']\arrow[ul, accent1, "\text{$\lvert f_n\rvert\leq g\in L^p(\mu)$}"]
+\end{tikzcd}
+
+%%FIG j마다 [0, 1]을 덮는 f_n의 구간들과 고정된 점 x (Modes_of_Convergence-2.svg)
+\begin{tikzpicture}[x=10cm, y=1cm]
+\tikzset{
+  cell/.style={black!50, line width=0.5pt},
+  hit/.style={accent1, line width=0.8pt},
+  area/.style={accent1, fill opacity=0.15},
+}
+  % x=0.347을 포함하는 구간: n=1, 2, 5, 10
+  \foreach \j/\c/\r in {0/1/0,1/2/0,2/4/1,3/8/2} {
+    \begin{scope}[yshift={-0.95*\j cm}]
+      \foreach \k in {1,...,\c} \draw[cell] ({(\k-1)/\c},0) rectangle ({\k/\c},0.6);
+      \fill[area] ({\r/\c},0) rectangle ({(\r+1)/\c},0.6);
+      \draw[hit] ({\r/\c},0) rectangle ({(\r+1)/\c},0.6);
+      \foreach \k in {1,...,\c} {
+        \pgfmathtruncatemacro{\n}{\c+\k-1}
+        \node at ({(\k-0.5)/\c},0.3) {$f_{\n}$};
+      }
+      \node[left] at (-0.02,0.3) {$j=\j$};
+    \end{scope}
+  }
+  \draw[accent1, dashed, line width=0.7pt] (0.347,0.8) -- (0.347,-3.15);
+  \draw[black!50, line width=0.4pt] (0,-3.15) -- (1,-3.15);
+  \foreach \p in {0,1} \draw[black!50, line width=0.4pt] (\p,-3.22) -- (\p,-3.08);
+  \node[below] at (0,-3.22) {$0$};
+  \node[below] at (1,-3.22) {$1$};
+  \node[below, accent1] at (0.347,-3.22) {$x$};
+\end{tikzpicture}
+
+\end{document}

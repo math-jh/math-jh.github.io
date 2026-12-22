@@ -1,0 +1,80 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG X에 CA와 CX를 붙인 W와, 여기에서 CX와 X∪CA를 각각 한 점으로 보내는 p와 r (K_Theory_as_Cohomology-1.svg)
+\begin{tikzpicture}
+  \draw[black!50] (-3.1,-1.7) -- (-3.1,1.7);
+  \foreach \y/\l in {1.5/1,0/0,-1.5/-1} \draw[black!50] (-3.16,\y) -- (-3.04,\y) node[left, xshift=-3pt] {$\l$};
+  \node[black!50] at (-3.1,1.95) {$t$};
+  \fill[black!50, opacity=0.12] (-2,0) -- (2,0) -- (0,-1.5) -- cycle;
+  \fill[accent1, opacity=0.18] (-1,0) -- (1,0) -- (0,1.5) -- cycle;
+  \draw (-2,0) -- (0,-1.5) -- (2,0);
+  \draw[accent1] (-1,0) -- (0,1.5) -- (1,0);
+  \draw[line width=1.2pt] (-2,0) -- (2,0);
+  \draw[accent1, line width=1.6pt] (-1,0) -- (1,0);
+  \fill (0,1.5) circle (1.4pt) (0,-1.5) circle (1.4pt);
+  \node[accent1] at (0,0.55) {$CA$};
+  \node at (0,-0.6) {$CX$};
+  \node[above] at (-1.75,0) {$X$};
+  \node[below, accent1] at (0.75,0.02) {$A$};
+  \node at (0,-2.05) {$W$};
+  \begin{scope}[shift={(5.6,1.5)}]
+    \fill[accent1, opacity=0.18] (-1,0) -- (0,1) -- (1,0) -- (0,-1) -- cycle;
+    \draw[accent1] (-1,0) -- (0,1) -- (1,0) -- (0,-1) -- cycle;
+    \fill (0,1) circle (1.4pt) (0,-1) circle (1.4pt);
+    \node[right] at (1.1,0) {$\Sigma A$};
+  \end{scope}
+  \begin{scope}[shift={(5.6,-1.5)}]
+    \fill[black!50, opacity=0.12] (-2,0) -- (0,1) -- (2,0) -- (0,-1) -- cycle;
+    \draw (-2,0) -- (0,1) -- (2,0) -- (0,-1) -- cycle;
+    \fill (0,1) circle (1.4pt) (0,-1) circle (1.4pt);
+    \node[right] at (2.1,0) {$\Sigma X$};
+  \end{scope}
+  \draw[->] (2.0,0.7) -- node[above] {$p$} (4.0,1.4);
+  \draw[->] (2.0,-0.8) -- node[below] {$r$} (3.4,-1.3);
+\end{tikzpicture}
+
+%%FIG six-term exact sequence (K_Theory_as_Cohomology-2.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+K^0(X,A) \ar[r] & K^0(X) \ar[r] & K^0(A) \ar[d,"\delta"] \\
+K^{1}(A) \ar[u,"\delta"] & K^{1}(X) \ar[l] & K^{1}(X,A) \ar[l]
+\end{tikzcd}
+
+%%FIG filtration의 한 단계에서의 external product (K_Theory_as_Cohomology-3.svg)
+\begin{tikzcd}[column sep=normal, row sep=large]
+0 \ar[r] & K^\ast(X)\otimes K^0(F_k,F_{k-1}) \ar[r] \ar[d] & K^\ast(X)\otimes K^0(F_k) \ar[r] \ar[d] & K^\ast(X)\otimes K^0(F_{k-1}) \ar[r] \ar[d] & 0 \\
+ & K^\ast(X\times F_k,X\times F_{k-1}) \ar[r] & K^\ast(X\times F_k) \ar[r] & K^\ast(X\times F_{k-1}) &
+\end{tikzcd}
+
+%%FIG CP^2를 덮는 D_0, D_1, D_2와 D_1∪D_2의 CP^1로의 deformation retraction (K_Theory_as_Cohomology-4.svg)
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (v1) at (0,0); \coordinate (v2) at (4,0); \coordinate (v0) at (2,3.464);
+  \coordinate (c) at (2,1.1547); \coordinate (m01) at (1,1.732); \coordinate (m02) at (3,1.732); \coordinate (m12) at (2,0);
+  \fill[accent1, opacity=0.18] (v0) -- (m01) -- (c) -- (m02) -- cycle;
+  \draw (v0) -- (v1) (v0) -- (v2);
+  \draw[accent1, line width=1.4pt] (m01) -- (c) -- (m02);
+  \draw[black!50] (c) -- (m12);
+  \draw[accent2, line width=1.4pt] (v1) -- (v2);
+  \foreach \p in {(v0),(v1),(v2)} \fill \p circle (1.4pt);
+  \foreach \s in {0.22,0.78} {
+    \coordinate (e) at ($(v1)!\s!(v2)$);
+    \draw[->, black!50] ($(v0)!0.62!(e)$) -- ($(v0)!0.96!(e)$);
+  }
+  \node[above] at (v0) {$[1:0:0]$};
+  \node[below left, xshift=8pt] at (v1) {$[0:1:0]$};
+  \node[below right, xshift=-8pt] at (v2) {$[0:0:1]$};
+  \node at (2,2.2) {$D_0$};
+  \node at (1.4,0.62) {$D_1$};
+  \node at (2.6,0.62) {$D_2$};
+  \node[left, accent1] at (0.95,1.78) {$\lvert w_1\rvert=1$};
+  \node[right, accent1] at (3.05,1.78) {$\lvert w_2\rvert=1$};
+  \node[below, accent2] at (2,-0.05) {$\{z_0=0\}=\mathrm{P}_{\mathbb{C}}^1$};
+\end{tikzpicture}
+
+\end{document}

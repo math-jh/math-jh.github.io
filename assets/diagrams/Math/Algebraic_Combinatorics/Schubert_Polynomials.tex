@@ -1,0 +1,36 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG (3,1)의 경계를 따르는 path의 일곱 변에 적은 번호 (Schubert_Polynomials-1.svg)
+\begin{tikzpicture}[x=0.75cm, y=0.75cm]
+	\fill[accent1!20] (0,3) -- (3,3) -- (3,2) -- (1,2) -- (1,1) -- (0,1) -- cycle;
+	\draw[black!50, line width=0.5pt] (0,0) grid[step=1] (4,3);
+	\draw[black, line width=1.5pt] (0,1) -- (1,1) (1,2) -- (3,2) (3,3) -- (4,3);
+	\draw[accent1, line width=1.8pt] (0,0) -- (0,1) (1,1) -- (1,2) (3,2) -- (3,3);
+	\foreach \n/\x/\y in {1/0/0.5, 3/1/1.5, 6/3/2.5} \node[accent1, right=1pt] at (\x,\y) {$\n$};
+	\foreach \n/\x/\y in {2/0.5/1, 4/1.5/2, 5/2.5/2, 7/3.5/3} \node[above=0pt] at (\x,\y) {$\n$};
+\end{tikzpicture}
+
+%%FIG S_3의 원소들의 Schubert polynomial과 이들을 잇는 divided difference operator (Schubert_Polynomials-2.svg)
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth, n/.style={align=center, inner sep=4pt}]
+	\node[n] (a) at (0,0) {$321$\\$\mathrm{x}_1^2\mathrm{x}_2$};
+	\node[n] (b) at (-2.2,-1.6) {$231$\\$\mathrm{x}_1\mathrm{x}_2$};
+	\node[n] (c) at (2.2,-1.6) {$312$\\$\mathrm{x}_1^2$};
+	\node[n] (d) at (-2.2,-3.9) {$213$\\$\mathrm{x}_1$};
+	\node[n] (e) at (2.2,-3.9) {$132$\\$\mathrm{x}_1+\mathrm{x}_2$};
+	\node[n] (f) at (0,-5.5) {$123$\\$1$};
+	\draw[->] (a) -- (b) node[midway, above left] {$\partial_1$};
+	\draw[->] (a) -- (c) node[midway, above right] {$\partial_2$};
+	\draw[->] (b) -- (d) node[midway, left] {$\partial_2$};
+	\draw[->] (c) -- (e) node[midway, right] {$\partial_1$};
+	\draw[->] (d) -- (f) node[midway, below left] {$\partial_1$};
+	\draw[->] (e) -- (f) node[midway, below right] {$\partial_2$};
+\end{tikzpicture}
+
+\end{document}

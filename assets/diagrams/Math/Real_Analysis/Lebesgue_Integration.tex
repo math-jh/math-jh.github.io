@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 합이 1로 같은 f_1, f_2, f_4, f_8과 이들을 모두 덮는 1/k (Lebesgue_Integration-1.svg)
+\begin{tikzpicture}[x=0.95cm, y=4.2cm]
+\tikzset{
+  axes/.style={-stealth, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  area/.style={accent1, fill opacity=0.15},
+  tick/.style={black!50, line width=0.4pt},
+}
+  \foreach \n in {1,2,4,8} \fill[area] (0.5,0) rectangle (\n+0.5,1/\n);
+  \draw[axes] (0.3,0) -- (10.8,0) node[right, black] {$k$};
+  \draw[axes] (0.5,-0.05) -- (0.5,1.2);
+  \foreach \n in {1,2,4,8} \draw[graph] (0.5,1/\n) -- (\n+0.5,1/\n) -- (\n+0.5,0);
+  \foreach \k in {1,...,10} {
+    \draw[tick] (\k,0) -- (\k,-0.02);
+    \node[below] at (\k,-0.02) {$\k$};
+    \fill[accent1] (\k,1/\k) circle[radius=1.8pt];
+  }
+  \node[left] at (0.5,1) {$1$};
+  \node[left] at (0.5,0.5) {$1/2$};
+  \node[left] at (0.5,0.25) {$1/4$};
+  \node[left] at (0.5,0.125) {$1/8$};
+  \node[right] at (1.55,0.93) {$f_1$};
+  \node[right] at (2.55,0.44) {$f_2$};
+  \node[above] at (4.35,0.25) {$f_4$};
+  \node[above] at (7.6,0.14) {$f_8$};
+  \node[right, accent1] at (3.3,0.62) {$\sup_nf_n(k)=1/k$};
+\end{tikzpicture}
+
+\end{document}

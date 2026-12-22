@@ -1,0 +1,42 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG imaginary quadratic field의 ring of integers의 두 모양 (Quadratic_and_Cyclotomic_Fields-1.svg)
+\begin{tikzpicture}[scale=0.95]
+	% 왼쪽 d=-2, 오른쪽 d=-7. 빈 점은 (a+b sqrt(-7))/2, a 와 b 가 모두 홀수.
+	\begin{scope}
+		\fill[accent1!20] (0,0) -- (1,0) -- (1,1.41421) -- (0,1.41421) -- cycle;
+		\draw[black!50] (-2.4,0) -- (2.6,0);
+		\draw[black!50] (0,-1.9) -- (0,3.4);
+		\draw[accent1] (0,0) -- (1,0) -- (1,1.41421) -- (0,1.41421) -- cycle;
+		\foreach \a in {-2,-1,0,1,2} \foreach \b in {-1,0,1,2}
+			\fill (\a,{\b*1.41421}) circle (1.8pt);
+		\node[below right, inner sep=2.5pt] at (0,0) {$0$};
+		\node[below, inner sep=4pt] at (1,0) {$1$};
+		\node[above left, inner sep=2pt] at (0,1.5) {$\sqrt{-2}$};
+		\node at (0,-2.6) {$d=-2$};
+	\end{scope}
+	\begin{scope}[shift={(6.6,0)}]
+		\fill[accent1!20] (0,0) -- (1,0) -- (1.5,1.32288) -- (0.5,1.32288) -- cycle;
+		\draw[black!50] (-2.4,0) -- (2.6,0);
+		\draw[black!50] (0,-1.9) -- (0,3.4);
+		\draw[accent1] (0,0) -- (1,0) -- (1.5,1.32288) -- (0.5,1.32288) -- cycle;
+		\foreach \a in {-2,-1,0,1,2} \foreach \b in {0,2.64575}
+			\fill (\a,\b) circle (1.8pt);
+		\foreach \a in {-1.5,-0.5,0.5,1.5} \foreach \b in {-1.32288,1.32288}
+			\filldraw[draw=accent2, fill=white] (\a,\b) circle (1.9pt);
+		\node[below right, inner sep=2.5pt] at (0,0) {$0$};
+		\node[below, inner sep=4pt] at (1,0) {$1$};
+		\node[above left, inner sep=2pt] at (0,2.74) {$\sqrt{-7}$};
+		\node[above, inner sep=4pt] at (0.62,1.32288) {$\frac{1+\sqrt{-7}}{2}$};
+		\node at (0,-2.6) {$d=-7$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

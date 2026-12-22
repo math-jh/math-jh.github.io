@@ -1,0 +1,32 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG decomposition group과 inertia group의 fixed field에서의 분해 (Frobenius_Elements-1.svg)
+\begin{tikzpicture}[every node/.style={inner sep=3pt}]
+	% 왼쪽부터 subgroup, 그 fixed field, 그 place. 오른쪽 끝은 각 단계의 ramification index 와 residue degree.
+	\foreach \k/\y/\g/\f/\p in {
+		3/4.5/{1}/{\mathbb{L}}/{w},
+		2/3.0/{I}/{\mathbb{L}^I}/{w_I},
+		1/1.5/{D}/{\mathbb{L}^D}/{w_D},
+		0/0/{G}/{\mathbb{K}}/{v}} {
+		\node (G\k) at (0,\y)   {$\g$};
+		\node (F\k) at (2.2,\y) {$\f$};
+		\node (P\k) at (4.4,\y) {$\p$};
+	}
+	\foreach \c in {G,F,P} {
+		\draw (\c0) -- (\c1);
+		\draw (\c1) -- (\c2);
+		\draw (\c2) -- (\c3);
+	}
+	\node[right] at (5.2,3.75) {$e(w\mid w_I)=e,\quad f(w\mid w_I)=1$};
+	\node[right] at (5.2,2.25) {$e(w_I\mid w_D)=1,\quad f(w_I\mid w_D)=f$};
+	\node[right] at (5.2,0.75) {$e(w_D\mid v)=1,\quad f(w_D\mid v)=1$};
+\end{tikzpicture}
+
+\end{document}

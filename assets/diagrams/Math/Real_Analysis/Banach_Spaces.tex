@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Dirichlet kernel D_8의 그래프와 n에 의존하지 않는 곡선 ±1/sin(t/2) (Banach_Spaces-1.svg)
+\begin{tikzpicture}[x=1.35cm, y=0.19cm]
+\tikzset{
+  axes/.style={-stealth, black!50, line width=0.4pt},
+  graph/.style={black, line width=0.8pt},
+  envelope/.style={accent1, dashed, line width=0.6pt},
+}
+  \draw[axes] (-3.4,0) -- (3.5,0) node[right, black] {$t$};
+  \draw[axes] (0,-10.5) -- (0,19.5);
+  \draw[envelope] plot[domain=0.115:3.1416, samples=160, variable=\t] (\t, {1/sin(\t*90/3.14159265)});
+  \draw[envelope] plot[domain=0.21:3.1416, samples=160, variable=\t] (\t, {-1/sin(\t*90/3.14159265)});
+  \draw[envelope] plot[domain=0.115:3.1416, samples=160, variable=\t] (-\t, {1/sin(\t*90/3.14159265)});
+  \draw[envelope] plot[domain=0.21:3.1416, samples=160, variable=\t] (-\t, {-1/sin(\t*90/3.14159265)});
+  \draw[graph] plot[domain=0.01:3.1416, samples=400, variable=\t] (\t, {sin(8.5*\t*180/3.14159265)/sin(\t*90/3.14159265)});
+  \draw[graph] plot[domain=0.01:3.1416, samples=400, variable=\t] (-\t, {sin(8.5*\t*180/3.14159265)/sin(\t*90/3.14159265)});
+  \draw[black!50, line width=0.4pt] (3.1416,-0.5) -- (3.1416,0.5);
+  \draw[black!50, line width=0.4pt] (-3.1416,-0.5) -- (-3.1416,0.5);
+  \node[below] at (3.1416,-1.4) {$\pi$};
+  \node[below] at (-3.1416,-1.4) {$-\pi$};
+  \node[right] at (0.25,16.5) {$D_8(t)$};
+  \node[right, accent1] at (0.95,4.6) {$1/\sin(t/2)$};
+  \node[right, accent1] at (0.95,-4.8) {$-1/\sin(t/2)$};
+\end{tikzpicture}
+
+\end{document}

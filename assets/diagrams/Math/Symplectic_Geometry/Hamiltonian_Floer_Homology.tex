@@ -1,0 +1,44 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Floer 방정식의 해: 왼쪽은 periodic orbit x에서 y로 가는 cylinder u이고, 오른쪽은 극한에서 z를 거치는 두 cylinder u_1, u_2로 끊어진 것이다 (Hamiltonian_Floer_Homology-1.svg)
+\begin{tikzpicture}
+	\begin{scope}
+		\fill[black!50, opacity=0.12] (0,0.6) to[out=-8,in=188] (3.4,0.6) arc[start angle=90, end angle=-90, x radius=0.2, y radius=0.6] to[out=172,in=8] (0,-0.6) arc[start angle=270, end angle=90, x radius=0.2, y radius=0.6];
+		\draw (0,0.6) to[out=-8,in=188] (3.4,0.6);
+		\draw (0,-0.6) to[out=8,in=172] (3.4,-0.6);
+		\draw[accent1, very thick] (0,0) ellipse [x radius=0.2, y radius=0.6];
+		\draw[accent1, very thick] (3.4,0) ellipse [x radius=0.2, y radius=0.6];
+		\draw[-stealth] (1.2,0) -- node[above] {$u$} (2.2,0);
+		\node[left] at (-0.25,0) {$x$};
+		\node[right] at (3.65,0) {$y$};
+		\node[below] at (1.7,-0.75) {$s\rightarrow$};
+	\end{scope}
+	\begin{scope}[xshift=5.8cm]
+		\fill[black!50, opacity=0.12] (0,0.6) to[out=-8,in=188] (2.4,0.6) arc[start angle=90, end angle=-90, x radius=0.2, y radius=0.6] to[out=172,in=8] (0,-0.6) arc[start angle=270, end angle=90, x radius=0.2, y radius=0.6];
+		\draw (0,0.6) to[out=-8,in=188] (2.4,0.6);
+		\draw (0,-0.6) to[out=8,in=172] (2.4,-0.6);
+		\draw[accent1, very thick] (0,0) ellipse [x radius=0.2, y radius=0.6];
+		\draw[accent1, very thick] (2.4,0) ellipse [x radius=0.2, y radius=0.6];
+		\draw[-stealth] (0.7,0) -- node[above] {$u_1$} (1.7,0);
+		\node[left] at (-0.25,0) {$x$};
+	\end{scope}
+	\node at (8.9,0) {$z$};
+	\begin{scope}[xshift=9.6cm]
+		\fill[black!50, opacity=0.12] (0,0.6) to[out=-8,in=188] (2.4,0.6) arc[start angle=90, end angle=-90, x radius=0.2, y radius=0.6] to[out=172,in=8] (0,-0.6) arc[start angle=270, end angle=90, x radius=0.2, y radius=0.6];
+		\draw (0,0.6) to[out=-8,in=188] (2.4,0.6);
+		\draw (0,-0.6) to[out=8,in=172] (2.4,-0.6);
+		\draw[accent1, very thick] (0,0) ellipse [x radius=0.2, y radius=0.6];
+		\draw[accent1, very thick] (2.4,0) ellipse [x radius=0.2, y radius=0.6];
+		\draw[-stealth] (0.7,0) -- node[above] {$u_2$} (1.7,0);
+		\node[right] at (2.65,0) {$y$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

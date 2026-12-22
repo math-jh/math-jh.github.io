@@ -1,0 +1,61 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG (4,4,2)에서 크기가 5인 border strip을 제거하는 두 방법 (Representations_of_Symmetric_Groups-1.svg)
+\begin{tikzpicture}[x=0.55cm, y=0.55cm]
+	\newcommand{\cell}[2]{\draw (#1,-#2) rectangle (#1+1,-#2-1);}
+	\newcommand{\hit}[2]{\fill[accent1!20] (#1,-#2) rectangle (#1+1,-#2-1); \cell{#1}{#2}}
+	\cell{0}{0} \cell{1}{0} \cell{2}{0} \hit{3}{0}
+	\cell{0}{1} \hit{1}{1} \hit{2}{1} \hit{3}{1}
+	\cell{0}{2} \hit{1}{2}
+	\begin{scope}[shift={(6,0)}]
+	\cell{0}{0} \cell{1}{0} \cell{2}{0} \cell{3}{0}
+	\cell{0}{1} \hit{1}{1} \hit{2}{1} \hit{3}{1}
+	\hit{0}{2} \hit{1}{2}
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG 크기가 4 이하인 partition들과 각각의 standard tableau의 개수 (Representations_of_Symmetric_Groups-2.svg)
+\begin{tikzpicture}
+	% \yd{이름}{왼쪽 x}{중심 y}{열 수}{행 수}{각 행의 길이}{f^lambda}
+	\newcommand{\yd}[7]{%
+		\node[minimum width=#4*0.27cm, minimum height=#5*0.27cm, inner sep=0pt, outer sep=3pt] (#1) at (#2+0.135*#4,#3) {};
+		\foreach \len [count=\r from 0] in {#6}
+			\foreach \c in {1,...,\len}
+				\draw[line width=0.5pt] (#2+0.27*\c-0.27, #3+0.135*#5-0.27*\r) rectangle ++(0.27,-0.27);
+		\node[accent1, inner sep=0pt, anchor=north] (n#1) at (#2+0.135*#4,#3-0.135*#5-0.1) {$#7$};}
+	\node[inner sep=2pt] (o) at (0,0) {$\varnothing$};
+	\node[accent1, inner sep=0pt, anchor=north] at (0,-0.24) {$1$};
+	\yd{a}{1.3}{0}{1}{1}{1}{1}
+	\yd{b}{2.9}{0.75}{2}{1}{2}{1}
+	\yd{c}{2.9}{-0.75}{1}{2}{1,1}{1}
+	\yd{d}{4.9}{1.5}{3}{1}{3}{1}
+	\yd{e}{4.9}{0}{2}{2}{2,1}{2}
+	\yd{f}{4.9}{-1.5}{1}{3}{1,1,1}{1}
+	\yd{g}{7.4}{2.7}{4}{1}{4}{1}
+	\yd{h}{7.4}{1.5}{3}{2}{3,1}{3}
+	\yd{i}{7.4}{0.1}{2}{2}{2,2}{2}
+	\yd{j}{7.4}{-1.4}{2}{3}{2,1,1}{3}
+	\yd{k}{7.4}{-3.1}{1}{4}{1,1,1,1}{1}
+	\draw[black!50] (o) -- (a.west) (a.east) -- (b.west) (a.east) -- (c.west)
+		(b.east) -- (d.west) (b.east) -- (e.west) (c.east) -- (e.west) (c.east) -- (f.west)
+		(d.east) -- (g.west) (d.east) -- (h.west) (e.east) -- (h.west) (e.east) -- (i.west) (e.east) -- (j.west)
+		(f.east) -- (j.west) (f.east) -- (k.west);
+\end{tikzpicture}
+
+%%FIG (5,4,1)의 각 칸의 hook length (Representations_of_Symmetric_Groups-3.svg)
+\begin{tikzpicture}[x=0.55cm, y=0.55cm]
+	\newcommand{\cell}[3]{\draw (#1,-#2) rectangle (#1+1,-#2-1); \node at (#1+0.5,-#2-0.5) {$#3$};}
+	\newcommand{\hit}[3]{\fill[accent1!20] (#1,-#2) rectangle (#1+1,-#2-1); \cell{#1}{#2}{#3}}
+	\cell{0}{0}{7} \hit{1}{0}{5} \hit{2}{0}{4} \hit{3}{0}{3} \hit{4}{0}{1}
+	\cell{0}{1}{5} \hit{1}{1}{3} \cell{2}{1}{2} \cell{3}{1}{1}
+	\cell{0}{2}{1}
+\end{tikzpicture}
+
+\end{document}
