@@ -37,8 +37,8 @@
 # 있는 카테고리는 로컬 프리뷰(--unpublished)에서만 보인다.
 #
 # 색 팔레트(패밀리별 hue 정체성, 밝기 l 로 과목 구분):
-#   교양수학+수학기초론 → violet(~256) · 대수학+정수론 → blue(~216)
-#   해석학 → teal(~188) · 기하학(위상·미분·대수·거울대칭) → warm band(8–48)
+#   교양수학+수학기초론 → violet(~256) · 대수학 → blue(216–232) · 정수론 → teal(~190)
+#   해석학 → green(134–142) · 기하학(위상·미분·대수·거울대칭) → warm band(8–48)
 #   Misc → 무채색
 
 # 의존성 그래프의 굵은 묶음. 순서 = 필터 칩 순서. hue 는 칩 색.
@@ -46,15 +46,16 @@
 # (예전엔 이 표가 Graph_page.js 안에 FAMILIES 상수로 한 벌 더 있었다).
 families:
   foundations:            { label: "Foundations", label_ko: "기초", hue: 258 }
-  algebra:                { label: "Algebra", label_ko: "대수", hue: 220 }
-  analysis:               { label: "Analysis", label_ko: "해석", hue: 188 }
+  algebra:                { label: "Algebra", label_ko: "대수", hue: 224 }
+  number_theory:          { label: "Number Theory", label_ko: "정수론", hue: 190 }
+  analysis:               { label: "Analysis", label_ko: "해석", hue: 138 }
   geometry:               { label: "Geometry", label_ko: "기하", hue: 24 }
 
 sections:
   liberal_arts:           { ko: "교양수학", en: "Liberal Arts", family: foundations }
   foundations:            { ko: "수학기초론", en: "Foundations", family: foundations }
   algebra:                { ko: "대수학", en: "Algebra", family: algebra }
-  number_theory:          { ko: "정수론", en: "Number Theory", family: algebra }
+  number_theory:          { ko: "정수론", en: "Number Theory", family: number_theory }
   analysis:               { ko: "해석학", en: "Analysis", family: analysis }
   topology:               { ko: "위상수학", en: "Topology", family: geometry }
   differential_geometry:  { ko: "미분기하학", en: "Differential Geometry", family: geometry }
@@ -121,7 +122,7 @@ subjects:
   "Math / Algebraic Structures":
     ko: 대수적 구조
     section: algebra
-    hue: 210
+    hue: 216
     sat: "24%"
     l: 38
     excerpt_ko: >-
@@ -134,7 +135,7 @@ subjects:
   "Math / Group Theory":
     ko: 군론
     section: algebra
-    hue: 213
+    hue: 218
     sat: "24%"
     l: 42
     splash: [Series_of_Groups-1, Symmetric_Groups-1, Extensions-1]
@@ -147,7 +148,7 @@ subjects:
   "Math / Ring Theory":
     ko: 환론
     section: algebra
-    hue: 216
+    hue: 220
     sat: "24%"
     l: 46
     excerpt_ko: >-
@@ -159,7 +160,7 @@ subjects:
   "Math / Multilinear Algebra":
     ko: 다중선형대수학
     section: algebra
-    hue: 219
+    hue: 222
     sat: "24%"
     l: 50
     splash: [Symmetric_Tensors-1, Exact_Sequences-2, Tensor_Algebras-1]
@@ -173,7 +174,7 @@ subjects:
   "Math / Field Theory":
     ko: 체론
     section: algebra
-    hue: 222
+    hue: 224
     sat: "24%"
     l: 54
     splash: [Fundamental_Theorem_of_Galois_Theory-1, Algebraic_Extensions-2, Algebraic_Extensions-1]
@@ -186,7 +187,7 @@ subjects:
   "Math / Homological Algebra":
     ko: 호몰로지 대수학
     section: algebra
-    hue: 225
+    hue: 226
     sat: "24%"
     l: 44
     splash: [Spectral_Sequences-1, Derived_Categories-3, Diagram_Chasing-9, Homology-9, Resolutions-10, Diagram_Chasing-10]
@@ -212,7 +213,7 @@ subjects:
   "Math / Representation Theory":
     ko: 표현론
     section: algebra
-    hue: 231
+    hue: 230
     sat: "24%"
     l: 52
     excerpt_ko: >-
@@ -224,17 +225,17 @@ subjects:
   "Math / Algebraic Combinatorics":
     ko: 대수적 조합론
     section: algebra
-    hue: 234
+    hue: 232
     sat: "24%"
     l: 46
     excerpt_ko: >-
       대수적 조합론은 partition과 Young tableau 같은 조합적 대상으로 대수와 기하의 계산을 다루는 분야이다. Schur function을 중심으로 대칭군과 일반선형군의
       표현, Grassmannian의 Schubert calculus를 하나의 언어로 묶는다.
-  # --- 정수론 --- (섹션은 따로 두되 hue 는 대수학 계열을 빌린다: 성격이 대수 쪽)
+  # --- 정수론 ---
   "Math / Number Theory":
     ko: 정수론
     section: number_theory
-    hue: 213
+    hue: 188
     sat: "24%"
     l: 40
     excerpt_ko: >-
@@ -242,7 +243,7 @@ subjects:
   "Math / Algebraic Number Theory":
     ko: 대수적 정수론
     section: number_theory
-    hue: 217
+    hue: 192
     sat: "24%"
     l: 46
     excerpt_ko: >-
@@ -252,7 +253,7 @@ subjects:
   "Math / Analysis":
     ko: 해석학
     section: analysis
-    hue: 188
+    hue: 134
     sat: "24%"
     l: 48
     excerpt_ko: >-
@@ -260,7 +261,7 @@ subjects:
   "Math / Real Analysis":
     ko: 실해석학
     section: analysis
-    hue: 190
+    hue: 138
     sat: "24%"
     l: 54
     excerpt_ko: >-
@@ -269,7 +270,7 @@ subjects:
   "Math / Complex Analysis":
     ko: 복소해석학
     section: analysis
-    hue: 192
+    hue: 142
     sat: "24%"
     l: 42
     excerpt_ko: >-

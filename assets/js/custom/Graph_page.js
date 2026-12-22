@@ -21,8 +21,9 @@
      폴백일 뿐이다. */
   var FAMILIES_FALLBACK = [
     { key: 'foundations', label: 'Foundations', label_ko: '기초', hue: 258 },
-    { key: 'algebra', label: 'Algebra', label_ko: '대수', hue: 220 },
-    { key: 'analysis', label: 'Analysis', label_ko: '해석', hue: 188 },
+    { key: 'algebra', label: 'Algebra', label_ko: '대수', hue: 224 },
+    { key: 'number_theory', label: 'Number Theory', label_ko: '정수론', hue: 190 },
+    { key: 'analysis', label: 'Analysis', label_ko: '해석', hue: 138 },
     { key: 'geometry', label: 'Geometry', label_ko: '기하', hue: 24 }
   ];
 
