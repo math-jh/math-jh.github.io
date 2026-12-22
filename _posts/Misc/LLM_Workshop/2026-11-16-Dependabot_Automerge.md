@@ -19,7 +19,7 @@ group: agents
 
 ---
 
-관련 파일: [`scripts/dependabot/automerge.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependabot/automerge.py), [`.github/dependabot.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/dependabot.yml), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [cc0cb807](https://github.com/math-jh/math-jh.github.io/commit/cc0cb807)
+관련 파일: [`scripts/dependabot/automerge.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dependabot/automerge.py), [`.github/dependabot.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/.github/dependabot.yml), [`scripts/dashboard/server.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/dashboard/server.py), [cc0cb807](https://github.com/math-jh/math-jh.github.io/commit/cc0cb807), [d82437b4](https://github.com/math-jh/math-jh.github.io/commit/d82437b4)
 {: .notice--info}
 
 Dependabot은 6월 말부터 매주 월요일에 gem·npm·GitHub Actions 업데이트 PR을 열고 있었고, 그 PR은 5분마다 도는 [PR 알림](/ko/llm_workshop/pi_notifications_bark)으로 사용자의 폰에 도착했다. 알림이 끝이었다. 열어서 변경 내역을 읽고, 머지하고, 배포가 초록인지 확인하는 일은 사용자 몫이었다. 사용자가 원한 것은 이 검토를 LLM에게 넘기는 것이었다.
@@ -52,7 +52,7 @@ Claude의 판정은 확률적이므로, 판정과 무관하게 지켜야 할 조
 2. 커밋 전부의 작성자가 `dependabot[bot]`이고 GitHub 서명 검증이 통과했을 것. 사람이 PR 브랜치에 커밋을 덧붙였다면 보류한다.
 3. 바뀐 파일이 의존성 manifest(`Gemfile`, `Gemfile.lock`, `package.json`, `package-lock.json`)뿐일 것.
 4. 커밋 본문에 Dependabot이 붙이는 `updated-dependencies` 메타데이터가 있을 것.
-5. PR 체크가 모두 성공이고 GitHub가 `MERGEABLE`/`CLEAN`으로 볼 것. 체크가 진행 중이거나 머지 상태가 계산 중이면 `wait`이고, 실패하면 `hold`다.
+5. PR 체크가 모두 성공이고 GitHub가 `MERGEABLE`/`CLEAN`으로 볼 것. 체크가 진행 중이거나 머지 상태가 이 값이 아니면 `wait`이고, 체크가 실패하면 `hold`다.
 
 3번에는 예외가 하나 있다. `dependabot/github_actions/` 브랜치에 한해 `.github/workflows/*.yml`의 변경을 허용하되, 바뀐 줄이 전부 `uses: owner/action@ref` 꼴이어야 한다.
 
@@ -72,7 +72,30 @@ def workflow_patch_ok(patch: str | None) -> bool:
 ```
 {: data-filename="scripts/dependabot/automerge.py · 일부 발췌"}
 
-diff의 헤더(`+++`, `---`, `@@`)와 맥락 줄(앞 글자가 `+`·`-`가 아닌 줄)은 건너뛰고, 추가·삭제된 줄만 정규식에 대 본다. 워크플로 파일은 배포 권한을 가진 코드여서, `uses:` 줄 하나가 아닌 다른 줄이 끼어 있으면 Dependabot이 보낸 것이어도 사람이 봐야 한다. 이 관문에서 `hold`가 나온 PR은 Claude를 거치지 않고, 이유와 함께 (PR, head) 한 쌍당 한 번 폰으로 알림이 간다.
+diff의 헤더(`+++`, `---`, `@@`)와 맥락 줄(앞 글자가 `+`·`-`가 아닌 줄)은 건너뛰고, 추가·삭제된 줄만 정규식에 대 본다. 워크플로 파일은 배포 권한을 가진 코드여서, `uses:` 줄 하나가 아닌 다른 줄이 끼어 있으면 Dependabot이 보낸 것이어도 사람이 봐야 한다.
+
+5번의 머지 상태는 한 번 물어서는 확정된 답이 오지 않을 수 있다. GitHub는 `mergeable`을 누가 조회한 뒤에야 백그라운드에서 계산하기 시작하고, 계산이 끝나기 전의 답은 `UNKNOWN`이다. 처음 코드는 이 답을 받으면 `wait`으로 두고 다음 실행에 넘겼다. 그런데 main에는 두 시간 간격으로 커밋이 들어가서, 하루 뒤에 오는 다음 실행의 첫 조회도 다시 계산 전이기 쉽다. 12월 14일과 15일의 #59, 21일의 #60이 모두 `UNKNOWN/UNKNOWN`으로 대기했다. 12월 22일에 사용자가 #60을 처리하면서 크론의 동작도 분석하라고 했고, 그날부터는 `UNKNOWN`이면 같은 실행 안에서 다시 묻는다.
+
+```python
+def settle_mergeable(pr: dict) -> None:
+    # ... docstring
+    for attempt in range(1, MERGEABLE_TRIES + 1):
+        if "UNKNOWN" not in (pr.get("mergeable"), pr.get("mergeStateStatus")):
+            # ... 다시 물어 확정된 경우의 로그
+            return
+        if attempt == MERGEABLE_TRIES:
+            return
+        time.sleep(MERGEABLE_PAUSE)
+        view = json.loads(gh("pr", "view", str(pr["number"]), "--repo", REPO,
+                             "--json", "mergeable,mergeStateStatus") or "{}")
+        pr["mergeable"] = view.get("mergeable")
+        pr["mergeStateStatus"] = view.get("mergeStateStatus")
+```
+{: data-filename="scripts/dependabot/automerge.py · 일부 생략"}
+
+`MERGEABLE_TRIES`는 6, `MERGEABLE_PAUSE`는 5초이므로, 첫 답을 포함해 여섯 번의 답을 확인하고 그사이에 최대 25초를 기다린다. 그래도 `UNKNOWN`이면 전처럼 다음 실행으로 넘긴다.
+
+이 관문에서 `hold`가 나온 PR은 Claude를 거치지 않고, 이유와 함께 (PR, head) 한 쌍당 한 번 폰으로 알림이 간다.
 
 ## 도구를 줄인 Claude 판정
 
@@ -121,4 +144,4 @@ cmd = [str(CLAUDE), "-p", "--restricted", "--strict-mcp-config",
 
 #53은 20:27에 승인·머지되어 20:29에 빌드 성공, #54는 20:30에 머지되어 20:33에 빌드 성공으로 끝났다. 판정은 head sha로 캐시돼 있어서 이 실행은 Claude를 다시 부르지 않았다.
 
-남은 일은 실제 월요일에 이 크론이 처음부터 끝까지 혼자 도는 것을 보는 것이다. 게이트가 `hold`로 넘긴 경우와 Claude가 `hold`로 판정한 경우는 아직 실제 PR로 겪어 보지 못했다.
+남은 일은 실제 월요일에 이 크론이 처음부터 끝까지 혼자 도는 것을 보는 것이었다. 12월의 #59와 #60은 앞의 `UNKNOWN`에 걸려 대기하다가 크론 밖에서 머지됐다. 재조회를 넣은 크론이 혼자 끝까지 가는지는 다음 PR에서 보게 된다. 게이트가 `hold`로 넘긴 경우와 Claude가 `hold`로 판정한 경우는 아직 실제 PR로 겪어 보지 못했다.
