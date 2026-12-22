@@ -90,7 +90,7 @@ $$\mathcal{I}_{\Gamma_p}(q, z) := \int_{\Gamma_p} e^{W_q / z}\, \omega$$
 ::: 명제 3 (Stationary phase asymptotic)
 $W_q$의 non-degenerate critical point $p$와 이를 통과하는 Lefschetz thimble $\Gamma_p$에 대해, $z \rightarrow 0^+$에서
 
-$$\mathcal{I}_{\Gamma_p}(q, z) \sim (2\pi z)^{N/2} \frac{e^{W_q(p)/z}}{\sqrt{\det\Hess_p(W_q)}} \big(1 + O(z)\big)$$
+$$\mathcal{I}_{\Gamma_p}(q, z) \sim (2\pi z)^{N/2} \frac{e^{W_q(p)/z}}{\sqrt{\det(-\Hess_p(W_q))}} \big(1 + O(z)\big)$$
 
 이 성립한다. 여기서 $N = \dim_\mathbb{C} \check{X}$이고, $\Hess_p$는 $\omega$가 standard volume form $\dd{y_1}\wedge\cdots\wedge\dd{y_N}$이 되는 $p$ 근방의 holomorphic coordinate $y$에 대한 $p$에서의 Hessian이며, $\sqrt{}$의 branch는 $\Gamma_p$의 orientation으로 결정된다.
 :::
@@ -252,7 +252,7 @@ $$\Hess_{x_\zeta}(W_q) = x_\zeta\bigl(I_n + \mathbf{1}\mathbf{1}^\top\bigr),\qqu
 
 이고 critical value $W_q(x_\zeta) = (n+1)\,\zeta\,q^{1/(n+1)}$이므로 [명제 3](#prop3){: data-lid="8s6tr" }에 의해
 
-$$\mathcal{I}_{\Gamma_{x_\zeta}}(q, z) \sim (2\pi z)^{n/2}\,\frac{\exp\bigl((n+1)\,\zeta\,q^{1/(n+1)}/z\bigr)}{\sqrt{(n+1)(\zeta\,q^{1/(n+1)})^{n}}}\,(1 + O(z))$$
+$$\mathcal{I}_{\Gamma_{x_\zeta}}(q, z) \sim (2\pi z)^{n/2}\,\frac{\exp\bigl((n+1)\,\zeta\,q^{1/(n+1)}/z\bigr)}{\sqrt{(n+1)(-\zeta q^{1/(n+1)})^{n}}}\,(1 + O(z))$$
 
 가 따른다.
 :::

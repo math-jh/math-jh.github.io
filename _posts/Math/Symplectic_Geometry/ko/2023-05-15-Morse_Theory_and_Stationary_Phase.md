@@ -300,7 +300,7 @@ $$\mathcal{I}_p(\hbar) = \int_{\Gamma_p} e^{W(x)/\hbar}\,\omega$$
 ::: 명제 16
 $W$가 nondegenerate critical point $p$를 가질 때, $\hbar\rightarrow 0^+$에서
 
-$$\int_{\Gamma_p} e^{W(x)/\hbar}\,\omega = (2\pi\hbar)^{n/2}\,\frac{e^{W(p)/\hbar}}{\sqrt{\det\operatorname{Hess}_p(W)}}\bigl(\alpha(p) + O(\hbar)\bigr)$$
+$$\int_{\Gamma_p} e^{W(x)/\hbar}\,\omega = (2\pi\hbar)^{n/2}\,\frac{e^{W(p)/\hbar}}{\sqrt{\det(-\operatorname{Hess}_p(W))}}\bigl(\alpha(p) + O(\hbar)\bigr)$$
 
 가 성립한다. 여기서 $n=\dim_{\mathbb{C}}X$이고, $\alpha(p)$는 holomorphic volume form $\omega$의 $p$에서의 값에 해당하는 계수이며, square root의 branch는 $\Gamma_p$의 orientation에 의해 결정된다.
 :::
@@ -310,11 +310,11 @@ $p$ 근방에서 holomorphic Morse lemma (즉 [정리 6](#thm6){: data-lid="11nq
 
 $$W(z) = W(p) + \frac{1}{2}\sum_{i=1}^n z_i^2$$
 
-이라 할 수 있다. 그럼 $\Gamma_p$는 이 좌표에서 $z_i = e^{i\theta_i}t_i$ ($t_i\in\mathbb{R}$)의 꼴로 적당한 위상 $\theta_i$들을 따라 잡은 실 $n$차원 submanifold가 되며, 위상 $\theta_i$는 정확히 적분이 수렴하도록 결정된다. 이 좌표에서 적분은 Gaussian integral
+이라 할 수 있다. 그럼 $\Gamma_p$는 이 좌표에서 $z_i = e^{i\theta_i}t_i$ ($t_i\in\mathbb{R}$)의 꼴로 적당한 위상 $\theta_i$들을 따라 잡은 실 $n$차원 submanifold가 되며, 위상 $\theta_i$는 정확히 적분이 수렴하도록, 즉 $\operatorname{Re}(e^{2i\theta_i})<0$이도록 결정된다. 이제 $\tilde{\alpha}$를 $z$-좌표에서의 $\omega$의 계수라 하자. $\Gamma_p$ 위에서 $\dd{z_i}=e^{i\theta_i}\dd{t_i}$이므로, 적분의 leading term은 Gaussian integral
 
-$$e^{W(p)/\hbar}\,\alpha(p)\,\prod_{i=1}^n \int_{\mathbb{R}} e^{e^{2i\theta_i}t_i^2/(2\hbar)}\dd{t_i}$$
+$$e^{W(p)/\hbar}\tilde{\alpha}(0)\prod_{i=1}^n \int_{\mathbb{R}} e^{e^{2i\theta_i}t_i^2/(2\hbar)}e^{i\theta_i}\dd{t_i}$$
 
-으로 환원되며, 각 1차원 적분은 [정리 10](#thm10){: data-lid="mx33s" }의 증명 3단계와 동일한 방식으로 $\sqrt{2\pi\hbar/(-e^{2i\theta_i})}=\sqrt{2\pi\hbar}/\sqrt{-e^{2i\theta_i}}$를 준다. 이를 모두 곱하면 $(2\pi\hbar)^{n/2}/\sqrt{\det\operatorname{Hess}_p(W)}$가 나오며, square root의 branch는 thimble의 orientation $\{e^{i\theta_i}\}$에 의해 결정된다.
+으로 환원된다. 각 1차원 적분은 [정리 10](#thm10){: data-lid="mx33s" }의 증명 3단계와 동일한 방식으로 $e^{i\theta_i}\sqrt{2\pi\hbar/(-e^{2i\theta_i})}$를 주며, 이 값의 제곱은 $\theta_i$에 관계없이 $2\pi\hbar/(-1)$이다. 따라서 이를 모두 곱한 것은 $(2\pi\hbar)^{n/2}/\sqrt{\det(-I)}$이고, square root의 branch는 thimble의 orientation $\{e^{i\theta_i}\}$에 의해 결정된다. 한편 $z$-좌표에서 $W$의 Hessian은 $I$이므로, 원래의 좌표에서 $z$로 옮기는 Jacobian을 $J=\det(\partial x/\partial z)(p)$라 하면 $\tilde{\alpha}(0)=J\alpha(p)$이고 $\det(-I)=J^2\det(-\operatorname{Hess}_p(W))$이다. 이를 대입하면 $J$가 소거되어 원하는 식을 얻는다.
 :::
 
 [명제 16](#prop16){: data-lid="pq0ot" }는 위의 [정리 10](#thm10){: data-lid="k8pk3" }을 holomorphic 세팅으로 확장한 것이며, holomorphic superpotential에 대한 oscillating integral의 thimble별 점근 분해의 표준적인 출발점이다. 일반적으로 critical point가 매개변수에 따라 이동할 때, thimble들의 monodromy는 Picard–Lefschetz 변환을 통해 적분의 분해를 통제한다.

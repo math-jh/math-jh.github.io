@@ -90,7 +90,7 @@ As mentioned above, since $e^{W_q/z}$ oscillates rapidly depending on the phase 
 ::: Proposition 3 (Stationary phase asymptotic)
 For $W_q$'s non-degenerate critical point $p$ and the Lefschetz thimble $\Gamma_p$ passing through it, as $z \rightarrow 0^+$,
 
-$$\mathcal{I}_{\Gamma_p}(q, z) \sim (2\pi z)^{N/2} \frac{e^{W_q(p)/z}}{\sqrt{\det\Hess_p(W_q)}} \big(1 + O(z)\big)$$
+$$\mathcal{I}_{\Gamma_p}(q, z) \sim (2\pi z)^{N/2} \frac{e^{W_q(p)/z}}{\sqrt{\det(-\Hess_p(W_q))}} \big(1 + O(z)\big)$$
 
 holds. Here $N = \dim_\mathbb{C} \check{X}$, $\Hess_p$ is, with $\omega$ becoming the standard volume form $\dd{y_1}\wedge\cdots\wedge\dd{y_N}$ near $p$ in holomorphic coordinates $y$, the Hessian at $p$, and the branch of $\sqrt{}$ is determined by the orientation of $\Gamma_p$.
 :::
@@ -250,7 +250,7 @@ $$\Hess_{x_\zeta}(W_q) = x_\zeta\bigl(I_n + \mathbf{1}\mathbf{1}^\top\bigr),\qqu
 
 and the critical value is $W_q(x_\zeta) = (n+1) \zeta q^{1/(n+1)}$, it follows from [Proposition 3](#prop3){: data-lid="8s6tr" } that
 
-$$\mathcal{I}_{\Gamma_{x_\zeta}}(q, z) \sim (2\pi z)^{n/2} \frac{\exp\bigl((n+1) \zeta q^{1/(n+1)}/z\bigr)}{\sqrt{(n+1)(\zeta q^{1/(n+1)})^{n}}} (1 + O(z))$$
+$$\mathcal{I}_{\Gamma_{x_\zeta}}(q, z) \sim (2\pi z)^{n/2} \frac{\exp\bigl((n+1) \zeta q^{1/(n+1)}/z\bigr)}{\sqrt{(n+1)(-\zeta q^{1/(n+1)})^{n}}} (1 + O(z))$$
 
 holds.
 :::
