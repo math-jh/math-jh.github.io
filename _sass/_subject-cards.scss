@@ -202,6 +202,9 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
       transform: translateX(2px);
     }
 
+    // 테두리는 키보드로 옮겨 온 초점에만 보인다 (_reset.scss 의 a:focus 는 눌러도 남는다).
+    &:focus:not(:focus-visible) { outline: 0; }
+
     /* 색은 박스가 아니라 카테고리명 왼쪽의 마름모가 나른다. <a> 는
        justify-content:space-between 이라 ::before 를 <a> 에 붙이면 세 항목이
        흩어진다 — 이름과 한 덩어리로 두려면 <strong> 안에 넣어야 한다. */
