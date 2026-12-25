@@ -14,13 +14,13 @@ published: false
 
 ---
 
-Morse function은 모든 critical point가 nondegenerate인 함수이고 ([\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정의 3](/ko/math/symplectic_geometry/morse_stationary_phase#def3)), 각각의 critical point의 근방에서는 [\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정리 6](/ko/math/symplectic_geometry/morse_stationary_phase#thm6)에 의해 좌표를 잘 택하여 부호가 붙은 제곱들의 합으로 나타낼 수 있다. 따라서 주어진 manifold $M$을 Morse function을 통해 분석하기 위해서는 우선 $M$ 위에 이러한 함수가 존재하는지를 알아야 한다. 이번 글에서는 [§Sard 정리와 횡단성](/ko/math/manifolds/transversality)의 결과들을 이용하여 이러한 함수가 충분히 많이 있음을 보이고, 몇몇 manifold 위의 Morse function을 구체적으로 계산한다.
+Morse function은 모든 critical point가 nondegenerate인 함수이고 ([\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정의 3](/ko/math/symplectic_geometry/morse_stationary_phase#def3){: data-lid="6pv6f" }), 각각의 critical point의 근방에서는 [\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정리 6](/ko/math/symplectic_geometry/morse_stationary_phase#thm6){: data-lid="uzv4s" }에 의해 좌표를 잘 택하여 부호가 붙은 제곱들의 합으로 나타낼 수 있다. 따라서 주어진 manifold $M$을 Morse function을 통해 분석하기 위해서는 우선 $M$ 위에 이러한 함수가 존재하는지를 알아야 한다. 이번 글에서는 [§Sard 정리와 횡단성](/ko/math/manifolds/transversality){: data-lid="b7sjt" }의 결과들을 이용하여 이러한 함수가 충분히 많이 있음을 보이고, 몇몇 manifold 위의 Morse function을 구체적으로 계산한다.
 
 이 글에서 $M$은 $m$차원 manifold이고, $f\in C^\infty(M)$의 critical point들의 집합을 $\Crit(f)$로 적는다.
 
 ## Morse 조건과 transversality
 
-$C^\infty$ 함수 $f:M\rightarrow\mathbb{R}$의 미분 $\dd{f}$는 $T^\ast M$의 section이고, 특히 $C^\infty$ 함수 $M\rightarrow T^\ast M$이다. ([§접다발과 여접다발, ⁋정의 7](/ko/math/manifolds/tangent_and_cotangent_bundles#def7)) $T^\ast M$의 zero section의 image를 $Z_M$이라 하자. 이는 $M$과 diffeomorphic한 $T^\ast M$의 embedded submanifold이고 $\Crit(f)=(\dd{f})^{-1}(Z_M)$이다.
+$C^\infty$ 함수 $f:M\rightarrow\mathbb{R}$의 미분 $\dd{f}$는 $T^\ast M$의 section이고, 특히 $C^\infty$ 함수 $M\rightarrow T^\ast M$이다. ([§접다발과 여접다발, ⁋정의 7](/ko/math/manifolds/tangent_and_cotangent_bundles#def7){: data-lid="kplao" }) $T^\ast M$의 zero section의 image를 $Z_M$이라 하자. 이는 $M$과 diffeomorphic한 $T^\ast M$의 embedded submanifold이고 $\Crit(f)=(\dd{f})^{-1}(Z_M)$이다.
 
 ::: 명제 1
 $f\in C^\infty(M)$에 대하여 다음이 모두 동치이다.
@@ -37,11 +37,11 @@ $f\in C^\infty(M)$에 대하여 다음이 모두 동치이다.
 $p\in U$에 대하여 $\partial f(p)=0$인 것은 $p\in\Crit(f)$인 것과 같다. 또 이러한 $p$에서 $\partial f$의 야코비 행렬은 $\left(\partial^2f/\partial x^i\partial x^j(p)\right)$, 즉 좌표 $(x^i)$에 대한 $\Hess_p(f)$의 행렬이다. 따라서 첫째 조건과 둘째 조건은 동치이다. 한편 $T^\ast M$의 $U$ 위로의 제한은 좌표 $(x^i)$를 통해 $U\times\mathbb{R}^m$과 diffeomorphic하고, 이를 통해 $\dd{f}$는 $p\mapsto(p,\partial f(p))$이며 $Z_M$은 $U\times\{0\}$이다. 따라서 $p\in\Crit(f)$에서 $\dd{f}$가 $Z_M$에 transverse하다는 조건은 $\dd{(\partial f)_p}$가 전사라는 것이다.
 :::
 
-특히 Morse function $f$에 대하여 $\Crit(f)$는 [§Sard 정리와 횡단성, ⁋정리 7](/ko/math/manifolds/transversality#thm7)에 의해 공집합이거나 $0$차원 embedded submanifold이다. 즉 Morse function의 critical point들은 isolated이고, 이는 [\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋따름정리 7](/ko/math/symplectic_geometry/morse_stationary_phase#cor7)에서 Morse lemma로부터 얻은 것과 같은 결과이다. $\Crit(f)$는 닫힌집합이므로, $M$의 임의의 compact subset은 유한 개의 critical point만을 포함한다.
+특히 Morse function $f$에 대하여 $\Crit(f)$는 [§Sard 정리와 횡단성, ⁋정리 7](/ko/math/manifolds/transversality#thm7){: data-lid="za6lc" }에 의해 공집합이거나 $0$차원 embedded submanifold이다. 즉 Morse function의 critical point들은 isolated이고, 이는 [\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋따름정리 7](/ko/math/symplectic_geometry/morse_stationary_phase#cor7){: data-lid="ldlim" }에서 Morse lemma로부터 얻은 것과 같은 결과이다. $\Crit(f)$는 닫힌집합이므로, $M$의 임의의 compact subset은 유한 개의 critical point만을 포함한다.
 
 ## Morse function의 존재
 
-[명제 1](#prop1)에 의해 Morse function을 찾는 것은 transverse한 함수를 찾는 것과 같으므로, parametric transversality를 이용할 수 있다. 이를 위해서는 $f$를 충분히 많은 방향으로 움직이는 함수들의 족이 필요한데, 유클리드 공간으로의 immersion의 성분들이 이를 준다.
+[명제 1](#prop1){: data-lid="s0dev" }에 의해 Morse function을 찾는 것은 transverse한 함수를 찾는 것과 같으므로, parametric transversality를 이용할 수 있다. 이를 위해서는 $f$를 충분히 많은 방향으로 움직이는 함수들의 족이 필요한데, 유클리드 공간으로의 immersion의 성분들이 이를 준다.
 
 ::: 정리 2
 Immersion $F=(F^1,\ldots,F^N):M\rightarrow\mathbb{R}^N$과 $f\in C^\infty(M)$이 주어졌다 하자. 그럼 a.e. $a=(a_1,\ldots,a_N)\in\mathbb{R}^N$에 대하여 함수
@@ -51,11 +51,11 @@ $$f_a=f+\sum_{i=1}^Na_iF^i$$
 는 Morse function이다.
 :::
 ::: 증명
-$p\in M$이라 하자. $F$가 immersion이므로 [§부분다양체와 역함수 정리, ⁋따름정리 10](/ko/math/manifolds/submanifolds#cor10)에 의해 적당한 $i_1<\cdots<i_m$에 대하여 $x^k=F^{i_k}$들이 $p$의 어떤 열린근방 $U$에서 coordinate system을 이룬다. $C^\infty$ 함수 $\Phi:U\times\mathbb{R}^N\rightarrow\mathbb{R}^m$을
+$p\in M$이라 하자. $F$가 immersion이므로 [§부분다양체와 역함수 정리, ⁋따름정리 10](/ko/math/manifolds/submanifolds#cor10){: data-lid="nzjyo" }에 의해 적당한 $i_1<\cdots<i_m$에 대하여 $x^k=F^{i_k}$들이 $p$의 어떤 열린근방 $U$에서 coordinate system을 이룬다. $C^\infty$ 함수 $\Phi:U\times\mathbb{R}^N\rightarrow\mathbb{R}^m$을
 
 $$\Phi(p,a)=\partial f_a(p)=\partial f(p)+\sum_{i=1}^Na_i\partial F^i(p)$$
 
-로 정의하자. $\partial F^{i_k}=\partial x^k$는 $\mathbb{R}^m$의 $k$번째 standard basis vector이므로, $\Phi$를 $a_{i_1},\ldots,a_{i_m}$에 대하여 미분한 것들은 $\mathbb{R}^m$을 span한다. 따라서 $\Phi$는 submersion이고, [§Sard 정리와 횡단성, ⁋정리 9](/ko/math/manifolds/transversality#thm9)를 $Z=\{0\}$에 적용하면 a.e. $a$에 대하여 $0$은 $\partial f_a:U\rightarrow\mathbb{R}^m$의 regular value이다. $M$은 이러한 $U$ countable개로 덮이므로, a.e. $a$에 대하여 이 조건이 이들 모두에서 동시에 성립한다. 이제 [명제 1](#prop1)에 의해 원하는 결과를 얻는다.
+로 정의하자. $\partial F^{i_k}=\partial x^k$는 $\mathbb{R}^m$의 $k$번째 standard basis vector이므로, $\Phi$를 $a_{i_1},\ldots,a_{i_m}$에 대하여 미분한 것들은 $\mathbb{R}^m$을 span한다. 따라서 $\Phi$는 submersion이고, [§Sard 정리와 횡단성, ⁋정리 9](/ko/math/manifolds/transversality#thm9){: data-lid="i9brb" }를 $Z=\{0\}$에 적용하면 a.e. $a$에 대하여 $0$은 $\partial f_a:U\rightarrow\mathbb{R}^m$의 regular value이다. $M$은 이러한 $U$ countable개로 덮이므로, a.e. $a$에 대하여 이 조건이 이들 모두에서 동시에 성립한다. 이제 [명제 1](#prop1){: data-lid="tg708" }에 의해 원하는 결과를 얻는다.
 :::
 
 ::: 따름정리 3
@@ -66,7 +66,7 @@ $$h_a(p)=\langle a,p\rangle,\qquad L_q(p)=\lvert p-q\rvert^2$$
 을 생각하자. 그럼 a.e. $a$에 대하여 $h_a$는 Morse function이고, a.e. $q$에 대하여 $L_q$는 Morse function이다.
 :::
 ::: 증명
-Inclusion $F:M\hookrightarrow\mathbb{R}^N$에 [정리 2](#thm2)를 적용한다. $f=0$이면 $f_a=h_a$이다. $f(p)=\lvert p\rvert^2$이면
+Inclusion $F:M\hookrightarrow\mathbb{R}^N$에 [정리 2](#thm2){: data-lid="rfj2x" }를 적용한다. $f=0$이면 $f_a=h_a$이다. $f(p)=\lvert p\rvert^2$이면
 
 $$L_q(p)=\lvert p\rvert^2-2\langle q,p\rangle+\lvert q\rvert^2=f_{-2q}(p)+\lvert q\rvert^2$$
 
@@ -83,10 +83,10 @@ $h_a$를 $a$ 방향의 *height function*, $L_q$를 $q$로부터의 *distance fun
 3. 임의의 $f\in C^\infty(M)$에 대하여 Morse function들의 수열 $(g_j)$가 존재하여, 임의의 $k$와 임의의 coordinate system의 임의의 compact subset에서 $g_j$의 $k$계 이하의 모든 편미분이 $f$의 해당하는 편미분으로 균등수렴한다.
 :::
 ::: 증명
-[§Sard 정리와 횡단성, ⁋정리 13](/ko/math/manifolds/transversality#thm13)에 의해 image가 닫힌집합인 embedding $F:M\rightarrow\mathbb{R}^{2m+1}$이 존재한다.
+[§Sard 정리와 횡단성, ⁋정리 13](/ko/math/manifolds/transversality#thm13){: data-lid="kt3c5" }에 의해 image가 닫힌집합인 embedding $F:M\rightarrow\mathbb{R}^{2m+1}$이 존재한다.
 
-1. $M$을 $F(M)$과 동일시하고, [따름정리 3](#cor3)에 의해 $L_q$가 Morse function이도록 하는 $q$를 택하자. $\{L_q\leq c\}$는 닫힌집합 $M$과 $q$를 중심으로 하는 닫힌 공의 교집합이거나 공집합이므로 compact이다.
-2. $y\mapsto y/\sqrt{1+\lvert y\rvert^2}$을 $F$에 합성하여 $\lvert F\rvert<1$인 immersion을 얻는다. [정리 2](#thm2)에 의해 $\lvert a\rvert<\varepsilon$이고 $f_a$가 Morse function인 $a$가 존재하고, $\lvert f_a-f\rvert=\lvert\langle a,F\rangle\rvert\leq\lvert a\rvert<\varepsilon$이다.
+1. $M$을 $F(M)$과 동일시하고, [따름정리 3](#cor3){: data-lid="h9vbg" }에 의해 $L_q$가 Morse function이도록 하는 $q$를 택하자. $\{L_q\leq c\}$는 닫힌집합 $M$과 $q$를 중심으로 하는 닫힌 공의 교집합이거나 공집합이므로 compact이다.
+2. $y\mapsto y/\sqrt{1+\lvert y\rvert^2}$을 $F$에 합성하여 $\lvert F\rvert<1$인 immersion을 얻는다. [정리 2](#thm2){: data-lid="2qeig" }에 의해 $\lvert a\rvert<\varepsilon$이고 $f_a$가 Morse function인 $a$가 존재하고, $\lvert f_a-f\rvert=\lvert\langle a,F\rangle\rvert\leq\lvert a\rvert<\varepsilon$이다.
 3. $f_{a^{(j)}}$가 Morse function이고 $a^{(j)}\rightarrow 0$인 수열을 택하여 $g_j=f_{a^{(j)}}$라 하면, $g_j-f=\sum_ia^{(j)}_iF^i$의 편미분들은 compact set에서 $0$으로 균등수렴한다.
 :::
 
@@ -96,7 +96,7 @@ $$\lvert\partial f\rvert+\left\lvert\det\left(\frac{\partial^2f}{\partial x^i\pa
 
 이라는 것과 같다. $M$을 coordinate system에 포함되는 유한 개의 compact set으로 덮으면 이들 위에서 좌변은 양의 최솟값을 가지므로, 이들 위에서 $g$의 $2$계 이하의 편미분이 $f$의 편미분과 충분히 가까우면 $g$에 대해서도 같은 부등식이 성립한다.
 
-다음 예시는 [따름정리 3](#cor3)에서 제외해야 하는 $q$들의 집합을 구체적으로 보여준다.
+다음 예시는 [따름정리 3](#cor3){: data-lid="oux9u" }에서 제외해야 하는 $q$들의 집합을 구체적으로 보여준다.
 
 ::: 예시 5
 평면 위의 embedded curve $M\subseteq\mathbb{R}^2$를 단위속력으로 parametrize한 것을 $\gamma$라 하고, $T=\gamma'$과 이를 반시계방향으로 $90$도 회전한 $\nu$에 대하여 $T'=\kappa\nu$라 하자. $L_q(\gamma(s))=\lvert\gamma(s)-q\rvert^2$을 미분하면
@@ -133,7 +133,7 @@ $$F(\phi,\theta)=((R+r\cos\phi)\cos\theta,r\sin\phi,(R+r\cos\phi)\sin\theta)$$
 
 $$h(\phi,\theta)=(R+r\cos\phi)\sin\theta$$
 
-이다. ([\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋예시 9](/ko/math/symplectic_geometry/morse_stationary_phase#ex9)) $\partial h/\partial\theta=(R+r\cos\phi)\cos\theta$이고 $\partial h/\partial\phi=-r\sin\phi\sin\theta$이므로, $h$의 critical point는 $\theta=\pm\pi/2$이고 $\phi\in\{0,\pi\}$인 네 점이다. 이 점들에서 $\partial^2h/\partial\phi\partial\theta=-r\sin\phi\cos\theta=0$이므로 Hessian은 대각행렬이고, 그 성분은
+이다. ([\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋예시 9](/ko/math/symplectic_geometry/morse_stationary_phase#ex9){: data-lid="6ztry" }) $\partial h/\partial\theta=(R+r\cos\phi)\cos\theta$이고 $\partial h/\partial\phi=-r\sin\phi\sin\theta$이므로, $h$의 critical point는 $\theta=\pm\pi/2$이고 $\phi\in\{0,\pi\}$인 네 점이다. 이 점들에서 $\partial^2h/\partial\phi\partial\theta=-r\sin\phi\cos\theta=0$이므로 Hessian은 대각행렬이고, 그 성분은
 
 $$\frac{\partial^2h}{\partial\phi^2}=-r\cos\phi\sin\theta,\qquad\frac{\partial^2h}{\partial\theta^2}=-(R+r\cos\phi)\sin\theta$$
 
@@ -147,7 +147,7 @@ $$h_a(\phi,\theta)=s(R+r\cos\phi)\cos\theta+cr\sin\phi$$
 
 $$\frac{\partial^2h_a}{\partial\phi^2}=\mp r\sqrt{s^2+c^2},\qquad\frac{\partial^2h_a}{\partial\theta^2}=-\epsilon s(R+r\cos\phi)$$
 
-이므로 모두 $0$이 아니다. 반면 $s=0$이면 $h_a=cr\sin\phi$이고, $c\neq 0$일 때 critical point들은 두 개의 원 $\phi=\pm\pi/2$를 이루며 $c=0$일 때 $h_a$는 상수함수이므로 $h_a$는 Morse function이 아니다. 즉 [따름정리 3](#cor3)에서 제외해야 하는 $a$들의 집합은 $\mathbb{R}^3$의 한 직선이다.
+이므로 모두 $0$이 아니다. 반면 $s=0$이면 $h_a=cr\sin\phi$이고, $c\neq 0$일 때 critical point들은 두 개의 원 $\phi=\pm\pi/2$를 이루며 $c=0$일 때 $h_a$는 상수함수이므로 $h_a$는 Morse function이 아니다. 즉 [따름정리 3](#cor3){: data-lid="6c5ey" }에서 제외해야 하는 $a$들의 집합은 $\mathbb{R}^3$의 한 직선이다.
 :::
 
 ::: 예시 7
@@ -155,7 +155,7 @@ $$\frac{\partial^2h_a}{\partial\phi^2}=\mp r\sqrt{s^2+c^2},\qquad\frac{\partial^
 
 $$f([z_0:\cdots:z_n])=\frac{c_0\lvert z_0\rvert^2+\cdots+c_n\lvert z_n\rvert^2}{\lvert z_0\rvert^2+\cdots+\lvert z_n\rvert^2}$$
 
-를 생각하자. ([\[복소기하학\] §복소다양체, ⁋예시 6](/ko/math/complex_geometry/complex_manifolds#ex6)) 분자와 분모는 $z$에 영이 아닌 복소수를 곱할 때 같은 비율로 변하므로 $f$는 잘 정의된 $C^\infty$ 함수이다.
+를 생각하자. ([\[복소기하학\] §복소다양체, ⁋예시 6](/ko/math/complex_geometry/complex_manifolds#ex6){: data-lid="l37v9" }) 분자와 분모는 $z$에 영이 아닌 복소수를 곱할 때 같은 비율로 변하므로 $f$는 잘 정의된 $C^\infty$ 함수이다.
 
 우선 critical point를 구한다. $[z]\in\CP^n$과 $k$를 고정하고, $z_k$만 $e^tz_k$로 바꾼 점들이 이루는 곡선을 생각하자. $\lvert z\rvert^2=\sum_j\lvert z_j\rvert^2$이라 하면 이 곡선을 따라 $f$를 $t=0$에서 미분한 값은
 
@@ -180,7 +180,7 @@ $n=1$이면 $\CP^1$은 구면 $S^2$와 diffeomorphic하고, $f$의 critical poin
 
 ## Critical value의 분리
 
-[예시 6](#ex6)의 $h$와 [예시 7](#ex7)의 $f$에서는 서로 다른 critical point에서의 함숫값이 모두 다르다. 일반적인 Morse function에서는 여러 critical point가 하나의 critical value를 공유할 수 있다. 가령 [예시 5](#ex5)의 타원에서 $q$가 중심이면 critical point는 네 개이지만 critical value는 $b^2$과 $a^2$ 둘뿐이다. 모든 $\{f\leq c\}$가 compact이면, 다음 명제에 의해 critical point의 위치와 index를 바꾸지 않고 이들의 함숫값을 서로 다르게 할 수 있다.
+[예시 6](#ex6){: data-lid="lop6p" }의 $h$와 [예시 7](#ex7){: data-lid="mptk7" }의 $f$에서는 서로 다른 critical point에서의 함숫값이 모두 다르다. 일반적인 Morse function에서는 여러 critical point가 하나의 critical value를 공유할 수 있다. 가령 [예시 5](#ex5){: data-lid="lfo1h" }의 타원에서 $q$가 중심이면 critical point는 네 개이지만 critical value는 $b^2$과 $a^2$ 둘뿐이다. 모든 $\{f\leq c\}$가 compact이면, 다음 명제에 의해 critical point의 위치와 index를 바꾸지 않고 이들의 함숫값을 서로 다르게 할 수 있다.
 
 ::: 명제 8
 Morse function $f:M\rightarrow\mathbb{R}$에 대하여, 모든 $c\in\mathbb{R}$에 대해 $\{f\leq c\}$가 compact라 하자. 그럼 $\Crit(f)$를 포함하는 임의의 열린집합 $O\subseteq M$과 임의의 $\varepsilon>0$에 대하여, 다음을 만족하는 Morse function $g:M\rightarrow\mathbb{R}$이 존재한다.
@@ -194,7 +194,7 @@ Morse function $f:M\rightarrow\mathbb{R}$에 대하여, 모든 $c\in\mathbb{R}$�
 
 $$\{p\mid f(p)>f(p_i)-1\}$$
 
-에 포함되고, 닫힌집합 $\Crit(f)\setminus\{p_i\}$와 만나지 않으며, 이미 택한 $\supp\chi_1,\ldots,\supp\chi_{i-1}$과도 만나지 않도록 한다. 이들 support는 $p_i$를 포함하지 않으므로 이러한 $U_i$가 존재하고, $\chi_i$는 [§Sard 정리와 횡단성, ⁋보조정리 11](/ko/math/manifolds/transversality#lem11)에 의해 존재한다. $\supp\chi_i$들은 서로소이다. 또 $\{f<c\}$와 만나는 $\supp\chi_i$에 대해서는 $f(p_i)<c+1$이므로 이러한 $i$는 유한 개이다. 따라서 임의의 실수들 $\epsilon_i$에 대하여
+에 포함되고, 닫힌집합 $\Crit(f)\setminus\{p_i\}$와 만나지 않으며, 이미 택한 $\supp\chi_1,\ldots,\supp\chi_{i-1}$과도 만나지 않도록 한다. 이들 support는 $p_i$를 포함하지 않으므로 이러한 $U_i$가 존재하고, $\chi_i$는 [§Sard 정리와 횡단성, ⁋보조정리 11](/ko/math/manifolds/transversality#lem11){: data-lid="iuudr" }에 의해 존재한다. $\supp\chi_i$들은 서로소이다. 또 $\{f<c\}$와 만나는 $\supp\chi_i$에 대해서는 $f(p_i)<c+1$이므로 이러한 $i$는 유한 개이다. 따라서 임의의 실수들 $\epsilon_i$에 대하여
 
 $$g=f+\sum_i\epsilon_i\chi_i$$
 
@@ -205,7 +205,7 @@ $K_i=\supp\dd{\chi_i}$는 $\supp\chi_i$에 포함되는 compact set이고, $\chi
 마지막으로 $g(p_i)=f(p_i)+\epsilon_i$이므로, $\lvert\epsilon_i\rvert<\min(\varepsilon,\delta_i)$이고 $g(p_i)$가 $g(p_1),\ldots,g(p_{i-1})$과 다르도록 $\epsilon_i$를 귀납적으로 택하면 셋째 조건이 성립한다.
 :::
 
-$M$이 compact이면 [명제 8](#prop8)의 가정은 항상 성립한다. 일반적인 $M$의 경우에도 [따름정리 4](#cor4)의 첫째 결과의 Morse function은 이 가정을 만족한다.
+$M$이 compact이면 [명제 8](#prop8){: data-lid="ro6jl" }의 가정은 항상 성립한다. 일반적인 $M$의 경우에도 [따름정리 4](#cor4){: data-lid="tig14" }의 첫째 결과의 Morse function은 이 가정을 만족한다.
 
 ---
 

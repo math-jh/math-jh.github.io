@@ -62,28 +62,28 @@ $X$를 scheme이라 하자.
 2. $X$ 위의 임의의 coherent sheaf $\mathcal{F}$에 대하여, locally free sheaf $\mathcal{E}$와 전사인 morphism $\mathcal{E}\rightarrow\mathcal{F}$가 존재한다.
 :::
 ::: 증명
-1. $X$는 유한 개의 affine open subset으로 덮이므로, affine open subset을 하나씩 추가하는 귀납법에 의하여 $X=U\cup V$이고 $V=\Spec A$인 경우만 보이면 된다. $j:U\cap V\rightarrow V$를 inclusion이라 하고, $\mathcal{Q}\vert_V\rightarrow j_\ast(\mathcal{Q}\vert_{U\cap V})$에 의한 $j_\ast(\mathcal{F}\vert_{U\cap V})$의 preimage를 $\mathcal{Q}'\subseteq\mathcal{Q}\vert_V$라 하자. [\[스킴\] §준연접층, ⁋정리 16](/ko/math/scheme_theory/quasicoherent_sheaves#thm16)에 의하여 $\mathcal{Q}'$은 quasi-coherent이고, $\mathcal{Q}'\vert_{U\cap V}=\mathcal{F}\vert_{U\cap V}$이다. $\mathcal{Q}'$에 대응하는 $A$-module은 finitely generated submodule들의 합집합이고 $\mathcal{F}\vert_{U\cap V}$는 Noetherian scheme 위의 coherent sheaf이므로, 적당한 coherent subsheaf $\mathcal{G}\subseteq\mathcal{Q}'$에 대하여 이미 $\mathcal{G}\vert_{U\cap V}=\mathcal{F}\vert_{U\cap V}$이다. $\mathcal{F}$와 $\mathcal{G}$를 붙인 것이 $\mathcal{F}'$이다. 마지막 주장은 inclusion $U\rightarrow X$에 의한 $\mathcal{F}$의 pushforward를 $\mathcal{Q}$로 두면 된다.
-2. $X$가 projective space $\mathbb{P}^N$의 closed subscheme $\overline{X}$의 open subscheme이라 하자. 첫째 결과에 의하여 $\mathcal{F}$를 $\overline{X}$ 위의 coherent sheaf로 확장하고, 이를 $\mathbb{P}^N$으로 pushforward한 것을 $\overline{\mathcal{F}}$라 하자. [\[스킴\] §스킴의 층 코호몰로지, ⁋보조정리 8](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#lem8)에 의하여 충분히 큰 $d$에 대해 $\overline{\mathcal{F}}(d)$는 유한 개의 global section으로 생성되므로, 전사인 morphism $\mathcal{O}(-d)^{\oplus m}\rightarrow\overline{\mathcal{F}}$가 존재한다. 이를 $X$로 제한하면 된다.
+1. $X$는 유한 개의 affine open subset으로 덮이므로, affine open subset을 하나씩 추가하는 귀납법에 의하여 $X=U\cup V$이고 $V=\Spec A$인 경우만 보이면 된다. $j:U\cap V\rightarrow V$를 inclusion이라 하고, $\mathcal{Q}\vert_V\rightarrow j_\ast(\mathcal{Q}\vert_{U\cap V})$에 의한 $j_\ast(\mathcal{F}\vert_{U\cap V})$의 preimage를 $\mathcal{Q}'\subseteq\mathcal{Q}\vert_V$라 하자. [\[스킴\] §준연접층, ⁋정리 16](/ko/math/scheme_theory/quasicoherent_sheaves#thm16){: data-lid="nzidz" }에 의하여 $\mathcal{Q}'$은 quasi-coherent이고, $\mathcal{Q}'\vert_{U\cap V}=\mathcal{F}\vert_{U\cap V}$이다. $\mathcal{Q}'$에 대응하는 $A$-module은 finitely generated submodule들의 합집합이고 $\mathcal{F}\vert_{U\cap V}$는 Noetherian scheme 위의 coherent sheaf이므로, 적당한 coherent subsheaf $\mathcal{G}\subseteq\mathcal{Q}'$에 대하여 이미 $\mathcal{G}\vert_{U\cap V}=\mathcal{F}\vert_{U\cap V}$이다. $\mathcal{F}$와 $\mathcal{G}$를 붙인 것이 $\mathcal{F}'$이다. 마지막 주장은 inclusion $U\rightarrow X$에 의한 $\mathcal{F}$의 pushforward를 $\mathcal{Q}$로 두면 된다.
+2. $X$가 projective space $\mathbb{P}^N$의 closed subscheme $\overline{X}$의 open subscheme이라 하자. 첫째 결과에 의하여 $\mathcal{F}$를 $\overline{X}$ 위의 coherent sheaf로 확장하고, 이를 $\mathbb{P}^N$으로 pushforward한 것을 $\overline{\mathcal{F}}$라 하자. [\[스킴\] §스킴의 층 코호몰로지, ⁋보조정리 8](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#lem8){: data-lid="ild8d" }에 의하여 충분히 큰 $d$에 대해 $\overline{\mathcal{F}}(d)$는 유한 개의 global section으로 생성되므로, 전사인 morphism $\mathcal{O}(-d)^{\oplus m}\rightarrow\overline{\mathcal{F}}$가 존재한다. 이를 $X$로 제한하면 된다.
 :::
 
 ::: 정리 4
 $X$가 regular scheme이면 $X$ 위의 모든 coherent sheaf는 locally free sheaf들로 이루어진 유한 길이의 resolution을 갖고, $c_X:K_0(X)\rightarrow G_0(X)$는 isomorphism이다.
 :::
 ::: 증명
-$\mathcal{F}$를 coherent sheaf라 하자. [보조정리 3](#lem3)을 반복하면 locally free sheaf들로 이루어진 resolution $\cdots\rightarrow\mathcal{E}_1\rightarrow\mathcal{E}_0\rightarrow\mathcal{F}\rightarrow 0$을 얻는다. $d=\dim X$라 하고 $\mathcal{Z}$를 이 resolution의 $d$번째 syzygy라 하면, 각 점 $x$에서 $\mathcal{O}_{X,x}$는 차원이 $d$ 이하인 regular local ring이므로 [\[가환대수학\] §호몰로지 차원, ⁋명제 13](/ko/math/commutative_algebra/homological_dimension#prop13)과 [\[가환대수학\] §호몰로지 차원, ⁋명제 2](/ko/math/commutative_algebra/homological_dimension#prop2)에 의하여 $\mathcal{Z}_x$는 projective이고, 따라서 free이다. $\mathcal{Z}$는 coherent이므로 locally free이고, $0\rightarrow\mathcal{Z}\rightarrow\mathcal{E}_{d-1}\rightarrow\cdots\rightarrow\mathcal{E}_0\rightarrow\mathcal{F}\rightarrow 0$이 원하는 resolution이다.
+$\mathcal{F}$를 coherent sheaf라 하자. [보조정리 3](#lem3){: data-lid="lu2i5" }을 반복하면 locally free sheaf들로 이루어진 resolution $\cdots\rightarrow\mathcal{E}_1\rightarrow\mathcal{E}_0\rightarrow\mathcal{F}\rightarrow 0$을 얻는다. $d=\dim X$라 하고 $\mathcal{Z}$를 이 resolution의 $d$번째 syzygy라 하면, 각 점 $x$에서 $\mathcal{O}_{X,x}$는 차원이 $d$ 이하인 regular local ring이므로 [\[가환대수학\] §호몰로지 차원, ⁋명제 13](/ko/math/commutative_algebra/homological_dimension#prop13){: data-lid="f5em8" }과 [\[가환대수학\] §호몰로지 차원, ⁋명제 2](/ko/math/commutative_algebra/homological_dimension#prop2){: data-lid="deg0x" }에 의하여 $\mathcal{Z}_x$는 projective이고, 따라서 free이다. $\mathcal{Z}$는 coherent이므로 locally free이고, $0\rightarrow\mathcal{Z}\rightarrow\mathcal{E}_{d-1}\rightarrow\cdots\rightarrow\mathcal{E}_0\rightarrow\mathcal{F}\rightarrow 0$이 원하는 resolution이다.
 
 이제 유한 길이의 locally free resolution $\mathcal{E}_\bullet\rightarrow\mathcal{F}$에 대하여 $e(\mathcal{F})=\sum_i(-1)^i[\mathcal{E}_i]\in K_0(X)$로 두자. 이것이 resolution의 선택에 의존하지 않고 short exact sequence에 대해 additive임을 보이면, $e$는 homomorphism $G_0(X)\rightarrow K_0(X)$를 정의하고 이는 분명히 $c_X$의 역이다.
 
-우선 두 resolution $\mathcal{E}_\bullet,\mathcal{E}_\bullet'\rightarrow\mathcal{F}$에 대하여, 이들로의 모든 항에서 전사인 chain map을 갖는 셋째 resolution $\mathcal{E}_\bullet''\rightarrow\mathcal{F}$가 존재함을 보이자. [보조정리 3](#lem3)에 의하여 $\mathcal{E}_0\times_\mathcal{F}\mathcal{E}_0'$으로의 전사인 morphism을 갖는 locally free sheaf $\mathcal{E}_0''$을 잡는다. $\mathcal{E}_0$과 $\mathcal{E}_0'$에서 $\mathcal{F}$로의 morphism이 모두 전사이므로 $\mathcal{E}_0''\rightarrow\mathcal{E}_0$과 $\mathcal{E}_0''\rightarrow\mathcal{E}_0'$은 전사이고, $\mathcal{F}$로의 morphism들의 kernel을 $\mathcal{Z}_0,\mathcal{Z}_0',\mathcal{Z}_0''$이라 하면 $\mathcal{Z}_0''\rightarrow\mathcal{Z}_0\oplus\mathcal{Z}_0'$ 또한 전사이다. 다음 단계에서는 $\mathcal{Z}_0''\times_{\mathcal{Z}_0\oplus\mathcal{Z}_0'}(\mathcal{E}_1\oplus\mathcal{E}_1')$으로의 전사인 morphism을 갖는 locally free sheaf $\mathcal{E}_1''$을 잡는다. 그럼 $\mathcal{E}_1''$은 $\mathcal{Z}_0''$과 $\mathcal{E}_1\oplus\mathcal{E}_1'$으로 전사이다. $\mathcal{E}_1''\rightarrow\mathcal{Z}_0''$의 kernel $\mathcal{Z}_1''$에서 $\mathcal{Z}_1\oplus\mathcal{Z}_1'$으로의 morphism도 다시 전사이므로 이 과정을 반복할 수 있고, 충분히 큰 단계에서 syzygy가 locally free가 되면 이를 마지막 항으로 두어 멈춘다. 이제 $\mathcal{E}_\bullet''\rightarrow\mathcal{E}_\bullet$의 kernel은 locally free sheaf들로 이루어진 유한 길이의 exact complex이므로 $\sum_i(-1)^i[\mathcal{E}_i'']=\sum_i(-1)^i[\mathcal{E}_i]$이고, $\mathcal{E}_\bullet'$에 대해서도 마찬가지이다.
+우선 두 resolution $\mathcal{E}_\bullet,\mathcal{E}_\bullet'\rightarrow\mathcal{F}$에 대하여, 이들로의 모든 항에서 전사인 chain map을 갖는 셋째 resolution $\mathcal{E}_\bullet''\rightarrow\mathcal{F}$가 존재함을 보이자. [보조정리 3](#lem3){: data-lid="wjsvd" }에 의하여 $\mathcal{E}_0\times_\mathcal{F}\mathcal{E}_0'$으로의 전사인 morphism을 갖는 locally free sheaf $\mathcal{E}_0''$을 잡는다. $\mathcal{E}_0$과 $\mathcal{E}_0'$에서 $\mathcal{F}$로의 morphism이 모두 전사이므로 $\mathcal{E}_0''\rightarrow\mathcal{E}_0$과 $\mathcal{E}_0''\rightarrow\mathcal{E}_0'$은 전사이고, $\mathcal{F}$로의 morphism들의 kernel을 $\mathcal{Z}_0,\mathcal{Z}_0',\mathcal{Z}_0''$이라 하면 $\mathcal{Z}_0''\rightarrow\mathcal{Z}_0\oplus\mathcal{Z}_0'$ 또한 전사이다. 다음 단계에서는 $\mathcal{Z}_0''\times_{\mathcal{Z}_0\oplus\mathcal{Z}_0'}(\mathcal{E}_1\oplus\mathcal{E}_1')$으로의 전사인 morphism을 갖는 locally free sheaf $\mathcal{E}_1''$을 잡는다. 그럼 $\mathcal{E}_1''$은 $\mathcal{Z}_0''$과 $\mathcal{E}_1\oplus\mathcal{E}_1'$으로 전사이다. $\mathcal{E}_1''\rightarrow\mathcal{Z}_0''$의 kernel $\mathcal{Z}_1''$에서 $\mathcal{Z}_1\oplus\mathcal{Z}_1'$으로의 morphism도 다시 전사이므로 이 과정을 반복할 수 있고, 충분히 큰 단계에서 syzygy가 locally free가 되면 이를 마지막 항으로 두어 멈춘다. 이제 $\mathcal{E}_\bullet''\rightarrow\mathcal{E}_\bullet$의 kernel은 locally free sheaf들로 이루어진 유한 길이의 exact complex이므로 $\sum_i(-1)^i[\mathcal{E}_i'']=\sum_i(-1)^i[\mathcal{E}_i]$이고, $\mathcal{E}_\bullet'$에 대해서도 마찬가지이다.
 
 다음으로 short exact sequence $0\rightarrow\mathcal{F}'\rightarrow\mathcal{F}\rightarrow\mathcal{F}''\rightarrow 0$과 resolution $\mathcal{E}_\bullet''\rightarrow\mathcal{F}''$이 주어졌다 하자. 같은 방식으로 $\mathcal{F}\times_{\mathcal{F}''}\mathcal{E}_0''$으로의 전사인 morphism에서 출발하여 $\mathcal{F}$의 유한 길이의 locally free resolution $\mathcal{E}_\bullet$과 모든 항에서 전사인 chain map $\mathcal{E}_\bullet\rightarrow\mathcal{E}_\bullet''$을 얻는다. 그 kernel은 long exact sequence에 의하여 $\mathcal{F}'$의 locally free resolution이므로 $e(\mathcal{F})=e(\mathcal{F}')+e(\mathcal{F}'')$이다.
 :::
 
-[정리 4](#thm4)의 isomorphism은 임의의 separated regular Noetherian scheme에서도 성립한다. 이 정리에 의하여 regular scheme $X$에서는 $G_0(X)$가 ring 구조를 갖는다. 두 coherent sheaf $\mathcal{F},\mathcal{G}$에 대하여 $\mathcal{F}$의 resolution에 $\mathcal{G}$를 tensor하면
+[정리 4](#thm4){: data-lid="30d18" }의 isomorphism은 임의의 separated regular Noetherian scheme에서도 성립한다. 이 정리에 의하여 regular scheme $X$에서는 $G_0(X)$가 ring 구조를 갖는다. 두 coherent sheaf $\mathcal{F},\mathcal{G}$에 대하여 $\mathcal{F}$의 resolution에 $\mathcal{G}$를 tensor하면
 
 $$[\mathcal{F}]\cdot[\mathcal{G}]=\sum_{i\geq 0}(-1)^i[\mathcal{T}or_i^{\mathcal{O}_X}(\mathcal{F},\mathcal{G})]$$
 
-이다. [예시 2](#ex2)에서 tensor product만으로는 곱이 정의되지 않았던 것을 higher Tor가 보정하는 것이다.
+이다. [예시 2](#ex2){: data-lid="5r4n6" }에서 tensor product만으로는 곱이 정의되지 않았던 것을 higher Tor가 보정하는 것이다.
 
 ## Pullback과 pushforward
 
@@ -103,14 +103,14 @@ $\varphi:X\rightarrow Y$를 proper morphism이라 하자.
 3. Flat morphism $\psi:Y'\rightarrow Y$에 대하여 $X'=X\times_YY'$이라 하고 $\psi':X'\rightarrow X$와 $\varphi':X'\rightarrow Y'$을 projection이라 하면, $\psi^\ast\circ\varphi_\ast=\varphi_\ast'\circ\psi'^\ast$이다.
 :::
 ::: 증명
-1. $Z$의 affine open subset마다 그 preimage들에 [\[대수다양체\] §층 코호몰로지, ⁋명제 19](/ko/math/algebraic_varieties/sheaf_cohomology#prop19)를 적용하여 얻는 spectral sequence $E_2^{p,q}=R^p\psi_\ast(R^q\varphi_\ast\mathcal{F})\Rightarrow R^{p+q}(\psi\circ\varphi)_\ast\mathcal{F}$를 생각하자. 각각의 page는 $0$이 아닌 항이 유한 개인 coherent sheaf들로 이루어지고, complex와 그 cohomology는 $G_0(Z)$에서 같은 alternating sum을 가지므로 $\sum_{p,q}(-1)^{p+q}[E_r^{p,q}]$는 $r$에 의존하지 않는다. $r=2$일 때 이는 $\psi_\ast\varphi_\ast[\mathcal{F}]$이고 $r=\infty$일 때 $(\psi\circ\varphi)_\ast[\mathcal{F}]$이다.
-2. Locally free sheaf $\mathcal{E}$에 대하여 $R^i\varphi_\ast(\varphi^\ast\mathcal{E}\otimes\mathcal{F})\cong\mathcal{E}\otimes R^i\varphi_\ast\mathcal{F}$임을 보이면 된다. $i=0$일 때는 [\[스킴\] §준연접층, ⁋명제 17](/ko/math/scheme_theory/quasicoherent_sheaves#prop17)이다. 일반적인 $i$에 대해서도 자연스러운 morphism이 있고, 이것이 isomorphism이라는 것은 $Y$ 위에서 국소적인 문제이므로 $\mathcal{E}$가 free인 자명한 경우로 환원된다.
+1. $Z$의 affine open subset마다 그 preimage들에 [\[대수다양체\] §층 코호몰로지, ⁋명제 19](/ko/math/algebraic_varieties/sheaf_cohomology#prop19){: data-lid="huo9b" }를 적용하여 얻는 spectral sequence $E_2^{p,q}=R^p\psi_\ast(R^q\varphi_\ast\mathcal{F})\Rightarrow R^{p+q}(\psi\circ\varphi)_\ast\mathcal{F}$를 생각하자. 각각의 page는 $0$이 아닌 항이 유한 개인 coherent sheaf들로 이루어지고, complex와 그 cohomology는 $G_0(Z)$에서 같은 alternating sum을 가지므로 $\sum_{p,q}(-1)^{p+q}[E_r^{p,q}]$는 $r$에 의존하지 않는다. $r=2$일 때 이는 $\psi_\ast\varphi_\ast[\mathcal{F}]$이고 $r=\infty$일 때 $(\psi\circ\varphi)_\ast[\mathcal{F}]$이다.
+2. Locally free sheaf $\mathcal{E}$에 대하여 $R^i\varphi_\ast(\varphi^\ast\mathcal{E}\otimes\mathcal{F})\cong\mathcal{E}\otimes R^i\varphi_\ast\mathcal{F}$임을 보이면 된다. $i=0$일 때는 [\[스킴\] §준연접층, ⁋명제 17](/ko/math/scheme_theory/quasicoherent_sheaves#prop17){: data-lid="l0u7r" }이다. 일반적인 $i$에 대해서도 자연스러운 morphism이 있고, 이것이 isomorphism이라는 것은 $Y$ 위에서 국소적인 문제이므로 $\mathcal{E}$가 free인 자명한 경우로 환원된다.
 3. $\psi^\ast R^i\varphi_\ast\mathcal{F}\cong R^i\varphi_\ast'(\psi'^\ast\mathcal{F})$임을 보이면 된다. $Y=\Spec A$, $Y'=\Spec A'$이라 해도 된다. $X$의 유한한 affine open covering에 대한 $\mathcal{F}$의 Čech complex에 $A'$을 tensor하면 $X'$ 위의 $\psi'^\ast\mathcal{F}$의 Čech complex를 얻고, $A'$은 flat $A$-module이므로 cohomology를 취하는 것은 $A'$을 tensor하는 것과 commute한다.
 :::
 
-이와 같이 $K_0$는 pullback과 곱을, $G_0$는 proper pushforward를 갖는다. $\mathcal{E}$가 locally free라 해도 $R^i\varphi_\ast\mathcal{E}$는 일반적으로 locally free가 아니므로 $K_0$ 위의 pushforward는 정의되지 않는다. 이는 단순한 구성의 문제가 아니다. [예시 2](#ex2)의 $X$와 closed point의 inclusion $\iota:\Spec\kappa\rightarrow X$에 대하여 $\iota_\ast[\mathcal{O}_{\Spec\kappa}]=[\kappa]$는 $c_X$의 image에 속하지 않으므로, $c_X\circ\iota_!=\iota_\ast\circ c_{\Spec\kappa}$를 만족하는 homomorphism $\iota_!:K_0(\Spec\kappa)\rightarrow K_0(X)$는 존재하지 않는다.
+이와 같이 $K_0$는 pullback과 곱을, $G_0$는 proper pushforward를 갖는다. $\mathcal{E}$가 locally free라 해도 $R^i\varphi_\ast\mathcal{E}$는 일반적으로 locally free가 아니므로 $K_0$ 위의 pushforward는 정의되지 않는다. 이는 단순한 구성의 문제가 아니다. [예시 2](#ex2){: data-lid="95a3y" }의 $X$와 closed point의 inclusion $\iota:\Spec\kappa\rightarrow X$에 대하여 $\iota_\ast[\mathcal{O}_{\Spec\kappa}]=[\kappa]$는 $c_X$의 image에 속하지 않으므로, $c_X\circ\iota_!=\iota_\ast\circ c_{\Spec\kappa}$를 만족하는 homomorphism $\iota_!:K_0(\Spec\kappa)\rightarrow K_0(X)$는 존재하지 않는다.
 
-반면 $Y$가 regular이면 [정리 4](#thm4)에 의하여 $\varphi$가 proper일 때
+반면 $Y$가 regular이면 [정리 4](#thm4){: data-lid="2t7c5" }에 의하여 $\varphi$가 proper일 때
 
 $$\varphi_!=c_Y^{-1}\circ\varphi_\ast\circ c_X:K_0(X)\rightarrow K_0(Y)$$
 
@@ -118,7 +118,7 @@ $$\varphi_!=c_Y^{-1}\circ\varphi_\ast\circ c_X:K_0(X)\rightarrow K_0(Y)$$
 
 ## Localization sequence
 
-$G_0$는 closed subscheme과 그 complement로 분해하여 계산할 수 있다. 다음은 Chow group의 localization exact sequence에 해당하는 결과이다. ([\[대수다양체\] §저우 군, ⁋명제 8](/ko/math/algebraic_varieties/chow_groups#prop8))
+$G_0$는 closed subscheme과 그 complement로 분해하여 계산할 수 있다. 다음은 Chow group의 localization exact sequence에 해당하는 결과이다. ([\[대수다양체\] §저우 군, ⁋명제 8](/ko/math/algebraic_varieties/chow_groups#prop8){: data-lid="04wf1" })
 
 ::: 정리 6 (Localization sequence)
 Scheme $X$의 closed subscheme $\iota:Z\rightarrow X$와 그 complement $j:U\rightarrow X$에 대하여, 다음의 sequence
@@ -130,18 +130,18 @@ $$G_0(Z)\overset{\iota_\ast}{\rightarrow}G_0(X)\overset{j^\ast}{\rightarrow}G_0(
 ::: 증명
 $U$ 위에서 $\iota_\ast\mathcal{F}$는 $0$이므로 $j^\ast\iota_\ast=0$이다. 우선 $\mathcal{F}\vert_U=0$인 $X$ 위의 coherent sheaf $\mathcal{F}$에 대하여 $[\mathcal{F}]$가 $\iota_\ast$의 image에 속함을 보이자. $Z$의 ideal sheaf를 $\mathcal{I}$라 하자. 각각의 affine open subset $\Spec A$에서 $\mathcal{I}$에 대응하는 ideal의 원소 $f$에 대하여, $\mathcal{F}$에 대응하는 module의 $f$에서의 localization은 $0$이므로 $f$의 적당한 거듭제곱이 이 module을 소멸시킨다. $X$가 Noetherian이므로 적당한 $n$에 대하여 $\mathcal{I}^n\mathcal{F}=0$이고, $\mathcal{I}^k\mathcal{F}/\mathcal{I}^{k+1}\mathcal{F}$는 $\mathcal{I}$에 의해 소멸하므로 $Z$ 위의 coherent sheaf의 pushforward이다. 따라서 $[\mathcal{F}]=\sum_{k<n}[\mathcal{I}^k\mathcal{F}/\mathcal{I}^{k+1}\mathcal{F}]\in\im\iota_\ast$이다.
 
-$C=G_0(X)/\im\iota_\ast$라 하고, $j^\ast$가 유도하는 $C\rightarrow G_0(U)$의 역을 구성하자. $U$ 위의 coherent sheaf $\mathcal{F}$에 대하여 [보조정리 3](#lem3)에 의하여 $\mathcal{F}'\vert_U\cong\mathcal{F}$인 $X$ 위의 coherent sheaf $\mathcal{F}'$을 잡고 $s(\mathcal{F})=[\mathcal{F}']\in C$로 둔다. $\mathcal{F}''$이 또 다른 extension이면, isomorphism $\mathcal{F}'\vert_U\cong\mathcal{F}''\vert_U$의 graph를 확장하는 coherent subsheaf $\mathcal{G}\subseteq\mathcal{F}'\oplus\mathcal{F}''$이 존재한다. $\mathcal{G}\rightarrow\mathcal{F}'$과 $\mathcal{G}\rightarrow\mathcal{F}''$은 $U$ 위에서 isomorphism이므로 그 kernel과 cokernel은 $U$ 위에서 $0$이고, 위에서 보인 것에 의하여 $C$에서 $[\mathcal{F}']=[\mathcal{G}]=[\mathcal{F}'']$이다. 즉 $s(\mathcal{F})$는 extension의 선택에 의존하지 않는다. $U$ 위의 short exact sequence $0\rightarrow\mathcal{A}\rightarrow\mathcal{F}\rightarrow\mathcal{B}\rightarrow 0$이 주어지면, $\mathcal{F}$의 extension $\mathcal{F}'$과 $\mathcal{A}$를 확장하는 coherent subsheaf $\mathcal{A}'\subseteq\mathcal{F}'$을 잡아 $\mathcal{F}'/\mathcal{A}'$을 $\mathcal{B}$의 extension으로 사용할 수 있으므로 $s$는 additive이다. 따라서 $s$는 homomorphism $G_0(U)\rightarrow C$를 정의하고, 이는 $C\rightarrow G_0(U)$의 역이다.
+$C=G_0(X)/\im\iota_\ast$라 하고, $j^\ast$가 유도하는 $C\rightarrow G_0(U)$의 역을 구성하자. $U$ 위의 coherent sheaf $\mathcal{F}$에 대하여 [보조정리 3](#lem3){: data-lid="4082g" }에 의하여 $\mathcal{F}'\vert_U\cong\mathcal{F}$인 $X$ 위의 coherent sheaf $\mathcal{F}'$을 잡고 $s(\mathcal{F})=[\mathcal{F}']\in C$로 둔다. $\mathcal{F}''$이 또 다른 extension이면, isomorphism $\mathcal{F}'\vert_U\cong\mathcal{F}''\vert_U$의 graph를 확장하는 coherent subsheaf $\mathcal{G}\subseteq\mathcal{F}'\oplus\mathcal{F}''$이 존재한다. $\mathcal{G}\rightarrow\mathcal{F}'$과 $\mathcal{G}\rightarrow\mathcal{F}''$은 $U$ 위에서 isomorphism이므로 그 kernel과 cokernel은 $U$ 위에서 $0$이고, 위에서 보인 것에 의하여 $C$에서 $[\mathcal{F}']=[\mathcal{G}]=[\mathcal{F}'']$이다. 즉 $s(\mathcal{F})$는 extension의 선택에 의존하지 않는다. $U$ 위의 short exact sequence $0\rightarrow\mathcal{A}\rightarrow\mathcal{F}\rightarrow\mathcal{B}\rightarrow 0$이 주어지면, $\mathcal{F}$의 extension $\mathcal{F}'$과 $\mathcal{A}$를 확장하는 coherent subsheaf $\mathcal{A}'\subseteq\mathcal{F}'$을 잡아 $\mathcal{F}'/\mathcal{A}'$을 $\mathcal{B}$의 extension으로 사용할 수 있으므로 $s$는 additive이다. 따라서 $s$는 homomorphism $G_0(U)\rightarrow C$를 정의하고, 이는 $C\rightarrow G_0(U)$의 역이다.
 :::
 
-첫째 homomorphism $\iota_\ast$는 일반적으로 단사가 아니며, 이 sequence를 왼쪽으로 연장하는 것이 higher algebraic $K$-theory이다. $X$와 $U$가 regular라 해도 $Z$는 그렇지 않을 수 있고 이 때 $c_Z$가 전사라는 보장이 없으므로, [정리 6](#thm6)의 $G_0(Z)$를 $K_0(Z)$로 바꿀 수는 없다.
+첫째 homomorphism $\iota_\ast$는 일반적으로 단사가 아니며, 이 sequence를 왼쪽으로 연장하는 것이 higher algebraic $K$-theory이다. $X$와 $U$가 regular라 해도 $Z$는 그렇지 않을 수 있고 이 때 $c_Z$가 전사라는 보장이 없으므로, [정리 6](#thm6){: data-lid="v0ayw" }의 $G_0(Z)$를 $K_0(Z)$로 바꿀 수는 없다.
 
 ## 사영다발
 
-Scheme $X$ 위의 rank $n\geq 1$ vector bundle $\mathcal{E}$에 대하여, $\pi:\mathbb{P}(\mathcal{E})\rightarrow X$를 $\mathcal{E}$의 fiber 안의 직선들을 parametrize하는 projective bundle이라 하고 그 tautological line bundle을 $\mathcal{L}\subseteq\pi^\ast\mathcal{E}$라 하자. 이는 [§Splitting principle과 Thom isomorphism, ⁋정리 2](/ko/math/k-theory/thom_isomorphism#thm2)에서와 같은 관례이고, $\mathcal{L}=\mathcal{O}(-1)$이며
+Scheme $X$ 위의 rank $n\geq 1$ vector bundle $\mathcal{E}$에 대하여, $\pi:\mathbb{P}(\mathcal{E})\rightarrow X$를 $\mathcal{E}$의 fiber 안의 직선들을 parametrize하는 projective bundle이라 하고 그 tautological line bundle을 $\mathcal{L}\subseteq\pi^\ast\mathcal{E}$라 하자. 이는 [§Splitting principle과 Thom isomorphism, ⁋정리 2](/ko/math/k-theory/thom_isomorphism#thm2){: data-lid="hga46" }에서와 같은 관례이고, $\mathcal{L}=\mathcal{O}(-1)$이며
 
 $$\pi_\ast\mathcal{O}(d)\cong\Sym^d(\mathcal{E}^\vee)\qquad(d\geq 0)$$
 
-이다. Fiber의 quotient line을 parametrize하는 관례에서는 이 공간을 $\mathbb{P}(\mathcal{E}^\vee)$로 적는다. [\[스킴\] §스킴의 층 코호몰로지, ⁋정리 7](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm7)을 $X$의 affine open subset마다 적용하자. 그 증명에서 Čech complex의 cohomology는 monomial마다 따로 계산되므로, 임의의 module을 tensor하는 것과 commute한다. 따라서 $X$ 위의 coherent sheaf $\mathcal{F}$에 대하여
+이다. Fiber의 quotient line을 parametrize하는 관례에서는 이 공간을 $\mathbb{P}(\mathcal{E}^\vee)$로 적는다. [\[스킴\] §스킴의 층 코호몰로지, ⁋정리 7](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm7){: data-lid="sol9d" }을 $X$의 affine open subset마다 적용하자. 그 증명에서 Čech complex의 cohomology는 monomial마다 따로 계산되므로, 임의의 module을 tensor하는 것과 commute한다. 따라서 $X$ 위의 coherent sheaf $\mathcal{F}$에 대하여
 
 $$\pi_\ast\bigl(\pi^\ast[\mathcal{F}]\cdot[\mathcal{L}]^i\bigr)=\begin{cases}[\mathcal{F}]&\text{if $i=0$}\\0&\text{if $0<i<n$}\end{cases}\tag{2}$$
 
@@ -165,31 +165,31 @@ $P=\mathbb{P}(\mathcal{E})$라 하자. 단사임을 먼저 보이자. $\sum_i\pi
 
 $$\pr_1^\ast\mathcal{L}\hookrightarrow\pr_1^\ast\pi^\ast\mathcal{E}=\pr_2^\ast\pi^\ast\mathcal{E}\rightarrow\pr_2^\ast\mathcal{Q}$$
 
-는 vector bundle $\mathcal{H}=\pr_1^\ast\mathcal{L}^\vee\otimes\pr_2^\ast\mathcal{Q}$의 global section $\sigma$를 정의하고, $\sigma$가 $0$이 되는 것은 두 직선이 같은 것과 동치이다. $\mathcal{E}$가 trivial인 $X$의 affine open subset $\Spec A$ 위에서 $\Delta$의 근방의 coordinate를 두 직선 $(1,a_1,\ldots,a_{n-1})$과 $(1,b_1,\ldots,b_{n-1})$로 잡으면 $\sigma$의 성분은 $a_i-b_i$이므로 이들은 regular sequence이고, 그 zero locus는 scheme으로서 $\Delta$이다. 따라서 [\[가환대수학\] §코쥴 복합체, ⁋따름정리 8](/ko/math/commutative_algebra/koszul_complex#cor8)에 의하여 Koszul complex
+는 vector bundle $\mathcal{H}=\pr_1^\ast\mathcal{L}^\vee\otimes\pr_2^\ast\mathcal{Q}$의 global section $\sigma$를 정의하고, $\sigma$가 $0$이 되는 것은 두 직선이 같은 것과 동치이다. $\mathcal{E}$가 trivial인 $X$의 affine open subset $\Spec A$ 위에서 $\Delta$의 근방의 coordinate를 두 직선 $(1,a_1,\ldots,a_{n-1})$과 $(1,b_1,\ldots,b_{n-1})$로 잡으면 $\sigma$의 성분은 $a_i-b_i$이므로 이들은 regular sequence이고, 그 zero locus는 scheme으로서 $\Delta$이다. 따라서 [\[가환대수학\] §코쥴 복합체, ⁋따름정리 8](/ko/math/commutative_algebra/koszul_complex#cor8){: data-lid="qseuw" }에 의하여 Koszul complex
 
 $$0\rightarrow\bigwedge\nolimits^{n-1}\mathcal{H}^\vee\rightarrow\cdots\rightarrow\mathcal{H}^\vee\rightarrow\mathcal{O}_{P\times_XP}\rightarrow\mathcal{O}_\Delta\rightarrow 0\tag{3}$$
 
 은 $\Delta$의 근방에서 exact이고, $\sigma\neq 0$인 곳에서도 exact이다. 여기서 $\bigwedge^i\mathcal{H}^\vee\cong\pr_1^\ast\mathcal{L}^{\otimes i}\otimes\pr_2^\ast\bigwedge^i\mathcal{Q}^\vee$이다.
 
-$\mathcal{F}$를 $P$ 위의 coherent sheaf라 하자. (3)의 모든 항은 $\pr_2$에 대하여 flat이므로, (3)에 $\pr_2^\ast\mathcal{F}$를 tensor한 것도 exact이고 그 마지막 항은 diagonal embedding에 의한 $\mathcal{F}$의 pushforward이다. 이것의 $\pr_1$에 의한 pushforward는 $\mathcal{F}$이므로, $\pr_1$에 의한 pushforward를 취하고 [명제 5](#prop5)를 사용하면
+$\mathcal{F}$를 $P$ 위의 coherent sheaf라 하자. (3)의 모든 항은 $\pr_2$에 대하여 flat이므로, (3)에 $\pr_2^\ast\mathcal{F}$를 tensor한 것도 exact이고 그 마지막 항은 diagonal embedding에 의한 $\mathcal{F}$의 pushforward이다. 이것의 $\pr_1$에 의한 pushforward는 $\mathcal{F}$이므로, $\pr_1$에 의한 pushforward를 취하고 [명제 5](#prop5){: data-lid="g95db" }를 사용하면
 
 $$\begin{aligned}[\mathcal{F}]&=\sum_{i=0}^{n-1}(-1)^i\pr_{1\ast}\Bigl(\pr_1^\ast[\mathcal{L}]^i\cdot\pr_2^\ast\Bigl(\Bigl[\bigwedge\nolimits^i\mathcal{Q}^\vee\Bigr]\cdot[\mathcal{F}]\Bigr)\Bigr)\\&=\sum_{i=0}^{n-1}(-1)^i[\mathcal{L}]^i\cdot\pi^\ast\pi_\ast\Bigl(\Bigl[\bigwedge\nolimits^i\mathcal{Q}^\vee\Bigr]\cdot[\mathcal{F}]\Bigr)\end{aligned}$$
 
 이다. 이는 주어진 homomorphism의 image에 속한다.
 
-$X$가 regular이면 $P$도 regular이므로 [정리 4](#thm4)에 의하여 $K_0(P)$는 $1,[\mathcal{L}],\ldots,[\mathcal{L}]^{n-1}$을 basis로 갖는 free $K_0(X)$-module이다. $0\rightarrow\mathcal{L}\rightarrow\pi^\ast\mathcal{E}\rightarrow\mathcal{Q}\rightarrow 0$에 (1)을 적용하면 $\pi^\ast\lambda_t(\mathcal{E})=(1+[\mathcal{L}]t)\lambda_t(\mathcal{Q})$이고, $t=-[\mathcal{L}]^{-1}$을 대입한 후 $[\mathcal{L}]^n$을 곱하면 $\sum_i(-1)^i[\bigwedge^i\mathcal{E}][\mathcal{L}]^{n-i}=0$이다. 이 관계식은 $[\mathcal{L}]$에 대한 최고차항의 계수가 $1$인 degree $n$의 polynomial이므로 원하는 isomorphism을 얻는다.
+$X$가 regular이면 $P$도 regular이므로 [정리 4](#thm4){: data-lid="3xba7" }에 의하여 $K_0(P)$는 $1,[\mathcal{L}],\ldots,[\mathcal{L}]^{n-1}$을 basis로 갖는 free $K_0(X)$-module이다. $0\rightarrow\mathcal{L}\rightarrow\pi^\ast\mathcal{E}\rightarrow\mathcal{Q}\rightarrow 0$에 (1)을 적용하면 $\pi^\ast\lambda_t(\mathcal{E})=(1+[\mathcal{L}]t)\lambda_t(\mathcal{Q})$이고, $t=-[\mathcal{L}]^{-1}$을 대입한 후 $[\mathcal{L}]^n$을 곱하면 $\sum_i(-1)^i[\bigwedge^i\mathcal{E}][\mathcal{L}]^{n-i}=0$이다. 이 관계식은 $[\mathcal{L}]$에 대한 최고차항의 계수가 $1$인 degree $n$의 polynomial이므로 원하는 isomorphism을 얻는다.
 :::
 
 이는 topological $K$-theory에서의 식과 같은 꼴이다. $K_0$에 대한 주장은 $X$가 regular라는 가정 없이도 성립하지만, 그 증명에는 $\pi_\ast$가 locally free sheaf를 보존하는 경우로 환원하는 별도의 논증이 필요하다.
 
 ::: 예시 8
-$X=\Spec\mathbb{K}$이면 $K_0(X)=\mathbb{Z}$이므로 [정리 7](#thm7)에 의하여 $x=[\mathcal{O}(-1)]-1$에 대하여
+$X=\Spec\mathbb{K}$이면 $K_0(X)=\mathbb{Z}$이므로 [정리 7](#thm7){: data-lid="0m03o" }에 의하여 $x=[\mathcal{O}(-1)]-1$에 대하여
 
 $$K_0(\mathbb{P}^n)=\mathbb{Z}[x]/(x^{n+1})$$
 
 이다. Hyperplane $\mathbb{P}^{n-1}\subseteq\mathbb{P}^n$에 대한 exact sequence $0\rightarrow\mathcal{O}(-1)\rightarrow\mathcal{O}\rightarrow\mathcal{O}_{\mathbb{P}^{n-1}}\rightarrow 0$으로부터 $[\mathcal{O}_{\mathbb{P}^{n-1}}]=-x$이고, 더 일반적으로 codimension $k$인 linear subspace $\Lambda$에 대하여 $[\mathcal{O}_\Lambda]=(-x)^k$이다. 이는 $\Lambda$를 정의하는 $k$개의 linear form의 Koszul complex가 $\mathcal{O}_\Lambda$의 resolution이기 때문이다.
 
-[정리 6](#thm6)을 $\mathbb{P}^{n-1}\subseteq\mathbb{P}^n$과 그 complement $\mathbb{A}^n$에 적용하면, $G_0(\mathbb{P}^{n-1})$은 linear subspace들의 structure sheaf의 class로 생성되므로 $\iota_\ast$의 image는 $x$로 생성되는 ideal이고
+[정리 6](#thm6){: data-lid="zfbq6" }을 $\mathbb{P}^{n-1}\subseteq\mathbb{P}^n$과 그 complement $\mathbb{A}^n$에 적용하면, $G_0(\mathbb{P}^{n-1})$은 linear subspace들의 structure sheaf의 class로 생성되므로 $\iota_\ast$의 image는 $x$로 생성되는 ideal이고
 
 $$K_0(\mathbb{A}^n)\cong\mathbb{Z}[x]/(x)=\mathbb{Z}$$
 
@@ -198,7 +198,7 @@ $$K_0(\mathbb{A}^n)\cong\mathbb{Z}[x]/(x)=\mathbb{Z}$$
 
 ## Koszul resolution과 Thom class
 
-[정리 7](#thm7)의 증명에서 사용한 Koszul complex는 vector bundle의 section이 정의하는 subscheme의 class를 계산해 준다. Vector bundle $\mathcal{E}$의 section $\sigma$가 *regular*하다는 것은 $\mathcal{E}$의 local trivialization에 대한 $\sigma$의 성분들이 그 zero locus의 각 점의 local ring에서 regular sequence인 것이다.
+[정리 7](#thm7){: data-lid="2e5wd" }의 증명에서 사용한 Koszul complex는 vector bundle의 section이 정의하는 subscheme의 class를 계산해 준다. Vector bundle $\mathcal{E}$의 section $\sigma$가 *regular*하다는 것은 $\mathcal{E}$의 local trivialization에 대한 $\sigma$의 성분들이 그 zero locus의 각 점의 local ring에서 regular sequence인 것이다.
 
 ::: 명제 9
 Scheme $X$ 위의 rank $n$ vector bundle $\mathcal{E}$의 regular section $\sigma$의 zero locus를 $\iota:Z\rightarrow X$라 하자. 그럼 $G_0(X)$에서
@@ -212,10 +212,10 @@ $\sigma$는 $\mathcal{O}_X$-linear map $\mathcal{E}^\vee\rightarrow\mathcal{O}_X
 
 $$0\rightarrow\bigwedge\nolimits^n\mathcal{E}^\vee\rightarrow\cdots\rightarrow\mathcal{E}^\vee\rightarrow\mathcal{O}_X\rightarrow\iota_\ast\mathcal{O}_Z\rightarrow 0$$
 
-은 $Z$의 점에서는 [\[가환대수학\] §코쥴 복합체, ⁋따름정리 8](/ko/math/commutative_algebra/koszul_complex#cor8)에 의하여 exact이고, 그 밖의 점에서는 $\sigma$의 성분 중 하나가 unit이므로 exact이다. 이것이 첫째 식이고, 둘째 식은 [명제 5](#prop5)의 projection formula이다.
+은 $Z$의 점에서는 [\[가환대수학\] §코쥴 복합체, ⁋따름정리 8](/ko/math/commutative_algebra/koszul_complex#cor8){: data-lid="o2vdg" }에 의하여 exact이고, 그 밖의 점에서는 $\sigma$의 성분 중 하나가 unit이므로 exact이다. 이것이 첫째 식이고, 둘째 식은 [명제 5](#prop5){: data-lid="65kco" }의 projection formula이다.
 :::
 
-여기에 나타나는 것은 $\lambda_{-1}(\mathcal{E})$가 아니라 $\lambda_{-1}(\mathcal{E}^\vee)$이다. 이는 [§Splitting principle과 Thom isomorphism, ⁋정리 6](/ko/math/k-theory/thom_isomorphism#thm6)의 Thom class $u_E$가 zero section 위에서 $\lambda_{-1}(E)$로 제한되었던 것과 다르므로, 둘의 관계를 확인해 두자. $P=\mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X)$ 위에서 합성 $\mathcal{L}\hookrightarrow\pi^\ast(\mathcal{E}\oplus\mathcal{O}_X)\rightarrow\pi^\ast\mathcal{E}$는 vector bundle $\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$의 section을 정의하고, 이는 직선이 $\mathcal{O}_X$와 같은 곳, 즉 zero section $\iota:X\rightarrow P$에서만 $0$이 된다. $\mathcal{E}$의 fiber의 coordinate를 사용하면 이 section은 regular하므로, [명제 9](#prop9)에 의하여 zero section의 structure sheaf의 class는
+여기에 나타나는 것은 $\lambda_{-1}(\mathcal{E})$가 아니라 $\lambda_{-1}(\mathcal{E}^\vee)$이다. 이는 [§Splitting principle과 Thom isomorphism, ⁋정리 6](/ko/math/k-theory/thom_isomorphism#thm6){: data-lid="bsfaj" }의 Thom class $u_E$가 zero section 위에서 $\lambda_{-1}(E)$로 제한되었던 것과 다르므로, 둘의 관계를 확인해 두자. $P=\mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X)$ 위에서 합성 $\mathcal{L}\hookrightarrow\pi^\ast(\mathcal{E}\oplus\mathcal{O}_X)\rightarrow\pi^\ast\mathcal{E}$는 vector bundle $\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$의 section을 정의하고, 이는 직선이 $\mathcal{O}_X$와 같은 곳, 즉 zero section $\iota:X\rightarrow P$에서만 $0$이 된다. $\mathcal{E}$의 fiber의 coordinate를 사용하면 이 section은 regular하므로, [명제 9](#prop9){: data-lid="0dybw" }에 의하여 zero section의 structure sheaf의 class는
 
 $$\iota_\ast[\mathcal{O}_X]=\lambda_{-1}(\pi^\ast\mathcal{E}^\vee\otimes\mathcal{L})=\sum_{i=0}^n(-1)^i\Bigl[\bigwedge\nolimits^i\mathcal{E}^\vee\Bigr][\mathcal{L}]^i\tag{4}$$
 
@@ -223,11 +223,11 @@ $$\iota_\ast[\mathcal{O}_X]=\lambda_{-1}(\pi^\ast\mathcal{E}^\vee\otimes\mathcal
 
 $$(-1)^n\Bigl[\bigwedge\nolimits^n\mathcal{E}\Bigr]^{-1}\sum_{i=0}^n(-1)^i\Bigl[\bigwedge\nolimits^i\mathcal{E}\Bigr][\mathcal{L}]^{n-i}$$
 
-와 같다. 합으로 주어진 부분이 $u_E$의 image $p_E([L])$이므로, zero section의 structure sheaf에 대응하는 것은 $u_E$에 unit을 곱한 [§Chern character, ⁋명제 9](/ko/math/k-theory/chern_character#prop9)의 Thom class $u_E'=(-1)^n[\lambda^n(E)]^{-1}u_E$이다. 두 관례는 $K_0(X)$의 unit만큼만 다르므로 Thom isomorphism의 성립 여부에는 영향이 없지만, pushforward와 호환되는 것은 $u_E'$이다.
+와 같다. 합으로 주어진 부분이 $u_E$의 image $p_E([L])$이므로, zero section의 structure sheaf에 대응하는 것은 $u_E$에 unit을 곱한 [§Chern character, ⁋명제 9](/ko/math/k-theory/chern_character#prop9){: data-lid="69oea" }의 Thom class $u_E'=(-1)^n[\lambda^n(E)]^{-1}u_E$이다. 두 관례는 $K_0(X)$의 unit만큼만 다르므로 Thom isomorphism의 성립 여부에는 영향이 없지만, pushforward와 호환되는 것은 $u_E'$이다.
 
 ## Grothendieck–Riemann–Roch 정리
 
-이제 $\mathbb{K}$가 algebraically closed field라 하고, smooth quasi-projective variety $X$의 Chow ring을 $A^\bullet(X)$, $A^\bullet(X)_\mathbb{Q}=A^\bullet(X)\otimes\mathbb{Q}$로 적자. [\[대수다양체\] §Todd Class, ⁋명제 2](/ko/math/algebraic_varieties/todd_class#prop2)에 의하여 Chern character는 ring homomorphism
+이제 $\mathbb{K}$가 algebraically closed field라 하고, smooth quasi-projective variety $X$의 Chow ring을 $A^\bullet(X)$, $A^\bullet(X)_\mathbb{Q}=A^\bullet(X)\otimes\mathbb{Q}$로 적자. [\[대수다양체\] §Todd Class, ⁋명제 2](/ko/math/algebraic_varieties/todd_class#prop2){: data-lid="v3x86" }에 의하여 Chern character는 ring homomorphism
 
 $$\operatorname{ch}:K_0(X)\rightarrow A^\bullet(X)_\mathbb{Q}$$
 
@@ -245,33 +245,33 @@ $$\operatorname{ch}(\varphi_!\alpha)\operatorname{td}(T_Y)=\varphi_\ast\bigl(\op
 이다.
 :::
 
-$Y=\Spec\mathbb{K}$이면 이는 Hirzebruch–Riemann–Roch 정리이다. [정리 10](#thm10)은 $X$와 $Y$가 projective인 경우에 [\[대수다양체\] §Hirzebruch-Riemann-Roch, ⁋정리 5](/ko/math/algebraic_varieties/hirzebruch_riemann_roch#thm5)에서 살펴보았고, 여기서도 일반적인 증명은 하지 않는다. 다만 두 가지 기본적인 경우는 앞에서 얻은 식들로 직접 확인할 수 있으며, 이로부터 Todd class가 나타나는 이유를 볼 수 있다.
+$Y=\Spec\mathbb{K}$이면 이는 Hirzebruch–Riemann–Roch 정리이다. [정리 10](#thm10){: data-lid="rb9j2" }은 $X$와 $Y$가 projective인 경우에 [\[대수다양체\] §Hirzebruch-Riemann-Roch, ⁋정리 5](/ko/math/algebraic_varieties/hirzebruch_riemann_roch#thm5){: data-lid="nws8k" }에서 살펴보았고, 여기서도 일반적인 증명은 하지 않는다. 다만 두 가지 기본적인 경우는 앞에서 얻은 식들로 직접 확인할 수 있으며, 이로부터 Todd class가 나타나는 이유를 볼 수 있다.
 
 ::: 명제 11
-[정리 10](#thm10)은 smooth quasi-projective variety $X$ 위의 rank $n$ vector bundle $\mathcal{E}$에 대한 다음의 두 morphism에 대하여 성립한다.
+[정리 10](#thm10){: data-lid="0te62" }은 smooth quasi-projective variety $X$ 위의 rank $n$ vector bundle $\mathcal{E}$에 대한 다음의 두 morphism에 대하여 성립한다.
 
 1. Zero section $\iota:X\rightarrow\mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X)$.
 2. Projection $\pi:\mathbb{P}(\mathcal{E})\rightarrow X$.
 :::
 ::: 증명
-[\[교차이론\] §Segre class와 Chern class, ⁋명제 8](/ko/math/intersection_theory/chern_classes#prop8)에 의하여 $\mathcal{E}$가 line bundle들을 quotient로 갖는 filtration을 갖는 경우로 환원할 수 있으므로, $\mathcal{E}$의 Chern root들을 $x_1,\ldots,x_n$이라 하고, $\ell=c_1(\mathcal{L})$로 두자.
+[\[교차이론\] §Segre class와 Chern class, ⁋명제 8](/ko/math/intersection_theory/chern_classes#prop8){: data-lid="46670" }에 의하여 $\mathcal{E}$가 line bundle들을 quotient로 갖는 filtration을 갖는 경우로 환원할 수 있으므로, $\mathcal{E}$의 Chern root들을 $x_1,\ldots,x_n$이라 하고, $\ell=c_1(\mathcal{L})$로 두자.
 
-1. $P=\mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X)$, $\mathcal{N}=\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$라 하자. $\pi\circ\iota=\id_X$이므로 $\alpha=\iota^\ast\pi^\ast\alpha$이고, [명제 9](#prop9)에 의하여 $\iota_!\alpha=\pi^\ast\alpha\cdot\lambda_{-1}(\mathcal{N}^\vee)$이다. $\mathcal{N}$의 Chern root를 $y_i=x_i-\ell$이라 하면
+1. $P=\mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X)$, $\mathcal{N}=\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$라 하자. $\pi\circ\iota=\id_X$이므로 $\alpha=\iota^\ast\pi^\ast\alpha$이고, [명제 9](#prop9){: data-lid="2zutu" }에 의하여 $\iota_!\alpha=\pi^\ast\alpha\cdot\lambda_{-1}(\mathcal{N}^\vee)$이다. $\mathcal{N}$의 Chern root를 $y_i=x_i-\ell$이라 하면
 
     $$\operatorname{ch}\bigl(\lambda_{-1}(\mathcal{N}^\vee)\bigr)=\prod_{i=1}^n(1-e^{-y_i})=\prod_{i=1}^ny_i\cdot\prod_{i=1}^n\frac{1-e^{-y_i}}{y_i}=c_n(\mathcal{N})\operatorname{td}(\mathcal{N})^{-1}$$
 
-    이다. $\iota(X)$는 $\mathcal{N}$의 regular section의 zero locus이므로 [\[교차이론\] §Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11)에 의하여 $\iota_\ast[X]=c_n(\mathcal{N})$이다. 또 $\iota(X)$의 ideal sheaf를 $\mathcal{I}$라 하면 이 section이 정의하는 $\mathcal{N}^\vee\rightarrow\mathcal{I}$는 isomorphism $\iota^\ast\mathcal{N}^\vee\cong\mathcal{I}/\mathcal{I}^2$를 유도하고 $\iota^\ast\mathcal{L}\cong\mathcal{O}_X$이므로, $\iota$의 normal bundle은 $\iota^\ast\mathcal{N}\cong\mathcal{E}$이다. 그러므로 $\operatorname{td}(T_X)=\iota^\ast(\operatorname{td}(T_P)\operatorname{td}(\mathcal{N})^{-1})$이다. 따라서 [\[대수다양체\] §교차곱, ⁋명제 14](/ko/math/algebraic_varieties/intersection_product#prop14)에 의하여
+    이다. $\iota(X)$는 $\mathcal{N}$의 regular section의 zero locus이므로 [\[교차이론\] §Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11){: data-lid="0xivo" }에 의하여 $\iota_\ast[X]=c_n(\mathcal{N})$이다. 또 $\iota(X)$의 ideal sheaf를 $\mathcal{I}$라 하면 이 section이 정의하는 $\mathcal{N}^\vee\rightarrow\mathcal{I}$는 isomorphism $\iota^\ast\mathcal{N}^\vee\cong\mathcal{I}/\mathcal{I}^2$를 유도하고 $\iota^\ast\mathcal{L}\cong\mathcal{O}_X$이므로, $\iota$의 normal bundle은 $\iota^\ast\mathcal{N}\cong\mathcal{E}$이다. 그러므로 $\operatorname{td}(T_X)=\iota^\ast(\operatorname{td}(T_P)\operatorname{td}(\mathcal{N})^{-1})$이다. 따라서 [\[대수다양체\] §교차곱, ⁋명제 14](/ko/math/algebraic_varieties/intersection_product#prop14){: data-lid="45w6g" }에 의하여
 
     $$\begin{aligned}\iota_\ast\bigl(\operatorname{ch}(\alpha)\operatorname{td}(T_X)\bigr)&=\operatorname{ch}(\pi^\ast\alpha)\operatorname{td}(T_P)\operatorname{td}(\mathcal{N})^{-1}\cdot\iota_\ast[X]\\&=\operatorname{ch}(\pi^\ast\alpha)\operatorname{ch}\bigl(\lambda_{-1}(\mathcal{N}^\vee)\bigr)\operatorname{td}(T_P)=\operatorname{ch}(\iota_!\alpha)\operatorname{td}(T_P)\end{aligned}$$
 
     이다.
-2. $P=\mathbb{P}(\mathcal{E})$라 하자. [정리 7](#thm7)과 양변의 projection formula에 의하여 $\alpha=[\mathcal{L}]^i$, $0\leq i<n$인 경우만 보이면 된다. (2)에 의하여 $\pi_![\mathcal{L}]^i$는 $i=0$이면 $1$, 아니면 $0$이다. 한편 relative tangent bundle은 $\mathcal{L}^\vee\otimes\mathcal{Q}$이고 exact sequence $0\rightarrow\mathcal{O}_P\rightarrow\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee\rightarrow\mathcal{L}^\vee\otimes\mathcal{Q}\rightarrow 0$이 있으므로, 보여야 할 식은
+2. $P=\mathbb{P}(\mathcal{E})$라 하자. [정리 7](#thm7){: data-lid="9g7e6" }과 양변의 projection formula에 의하여 $\alpha=[\mathcal{L}]^i$, $0\leq i<n$인 경우만 보이면 된다. (2)에 의하여 $\pi_![\mathcal{L}]^i$는 $i=0$이면 $1$, 아니면 $0$이다. 한편 relative tangent bundle은 $\mathcal{L}^\vee\otimes\mathcal{Q}$이고 exact sequence $0\rightarrow\mathcal{O}_P\rightarrow\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee\rightarrow\mathcal{L}^\vee\otimes\mathcal{Q}\rightarrow 0$이 있으므로, 보여야 할 식은
 
     $$\pi_\ast\Bigl(e^{i\ell}\prod_{k=1}^n\frac{x_k-\ell}{1-e^{-(x_k-\ell)}}\Bigr)=\begin{cases}1&\text{if $i=0$}\\0&\text{if $0<i<n$}\end{cases}\tag{5}$$
 
     이다.
 
-    [\[교차이론\] §사영다발과 벡터다발의 Chow group, ⁋정리 2](/ko/math/intersection_theory/projective_bundles#thm2)에 의하여 $A^\bullet(P)$는 $1,\ell,\ldots,\ell^{n-1}$을 basis로 갖는 free $A^\bullet(X)$-module이다. Inclusion $\mathcal{L}\subseteq\pi^\ast\mathcal{E}$는 $\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$의 어디에서도 $0$이 되지 않는 section을 정의하므로, [\[교차이론\] §Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11)에 의하여 $\prod_k(x_k-\ell)=0$이다. 또 $0\leq m<n-1$이면 차원에 의하여 $\pi_\ast(\ell^m)=0$이고, $-\ell$의 fiber로의 restriction은 hyperplane의 class이므로 $\pi_\ast((-\ell)^{n-1})=1$이다. $\ell$에 대한 멱급수 $g$에 대하여 $\pi_\ast(g(\ell))$은 이 사실들만으로 결정되므로, $x_1,\ldots,x_n$이 서로 독립인 변수인 경우에 $\mathbb{Q}[[x_1,\ldots,x_n]]$에서 이를 계산한 후 실제의 $x_k$들을 대입해도 된다. 이 때
+    [\[교차이론\] §사영다발과 벡터다발의 Chow group, ⁋정리 2](/ko/math/intersection_theory/projective_bundles#thm2){: data-lid="uezam" }에 의하여 $A^\bullet(P)$는 $1,\ell,\ldots,\ell^{n-1}$을 basis로 갖는 free $A^\bullet(X)$-module이다. Inclusion $\mathcal{L}\subseteq\pi^\ast\mathcal{E}$는 $\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$의 어디에서도 $0$이 되지 않는 section을 정의하므로, [\[교차이론\] §Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11){: data-lid="45t3m" }에 의하여 $\prod_k(x_k-\ell)=0$이다. 또 $0\leq m<n-1$이면 차원에 의하여 $\pi_\ast(\ell^m)=0$이고, $-\ell$의 fiber로의 restriction은 hyperplane의 class이므로 $\pi_\ast((-\ell)^{n-1})=1$이다. $\ell$에 대한 멱급수 $g$에 대하여 $\pi_\ast(g(\ell))$은 이 사실들만으로 결정되므로, $x_1,\ldots,x_n$이 서로 독립인 변수인 경우에 $\mathbb{Q}[[x_1,\ldots,x_n]]$에서 이를 계산한 후 실제의 $x_k$들을 대입해도 된다. 이 때
 
     $$\pi_\ast(g(\ell))=\sum_{j=1}^n\frac{g(x_j)}{\prod_{k\neq j}(x_k-x_j)}$$
 
@@ -279,13 +279,13 @@ $Y=\Spec\mathbb{K}$이면 이는 Hirzebruch–Riemann–Roch 정리이다. [정�
 
     $$\sum_{j=1}^n\frac{e^{ix_j}}{\prod_{k\neq j}(1-e^{x_j-x_k})}$$
 
-    를 얻는다. $t_j=e^{x_j}$로 두면 이는 $\sum_jt_j^i/\prod_{k\neq j}(1-t_jt_k^{-1})$이다. 이는 [§Equivariant K-이론, ⁋명제 10](/ko/math/k-theory/equivariant_k_theory#prop10)에서 character의 개수가 $n$인 경우의 $\Phi([L^\vee]^{-i})$를 나타내는 식과 같으므로, 그 값은 $i=0$이면 $1$, $0<i<n$이면 $0$이다.
+    를 얻는다. $t_j=e^{x_j}$로 두면 이는 $\sum_jt_j^i/\prod_{k\neq j}(1-t_jt_k^{-1})$이다. 이는 [§Equivariant K-이론, ⁋명제 10](/ko/math/k-theory/equivariant_k_theory#prop10){: data-lid="t4ssk" }에서 character의 개수가 $n$인 경우의 $\Phi([L^\vee]^{-i})$를 나타내는 식과 같으므로, 그 값은 $i=0$이면 $1$, $0<i<n$이면 $0$이다.
 :::
 
-첫째 경우의 계산은 [§Chern character](/ko/math/k-theory/chern_character)의 식 $\operatorname{ch}(\lambda_{-1}(E^\vee))=c_n(E)\operatorname{td}(E)^{-1}$과 같은 것이다. 즉 Todd class는 $K$-theory와 cohomology에서 zero section의 class가 서로 다르다는 데에서 온다. 두 proper morphism에 대하여 [정리 10](#thm10)이 성립하면 [명제 5](#prop5)에 의하여 그 합성에 대해서도 성립한다. Quasi-projective variety 사이의 임의의 proper morphism $\varphi:X\rightarrow Y$는 closed embedding $X\rightarrow\mathbb{P}^m\times Y$와 projection $\mathbb{P}^m\times Y\rightarrow Y$의 합성이고 뒤의 것은 [명제 11](#prop11)의 둘째 경우이므로, 일반적인 증명에서 남는 것은 closed embedding이다. 이 경우는 [\[교차이론\] §Normal cone으로의 deformation, ⁋정리 1](/ko/math/intersection_theory/deformation_to_the_normal_cone#thm1)을 통해 zero section의 경우로 환원된다.
+첫째 경우의 계산은 [§Chern character](/ko/math/k-theory/chern_character){: data-lid="cbifo" }의 식 $\operatorname{ch}(\lambda_{-1}(E^\vee))=c_n(E)\operatorname{td}(E)^{-1}$과 같은 것이다. 즉 Todd class는 $K$-theory와 cohomology에서 zero section의 class가 서로 다르다는 데에서 온다. 두 proper morphism에 대하여 [정리 10](#thm10){: data-lid="dbdsp" }이 성립하면 [명제 5](#prop5){: data-lid="6nti0" }에 의하여 그 합성에 대해서도 성립한다. Quasi-projective variety 사이의 임의의 proper morphism $\varphi:X\rightarrow Y$는 closed embedding $X\rightarrow\mathbb{P}^m\times Y$와 projection $\mathbb{P}^m\times Y\rightarrow Y$의 합성이고 뒤의 것은 [명제 11](#prop11){: data-lid="73asm" }의 둘째 경우이므로, 일반적인 증명에서 남는 것은 closed embedding이다. 이 경우는 [\[교차이론\] §Normal cone으로의 deformation, ⁋정리 1](/ko/math/intersection_theory/deformation_to_the_normal_cone#thm1){: data-lid="qtqnw" }을 통해 zero section의 경우로 환원된다.
 
 ::: 예시 12
-$\varphi:C\rightarrow C'$을 smooth projective curve들 사이의 degree $m$인 finite morphism이라 하고, $C$와 $C'$의 genus를 각각 $g$와 $g'$이라 하자. $\varphi$는 finite이므로 $R^i\varphi_\ast=0$ ($i>0$)이고, $\varphi$가 flat이므로 $\varphi_\ast\mathcal{O}_C$는 rank $m$ vector bundle이다. $\operatorname{td}(T_C)=1+\frac{1}{2}c_1(T_C)$의 $A^1(C)_\mathbb{Q}$-성분의 degree는 $1-g$이므로, [정리 10](#thm10)을 $\alpha=1$에 적용하고 $A^1(C')_\mathbb{Q}$-성분의 degree를 비교하면
+$\varphi:C\rightarrow C'$을 smooth projective curve들 사이의 degree $m$인 finite morphism이라 하고, $C$와 $C'$의 genus를 각각 $g$와 $g'$이라 하자. $\varphi$는 finite이므로 $R^i\varphi_\ast=0$ ($i>0$)이고, $\varphi$가 flat이므로 $\varphi_\ast\mathcal{O}_C$는 rank $m$ vector bundle이다. $\operatorname{td}(T_C)=1+\frac{1}{2}c_1(T_C)$의 $A^1(C)_\mathbb{Q}$-성분의 degree는 $1-g$이므로, [정리 10](#thm10){: data-lid="j7sph" }을 $\alpha=1$에 적용하고 $A^1(C')_\mathbb{Q}$-성분의 degree를 비교하면
 
 $$\deg(\varphi_\ast\mathcal{O}_C)+m(1-g')=1-g$$
 

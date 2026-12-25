@@ -58,7 +58,7 @@ $$\mu:M\rightarrow\mathfrak{g}^\ast$$
 
 여기서 $\mathfrak{g}^\ast$ 위의 *coadjoint action* $\Ad^\ast$는 [\[리 이론\] §리 군, ⁋정의 19](/ko/math/lie_theory/Lie_groups#def19){: data-lid="zfq1k" }의 adjoint action의 dual로 정의된다. 즉 $\xi\in\mathfrak{g}^\ast$, $X\in\mathfrak{g}$에 대하여 $\langle\Ad_g^\ast\xi,X\rangle=\langle\xi,\Ad_{g^{-1}}X\rangle$이다. 역원 $g^{-1}$이 들어가는 것은 $g\mapsto\Ad_g^\ast$가 left action이 되도록 하기 위함이다.
 
-조건 1은 정의 2 직전의 관찰을 정합적으로 만든 것이다. 각 $X$마다 $X_M$의 Hamiltonian function $\mu^X$를 주되, 그 함수가 $X$에 선형으로 의존하도록 $\mathfrak{g}^\ast$-값 morphism 하나로 묶은 것이다. $\mu^X$가 $X$에 선형임은 $\mu(p)$가 $\mathfrak{g}^\ast$의 원소라는 데에 이미 담겨 있다. 조건 2는 운동량 사상이 group의 대칭성과 양립함을 요구한다. $G$가 connected이면, 아래 [명제 4](#prop4)의 2번에서 보듯 이는 조건 1을 만족하는 $\mu$에 대하여 $X\mapsto\mu^X$이 Lie algebra homomorphism이라는 조건과 동치이다.
+조건 1은 정의 2 직전의 관찰을 정합적으로 만든 것이다. 각 $X$마다 $X_M$의 Hamiltonian function $\mu^X$를 주되, 그 함수가 $X$에 선형으로 의존하도록 $\mathfrak{g}^\ast$-값 morphism 하나로 묶은 것이다. $\mu^X$가 $X$에 선형임은 $\mu(p)$가 $\mathfrak{g}^\ast$의 원소라는 데에 이미 담겨 있다. 조건 2는 운동량 사상이 group의 대칭성과 양립함을 요구한다. $G$가 connected이면, 아래 [명제 4](#prop4){: data-lid="rebgy" }의 2번에서 보듯 이는 조건 1을 만족하는 $\mu$에 대하여 $X\mapsto\mu^X$이 Lie algebra homomorphism이라는 조건과 동치이다.
 
 운동량 사상의 가장 중요한 해석은 보존량이다. $G$-불변 함수 $H\in C^\infty(M)$, 즉 $H\circ\psi_g=H$인 함수를 Hamiltonian으로 갖는 흐름을 생각하면, $\mu$는 그 흐름을 따라 보존된다.
 
@@ -111,7 +111,7 @@ $$\bar{\mu}(h\cdot p)=\int_G\Ad_{hk}^\ast\bigl(\mu(k^{-1}\cdot p)\bigr)\dd{k}=\A
 
 이므로 $\bar{\mu}$는 조건 2도 만족한다. $M$이 connected이면 1번에 의해 $\bar{\mu}$는 $\mu$에 상수를 더한 것이다.
 
-[명제 4](#prop4)의 2번은 또한 운동량 사상이 Poisson bracket과 Lie bracket을 잇는 준동형을 준다는 점을 보여 주며, 이는 Hamiltonian action을 Poisson algebra의 언어로 재서술하는 출발점이 된다.
+[명제 4](#prop4){: data-lid="hk8ch" }의 2번은 또한 운동량 사상이 Poisson bracket과 Lie bracket을 잇는 준동형을 준다는 점을 보여 주며, 이는 Hamiltonian action을 Poisson algebra의 언어로 재서술하는 출발점이 된다.
 
 ::: 참고 5
 Fundamental vector field의 대응 $X\mapsto X_M$에서 부호 하나가 나타나는 것은 left action의 결합법칙 $\psi_g\circ\psi_h=\psi_{gh}$ 때문이다. 일매개변수 subgroup의 흐름을 합성하는 순서가 group과 vector field에서 반대로 작용하여 $[X,Y]_M=-[X_M,Y_M]$이 된다. 문헌에 따라서는 처음부터 $X_M$을 $-\frac{d}{\dd{t}}\bigr\vert_{0}\exp(tX)\cdot p$로 정의하거나 right action을 써서 준동형이 되게 하며, 이에 맞추어 운동량 사상의 정의 조건 1의 부호를 $\dd{\mu}^X=-\iota_{X_M}\omega$로 바꾸기도 한다. 우리는 **[CdS]**를 따라 위의 관례를 택하였다. 관례를 바꾸면 운동량 사상의 image는 많아야 부호만큼, 즉 $\mu(M)$에서 $-\mu(M)$으로 바뀌고, 그 볼록성은 변하지 않는다.
@@ -172,7 +172,7 @@ $$\mu(\mathbb{C}^n)=\mathbb{R}_{\leq0}^n=\{(a_1,\ldots,a_n)\mid a_j\leq0\}$$
 이며, 이것이 affine toric manifold $\mathbb{C}^n$에 대응하는 운동량 다면체이다.
 :::
 
-$\mathbb{C}^{n+1}$ 위의 표준 torus action을 $\mathbb{CP}^n$으로 내리면 운동량 사상의 image가 유계인 단체가 된다. $S^{2n+1}\subseteq\mathbb{C}^{n+1}$ 위에서 $\sum_{j=0}^n\lvert z_j\rvert^2=1$이라는 제약을 가하고 대각 $S^1$로 나누면 $\mathbb{CP}^n$을 얻는다. 남은 $T^n=T^{n+1}/S^1$ action의 운동량 사상은 상수배를 무시하면 $\bigl(\lvert z_1\rvert^2,\ldots,\lvert z_n\rvert^2\bigr)$이고, 그 image는 단체 $\{a_j\geq0, \sum_j a_j\leq1\}$이다. 여기서 $\mathbb{CP}^n$의 symplectic form은 Fubini-Study form의 상수배이다. 이 절차는 다음 글에서 다룰 symplectic reduction의 한 사례이므로, symplectic form과 운동량 사상이 $\mathbb{CP}^n$으로 내려온다는 증명은 [§사교 축약, ⁋예시 6](/ko/math/symplectic_geometry/symplectic_reduction#ex6)과 그 직후에서 준다.
+$\mathbb{C}^{n+1}$ 위의 표준 torus action을 $\mathbb{CP}^n$으로 내리면 운동량 사상의 image가 유계인 단체가 된다. $S^{2n+1}\subseteq\mathbb{C}^{n+1}$ 위에서 $\sum_{j=0}^n\lvert z_j\rvert^2=1$이라는 제약을 가하고 대각 $S^1$로 나누면 $\mathbb{CP}^n$을 얻는다. 남은 $T^n=T^{n+1}/S^1$ action의 운동량 사상은 상수배를 무시하면 $\bigl(\lvert z_1\rvert^2,\ldots,\lvert z_n\rvert^2\bigr)$이고, 그 image는 단체 $\{a_j\geq0, \sum_j a_j\leq1\}$이다. 여기서 $\mathbb{CP}^n$의 symplectic form은 Fubini-Study form의 상수배이다. 이 절차는 다음 글에서 다룰 symplectic reduction의 한 사례이므로, symplectic form과 운동량 사상이 $\mathbb{CP}^n$으로 내려온다는 증명은 [§사교 축약, ⁋예시 6](/ko/math/symplectic_geometry/symplectic_reduction#ex6){: data-lid="r4wxg" }과 그 직후에서 준다.
 
 {% diagram Math/Symplectic_Geometry/Moment_Map-2.svg width="25.25em" alt="C^2의 moment polytope(음의 사분면)와 CP^2의 moment polytope(삼각형): 꼭짓점의 fiber는 점, 변의 fiber는 S^1, 내부의 fiber는 T^2이다" %}
 
@@ -206,7 +206,7 @@ $$\langle\mu(g\cdot(q,p)),X\rangle=\lambda_{(q,p)}\bigl((\Ad_{g^{-1}}X)_{T^\ast 
 
 ## Atiyah-Guillemin-Sternberg 볼록성 정리
 
-[예시 7](#ex7)의 $S^2$와 [예시 8](#ex8) 뒤의 $\mathbb{CP}^n$에서 우리는 torus action의 운동량 사상의 image가 convex 집합, 그것도 fixed point들의 image의 convex hull로 나타나는 것을 보았다. 1982년 Atiyah와 Guillemin-Sternberg가 독립적으로 증명한 다음 정리는 이것이 일반적인 현상임을 말한다. 증명에서는 운동량 사상의 각 성분 $\mu^X$이 Morse-Bott 함수라는 것, 즉 그 critical point들의 집합이 submanifold를 이루고 Hessian이 그 normal 방향으로 nondegenerate라는 것과, 이 방향들에서 Hessian의 음의 eigenvalue의 개수가 짝수라는 것으로부터 운동량 사상의 fiber가 connected임을 얻어 이를 이용한다. 상당한 분량을 요하므로 우리는 이 정리를 증명 없이 받아들인다.
+[예시 7](#ex7){: data-lid="2fjc6" }의 $S^2$와 [예시 8](#ex8){: data-lid="le9fm" } 뒤의 $\mathbb{CP}^n$에서 우리는 torus action의 운동량 사상의 image가 convex 집합, 그것도 fixed point들의 image의 convex hull로 나타나는 것을 보았다. 1982년 Atiyah와 Guillemin-Sternberg가 독립적으로 증명한 다음 정리는 이것이 일반적인 현상임을 말한다. 증명에서는 운동량 사상의 각 성분 $\mu^X$이 Morse-Bott 함수라는 것, 즉 그 critical point들의 집합이 submanifold를 이루고 Hessian이 그 normal 방향으로 nondegenerate라는 것과, 이 방향들에서 Hessian의 음의 eigenvalue의 개수가 짝수라는 것으로부터 운동량 사상의 fiber가 connected임을 얻어 이를 이용한다. 상당한 분량을 요하므로 우리는 이 정리를 증명 없이 받아들인다.
 
 ::: 정리 10 (Atiyah-Guillemin-Sternberg)
 $(M,\omega)$가 compact connected symplectic manifold이고, torus $T$가 $M$ 위에 운동량 사상 $\mu:M\rightarrow\mathfrak{t}^\ast$을 갖는 Hamiltonian action을 한다고 하자. 그럼 $\mu$의 image $\mu(M)\subseteq\mathfrak{t}^\ast$은 convex 집합이며, 구체적으로 action의 fixed point set $M^T$의 image $\mu(M^T)$의 convex hull이다. 특히 $M^T$가 유한 개의 connected component를 가지므로 $\mu(M)$은 convex 다면체이다.
@@ -214,7 +214,7 @@ $(M,\omega)$가 compact connected symplectic manifold이고, torus $T$가 $M$ �
 
 이 정리의 image $\mu(M)$을 action의 *운동량 다면체<sub>moment polytope</sub>*라 부른다. Fixed point는 운동량 사상의 critical point이며, 운동량 다면체의 꼭짓점은 모두 $\mu(M^T)$에 속한다. 예시 7의 $S^2$에서 두 극점이 fixed point이고 그 image $\{-1,1\}$의 convex hull이 구간 $[-1,1]$인 것이 이 정리의 가장 단순한 사례이다.
 
-볼록성 정리는 toric 기하와 직접 연결된다. $2n$차원 compact connected symplectic manifold에 $n$차원 torus $T$, 즉 최대 차원의 torus가 효과적으로 Hamiltonian action을 할 때 이를 *symplectic toric manifold<sub>사교 토릭 다양체</sub>*라 부르며, 이 경우 운동량 다면체는 각 꼭짓점에서 정확히 $n$개의 변이 만나고 그 변들의 방향벡터를 lattice $\{\xi\in\mathfrak{t}^\ast\mid\xi(\ker\exp)\subseteq\mathbb{Z}\}$의 $\mathbb{Z}$-basis로 택할 수 있는 매우 특별한 다면체 (*Delzant polytope*)가 된다. 여기서 $\exp:\mathfrak{t}\rightarrow T$는 exponential map이고, [예시 8](#ex8)의 $T^n$에서 이 lattice는 $\mathbb{Z}^n$이다. Delzant의 정리는 운동량 사상을 보존하는 equivariant symplectomorphism으로 옮겨지는 것들을 같은 것으로 볼 때 이러한 다면체와 symplectic toric manifold 사이에 일대일 대응이 성립함을, 즉 다면체가 manifold를 그 action과 함께 완전히 결정함을 말한다. 이로써 symplectic 기하의 한 부류 전체가 순전히 조합론적인 convex 다면체의 데이터로 번역된다.
+볼록성 정리는 toric 기하와 직접 연결된다. $2n$차원 compact connected symplectic manifold에 $n$차원 torus $T$, 즉 최대 차원의 torus가 효과적으로 Hamiltonian action을 할 때 이를 *symplectic toric manifold<sub>사교 토릭 다양체</sub>*라 부르며, 이 경우 운동량 다면체는 각 꼭짓점에서 정확히 $n$개의 변이 만나고 그 변들의 방향벡터를 lattice $\{\xi\in\mathfrak{t}^\ast\mid\xi(\ker\exp)\subseteq\mathbb{Z}\}$의 $\mathbb{Z}$-basis로 택할 수 있는 매우 특별한 다면체 (*Delzant polytope*)가 된다. 여기서 $\exp:\mathfrak{t}\rightarrow T$는 exponential map이고, [예시 8](#ex8){: data-lid="h50w9" }의 $T^n$에서 이 lattice는 $\mathbb{Z}^n$이다. Delzant의 정리는 운동량 사상을 보존하는 equivariant symplectomorphism으로 옮겨지는 것들을 같은 것으로 볼 때 이러한 다면체와 symplectic toric manifold 사이에 일대일 대응이 성립함을, 즉 다면체가 manifold를 그 action과 함께 완전히 결정함을 말한다. 이로써 symplectic 기하의 한 부류 전체가 순전히 조합론적인 convex 다면체의 데이터로 번역된다.
 
 ::: 참고 11
 볼록성은 작용하는 group이 abelian, 즉 torus라는 점에 결정적으로 의존한다. Nonabelian compact connected Lie group $G$가 compact connected symplectic manifold $M$에 Hamiltonian으로 작용할 때, 운동량 사상의 image $\mu(M)\subseteq\mathfrak{g}^\ast$ 자체가 convex일 필요는 없다. 대신 $G$의 maximal torus의 Lie algebra를 $\mathfrak{t}$라 하고 $\Ad$-invariant inner product를 통해 $\mathfrak{t}^\ast\subseteq\mathfrak{g}^\ast$로 보면, $\mathfrak{t}^\ast$에는 모든 coadjoint orbit과 정확히 한 점에서 만나는 closed convex cone인 *positive Weyl chamber* $\mathfrak{t}_+^\ast$이 있다. Kirwan은 $\mu(M)$과 $\mathfrak{t}_+^\ast$의 교집합 $\mu(M)\cap\mathfrak{t}_+^\ast$이 convex 다면체임을 보였다 (Kirwan convexity theorem). $M$ 위의 maximal torus의 action에 위의 정리를 적용하여 얻는 것은 $\mu(M)$을 $\mathfrak{t}^\ast$으로 projection한 image가 convex라는 것이므로, Kirwan의 결과는 이로부터 바로 얻어지지 않는다. Coadjoint action이 자명하지 않은 nonabelian 경우에는 equivariance가 본질적인 역할을 한다.

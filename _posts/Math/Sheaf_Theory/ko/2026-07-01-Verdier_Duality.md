@@ -34,7 +34,7 @@ $$\omega_X := a_X^! k$$
 을 $X$의 *dualizing complex<sub>쌍대화 복합체</sub>*라 부른다. 여기서 $a_X^!$은 [§고유 받음과 여섯 함자, ⁋정의 6](/ko/math/sheaf_theory/six_functors#def6){: data-lid="ghhub" }에서 정의한 $R(a_X)_!$의 오른쪽 수반이다.
 :::
 
-$\omega_X$는 일반적으로 한 degree에 집중되지 않는 $D(\Sh(X))$의 대상이며, 그 cohomology sheaf $\mathcal{H}^{-i}(\omega_X)$는 presheaf $U\mapsto H^{-i}(U,\omega_X\vert_U)$의 sheafification이다. 뒤의 [명제 3](#prop3)에 의해 $\omega_X\vert_U\cong\omega_U$이고, $H_i^{BM}(U,k):=H^{-i}(U,\omega_U)$를 $U$의 *Borel–Moore homology*라 부른다. [따름정리 5](#cor5)를 $\mathcal{F}^\bullet=k_U$에 적용하면 이는 $H^i_c(U,k)^\vee$와 isomorphic하다. 이 해석은 [예시 10](#ex10){: data-lid="4bflb" }에서 구체적으로 확인한다. 한편 $X$가 방향지어진 $n$차원 topological manifold이면 [§고유 받음과 여섯 함자, ⁋정리 7](/ko/math/sheaf_theory/six_functors#thm7){: data-lid="nxmh7" }을 $Y = \{\ast\}$에 적용하여 $\omega_X \cong k_X[n]$을 얻는데, 이 특수한 경우가 곧 Poincaré duality의 sheaf 차원 표현이며 [정리 9](#thm9){: data-lid="mu33j" }에서 다룬다.
+$\omega_X$는 일반적으로 한 degree에 집중되지 않는 $D(\Sh(X))$의 대상이며, 그 cohomology sheaf $\mathcal{H}^{-i}(\omega_X)$는 presheaf $U\mapsto H^{-i}(U,\omega_X\vert_U)$의 sheafification이다. 뒤의 [명제 3](#prop3){: data-lid="6rsfl" }에 의해 $\omega_X\vert_U\cong\omega_U$이고, $H_i^{BM}(U,k):=H^{-i}(U,\omega_U)$를 $U$의 *Borel–Moore homology*라 부른다. [따름정리 5](#cor5){: data-lid="ba3zi" }를 $\mathcal{F}^\bullet=k_U$에 적용하면 이는 $H^i_c(U,k)^\vee$와 isomorphic하다. 이 해석은 [예시 10](#ex10){: data-lid="4bflb" }에서 구체적으로 확인한다. 한편 $X$가 방향지어진 $n$차원 topological manifold이면 [§고유 받음과 여섯 함자, ⁋정리 7](/ko/math/sheaf_theory/six_functors#thm7){: data-lid="nxmh7" }을 $Y = \{\ast\}$에 적용하여 $\omega_X \cong k_X[n]$을 얻는데, 이 특수한 경우가 곧 Poincaré duality의 sheaf 차원 표현이며 [정리 9](#thm9){: data-lid="mu33j" }에서 다룬다.
 
 Dualizing complex를 축으로 삼아 sheaf complex 하나하나에 그 <em-ko>쌍대</em-ko>를 대응시키는 functor를 정의한다. 이는 [§층의 유도 범주와 유도 functor, ⁋정의 7](/ko/math/sheaf_theory/derived_category_of_sheaves#def7){: data-lid="yyfvg" }의 derived sheaf-Hom $R\mathcal{H}om$의 둘째 변수에 $\omega_X$를 고정한 것이다.
 
@@ -144,19 +144,19 @@ $$B\cong(L\times[0,1))/(L\times\{0\})$$
 
 이 존재하여 $L\times\{0\}$의 image가 $x$이며, 다른 stratum들과 $B$의 교집합은 어떤 subset $S'\subseteq L$에 대한 $S'\times(0,1)$이다. 즉 algebraic stratification은 점 $x$ 근방에서 원뿔형 구조를 가진다.
 
-$[0,1)$ 성분으로의 사영 $r:B\rightarrow[0,1)$은 proper이다. $\mathcal{A}^\bullet=Rr_\ast(\mathcal{F}^\bullet\vert_B)$로 두고, 구간 $[a,b]\subseteq(0,1)$과 $s\in[a,b]$를 택하자. $l\in L$에 대해 $\mathcal{F}^\bullet\vert_{\{l\}\times[a,b]}$의 cohomology sheaf들은 상수 sheaf이므로, 사영 $L\times[a,b]\rightarrow L$에 [§고유 받음과 여섯 함자, ⁋정리 2](/ko/math/sheaf_theory/six_functors#thm2)를 적용하면 restriction $R\Gamma(L\times[a,b],\mathcal{F}^\bullet)\rightarrow R\Gamma(L\times\{s\},\mathcal{F}^\bullet)$는 동형이다. 다시 같은 정리에 의해 이는 $R\Gamma([a,b],\mathcal{A}^\bullet)\rightarrow\mathcal{A}^\bullet_s$이다. 이것이 모든 $s$에 대해 동형이므로 $\mathcal{A}^\bullet\vert_{(0,1)}$의 cohomology sheaf들은 상수 sheaf이다.
+$[0,1)$ 성분으로의 사영 $r:B\rightarrow[0,1)$은 proper이다. $\mathcal{A}^\bullet=Rr_\ast(\mathcal{F}^\bullet\vert_B)$로 두고, 구간 $[a,b]\subseteq(0,1)$과 $s\in[a,b]$를 택하자. $l\in L$에 대해 $\mathcal{F}^\bullet\vert_{\{l\}\times[a,b]}$의 cohomology sheaf들은 상수 sheaf이므로, 사영 $L\times[a,b]\rightarrow L$에 [§고유 받음과 여섯 함자, ⁋정리 2](/ko/math/sheaf_theory/six_functors#thm2){: data-lid="nhyg2" }를 적용하면 restriction $R\Gamma(L\times[a,b],\mathcal{F}^\bullet)\rightarrow R\Gamma(L\times\{s\},\mathcal{F}^\bullet)$는 동형이다. 다시 같은 정리에 의해 이는 $R\Gamma([a,b],\mathcal{A}^\bullet)\rightarrow\mathcal{A}^\bullet_s$이다. 이것이 모든 $s$에 대해 동형이므로 $\mathcal{A}^\bullet\vert_{(0,1)}$의 cohomology sheaf들은 상수 sheaf이다.
 
-이제 $i_0:\{0\}\hookrightarrow[0,1)$과 $j_0:(0,1)\hookrightarrow[0,1)$을 inclusion이라 하자. $r^{-1}(0)=\{x\}$이므로 [§고유 받음과 여섯 함자, ⁋정리 8](/ko/math/sheaf_theory/six_functors#thm8)의 동형 $r^{-1}i_0{}_!\cong i_!(r\vert_{\{x\}})^{-1}$의 오른쪽 수반을 취하면 $i_0^!\mathcal{A}^\bullet\cong i^!\mathcal{F}^\bullet$이다. $0<\delta<1$에 대해 $B_\delta=r^{-1}([0,\delta))$라 하면, $[0,\delta)$ 위에서 둘째 recollement triangle에 $R\Gamma_c([0,\delta),-)$를 적용하여
+이제 $i_0:\{0\}\hookrightarrow[0,1)$과 $j_0:(0,1)\hookrightarrow[0,1)$을 inclusion이라 하자. $r^{-1}(0)=\{x\}$이므로 [§고유 받음과 여섯 함자, ⁋정리 8](/ko/math/sheaf_theory/six_functors#thm8){: data-lid="vg50k" }의 동형 $r^{-1}i_0{}_!\cong i_!(r\vert_{\{x\}})^{-1}$의 오른쪽 수반을 취하면 $i_0^!\mathcal{A}^\bullet\cong i^!\mathcal{F}^\bullet$이다. $0<\delta<1$에 대해 $B_\delta=r^{-1}([0,\delta))$라 하면, $[0,\delta)$ 위에서 둘째 recollement triangle에 $R\Gamma_c([0,\delta),-)$를 적용하여
 
 $$i^!\mathcal{F}^\bullet\rightarrow R\Gamma_c(B_\delta,\mathcal{F}^\bullet)\rightarrow R\Gamma_c([0,\delta),Rj_0{}_\ast j_0^{-1}\mathcal{A}^\bullet)\xrightarrow{+1}$$
 
 을 얻는다. 셋째 항은 $0$이다. 이를 보이기 위해서는 $\mathcal{A}^\bullet\vert_{(0,1)}$이 bounded이므로 truncation에 의해 이를 상수 sheaf $M$으로 바꾸어 보면 충분하다. 이 때 $R\Gamma_c([0,\delta),Rj_0{}_\ast M)$은 restriction $R\Gamma([0,\delta],Rj_0{}_\ast M)\rightarrow(Rj_0{}_\ast M)_\delta=M$의 mapping cone의 shift이고, 왼쪽은 구간 $(0,\delta')$들에 대한 $R\Gamma((0,\delta'),M)=M$의 colimit이므로 이 restriction은 동형이다. 따라서 $i^!\mathcal{F}^\bullet\cong R\Gamma_c(B_\delta,\mathcal{F}^\bullet)$이고, 이 동형들은 $\delta'<\delta$일 때의 morphism $R\Gamma_c(B_{\delta'},\mathcal{F}^\bullet)\rightarrow R\Gamma_c(B_\delta,\mathcal{F}^\bullet)$과 호환된다.
 
-$L$이 compact이므로 $B_\delta$들은 $x$의 근방계를 이룬다. 따라서 [명제 3](#prop3)과 [따름정리 5](#cor5)에 의해
+$L$이 compact이므로 $B_\delta$들은 $x$의 근방계를 이룬다. 따라서 [명제 3](#prop3){: data-lid="oi3wr" }과 [따름정리 5](#cor5){: data-lid="m22a5" }에 의해
 
 $$(\mathbf{D}_X\mathcal{F}^\bullet)_x\cong\varinjlim_\delta R\Gamma(B_\delta,\mathbf{D}_{B_\delta}(\mathcal{F}^\bullet\vert_{B_\delta}))\cong\varinjlim_\delta R\Gamma_c(B_\delta,\mathcal{F}^\bullet)^\vee\cong(i^!\mathcal{F}^\bullet)^\vee$$
 
-이다. [따름정리 5](#cor5)의 동형은 $\varphi:\mathcal{F}^\bullet\vert_{B_\delta}\rightarrow\omega_{B_\delta}$를 합성 $R\Gamma_c(B_\delta,\mathcal{F}^\bullet)\rightarrow R\Gamma_c(B_\delta,\omega_{B_\delta})\rightarrow k$로 보내므로, 이 동형은 pairing
+이다. [따름정리 5](#cor5){: data-lid="lq4jd" }의 동형은 $\varphi:\mathcal{F}^\bullet\vert_{B_\delta}\rightarrow\omega_{B_\delta}$를 합성 $R\Gamma_c(B_\delta,\mathcal{F}^\bullet)\rightarrow R\Gamma_c(B_\delta,\omega_{B_\delta})\rightarrow k$로 보내므로, 이 동형은 pairing
 
 $$i^!\mathcal{F}^\bullet\otimes i^{-1}\mathbf{D}_X\mathcal{F}^\bullet\rightarrow i^!(\mathcal{F}^\bullet\otimes^L\mathbf{D}_X\mathcal{F}^\bullet)\rightarrow i^!\omega_X\cong k$$
 
@@ -190,7 +190,7 @@ $$\begin{aligned}
 &\cong \Hom_{D(X)}\big(\mathcal{H}^\bullet, \mathbf{D}_X f^{-1}\mathcal{G}^\bullet\big)
 \end{aligned}$$
 
-이다. 첫째와 넷째 동형은 [§고유 받음과 여섯 함자, ⁋정의 6](/ko/math/sheaf_theory/six_functors#def6){: data-lid="qlgap" }의 $(Rf_!, f^!)$ 수반과 $f^!\omega_Y\cong\omega_X$이고, 둘째와 다섯째 동형은 [§층의 유도 범주와 유도 functor, ⁋명제 8](/ko/math/sheaf_theory/derived_category_of_sheaves#prop8)의 tensor-hom adjunction이며, 셋째 동형은 [§고유 받음과 여섯 함자, ⁋정리 9](/ko/math/sheaf_theory/six_functors#thm9)이다. Yoneda 보조정리에 의해 $f^!\mathbf{D}_Y\mathcal{G}^\bullet \cong \mathbf{D}_X f^{-1}\mathcal{G}^\bullet$을 얻는다.
+이다. 첫째와 넷째 동형은 [§고유 받음과 여섯 함자, ⁋정의 6](/ko/math/sheaf_theory/six_functors#def6){: data-lid="qlgap" }의 $(Rf_!, f^!)$ 수반과 $f^!\omega_Y\cong\omega_X$이고, 둘째와 다섯째 동형은 [§층의 유도 범주와 유도 functor, ⁋명제 8](/ko/math/sheaf_theory/derived_category_of_sheaves#prop8){: data-lid="kz0o0" }의 tensor-hom adjunction이며, 셋째 동형은 [§고유 받음과 여섯 함자, ⁋정리 9](/ko/math/sheaf_theory/six_functors#thm9){: data-lid="ji9sp" }이다. Yoneda 보조정리에 의해 $f^!\mathbf{D}_Y\mathcal{G}^\bullet \cong \mathbf{D}_X f^{-1}\mathcal{G}^\bullet$을 얻는다.
 
 끝의 두 식은 [정리 7](#thm7){: data-lid="w8ypx" }에서 나온다. $f$가 algebraic morphism이므로 $Rf_!\mathcal{F}^\bullet$은 constructible하고, 첫 동형의 양변에 $\mathbf{D}_Y$를 적용하면 $Rf_!\mathcal{F}^\bullet\cong\mathbf{D}_Y\mathbf{D}_YRf_!\mathcal{F}^\bullet\cong\mathbf{D}_YRf_\ast\mathbf{D}_X\mathcal{F}^\bullet$이다. 또 둘째 동형의 $\mathcal{G}^\bullet$에 $\mathbf{D}_Y\mathcal{G}^\bullet$을 대입하면 $f^!\mathcal{G}^\bullet\cong f^!\mathbf{D}_Y\mathbf{D}_Y\mathcal{G}^\bullet\cong\mathbf{D}_Xf^{-1}\mathbf{D}_Y\mathcal{G}^\bullet$이다.
 :::
@@ -209,7 +209,7 @@ $$H^p(X, k) \cong H^{n-p}_c(X, k)^\vee$$
 이 성립한다.
 :::
 ::: 증명
-$a_X: X \rightarrow \{\ast\}$은 fiber가 $X$ 자신인 $n$차원 topological submersion이다. 상대 orientation sheaf $\operatorname{or}_{X/\{\ast\}}=\mathcal{H}^{-n}(\omega_X)$는 [\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋정의 1](/ko/math/algebraic_topology/Poincare_duality#def1){: data-lid="e2fsy" }의 orientation sheaf를 $k$ 계수로 옮긴 것이다. 실제로 chart 안의 열린 공 $B$에 대해 [명제 3](#prop3)과 [따름정리 5](#cor5)에 의해
+$a_X: X \rightarrow \{\ast\}$은 fiber가 $X$ 자신인 $n$차원 topological submersion이다. 상대 orientation sheaf $\operatorname{or}_{X/\{\ast\}}=\mathcal{H}^{-n}(\omega_X)$는 [\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋정의 1](/ko/math/algebraic_topology/Poincare_duality#def1){: data-lid="e2fsy" }의 orientation sheaf를 $k$ 계수로 옮긴 것이다. 실제로 chart 안의 열린 공 $B$에 대해 [명제 3](#prop3){: data-lid="q84e9" }과 [따름정리 5](#cor5){: data-lid="kmhg6" }에 의해
 
 $$H^{-n}(B,\omega_X)\cong H^n_c(B,k)^\vee\cong H^n(X,X\setminus B;k)^\vee\cong H_n(X,X\setminus B;k)$$
 
@@ -244,7 +244,7 @@ $$\mathcal{H}^{-2}(\omega_X)_0 \cong k^2, \qquad \mathcal{H}^{-1}(\omega_X)_0 \c
 
 $$\mathcal{H}^j(\omega_X)_0 = \varinjlim_{U \ni 0} H^j(U, \omega_U) = \varinjlim_{U \ni 0} H^j(U, \mathbf{D}_U k_U)$$
 
-이고, [따름정리 5](#cor5){: data-lid="siumx" }를 $U$ 위에서 $\mathcal{F}^\bullet = k_U$에 적용하면 $H^j(U, \mathbf{D}_U k_U) \cong H^{-j}_c(U, k)^\vee$이다. 이제 $0<\varepsilon$에 대해 $\lvert x\rvert,\lvert y\rvert<\varepsilon$으로 주어지는 근방 $U$의 compactly supported cohomology $H^\bullet_c(U, k)$를 계산하면 된다. $\varepsilon'<\varepsilon$에 대응하는 근방 $U'\subseteq U$에 대해 $H^\bullet_c(U',k)\rightarrow H^\bullet_c(U,k)$는 동형이므로 위의 colimit은 어느 한 $U$에서의 값과 같다. 이 morphism이 동형인 것은 아래의 long exact sequence가 $U'$과 $U$에 대해 호환되고, $0<\lvert z\rvert<\varepsilon'$과 $0<\lvert z\rvert<\varepsilon$으로 주어지는 두 punctured disk의 compactly supported cohomology가 [정리 9](#thm9)에 의해 서로 homotopy equivalent한 두 공간의 cohomology의 dual이기 때문이다.
+이고, [따름정리 5](#cor5){: data-lid="siumx" }를 $U$ 위에서 $\mathcal{F}^\bullet = k_U$에 적용하면 $H^j(U, \mathbf{D}_U k_U) \cong H^{-j}_c(U, k)^\vee$이다. 이제 $0<\varepsilon$에 대해 $\lvert x\rvert,\lvert y\rvert<\varepsilon$으로 주어지는 근방 $U$의 compactly supported cohomology $H^\bullet_c(U, k)$를 계산하면 된다. $\varepsilon'<\varepsilon$에 대응하는 근방 $U'\subseteq U$에 대해 $H^\bullet_c(U',k)\rightarrow H^\bullet_c(U,k)$는 동형이므로 위의 colimit은 어느 한 $U$에서의 값과 같다. 이 morphism이 동형인 것은 아래의 long exact sequence가 $U'$과 $U$에 대해 호환되고, $0<\lvert z\rvert<\varepsilon'$과 $0<\lvert z\rvert<\varepsilon$으로 주어지는 두 punctured disk의 compactly supported cohomology가 [정리 9](#thm9){: data-lid="176ax" }에 의해 서로 homotopy equivalent한 두 공간의 cohomology의 dual이기 때문이다.
 
 원점의 작은 근방 $U$는 두 복소직선 각각에서의 작은 원판 $\{x = 0, \lvert y\rvert < \varepsilon\}$과 $\{y = 0, \lvert x\rvert < \varepsilon\}$이 원점에서 한 점으로 붙은 공간, 곧 두 개의 열린 $2$-원판을 중심에서 접합한 공간이다. 원점을 중심으로 하는 작은 구면과 $X$의 교집합은 두 원 $S^1 \sqcup S^1$이다. $H^\bullet_c(U, k)$을 계산하기 위해 닫힌집합 $\{0\}$과 열린 보충집합 $V = U \setminus \{0\}$에 대한 [§고유 받음과 여섯 함자, ⁋정리 10](/ko/math/sheaf_theory/six_functors#thm10){: data-lid="3vwxg" }의 첫째 recollement triangle에 $R\Gamma_c(U, -)$을 적용한다. 보충집합 $V$는 두 개의 punctured disk, 즉 두 개의 $S^1 \times \mathbb{R}$의 disjoint union이다. 각 $S^1 \times \mathbb{R}$은 방향지어진 $2$차원 manifold이므로 [정리 9](#thm9){: data-lid="jm65t" }에 의해 $H^q_c(S^1 \times \mathbb{R}, k) \cong H^{2-q}(S^1 \times \mathbb{R}, k)^\vee \cong H^{2-q}(S^1, k)^\vee$ ($\mathbb{R}$이 가축이므로 Künneth에 의해 $H^\bullet(S^1 \times \mathbb{R}) \cong H^\bullet(S^1)$)이고, 이는 $q = 1$과 $q = 2$에서 각각 $k$, 그 외에는 $0$이다. 따라서 두 성분을 합하여
 

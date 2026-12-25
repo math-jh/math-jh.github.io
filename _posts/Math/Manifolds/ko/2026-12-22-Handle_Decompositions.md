@@ -18,13 +18,13 @@ $m$차원 manifold $M$ 위의 함수 $f\in C^\infty(M)$과 $a\in\mathbb{R}$에 �
 
 $$M^a=f^{-1}((-\infty,a])=\{p\in M\mid f(p)\leq a\}$$
 
-로 정의하자. $a$를 키우면 $M^a$는 점점 커져 $M$ 전체를 채운다. 이번 글에서는 $f$가 Morse function일 때 ([\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정의 3](/ko/math/symplectic_geometry/morse_stationary_phase#def3)) 이 과정에서 $M^a$가 어떻게 변하는지를 살펴본다. $a$가 critical value를 지나지 않는 동안 $M^a$는 diffeomorphism에 대하여 변하지 않으며, critical point 하나를 지날 때에는 그 점의 index에 의해 결정되는 모양의 조각이 하나 붙는다.
+로 정의하자. $a$를 키우면 $M^a$는 점점 커져 $M$ 전체를 채운다. 이번 글에서는 $f$가 Morse function일 때 ([\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정의 3](/ko/math/symplectic_geometry/morse_stationary_phase#def3){: data-lid="bz23u" }) 이 과정에서 $M^a$가 어떻게 변하는지를 살펴본다. $a$가 critical value를 지나지 않는 동안 $M^a$는 diffeomorphism에 대하여 변하지 않으며, critical point 하나를 지날 때에는 그 점의 index에 의해 결정되는 모양의 조각이 하나 붙는다.
 
 이 글에서 $D^k$는 $\mathbb{R}^k$의 closed unit disk $\{x\mid\lvert x\rvert\leq 1\}$을, $S^{k-1}$은 그 boundary를 뜻한다. $D^0$은 한 점이고 $S^{-1}=\emptyset$이다.
 
 ## Gradient flow
 
-$M^a$들을 비교하기 위해서는 $f$가 감소하는 방향으로 $M$의 점들을 움직이면 된다. 이러한 방향을 하나 정하기 위하여 $M$에 Riemannian metric $g$를 고정한다. ([\[리만기하학\] §리만 계량, ⁋정의 1](/ko/math/riemannian_geometry/Riemannian_metric#def1)) 각각의 coordinate system 위에서 $\mathbb{R}^m$의 표준적인 metric을 가져온 뒤 이들을 smooth partition of unity로 더하면 ([§미분다양체, §§Smooth partition of unity](/ko/math/manifolds/smooth_manifolds#smooth-partition-of-unity)), positive definite symmetric bilinear form들을 $0$ 이상이고 합이 $1$인 계수로 더한 것은 다시 positive definite이므로 이러한 $g$는 항상 존재한다.
+$M^a$들을 비교하기 위해서는 $f$가 감소하는 방향으로 $M$의 점들을 움직이면 된다. 이러한 방향을 하나 정하기 위하여 $M$에 Riemannian metric $g$를 고정한다. ([\[리만기하학\] §리만 계량, ⁋정의 1](/ko/math/riemannian_geometry/Riemannian_metric#def1){: data-lid="secz4" }) 각각의 coordinate system 위에서 $\mathbb{R}^m$의 표준적인 metric을 가져온 뒤 이들을 smooth partition of unity로 더하면 ([§미분다양체, §§Smooth partition of unity](/ko/math/manifolds/smooth_manifolds#smooth-partition-of-unity){: data-lid="cluwa" }), positive definite symmetric bilinear form들을 $0$ 이상이고 합이 $1$인 계수로 더한 것은 다시 positive definite이므로 이러한 $g$는 항상 존재한다.
 
 ::: 정의 1
 $f\in C^\infty(M)$의 *gradient vector field* $\nabla f$는 모든 $p\in M$과 $v\in T_pM$에 대하여
@@ -40,31 +40,31 @@ $$\frac{\dd{}}{\dd{t}}f(\gamma(t))=\dd{f}(-\nabla f(\gamma(t)))=-\lvert\nabla f(
 
 이므로 $f$는 gradient flow를 따라 감소한다.
 
-우리는 아래에서 $M^a$를 [§경계가 있는 다양체, ⁋정의 2](/ko/math/manifolds/manifolds_with_boundary#def2)의 의미에서 manifold with boundary로 볼 것이다.
+우리는 아래에서 $M^a$를 [§경계가 있는 다양체, ⁋정의 2](/ko/math/manifolds/manifolds_with_boundary#def2){: data-lid="6xbyu" }의 의미에서 manifold with boundary로 볼 것이다.
 
 ::: 보조정리 2
 $a$가 $f\in C^\infty(M)$의 regular value이면 $M^a$는 $f^{-1}(a)$를 boundary로 갖는 $m$차원 manifold with boundary이다.
 :::
 ::: 증명
-$\{f<a\}$는 $M$의 열린집합이다. $f(p)=a$이면 $\dd{f_p}\neq 0$이므로, [§부분다양체와 역함수 정리, ⁋따름정리 9](/ko/math/manifolds/submanifolds#cor9)에 의해 $p$ 근방의 coordinate system $(x^1,\ldots,x^m)$ 중 $x^m=a-f$인 것이 존재한다. 이 coordinate system에서 $M^a$는 $x^m\geq 0$으로 주어지고 $f^{-1}(a)$는 $x^m=0$으로 주어진다.
+$\{f<a\}$는 $M$의 열린집합이다. $f(p)=a$이면 $\dd{f_p}\neq 0$이므로, [§부분다양체와 역함수 정리, ⁋따름정리 9](/ko/math/manifolds/submanifolds#cor9){: data-lid="m5dtc" }에 의해 $p$ 근방의 coordinate system $(x^1,\ldots,x^m)$ 중 $x^m=a-f$인 것이 존재한다. 이 coordinate system에서 $M^a$는 $x^m\geq 0$으로 주어지고 $f^{-1}(a)$는 $x^m=0$으로 주어진다.
 :::
 
 ::: 보조정리 3
 $M$ 위의 벡터장 $X$의 support가 compact이면 $X$는 complete이다.
 :::
 ::: 증명
-[§벡터장, ⁋정리 6](/ko/math/manifolds/vector_fields#thm6)에 의해 각각의 $p\in M$은 적당한 열린근방 $U_p$와 $\varepsilon_p>0$을 가져, $U_p$의 모든 점에서 시작하는 integral curve가 $(-\varepsilon_p,\varepsilon_p)$에서 정의된다. $\supp X$를 이러한 $U_p$ 유한 개로 덮고 대응되는 $\varepsilon_p$들의 최솟값을 $\varepsilon$이라 하자. $\supp X$ 밖의 점에서 시작하는 integral curve는 상수함수이므로, 모든 점에서 시작하는 integral curve가 $(-\varepsilon,\varepsilon)$에서 정의된다. 만일 어떤 maximal integral curve의 정의역이 위로 bounded라면, 그 상한과의 차이가 $\varepsilon$보다 작은 시각의 점에서 다시 시작하는 integral curve를 이어 붙여 정의역을 늘릴 수 있으므로 모순이다. 아래로 bounded인 경우도 같다.
+[§벡터장, ⁋정리 6](/ko/math/manifolds/vector_fields#thm6){: data-lid="4qnww" }에 의해 각각의 $p\in M$은 적당한 열린근방 $U_p$와 $\varepsilon_p>0$을 가져, $U_p$의 모든 점에서 시작하는 integral curve가 $(-\varepsilon_p,\varepsilon_p)$에서 정의된다. $\supp X$를 이러한 $U_p$ 유한 개로 덮고 대응되는 $\varepsilon_p$들의 최솟값을 $\varepsilon$이라 하자. $\supp X$ 밖의 점에서 시작하는 integral curve는 상수함수이므로, 모든 점에서 시작하는 integral curve가 $(-\varepsilon,\varepsilon)$에서 정의된다. 만일 어떤 maximal integral curve의 정의역이 위로 bounded라면, 그 상한과의 차이가 $\varepsilon$보다 작은 시각의 점에서 다시 시작하는 integral curve를 이어 붙여 정의역을 늘릴 수 있으므로 모순이다. 아래로 bounded인 경우도 같다.
 :::
 
 ::: 정리 4
 $f\in C^\infty(M)$과 $a<b$에 대하여, $f^{-1}([a,b])$가 compact이고 critical point를 포함하지 않는다 하자. 그럼 diffeomorphism $\Psi:M\rightarrow M$이 존재하여 $\Psi(M^b)=M^a$이다. 특히 $M^a$와 $M^b$는 diffeomorphic하다. 또 $M^a$는 $M^b$의 strong deformation retract이다.
 :::
 ::: 증명
-$\Crit(f)$는 닫힌집합이고 $M$은 locally compact이므로, compact set $f^{-1}([a,b])$의 근방 중 compact이고 critical point를 포함하지 않는 것이 존재한다. [§Sard 정리와 횡단성, ⁋보조정리 11](/ko/math/manifolds/transversality#lem11)의 함수 유한 개 $\chi_1,\ldots,\chi_l$을 그 support가 모두 이 근방의 interior에 포함되고 $\chi_i^{-1}(1)$들이 $f^{-1}([a,b])$를 덮도록 택한 후 $\chi=1-\prod_i(1-\chi_i)$라 하면, $\chi:M\rightarrow[0,1]$은 $f^{-1}([a,b])$에서 $1$이고 support가 compact이며 $\supp\chi$는 critical point를 포함하지 않는다. 따라서
+$\Crit(f)$는 닫힌집합이고 $M$은 locally compact이므로, compact set $f^{-1}([a,b])$의 근방 중 compact이고 critical point를 포함하지 않는 것이 존재한다. [§Sard 정리와 횡단성, ⁋보조정리 11](/ko/math/manifolds/transversality#lem11){: data-lid="4u6x1" }의 함수 유한 개 $\chi_1,\ldots,\chi_l$을 그 support가 모두 이 근방의 interior에 포함되고 $\chi_i^{-1}(1)$들이 $f^{-1}([a,b])$를 덮도록 택한 후 $\chi=1-\prod_i(1-\chi_i)$라 하면, $\chi:M\rightarrow[0,1]$은 $f^{-1}([a,b])$에서 $1$이고 support가 compact이며 $\supp\chi$는 critical point를 포함하지 않는다. 따라서
 
 $$X=-\chi\frac{\nabla f}{\lvert\nabla f\rvert^2}$$
 
-은 support가 compact인 $C^\infty$ 벡터장이고, [보조정리 3](#lem3)에 의해 그 flow $\phi^t$는 모든 $t\in\mathbb{R}$에서 정의된 $M$의 diffeomorphism이다. $Xf=-\chi$이므로 임의의 $p\in M$에 대하여
+은 support가 compact인 $C^\infty$ 벡터장이고, [보조정리 3](#lem3){: data-lid="q9b66" }에 의해 그 flow $\phi^t$는 모든 $t\in\mathbb{R}$에서 정의된 $M$의 diffeomorphism이다. $Xf=-\chi$이므로 임의의 $p\in M$에 대하여
 
 $$-1\leq\frac{\dd{}}{\dd{t}}f(\phi^t(p))\leq 0$$
 
@@ -76,11 +76,11 @@ $\Psi=\phi^{b-a}$라 하자. $f(p)\leq a$이면 $f(\Psi(p))\leq a$이고, $a\leq
 
 $$r_t(p)=\begin{cases}p&f(p)\leq a\\\phi^{t(f(p)-a)}(p)&a\leq f(p)\leq b\end{cases}$$
 
-로 정의하면, 이는 $(p,t)$에 대하여 연속이고 $r_0$은 identity, $r_1(M^b)=M^a$이며 모든 $r_t$는 $M^a$의 점을 고정한다. 따라서 $M^a$는 $M^b$의 strong deformation retract이다. ([\[대수적 위상수학\] §호모토피, ⁋정의 9](/ko/math/algebraic_topology/homotopy#def9))
+로 정의하면, 이는 $(p,t)$에 대하여 연속이고 $r_0$은 identity, $r_1(M^b)=M^a$이며 모든 $r_t$는 $M^a$의 점을 고정한다. 따라서 $M^a$는 $M^b$의 strong deformation retract이다. ([\[대수적 위상수학\] §호모토피, ⁋정의 9](/ko/math/algebraic_topology/homotopy#def9){: data-lid="3ef26" })
 :::
 
 ::: 예시 5
-[정리 4](#thm4)에서 $f^{-1}([a,b])$가 compact라는 가정은 생략할 수 없다. $M=\mathbb{R}^2\setminus\{0\}$ 위에서 첫째 좌표 $f(x,y)=x$를 생각하면 $f$는 critical point를 갖지 않는다. 그러나 $M^{-1}=\{x\leq -1\}$은 contractible이고, $M^1=\{x\leq 1\}\setminus\{0\}$은 원점을 중심으로 하는 반지름 $1/2$인 원과 homotopically equivalent하므로 $M^{-1}$과 $M^1$은 homotopically equivalent하지 않다. 이 경우 벡터장 $-\partial/\partial x$를 따라 $x$축의 양의 부분에 있는 점들을 움직이면 유한한 시간 안에 $M$에 속하지 않는 원점에 도달하므로, 정리의 증명에서 사용한 flow가 정의되지 않는다.
+[정리 4](#thm4){: data-lid="uelke" }에서 $f^{-1}([a,b])$가 compact라는 가정은 생략할 수 없다. $M=\mathbb{R}^2\setminus\{0\}$ 위에서 첫째 좌표 $f(x,y)=x$를 생각하면 $f$는 critical point를 갖지 않는다. 그러나 $M^{-1}=\{x\leq -1\}$은 contractible이고, $M^1=\{x\leq 1\}\setminus\{0\}$은 원점을 중심으로 하는 반지름 $1/2$인 원과 homotopically equivalent하므로 $M^{-1}$과 $M^1$은 homotopically equivalent하지 않다. 이 경우 벡터장 $-\partial/\partial x$를 따라 $x$축의 양의 부분에 있는 점들을 움직이면 유한한 시간 안에 $M$에 속하지 않는 원점에 도달하므로, 정리의 증명에서 사용한 flow가 정의되지 않는다.
 :::
 
 ## Handle
@@ -113,13 +113,13 @@ $$\Theta:N\cup_\varphi(D^\lambda\times D^{m-\lambda})\rightarrow N'$$
 $f\in C^\infty(M)$의 critical point $p$가 nondegenerate이고 index가 $\lambda$라 하고, $c=f(p)$라 하자. 적당한 $\varepsilon_0>0$에 대하여 $f^{-1}([c-\varepsilon_0,c+\varepsilon_0])$이 compact이고 $p$ 외의 critical point를 포함하지 않는다면, 충분히 작은 모든 $\varepsilon>0$에 대하여 $M^{c+\varepsilon}$은 $M^{c-\varepsilon}$에 $\lambda$-handle을 붙여 얻어진다.
 :::
 ::: 증명
-[\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정리 6](/ko/math/symplectic_geometry/morse_stationary_phase#thm6)에 의해 $p$의 열린근방 $U$와, $p$를 원점으로 보내는 coordinate system $(x,y):U\rightarrow\mathbb{R}^\lambda\times\mathbb{R}^{m-\lambda}$가 존재하여 $U$에서
+[\[사교기하학\] §Morse 이론과 stationary phase 근사, ⁋정리 6](/ko/math/symplectic_geometry/morse_stationary_phase#thm6){: data-lid="kq7jw" }에 의해 $p$의 열린근방 $U$와, $p$를 원점으로 보내는 coordinate system $(x,y):U\rightarrow\mathbb{R}^\lambda\times\mathbb{R}^{m-\lambda}$가 존재하여 $U$에서
 
 $$f=c-\xi+\eta,\qquad\xi=\lvert x\rvert^2,\quad\eta=\lvert y\rvert^2$$
 
 이다. $\varepsilon<\varepsilon_0$을 원점을 중심으로 하는 반지름 $\sqrt{2\varepsilon}$인 닫힌 공이 $U$의 image에 포함되도록 작게 택하고, $U$에서 $r=\xi+2\eta$라 하자. $\{r\leq 2\varepsilon\}$은 이 닫힌 공에 포함되므로 $M$의 compact set이다.
 
-우리는 $f$를 $p$의 근방에서만 줄여, $\{F\leq c+\varepsilon\}=M^{c+\varepsilon}$이면서 $F(p)<c-\varepsilon$인 함수 $F$를 만든다. 그럼 $F$는 $c-\varepsilon$과 $c+\varepsilon$ 사이에서 critical value를 갖지 않으므로 [정리 4](#thm4)에 의해 $M^{c+\varepsilon}$은 $\{F\leq c-\varepsilon\}$과 diffeomorphic하고, 이 집합과 $M^{c-\varepsilon}$의 차이가 handle임을 보이면 된다.
+우리는 $f$를 $p$의 근방에서만 줄여, $\{F\leq c+\varepsilon\}=M^{c+\varepsilon}$이면서 $F(p)<c-\varepsilon$인 함수 $F$를 만든다. 그럼 $F$는 $c-\varepsilon$과 $c+\varepsilon$ 사이에서 critical value를 갖지 않으므로 [정리 4](#thm4){: data-lid="ho9by" }에 의해 $M^{c+\varepsilon}$은 $\{F\leq c-\varepsilon\}$과 diffeomorphic하고, 이 집합과 $M^{c-\varepsilon}$의 차이가 handle임을 보이면 된다.
 
 **1단계: 함수의 수정.** $t>0$에서 $\theta(t)=e^{-1/t}$, $t\leq 0$에서 $\theta(t)=0$이라 하고
 
@@ -137,7 +137,7 @@ $$\dd{F}=-(1+\mu'(r))\dd{\xi}+(1-2\mu'(r))\dd{\eta}$$
 
 이고 두 계수의 부호는 각각 음과 양이므로, $\dd{F}=0$인 것은 $x=0$이고 $y=0$인 것과 같다. 셋째로 $F^{-1}([c-\varepsilon,c+\varepsilon])$은 compact이고 critical point를 포함하지 않는다. $F\leq f$와 첫째 성질로부터 이 집합은 $f^{-1}([c-\varepsilon,c+\varepsilon])$의 closed subset이므로 compact이고, 이 집합이 포함할 수 있는 critical point는 $p$뿐인데 (1)에 의해 $F(p)=c-\mu(0)\leq c-5\varepsilon/4<c-\varepsilon$이기 때문이다.
 
-$N'=F^{-1}((-\infty,c-\varepsilon])$이라 하면, [정리 4](#thm4)를 $F$에 적용하여 $M^{c+\varepsilon}$과 $N'$이 diffeomorphic함을 안다. 따라서 $N'$이 $M^{c-\varepsilon}$에 $\lambda$-handle을 붙여 얻어짐을 보이면 충분하다.
+$N'=F^{-1}((-\infty,c-\varepsilon])$이라 하면, [정리 4](#thm4){: data-lid="x717p" }를 $F$에 적용하여 $M^{c+\varepsilon}$과 $N'$이 diffeomorphic함을 안다. 따라서 $N'$이 $M^{c-\varepsilon}$에 $\lambda$-handle을 붙여 얻어짐을 보이면 충분하다.
 
 **2단계: 더해진 영역.** $F\leq f$이므로 $M^{c-\varepsilon}\subseteq N'$이다. $f>c-\varepsilon\geq F$인 점은 $\mu(r)>0$, 즉 $r<2\varepsilon$을 만족하므로
 
@@ -179,7 +179,7 @@ $$B\geq\frac{5}{4}\varepsilon-\frac{3}{4}s\varepsilon-(1-s)\varepsilon>0$$
 
 $$x=\sqrt{\varepsilon+\eta}u,\qquad y=\sqrt{\eta+\tilde{B}}v$$
 
-뿐이다. 따라서 $\Phi$는 전단사함수이고, $H$가 compact이므로 [\[위상수학\] §옹골공간, ⁋명제 9](/ko/math/topology/compact_spaces#prop9)에 의해 homeomorphism이다. $K$ 밖에서는 $\mu(r)>0$이므로 $\tilde{B}$와 $\Phi$는 $C^\infty$이다. 또 $\eta$는 $(s,\tau)$로부터 방정식
+뿐이다. 따라서 $\Phi$는 전단사함수이고, $H$가 compact이므로 [\[위상수학\] §옹골공간, ⁋명제 9](/ko/math/topology/compact_spaces#prop9){: data-lid="5pltl" }에 의해 homeomorphism이다. $K$ 밖에서는 $\mu(r)>0$이므로 $\tilde{B}$와 $\Phi$는 $C^\infty$이다. 또 $\eta$는 $(s,\tau)$로부터 방정식
 
 $$\tau(\eta+\tilde{B}(s,\eta))-\eta=0$$
 
@@ -204,24 +204,24 @@ $$\Theta:M^{c-\varepsilon}\cup_\varphi(D^\lambda\times D^{m-\lambda})\rightarrow
 
 위의 증명에서 $\lambda=0$이거나 $\lambda=m$이면 $x$ 또는 $y$가 없으므로 $s$ 또는 $\tau$에 대한 부분을 생략하면 된다. 이 때 $K=\emptyset$이다.
 
-$a<c<b$이고 $f^{-1}([a,b])$가 compact이며 $p$ 외의 critical point를 포함하지 않으면, [정리 4](#thm4)에 의해 $M^a$와 $M^{c-\varepsilon}$, $M^{c+\varepsilon}$과 $M^b$가 각각 diffeomorphic하므로 $M^b$는 $M^a$에 $\lambda$-handle을 붙여 얻어진다.
+$a<c<b$이고 $f^{-1}([a,b])$가 compact이며 $p$ 외의 critical point를 포함하지 않으면, [정리 4](#thm4){: data-lid="025wt" }에 의해 $M^a$와 $M^{c-\varepsilon}$, $M^{c+\varepsilon}$과 $M^b$가 각각 diffeomorphic하므로 $M^b$는 $M^a$에 $\lambda$-handle을 붙여 얻어진다.
 
-Handle의 homotopy type은 core만으로 정해진다. 연속함수 $\varphi_0:S^{\lambda-1}\rightarrow X$에 대하여, $X$에 $\varphi_0$을 attaching map으로 하여 $\lambda$-cell을 하나 붙인 공간을 $X\cup_{\varphi_0}D^\lambda$로 적는다. ([\[대수적 위상수학\] §CW 복체, §§CW complex의 정의](/ko/math/algebraic_topology/cw_complexes#cw-complex의-정의))
+Handle의 homotopy type은 core만으로 정해진다. 연속함수 $\varphi_0:S^{\lambda-1}\rightarrow X$에 대하여, $X$에 $\varphi_0$을 attaching map으로 하여 $\lambda$-cell을 하나 붙인 공간을 $X\cup_{\varphi_0}D^\lambda$로 적는다. ([\[대수적 위상수학\] §CW 복체, §§CW complex의 정의](/ko/math/algebraic_topology/cw_complexes#cw-complex의-정의){: data-lid="n2alu" })
 
 ::: 따름정리 8
-[정리 7](#thm7)의 상황에서, $M^{c+\varepsilon}$은 $M^{c-\varepsilon}$에 $\lambda$-cell을 하나 붙인 공간과 homotopically equivalent하다. 이 때 cell의 attaching map은 $\varphi_0(u)=\varphi(u,0)$이다.
+[정리 7](#thm7){: data-lid="ydou1" }의 상황에서, $M^{c+\varepsilon}$은 $M^{c-\varepsilon}$에 $\lambda$-cell을 하나 붙인 공간과 homotopically equivalent하다. 이 때 cell의 attaching map은 $\varphi_0(u)=\varphi(u,0)$이다.
 :::
 ::: 증명
 $D^\lambda\times D^{m-\lambda}$에서 부분공간 $(D^\lambda\times\{0\})\cup(S^{\lambda-1}\times D^{m-\lambda})$로의 함수 $\rho$를
 
 $$\rho(u,v)=\begin{cases}\left(\frac{2}{2-\lvert v\rvert}u,0\right)&\lvert u\rvert\leq 1-\lvert v\rvert/2\\\left(\frac{u}{\lvert u\rvert},\left(2-\frac{2-\lvert v\rvert}{\lvert u\rvert}\right)\frac{v}{\lvert v\rvert}\right)&\lvert u\rvert\geq 1-\lvert v\rvert/2\end{cases}$$
 
-로 정의하자. $\lvert u\rvert=1-\lvert v\rvert/2$이면 두 식은 모두 $(u/\lvert u\rvert,0)$이고, $v\rightarrow 0$일 때 둘째 식의 둘째 성분의 길이는 $\lvert v\rvert$ 이하이므로 $\rho$는 연속이다. $\rho$는 위의 부분공간의 점을 고정하고, $D^\lambda\times D^{m-\lambda}$는 convex이므로 $(z,t)\mapsto(1-t)z+t\rho(z)$는 이 부분공간으로의 strong deformation retraction이다. 이는 $S^{\lambda-1}\times D^{m-\lambda}$의 점을 고정하므로, $M^{c-\varepsilon}$에서의 identity와 함께 $M^{c-\varepsilon}\cup_\varphi(D^\lambda\times D^{m-\lambda})$에서 $M^{c-\varepsilon}\cup_{\varphi_0}D^\lambda$로의 strong deformation retraction을 정의한다. 이제 [정리 7](#thm7)을 적용하면 된다.
+로 정의하자. $\lvert u\rvert=1-\lvert v\rvert/2$이면 두 식은 모두 $(u/\lvert u\rvert,0)$이고, $v\rightarrow 0$일 때 둘째 식의 둘째 성분의 길이는 $\lvert v\rvert$ 이하이므로 $\rho$는 연속이다. $\rho$는 위의 부분공간의 점을 고정하고, $D^\lambda\times D^{m-\lambda}$는 convex이므로 $(z,t)\mapsto(1-t)z+t\rho(z)$는 이 부분공간으로의 strong deformation retraction이다. 이는 $S^{\lambda-1}\times D^{m-\lambda}$의 점을 고정하므로, $M^{c-\varepsilon}$에서의 identity와 함께 $M^{c-\varepsilon}\cup_\varphi(D^\lambda\times D^{m-\lambda})$에서 $M^{c-\varepsilon}\cup_{\varphi_0}D^\lambda$로의 strong deformation retraction을 정의한다. 이제 [정리 7](#thm7){: data-lid="zu1d8" }을 적용하면 된다.
 :::
 
 ## CW complex로서의 homotopy type
 
-Cell이 유한 개인 CW complex를 *finite CW complex*라 부르자. ([\[대수적 위상수학\] §CW 복체, ⁋정의 1](/ko/math/algebraic_topology/cw_complexes#def1)) CW complex $X$의 $k$-skeleton은 $X^k$로 적는다. $f$의 critical point를 하나씩 지날 때마다 cell이 하나씩 붙으므로 $M$이 이러한 공간과 homotopically equivalent할 것으로 기대할 수 있다. 다만 [따름정리 8](#cor8)은 $M^{c-\varepsilon}$ 자체에 cell을 붙이는 것이고, 그 attaching map의 image가 낮은 차원의 cell들에 포함된다는 보장도 없다. 다음 두 보조정리가 이를 해결한다.
+Cell이 유한 개인 CW complex를 *finite CW complex*라 부르자. ([\[대수적 위상수학\] §CW 복체, ⁋정의 1](/ko/math/algebraic_topology/cw_complexes#def1){: data-lid="zwih8" }) CW complex $X$의 $k$-skeleton은 $X^k$로 적는다. $f$의 critical point를 하나씩 지날 때마다 cell이 하나씩 붙으므로 $M$이 이러한 공간과 homotopically equivalent할 것으로 기대할 수 있다. 다만 [따름정리 8](#cor8){: data-lid="33nne" }은 $M^{c-\varepsilon}$ 자체에 cell을 붙이는 것이고, 그 attaching map의 image가 낮은 차원의 cell들에 포함된다는 보장도 없다. 다음 두 보조정리가 이를 해결한다.
 
 ::: 보조정리 9
 $\lambda\geq 1$이라 하자.
@@ -232,7 +232,7 @@ $\lambda\geq 1$이라 하자.
 ::: 증명
 $D^\lambda$의 점을 $tu$ ($0\leq t\leq 1$, $u\in S^{\lambda-1}$)로 적는다.
 
-1. 이는 [\[대수적 위상수학\] §CW 복체, ⁋따름정리 8](/ko/math/algebraic_topology/cw_complexes#cor8)의 둘째 결과이지만, 아래에서 homotopy equivalence의 구체적인 식이 필요하므로 이를 직접 적는다. $(\varphi_t)$가 $\varphi_0$과 $\varphi_1$ 사이의 homotopy라 하자. $k:X\cup_{\varphi_0}D^\lambda\rightarrow X\cup_{\varphi_1}D^\lambda$를 $X$에서 identity이고
+1. 이는 [\[대수적 위상수학\] §CW 복체, ⁋따름정리 8](/ko/math/algebraic_topology/cw_complexes#cor8){: data-lid="f1usi" }의 둘째 결과이지만, 아래에서 homotopy equivalence의 구체적인 식이 필요하므로 이를 직접 적는다. $(\varphi_t)$가 $\varphi_0$과 $\varphi_1$ 사이의 homotopy라 하자. $k:X\cup_{\varphi_0}D^\lambda\rightarrow X\cup_{\varphi_1}D^\lambda$를 $X$에서 identity이고
 
     $$k(tu)=\begin{cases}2tu&0\leq t\leq 1/2\\\varphi_{2-2t}(u)&1/2\leq t\leq 1\end{cases}$$
 
@@ -254,7 +254,7 @@ $D^\lambda$의 점을 $tu$ ($0\leq t\leq 1$, $u\in S^{\lambda-1}$)로 적는다.
 $\lambda\geq 1$이고 $Y$가 finite CW complex이면, 임의의 연속함수 $\psi:S^{\lambda-1}\rightarrow Y$는 image가 $Y^{\lambda-1}$에 포함되는 함수와 homotopic하다.
 :::
 ::: 증명
-$S^{\lambda-1}$은 차원이 $\lambda-1$인 CW complex이다. $\lambda\geq 2$이면 $0$-cell 하나에 $(\lambda-1)$-cell 하나를 붙인 것이고, $\lambda=1$이면 두 개의 $0$-cell이다. 따라서 [\[대수적 위상수학\] §CW 복체, ⁋정리 18](/ko/math/algebraic_topology/cw_complexes#thm18)에 의해 $\psi$는 cellular map과 homotopic하고, cellular map은 $S^{\lambda-1}$을 $Y^{\lambda-1}$로 보낸다.
+$S^{\lambda-1}$은 차원이 $\lambda-1$인 CW complex이다. $\lambda\geq 2$이면 $0$-cell 하나에 $(\lambda-1)$-cell 하나를 붙인 것이고, $\lambda=1$이면 두 개의 $0$-cell이다. 따라서 [\[대수적 위상수학\] §CW 복체, ⁋정리 18](/ko/math/algebraic_topology/cw_complexes#thm18){: data-lid="gx1qt" }에 의해 $\psi$는 cellular map과 homotopic하고, cellular map은 $S^{\lambda-1}$을 $Y^{\lambda-1}$로 보낸다.
 :::
 
 ::: 정리 11
@@ -264,33 +264,33 @@ Morse function $f:M\rightarrow\mathbb{R}$에 대하여, 모든 $M^a$가 compact�
 2. $f$의 critical point가 유한 개이면, $M$은 index $\lambda$인 critical point 하나마다 $\lambda$-cell을 하나씩 갖는 finite CW complex와 homotopically equivalent하다.
 :::
 ::: 증명
-1. 우선 $M^a$의 서로 다른 critical point들이 서로 다른 critical value를 갖는다고 가정해도 됨을 보인다. $M^{a+1}$은 유한 개의 critical point만을 포함하므로, $[a-\varepsilon,a+\varepsilon]$이 critical value를 포함하지 않도록 하는 $0<\varepsilon<1$이 존재한다. [§Morse function, ⁋명제 8](/ko/math/manifolds/morse_functions#prop8)을 열린집합 $O=\{\lvert f-a\rvert>\varepsilon\}$과 $\varepsilon$에 적용하여 Morse function $g$를 얻자. $f<a-\varepsilon$이면 $g<a$이고 $f>a+\varepsilon$이면 $g>a$이며, 그 밖의 점에서는 $g=f$이므로 $\{g\leq a\}=M^a$이다. 또 $g\geq f-\varepsilon$이므로 $\{g\leq b\}$는 항상 $M^{b+\varepsilon}$의 closed subset이고, 따라서 compact이다. $g$는 $f$와 critical point 및 그 index가 같으므로 $f$를 $g$로 바꾸어도 된다.
+1. 우선 $M^a$의 서로 다른 critical point들이 서로 다른 critical value를 갖는다고 가정해도 됨을 보인다. $M^{a+1}$은 유한 개의 critical point만을 포함하므로, $[a-\varepsilon,a+\varepsilon]$이 critical value를 포함하지 않도록 하는 $0<\varepsilon<1$이 존재한다. [§Morse function, ⁋명제 8](/ko/math/manifolds/morse_functions#prop8){: data-lid="n6834" }을 열린집합 $O=\{\lvert f-a\rvert>\varepsilon\}$과 $\varepsilon$에 적용하여 Morse function $g$를 얻자. $f<a-\varepsilon$이면 $g<a$이고 $f>a+\varepsilon$이면 $g>a$이며, 그 밖의 점에서는 $g=f$이므로 $\{g\leq a\}=M^a$이다. 또 $g\geq f-\varepsilon$이므로 $\{g\leq b\}$는 항상 $M^{b+\varepsilon}$의 closed subset이고, 따라서 compact이다. $g$는 $f$와 critical point 및 그 index가 같으므로 $f$를 $g$로 바꾸어도 된다.
 
-    이제 $M^a$에 속하는 critical value들을 $c_1<\cdots<c_k$라 하고 $a_0<c_1<a_1<c_2<\cdots<c_k<a_k=a$라 하자. $M\neq\emptyset$이면 $f$는 최솟값을 갖고 이는 critical value이므로 $M^{a_0}=\emptyset$이다. $M^{a_{i-1}}$에서 finite CW complex $Y$로의 homotopy equivalence $h$가 존재한다 하고, $c_i$에 대응되는 critical point의 index를 $\lambda$라 하자. [정리 4](#thm4)와 [따름정리 8](#cor8)에 의해 $M^{a_i}$는 어떤 연속함수 $\varphi_0:S^{\lambda-1}\rightarrow M^{a_{i-1}}$에 대하여 $M^{a_{i-1}}\cup_{\varphi_0}D^\lambda$와 homotopically equivalent하다. $\lambda=0$이면 이는 $Y$와 한 점의 분리합집합과 homotopically equivalent하다. $\lambda\geq 1$이면 [보조정리 10](#lem10)에 의해 $h\circ\varphi_0$과 homotopic하고 image가 $Y^{\lambda-1}$에 포함되는 $\psi$가 존재하고, [보조정리 9](#lem9)에 의해
+    이제 $M^a$에 속하는 critical value들을 $c_1<\cdots<c_k$라 하고 $a_0<c_1<a_1<c_2<\cdots<c_k<a_k=a$라 하자. $M\neq\emptyset$이면 $f$는 최솟값을 갖고 이는 critical value이므로 $M^{a_0}=\emptyset$이다. $M^{a_{i-1}}$에서 finite CW complex $Y$로의 homotopy equivalence $h$가 존재한다 하고, $c_i$에 대응되는 critical point의 index를 $\lambda$라 하자. [정리 4](#thm4){: data-lid="4m6f7" }와 [따름정리 8](#cor8){: data-lid="ilmo6" }에 의해 $M^{a_i}$는 어떤 연속함수 $\varphi_0:S^{\lambda-1}\rightarrow M^{a_{i-1}}$에 대하여 $M^{a_{i-1}}\cup_{\varphi_0}D^\lambda$와 homotopically equivalent하다. $\lambda=0$이면 이는 $Y$와 한 점의 분리합집합과 homotopically equivalent하다. $\lambda\geq 1$이면 [보조정리 10](#lem10){: data-lid="shm8v" }에 의해 $h\circ\varphi_0$과 homotopic하고 image가 $Y^{\lambda-1}$에 포함되는 $\psi$가 존재하고, [보조정리 9](#lem9){: data-lid="1cgsg" }에 의해
 
     $$M^{a_{i-1}}\cup_{\varphi_0}D^\lambda\simeq Y\cup_{h\circ\varphi_0}D^\lambda\simeq Y\cup_\psi D^\lambda$$
 
     이다. $\psi$의 image가 $Y^{\lambda-1}$에 포함되므로 $Y\cup_\psi D^\lambda$는 $Y$에 $\lambda$-cell을 하나 추가한 finite CW complex이다. 이를 $i=1,\ldots,k$에 대하여 반복하면 된다.
-2. $a$를 모든 critical value보다 크게 택하자. $\{f>a'\}$이 critical point를 포함하지 않는 $a'<a$를 택하고, $\{f\geq a\}$에서 $1$이며 $\{f\leq a'\}$의 근방에서 $0$인 $C^\infty$ 함수 $\chi:M\rightarrow[0,1]$에 대하여 $X=-\chi\nabla f/\lvert\nabla f\rvert^2$이라 하자. $X$의 integral curve를 따라 $f$는 증가하지 않으므로, $p$에서 시작하는 integral curve는 $t\geq 0$에서 compact set $M^{f(p)}$에 머무르고 따라서 모든 $t\geq 0$에 대하여 정의된다. 이제 [정리 4](#thm4)의 증명에서와 같이 $f(p)\geq a$인 점에서 $r_t(p)=\phi^{t(f(p)-a)}(p)$, $M^a$에서 $r_t(p)=p$로 정의하면 $M^a$는 $M$의 strong deformation retract이고, 첫째 결과에 의해 원하는 결과를 얻는다.
+2. $a$를 모든 critical value보다 크게 택하자. $\{f>a'\}$이 critical point를 포함하지 않는 $a'<a$를 택하고, $\{f\geq a\}$에서 $1$이며 $\{f\leq a'\}$의 근방에서 $0$인 $C^\infty$ 함수 $\chi:M\rightarrow[0,1]$에 대하여 $X=-\chi\nabla f/\lvert\nabla f\rvert^2$이라 하자. $X$의 integral curve를 따라 $f$는 증가하지 않으므로, $p$에서 시작하는 integral curve는 $t\geq 0$에서 compact set $M^{f(p)}$에 머무르고 따라서 모든 $t\geq 0$에 대하여 정의된다. 이제 [정리 4](#thm4){: data-lid="3pf4g" }의 증명에서와 같이 $f(p)\geq a$인 점에서 $r_t(p)=\phi^{t(f(p)-a)}(p)$, $M^a$에서 $r_t(p)=p$로 정의하면 $M^a$는 $M$의 strong deformation retract이고, 첫째 결과에 의해 원하는 결과를 얻는다.
 :::
 
 $M$이 compact이면 가정은 항상 성립하므로, compact manifold 위의 Morse function은 $M$의 homotopy type에 대한 CW complex를 준다. 다만 critical point와 index만으로는 cell의 개수와 차원만이 정해지고, attaching map은 정해지지 않는다.
 
 ::: 예시 12
-[§Morse function, ⁋예시 7](/ko/math/manifolds/morse_functions#ex7)의 $\CP^n$ 위의 Morse function $f$는 index가 $0,2,\ldots,2n$인 critical point를 하나씩 갖는다. 따라서 $\CP^n$은 $0,2,\ldots,2n$차원의 cell을 하나씩 갖는 CW complex와 homotopically equivalent하다. 이 경우에는 sublevel set을 직접 볼 수 있다. $c_j<a<c_{j+1}$이라 하고, $z=(z',z'')$에서 $z'$을 처음 $j+1$개의 좌표라 하자. $f([z])\leq a$는
+[§Morse function, ⁋예시 7](/ko/math/manifolds/morse_functions#ex7){: data-lid="wr2kt" }의 $\CP^n$ 위의 Morse function $f$는 index가 $0,2,\ldots,2n$인 critical point를 하나씩 갖는다. 따라서 $\CP^n$은 $0,2,\ldots,2n$차원의 cell을 하나씩 갖는 CW complex와 homotopically equivalent하다. 이 경우에는 sublevel set을 직접 볼 수 있다. $c_j<a<c_{j+1}$이라 하고, $z=(z',z'')$에서 $z'$을 처음 $j+1$개의 좌표라 하자. $f([z])\leq a$는
 
 $$\sum_{k\leq j}(a-c_k)\lvert z_k\rvert^2\geq\sum_{k>j}(c_k-a)\lvert z_k\rvert^2$$
 
 과 같고 양변의 계수는 모두 양수이다. 따라서 $M^a$의 점에서 $z'\neq 0$이고, $0\leq t\leq 1$에 대하여 $[z',(1-t)z'']$도 $M^a$에 속하므로, 이는 $M^a$에서 $\{z''=0\}=\CP^j$로의 strong deformation retraction을 준다. 즉 $a$가 $c_{j+1}$을 지날 때 $M^a$의 homotopy type은 $\CP^j$에서, 여기에 $(2j+2)$-cell을 하나 붙인 $\CP^{j+1}$로 바뀐다.
 
-[§Morse function, ⁋예시 6](/ko/math/manifolds/morse_functions#ex6)의 torus의 height function은 index가 $0,1,1,2$인 네 개의 critical point를 가지므로, torus는 $0$-cell 하나, $1$-cell 두 개, $2$-cell 하나로 이루어진 CW complex와 homotopically equivalent하다. $M^a$는 최소점을 지난 뒤 나머지 세 critical point를 지날 때마다 다음과 같이 바뀐다.
+[§Morse function, ⁋예시 6](/ko/math/manifolds/morse_functions#ex6){: data-lid="tla1l" }의 torus의 height function은 index가 $0,1,1,2$인 네 개의 critical point를 가지므로, torus는 $0$-cell 하나, $1$-cell 두 개, $2$-cell 하나로 이루어진 CW complex와 homotopically equivalent하다. $M^a$는 최소점을 지난 뒤 나머지 세 critical point를 지날 때마다 다음과 같이 바뀐다.
 
 {% diagram Math/Manifolds/Handle_Decompositions-3.svg width="41.74em" alt="세워 놓은 torus의 sublevel set M^a가 0-handle, 1-handle, 1-handle, 2-handle을 차례로 붙여 커지는 과정" %}
 :::
 
 ## Handle decomposition
 
-[정리 11](#thm11)은 homotopy type에 대한 결과이지만, compact manifold의 경우 [정리 7](#thm7)은 $M$ 자체를 handle들로 나누어 준다.
+[정리 11](#thm11){: data-lid="wnuly" }은 homotopy type에 대한 결과이지만, compact manifold의 경우 [정리 7](#thm7){: data-lid="p8zrk" }은 $M$ 자체를 handle들로 나누어 준다.
 
 ::: 정의 13
 Compact manifold $M$의 *handle decomposition*은 compact manifold with boundary들의 열
@@ -304,7 +304,7 @@ $$\emptyset=N_0,N_1,\ldots,N_k=M$$
 Compact manifold $M$ 위의 Morse function $f$에 대하여, $f$의 index $\lambda$인 critical point 하나마다 $\lambda$-handle을 하나씩 갖는 $M$의 handle decomposition이 존재한다. 특히 모든 compact manifold는 handle decomposition을 갖는다.
 :::
 ::: 증명
-[§Morse function, ⁋명제 8](/ko/math/manifolds/morse_functions#prop8)에 의해 critical point와 index를 바꾸지 않고 $f$의 critical value들이 모두 다르다고 가정할 수 있다. 이들을 $c_1<\cdots<c_k$라 하고 $a_0<c_1<a_1<\cdots<c_k<a_k$라 하자. $N_i=M^{a_i}$라 하면 $N_0=\emptyset$, $N_k=M$이고, [정리 7](#thm7)과 [정리 4](#thm4)에 의해 $N_i$는 $N_{i-1}$에 handle을 하나 붙여 얻어지며 그 index는 $c_i$에 대응되는 critical point의 index이다. Morse function의 존재는 [§Morse function, ⁋따름정리 4](/ko/math/manifolds/morse_functions#cor4)에서 보였다.
+[§Morse function, ⁋명제 8](/ko/math/manifolds/morse_functions#prop8){: data-lid="u73sp" }에 의해 critical point와 index를 바꾸지 않고 $f$의 critical value들이 모두 다르다고 가정할 수 있다. 이들을 $c_1<\cdots<c_k$라 하고 $a_0<c_1<a_1<\cdots<c_k<a_k$라 하자. $N_i=M^{a_i}$라 하면 $N_0=\emptyset$, $N_k=M$이고, [정리 7](#thm7){: data-lid="g24dm" }과 [정리 4](#thm4){: data-lid="lbd0p" }에 의해 $N_i$는 $N_{i-1}$에 handle을 하나 붙여 얻어지며 그 index는 $c_i$에 대응되는 critical point의 index이다. Morse function의 존재는 [§Morse function, ⁋따름정리 4](/ko/math/manifolds/morse_functions#cor4){: data-lid="xghey" }에서 보였다.
 :::
 
 $f$가 Morse function이면 $-f$도 Morse function이고, $\Hess_p(-f)=-\Hess_p(f)$이므로 $f$에 대한 index가 $\lambda$인 critical point의 $-f$에 대한 index는 $m-\lambda$이다. 따라서 $-f$가 주는 handle decomposition은 $f$가 주는 것의 $\lambda$-handle마다 $(m-\lambda)$-handle을 하나씩 갖는다. 이 때 core와 cocore의 역할이 서로 바뀐다.
@@ -316,13 +316,13 @@ $D^2$에 $1$-handle $D^1\times D^1$을 붙이자. Attaching map은 두 구간의
 
 {% diagram Math/Manifolds/Handle_Decompositions-4.svg width="32.56em" alt="D^2에 1-handle을 붙이는 두 방법: 왼쪽은 환형 영역, 오른쪽은 Möbius band이다" %}
 
-두 경우에서 $\varphi_0:\{\pm 1\}\rightarrow S^1$은 homotopic하므로 handle을 core로 줄인 뒤 [보조정리 9](#lem9)를 적용하면 두 공간은 homotopically equivalent하지만, 환형 영역은 orientable이고 Möbius band는 그렇지 않으므로 두 공간은 diffeomorphic하지 않다.
+두 경우에서 $\varphi_0:\{\pm 1\}\rightarrow S^1$은 homotopic하므로 handle을 core로 줄인 뒤 [보조정리 9](#lem9){: data-lid="drhb6" }를 적용하면 두 공간은 homotopically equivalent하지만, 환형 영역은 orientable이고 Möbius band는 그렇지 않으므로 두 공간은 diffeomorphic하지 않다.
 
-둘째 경우는 real projective plane $\RP^2$에서 나타난다. ([§미분다양체의 예시들, ⁋예시 8](/ko/math/manifolds/examples_of_manifolds#ex8)) $\RP^2$ 위의 함수
+둘째 경우는 real projective plane $\RP^2$에서 나타난다. ([§미분다양체의 예시들, ⁋예시 8](/ko/math/manifolds/examples_of_manifolds#ex8){: data-lid="a1nbp" }) $\RP^2$ 위의 함수
 
 $$f([x_0:x_1:x_2])=\frac{x_1^2+2x_2^2}{x_0^2+x_1^2+x_2^2}$$
 
-에 [§Morse function, ⁋예시 7](/ko/math/manifolds/morse_functions#ex7)의 계산을 실수에 대하여 반복하면, $f$는 critical value가 $0,1,2$이고 index가 차례대로 $0,1,2$인 세 critical point를 갖는 Morse function이다. $0<a<1$이면 $M^a$는 $0$-handle, 즉 $D^2$이다. $1<a<2$이면 $M^a$는 $S^2$에서 두 점 $(0,0,\pm 1)$을 각각 포함하는 서로소인 두 열린 원판을 제외한 환형 영역을 antipodal map으로 나눈 것이므로 Möbius band이고, 마지막 $2$-handle은 그 boundary인 원을 $D^2$로 메운다.
+에 [§Morse function, ⁋예시 7](/ko/math/manifolds/morse_functions#ex7){: data-lid="m1cit" }의 계산을 실수에 대하여 반복하면, $f$는 critical value가 $0,1,2$이고 index가 차례대로 $0,1,2$인 세 critical point를 갖는 Morse function이다. $0<a<1$이면 $M^a$는 $0$-handle, 즉 $D^2$이다. $1<a<2$이면 $M^a$는 $S^2$에서 두 점 $(0,0,\pm 1)$을 각각 포함하는 서로소인 두 열린 원판을 제외한 환형 영역을 antipodal map으로 나눈 것이므로 Möbius band이고, 마지막 $2$-handle은 그 boundary인 원을 $D^2$로 메운다.
 :::
 
 ---

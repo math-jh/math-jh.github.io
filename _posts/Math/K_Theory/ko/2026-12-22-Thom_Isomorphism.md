@@ -15,13 +15,13 @@ published: false
 
 ---
 
-[§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14)에 의하여 product space $X\times\CP^n$의 $K$-theory는 $K^\ast(X)$로부터 결정된다. 이 글에서는 이를 곱이 아닌 경우로 확장하여, $X$ 위의 vector bundle $E$로부터 만들어지는 공간들, 즉 projective bundle과 sphere bundle의 $K$-theory를 $K^\ast(X)$와 $E$로 나타낸다. 그 과정에서 임의의 vector bundle을 line bundle들의 direct sum인 것처럼 다룰 수 있게 해 주는 splitting principle과, cohomology에서와 같은 역할을 하는 Thom isomorphism을 얻는다.
+[§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14){: data-lid="7ia8h" }에 의하여 product space $X\times\CP^n$의 $K$-theory는 $K^\ast(X)$로부터 결정된다. 이 글에서는 이를 곱이 아닌 경우로 확장하여, $X$ 위의 vector bundle $E$로부터 만들어지는 공간들, 즉 projective bundle과 sphere bundle의 $K$-theory를 $K^\ast(X)$와 $E$로 나타낸다. 그 과정에서 임의의 vector bundle을 line bundle들의 direct sum인 것처럼 다룰 수 있게 해 주는 splitting principle과, cohomology에서와 같은 역할을 하는 Thom isomorphism을 얻는다.
 
 공간에 대한 가정과 $K^\ast(X)=K^0(X)\oplus K^1(X)$ 등의 표기는 앞 글을 따른다. 특히 base space는 compact Hausdorff space이고 vector bundle은 complex vector bundle이다.
 
 ## Leray–Hirsch 정리
 
-[\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 1](/ko/math/algebraic_topology/projective_bundles#thm1)은 fiber의 cohomology가 total space의 class들의 restriction으로 얻어지는 fiber bundle에 대하여 total space의 cohomology를 계산해 주었다. $K$-theory에서도 같은 주장이 성립하며, 여기서는 fiber가 [§K-이론의 코호몰로지적 구조, ⁋명제 13](/ko/math/k-theory/k_theory_as_cohomology#prop13)의 가정을 만족하는 경우만을 다룬다.
+[\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 1](/ko/math/algebraic_topology/projective_bundles#thm1){: data-lid="xx3yn" }은 fiber의 cohomology가 total space의 class들의 restriction으로 얻어지는 fiber bundle에 대하여 total space의 cohomology를 계산해 주었다. $K$-theory에서도 같은 주장이 성립하며, 여기서는 fiber가 [§K-이론의 코호몰로지적 구조, ⁋명제 13](/ko/math/k-theory/k_theory_as_cohomology#prop13){: data-lid="if8l2" }의 가정을 만족하는 경우만을 다룬다.
 
 ::: 정리 1 (Leray–Hirsch)
 Compact Hausdorff space $X$ 위의 fiber bundle $\pi:P\rightarrow X$의 fiber $F$가 closed subset들의 열 $\emptyset=F_0\subseteq F_1\subseteq\cdots\subseteq F_r=F$를 갖고, 각각의 $F_k/F_{k-1}$이 짝수 차원의 sphere와 homeomorphic하다 하자. 만일 $c_1,\ldots,c_r\in K^0(P)$가 존재하여 모든 $x\in X$에 대해 이들의 restriction이 $K^0(\pi^{-1}(x))$의 $\mathbb{Z}$-basis를 이룬다면, $K^\ast(P)$는 $\pi^\ast$를 통해 $K^\ast(X)$-module로 보았을 때 $c_1,\ldots,c_r$을 basis로 갖는 free module이다.
@@ -31,9 +31,9 @@ $X$의 closed subset $B$에 대하여 $P_B=\pi^{-1}(B)$라 하고, $B$의 closed
 
 $$\Phi_{B,A}:K^\ast(B,A)^{\oplus r}\rightarrow K^\ast(P_B,P_A);\qquad(\beta_i)\mapsto\sum_{i=1}^r\pi^\ast(\beta_i)\cdot c_i\vert_{P_B}$$
 
-로 정의하자. $A=\emptyset$이면 이를 $\Phi_B$로 적는다. 보일 것은 $\Phi_X$가 isomorphism이라는 것이다. $\Phi_{B,A}$는 restriction과 호환되고, $c_i\vert_{P_B}\in K^0(P_B)$이므로 [§K-이론의 코호몰로지적 구조, ⁋명제 11](/ko/math/k-theory/k_theory_as_cohomology#prop11)에 의하여 connecting homomorphism과도 호환된다. 즉 $(B,A)$의 six-term exact sequence를 $r$번 더한 것과 $(P_B,P_A)$의 six-term exact sequence 사이의 commutative diagram을 준다. 따라서 [\[호몰로지 대수학\] §Diagram chasing, ⁋따름정리 2](/ko/math/homological_algebra/diagram_chasing#cor2)에 의하여 $\Phi_B,\Phi_A,\Phi_{B,A}$ 중 둘이 isomorphism이면 나머지 하나도 isomorphism이다.
+로 정의하자. $A=\emptyset$이면 이를 $\Phi_B$로 적는다. 보일 것은 $\Phi_X$가 isomorphism이라는 것이다. $\Phi_{B,A}$는 restriction과 호환되고, $c_i\vert_{P_B}\in K^0(P_B)$이므로 [§K-이론의 코호몰로지적 구조, ⁋명제 11](/ko/math/k-theory/k_theory_as_cohomology#prop11){: data-lid="z13jz" }에 의하여 connecting homomorphism과도 호환된다. 즉 $(B,A)$의 six-term exact sequence를 $r$번 더한 것과 $(P_B,P_A)$의 six-term exact sequence 사이의 commutative diagram을 준다. 따라서 [\[호몰로지 대수학\] §Diagram chasing, ⁋따름정리 2](/ko/math/homological_algebra/diagram_chasing#cor2){: data-lid="uu84h" }에 의하여 $\Phi_B,\Phi_A,\Phi_{B,A}$ 중 둘이 isomorphism이면 나머지 하나도 isomorphism이다.
 
-우선 각각의 점 $x\in X$가, $N$에 포함되는 모든 closed subset $B$에 대하여 $\Phi_B$가 isomorphism이도록 하는 closed neighborhood $N$을 가짐을 보이자. $x$의 closed neighborhood $N$을 $P_N\cong N\times F$이도록 잡고, $K^0(F)$의 $\mathbb{Z}$-basis $f_1,\ldots,f_r$을 고정하자. [§K-이론의 코호몰로지적 구조, ⁋명제 13](/ko/math/k-theory/k_theory_as_cohomology#prop13)에 의하여
+우선 각각의 점 $x\in X$가, $N$에 포함되는 모든 closed subset $B$에 대하여 $\Phi_B$가 isomorphism이도록 하는 closed neighborhood $N$을 가짐을 보이자. $x$의 closed neighborhood $N$을 $P_N\cong N\times F$이도록 잡고, $K^0(F)$의 $\mathbb{Z}$-basis $f_1,\ldots,f_r$을 고정하자. [§K-이론의 코호몰로지적 구조, ⁋명제 13](/ko/math/k-theory/k_theory_as_cohomology#prop13){: data-lid="8sfr0" }에 의하여
 
 $$c_i\vert_{P_N}=\sum_{j=1}^ra_{ij}\boxtimes f_j\qquad(a_{ij}\in K^0(N))$$
 
@@ -44,13 +44,13 @@ $X$가 compact이므로 위와 같은 유한 개의 closed neighborhood $N_1,\ld
 
 ## 사영다발의 K-이론
 
-[정리 1](#thm1)을 $X$ 위의 rank $n\geq 1$ vector bundle $E$의 projective bundle $\pi:\mathbb{P}(E)\rightarrow X$에 적용하자. ([\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정의 2](/ko/math/algebraic_topology/projective_bundles#def2)) 그 위의 tautological line bundle을 $L\subseteq\pi^\ast E$라 하면, $L$의 각 fiber $\mathbb{P}(E_x)\cong\CP^{n-1}$로의 restriction은 $H$이다. 따라서 [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14)에 의하여 $1,[L],\ldots,[L]^{n-1}$의 restriction은 $K^0(\CP^{n-1})$의 basis $1,x,\ldots,x^{n-1}$과 대각성분이 $1$인 삼각행렬로 연결되고, [정리 1](#thm1)의 가정을 만족한다. 남은 것은 $[L]^n$을 이들로 나타내는 것이며, 그 계수는 $E$의 exterior power로 주어진다.
+[정리 1](#thm1){: data-lid="ojkdu" }을 $X$ 위의 rank $n\geq 1$ vector bundle $E$의 projective bundle $\pi:\mathbb{P}(E)\rightarrow X$에 적용하자. ([\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정의 2](/ko/math/algebraic_topology/projective_bundles#def2){: data-lid="qtxic" }) 그 위의 tautological line bundle을 $L\subseteq\pi^\ast E$라 하면, $L$의 각 fiber $\mathbb{P}(E_x)\cong\CP^{n-1}$로의 restriction은 $H$이다. 따라서 [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14){: data-lid="taigq" }에 의하여 $1,[L],\ldots,[L]^{n-1}$의 restriction은 $K^0(\CP^{n-1})$의 basis $1,x,\ldots,x^{n-1}$과 대각성분이 $1$인 삼각행렬로 연결되고, [정리 1](#thm1){: data-lid="v7uft" }의 가정을 만족한다. 남은 것은 $[L]^n$을 이들로 나타내는 것이며, 그 계수는 $E$의 exterior power로 주어진다.
 
 Vector bundle $E$에 대하여, fiber가 $\bigwedge^iE_x$인 vector bundle을 $\lambda^i(E)$로 적고
 
 $$\lambda_t(E)=\sum_{i\geq 0}[\lambda^i(E)]t^i\in K^0(X)[t]$$
 
-로 두자. $\lambda^0(E)=\varepsilon^1$이고 $i>n$이면 $\lambda^i(E)=0$이다. [\[다중선형대수학\] §텐서대수, ⁋명제 13](/ko/math/multilinear_algebra/tensor_algebras#prop13)의 basis를 두 vector bundle의 local trivialization에 적용하면 $\lambda^k(E\oplus E')\cong\bigoplus_{i+j=k}\lambda^i(E)\otimes\lambda^j(E')$이므로
+로 두자. $\lambda^0(E)=\varepsilon^1$이고 $i>n$이면 $\lambda^i(E)=0$이다. [\[다중선형대수학\] §텐서대수, ⁋명제 13](/ko/math/multilinear_algebra/tensor_algebras#prop13){: data-lid="ptfzp" }의 basis를 두 vector bundle의 local trivialization에 적용하면 $\lambda^k(E\oplus E')\cong\bigoplus_{i+j=k}\lambda^i(E)\otimes\lambda^j(E')$이므로
 
 $$\lambda_t(E\oplus E')=\lambda_t(E)\lambda_t(E')\tag{1}$$
 
@@ -68,21 +68,21 @@ $$K^\ast(X)[\y]/(p_E(\y))\cong K^\ast(\mathbb{P}(E))$$
 를 정의한다. 특히 $\pi^\ast:K^\ast(X)\rightarrow K^\ast(\mathbb{P}(E))$는 단사이고, 그 image는 $K^\ast(X)$-module로서 direct summand이다.
 :::
 ::: 증명
-Quotient map $\pi^\ast E\rightarrow\pi^\ast E/L$에 [§위상적 K-이론, ⁋명제 2](/ko/math/k-theory/topological_k_theory#prop2)를 적용하면 rank $n-1$인 vector bundle $Q$에 대하여 $\pi^\ast E\cong L\oplus Q$이다. 식 (1)에 의하여
+Quotient map $\pi^\ast E\rightarrow\pi^\ast E/L$에 [§위상적 K-이론, ⁋명제 2](/ko/math/k-theory/topological_k_theory#prop2){: data-lid="bfta5" }를 적용하면 rank $n-1$인 vector bundle $Q$에 대하여 $\pi^\ast E\cong L\oplus Q$이다. 식 (1)에 의하여
 
 $$\pi^\ast\lambda_t(E)=(1+[L]t)\lambda_t(Q)$$
 
-이고, $\lambda_t(Q)$는 $t$에 대한 polynomial이므로 양변에 $t=-[L]^{-1}$을 대입할 수 있다. 그럼 우변은 $0$이고, 좌변에 $[L]^n$을 곱하면 $p_E([L])=0$을 얻는다. 따라서 $\y\mapsto[L]$은 주어진 homomorphism을 잘 정의한다. $p_E(\y)$는 최고차항의 계수가 $1$인 degree $n$의 polynomial이므로 좌변은 $1,\y,\ldots,\y^{n-1}$을 basis로 갖는 free $K^\ast(X)$-module이고, 우변은 [정리 1](#thm1)에 의하여 $1,[L],\ldots,[L]^{n-1}$을 basis로 갖는 free $K^\ast(X)$-module이므로 이는 isomorphism이다.
+이고, $\lambda_t(Q)$는 $t$에 대한 polynomial이므로 양변에 $t=-[L]^{-1}$을 대입할 수 있다. 그럼 우변은 $0$이고, 좌변에 $[L]^n$을 곱하면 $p_E([L])=0$을 얻는다. 따라서 $\y\mapsto[L]$은 주어진 homomorphism을 잘 정의한다. $p_E(\y)$는 최고차항의 계수가 $1$인 degree $n$의 polynomial이므로 좌변은 $1,\y,\ldots,\y^{n-1}$을 basis로 갖는 free $K^\ast(X)$-module이고, 우변은 [정리 1](#thm1){: data-lid="lrhyd" }에 의하여 $1,[L],\ldots,[L]^{n-1}$을 basis로 갖는 free $K^\ast(X)$-module이므로 이는 isomorphism이다.
 :::
 
-$E=\varepsilon^n$이면 $p_E(\y)=(\y-1)^n$이므로 [정리 2](#thm2)는 [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14)로 돌아간다.
+$E=\varepsilon^n$이면 $p_E(\y)=(\y-1)^n$이므로 [정리 2](#thm2){: data-lid="lp9i5" }는 [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14){: data-lid="pv70i" }로 돌아간다.
 
 ::: 예시 3
 정수 $k$에 대하여 $\CP^1$ 위의 vector bundle $E=H^{\otimes k}\oplus\varepsilon^1$의 projective bundle을 $Y_k$라 하자. 가령 $Y_0=S^2\times S^2$이다. $[H^{\otimes k}]=1+kb$이므로
 
 $$p_E(\y)=(\y-1-kb)(\y-1)$$
 
-이고, $u=[L]-1$로 두면 [정리 2](#thm2)에 의하여
+이고, $u=[L]-1$로 두면 [정리 2](#thm2){: data-lid="hlumf" }에 의하여
 
 $$K^0(Y_k)=\mathbb{Z}[b,u]/(b^2,u^2-kbu)$$
 
@@ -95,7 +95,7 @@ $$(m_1b+m_2u+m_3bu)^2=(2m_1m_2+km_2^2)bu$$
 
 ## Splitting principle
 
-[정리 2](#thm2)의 증명에서 본 것과 같이, $E$를 $\mathbb{P}(E)$로 pullback하면 line bundle $L$이 direct summand로 떨어져 나오고 이 pullback은 $K$-theory에서 단사이다. 이를 반복하면 다음을 얻는다.
+[정리 2](#thm2){: data-lid="m01h5" }의 증명에서 본 것과 같이, $E$를 $\mathbb{P}(E)$로 pullback하면 line bundle $L$이 direct summand로 떨어져 나오고 이 pullback은 $K$-theory에서 단사이다. 이를 반복하면 다음을 얻는다.
 
 ::: 정리 4 (Splitting principle)
 Compact Hausdorff space $X$ 위의 rank $n\geq 1$ vector bundle $E$에 대하여, compact Hausdorff space $F(E)$와 연속함수 $\rho:F(E)\rightarrow X$가 존재하여 다음을 만족한다.
@@ -104,10 +104,10 @@ Compact Hausdorff space $X$ 위의 rank $n\geq 1$ vector bundle $E$에 대하여
 2. $\rho^\ast E$는 line bundle들의 direct sum $L_1\oplus\cdots\oplus L_n$과 isomorphic하다.
 :::
 ::: 증명
-$n$에 대한 귀납법을 사용한다. $n=1$이면 $\rho=\id_X$로 두면 된다. $n\geq 2$라 하고 [정리 2](#thm2)의 증명에서와 같이 $\pi:\mathbb{P}(E)\rightarrow X$ 위에서 $\pi^\ast E\cong L\oplus Q$로 쓰자. $\mathbb{P}(E)$는 compact Hausdorff이고 $Q$의 rank는 $n-1$이므로 귀납적 가정에 의하여 $\rho':F(Q)\rightarrow\mathbb{P}(E)$가 존재한다. $F(E)=F(Q)$, $\rho=\pi\circ\rho'$으로 두면 둘째 조건은 분명하다. 첫째 조건은 $\pi^\ast$와 $\rho'^\ast$가 각각 왼쪽 역원인 $K^\ast(X)$-linear map과 $K^\ast(\mathbb{P}(E))$-linear map을 가지므로 이들의 합성이 $\rho^\ast$의 왼쪽 역원인 $K^\ast(X)$-linear map이라는 것에서 얻어진다.
+$n$에 대한 귀납법을 사용한다. $n=1$이면 $\rho=\id_X$로 두면 된다. $n\geq 2$라 하고 [정리 2](#thm2){: data-lid="tstsh" }의 증명에서와 같이 $\pi:\mathbb{P}(E)\rightarrow X$ 위에서 $\pi^\ast E\cong L\oplus Q$로 쓰자. $\mathbb{P}(E)$는 compact Hausdorff이고 $Q$의 rank는 $n-1$이므로 귀납적 가정에 의하여 $\rho':F(Q)\rightarrow\mathbb{P}(E)$가 존재한다. $F(E)=F(Q)$, $\rho=\pi\circ\rho'$으로 두면 둘째 조건은 분명하다. 첫째 조건은 $\pi^\ast$와 $\rho'^\ast$가 각각 왼쪽 역원인 $K^\ast(X)$-linear map과 $K^\ast(\mathbb{P}(E))$-linear map을 가지므로 이들의 합성이 $\rho^\ast$의 왼쪽 역원인 $K^\ast(X)$-linear map이라는 것에서 얻어진다.
 :::
 
-여기서 구성한 $F(E)$는 [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 5](/ko/math/algebraic_topology/projective_bundles#thm5)의 것과 같으므로, $\rho^\ast$는 $K$-theory와 cohomology 모두에서 단사이다. 또 여러 개의 vector bundle이 주어지면 이 구성을 차례로 반복하여 이들을 동시에 line bundle들의 direct sum으로 만들 수 있다. 따라서 vector bundle들에 대한 $K$-theory의 등식이 pullback과 호환된다면, 이를 line bundle들의 direct sum에 대해서만 보이면 충분하다. $\rho^\ast E\cong L_1\oplus\cdots\oplus L_n$이면 식 (1)로부터
+여기서 구성한 $F(E)$는 [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 5](/ko/math/algebraic_topology/projective_bundles#thm5){: data-lid="mgvgk" }의 것과 같으므로, $\rho^\ast$는 $K$-theory와 cohomology 모두에서 단사이다. 또 여러 개의 vector bundle이 주어지면 이 구성을 차례로 반복하여 이들을 동시에 line bundle들의 direct sum으로 만들 수 있다. 따라서 vector bundle들에 대한 $K$-theory의 등식이 pullback과 호환된다면, 이를 line bundle들의 direct sum에 대해서만 보이면 충분하다. $\rho^\ast E\cong L_1\oplus\cdots\oplus L_n$이면 식 (1)로부터
 
 $$\rho^\ast\lambda_t(E)=\prod_{i=1}^n(1+[L_i]t)$$
 
@@ -119,7 +119,7 @@ Rank $n$ vector bundle $E\rightarrow X$에 Hermitian metric을 하나 고정하�
 
 $$\operatorname{Th}(E)=D(E)/S(E)$$
 
-를 $E$의 *Thom space*라 부른다. $E=\varepsilon^n$이면 $\operatorname{Th}(E)=X_+\wedge S^{2n}$이므로, [§Bott 주기성, ⁋정리 17](/ko/math/k-theory/bott_periodicity#thm17)을 반복하면 $K^\ast(X)\cong\widetilde{K}^\ast(\operatorname{Th}(\varepsilon^n))$이다. 우리의 목표는 이를 임의의 $E$로 일반화하는 것이다. [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 2](/ko/math/algebraic_topology/characteristic_classes#thm2)가 cohomology에서 하는 일이 바로 이것이다. 이를 위해 Thom space를 projective bundle로 나타낸다.
+를 $E$의 *Thom space*라 부른다. $E=\varepsilon^n$이면 $\operatorname{Th}(E)=X_+\wedge S^{2n}$이므로, [§Bott 주기성, ⁋정리 17](/ko/math/k-theory/bott_periodicity#thm17){: data-lid="xkajm" }을 반복하면 $K^\ast(X)\cong\widetilde{K}^\ast(\operatorname{Th}(\varepsilon^n))$이다. 우리의 목표는 이를 임의의 $E$로 일반화하는 것이다. [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 2](/ko/math/algebraic_topology/characteristic_classes#thm2){: data-lid="znkxy" }가 cohomology에서 하는 일이 바로 이것이다. 이를 위해 Thom space를 projective bundle로 나타낸다.
 
 $X$ 위의 vector bundle $E\oplus\varepsilon^1$의 projective bundle을 생각하자. $E\subseteq E\oplus\varepsilon^1$은 closed subset $\mathbb{P}(E)\subseteq\mathbb{P}(E\oplus\varepsilon^1)$을 정의한다. $v\in E_x$와 $a\in\mathbb{C}$가 정의하는 $\mathbb{P}(E_x\oplus\mathbb{C})$의 점을 $[v:a]$로 적자.
 
@@ -160,18 +160,18 @@ $\lambda_t(E\oplus\varepsilon^1)=(1+t)\lambda_t(E)$이고 $p_E(\y)=\y^n\lambda_{
 
 $$p_{E\oplus\varepsilon^1}(\y)=(\y-1)p_E(\y)$$
 
-이다. 따라서 [정리 2](#thm2)에 의하여 restriction $K^\ast(\mathbb{P}(E\oplus\varepsilon^1))\rightarrow K^\ast(\mathbb{P}(E))$는 quotient map
+이다. 따라서 [정리 2](#thm2){: data-lid="e2bk0" }에 의하여 restriction $K^\ast(\mathbb{P}(E\oplus\varepsilon^1))\rightarrow K^\ast(\mathbb{P}(E))$는 quotient map
 
 $$K^\ast(X)[\y]/\bigl((\y-1)p_E(\y)\bigr)\rightarrow K^\ast(X)[\y]/\bigl(p_E(\y)\bigr)$$
 
 이다. 이는 전사이고 그 kernel은 $p_E(\y)$로 생성된다. $(\y-1)p_E(\y)=0$이므로 임의의 $g(\y)$에 대하여 $g(\y)p_E(\y)=g(1)p_E(\y)$이고, 즉 kernel의 원소는 모두 $\alpha p_E(\y)$ ($\alpha\in K^\ast(X)$)의 꼴이다. 또 $p_E(\y)$는 최고차항의 계수가 $1$인 degree $n$의 polynomial이고 정의역은 $1,\y,\ldots,\y^n$을 basis로 갖는 free $K^\ast(X)$-module이므로, $\alpha p_E(\y)=0$이면 $\alpha=0$이다. 그러므로 $\alpha\mapsto\alpha p_E(\y)$는 $K^\ast(X)$에서 kernel로의 isomorphism이다.
 
-한편 restriction이 전사이므로 pair $(\mathbb{P}(E\oplus\varepsilon^1),\mathbb{P}(E))$의 connecting homomorphism은 $0$이고, [§K-이론의 코호몰로지적 구조, ⁋정리 6](/ko/math/k-theory/k_theory_as_cohomology#thm6)에 의하여 $\widetilde{K}^\ast(\operatorname{Th}(E))$는 이 kernel로 단사적으로 옮겨져 그 전체와 같다. 이로부터 $u_E$의 존재와 유일성, 그리고 첫째 결과를 얻는다.
+한편 restriction이 전사이므로 pair $(\mathbb{P}(E\oplus\varepsilon^1),\mathbb{P}(E))$의 connecting homomorphism은 $0$이고, [§K-이론의 코호몰로지적 구조, ⁋정리 6](/ko/math/k-theory/k_theory_as_cohomology#thm6){: data-lid="00ade" }에 의하여 $\widetilde{K}^\ast(\operatorname{Th}(E))$는 이 kernel로 단사적으로 옮겨져 그 전체와 같다. 이로부터 $u_E$의 존재와 유일성, 그리고 첫째 결과를 얻는다.
 
 둘째 결과의 naturality는 $\lambda^i$와 $L$이 pullback과 호환되는 것과 $u_E$의 유일성에서 얻어진다. $X$가 한 점이면 첫째 결과에 의하여 $u_E$는 $\widetilde{K}^0(\operatorname{Th}(E))$를 생성한다. 셋째 결과를 보이자. $\varphi$와 zero section의 합성은 $x\mapsto[0:1]$이고, 이 점에서 $L$의 fiber는 $\{0\}\oplus\mathbb{C}\subseteq E_x\oplus\mathbb{C}$이므로 이 함수를 따른 $L$의 pullback은 trivial line bundle이다. 따라서 $p_E([L])$의 pullback은 $p_E(1)=\lambda_{-1}(E)$이다.
 :::
 
-[정리 6](#thm6)의 $u_E$를 $E$의 *Thom class*라 부른다. $X$가 한 점이고 $E=\mathbb{C}$이면 $u_E=[L]-1$이 바로 Bott class $b$이며, 일반적으로 $E$가 line bundle이면 $u_E$의 image는 $[L]-[E]$이다. Cohomology의 Thom class를 zero section으로 제한하면 Euler class를 얻으므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3)), 셋째 결과는 $\lambda_{-1}(E)$가 $K$-theory에서 Euler class의 역할을 한다는 것을 뜻한다. 실제로 $E$가 어디서도 $0$이 아닌 continuous section을 가지면 $E\cong E'\oplus\varepsilon^1$이고 $\lambda_{-1}(E)=\lambda_{-1}(E')\lambda_{-1}(\varepsilon^1)=0$이다. 문헌에 따라서는 $u_E$에 $K^0(X)$의 unit $(-1)^n[\lambda^n(E)]^{-1}$을 곱한 것을 Thom class로 정하기도 한다. $\lambda^{n-i}(E)\cong\lambda^i(E^\vee)\otimes\lambda^n(E)$로부터
+[정리 6](#thm6){: data-lid="f1g9r" }의 $u_E$를 $E$의 *Thom class*라 부른다. $X$가 한 점이고 $E=\mathbb{C}$이면 $u_E=[L]-1$이 바로 Bott class $b$이며, 일반적으로 $E$가 line bundle이면 $u_E$의 image는 $[L]-[E]$이다. Cohomology의 Thom class를 zero section으로 제한하면 Euler class를 얻으므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3){: data-lid="pi9qe" }), 셋째 결과는 $\lambda_{-1}(E)$가 $K$-theory에서 Euler class의 역할을 한다는 것을 뜻한다. 실제로 $E$가 어디서도 $0$이 아닌 continuous section을 가지면 $E\cong E'\oplus\varepsilon^1$이고 $\lambda_{-1}(E)=\lambda_{-1}(E')\lambda_{-1}(\varepsilon^1)=0$이다. 문헌에 따라서는 $u_E$에 $K^0(X)$의 unit $(-1)^n[\lambda^n(E)]^{-1}$을 곱한 것을 Thom class로 정하기도 한다. $\lambda^{n-i}(E)\cong\lambda^i(E^\vee)\otimes\lambda^n(E)$로부터
 
 $$\lambda_{-1}(E^\vee)=(-1)^n[\lambda^n(E)]^{-1}\lambda_{-1}(E)$$
 
@@ -189,7 +189,7 @@ Compact Hausdorff space $X$ 위의 rank $n\geq 1$ vector bundle $E$와 그 spher
 는 exact이다.
 :::
 ::: 증명
-$K^\ast(D(E),S(E))=\widetilde{K}^\ast(\operatorname{Th}(E))$를 [정리 6](#thm6)의 isomorphism을 통해 $K^\ast(X)$로 바꾸고, $D(E)\rightarrow X$가 homotopy equivalence이므로 $K^\ast(D(E))$를 $K^\ast(X)$로 바꾸자. 뒤의 isomorphism의 역은 zero section을 따른 pullback이므로, [정리 6](#thm6)의 셋째 결과에 의하여 $K^\ast(D(E),S(E))\rightarrow K^\ast(D(E))$는 $\alpha\mapsto\alpha\cdot\lambda_{-1}(E)$가 된다. $K^\ast(D(E))\rightarrow K^\ast(S(E))$는 $\pi^\ast$가 된다.
+$K^\ast(D(E),S(E))=\widetilde{K}^\ast(\operatorname{Th}(E))$를 [정리 6](#thm6){: data-lid="7r280" }의 isomorphism을 통해 $K^\ast(X)$로 바꾸고, $D(E)\rightarrow X$가 homotopy equivalence이므로 $K^\ast(D(E))$를 $K^\ast(X)$로 바꾸자. 뒤의 isomorphism의 역은 zero section을 따른 pullback이므로, [정리 6](#thm6){: data-lid="ohnjt" }의 셋째 결과에 의하여 $K^\ast(D(E),S(E))\rightarrow K^\ast(D(E))$는 $\alpha\mapsto\alpha\cdot\lambda_{-1}(E)$가 된다. $K^\ast(D(E))\rightarrow K^\ast(S(E))$는 $\pi^\ast$가 된다.
 :::
 
 특히 $K^1(X)=0$이면
@@ -213,7 +213,7 @@ $k=2$이면 $g(\x)=\x+2$이므로 $\widetilde{K}^0(\RP^{2n+1})\cong\mathbb{Z}/2^
 
 $$\widetilde{K}^0(\Lambda_4^2)\cong\mathbb{Z}/2\oplus\mathbb{Z}/8$$
 
-이다. 이를 $\Lambda_k^n\cong S(H^{\otimes k})$의 cohomology와 비교하자. $c_1(H^{\otimes k})=kc_1(H)$이므로 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 5](/ko/math/algebraic_topology/characteristic_classes#thm5)에 의하여, $1\leq i\leq n$일 때 $H^{2i}(\Lambda_k^n;\mathbb{Z})$는 $kc_1(H)$를 곱하는 $H^{2i-2}(\CP^n;\mathbb{Z})\rightarrow H^{2i}(\CP^n;\mathbb{Z})$의 cokernel $\mathbb{Z}/k$이다. 이들의 direct sum은 $\widetilde{K}^0(\Lambda_k^n)$과 order가 같지만 $k=4$, $n=2$일 때 $(\mathbb{Z}/4)^2$으로 서로 isomorphic하지 않다.
+이다. 이를 $\Lambda_k^n\cong S(H^{\otimes k})$의 cohomology와 비교하자. $c_1(H^{\otimes k})=kc_1(H)$이므로 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 5](/ko/math/algebraic_topology/characteristic_classes#thm5){: data-lid="sra5i" }에 의하여, $1\leq i\leq n$일 때 $H^{2i}(\Lambda_k^n;\mathbb{Z})$는 $kc_1(H)$를 곱하는 $H^{2i-2}(\CP^n;\mathbb{Z})\rightarrow H^{2i}(\CP^n;\mathbb{Z})$의 cokernel $\mathbb{Z}/k$이다. 이들의 direct sum은 $\widetilde{K}^0(\Lambda_k^n)$과 order가 같지만 $k=4$, $n=2$일 때 $(\mathbb{Z}/4)^2$으로 서로 isomorphic하지 않다.
 :::
 
 ---

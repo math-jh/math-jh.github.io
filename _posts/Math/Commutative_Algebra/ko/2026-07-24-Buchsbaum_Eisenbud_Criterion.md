@@ -263,7 +263,7 @@ $$\operatorname{grade}I(d_i)\geq\operatorname{grade}(x_1,\ldots,x_n)\geq n\geq i
 
 ## Hilbert-Burch 정리
 
-판정법의 대표적인 응용은 projective dimension이 $2$인 cyclic module의 free resolution이 완전히 결정된다는 것이다. Noetherian local ring $A$의 $0$이 아닌 proper ideal $I$에 대하여 $\pd_A(A/I)=2$이면, $A/I$는 $0\rightarrow A^m\rightarrow A^n\rightarrow A$ 꼴의 free resolution을 갖는다. 이때 $A^n\rightarrow A$는 $0$이 아니므로 rank가 $1$이고, [정리 10](#thm10)의 rank 등식에 의하여 $n=m+1$이다. 준비로 기호를 하나 도입한다. $A$-linear map $\varphi:A^{n-1} \rightarrow A^n$이 주어지면, $\varphi$의 행렬에서 $i$번째 행을 지운 $(n-1)\times(n-1)$ minor를 $\delta_i$라 하고
+판정법의 대표적인 응용은 projective dimension이 $2$인 cyclic module의 free resolution이 완전히 결정된다는 것이다. Noetherian local ring $A$의 $0$이 아닌 proper ideal $I$에 대하여 $\pd_A(A/I)=2$이면, $A/I$는 $0\rightarrow A^m\rightarrow A^n\rightarrow A$ 꼴의 free resolution을 갖는다. 이때 $A^n\rightarrow A$는 $0$이 아니므로 rank가 $1$이고, [정리 10](#thm10){: data-lid="erhae" }의 rank 등식에 의하여 $n=m+1$이다. 준비로 기호를 하나 도입한다. $A$-linear map $\varphi:A^{n-1} \rightarrow A^n$이 주어지면, $\varphi$의 행렬에서 $i$번째 행을 지운 $(n-1)\times(n-1)$ minor를 $\delta_i$라 하고
 
 $$\Delta:A^n \rightarrow A;\qquad \Delta(e_i)=(-1)^{i+1}\delta_i$$
 

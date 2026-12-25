@@ -104,7 +104,7 @@ $$W(t)=W(t_0)\exp\Bigl(\int_{t_0}^t\tr A(s)\dd{s}\Bigr)$$
 :::
 
 ::: 증명
-$\Phi=(x_1,\ldots,x_n)$이라 하고 $\varphi_i$를 $\Phi$의 $i$번째 행이라 하자. [\[선형대수학\] §행렬식, ⁋정의 4](/ko/math/linear_algebra/determinant#def4){: data-lid="tx4gk" }에 의해 행렬식은 열벡터들의 alternating multilinear map이고, [\[선형대수학\] §행렬식의 존재성과 유일성, ⁋따름정리 3](/ko/math/linear_algebra/existence_and_uniqueness_of_determinant#cor3)에 의해 $\det\Phi^t=\det\Phi$이므로 행벡터들에 대해서도 그러하다. 따라서 곱의 미분법칙에 의해
+$\Phi=(x_1,\ldots,x_n)$이라 하고 $\varphi_i$를 $\Phi$의 $i$번째 행이라 하자. [\[선형대수학\] §행렬식, ⁋정의 4](/ko/math/linear_algebra/determinant#def4){: data-lid="tx4gk" }에 의해 행렬식은 열벡터들의 alternating multilinear map이고, [\[선형대수학\] §행렬식의 존재성과 유일성, ⁋따름정리 3](/ko/math/linear_algebra/existence_and_uniqueness_of_determinant#cor3){: data-lid="5jwa6" }에 의해 $\det\Phi^t=\det\Phi$이므로 행벡터들에 대해서도 그러하다. 따라서 곱의 미분법칙에 의해
 
 $$W'=\sum_{i=1}^n\det(\varphi_1,\dots,\varphi_i',\dots,\varphi_n)$$
 

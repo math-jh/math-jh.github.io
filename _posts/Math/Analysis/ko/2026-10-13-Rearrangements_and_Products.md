@@ -100,7 +100,7 @@ $$\lvert t_m-s_N\rvert\le\sum_{n>N}\lvert a_n\rvert<\varepsilon$$
 이다. 또한 $\lvert s_N-s\rvert\le\sum_{n>N}\lvert a_n\rvert<\varepsilon$이므로 $m\ge M$이면 $\lvert t_m-s\rvert<2\varepsilon$이다.
 :::
 
-이 정리의 가정은 약해질 수 없다. 다음 예시는 조건수렴하는 교대조화급수의 합이 재배열로 바뀌는 구체적인 경우이다. 여기서는 $\sum_{n=1}^\infty(-1)^{n+1}/n=\ln2$를 쓴다. ([\[미적분학\] §테일러 정리, ⁋예시 5](/ko/math/calculus/taylor_theorem#ex5))
+이 정리의 가정은 약해질 수 없다. 다음 예시는 조건수렴하는 교대조화급수의 합이 재배열로 바뀌는 구체적인 경우이다. 여기서는 $\sum_{n=1}^\infty(-1)^{n+1}/n=\ln2$를 쓴다. ([\[미적분학\] §테일러 정리, ⁋예시 5](/ko/math/calculus/taylor_theorem#ex5){: data-lid="dvep3" })
 
 ::: 예시 6 (교대조화급수의 재배열)
 $\ln2=1-1/2+1/3-1/4+\cdots$에서 홀수 번째 항 하나 뒤에 짝수 번째 항 둘을 놓는 재배열

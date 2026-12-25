@@ -101,7 +101,7 @@ $f$가 연속이고 $V$가 $Y$의 열린집합이라 하자. 각 $a \in f^{-1}(V
 역으로 모든 열린집합의 preimage가 열려 있다 하자. $a \in X$와 $f(a)$를 포함하는 열린집합 $V$에 대하여 $U = f^{-1}(V)$는 $a$를 포함하는 열린집합이고 $f(U) \subseteq V$이므로 (c)가 성립한다.
 :::
 
-[정리 4](#thm4)의 (c)와 [명제 5](#prop5){: data-lid="tm5ka" }가 거리를 언급하지 않는다는 점이 [\[위상수학\] §연속함수, ⁋정의 1](/ko/math/topology/continuous_functions#def1){: data-lid="iz8wi" }에서 연속을 위상공간 사이의 함수로 일반화하는 출발점이다. 이 명제는 열린집합의 preimage에 대한 것이고, 열린집합의 image에 대한 것이 아니다. $x \mapsto x^2$은 연속이지만 열린집합 $(-1, 1)$의 image는 $[0, 1)$로 열려 있지 않다. 또한 $V$는 $Y$의 열린집합이어야 하며, 공역을 $\mathbb{R}$에서 $f$의 치역 같은 subset으로 줄이면 열린집합의 범위가 달라진다. 다만 [§거리공간과 열린집합·닫힌집합, ⁋명제 19](/ko/math/analysis/metric_spaces#prop19)에 의하여 $f(X)$의 열린집합은 $V \cap f(X)$의 꼴이고 $f^{-1}(V) = f^{-1}(V \cap f(X))$이므로, $f$가 연속인지는 달라지지 않는다.
+[정리 4](#thm4){: data-lid="y2aop" }의 (c)와 [명제 5](#prop5){: data-lid="tm5ka" }가 거리를 언급하지 않는다는 점이 [\[위상수학\] §연속함수, ⁋정의 1](/ko/math/topology/continuous_functions#def1){: data-lid="iz8wi" }에서 연속을 위상공간 사이의 함수로 일반화하는 출발점이다. 이 명제는 열린집합의 preimage에 대한 것이고, 열린집합의 image에 대한 것이 아니다. $x \mapsto x^2$은 연속이지만 열린집합 $(-1, 1)$의 image는 $[0, 1)$로 열려 있지 않다. 또한 $V$는 $Y$의 열린집합이어야 하며, 공역을 $\mathbb{R}$에서 $f$의 치역 같은 subset으로 줄이면 열린집합의 범위가 달라진다. 다만 [§거리공간과 열린집합·닫힌집합, ⁋명제 19](/ko/math/analysis/metric_spaces#prop19){: data-lid="iqpg2" }에 의하여 $f(X)$의 열린집합은 $V \cap f(X)$의 꼴이고 $f^{-1}(V) = f^{-1}(V \cap f(X))$이므로, $f$가 연속인지는 달라지지 않는다.
 
 ## 합성과 사칙연산
 
@@ -113,7 +113,7 @@ $f : X \rightarrow Y$가 $a$에서 연속이고 $g : Y \rightarrow Z$가 $f(a)$�
 $x_n \rightarrow a$이면 $f$의 연속성과 [정리 4](#thm4){: data-lid="fji4v" }의 (b)에서 $f(x_n) \rightarrow f(a)$이다. 다시 $g$가 $f(a)$에서 연속이므로 $g(f(x_n)) \rightarrow g(f(a))$이다. [정리 4](#thm4){: data-lid="werz7" }의 (b)$\Rightarrow$(a)에 의하여 $g \circ f$는 $a$에서 연속이다.
 :::
 
-극한에 대해서는 같은 방식이 통하지 않는다. $\lim_{x \rightarrow a} f(x) = b$이고 $\lim_{y \rightarrow b} g(y) = L$이라 해도 $\lim_{x \rightarrow a} g(f(x)) = L$이라고 할 수 없다. $f(x) = 0$ (상수)이고 $g(0) = 1$, $y \neq 0$에서 $g(y) = 0$이면 $\lim_{y \rightarrow 0} g(y) = 0$이지만 $g(f(x)) = 1$이다. [정리 2](#thm2)를 $g$와 수열 $f(x_n)$에 적용하려면 $f(x_n) \neq b$여야 하기 때문이다. $a$ 가까이의 모든 $x \neq a$에서 $f(x) \neq b$이거나 $g$가 $b$에서 연속이면 위의 등식이 성립한다.
+극한에 대해서는 같은 방식이 통하지 않는다. $\lim_{x \rightarrow a} f(x) = b$이고 $\lim_{y \rightarrow b} g(y) = L$이라 해도 $\lim_{x \rightarrow a} g(f(x)) = L$이라고 할 수 없다. $f(x) = 0$ (상수)이고 $g(0) = 1$, $y \neq 0$에서 $g(y) = 0$이면 $\lim_{y \rightarrow 0} g(y) = 0$이지만 $g(f(x)) = 1$이다. [정리 2](#thm2){: data-lid="g90ef" }를 $g$와 수열 $f(x_n)$에 적용하려면 $f(x_n) \neq b$여야 하기 때문이다. $a$ 가까이의 모든 $x \neq a$에서 $f(x) \neq b$이거나 $g$가 $b$에서 연속이면 위의 등식이 성립한다.
 
 공역이 $\mathbb{R}$인 함수에 대해서는 연산이 보존된다.
 

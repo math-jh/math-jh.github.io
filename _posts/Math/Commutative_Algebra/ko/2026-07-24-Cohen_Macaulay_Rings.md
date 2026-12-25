@@ -64,7 +64,7 @@ $M$이 $0$이 아닌 finitely generated $A$-module이고 $\dim M=d$라 하자. �
 3. $M$의 모든 system of parameters가 $M$-sequence이다.
 :::
 ::: 증명
-세 번째 조건이 두 번째 조건을 함의하는 것은 system of parameters가 언제나 존재하므로 자명하다. 실제로 [§매개계, ⁋따름정리 1](/ko/math/commutative_algebra/system_of_parameters#cor1)을 $A/\ann(M)$에 적용하여 얻은 $d$개의 원소들을 $\mathfrak{m}$의 원소들로 lift하면, [§매개계, ⁋명제 6](/ko/math/commutative_algebra/system_of_parameters#prop6){: data-lid="akji1" }의 첫째 결과에 의하여 이들은 $M$의 system of parameters이다.
+세 번째 조건이 두 번째 조건을 함의하는 것은 system of parameters가 언제나 존재하므로 자명하다. 실제로 [§매개계, ⁋따름정리 1](/ko/math/commutative_algebra/system_of_parameters#cor1){: data-lid="grsj7" }을 $A/\ann(M)$에 적용하여 얻은 $d$개의 원소들을 $\mathfrak{m}$의 원소들로 lift하면, [§매개계, ⁋명제 6](/ko/math/commutative_algebra/system_of_parameters#prop6){: data-lid="akji1" }의 첫째 결과에 의하여 이들은 $M$의 system of parameters이다.
 
 두 번째 조건이 첫 번째 조건을 함의함을 보이자. $M$의 어떤 system of parameters $x_1,\ldots, x_d\in \mathfrak{m}$이 $M$-sequence라 하자. 이는 $\mathfrak{m}$ 안에 놓인 길이 $d$의 $M$-sequence이므로, 이를 maximal한 것으로 연장하면 $\operatorname{depth}M\geq d$이다. 한편 [§Depth, ⁋따름정리 8](/ko/math/commutative_algebra/depth#cor8){: data-lid="m9f9j" }에 의하여 $\operatorname{depth}M\leq \dim M=d$이므로 $\operatorname{depth}M=d=\dim M$, 곧 $M$은 Cohen--Macaulay이다.
 
@@ -94,7 +94,7 @@ Regular local ring $(A,\mathfrak{m})$의 regular system of parameters는 [§정�
 $A$가 Cohen--Macaulay local ring이고 $x_1,\ldots, x_r\in \mathfrak{m}$이 $A$-sequence이면, $A/(x_1,\ldots, x_r)$는 Cohen--Macaulay local ring이다.
 :::
 ::: 증명
-$r$에 대한 귀납법으로 [명제 3](#prop3){: data-lid="noj9p" }을 반복 적용한다. $x_1$은 $A$-regular이므로 곱하기 $x_1$이 $A$ 위에서 injective이고, [명제 3](#prop3){: data-lid="u9xzg" }에 의하여 $A/x_1A$는 $A$-module로서 Cohen--Macaulay이다. [§Depth, ⁋명제 9](/ko/math/commutative_algebra/depth#prop9) 뒤에서 본 것처럼 depth와 차원은 $A$ 위에서 재나 $A/x_1A$ 위에서 재나 같으므로, $A/x_1A$는 Cohen--Macaulay local ring이다. $x_2,\ldots, x_r$은 $A/x_1A$-sequence이므로 $\overline{x}_2$가 $A/x_1A$ 위에서 injective이고, 같은 논증을 반복하면 $A/(x_1,\ldots, x_r)$가 Cohen--Macaulay임을 얻는다.
+$r$에 대한 귀납법으로 [명제 3](#prop3){: data-lid="noj9p" }을 반복 적용한다. $x_1$은 $A$-regular이므로 곱하기 $x_1$이 $A$ 위에서 injective이고, [명제 3](#prop3){: data-lid="u9xzg" }에 의하여 $A/x_1A$는 $A$-module로서 Cohen--Macaulay이다. [§Depth, ⁋명제 9](/ko/math/commutative_algebra/depth#prop9){: data-lid="oq7pj" } 뒤에서 본 것처럼 depth와 차원은 $A$ 위에서 재나 $A/x_1A$ 위에서 재나 같으므로, $A/x_1A$는 Cohen--Macaulay local ring이다. $x_2,\ldots, x_r$은 $A/x_1A$-sequence이므로 $\overline{x}_2$가 $A/x_1A$ 위에서 injective이고, 같은 논증을 반복하면 $A/(x_1,\ldots, x_r)$가 Cohen--Macaulay임을 얻는다.
 :::
 
 특히 regular local ring $(A,\mathfrak{m})$은 [§정칙국소환, ⁋따름정리 1](/ko/math/commutative_algebra/regular_local_rings#cor1){: data-lid="l0xbp" }에 의하여 integral domain이므로, $0$이 아닌 non-unit $f\in \mathfrak{m}$은 항상 $A$-regular이고, 따라서 hypersurface $A/(f)$는 [따름정리 6](#cor6){: data-lid="bzed5" }에 의하여 Cohen--Macaulay이다. 가령 formal power series ring $\mathbb{K}[[\x_1,\ldots,\x_n]]$을 $0$이 아닌 non-unit $f$ 하나로 나눈 $\mathbb{K}[[\x_1,\ldots,\x_n]]/(f)$는 언제나 Cohen--Macaulay local ring이다.

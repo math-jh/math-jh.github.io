@@ -15,7 +15,7 @@ published: false
 
 ---
 
-구간 $[a,b]$ 위의 bounded function $f$의 적분은 그래프 아래의 넓이를 직사각형 띠들로 근사하여 얻는다. [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="pwj8v" }에서는 분할의 각 부분구간에서 임의로 고른 점의 함숫값을 높이로 하는 Riemann 합의 극한으로 이를 정의하였다. 이 글에서는 점을 고르는 대신 각 부분구간에서 $f$의 infimum과 supremum을 높이로 삼는 Darboux 합을 쓴다. 부분구간에서 고른 점의 함숫값은 infimum과 supremum 사이에 있으므로 어떤 Riemann 합도 같은 분할의 두 Darboux 합 사이에 놓이고, 두 Darboux 합이 같은 값으로 모이면 Riemann 합의 극한도 그 값이 된다. 이 방식의 적분가능성은 Riemann 합의 극한으로 정의한 적분가능성과 동치이며 적분값도 같다. 이는 [정리 5](#thm5)를 얻은 뒤에 확인한다. 극한을 직접 다루는 대신 상합과 하합이라는 두 개의 실수만 비교하면 되므로 증명이 훨씬 간결해진다.
+구간 $[a,b]$ 위의 bounded function $f$의 적분은 그래프 아래의 넓이를 직사각형 띠들로 근사하여 얻는다. [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="pwj8v" }에서는 분할의 각 부분구간에서 임의로 고른 점의 함숫값을 높이로 하는 Riemann 합의 극한으로 이를 정의하였다. 이 글에서는 점을 고르는 대신 각 부분구간에서 $f$의 infimum과 supremum을 높이로 삼는 Darboux 합을 쓴다. 부분구간에서 고른 점의 함숫값은 infimum과 supremum 사이에 있으므로 어떤 Riemann 합도 같은 분할의 두 Darboux 합 사이에 놓이고, 두 Darboux 합이 같은 값으로 모이면 Riemann 합의 극한도 그 값이 된다. 이 방식의 적분가능성은 Riemann 합의 극한으로 정의한 적분가능성과 동치이며 적분값도 같다. 이는 [정리 5](#thm5){: data-lid="aqfpb" }를 얻은 뒤에 확인한다. 극한을 직접 다루는 대신 상합과 하합이라는 두 개의 실수만 비교하면 되므로 증명이 훨씬 간결해진다.
 
 ## 분할과 Darboux 합
 
@@ -94,11 +94,11 @@ Bounded function $f : [a,b] \to \mathbb{R}$이 적분가능한 것은 모든 $\v
 
 [보조정리 2](#lem2){: data-lid="enddw" }에 의하여 $U(P,f) - L(P,f) < \varepsilon$인 분할을 세분해도 같은 부등식이 유지된다. 이후의 증명에서는 필요한 분할 몇 개를 공통세분 하나로 합치는 데 이 사실을 계속 쓴다.
 
-이제 [정의 4](#def4)의 적분이 [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11)에서 Riemann 합의 극한으로 정의한 적분과 같음을 확인하자. $f$가 적분가능하고 $\lvert f\rvert \leq K$, $K > 0$이라 하자. $\varepsilon > 0$에 대하여 $U(P_0, f) - L(P_0, f) < \varepsilon$인 분할 $P_0$을 잡고, $P_0$의 점이 $m$개라 하자. 임의의 분할 $P$의 부분구간 가운데 내부에 $P_0$의 점을 포함하는 것은 $m$개 이하이고, $U(P, f)$와 $U(P \cup P_0, f)$는 이러한 부분구간에서만 다르며 그 차이는 하나마다 $2K\lVert P\rVert$ 이하이다. 따라서
+이제 [정의 4](#def4){: data-lid="rdg53" }의 적분이 [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="beb2n" }에서 Riemann 합의 극한으로 정의한 적분과 같음을 확인하자. $f$가 적분가능하고 $\lvert f\rvert \leq K$, $K > 0$이라 하자. $\varepsilon > 0$에 대하여 $U(P_0, f) - L(P_0, f) < \varepsilon$인 분할 $P_0$을 잡고, $P_0$의 점이 $m$개라 하자. 임의의 분할 $P$의 부분구간 가운데 내부에 $P_0$의 점을 포함하는 것은 $m$개 이하이고, $U(P, f)$와 $U(P \cup P_0, f)$는 이러한 부분구간에서만 다르며 그 차이는 하나마다 $2K\lVert P\rVert$ 이하이다. 따라서
 
 $$U(P, f) \leq U(P \cup P_0, f) + 2Km\lVert P\rVert \leq U(P_0, f) + 2Km\lVert P\rVert$$
 
-이고, 같은 방식으로 $L(P, f) \geq L(P_0, f) - 2Km\lVert P\rVert$이다. $\lVert P\rVert < \varepsilon/(2Km)$이면 $\int_a^b f - 2\varepsilon < L(P, f)$이고 $U(P, f) < \int_a^b f + 2\varepsilon$이므로, $P$에 대한 모든 Riemann 합은 $\int_a^b f$와의 차이가 $2\varepsilon$보다 작다. 역으로 Riemann 합이 $S$로 수렴한다 하고, $P$에 대한 모든 Riemann 합과 $S$의 차이가 $\varepsilon$보다 작도록 하는 분할 $P$를 잡자. 표본점 $t_i \in I_i$를 바꾸어 가며 $\sum_i f(t_i)\Delta x_i$의 supremum과 infimum을 취하면 각각 $U(P, f)$와 $L(P, f)$이므로 $S - \varepsilon \leq L(P, f) \leq U(P, f) \leq S + \varepsilon$이다. $\varepsilon$이 임의이므로 [정리 5](#thm5)에 의하여 $f$는 적분가능하고 $\int_a^b f = S$이다.
+이고, 같은 방식으로 $L(P, f) \geq L(P_0, f) - 2Km\lVert P\rVert$이다. $\lVert P\rVert < \varepsilon/(2Km)$이면 $\int_a^b f - 2\varepsilon < L(P, f)$이고 $U(P, f) < \int_a^b f + 2\varepsilon$이므로, $P$에 대한 모든 Riemann 합은 $\int_a^b f$와의 차이가 $2\varepsilon$보다 작다. 역으로 Riemann 합이 $S$로 수렴한다 하고, $P$에 대한 모든 Riemann 합과 $S$의 차이가 $\varepsilon$보다 작도록 하는 분할 $P$를 잡자. 표본점 $t_i \in I_i$를 바꾸어 가며 $\sum_i f(t_i)\Delta x_i$의 supremum과 infimum을 취하면 각각 $U(P, f)$와 $L(P, f)$이므로 $S - \varepsilon \leq L(P, f) \leq U(P, f) \leq S + \varepsilon$이다. $\varepsilon$이 임의이므로 [정리 5](#thm5){: data-lid="6c5aq" }에 의하여 $f$는 적분가능하고 $\int_a^b f = S$이다.
 
 ## 연속함수와 단조함수
 

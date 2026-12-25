@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§대칭함수](/ko/math/algebraic_combinatorics/symmetric_functions)에서 살펴본 $\Lambda$의 basis $m_\lambda$, $e_\lambda$, $h_\lambda$는 모두 symmetric function이라는 것이 정의에서 바로 드러난다. 이 글에서는 $\Lambda$의 또 다른 basis인 Schur function을 정의한다. 우리의 정의는 Young diagram의 칸을 숫자로 채우는 방법들에 대한 합이며, 이 합이 symmetric function이라는 것부터가 증명해야 할 명제이다. 대신 이 정의에서는 계수가 음이 아닌 정수라는 것이 분명하고, 이후 행렬식으로 주어지는 공식들과 비교하여 Schur function들이 $\Lambda$ 위의 자연스러운 내적에 대한 orthonormal basis임을 보인다.
+[§대칭함수](/ko/math/algebraic_combinatorics/symmetric_functions){: data-lid="6yxs8" }에서 살펴본 $\Lambda$의 basis $m_\lambda$, $e_\lambda$, $h_\lambda$는 모두 symmetric function이라는 것이 정의에서 바로 드러난다. 이 글에서는 $\Lambda$의 또 다른 basis인 Schur function을 정의한다. 우리의 정의는 Young diagram의 칸을 숫자로 채우는 방법들에 대한 합이며, 이 합이 symmetric function이라는 것부터가 증명해야 할 명제이다. 대신 이 정의에서는 계수가 음이 아닌 정수라는 것이 분명하고, 이후 행렬식으로 주어지는 공식들과 비교하여 Schur function들이 $\Lambda$ 위의 자연스러운 내적에 대한 orthonormal basis임을 보인다.
 
 ## Semistandard tableau
 
@@ -38,13 +38,13 @@ $$s_{\lambda/\mu}=\sum_T\x^T$$
 
 $$s_{(k)}=h_k,\qquad s_{(1^k)}=e_k$$
 
-이다. 이 두 경우는 symmetric function이지만, 일반적인 $\lambda/\mu$에 대해서는 [정의 1](#def1)의 조건이 숫자들의 순서를 사용하므로 변수를 바꾸었을 때 $s_{\lambda/\mu}$가 변하지 않는다는 것이 분명하지 않다.
+이다. 이 두 경우는 symmetric function이지만, 일반적인 $\lambda/\mu$에 대해서는 [정의 1](#def1){: data-lid="tyfzi" }의 조건이 숫자들의 순서를 사용하므로 변수를 바꾸었을 때 $s_{\lambda/\mu}$가 변하지 않는다는 것이 분명하지 않다.
 
 ::: 정리 2 (Bender–Knuth)
 $s_{\lambda/\mu}$는 symmetric function이다.
 :::
 ::: 증명
-주어진 수열 $\alpha$의 재배열은 충분히 큰 $n$에 대하여 $S_n$의 원소로 얻어진다. [\[군론\] §대칭군, ⁋명제 6](/ko/math/group_theory/symmetric_groups#prop6)의 증명에서 보았듯 $S_n$은 이웃한 두 수 $i,i+1$을 바꾸는 transposition들로 생성되므로, 각각의 $i$에 대하여 $s_{\lambda/\mu}$가 $\x_i$와 $\x_{i+1}$을 바꾸는 것에 대해 invariant임을 보이면 충분하다. 이를 위해 shape이 $\lambda/\mu$인 semistandard tableau들의 집합 위에, $i$의 개수와 $i+1$의 개수를 서로 바꾸고 다른 숫자들은 고정하는 involution을 만들자.
+주어진 수열 $\alpha$의 재배열은 충분히 큰 $n$에 대하여 $S_n$의 원소로 얻어진다. [\[군론\] §대칭군, ⁋명제 6](/ko/math/group_theory/symmetric_groups#prop6){: data-lid="liubc" }의 증명에서 보았듯 $S_n$은 이웃한 두 수 $i,i+1$을 바꾸는 transposition들로 생성되므로, 각각의 $i$에 대하여 $s_{\lambda/\mu}$가 $\x_i$와 $\x_{i+1}$을 바꾸는 것에 대해 invariant임을 보이면 충분하다. 이를 위해 shape이 $\lambda/\mu$인 semistandard tableau들의 집합 위에, $i$의 개수와 $i+1$의 개수를 서로 바꾸고 다른 숫자들은 고정하는 involution을 만들자.
 
 Tableau $T$를 고정하자. 한 열에는 $i$와 $i+1$이 각각 많아야 한 번 나타난다. 둘이 모두 나타나는 열에서 이들은 위아래로 이웃하며, 이 때 이 두 칸을 *묶인* 칸이라 하고, 그렇지 않은 열에 적힌 $i$나 $i+1$의 칸을 *자유로운* 칸이라 하자. 한 행에서 $i$와 $i+1$이 적힌 칸들은 연속해 있다. 우리는 이 가운데 묶인 $i$들은 $i$들의 왼쪽 끝에, 묶인 $i+1$들은 $i+1$들의 오른쪽 끝에 모여 있음을 보인다. $r$번째 행의 $(r,c)$에 묶인 $i$가 있고 $c'<c$인 칸 $(r,c')$에도 $i$가 있다 하자. $(r+1,c)$가 $\lambda/\mu$에 속하므로 $c'<c\leq\lambda_{r+1}$이고, $(r,c')$이 $\lambda/\mu$에 속하므로 $c'>\mu_r\geq\mu_{r+1}$이다. 따라서 $(r+1,c')$도 $\lambda/\mu$에 속하고, 그 값은 $i$보다 크고 $(r+1,c)$의 값 $i+1$ 이하이므로 $i+1$이다. 즉 $(r,c')$도 묶여 있다. $i+1$에 대해서도 마찬가지로, $(r,c)$에 묶인 $i+1$이 있고 $c'>c$인 $(r,c')$에 $i+1$이 있다면 $\mu_{r-1}<c<c'\leq\lambda_r\leq\lambda_{r-1}$이므로 $(r-1,c')$이 $\lambda/\mu$에 속하고 그 값은 $i$ 이상 $i+1$ 미만이다.
 
@@ -57,7 +57,7 @@ Tableau $T$를 고정하자. 한 열에는 $i$와 $i+1$이 각각 많아야 한 
 
 왼쪽 tableau에는 $2$가 $4$개, $3$이 $5$개 있고, 오른쪽 tableau에는 $2$가 $5$개, $3$이 $4$개 있다.
 
-Partition $\lambda,\mu\vdash k$에 대하여, shape이 $\lambda$이고 weight가 $\mu$인 semistandard tableau의 개수를 *Kostka number*라 부르고 $K_{\lambda\mu}$로 적는다. 그럼 [정리 2](#thm2)와 [§대칭함수, ⁋명제 3](/ko/math/algebraic_combinatorics/symmetric_functions#prop3)에 의하여
+Partition $\lambda,\mu\vdash k$에 대하여, shape이 $\lambda$이고 weight가 $\mu$인 semistandard tableau의 개수를 *Kostka number*라 부르고 $K_{\lambda\mu}$로 적는다. 그럼 [정리 2](#thm2){: data-lid="1e2y8" }와 [§대칭함수, ⁋명제 3](/ko/math/algebraic_combinatorics/symmetric_functions#prop3){: data-lid="2g1g0" }에 의하여
 
 $$s_\lambda=\sum_{\mu\vdash k}K_{\lambda\mu}m_\mu\tag{1}$$
 
@@ -113,9 +113,9 @@ $$s_{\lambda/\mu}=\det\bigl(e_{\lambda'_i-\mu'_j-i+j}\bigr)_{1\leq i,j\leq n}$$
 이다.
 :::
 ::: 증명
-[§대칭함수, ⁋명제 3](/ko/math/algebraic_combinatorics/symmetric_functions#prop3)에 의하여 임의의 자연수 $N$에 대하여 변수가 $N$개인 경우에 보이면 충분하다. 이 때 $s_{\lambda/\mu}$는 숫자 $1,\ldots,N$만을 사용한 tableau들에 대한 합이다. 두 식 모두 $\mathbb{Z}^2$의 점들을 vertex로 하는 graph에 [보조정리 5](#lem5)를 적용하여 얻어지며, path들이 지나는 유한한 영역만을 생각하면 되므로 graph가 유한하다는 가정은 문제가 되지 않는다.
+[§대칭함수, ⁋명제 3](/ko/math/algebraic_combinatorics/symmetric_functions#prop3){: data-lid="11tgc" }에 의하여 임의의 자연수 $N$에 대하여 변수가 $N$개인 경우에 보이면 충분하다. 이 때 $s_{\lambda/\mu}$는 숫자 $1,\ldots,N$만을 사용한 tableau들에 대한 합이다. 두 식 모두 $\mathbb{Z}^2$의 점들을 vertex로 하는 graph에 [보조정리 5](#lem5){: data-lid="0no7w" }를 적용하여 얻어지며, path들이 지나는 유한한 영역만을 생각하면 되므로 graph가 유한하다는 가정은 문제가 되지 않는다.
 
-**첫째 식.** $1\leq y\leq N$인 점 $(x,y)\in\mathbb{Z}^2$들을 vertex로 하고, $(x,y)\rightarrow(x+1,y)$에 weight $\x_y$, $(x,y)\rightarrow(x,y+1)$에 weight $1$을 준 graph를 생각하자. $(a,1)$에서 $(b,N)$으로 가는 path는 높이 $y$에서 오른쪽으로 가는 edge의 개수들로 결정되므로 이들의 weight의 합은 $h_{b-a}(\x_1,\ldots,\x_N)$이다. 이제 $u_i=(\mu_i-i,1)$, $v_i=(\lambda_i-i,N)$이라 하면 $u_j$에서 $v_i$로 가는 path들의 weight의 합은 $h_{\lambda_i-\mu_j-i+j}$이고, 주어진 행렬식은 [보조정리 5](#lem5)의 행렬식의 transpose이다.
+**첫째 식.** $1\leq y\leq N$인 점 $(x,y)\in\mathbb{Z}^2$들을 vertex로 하고, $(x,y)\rightarrow(x+1,y)$에 weight $\x_y$, $(x,y)\rightarrow(x,y+1)$에 weight $1$을 준 graph를 생각하자. $(a,1)$에서 $(b,N)$으로 가는 path는 높이 $y$에서 오른쪽으로 가는 edge의 개수들로 결정되므로 이들의 weight의 합은 $h_{b-a}(\x_1,\ldots,\x_N)$이다. 이제 $u_i=(\mu_i-i,1)$, $v_i=(\lambda_i-i,N)$이라 하면 $u_j$에서 $v_i$로 가는 path들의 weight의 합은 $h_{\lambda_i-\mu_j-i+j}$이고, 주어진 행렬식은 [보조정리 5](#lem5){: data-lid="0u4nk" }의 행렬식의 transpose이다.
 
 $u_i$에서 시작하는 path $P_i$에 대하여, $P_i$가 높이 $y$ 이하에서 사용한 오른쪽 edge의 개수를 $b_i(y)$라 하고 $Y_i(y)=\mu_i-i+b_i(y)$라 하자. 그럼 $P_i$의 높이 $y$인 vertex들의 $x$좌표는 구간 $[Y_i(y-1),Y_i(y)]$의 정수들이다. 우리는 $i<k$일 때 $P_i$와 $P_k$가 vertex를 공유하지 않는 것과
 
@@ -152,15 +152,15 @@ $$\mu'_{j+1}+a_{j+1}(y)\leq\mu'_j+a_j(y)\tag{4}$$
 $\omega(s_{\lambda/\mu})=s_{\lambda'/\mu'}$이다. 특히 $\omega(s_\lambda)=s_{\lambda'}$이다.
 :::
 ::: 증명
-$\omega(h_k)=e_k$이므로 [정리 6](#thm6)의 첫째 식에 $\omega$를 취하면 $\det(e_{\lambda_i-\mu_j-i+j})$이고, 이는 $\lambda'/\mu'$에 대한 둘째 식이다.
+$\omega(h_k)=e_k$이므로 [정리 6](#thm6){: data-lid="448pp" }의 첫째 식에 $\omega$를 취하면 $\det(e_{\lambda_i-\mu_j-i+j})$이고, 이는 $\lambda'/\mu'$에 대한 둘째 식이다.
 :::
 
 ::: 예시 8
-$\lambda=(3,1)$이면 $\lambda'=(2,1,1)$이므로 [정리 6](#thm6)의 두 식은
+$\lambda=(3,1)$이면 $\lambda'=(2,1,1)$이므로 [정리 6](#thm6){: data-lid="a3y2o" }의 두 식은
 
 $$s_{(3,1)}=\det\begin{pmatrix}h_3&h_4\\1&h_1\end{pmatrix}=h_3h_1-h_4,\qquad s_{(3,1)}=\det\begin{pmatrix}e_2&e_3&e_4\\1&e_1&e_2\\0&1&e_1\end{pmatrix}=e_2e_1^2-e_2^2-e_3e_1+e_4$$
 
-이다. $h_3h_1=m_{(4)}+2m_{(3,1)}+2m_{(2,2)}+3m_{(2,1,1)}+4m_{(1,1,1,1)}$에서 $h_4$를 빼면 [예시 4](#ex4)의 결과를 얻는다.
+이다. $h_3h_1=m_{(4)}+2m_{(3,1)}+2m_{(2,2)}+3m_{(2,1,1)}+4m_{(1,1,1,1)}$에서 $h_4$를 빼면 [예시 4](#ex4){: data-lid="8zj6r" }의 결과를 얻는다.
 :::
 
 ## Bialternant 공식
@@ -191,10 +191,10 @@ $$\sum_{j=1}^nh_{m-n+j}(-1)^{n-j}e_{n-j}^{(i)}=\x_i^m$$
 
 $$\bigl(h_{\alpha_l-n+j}\bigr)_{l,j}M=\bigl(\x_i^{\alpha_l}\bigr)_{l,i},\qquad\det\bigl(h_{\alpha_l-n+j}\bigr)_{l,j}\det M=a_\alpha$$
 
-이다. $\alpha=\delta$인 경우 $h_{\delta_l-n+j}=h_{j-l}$이므로 왼쪽 행렬은 대각성분이 $1$인 상삼각행렬이고, $\det M=a_\delta$이다. $\alpha=\lambda+\delta$인 경우 $h_{\alpha_l-n+j}=h_{\lambda_l-l+j}$이므로 [정리 6](#thm6)에 의하여 $a_{\lambda+\delta}=s_\lambda(\x_1,\ldots,\x_n)a_\delta$이다.
+이다. $\alpha=\delta$인 경우 $h_{\delta_l-n+j}=h_{j-l}$이므로 왼쪽 행렬은 대각성분이 $1$인 상삼각행렬이고, $\det M=a_\delta$이다. $\alpha=\lambda+\delta$인 경우 $h_{\alpha_l-n+j}=h_{\lambda_l-l+j}$이므로 [정리 6](#thm6){: data-lid="69lo1" }에 의하여 $a_{\lambda+\delta}=s_\lambda(\x_1,\ldots,\x_n)a_\delta$이다.
 :::
 
-즉 [\[다중선형대수학\] §대칭텐서, ⁋정의 16](/ko/math/multilinear_algebra/symmetric_tensors#def16)에서 정의한 Schur polynomial은 우리가 정의한 $s_\lambda$의 $\rho_n$에 의한 image이다. 이로써 [\[다중선형대수학\] §대칭텐서, ⁋참고 17](/ko/math/multilinear_algebra/symmetric_tensors#rmk17)에서 나열한 Schur polynomial의 세 가지 표현이 모두 같다는 것이 증명되었다. Bialternant 공식의 우변에서는 $s_\lambda$가 symmetric이라는 것이 분명하지만 계수가 음이 아니라는 것은 드러나지 않는다.
+즉 [\[다중선형대수학\] §대칭텐서, ⁋정의 16](/ko/math/multilinear_algebra/symmetric_tensors#def16){: data-lid="3bcar" }에서 정의한 Schur polynomial은 우리가 정의한 $s_\lambda$의 $\rho_n$에 의한 image이다. 이로써 [\[다중선형대수학\] §대칭텐서, ⁋참고 17](/ko/math/multilinear_algebra/symmetric_tensors#rmk17){: data-lid="wa6pq" }에서 나열한 Schur polynomial의 세 가지 표현이 모두 같다는 것이 증명되었다. Bialternant 공식의 우변에서는 $s_\lambda$가 symmetric이라는 것이 분명하지만 계수가 음이 아니라는 것은 드러나지 않는다.
 
 ## Cauchy identity
 
@@ -212,7 +212,7 @@ $$\Omega(x,y)=\sum_\lambda h_\lambda(x)m_\lambda(y)=\sum_\lambda z_\lambda^{-1}p
 이 성립한다. 여기에서 합은 모든 partition $\lambda$에 대한 것이다.
 :::
 ::: 증명
-우선 $\Omega(x,y)=\prod_j\sum_{k\geq 0}h_k(x)\y_j^k$를 전개하면 $\y^\alpha$의 계수는 $\prod_jh_{\alpha_j}(x)$이고, 이는 $\alpha$를 재배열하여 얻은 partition $\lambda$에 대하여 $h_\lambda(x)$와 같다. 따라서 첫째 식을 얻는다. 둘째로, $\x_i\y_j$ 전체를 변수로 하는 symmetric function을 생각하면 $\Omega(x,y)$는 이 변수들에 대한 $\sum_kh_k$이고, 이 변수들에 대한 $p_k$는 $\sum_{i,j}\x_i^k\y_j^k=p_k(x)p_k(y)$이다. 따라서 [§대칭함수, ⁋정리 8](/ko/math/algebraic_combinatorics/symmetric_functions#thm8)에서 둘째 식을 얻는다.
+우선 $\Omega(x,y)=\prod_j\sum_{k\geq 0}h_k(x)\y_j^k$를 전개하면 $\y^\alpha$의 계수는 $\prod_jh_{\alpha_j}(x)$이고, 이는 $\alpha$를 재배열하여 얻은 partition $\lambda$에 대하여 $h_\lambda(x)$와 같다. 따라서 첫째 식을 얻는다. 둘째로, $\x_i\y_j$ 전체를 변수로 하는 symmetric function을 생각하면 $\Omega(x,y)$는 이 변수들에 대한 $\sum_kh_k$이고, 이 변수들에 대한 $p_k$는 $\sum_{i,j}\x_i^k\y_j^k=p_k(x)p_k(y)$이다. 따라서 [§대칭함수, ⁋정리 8](/ko/math/algebraic_combinatorics/symmetric_functions#thm8){: data-lid="ic5qt" }에서 둘째 식을 얻는다.
 
 마지막 식의 양변에서 주어진 $\x^\alpha\y^\beta$의 계수는, $\x^\alpha$에 나타나는 변수들이 모두 $\x_1,\ldots,\x_n$에 속하는 $n$을 택하면 $\x_{n+1}=\x_{n+2}=\cdots=0$을 대입하여도 변하지 않는다. 따라서 임의의 $n$에 대하여 $\x$가 $n$개인 경우에 보이면 충분하다. $\alpha\in\mathbb{N}^n$에 대하여 $h_\alpha=\prod_ih_{\alpha_i}$라 하면, 첫째 식에서와 같은 방법으로 $\Omega(x,y)=\sum_{\alpha\in\mathbb{N}^n}h_\alpha(y)\x^\alpha$이므로
 
@@ -226,12 +226,12 @@ a_\delta(x)\Omega(x,y)&=\sum_{\sigma\in S_n}\sgn(\sigma)\prod_{i=1}^n\x_i^{n-\si
 
 $$a_\delta(x)\Omega(x,y)=\sum_{\ell(\lambda)\leq n}a_{\lambda+\delta}(x)s_\lambda(y)$$
 
-이고, 양변을 $a_\delta(x)$로 나누면 [정리 9](#thm9)에 의하여 원하는 식을 얻는다. $\ell(\lambda)>n$이면 $s_\lambda(\x_1,\ldots,\x_n)=0$이므로 합은 모든 $\lambda$에 대한 것으로 써도 된다.
+이고, 양변을 $a_\delta(x)$로 나누면 [정리 9](#thm9){: data-lid="uzegy" }에 의하여 원하는 식을 얻는다. $\ell(\lambda)>n$이면 $s_\lambda(\x_1,\ldots,\x_n)=0$이므로 합은 모든 $\lambda$에 대한 것으로 써도 된다.
 :::
 
 ## Hall inner product
 
-[정리 10](#thm10)은 $\Omega(x,y)$를 세 쌍의 basis $(h_\lambda,m_\lambda)$, $(z_\lambda^{-1}p_\lambda,p_\lambda)$, $(s_\lambda,s_\lambda)$로 전개한 것이다. 이 가운데 첫째 쌍이 서로 dual basis가 되도록 bilinear form을 정의하면, 나머지 두 쌍도 이 bilinear form에 대하여 서로 dual이 된다는 것을 보일 수 있다.
+[정리 10](#thm10){: data-lid="2v784" }은 $\Omega(x,y)$를 세 쌍의 basis $(h_\lambda,m_\lambda)$, $(z_\lambda^{-1}p_\lambda,p_\lambda)$, $(s_\lambda,s_\lambda)$로 전개한 것이다. 이 가운데 첫째 쌍이 서로 dual basis가 되도록 bilinear form을 정의하면, 나머지 두 쌍도 이 bilinear form에 대하여 서로 dual이 된다는 것을 보일 수 있다.
 
 ::: 정의 11
 $h_\lambda$들과 $m_\lambda$들이 $\Lambda$의 basis라는 사실을 이용하여, $\Lambda$ 위의 $\mathbb{Z}$-bilinear form을
@@ -251,7 +251,7 @@ $k$를 고정하고 $u_\lambda=\sum_\rho a_{\lambda\rho}h_\rho$, $v_\mu=\sum_\ta
 
 $$\sum_{\lambda\vdash k}u_\lambda(x)v_\lambda(y)=\sum_{\rho,\tau}\left(\sum_\lambda a_{\lambda\rho}b_{\lambda\tau}\right)h_\rho(x)m_\tau(y)$$
 
-이고 $h_\rho(x)m_\tau(y)$들은 일차독립이므로, [정리 10](#thm10)에 의하여 둘째 조건은 $U^tV=I$인 것이다. $UV^t=I$는 $V^tU=I$와 같고, 이를 transpose하면 $U^tV=I$이다.
+이고 $h_\rho(x)m_\tau(y)$들은 일차독립이므로, [정리 10](#thm10){: data-lid="ta0gg" }에 의하여 둘째 조건은 $U^tV=I$인 것이다. $UV^t=I$는 $V^tU=I$와 같고, 이를 transpose하면 $U^tV=I$이다.
 :::
 
 ::: 정리 13
@@ -263,17 +263,17 @@ Hall inner product는 symmetric이고 positive definite이며, 다음이 성립�
 4. $h_\mu=\sum_\lambda K_{\lambda\mu}s_\lambda$이고 $e_\mu=\sum_\lambda K_{\lambda'\mu}s_\lambda$이다.
 :::
 ::: 증명
-[정리 10](#thm10)의 셋째 표현과 [보조정리 12](#lem12)를 $u_\lambda=v_\lambda=s_\lambda$에 적용하면 둘째 결과를 얻는다. $\langle -,-\rangle$은 orthonormal basis를 가지므로 symmetric이고 positive definite이다. 첫째 결과는 같은 방법을 $u_\lambda=z_\lambda^{-1}p_\lambda$, $v_\lambda=p_\lambda$에 적용한 것이다. [따름정리 7](#cor7)에 의하여 $\omega$는 orthonormal basis $s_\lambda$들의 permutation이므로 isometry이다. 마지막으로 $\langle h_\mu,s_\lambda\rangle$는 $s_\lambda$의 $\x^\mu$의 계수 $K_{\lambda\mu}$이므로 $h_\mu$에 대한 식을 얻고, 여기에 $\omega$를 취하면 $e_\mu=\sum_\lambda K_{\lambda\mu}s_{\lambda'}$이다.
+[정리 10](#thm10){: data-lid="0bxzp" }의 셋째 표현과 [보조정리 12](#lem12){: data-lid="ydsdi" }를 $u_\lambda=v_\lambda=s_\lambda$에 적용하면 둘째 결과를 얻는다. $\langle -,-\rangle$은 orthonormal basis를 가지므로 symmetric이고 positive definite이다. 첫째 결과는 같은 방법을 $u_\lambda=z_\lambda^{-1}p_\lambda$, $v_\lambda=p_\lambda$에 적용한 것이다. [따름정리 7](#cor7){: data-lid="54prp" }에 의하여 $\omega$는 orthonormal basis $s_\lambda$들의 permutation이므로 isometry이다. 마지막으로 $\langle h_\mu,s_\lambda\rangle$는 $s_\lambda$의 $\x^\mu$의 계수 $K_{\lambda\mu}$이므로 $h_\mu$에 대한 식을 얻고, 여기에 $\omega$를 취하면 $e_\mu=\sum_\lambda K_{\lambda\mu}s_{\lambda'}$이다.
 :::
 
-[정리 10](#thm10)의 마지막 식에서 $\y$에 대한 symmetric function들에만 $\omega$를 취할 수도 있다. $\Omega(x,y)=\sum_\lambda h_\lambda(x)m_\lambda(y)=\sum_\lambda m_\lambda(x)h_\lambda(y)$의 마지막 식에 이를 적용하면 $\sum_\lambda m_\lambda(x)e_\lambda(y)$이고, 이는 $\prod_i\sum_{k\geq 0}e_k(y)\x_i^k$를 전개한 것이므로 *dual Cauchy identity*
+[정리 10](#thm10){: data-lid="wnamt" }의 마지막 식에서 $\y$에 대한 symmetric function들에만 $\omega$를 취할 수도 있다. $\Omega(x,y)=\sum_\lambda h_\lambda(x)m_\lambda(y)=\sum_\lambda m_\lambda(x)h_\lambda(y)$의 마지막 식에 이를 적용하면 $\sum_\lambda m_\lambda(x)e_\lambda(y)$이고, 이는 $\prod_i\sum_{k\geq 0}e_k(y)\x_i^k$를 전개한 것이므로 *dual Cauchy identity*
 
 $$\prod_{i,j\geq 1}(1+\x_i\y_j)=\sum_\lambda s_\lambda(x)s_{\lambda'}(y)$$
 
 를 얻는다.
 
 ::: 예시 14
-$s_\lambda$들이 orthonormal이므로 임의의 $f\in\Lambda$는 $f=\sum_\lambda\langle f,s_\lambda\rangle s_\lambda$로 전개되고, 특히 $\langle f,f\rangle$는 계수들의 제곱의 합이다. $\langle p_3,p_3\rangle=z_{(3)}=3$이므로 $p_3$은 서로 다른 세 Schur function의 부호를 준 합이다. 이를 직접 구하기 위해 [명제 3](#prop3)의 삼각행렬을 이용하자. $s_{(3)}=m_{(3)}+m_{(2,1)}+m_{(1,1,1)}$, $s_{(2,1)}=m_{(2,1)}+2m_{(1,1,1)}$, $s_{(1,1,1)}=m_{(1,1,1)}$이므로
+$s_\lambda$들이 orthonormal이므로 임의의 $f\in\Lambda$는 $f=\sum_\lambda\langle f,s_\lambda\rangle s_\lambda$로 전개되고, 특히 $\langle f,f\rangle$는 계수들의 제곱의 합이다. $\langle p_3,p_3\rangle=z_{(3)}=3$이므로 $p_3$은 서로 다른 세 Schur function의 부호를 준 합이다. 이를 직접 구하기 위해 [명제 3](#prop3){: data-lid="x7orl" }의 삼각행렬을 이용하자. $s_{(3)}=m_{(3)}+m_{(2,1)}+m_{(1,1,1)}$, $s_{(2,1)}=m_{(2,1)}+2m_{(1,1,1)}$, $s_{(1,1,1)}=m_{(1,1,1)}$이므로
 
 $$p_3=m_{(3)}=s_{(3)}-s_{(2,1)}+s_{(1,1,1)}$$
 

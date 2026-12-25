@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§적분과 수렴정리, ⁋명제 9](/ko/math/real_analysis/lebesgue_integration#prop9)에 의하면 음이 아닌 measurable function $f$는 $E\mapsto\int_Ef\dd{\mu}$에 의해 새로운 measure를 정한다. $f\in L^1(\mu)$가 복소함수이면 같은 식은 복소수 값을 갖는 set function을 주고, [§적분과 수렴정리, ⁋따름정리 17](/ko/math/real_analysis/lebesgue_integration#cor17)에 의해 이 함수도 countable additivity를 만족한다. 이 글에서는 이러한 set function을 일반적으로 정의하고, 그중 어떤 것이 주어진 $\mu$에 대한 적분으로 얻어지는지를 결정한다. 글 전체에서 $(X,\mathcal{M})$은 measurable space이고, 집합 $E$의 분할은 $\mathcal{M}$의 서로소인 원소들의 열 $E_1,E_2,\ldots$로서 합집합이 $E$인 것을 뜻한다. $E_i=\emptyset$을 허용하므로 유한한 분할도 이에 포함된다.
+[§적분과 수렴정리, ⁋명제 9](/ko/math/real_analysis/lebesgue_integration#prop9){: data-lid="ve2a8" }에 의하면 음이 아닌 measurable function $f$는 $E\mapsto\int_Ef\dd{\mu}$에 의해 새로운 measure를 정한다. $f\in L^1(\mu)$가 복소함수이면 같은 식은 복소수 값을 갖는 set function을 주고, [§적분과 수렴정리, ⁋따름정리 17](/ko/math/real_analysis/lebesgue_integration#cor17){: data-lid="y1yo0" }에 의해 이 함수도 countable additivity를 만족한다. 이 글에서는 이러한 set function을 일반적으로 정의하고, 그중 어떤 것이 주어진 $\mu$에 대한 적분으로 얻어지는지를 결정한다. 글 전체에서 $(X,\mathcal{M})$은 measurable space이고, 집합 $E$의 분할은 $\mathcal{M}$의 서로소인 원소들의 열 $E_1,E_2,\ldots$로서 합집합이 $E$인 것을 뜻한다. $E_i=\emptyset$을 허용하므로 유한한 분할도 이에 포함된다.
 
 ## Complex measure와 total variation
 
@@ -45,7 +45,7 @@ $$\sum_{i=1}^nt_i\leq\sum_{i=1}^n\sum_{j=1}^\infty\lvert\mu(A_{ij})\rvert\leq\lv
 
 이다. $t_i$들에 대해 supremum을 취하고 $n\rightarrow\infty$로 보내면 $\sum_i\lvert\mu\rvert(E_i)\leq\lvert\mu\rvert(E)$를 얻는다.
 
-거꾸로 $(A_j)$를 $E$의 임의의 분할이라 하자. 고정된 $j$에 대하여 $(A_j\cap E_i)_i$는 $A_j$의 분할이고, 고정된 $i$에 대하여 $(A_j\cap E_i)_j$는 $E_i$의 분할이다. 따라서 [§적분과 수렴정리, ⁋따름정리 6](/ko/math/real_analysis/lebesgue_integration#cor6)에 의해
+거꾸로 $(A_j)$를 $E$의 임의의 분할이라 하자. 고정된 $j$에 대하여 $(A_j\cap E_i)_i$는 $A_j$의 분할이고, 고정된 $i$에 대하여 $(A_j\cap E_i)_j$는 $E_i$의 분할이다. 따라서 [§적분과 수렴정리, ⁋따름정리 6](/ko/math/real_analysis/lebesgue_integration#cor6){: data-lid="4rvig" }에 의해
 
 $$\sum_{j=1}^\infty\lvert\mu(A_j)\rvert\leq\sum_{j=1}^\infty\sum_{i=1}^\infty\lvert\mu(A_j\cap E_i)\rvert=\sum_{i=1}^\infty\sum_{j=1}^\infty\lvert\mu(A_j\cap E_i)\rvert\leq\sum_{i=1}^\infty\lvert\mu\rvert(E_i)$$
 
@@ -68,7 +68,7 @@ $$\left\lvert\sum_{i\in S}z_i\right\rvert\geq\frac{1}{4}\sum_{i=1}^n\lvert z_i\r
 
 $$\lvert\mu(B)\rvert=\lvert\mu(E)-\mu(A)\rvert\geq\lvert\mu(A)\rvert-\lvert\mu(E)\rvert>1$$
 
-이다. [정리 2](#thm2)에 의해 $\lvert\mu\rvert(A)$와 $\lvert\mu\rvert(B)$ 중 적어도 하나는 $\infty$이므로, 필요하면 $A$와 $B$를 바꾸면 된다.
+이다. [정리 2](#thm2){: data-lid="1onlm" }에 의해 $\lvert\mu\rvert(A)$와 $\lvert\mu\rvert(B)$ 중 적어도 하나는 $\infty$이므로, 필요하면 $A$와 $B$를 바꾸면 된다.
 
 $\lvert\mu\rvert(X)=\infty$라 가정하자. 위의 결과를 $X$에 적용하여 $X=A_1\cup B_1$로 나누고, 다시 $B_1$에 적용하여 $B_1=A_2\cup B_2$로 나누는 것을 반복하면 $\lvert\mu(A_i)\rvert>1$인 서로소인 집합 $A_1,A_2,\ldots$를 얻는다. 그럼 급수 $\sum\mu(A_i)$는 $\mu(\bigcup A_i)$로 수렴해야 하지만 그 항들이 $0$으로 수렴하지 않으므로 모순이다.
 :::
@@ -124,18 +124,18 @@ $\mu$가 $\mathcal{M}$ 위의 positive measure이고 $\lambda$가 complex measur
 ::: 증명
 둘째 조건을 가정하고 $\mu(E)=0$이라 하면 모든 $\varepsilon>0$에 대하여 $\lvert\lambda(E)\rvert<\varepsilon$이므로 $\lambda(E)=0$이다.
 
-거꾸로 $\lambda\ll\mu$라 하자. [명제 5](#prop5)에 의해 $\lvert\lambda\rvert\ll\mu$이고 $\lvert\lambda(E)\rvert\leq\lvert\lambda\rvert(E)$이므로 $\lvert\lambda\rvert$에 대하여 조건을 보이면 충분하다. 조건이 성립하지 않는다면 어떤 $\varepsilon>0$과 $E_1,E_2,\ldots\in\mathcal{M}$이 존재하여 $\mu(E_n)<2^{-n}$이고 $\lvert\lambda\rvert(E_n)\geq\varepsilon$이다. $A_n=\bigcup_{i\geq n}E_i$, $A=\bigcap A_n$이라 하면 $\mu(A)\leq\mu(A_n)\leq 2^{-n+1}$이 모든 $n$에 대하여 성립하므로 $\mu(A)=0$이다. 그런데 [정리 3](#thm3)에 의해 $\lvert\lambda\rvert(A_1)<\infty$이므로 [§가측함수, ⁋명제 13](/ko/math/real_analysis/measurable_functions#prop13)의 넷째 결과에 의해
+거꾸로 $\lambda\ll\mu$라 하자. [명제 5](#prop5){: data-lid="8smgp" }에 의해 $\lvert\lambda\rvert\ll\mu$이고 $\lvert\lambda(E)\rvert\leq\lvert\lambda\rvert(E)$이므로 $\lvert\lambda\rvert$에 대하여 조건을 보이면 충분하다. 조건이 성립하지 않는다면 어떤 $\varepsilon>0$과 $E_1,E_2,\ldots\in\mathcal{M}$이 존재하여 $\mu(E_n)<2^{-n}$이고 $\lvert\lambda\rvert(E_n)\geq\varepsilon$이다. $A_n=\bigcup_{i\geq n}E_i$, $A=\bigcap A_n$이라 하면 $\mu(A)\leq\mu(A_n)\leq 2^{-n+1}$이 모든 $n$에 대하여 성립하므로 $\mu(A)=0$이다. 그런데 [정리 3](#thm3){: data-lid="6a2m7" }에 의해 $\lvert\lambda\rvert(A_1)<\infty$이므로 [§가측함수, ⁋명제 13](/ko/math/real_analysis/measurable_functions#prop13){: data-lid="odykn" }의 넷째 결과에 의해
 
 $$\lvert\lambda\rvert(A)=\lim_{n\rightarrow\infty}\lvert\lambda\rvert(A_n)\geq\varepsilon$$
 
 이고, 이는 $\lvert\lambda\rvert\ll\mu$에 모순이다.
 :::
 
-증명에서는 $\lvert\lambda\rvert$가 finite measure라는 사실을 썼다. $\lambda$가 $\infty$를 값으로 갖는 positive measure이면 [명제 6](#prop6)은 성립하지 않는다. 가령 $(0,1)$에서 $\lambda(E)=\int_Ex^{-1}\dd{x}$라 하면 $\lambda\ll m$이지만, 모든 $n$에 대하여 $m((0,1/n))=1/n$이고 $\lambda((0,1/n))=\infty$이다.
+증명에서는 $\lvert\lambda\rvert$가 finite measure라는 사실을 썼다. $\lambda$가 $\infty$를 값으로 갖는 positive measure이면 [명제 6](#prop6){: data-lid="gif1g" }은 성립하지 않는다. 가령 $(0,1)$에서 $\lambda(E)=\int_Ex^{-1}\dd{x}$라 하면 $\lambda\ll m$이지만, 모든 $n$에 대하여 $m((0,1/n))=1/n$이고 $\lambda((0,1/n))=\infty$이다.
 
 ## Radon–Nikodym theorem
 
-이제 $\lambda\ll\mu$이면 $\lambda$가 $\mu$에 대한 적분으로 쓰인다는 것을 보인다. $\lambda$와 $\mu$가 finite positive measure일 때 $\varphi=\lambda+\mu$라 하면 $\lambda\leq\varphi$이므로 $f\mapsto\int_Xf\dd{\lambda}$는 Hilbert space $L^2(\varphi)$ 위의 continuous linear functional이다. 여기에 [§Hilbert 공간, ⁋정리 9](/ko/math/real_analysis/hilbert_spaces#thm9)를 적용하면 $\lambda$의 $\varphi$에 대한 density를 얻고, 이로부터 $\mu$에 대한 density를 계산할 수 있다. $\mu$가 $\sigma$-finite measure일 때에는 먼저 이를 finite measure로 바꾼다.
+이제 $\lambda\ll\mu$이면 $\lambda$가 $\mu$에 대한 적분으로 쓰인다는 것을 보인다. $\lambda$와 $\mu$가 finite positive measure일 때 $\varphi=\lambda+\mu$라 하면 $\lambda\leq\varphi$이므로 $f\mapsto\int_Xf\dd{\lambda}$는 Hilbert space $L^2(\varphi)$ 위의 continuous linear functional이다. 여기에 [§Hilbert 공간, ⁋정리 9](/ko/math/real_analysis/hilbert_spaces#thm9){: data-lid="nx5yk" }를 적용하면 $\lambda$의 $\varphi$에 대한 density를 얻고, 이로부터 $\mu$에 대한 density를 계산할 수 있다. $\mu$가 $\sigma$-finite measure일 때에는 먼저 이를 finite measure로 바꾼다.
 
 ::: 보조정리 7
 $\mu$가 $X$ 위의 $\sigma$-finite positive measure이면, 모든 $x\in X$에서 $0<w(x)\leq 1$인 $w\in L^1(\mu)$가 존재한다.
@@ -145,10 +145,10 @@ $X=\bigcup_{n=1}^\infty E_n$이고 $\mu(E_n)<\infty$라 하자.
 
 $$w=\sum_{n=1}^\infty\frac{2^{-n}}{1+\mu(E_n)}\chi_{E_n}$$
 
-이라 하면 모든 점에서 $0<w\leq\sum 2^{-n}=1$이고, [§적분과 수렴정리, ⁋정리 5](/ko/math/real_analysis/lebesgue_integration#thm5)에 의해 $\int_Xw\dd{\mu}=\sum 2^{-n}\mu(E_n)/(1+\mu(E_n))\leq 1$이다.
+이라 하면 모든 점에서 $0<w\leq\sum 2^{-n}=1$이고, [§적분과 수렴정리, ⁋정리 5](/ko/math/real_analysis/lebesgue_integration#thm5){: data-lid="o7bve" }에 의해 $\int_Xw\dd{\mu}=\sum 2^{-n}\mu(E_n)/(1+\mu(E_n))\leq 1$이다.
 :::
 
-$\dd{\tilde{\mu}}=w\dd{\mu}$로 정의한 $\tilde{\mu}$는 finite measure이고, $w>0$이므로 [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13)에 의해 $\tilde{\mu}(E)=0$인 것과 $\mu(E)=0$인 것은 동치이다.
+$\dd{\tilde{\mu}}=w\dd{\mu}$로 정의한 $\tilde{\mu}$는 finite measure이고, $w>0$이므로 [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13){: data-lid="2cv1l" }에 의해 $\tilde{\mu}(E)=0$인 것과 $\mu(E)=0$인 것은 동치이다.
 
 ::: 정리 8 (Lebesgue decomposition)
 $\mu$를 $\mathcal{M}$ 위의 $\sigma$-finite positive measure라 하고, $\lambda$를 $\mathcal{M}$ 위의 complex measure라 하자.
@@ -157,9 +157,9 @@ $\mu$를 $\mathcal{M}$ 위의 $\sigma$-finite positive measure라 하고, $\lamb
 2. 모든 $E\in\mathcal{M}$에 대하여 $\lambda_a(E)=\int_Eh\dd{\mu}$인 $h\in L^1(\mu)$가 유일하게 존재한다.
 :::
 ::: 증명
-**유일성.** $\lambda_a',\lambda_s'$이 첫째 조건을 만족하는 다른 쌍이면 $\lambda_a'-\lambda_a=\lambda_s-\lambda_s'$이다. [명제 5](#prop5)의 셋째 결과에 의해 좌변은 $\mu$에 대하여 absolutely continuous하고 우변은 $\mu$와 mutually singular이므로, 다섯째 결과에 의해 양변은 $0$이다. $h$의 유일성은 [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13)의 셋째 결과에서 나온다.
+**유일성.** $\lambda_a',\lambda_s'$이 첫째 조건을 만족하는 다른 쌍이면 $\lambda_a'-\lambda_a=\lambda_s-\lambda_s'$이다. [명제 5](#prop5){: data-lid="cdtz7" }의 셋째 결과에 의해 좌변은 $\mu$에 대하여 absolutely continuous하고 우변은 $\mu$와 mutually singular이므로, 다섯째 결과에 의해 양변은 $0$이다. $h$의 유일성은 [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13){: data-lid="po92q" }의 셋째 결과에서 나온다.
 
-**존재.** $\lambda$는 finite positive measure 네 개의 일차결합이고, 이들 각각의 분해를 일차결합하면 [명제 5](#prop5)의 셋째 결과에 의해 $\lambda$의 분해를 얻는다. 따라서 $\lambda$가 finite positive measure라 가정하여도 된다. [보조정리 7](#lem7)의 $w$를 택하고
+**존재.** $\lambda$는 finite positive measure 네 개의 일차결합이고, 이들 각각의 분해를 일차결합하면 [명제 5](#prop5){: data-lid="75b13" }의 셋째 결과에 의해 $\lambda$의 분해를 얻는다. 따라서 $\lambda$가 finite positive measure라 가정하여도 된다. [보조정리 7](#lem7){: data-lid="33bm4" }의 $w$를 택하고
 
 $$\varphi(E)=\lambda(E)+\int_Ew\dd{\mu}\qquad(E\in\mathcal{M})$$
 
@@ -167,13 +167,13 @@ $$\varphi(E)=\lambda(E)+\int_Ew\dd{\mu}\qquad(E\in\mathcal{M})$$
 
 $$\int_Xf\dd{\varphi}=\int_Xf\dd{\lambda}+\int_Xfw\dd{\mu}\tag{3}$$
 
-이다. $f$가 특성함수이면 이는 정의이고, 따라서 simple function에 대해 성립하며, 일반적인 경우는 [§적분과 수렴정리, ⁋정리 4](/ko/math/real_analysis/lebesgue_integration#thm4)에서 나온다. $f\in L^1(\varphi)$인 복소함수에 대해서도 (3)이 성립한다.
+이다. $f$가 특성함수이면 이는 정의이고, 따라서 simple function에 대해 성립하며, 일반적인 경우는 [§적분과 수렴정리, ⁋정리 4](/ko/math/real_analysis/lebesgue_integration#thm4){: data-lid="lmvlv" }에서 나온다. $f\in L^1(\varphi)$인 복소함수에 대해서도 (3)이 성립한다.
 
-$\lambda\leq\varphi$이므로 $f\in L^2(\varphi)$이면 [§Lp 공간, ⁋정리 5](/ko/math/real_analysis/lp_spaces#thm5)에 의해
+$\lambda\leq\varphi$이므로 $f\in L^2(\varphi)$이면 [§Lp 공간, ⁋정리 5](/ko/math/real_analysis/lp_spaces#thm5){: data-lid="du5v1" }에 의해
 
 $$\left\lvert\int_Xf\dd{\lambda}\right\rvert\leq\int_X\lvert f\rvert\dd{\lambda}\leq\int_X\lvert f\rvert\dd{\varphi}\leq\varphi(X)^{1/2}\left(\int_X\lvert f\rvert^2\dd{\varphi}\right)^{1/2}$$
 
-이다. $\varphi$-a.e. 같은 함수는 $\lambda$-a.e. 같으므로 $f\mapsto\int_Xf\dd{\lambda}$는 $L^2(\varphi)$ 위에 잘 정의된 linear functional이고, 위의 부등식에 의해 연속이다. [§Hilbert 공간, ⁋정리 9](/ko/math/real_analysis/hilbert_spaces#thm9)에 의해 이 functional은 어떤 $y\in L^2(\varphi)$에 대한 내적 $\langle y,f\rangle=\int_X\overline{y}f\dd{\varphi}$와 같으므로, $g=\overline{y}$라 하면
+이다. $\varphi$-a.e. 같은 함수는 $\lambda$-a.e. 같으므로 $f\mapsto\int_Xf\dd{\lambda}$는 $L^2(\varphi)$ 위에 잘 정의된 linear functional이고, 위의 부등식에 의해 연속이다. [§Hilbert 공간, ⁋정리 9](/ko/math/real_analysis/hilbert_spaces#thm9){: data-lid="t4z81" }에 의해 이 functional은 어떤 $y\in L^2(\varphi)$에 대한 내적 $\langle y,f\rangle=\int_X\overline{y}f\dd{\varphi}$와 같으므로, $g=\overline{y}$라 하면
 
 $$\int_Xf\dd{\lambda}=\int_Xfg\dd{\varphi}\qquad(f\in L^2(\varphi))\tag{4}$$
 
@@ -181,7 +181,7 @@ $$\int_Xf\dd{\lambda}=\int_Xfg\dd{\varphi}\qquad(f\in L^2(\varphi))\tag{4}$$
 
 $$0\leq\frac{1}{\varphi(E)}\int_Eg\dd{\varphi}=\frac{\lambda(E)}{\varphi(E)}\leq 1$$
 
-이고, [§적분과 수렴정리, ⁋명제 14](/ko/math/real_analysis/lebesgue_integration#prop14)에 의해 $\varphi$-a.e. $g(x)\in[0,1]$이다. $\varphi$의 값이 $0$인 집합 위에서 $g$를 바꾸어도 (4)는 변하지 않으므로 모든 $x$에서 $0\leq g(x)\leq 1$이라 하자. $f$가 음이 아닌 bounded measurable function이면 (4)의 우변에 (3)을 적용하여
+이고, [§적분과 수렴정리, ⁋명제 14](/ko/math/real_analysis/lebesgue_integration#prop14){: data-lid="sccdt" }에 의해 $\varphi$-a.e. $g(x)\in[0,1]$이다. $\varphi$의 값이 $0$인 집합 위에서 $g$를 바꾸어도 (4)는 변하지 않으므로 모든 $x$에서 $0\leq g(x)\leq 1$이라 하자. $f$가 음이 아닌 bounded measurable function이면 (4)의 우변에 (3)을 적용하여
 
 $$\int_X(1-g)f\dd{\lambda}=\int_Xfgw\dd{\mu}\tag{5}$$
 
@@ -197,7 +197,7 @@ $$A=\{x\mid 0\leq g(x)<1\},\qquad B=\{x\mid g(x)=1\}$$
 
 $$\int_E(1-g^{n+1})\dd{\lambda}=\int_Eg(1+g+\cdots+g^n)w\dd{\mu}$$
 
-이다. $B$에서 $1-g^{n+1}=0$이고, $A$에서 $1-g^{n+1}$은 증가하며 $1$로 수렴하므로 좌변은 $\lambda(A\cap E)=\lambda_a(E)$로 수렴한다. 우변의 피적분함수는 $n$에 대해 증가하므로 어떤 measurable function $h:X\rightarrow[0,\infty]$로 점별수렴하고, [§적분과 수렴정리, ⁋정리 4](/ko/math/real_analysis/lebesgue_integration#thm4)에 의해 우변은 $\int_Eh\dd{\mu}$로 수렴한다. 따라서 모든 $E\in\mathcal{M}$에 대하여 $\lambda_a(E)=\int_Eh\dd{\mu}$이다. $E=X$로 두면 $\int_Xh\dd{\mu}=\lambda_a(X)<\infty$이므로 a.e. $h<\infty$이고, $h=\infty$인 점에서 값을 $0$으로 바꾸면 $h\in L^1(\mu)$이다. 이 식으로부터 $\lambda_a\ll\mu$이다.
+이다. $B$에서 $1-g^{n+1}=0$이고, $A$에서 $1-g^{n+1}$은 증가하며 $1$로 수렴하므로 좌변은 $\lambda(A\cap E)=\lambda_a(E)$로 수렴한다. 우변의 피적분함수는 $n$에 대해 증가하므로 어떤 measurable function $h:X\rightarrow[0,\infty]$로 점별수렴하고, [§적분과 수렴정리, ⁋정리 4](/ko/math/real_analysis/lebesgue_integration#thm4){: data-lid="pys5z" }에 의해 우변은 $\int_Eh\dd{\mu}$로 수렴한다. 따라서 모든 $E\in\mathcal{M}$에 대하여 $\lambda_a(E)=\int_Eh\dd{\mu}$이다. $E=X$로 두면 $\int_Xh\dd{\mu}=\lambda_a(X)<\infty$이므로 a.e. $h<\infty$이고, $h=\infty$인 점에서 값을 $0$으로 바꾸면 $h\in L^1(\mu)$이다. 이 식으로부터 $\lambda_a\ll\mu$이다.
 :::
 
 순서쌍 $(\lambda_a,\lambda_s)$를 $\lambda$의 $\mu$에 대한 *Lebesgue decomposition*이라 부른다. $\lambda\ll\mu$이면 유일성에 의해 $\lambda_a=\lambda$이고 $\lambda_s=0$이므로 다음을 얻는다.
@@ -210,7 +210,7 @@ $$\lambda(E)=\int_Eh\dd{\mu}$$
 인 $h\in L^1(\mu)$가 유일하게 존재한다.
 :::
 
-이 $h$를 $\lambda$의 $\mu$에 대한 *Radon–Nikodym derivative*라 부르고 $\dd{\lambda}=h\dd{\mu}$ 또는 $h=\dd{\lambda}/\dd{\mu}$로 적는다. $\lambda$가 $\sigma$-finite positive measure인 경우에도 비슷한 결과가 성립한다. $X$를 $\lambda(X_n)<\infty$인 서로소인 집합 $X_1,X_2,\ldots$로 나누고 각각의 $E\mapsto\lambda(E\cap X_n)$에 [정리 8](#thm8)을 적용하여 더하면, $\lambda=\lambda_a+\lambda_s$이고 $\lambda_a\ll\mu$, $\lambda_s\perp\mu$인 positive measure $\lambda_a,\lambda_s$와 $\lambda_a(E)=\int_Eh\dd{\mu}$인 measurable function $h:X\rightarrow[0,\infty)$를 얻는다. 이때 $h$는 각각의 $X_n$ 위에서 적분가능하지만 $L^1(\mu)$에 속할 필요는 없다.
+이 $h$를 $\lambda$의 $\mu$에 대한 *Radon–Nikodym derivative*라 부르고 $\dd{\lambda}=h\dd{\mu}$ 또는 $h=\dd{\lambda}/\dd{\mu}$로 적는다. $\lambda$가 $\sigma$-finite positive measure인 경우에도 비슷한 결과가 성립한다. $X$를 $\lambda(X_n)<\infty$인 서로소인 집합 $X_1,X_2,\ldots$로 나누고 각각의 $E\mapsto\lambda(E\cap X_n)$에 [정리 8](#thm8){: data-lid="wo9a0" }을 적용하여 더하면, $\lambda=\lambda_a+\lambda_s$이고 $\lambda_a\ll\mu$, $\lambda_s\perp\mu$인 positive measure $\lambda_a,\lambda_s$와 $\lambda_a(E)=\int_Eh\dd{\mu}$인 measurable function $h:X\rightarrow[0,\infty)$를 얻는다. 이때 $h$는 각각의 $X_n$ 위에서 적분가능하지만 $L^1(\mu)$에 속할 필요는 없다.
 
 ::: 예시 10
 $[0,1]$에서 $T(x)=\max(2x-1,0)$이라 하고, $[0,1]$의 Borel set $E$에 대하여 $\lambda(E)=m(T^{-1}(E))$로 정의하자. $T^{-1}$는 서로소인 합집합을 보존하므로 $\lambda$는 finite positive measure이다. $T^{-1}(\{0\})=[0,1/2]$이고, $E\subseteq(0,1]$이면 $T^{-1}(E)=\{(y+1)/2\mid y\in E\}$이므로
@@ -223,28 +223,28 @@ $S(x)=x^2$에 대하여 $\lambda'(E)=m(S^{-1}(E))$라 하면 $0\leq a\leq b\leq 
 
 $$\lambda'([a,b])=\sqrt{b}-\sqrt{a}=\int_a^b\frac{1}{2\sqrt{x}}\dd{x}$$
 
-이다. $E\mapsto\int_E(2\sqrt{x})^{-1}\dd{x}$와 $\lambda'$은 $[0,1]$에 포함되는 모든 구간에서 같은 값을 가지므로, 이들을 $\mathbb{R}$ 위의 Borel measure로 확장하여 [§Lebesgue 측도, ⁋보조정리 2](/ko/math/real_analysis/lebesgue_measure#lem2)를 적용하면 둘은 같다. 즉 $\lambda'\ll m$이고, $m$에 대한 Radon–Nikodym derivative $1/(2\sqrt{x})$는 bounded가 아니다.
+이다. $E\mapsto\int_E(2\sqrt{x})^{-1}\dd{x}$와 $\lambda'$은 $[0,1]$에 포함되는 모든 구간에서 같은 값을 가지므로, 이들을 $\mathbb{R}$ 위의 Borel measure로 확장하여 [§Lebesgue 측도, ⁋보조정리 2](/ko/math/real_analysis/lebesgue_measure#lem2){: data-lid="nhc9t" }를 적용하면 둘은 같다. 즉 $\lambda'\ll m$이고, $m$에 대한 Radon–Nikodym derivative $1/(2\sqrt{x})$는 bounded가 아니다.
 :::
 
-[정리 8](#thm8)과 [따름정리 9](#cor9)에서 $\sigma$-finite라는 가정은 빠질 수 없다.
+[정리 8](#thm8){: data-lid="kzd7d" }과 [따름정리 9](#cor9){: data-lid="ggarb" }에서 $\sigma$-finite라는 가정은 빠질 수 없다.
 
 ::: 예시 11
 $[0,1]$의 Lebesgue measurable set들의 $\sigma$-algebra 위에서 counting measure를 $\nu$라 하자. $[0,1]$은 uncountable이므로 $\nu$는 $\sigma$-finite measure가 아니다.
 
-$\nu(E)=0$인 것은 $E=\emptyset$인 것과 동치이므로 $m\ll\nu$이다. 그런데 $m(E)=\int_Eh\dd{\nu}$인 $h$가 있다면 모든 $x$에 대하여 $h(x)=m(\{x\})=0$이므로 $m=0$이 되어 모순이다. 즉 [따름정리 9](#cor9)는 $\mu=\nu$에 대하여 성립하지 않는다.
+$\nu(E)=0$인 것은 $E=\emptyset$인 것과 동치이므로 $m\ll\nu$이다. 그런데 $m(E)=\int_Eh\dd{\nu}$인 $h$가 있다면 모든 $x$에 대하여 $h(x)=m(\{x\})=0$이므로 $m=0$이 되어 모순이다. 즉 [따름정리 9](#cor9){: data-lid="kk7e2" }는 $\mu=\nu$에 대하여 성립하지 않는다.
 
 한편 $\nu$ 자신은 $\nu_a\ll m$이고 $\nu_s\perp m$인 두 positive measure의 합 $\nu_a+\nu_s$로 쓸 수 없다. 이렇게 쓸 수 있다면 $\nu_s$가 concentrated되어 있고 $m(A)=0$인 $A$가 존재한다. 모든 $x$에 대하여 $m(\{x\})=0$이므로 $\nu_a(\{x\})=0$이고 $\nu_s(\{x\})=1$이며, 따라서 $x\in A$이다. 즉 $A=[0,1]$이고 이는 $m(A)=0$에 모순이다. 그러므로 $\sigma$-finite가 아닌 positive measure는 $\sigma$-finite인 $\mu=m$에 대해서도 Lebesgue decomposition을 갖지 않을 수 있다.
 :::
 
 ## Polar decomposition과 Hahn decomposition
 
-$\lambda\ll\lvert\lambda\rvert$이고 $\lvert\lambda\rvert$는 finite measure이므로 [따름정리 9](#cor9)를 이 쌍에 적용할 수 있다. 그 결과는 복소수를 $z=e^{i\theta}\lvert z\rvert$로 쓰는 것에 해당한다.
+$\lambda\ll\lvert\lambda\rvert$이고 $\lvert\lambda\rvert$는 finite measure이므로 [따름정리 9](#cor9){: data-lid="a6cid" }를 이 쌍에 적용할 수 있다. 그 결과는 복소수를 $z=e^{i\theta}\lvert z\rvert$로 쓰는 것에 해당한다.
 
 ::: 정리 12 (Polar decomposition)
 $\mu$가 $X$ 위의 complex measure이면, 모든 $x\in X$에서 $\lvert h(x)\rvert=1$이고 $\dd{\mu}=h\dd{\lvert\mu\rvert}$인 measurable function $h:X\rightarrow\mathbb{C}$가 존재한다.
 :::
 ::: 증명
-$\lvert\mu(E)\rvert\leq\lvert\mu\rvert(E)$이므로 $\mu\ll\lvert\mu\rvert$이고, [따름정리 9](#cor9)에 의해 $\dd{\mu}=h\dd{\lvert\mu\rvert}$인 $h\in L^1(\lvert\mu\rvert)$가 존재한다. $r>0$에 대하여 $A_r=\{x\mid\lvert h(x)\rvert<r\}$라 하자. $(E_j)$가 $A_r$의 분할이면
+$\lvert\mu(E)\rvert\leq\lvert\mu\rvert(E)$이므로 $\mu\ll\lvert\mu\rvert$이고, [따름정리 9](#cor9){: data-lid="sydm4" }에 의해 $\dd{\mu}=h\dd{\lvert\mu\rvert}$인 $h\in L^1(\lvert\mu\rvert)$가 존재한다. $r>0$에 대하여 $A_r=\{x\mid\lvert h(x)\rvert<r\}$라 하자. $(E_j)$가 $A_r$의 분할이면
 
 $$\sum_{j=1}^\infty\lvert\mu(E_j)\rvert=\sum_{j=1}^\infty\left\lvert\int_{E_j}h\dd{\lvert\mu\rvert}\right\rvert\leq\sum_{j=1}^\infty r\lvert\mu\rvert(E_j)=r\lvert\mu\rvert(A_r)$$
 
@@ -252,7 +252,7 @@ $$\sum_{j=1}^\infty\lvert\mu(E_j)\rvert=\sum_{j=1}^\infty\left\lvert\int_{E_j}h\
 
 $$\left\lvert\frac{1}{\lvert\mu\rvert(E)}\int_Eh\dd{\lvert\mu\rvert}\right\rvert=\frac{\lvert\mu(E)\rvert}{\lvert\mu\rvert(E)}\leq 1$$
 
-이므로, [§적분과 수렴정리, ⁋명제 14](/ko/math/real_analysis/lebesgue_integration#prop14)를 $S=\{z\mid\lvert z\rvert\leq 1\}$에 적용하면 a.e. $\lvert h\rvert\leq 1$이다. $\lvert h\rvert\neq 1$인 점에서 $h$의 값을 $1$로 바꾸면 된다.
+이므로, [§적분과 수렴정리, ⁋명제 14](/ko/math/real_analysis/lebesgue_integration#prop14){: data-lid="03btu" }를 $S=\{z\mid\lvert z\rvert\leq 1\}$에 적용하면 a.e. $\lvert h\rvert\leq 1$이다. $\lvert h\rvert\neq 1$인 점에서 $h$의 값을 $1$로 바꾸면 된다.
 :::
 
 이 $h$는 $\lvert\mu\rvert$-a.e. 같은 것을 제외하고 유일하다. 이를 이용하여 $f\in L^1(\lvert\mu\rvert)$의 complex measure $\mu$에 대한 적분을
@@ -263,7 +263,7 @@ $$\int_Xf\dd{\mu}=\int_Xfh\dd{\lvert\mu\rvert}$$
 
 $$\left\lvert\int_Xf\dd{\mu}\right\rvert\leq\int_X\lvert f\rvert\dd{\lvert\mu\rvert}\tag{6}$$
 
-이다. $f$가 bounded measurable function이면 [§가측함수, ⁋정리 11](/ko/math/real_analysis/measurable_functions#thm11)에 의해 $f$로 균등수렴하는 simple measurable function들이 존재하고, (6)에 의해 $\int_Xf\dd{\mu}$는 이들의 적분의 극한이다. 따라서 $f$가 bounded이면 적분은 $\mu$에 대해서도 linear이다. 즉
+이다. $f$가 bounded measurable function이면 [§가측함수, ⁋정리 11](/ko/math/real_analysis/measurable_functions#thm11){: data-lid="5zqsw" }에 의해 $f$로 균등수렴하는 simple measurable function들이 존재하고, (6)에 의해 $\int_Xf\dd{\mu}$는 이들의 적분의 극한이다. 따라서 $f$가 bounded이면 적분은 $\mu$에 대해서도 linear이다. 즉
 
 $$\int_Xf\dd{(\mu+\lambda)}=\int_Xf\dd{\mu}+\int_Xf\dd{\lambda}$$
 
@@ -279,14 +279,14 @@ $$\lvert\lambda\rvert(E)=\int_E\lvert g\rvert\dd{\mu}$$
 ::: 증명
 둘째 식은 $f$가 특성함수일 때 $\lambda$의 정의이므로 simple function에 대해 성립한다. $f$가 bounded이면 $f$로 균등수렴하는 simple measurable function들을 택하여, 좌변에는 식 (6)을, 우변에는 $g\in L^1(\mu)$임을 쓰면 $f$에 대해서도 성립한다.
 
-[정리 12](#thm12)에 의해 $\lvert h\rvert=1$이고 $\dd{\lambda}=h\dd{\lvert\lambda\rvert}$인 $h$를 택하고, 둘째 식에 $f=\chi_E\overline{h}$를 대입하면
+[정리 12](#thm12){: data-lid="2p7vj" }에 의해 $\lvert h\rvert=1$이고 $\dd{\lambda}=h\dd{\lvert\lambda\rvert}$인 $h$를 택하고, 둘째 식에 $f=\chi_E\overline{h}$를 대입하면
 
 $$\lvert\lambda\rvert(E)=\int_E\overline{h}h\dd{\lvert\lambda\rvert}=\int_X\chi_E\overline{h}\dd{\lambda}=\int_E\overline{h}g\dd{\mu}$$
 
-이다. 따라서 $u=\overline{h}g\in L^1(\mu)$의 적분은 모든 $E$ 위에서 음이 아닌 실수이다. $E=\{x\mid\operatorname{Im}u(x)>0\}$으로 두면 $\int_E\operatorname{Im}u\dd{\mu}=0$이므로 [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13)의 첫째 결과에 의해 $\mu(E)=0$이고, 같은 방법으로 $\operatorname{Im}u<0$인 점들의 집합과 $\operatorname{Re}u<0$인 점들의 집합의 measure도 $0$이다. 즉 $\mu$-a.e. $u\geq 0$이고, $\lvert u\rvert=\lvert g\rvert$이므로 a.e. $u=\lvert g\rvert$이다.
+이다. 따라서 $u=\overline{h}g\in L^1(\mu)$의 적분은 모든 $E$ 위에서 음이 아닌 실수이다. $E=\{x\mid\operatorname{Im}u(x)>0\}$으로 두면 $\int_E\operatorname{Im}u\dd{\mu}=0$이므로 [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13){: data-lid="teofs" }의 첫째 결과에 의해 $\mu(E)=0$이고, 같은 방법으로 $\operatorname{Im}u<0$인 점들의 집합과 $\operatorname{Re}u<0$인 점들의 집합의 measure도 $0$이다. 즉 $\mu$-a.e. $u\geq 0$이고, $\lvert u\rvert=\lvert g\rvert$이므로 a.e. $u=\lvert g\rvert$이다.
 :::
 
-[명제 13](#prop13)에 의해 $g\mapsto g\dd{\mu}$는 $L^1(\mu)$에서 $\mathcal{M}$ 위의 complex measure들의 공간으로의 norm을 보존하는 선형사상이다. $\mu$가 $\sigma$-finite measure이면 [따름정리 9](#cor9)에 의해 그 image는 $\mu$에 대하여 absolutely continuous한 complex measure 전체이다.
+[명제 13](#prop13){: data-lid="002c2" }에 의해 $g\mapsto g\dd{\mu}$는 $L^1(\mu)$에서 $\mathcal{M}$ 위의 complex measure들의 공간으로의 norm을 보존하는 선형사상이다. $\mu$가 $\sigma$-finite measure이면 [따름정리 9](#cor9){: data-lid="4a4a5" }에 의해 그 image는 $\mu$에 대하여 absolutely continuous한 complex measure 전체이다.
 
 Signed measure에 대해서는 polar decomposition의 $h$가 $\pm 1$만을 값으로 가지며, 이로부터 positive variation과 negative variation이 서로 다른 집합에 놓여 있음을 안다.
 
@@ -298,7 +298,7 @@ $$\mu^+(E)=\mu(A\cap E),\qquad\mu^-(E)=-\mu(B\cap E)$$
 이다. 특히 $\mu^+\perp\mu^-$이다.
 :::
 ::: 증명
-[정리 12](#thm12)에 의해 $\lvert h\rvert=1$이고 $\dd{\mu}=h\dd{\lvert\mu\rvert}$인 $h$를 택하자. $\mu$는 실수 값을 가지므로 모든 $E$에 대하여 $\int_E\operatorname{Im}h\dd{\lvert\mu\rvert}=0$이고, [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13)의 셋째 결과에 의해 a.e. $\operatorname{Im}h=0$이다. 따라서 measure가 $0$인 집합 위에서 값을 바꾸어 $h$가 $\pm 1$만을 값으로 갖는다고 하여도 된다. $A=\{x\mid h(x)=1\}$, $B=\{x\mid h(x)=-1\}$이라 하면
+[정리 12](#thm12){: data-lid="5p2zv" }에 의해 $\lvert h\rvert=1$이고 $\dd{\mu}=h\dd{\lvert\mu\rvert}$인 $h$를 택하자. $\mu$는 실수 값을 가지므로 모든 $E$에 대하여 $\int_E\operatorname{Im}h\dd{\lvert\mu\rvert}=0$이고, [§적분과 수렴정리, ⁋명제 13](/ko/math/real_analysis/lebesgue_integration#prop13){: data-lid="mi62a" }의 셋째 결과에 의해 a.e. $\operatorname{Im}h=0$이다. 따라서 measure가 $0$인 집합 위에서 값을 바꾸어 $h$가 $\pm 1$만을 값으로 갖는다고 하여도 된다. $A=\{x\mid h(x)=1\}$, $B=\{x\mid h(x)=-1\}$이라 하면
 
 $$\mu^+(E)=\frac{1}{2}(\lvert\mu\rvert+\mu)(E)=\int_E\frac{1+h}{2}\dd{\lvert\mu\rvert}=\int_{A\cap E}h\dd{\lvert\mu\rvert}=\mu(A\cap E)$$
 
@@ -311,7 +311,7 @@ $$\mu^+(E)=\frac{1}{2}(\lvert\mu\rvert+\mu)(E)=\int_E\frac{1+h}{2}\dd{\lvert\mu\
 Signed measure $\mu$가 finite positive measure $\lambda_1,\lambda_2$에 대하여 $\mu=\lambda_1-\lambda_2$이면, $\lambda_1\geq\mu^+$이고 $\lambda_2\geq\mu^-$이다.
 :::
 ::: 증명
-$\mu\leq\lambda_1$이므로 [정리 14](#thm14)의 $A$에 대하여 $\mu^+(E)=\mu(A\cap E)\leq\lambda_1(A\cap E)\leq\lambda_1(E)$이다. 따라서 $\lambda_2-\mu^-=\lambda_1-\mu^+\geq 0$이다.
+$\mu\leq\lambda_1$이므로 [정리 14](#thm14){: data-lid="wbjuq" }의 $A$에 대하여 $\mu^+(E)=\mu(A\cap E)\leq\lambda_1(A\cap E)\leq\lambda_1(E)$이다. 따라서 $\lambda_2-\mu^-=\lambda_1-\mu^+\geq 0$이다.
 :::
 
 ---

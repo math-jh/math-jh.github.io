@@ -172,7 +172,7 @@ Gauss 방정식은 $M$의 내재적 곡률 $R$이 주변 곡률 $\bar{R}$로부�
 
 $$K(X, Y) = \bar{K}(X, Y) + \langle \mathrm{II}(X, X), \mathrm{II}(Y, Y)\rangle - \lvert \mathrm{II}(X, Y)\rvert^2$$
 
-이 성립한다. 이는 [정리 6](#thm6){: data-lid="xp449" }에 $Z = Y, W = X$를 대입하고 $\langle R(X, Y) Y, X\rangle = K(X, Y)$ ($X, Y$가 정규직교일 때)를 쓴 것이다. 정규직교인 $X, Y$를 같은 평면의 다른 orthonormal basis로 바꾸면 $\langle R(X, Y) Y, X\rangle$에는 basis 변환의 행렬식의 제곱이 곱해지므로 ([§리만 곡률, ⁋명제 5](/ko/math/riemannian_geometry/curvature#prop5)), 이 값은 평면에만 의존한다.
+이 성립한다. 이는 [정리 6](#thm6){: data-lid="xp449" }에 $Z = Y, W = X$를 대입하고 $\langle R(X, Y) Y, X\rangle = K(X, Y)$ ($X, Y$가 정규직교일 때)를 쓴 것이다. 정규직교인 $X, Y$를 같은 평면의 다른 orthonormal basis로 바꾸면 $\langle R(X, Y) Y, X\rangle$에는 basis 변환의 행렬식의 제곱이 곱해지므로 ([§리만 곡률, ⁋명제 5](/ko/math/riemannian_geometry/curvature#prop5){: data-lid="nj9y2" }), 이 값은 평면에만 의존한다.
 :::
 
 ## 평균곡률

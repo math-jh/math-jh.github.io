@@ -15,11 +15,11 @@ published: false
 
 ---
 
-[§호몰로지의 계산, ⁋정리 2](/ko/math/algebraic_topology/computation_of_homology#thm2)에 의하여 relative homology는 excision을 만족하고, 이것이 homology의 계산을 가능하게 한다. Relative homotopy group은 long exact sequence를 갖지만 excision은 만족하지 않으며, homotopy group의 계산이 어려운 것은 이 때문이다. 그러나 pair들이 충분히 connected이면 낮은 degree에서는 excision이 성립한다. 이번 글에서는 그 정확한 범위를 증명하고, 이로부터 homotopy group에 대한 기본적인 계산들을 얻는다.
+[§호몰로지의 계산, ⁋정리 2](/ko/math/algebraic_topology/computation_of_homology#thm2){: data-lid="evare" }에 의하여 relative homology는 excision을 만족하고, 이것이 homology의 계산을 가능하게 한다. Relative homotopy group은 long exact sequence를 갖지만 excision은 만족하지 않으며, homotopy group의 계산이 어려운 것은 이 때문이다. 그러나 pair들이 충분히 connected이면 낮은 degree에서는 excision이 성립한다. 이번 글에서는 그 정확한 범위를 증명하고, 이로부터 homotopy group에 대한 기본적인 계산들을 얻는다.
 
-Relative homotopy group은 [§호모토피의 계산, ⁋정의 7](/ko/math/algebraic_topology/fibrations#def7)을 따라 연속함수 $(I^i,\partial I^i,J^{i-1})\rightarrow(Y,B,y_0)$의 homotopy class로 생각한다. 여기서 $J^{i-1}$은 $I^{i-1}\times\{0\}$을 제외한 face들의 합집합이다. $n$-connected라는 말은 [§CW 복체, ⁋정의 11](/ko/math/algebraic_topology/cw_complexes#def11)의 뜻으로 사용한다.
+Relative homotopy group은 [§호모토피의 계산, ⁋정의 7](/ko/math/algebraic_topology/fibrations#def7){: data-lid="fpgw4" }을 따라 연속함수 $(I^i,\partial I^i,J^{i-1})\rightarrow(Y,B,y_0)$의 homotopy class로 생각한다. 여기서 $J^{i-1}$은 $I^{i-1}\times\{0\}$을 제외한 face들의 합집합이다. $n$-connected라는 말은 [§CW 복체, ⁋정의 11](/ko/math/algebraic_topology/cw_complexes#def11){: data-lid="bjuqc" }의 뜻으로 사용한다.
 
-[§호모토피의 계산, ⁋정리 2](/ko/math/algebraic_topology/fibrations#thm2)는 증명 없이 소개한 것이므로, 이 글에서는 이를 사용하지 않고 뒤에서 [명제 11](#prop11)로 증명한다. [§CW 복체](/ko/math/algebraic_topology/cw_complexes)의 결과들 또한 이를 사용하지 않았다.
+[§호모토피의 계산, ⁋정리 2](/ko/math/algebraic_topology/fibrations#thm2){: data-lid="fn8rm" }는 증명 없이 소개한 것이므로, 이 글에서는 이를 사용하지 않고 뒤에서 [명제 11](#prop11){: data-lid="np2iu" }로 증명한다. [§CW 복체](/ko/math/algebraic_topology/cw_complexes){: data-lid="qepit" }의 결과들 또한 이를 사용하지 않았다.
 
 ## Homotopy excision
 
@@ -65,7 +65,7 @@ $$h(z)_j=\frac{1}{4}+t\left(z_j-\frac{1}{4}\right)$$
 :::
 
 ::: 보조정리 3
-$Y,Y_1,Y_2,Y_0$과 $p,q$가 [정리 1](#thm1)과 같다 하고 $f:I^n\rightarrow Y$가 연속함수라 하자. $I^n$을 충분히 작은 같은 크기의 cube들로 나누어, 각각의 cube의 $f$에 의한 image가 $Y_1$ 또는 $Y_2$에 포함되도록 하자. 그럼 homotopy $f_t:I^n\rightarrow Y$가 존재하여 $f_0=f$이고, 이 subdivision의 cube와 그 face인 모든 $W$에 대하여 다음이 성립한다.
+$Y,Y_1,Y_2,Y_0$과 $p,q$가 [정리 1](#thm1){: data-lid="ume4g" }과 같다 하고 $f:I^n\rightarrow Y$가 연속함수라 하자. $I^n$을 충분히 작은 같은 크기의 cube들로 나누어, 각각의 cube의 $f$에 의한 image가 $Y_1$ 또는 $Y_2$에 포함되도록 하자. 그럼 homotopy $f_t:I^n\rightarrow Y$가 존재하여 $f_0=f$이고, 이 subdivision의 cube와 그 face인 모든 $W$에 대하여 다음이 성립한다.
 
 1. $f(W)\subseteq Y_j$이면 모든 $t$에 대하여 $f_t(W)\subseteq Y_j$이다.
 2. $f(W)\subseteq Y_0$이면 $f_t$는 $W$에서 $t$에 의존하지 않는다.
@@ -73,13 +73,13 @@ $Y,Y_1,Y_2,Y_0$과 $p,q$가 [정리 1](#thm1)과 같다 하고 $f:I^n\rightarrow
 4. $f(W)\subseteq Y_2$이면 $f_1^{-1}(Y_2\setminus Y_0)\cap W\subseteq G_{q+1}(W)$이다.
 :::
 ::: 증명
-이러한 subdivision은 [\[해석학\] §컴팩트성, ⁋보조정리 4](/ko/math/analysis/compactness#lem4)에 의하여 존재한다. $\dim W\leq k$인 cube들의 합집합을 $C^k$라 하고, $k$에 대한 귀납법으로 $\dim W\leq k$인 모든 $W$에 대하여 네 조건을 만족하는 $f_1$을 만든다. 각 단계에서는 $C^k$ 위의 homotopy를 만든 후 이를 차원이 $k+1,k+2,\ldots$인 cube들로 차례로 확장한다. $\partial W$ 위의 homotopy를 $W$로 확장할 때, $f(W)\subseteq Y_0$이면 (2)에 의하여 $\partial W$ 위의 homotopy가 움직이지 않으므로 $W$에서도 움직이지 않도록 하고, $f(W)\subseteq Y_j$이면 $(W,\partial W)$의 homotopy extension property를 $Y_j$로의 함수에 적용한다. 그럼 확장된 homotopy는 (1)과 (2)를 만족한다.
+이러한 subdivision은 [\[해석학\] §컴팩트성, ⁋보조정리 4](/ko/math/analysis/compactness#lem4){: data-lid="2f5la" }에 의하여 존재한다. $\dim W\leq k$인 cube들의 합집합을 $C^k$라 하고, $k$에 대한 귀납법으로 $\dim W\leq k$인 모든 $W$에 대하여 네 조건을 만족하는 $f_1$을 만든다. 각 단계에서는 $C^k$ 위의 homotopy를 만든 후 이를 차원이 $k+1,k+2,\ldots$인 cube들로 차례로 확장한다. $\partial W$ 위의 homotopy를 $W$로 확장할 때, $f(W)\subseteq Y_0$이면 (2)에 의하여 $\partial W$ 위의 homotopy가 움직이지 않으므로 $W$에서도 움직이지 않도록 하고, $f(W)\subseteq Y_j$이면 $(W,\partial W)$의 homotopy extension property를 $Y_j$로의 함수에 적용한다. 그럼 확장된 homotopy는 (1)과 (2)를 만족한다.
 
-이제 $\dim W<k$인 cube에 대하여 (3)과 (4)가 이미 성립한다 하고 그 함수를 다시 $f$로 적자. $\dim W=k$이고 처음 함수에 의한 $W$의 image가 $Y_0$에 포함된다면 움직이지 않는 homotopy를 택한다. 그렇지 않고 $Y_1$에 포함된다 하자. $k\leq p$라면 $\partial W$에 포함되는 임의의 face $W'$에 대하여 $K_{p+1}(W')=\emptyset$이므로 귀납가정에 의하여 $f(\partial W)\subseteq Y_0$이고, $(Y_1,Y_0)$이 $p$-connected이므로 $f\vert_W$를 $Y_1$ 안에서 $\partial W$에 대하여 relative하게 $Y_0$ 안으로의 함수로 변형할 수 있다. 이 때 (3)의 왼쪽 집합은 공집합이다. $k=0$인 경우도 여기에 포함된다. $k\geq p+1$이라면 귀납가정에 의하여 $A=Y_1\setminus Y_0$과 $p+1$에 대하여 [보조정리 2](#lem2)의 가정이 성립하므로, 그 homotopy를 택하면 (3)이 성립한다. $W$의 image가 $Y_2$에 포함되는 경우도 $K_{p+1}$ 대신 $G_{q+1}$을 사용하면 같다. 이들 homotopy는 $C^{k-1}$에서 움직이지 않으므로 서로 맞붙어 $C^k$ 위의 homotopy를 정의하고, 이전 단계에서 얻은 조건을 바꾸지 않는다.
+이제 $\dim W<k$인 cube에 대하여 (3)과 (4)가 이미 성립한다 하고 그 함수를 다시 $f$로 적자. $\dim W=k$이고 처음 함수에 의한 $W$의 image가 $Y_0$에 포함된다면 움직이지 않는 homotopy를 택한다. 그렇지 않고 $Y_1$에 포함된다 하자. $k\leq p$라면 $\partial W$에 포함되는 임의의 face $W'$에 대하여 $K_{p+1}(W')=\emptyset$이므로 귀납가정에 의하여 $f(\partial W)\subseteq Y_0$이고, $(Y_1,Y_0)$이 $p$-connected이므로 $f\vert_W$를 $Y_1$ 안에서 $\partial W$에 대하여 relative하게 $Y_0$ 안으로의 함수로 변형할 수 있다. 이 때 (3)의 왼쪽 집합은 공집합이다. $k=0$인 경우도 여기에 포함된다. $k\geq p+1$이라면 귀납가정에 의하여 $A=Y_1\setminus Y_0$과 $p+1$에 대하여 [보조정리 2](#lem2){: data-lid="4d2t8" }의 가정이 성립하므로, 그 homotopy를 택하면 (3)이 성립한다. $W$의 image가 $Y_2$에 포함되는 경우도 $K_{p+1}$ 대신 $G_{q+1}$을 사용하면 같다. 이들 homotopy는 $C^{k-1}$에서 움직이지 않으므로 서로 맞붙어 $C^k$ 위의 homotopy를 정의하고, 이전 단계에서 얻은 조건을 바꾸지 않는다.
 :::
 
 ::: 증명 (정리 1)
-$1\leq i\leq p+q$라 하고 $f:(I^i,\partial I^i,J^{i-1})\rightarrow(Y,Y_2,\ast)$가 주어졌다 하자. [보조정리 3](#lem3)을 적용하여 얻은 homotopy를 $f_t$, $g=f_1$이라 하면, $\partial I^i$는 $f$에 의해 $Y_2$로, $J^{i-1}$은 $\ast\in Y_0$으로 옮겨지는 cube들의 합집합이므로 (1)과 (2)에 의하여 $f_t$는 $(I^i,\partial I^i,J^{i-1})\rightarrow(Y,Y_2,\ast)$의 homotopy이고, 따라서 $[f]=[g]$이다.
+$1\leq i\leq p+q$라 하고 $f:(I^i,\partial I^i,J^{i-1})\rightarrow(Y,Y_2,\ast)$가 주어졌다 하자. [보조정리 3](#lem3){: data-lid="6ulpr" }을 적용하여 얻은 homotopy를 $f_t$, $g=f_1$이라 하면, $\partial I^i$는 $f$에 의해 $Y_2$로, $J^{i-1}$은 $\ast\in Y_0$으로 옮겨지는 cube들의 합집합이므로 (1)과 (2)에 의하여 $f_t$는 $(I^i,\partial I^i,J^{i-1})\rightarrow(Y,Y_2,\ast)$의 homotopy이고, 따라서 $[f]=[g]$이다.
 
 $\pi:I^i\rightarrow I^{i-1}$을 마지막 좌표를 잊는 함수라 하고
 
@@ -89,13 +89,13 @@ $$A_1=\pi(g^{-1}(Y\setminus Y_2)),\qquad A_2=\pi(g^{-1}(Y\setminus Y_1))$$
 
 {% diagram Math/Algebraic_Topology/Homotopy_Excision-3.svg width="23.54em" alt="서로 만나지 않는 두 projection" %}
 
-이제 [\[위상수학\] §Urysohn 보조정리와 Tietze 확장정리, ⁋정리 2](/ko/math/topology/urysohn_and_tietze#thm2)를 이용하여 $A_1$에서 $0$, $A_2$에서 $1$인 연속함수 $\tau:I^{i-1}\rightarrow[0,1]$을 잡고
+이제 [\[위상수학\] §Urysohn 보조정리와 Tietze 확장정리, ⁋정리 2](/ko/math/topology/urysohn_and_tietze#thm2){: data-lid="1epjy" }를 이용하여 $A_1$에서 $0$, $A_2$에서 $1$인 연속함수 $\tau:I^{i-1}\rightarrow[0,1]$을 잡고
 
 $$g_s(y,t)=g(y,t+s\tau(y)(1-t))$$
 
 로 정의하자. $y\in\partial I^{i-1}$이거나 $t=1$이면 이 값은 $\ast$이다. 또 $t=0$일 때, $y\in A_1$이면 $\tau(y)=0$이므로 $g_s(y,0)=g(y,0)\in Y_2$이고, $y\notin A_1$이면 $g(\{y\}\times I)\subseteq Y_2$이므로 역시 $g_s(y,0)\in Y_2$이다. 따라서 $g_s$는 $(I^i,\partial I^i,J^{i-1})\rightarrow(Y,Y_2,\ast)$의 homotopy이다. 한편 $y\in A_2$이면 $g_1(y,t)=g(y,1)=\ast$이고 $y\notin A_2$이면 $g(\{y\}\times I)\subseteq Y_1$이므로, $g_1$의 image는 $Y_1$에 포함되고 $g_1(y,0)\in Y_1\cap Y_2=Y_0$이다. 즉 $[f]=[g_1]$은 $\pi_i(Y_1,Y_0,\ast)$에서 온다.
 
-단사임을 보이기 위해 $i<p+q$라 하고, $f_0,f_1:(I^i,\partial I^i,J^{i-1})\rightarrow(Y_1,Y_0,\ast)$ 사이의 $(Y,Y_2,\ast)$로의 homotopy $F:I^i\times I\rightarrow Y$가 주어졌다 하자. $F$를 $I^{i+1}$에서의 함수로 보고 [보조정리 3](#lem3)을 적용하여 얻은 함수를 $G$라 하자. 앞에서와 같이 $G$는 $I^{i-1}\times\{0\}\times I$를 $Y_2$로, $J^{i-1}\times I$를 $\ast$로 보내며, $I^i\times\{0\}$과 $I^i\times\{1\}$에서는 (1)과 (2)에 의하여 $(Y_1,Y_0,\ast)$로의 함수로서 $f_0,f_1$과 homotopic하다. 이번에는 $I^i$의 마지막 좌표 $t$를 잊는 projection $I^{i-1}\times I\times I\rightarrow I^{i-1}\times I$를 사용하면, $i<p+q$이므로 위와 같은 논증으로 두 집합 $A_1,A_2\subseteq I^{i-1}\times I$는 만나지 않는다. 이들에 대한 $\tau$를 사용하여
+단사임을 보이기 위해 $i<p+q$라 하고, $f_0,f_1:(I^i,\partial I^i,J^{i-1})\rightarrow(Y_1,Y_0,\ast)$ 사이의 $(Y,Y_2,\ast)$로의 homotopy $F:I^i\times I\rightarrow Y$가 주어졌다 하자. $F$를 $I^{i+1}$에서의 함수로 보고 [보조정리 3](#lem3){: data-lid="h87qo" }을 적용하여 얻은 함수를 $G$라 하자. 앞에서와 같이 $G$는 $I^{i-1}\times\{0\}\times I$를 $Y_2$로, $J^{i-1}\times I$를 $\ast$로 보내며, $I^i\times\{0\}$과 $I^i\times\{1\}$에서는 (1)과 (2)에 의하여 $(Y_1,Y_0,\ast)$로의 함수로서 $f_0,f_1$과 homotopic하다. 이번에는 $I^i$의 마지막 좌표 $t$를 잊는 projection $I^{i-1}\times I\times I\rightarrow I^{i-1}\times I$를 사용하면, $i<p+q$이므로 위와 같은 논증으로 두 집합 $A_1,A_2\subseteq I^{i-1}\times I$는 만나지 않는다. 이들에 대한 $\tau$를 사용하여
 
 $$G_s(y,t,u)=G(y,t+s\tau(y,u)(1-t),u)$$
 
@@ -115,26 +115,26 @@ $D:B'\times I\rightarrow B'$이 strong deformation retraction이라 하자. $f:(
 CW complex $X$가 두 subcomplex $A,B$의 합집합이고 $C=A\cap B$가 공집합이 아니라 하자. 정수 $p,q\geq 0$에 대하여 $(A,C)$가 $p$-connected이고 $(B,C)$가 $q$-connected라면, 임의의 $\ast\in C$에 대하여 $\pi_i(A,C,\ast)\rightarrow\pi_i(X,B,\ast)$는 $1\leq i<p+q$이면 전단사이고 $i=p+q\geq 1$이면 전사이다.
 :::
 ::: 증명
-[§CW 복체, ⁋명제 3](/ko/math/algebraic_topology/cw_complexes#prop3)을 $(X,C)$에 적용하여 $C$의 열린근방 $N$과, $A$와 $B$를 보존하는 strong deformation retraction $D:N\times I\rightarrow N$을 잡고 $Y_1=A\cup N$, $Y_2=B\cup N$이라 하자. $X\setminus Y_1=B\setminus N$과 $X\setminus Y_2=A\setminus N$이 닫힌집합이므로 $Y_1,Y_2$는 열린집합이고, $Y_1\cap Y_2=C\cup N=N$이다. $Y_1$은 두 닫힌 부분공간 $A$와 $N\cap B$의 합집합이므로, $A$에서 움직이지 않고 $N\cap B$에서 $D$를 따라 움직이면 $A$는 $Y_1$의 strong deformation retract이다. 같은 이유로 $B$는 $Y_2$의 strong deformation retract이다. $C\hookrightarrow N$과 $A\hookrightarrow Y_1$이 homotopy equivalence이므로 $N\hookrightarrow Y_1$은 $C\hookrightarrow A$와 마찬가지로 $p$-connected이고, 같은 이유로 $(Y_2,N)$은 $q$-connected이다. 따라서 [정리 1](#thm1)을 $\pi_i(Y_1,N,\ast)\rightarrow\pi_i(X,Y_2,\ast)$에 적용할 수 있다.
+[§CW 복체, ⁋명제 3](/ko/math/algebraic_topology/cw_complexes#prop3){: data-lid="fl3k9" }을 $(X,C)$에 적용하여 $C$의 열린근방 $N$과, $A$와 $B$를 보존하는 strong deformation retraction $D:N\times I\rightarrow N$을 잡고 $Y_1=A\cup N$, $Y_2=B\cup N$이라 하자. $X\setminus Y_1=B\setminus N$과 $X\setminus Y_2=A\setminus N$이 닫힌집합이므로 $Y_1,Y_2$는 열린집합이고, $Y_1\cap Y_2=C\cup N=N$이다. $Y_1$은 두 닫힌 부분공간 $A$와 $N\cap B$의 합집합이므로, $A$에서 움직이지 않고 $N\cap B$에서 $D$를 따라 움직이면 $A$는 $Y_1$의 strong deformation retract이다. 같은 이유로 $B$는 $Y_2$의 strong deformation retract이다. $C\hookrightarrow N$과 $A\hookrightarrow Y_1$이 homotopy equivalence이므로 $N\hookrightarrow Y_1$은 $C\hookrightarrow A$와 마찬가지로 $p$-connected이고, 같은 이유로 $(Y_2,N)$은 $q$-connected이다. 따라서 [정리 1](#thm1){: data-lid="0ndpl" }을 $\pi_i(Y_1,N,\ast)\rightarrow\pi_i(X,Y_2,\ast)$에 적용할 수 있다.
 
 이제 다음의 합성
 
 $$\pi_i(A,C,\ast)\rightarrow\pi_i(Y_1,C,\ast)\rightarrow\pi_i(Y_1,N,\ast)\rightarrow\pi_i(X,Y_2,\ast)$$
 
-을 생각하자. $Y_1$에서 $A$로의 strong deformation retraction은 $C$를 움직이지 않으므로 첫째 함수는 전단사이고, 둘째 함수는 [보조정리 4](#lem4)에 의하여 전단사이다. 한편 이 합성은 $\pi_i(A,C,\ast)\rightarrow\pi_i(X,B,\ast)$와 전단사함수 $\pi_i(X,B,\ast)\rightarrow\pi_i(X,Y_2,\ast)$의 합성과 같으므로 원하는 결과를 얻는다.
+을 생각하자. $Y_1$에서 $A$로의 strong deformation retraction은 $C$를 움직이지 않으므로 첫째 함수는 전단사이고, 둘째 함수는 [보조정리 4](#lem4){: data-lid="0nh5b" }에 의하여 전단사이다. 한편 이 합성은 $\pi_i(A,C,\ast)\rightarrow\pi_i(X,B,\ast)$와 전단사함수 $\pi_i(X,B,\ast)\rightarrow\pi_i(X,Y_2,\ast)$의 합성과 같으므로 원하는 결과를 얻는다.
 :::
 
 ::: 예시 6
-Homology의 excision과 달리 degree에 대한 제한은 없앨 수 없다. $S^2$를 두 닫힌 반구 $D_+,D_-$의 합집합으로 보면 $D_+\cap D_-=S^1$이고, long exact sequence에 의하여 $\pi_i(D_\pm,S^1)\cong\pi_{i-1}(S^1)$이므로 두 pair는 모두 $1$-connected이다. 따라서 [정리 5](#thm5)는 $\pi_2(D_+,S^1)\cong\mathbb{Z}$에서 $\pi_2(S^2,D_-)\cong\pi_2(S^2)$로의 homomorphism이 전사임을 준다. 그러나 $\pi_3(D_+,S^1)\cong\pi_2(S^1)=0$인 반면, $D_-$가 contractible이므로 [§호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14)에 의하여 $\pi_3(S^2,D_-)\cong\pi_3(S^2)\neq 0$이다.
+Homology의 excision과 달리 degree에 대한 제한은 없앨 수 없다. $S^2$를 두 닫힌 반구 $D_+,D_-$의 합집합으로 보면 $D_+\cap D_-=S^1$이고, long exact sequence에 의하여 $\pi_i(D_\pm,S^1)\cong\pi_{i-1}(S^1)$이므로 두 pair는 모두 $1$-connected이다. 따라서 [정리 5](#thm5){: data-lid="con3j" }는 $\pi_2(D_+,S^1)\cong\mathbb{Z}$에서 $\pi_2(S^2,D_-)\cong\pi_2(S^2)$로의 homomorphism이 전사임을 준다. 그러나 $\pi_3(D_+,S^1)\cong\pi_2(S^1)=0$인 반면, $D_-$가 contractible이므로 [§호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14){: data-lid="k2jpa" }에 의하여 $\pi_3(S^2,D_-)\cong\pi_3(S^2)\neq 0$이다.
 :::
 
-위의 예시에서 $\pi_3(S^2)\neq 0$인 것은 [§호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14)의 isomorphism $\pi_3(S^2)\cong\pi_3(S^3)$과, $\id_{S^3}$이 $H_3$에 $0$이 아닌 homomorphism을 유도하므로 null-homotopic하지 않다는 사실로부터 바로 얻어지며 Hurewicz theorem을 필요로 하지 않는다.
+위의 예시에서 $\pi_3(S^2)\neq 0$인 것은 [§호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14){: data-lid="7ue91" }의 isomorphism $\pi_3(S^2)\cong\pi_3(S^3)$과, $\id_{S^3}$이 $H_3$에 $0$이 아닌 homomorphism을 유도하므로 null-homotopic하지 않다는 사실로부터 바로 얻어지며 Hurewicz theorem을 필요로 하지 않는다.
 
 ::: 따름정리 7
 $A\neq\emptyset$인 CW pair $(X,A)$와 정수 $r,s\geq 0$에 대하여, $(X,A)$가 $r$-connected이고 $A$가 $s$-connected라 하자. 그럼 quotient map이 유도하는 함수 $\pi_i(X,A)\rightarrow\pi_i(X/A)$는 $1\leq i\leq r+s$이면 전단사이고 $i=r+s+1$이면 전사이다.
 :::
 ::: 증명
-Base point $a_0\in A$를 $A$의 $0$-cell로 잡고, $A\times I$에서 $(A\times\{1\})\cup(\{a_0\}\times I)$를 한 점으로 줄인 reduced cone을 $CA$라 하자. $CA$는 contractible CW complex이고 $A\times\{0\}$을 $A$와 identify하면 $Z=X\cup CA$는 $X$와 $CA$를 subcomplex로 갖는 CW complex이며 $X\cap CA=A$이다. $\pi_k(CA,A)\cong\pi_{k-1}(A)$이므로 $(CA,A)$는 $(s+1)$-connected이고, [정리 5](#thm5)에 의하여 $\pi_i(X,A)\rightarrow\pi_i(Z,CA)$는 $i<r+s+1$이면 전단사이고 $i=r+s+1$이면 전사이다. 한편 $CA$가 contractible이므로 $\pi_i(Z)\rightarrow\pi_i(Z,CA)$는 전단사이고, [§CW 복체, ⁋따름정리 8](/ko/math/algebraic_topology/cw_complexes#cor8)에 의하여 $Z\rightarrow Z/CA=X/A$는 homotopy equivalence이다. $\pi_i(Z)\rightarrow\pi_i(X/A)$는 $\pi_i(Z,CA)$를 지나므로 $\pi_i(Z,CA)\rightarrow\pi_i(X/A)$도 전단사이고, 이를 $\pi_i(X,A)\rightarrow\pi_i(Z,CA)$와 합성하면 quotient map이 유도하는 함수이다.
+Base point $a_0\in A$를 $A$의 $0$-cell로 잡고, $A\times I$에서 $(A\times\{1\})\cup(\{a_0\}\times I)$를 한 점으로 줄인 reduced cone을 $CA$라 하자. $CA$는 contractible CW complex이고 $A\times\{0\}$을 $A$와 identify하면 $Z=X\cup CA$는 $X$와 $CA$를 subcomplex로 갖는 CW complex이며 $X\cap CA=A$이다. $\pi_k(CA,A)\cong\pi_{k-1}(A)$이므로 $(CA,A)$는 $(s+1)$-connected이고, [정리 5](#thm5){: data-lid="z6viw" }에 의하여 $\pi_i(X,A)\rightarrow\pi_i(Z,CA)$는 $i<r+s+1$이면 전단사이고 $i=r+s+1$이면 전사이다. 한편 $CA$가 contractible이므로 $\pi_i(Z)\rightarrow\pi_i(Z,CA)$는 전단사이고, [§CW 복체, ⁋따름정리 8](/ko/math/algebraic_topology/cw_complexes#cor8){: data-lid="w3e2l" }에 의하여 $Z\rightarrow Z/CA=X/A$는 homotopy equivalence이다. $\pi_i(Z)\rightarrow\pi_i(X/A)$는 $\pi_i(Z,CA)$를 지나므로 $\pi_i(Z,CA)\rightarrow\pi_i(X/A)$도 전단사이고, 이를 $\pi_i(X,A)\rightarrow\pi_i(Z,CA)$와 합성하면 quotient map이 유도하는 함수이다.
 :::
 
 ## Freudenthal suspension theorem
@@ -153,7 +153,7 @@ $\Sigma X$에서 suspension coordinate가 $[1/2,1]$에 속하는 점들의 집�
 
 {% diagram Math/Algebraic_Topology/Homotopy_Excision-4.svg width="17.63em" alt="suspension homomorphism과 excision" %}
 
-에서 왼쪽의 $\partial$과 오른쪽의 homomorphism은 $C_\pm$가 contractible이므로 isomorphism이고, 위쪽의 homomorphism은 [정리 5](#thm5)에 의하여 $i+1<2n$이면 isomorphism, $i+1=2n$이면 전사이다. 따라서 이 diagram이 commute하는 것을 보이면 충분하다.
+에서 왼쪽의 $\partial$과 오른쪽의 homomorphism은 $C_\pm$가 contractible이므로 isomorphism이고, 위쪽의 homomorphism은 [정리 5](#thm5){: data-lid="omhuv" }에 의하여 $i+1<2n$이면 isomorphism, $i+1=2n$이면 전사이다. 따라서 이 diagram이 commute하는 것을 보이면 충분하다.
 
 $f:(I^i,\partial I^i)\rightarrow(X,x_0)$에 대하여 $F_s:I^{i+1}\rightarrow\Sigma X$를
 
@@ -166,10 +166,10 @@ $$F_s(x,t)=\left[f(x),\frac{1+t-s(1-t)}{2}\right]$$
 $n\geq 1$에 대하여 degree가 정의하는 함수 $\pi_n(S^n)\rightarrow\mathbb{Z}$는 isomorphism이다. 따라서 $\pi_n(S^n)$은 $[\id_{S^n}]$이 생성하는 infinite cyclic group이다.
 :::
 ::: 증명
-$S^n$은 $(n-1)$-connected이므로 [정리 8](#thm8)에 의하여 $E:\pi_n(S^n)\rightarrow\pi_{n+1}(S^{n+1})$은 $n\geq 1$이면 전사이다. $\pi_1(S^1)$은 $[\id_{S^1}]$이 생성하고 $E[\id_{S^n}]=[\id_{S^{n+1}}]$이므로, 모든 $n$에 대하여 $\pi_n(S^n)$은 $[\id_{S^n}]$이 생성하는 cyclic group이다. 한편 $\pi_n(S^n)$에서의 합 $f+g$는 $S^n\rightarrow S^n\vee S^n\rightarrow S^n$으로 주어지므로 $H_n$에서 $(f+g)_\ast=f_\ast+g_\ast$이고, 따라서 degree는 homomorphism이다. $\deg\id_{S^n}=1$이므로 이는 isomorphism이다.
+$S^n$은 $(n-1)$-connected이므로 [정리 8](#thm8){: data-lid="bxc45" }에 의하여 $E:\pi_n(S^n)\rightarrow\pi_{n+1}(S^{n+1})$은 $n\geq 1$이면 전사이다. $\pi_1(S^1)$은 $[\id_{S^1}]$이 생성하고 $E[\id_{S^n}]=[\id_{S^{n+1}}]$이므로, 모든 $n$에 대하여 $\pi_n(S^n)$은 $[\id_{S^n}]$이 생성하는 cyclic group이다. 한편 $\pi_n(S^n)$에서의 합 $f+g$는 $S^n\rightarrow S^n\vee S^n\rightarrow S^n$으로 주어지므로 $H_n$에서 $(f+g)_\ast=f_\ast+g_\ast$이고, 따라서 degree는 homomorphism이다. $\deg\id_{S^n}=1$이므로 이는 isomorphism이다.
 :::
 
-특히 $n\geq 2$이면 $S^n$이 단순연결이므로 [§CW 복체, ⁋명제 9](/ko/math/algebraic_topology/cw_complexes#prop9)에 의하여 두 연속함수 $S^n\rightarrow S^n$은 degree가 같으면 homotopic하다.
+특히 $n\geq 2$이면 $S^n$이 단순연결이므로 [§CW 복체, ⁋명제 9](/ko/math/algebraic_topology/cw_complexes#prop9){: data-lid="d0j8x" }에 의하여 두 연속함수 $S^n\rightarrow S^n$은 degree가 같으면 homotopic하다.
 
 ## Hurewicz theorem
 
@@ -186,8 +186,8 @@ $n\geq 2$라 하자.
     이다.
 :::
 ::: 증명
-1. 유한 개의 cell을 갖는 CW complex들은 compact Hausdorff이므로, 이들의 유한한 곱은 cell들의 곱을 cell로 갖는 CW complex이다. 따라서 유한 개의 sphere에 대하여, $\prod_\alpha S^n_\alpha$는 $\bigvee_\alpha S^n_\alpha$를 subcomplex로 갖고 나머지 cell의 차원은 $2n$ 이상이다. 따라서 [§CW 복체, ⁋보조정리 17](/ko/math/algebraic_topology/cw_complexes#lem17)에 의하여 이 pair는 $(2n-1)$-connected이고, $n<2n-1$이므로 $\pi_n(\bigvee_\alpha S^n_\alpha)\cong\pi_n(\prod_\alpha S^n_\alpha)\cong\bigoplus_\alpha\pi_n(S_\alpha^n)$이다. 이제 [따름정리 9](#cor9)로부터 원하는 결과를 얻는다. 일반적인 경우, [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)에 의하여 $S^n$에서 오는 함수와 그 homotopy는 유한 개의 sphere의 wedge sum을 지나므로 유한한 경우로부터 따라온다.
-2. $A=\bigvee_\alpha S^n_\alpha$라 하자. $(X,A)$는 $n$-connected이고 $A$는 $(n-1)$-connected이며 $n\geq 2$에서 $n+1\leq n+(n-1)$이므로, [따름정리 7](#cor7)에 의하여 $\pi_{n+1}(X,A)\cong\pi_{n+1}(X/A)$이다. $X/A$는 $\bigvee_\beta S^{n+1}_\beta$이고 $\Phi_\beta$는 그 $\beta$번째 inclusion으로 옮겨지므로 첫째 결과에 의하여 $\pi_{n+1}(X,A)$에 대한 주장을 얻는다. 이제 exact sequence
+1. 유한 개의 cell을 갖는 CW complex들은 compact Hausdorff이므로, 이들의 유한한 곱은 cell들의 곱을 cell로 갖는 CW complex이다. 따라서 유한 개의 sphere에 대하여, $\prod_\alpha S^n_\alpha$는 $\bigvee_\alpha S^n_\alpha$를 subcomplex로 갖고 나머지 cell의 차원은 $2n$ 이상이다. 따라서 [§CW 복체, ⁋보조정리 17](/ko/math/algebraic_topology/cw_complexes#lem17){: data-lid="96rsz" }에 의하여 이 pair는 $(2n-1)$-connected이고, $n<2n-1$이므로 $\pi_n(\bigvee_\alpha S^n_\alpha)\cong\pi_n(\prod_\alpha S^n_\alpha)\cong\bigoplus_\alpha\pi_n(S_\alpha^n)$이다. 이제 [따름정리 9](#cor9){: data-lid="y4vku" }로부터 원하는 결과를 얻는다. 일반적인 경우, [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2){: data-lid="v1eq8" }에 의하여 $S^n$에서 오는 함수와 그 homotopy는 유한 개의 sphere의 wedge sum을 지나므로 유한한 경우로부터 따라온다.
+2. $A=\bigvee_\alpha S^n_\alpha$라 하자. $(X,A)$는 $n$-connected이고 $A$는 $(n-1)$-connected이며 $n\geq 2$에서 $n+1\leq n+(n-1)$이므로, [따름정리 7](#cor7){: data-lid="0nh2y" }에 의하여 $\pi_{n+1}(X,A)\cong\pi_{n+1}(X/A)$이다. $X/A$는 $\bigvee_\beta S^{n+1}_\beta$이고 $\Phi_\beta$는 그 $\beta$번째 inclusion으로 옮겨지므로 첫째 결과에 의하여 $\pi_{n+1}(X,A)$에 대한 주장을 얻는다. 이제 exact sequence
 
     $$\pi_{n+1}(X,A)\overset{\partial}{\rightarrow}\pi_n(A)\rightarrow\pi_n(X)\rightarrow\pi_n(X,A)=0$$
 
@@ -197,26 +197,26 @@ $n\geq 2$라 하자.
 Hurewicz homomorphism $h_n:\pi_n(X)\rightarrow H_n(X)$는 $[f]\mapsto f_\ast[S^n]$으로 주어진다.
 
 ::: 명제 11
-[§호모토피의 계산, ⁋정리 2](/ko/math/algebraic_topology/fibrations#thm2)가 성립한다. 즉 path-connected space $X$에 대하여 다음이 성립한다.
+[§호모토피의 계산, ⁋정리 2](/ko/math/algebraic_topology/fibrations#thm2){: data-lid="0kjsq" }가 성립한다. 즉 path-connected space $X$에 대하여 다음이 성립한다.
 
 1. $h_1$은 전사이고 그 kernel은 $\pi_1(X)$의 commutator subgroup이다.
 2. $n\geq 2$이고 $X$가 $(n-1)$-connected이면 $h_n$은 isomorphism이고 $h_{n+1}$은 전사이다.
 :::
 ::: 증명
-Weak homotopy equivalence는 homotopy group과 homology의 isomorphism을 유도하고 $h_n$은 자연스러우므로, [§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20)과 [§CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22)에 의하여 $X$가 CW complex이고 $X^{n-1}$이 한 점이라 해도 된다. 그 구성에서 attaching map은 모두 base point를 보존한다. $X^n$은 $\bigvee_\alpha S^n_\alpha$이고, $X^{n+1}$은 여기에 $\varphi_\beta$를 따라 $(n+1)$-cell을 붙인 공간이다. 또 $\pi_n(X^{n+1})\cong\pi_n(X)$, $H_n(X^{n+1})\cong H_n(X)$이고, cellular homology의 계산에 의하여
+Weak homotopy equivalence는 homotopy group과 homology의 isomorphism을 유도하고 $h_n$은 자연스러우므로, [§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20){: data-lid="e43o9" }과 [§CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22){: data-lid="ezm8k" }에 의하여 $X$가 CW complex이고 $X^{n-1}$이 한 점이라 해도 된다. 그 구성에서 attaching map은 모두 base point를 보존한다. $X^n$은 $\bigvee_\alpha S^n_\alpha$이고, $X^{n+1}$은 여기에 $\varphi_\beta$를 따라 $(n+1)$-cell을 붙인 공간이다. 또 $\pi_n(X^{n+1})\cong\pi_n(X)$, $H_n(X^{n+1})\cong H_n(X)$이고, cellular homology의 계산에 의하여
 
 $$H_n(X^{n+1})\cong H_n(X^n)/\langle(\varphi_\beta)_\ast[S^n]\rangle_\beta$$
 
 이다.
 
-1. $n=1$이라 하자. 우선 $\pi_1(X^1)$은 inclusion $S^1_\alpha\hookrightarrow X^1$들을 generator로 갖는 free group이다. 유한 개의 circle의 wedge sum을, circle 하나와 나머지 circle들의 wedge sum에 각각 base point의 contractible한 근방을 더한 두 열린집합으로 덮으면, 교집합이 contractible이므로 [§피복공간, ⁋따름정리 14](/ko/math/algebraic_topology/covering_spaces#cor14)와 circle의 개수에 대한 귀납법으로 이를 얻는다. 일반적인 경우는 [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)에 의하여 loop와 그 homotopy가 유한 개의 circle의 wedge sum을 지난다는 것으로부터 따라온다.
+1. $n=1$이라 하자. 우선 $\pi_1(X^1)$은 inclusion $S^1_\alpha\hookrightarrow X^1$들을 generator로 갖는 free group이다. 유한 개의 circle의 wedge sum을, circle 하나와 나머지 circle들의 wedge sum에 각각 base point의 contractible한 근방을 더한 두 열린집합으로 덮으면, 교집합이 contractible이므로 [§피복공간, ⁋따름정리 14](/ko/math/algebraic_topology/covering_spaces#cor14){: data-lid="3o2w2" }와 circle의 개수에 대한 귀납법으로 이를 얻는다. 일반적인 경우는 [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2){: data-lid="jxjox" }에 의하여 loop와 그 homotopy가 유한 개의 circle의 wedge sum을 지난다는 것으로부터 따라온다.
 
-    다음으로 $\pi_1(X^2)$는 $\pi_1(X^1)$을 $[\varphi_\beta]$들이 생성하는 normal subgroup으로 나눈 것이다. 이를 보이기 위해 connected CW complex $Y$에 $\varphi:S^1\rightarrow Y$를 따라 $2$-cell $e$ 하나를 붙인 공간을, $e$와 $e$의 중심을 뺀 여집합 $V$의 두 열린집합으로 덮자. $e$는 contractible이고 $V$는 $Y$로 strong deformation retract하며, $e\cap V$의 fundamental group은 infinite cyclic이고 그 generator는 $V$에서 $[\varphi]$의 conjugate로 옮겨진다. 따라서 [§피복공간, ⁋따름정리 14](/ko/math/algebraic_topology/covering_spaces#cor14)에 의하여 $\pi_1(Y\cup e)$는 $\pi_1(Y)$를 $[\varphi]$가 생성하는 normal subgroup으로 나눈 것이다. 이를 반복하면 유한 개의 $2$-cell을 붙인 경우를 얻고, 일반적인 경우는 다시 [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)로부터 따라온다.
+    다음으로 $\pi_1(X^2)$는 $\pi_1(X^1)$을 $[\varphi_\beta]$들이 생성하는 normal subgroup으로 나눈 것이다. 이를 보이기 위해 connected CW complex $Y$에 $\varphi:S^1\rightarrow Y$를 따라 $2$-cell $e$ 하나를 붙인 공간을, $e$와 $e$의 중심을 뺀 여집합 $V$의 두 열린집합으로 덮자. $e$는 contractible이고 $V$는 $Y$로 strong deformation retract하며, $e\cap V$의 fundamental group은 infinite cyclic이고 그 generator는 $V$에서 $[\varphi]$의 conjugate로 옮겨진다. 따라서 [§피복공간, ⁋따름정리 14](/ko/math/algebraic_topology/covering_spaces#cor14){: data-lid="ejwdt" }에 의하여 $\pi_1(Y\cup e)$는 $\pi_1(Y)$를 $[\varphi]$가 생성하는 normal subgroup으로 나눈 것이다. 이를 반복하면 유한 개의 $2$-cell을 붙인 경우를 얻고, 일반적인 경우는 다시 [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2){: data-lid="ihh5n" }로부터 따라온다.
 
     $H_1(X^1)$은 $S^1_\alpha$들을 basis로 갖는 free abelian group이므로 $h_1:\pi_1(X^1)\rightarrow H_1(X^1)$은 abelianization이고, 따라서 $H_1(X^2)$는 $\pi_1(X^2)$의 abelianization이다.
-2. $n\geq 2$이면 [명제 10](#prop10)에 의하여 $h_n:\pi_n(X^n)\rightarrow H_n(X^n)$은 basis를 basis로 옮기므로 isomorphism이고, $\pi_n(X^{n+1})$과 $H_n(X^{n+1})$은 서로 대응되는 subgroup으로 나눈 quotient이므로 $h_n$은 isomorphism이다.
+2. $n\geq 2$이면 [명제 10](#prop10){: data-lid="qmdp2" }에 의하여 $h_n:\pi_n(X^n)\rightarrow H_n(X^n)$은 basis를 basis로 옮기므로 isomorphism이고, $\pi_n(X^{n+1})$과 $H_n(X^{n+1})$은 서로 대응되는 subgroup으로 나눈 quotient이므로 $h_n$은 isomorphism이다.
 
-    $h_{n+1}$에 대하여, $H_{n+1}(X^{n+1})\rightarrow H_{n+1}(X)$가 전사이므로 $X=X^{n+1}$이라 해도 된다. $c\in H_{n+1}(X)$의 $H_{n+1}(X,X^n)$에서의 image를 $\bar{c}$라 하자. [명제 10](#prop10)에 의하여 $[\Phi]\mapsto\Phi_\ast[D^{n+1}]$이 정의하는 homomorphism $\pi_{n+1}(X,X^n)\rightarrow H_{n+1}(X,X^n)$은 basis를 basis로 옮기므로 isomorphism이고, $\bar{c}$에 대응되는 원소를 $\gamma$라 하자. $\partial\gamma\in\pi_n(X^n)$의 $h_n$에 의한 image는 $\partial\bar{c}=0$이고 $h_n$은 $X^n$에서 isomorphism이므로 $\partial\gamma=0$이다. 따라서 $\gamma$는 적당한 $\gamma'\in\pi_{n+1}(X)$에서 오고, $h_{n+1}(\gamma')$과 $c$는 $H_{n+1}(X,X^n)$에서 같은 image를 갖는다. $H_{n+1}(X^n)=0$이므로 $H_{n+1}(X)\rightarrow H_{n+1}(X,X^n)$은 단사이고 $h_{n+1}(\gamma')=c$이다.
+    $h_{n+1}$에 대하여, $H_{n+1}(X^{n+1})\rightarrow H_{n+1}(X)$가 전사이므로 $X=X^{n+1}$이라 해도 된다. $c\in H_{n+1}(X)$의 $H_{n+1}(X,X^n)$에서의 image를 $\bar{c}$라 하자. [명제 10](#prop10){: data-lid="2hqt9" }에 의하여 $[\Phi]\mapsto\Phi_\ast[D^{n+1}]$이 정의하는 homomorphism $\pi_{n+1}(X,X^n)\rightarrow H_{n+1}(X,X^n)$은 basis를 basis로 옮기므로 isomorphism이고, $\bar{c}$에 대응되는 원소를 $\gamma$라 하자. $\partial\gamma\in\pi_n(X^n)$의 $h_n$에 의한 image는 $\partial\bar{c}=0$이고 $h_n$은 $X^n$에서 isomorphism이므로 $\partial\gamma=0$이다. 따라서 $\gamma$는 적당한 $\gamma'\in\pi_{n+1}(X)$에서 오고, $h_{n+1}(\gamma')$과 $c$는 $H_{n+1}(X,X^n)$에서 같은 image를 갖는다. $H_{n+1}(X^n)=0$이므로 $H_{n+1}(X)\rightarrow H_{n+1}(X,X^n)$은 단사이고 $h_{n+1}(\gamma')=c$이다.
 :::
 
 이를 이용하면 단순연결인 공간에 대해서는 homotopy group 대신 homology로 homotopy equivalence를 판정할 수 있다.
@@ -225,16 +225,16 @@ $$H_n(X^{n+1})\cong H_n(X^n)/\langle(\varphi_\beta)_\ast[S^n]\rangle_\beta$$
 단순연결 CW complex 사이의 연속함수 $f:X\rightarrow Y$가 모든 $n$에 대하여 isomorphism $H_n(X)\rightarrow H_n(Y)$를 유도한다면 $f$는 homotopy equivalence이다.
 :::
 ::: 증명
-[§CW 복체, ⁋정리 18](/ko/math/algebraic_topology/cw_complexes#thm18)에 의하여 $f$가 cellular라 해도 되고, 그럼 mapping cylinder $M$은 $X$를 subcomplex로 갖는 CW complex이다. $M$의 cell은 $Y$의 cell들과, $X$의 각각의 $k$-cell $e$에 대한 $k$-cell $e\times\{0\}$과 $(k+1)$-cell $e\times(0,1)$이고, $f$가 cellular이므로 $e\times(0,1)$의 boundary는 $M$의 $k$-skeleton에 포함되기 때문이다. 가정에 의하여 모든 $n$에 대하여 $H_n(M,X)=0$이다. $X$가 path-connected이고 $\pi_1(M)=0$이므로 $(M,X)$는 $1$-connected이다. 이제 $n\geq 2$이고 $(M,X)$가 $(n-1)$-connected라 하자. $X$가 $1$-connected이므로 [따름정리 7](#cor7)에 의하여 $i\leq n$이면 $\pi_i(M,X)\cong\pi_i(M/X)$이다. 따라서 $M/X$는 $(n-1)$-connected이고, [명제 11](#prop11)에 의하여
+[§CW 복체, ⁋정리 18](/ko/math/algebraic_topology/cw_complexes#thm18){: data-lid="g36ax" }에 의하여 $f$가 cellular라 해도 되고, 그럼 mapping cylinder $M$은 $X$를 subcomplex로 갖는 CW complex이다. $M$의 cell은 $Y$의 cell들과, $X$의 각각의 $k$-cell $e$에 대한 $k$-cell $e\times\{0\}$과 $(k+1)$-cell $e\times(0,1)$이고, $f$가 cellular이므로 $e\times(0,1)$의 boundary는 $M$의 $k$-skeleton에 포함되기 때문이다. 가정에 의하여 모든 $n$에 대하여 $H_n(M,X)=0$이다. $X$가 path-connected이고 $\pi_1(M)=0$이므로 $(M,X)$는 $1$-connected이다. 이제 $n\geq 2$이고 $(M,X)$가 $(n-1)$-connected라 하자. $X$가 $1$-connected이므로 [따름정리 7](#cor7){: data-lid="bi3do" }에 의하여 $i\leq n$이면 $\pi_i(M,X)\cong\pi_i(M/X)$이다. 따라서 $M/X$는 $(n-1)$-connected이고, [명제 11](#prop11){: data-lid="a3wpm" }에 의하여
 
 $$\pi_n(M,X)\cong\pi_n(M/X)\cong H_n(M/X)\cong H_n(M,X)=0$$
 
-이므로 $(M,X)$는 $n$-connected이다. 귀납적으로 $X\hookrightarrow M$이 weak homotopy equivalence이므로 $f$도 그러하고, [§CW 복체, ⁋정리 14](/ko/math/algebraic_topology/cw_complexes#thm14)에 의하여 $f$는 homotopy equivalence이다.
+이므로 $(M,X)$는 $n$-connected이다. 귀납적으로 $X\hookrightarrow M$이 weak homotopy equivalence이므로 $f$도 그러하고, [§CW 복체, ⁋정리 14](/ko/math/algebraic_topology/cw_complexes#thm14){: data-lid="m8jq1" }에 의하여 $f$는 homotopy equivalence이다.
 :::
 
 ## Stable homotopy group
 
-[정리 8](#thm8)에서 suspension을 한 번 할 때마다 공간의 connectivity는 $1$씩 커지지만, $E$가 isomorphism인 범위는 $2$씩 커진다. 따라서 suspension을 반복하면 homotopy group은 결국 변하지 않게 된다.
+[정리 8](#thm8){: data-lid="3aqte" }에서 suspension을 한 번 할 때마다 공간의 connectivity는 $1$씩 커지지만, $E$가 isomorphism인 범위는 $2$씩 커진다. 따라서 suspension을 반복하면 homotopy group은 결국 변하지 않게 된다.
 
 ::: 정의 13
 Base point를 갖는 CW complex $X$와 정수 $n$에 대하여, $X$의 $n$번째 *stable homotopy group*을 다음의 식
@@ -248,11 +248,11 @@ $$\pi_n^s(X)=\varinjlim\left(\cdots\rightarrow\pi_{n+k}(\Sigma^kX)\overset{E}{\r
 $\pi_{n+k}(\Sigma^kX)\rightarrow\pi_n^s(X)$는 $k\geq n+2$이고 $n+k\geq 2$이면 isomorphism이다. $X$가 connected이면 $k\geq n$이고 $n+k\geq 2$일 때 이미 isomorphism이다. 특히 $k\geq n+2$이고 $n+k\geq 2$이면 $\pi_n^s\cong\pi_{n+k}(S^k)$이고, $n<0$이면 $\pi_n^s(X)=0$이다.
 :::
 ::: 증명
-$\Sigma^kX=X\wedge S^k$는 $X$의 base point가 아닌 $m$-cell마다 $(m+k)$-cell을 하나씩 갖고, 나머지 cell은 base point뿐이다. 따라서 [§CW 복체, ⁋따름정리 19](/ko/math/algebraic_topology/cw_complexes#cor19)에 의하여 $k\geq 1$이면 $\Sigma^kX$는 $(k-1)$-connected이고, [정리 8](#thm8)에 의하여 $E:\pi_{n+k}(\Sigma^kX)\rightarrow\pi_{n+k+1}(\Sigma^{k+1}X)$는 $n+k<2k-1$, 즉 $k\geq n+2$이면 isomorphism이다. $k$가 더 커져도 이 조건은 유지되므로 첫째 주장을 얻는다. $X$가 connected이면 [§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20)에 의하여 $0$-skeleton이 한 점인 CW complex $Z$와 base point를 보존하는 weak homotopy equivalence $Z\rightarrow X$가 존재한다. [§CW 복체, ⁋정리 13](/ko/math/algebraic_topology/cw_complexes#thm13)의 base point가 있는 경우를 사용하여 [§CW 복체, ⁋정리 14](/ko/math/algebraic_topology/cw_complexes#thm14)의 증명을 반복하면, 이는 base point를 고정하는 homotopy에 대하여 homotopy equivalence이다. 따라서 $X$를 $Z$로 바꾸어도 되므로 $\Sigma^kX$는 $k$-connected이고, 조건은 $n+k<2k+1$, 즉 $k\geq n$이 된다. $n<0$이면 충분히 큰 $k$에 대하여 $n+k\leq k-1$이므로 $\pi_{n+k}(\Sigma^kX)=0$이다.
+$\Sigma^kX=X\wedge S^k$는 $X$의 base point가 아닌 $m$-cell마다 $(m+k)$-cell을 하나씩 갖고, 나머지 cell은 base point뿐이다. 따라서 [§CW 복체, ⁋따름정리 19](/ko/math/algebraic_topology/cw_complexes#cor19){: data-lid="snlt6" }에 의하여 $k\geq 1$이면 $\Sigma^kX$는 $(k-1)$-connected이고, [정리 8](#thm8){: data-lid="f8kie" }에 의하여 $E:\pi_{n+k}(\Sigma^kX)\rightarrow\pi_{n+k+1}(\Sigma^{k+1}X)$는 $n+k<2k-1$, 즉 $k\geq n+2$이면 isomorphism이다. $k$가 더 커져도 이 조건은 유지되므로 첫째 주장을 얻는다. $X$가 connected이면 [§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20){: data-lid="jmndr" }에 의하여 $0$-skeleton이 한 점인 CW complex $Z$와 base point를 보존하는 weak homotopy equivalence $Z\rightarrow X$가 존재한다. [§CW 복체, ⁋정리 13](/ko/math/algebraic_topology/cw_complexes#thm13){: data-lid="ng8bt" }의 base point가 있는 경우를 사용하여 [§CW 복체, ⁋정리 14](/ko/math/algebraic_topology/cw_complexes#thm14){: data-lid="p8q1a" }의 증명을 반복하면, 이는 base point를 고정하는 homotopy에 대하여 homotopy equivalence이다. 따라서 $X$를 $Z$로 바꾸어도 되므로 $\Sigma^kX$는 $k$-connected이고, 조건은 $n+k<2k+1$, 즉 $k\geq n$이 된다. $n<0$이면 충분히 큰 $k$에 대하여 $n+k\leq k-1$이므로 $\pi_{n+k}(\Sigma^kX)=0$이다.
 :::
 
 ::: 예시 15
-[따름정리 9](#cor9)에 의하여 $\pi_0^s\cong\mathbb{Z}$이다. $n=1$이면 [명제 14](#prop14)에 의하여 $\pi_1^s\cong\pi_4(S^3)$이다. Hopf fibration $p:S^3\rightarrow S^2$의 homotopy class를 $\eta$로 적으면 [§호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14)에 의하여 $\pi_3(S^2)$는 $\eta$가 생성하는 infinite cyclic group이고, $n=2$일 때의 [정리 8](#thm8)에 의하여 $E:\pi_3(S^2)\rightarrow\pi_4(S^3)$은 전사이다. 따라서 $\pi_1^s$는 $E\eta$가 생성하는 cyclic group이다. $\pi_3(S^2)$은 $n=2$일 때의 [정리 8](#thm8)에서 isomorphism의 범위 $i<3$을 벗어나므로, $E$가 이 degree에서 단사인지는 이 정리로부터 알 수 없다.
+[따름정리 9](#cor9){: data-lid="wjvuo" }에 의하여 $\pi_0^s\cong\mathbb{Z}$이다. $n=1$이면 [명제 14](#prop14){: data-lid="yy385" }에 의하여 $\pi_1^s\cong\pi_4(S^3)$이다. Hopf fibration $p:S^3\rightarrow S^2$의 homotopy class를 $\eta$로 적으면 [§호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14){: data-lid="alfdz" }에 의하여 $\pi_3(S^2)$는 $\eta$가 생성하는 infinite cyclic group이고, $n=2$일 때의 [정리 8](#thm8){: data-lid="p3zkc" }에 의하여 $E:\pi_3(S^2)\rightarrow\pi_4(S^3)$은 전사이다. 따라서 $\pi_1^s$는 $E\eta$가 생성하는 cyclic group이다. $\pi_3(S^2)$은 $n=2$일 때의 [정리 8](#thm8){: data-lid="zv10h" }에서 isomorphism의 범위 $i<3$을 벗어나므로, $E$가 이 degree에서 단사인지는 이 정리로부터 알 수 없다.
 :::
 
 ---

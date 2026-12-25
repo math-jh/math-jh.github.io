@@ -14,7 +14,7 @@ weight: 3
 published: false
 ---
 
-앞선 글에서 우리는 isomorphism이 아닌 birational morphism $f:Y\rightarrow X$가 언제나 $E\cong\mathbb{P}^1$이고 $E^2=-1$인 curve를 contract한다는 것을 보았다. ([§Rational map의 해소, ⁋따름정리 8](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#cor8)) 이번 글에서 증명할 Castelnuovo의 정리는 그 역으로, surface $Y$ 위에 이러한 curve $E$가 있기만 하면 $E$를 smooth point로 contract하는 morphism이 존재한다는 것이다. 따라서 주어진 surface가 다른 surface의 blowup인지는 curve 하나의 intersection number만으로 판정된다. 
+앞선 글에서 우리는 isomorphism이 아닌 birational morphism $f:Y\rightarrow X$가 언제나 $E\cong\mathbb{P}^1$이고 $E^2=-1$인 curve를 contract한다는 것을 보았다. ([§Rational map의 해소, ⁋따름정리 8](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#cor8){: data-lid="pomo6" }) 이번 글에서 증명할 Castelnuovo의 정리는 그 역으로, surface $Y$ 위에 이러한 curve $E$가 있기만 하면 $E$를 smooth point로 contract하는 morphism이 존재한다는 것이다. 따라서 주어진 surface가 다른 surface의 blowup인지는 curve 하나의 intersection number만으로 판정된다. 
 
 $E$를 한 점으로 보내는 morphism 자체는 적당한 linear system으로 어렵지 않게 만들 수 있다. 문제는 그 image가 smooth하다는 것이다. 이를 위해 우리는 $E^2=-n$인 일반적인 경우에 image의 maximal ideal을 $E$ 위의 line bundle의 section들로 계산할 것이며, 그럼 $n=1$이라는 조건이 정확히 smoothness에 해당한다는 것이 드러난다. 
 
@@ -36,7 +36,7 @@ Surface $Y$ 위의 irreducible curve $E$에 대하여 다음이 동치이다.
 3. $E^2<0$이고 $K_Y\cdot E<0$이다. 
 :::
 ::: 증명
-$2p_a(E)-2=E^2+K_Y\cdot E$이고 $p_a(E)\geq0$이며, 등호는 $E\cong\mathbb{P}^1$일 때 그리고 그 때만 성립한다. ([§Blowup과 교차수, ⁋명제 1](/ko/math/algebraic_surfaces/blowups_and_intersection_numbers#prop1)) 1을 가정하면 $-2=-1+K_Y\cdot E$이므로 2를 얻고, 2에서 3은 자명하다. 3을 가정하면 $-2\leq E^2+K_Y\cdot E\leq-1-1$이므로 $E^2=K_Y\cdot E=-1$이고 $p_a(E)=0$이다. 
+$2p_a(E)-2=E^2+K_Y\cdot E$이고 $p_a(E)\geq0$이며, 등호는 $E\cong\mathbb{P}^1$일 때 그리고 그 때만 성립한다. ([§Blowup과 교차수, ⁋명제 1](/ko/math/algebraic_surfaces/blowups_and_intersection_numbers#prop1){: data-lid="ufyhg" }) 1을 가정하면 $-2=-1+K_Y\cdot E$이므로 2를 얻고, 2에서 3은 자명하다. 3을 가정하면 $-2\leq E^2+K_Y\cdot E\leq-1-1$이므로 $E^2=K_Y\cdot E=-1$이고 $p_a(E)=0$이다. 
 :::
 
 ## Rational curve의 contraction
@@ -51,7 +51,7 @@ $Y$를 surface, $E\subset Y$를 $(-n)$-curve라 하고 $n\geq1$이라 하자. �
 3. $\mathfrak{m}_p/\mathfrak{m}_p^2\cong H^0(E,\mathcal{O}_Y(-E)\vert_E)\cong H^0(\mathbb{P}^1,\mathcal{O}(n))$이다. 특히 $\dim\mathfrak{m}_p/\mathfrak{m}_p^2=n+1$이고, $X$가 $p$에서 smooth한 것은 $n=1$인 것과 동치이다. 
 :::
 ::: 증명
-**Linear system의 구성.** $Y$ 위의 ample divisor의 충분히 큰 배수를 택하면, very ample divisor $H$로서 모든 $j\geq1$에 대하여 $H^1(Y,\mathcal{O}_Y(jH))=0$인 것을 얻는다 ([\[스킴\] §스킴의 층 코호몰로지, ⁋정리 10](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm10)). 이 성질은 $H$를 그 양의 배수로 바꾸어도 유지되므로, $H\cdot E=an$이고 $a$는 양의 정수라 가정할 수 있다. $H'=H+aE$라 하면
+**Linear system의 구성.** $Y$ 위의 ample divisor의 충분히 큰 배수를 택하면, very ample divisor $H$로서 모든 $j\geq1$에 대하여 $H^1(Y,\mathcal{O}_Y(jH))=0$인 것을 얻는다 ([\[스킴\] §스킴의 층 코호몰로지, ⁋정리 10](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm10){: data-lid="d8ydn" }). 이 성질은 $H$를 그 양의 배수로 바꾸어도 유지되므로, $H\cdot E=an$이고 $a$는 양의 정수라 가정할 수 있다. $H'=H+aE$라 하면
 
 $$H'\cdot E=an-an=0$$
 
@@ -75,7 +75,7 @@ $$\varphi\vert_{Y\setminus E}:Y\setminus E\rightarrow\mathbb{P}^N\setminus\{p'\}
 
 는 closed embedding이다. 
 
-**$X$의 구성.** $\varphi$는 proper이므로 $\varphi_\ast\mathcal{O}_Y$는 coherent이다 ([\[곡선의 모듈라이\] §Cohomology와 base change, ⁋정리 1](/ko/math/moduli_of_curves/cohomology_and_base_change#thm1)). $X=\rSpec_{\mathbb{P}^N}(\varphi_\ast\mathcal{O}_Y)$라 하면 ([\[스킴\] §준연접층, ⁋정의 21](/ko/math/scheme_theory/quasicoherent_sheaves#def21)) $\varphi$는
+**$X$의 구성.** $\varphi$는 proper이므로 $\varphi_\ast\mathcal{O}_Y$는 coherent이다 ([\[곡선의 모듈라이\] §Cohomology와 base change, ⁋정리 1](/ko/math/moduli_of_curves/cohomology_and_base_change#thm1){: data-lid="9ijtq" }). $X=\rSpec_{\mathbb{P}^N}(\varphi_\ast\mathcal{O}_Y)$라 하면 ([\[스킴\] §준연접층, ⁋정의 21](/ko/math/scheme_theory/quasicoherent_sheaves#def21){: data-lid="z1ot0" }) $\varphi$는
 
 $$Y\xrightarrow{f}X\xrightarrow{\psi}\mathbb{P}^N$$
 
@@ -122,13 +122,13 @@ $n=2$인 경우를 직접 확인하자. Quadric cone $X=\{\x\y=\z^2\}\subset\mat
 $Y$를 surface, $E\subset Y$를 $(-1)$-curve라 하자. 그럼 surface $X$와 점 $p\in X$, birational morphism $f:Y\rightarrow X$가 존재하여, $f$는 $X$의 $p$에서의 blowup이고 $E$는 그 exceptional curve이다. 
 :::
 ::: 증명
-[정리 3](#thm3)에 $n=1$을 적용하자. $X\setminus\{p\}\cong Y\setminus E$는 smooth이고 $X$는 $p$에서도 smooth하므로, $X$는 smooth projective surface이고 $f$는 정확히 하나의 irreducible curve $E$를 contract하는 birational morphism이다. [§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7)에 의하여 $f$는 한 점의 blowup과 isomorphism의 합성이고, 그 점은 $f(E)=p$이다. 
+[정리 3](#thm3){: data-lid="bfq8x" }에 $n=1$을 적용하자. $X\setminus\{p\}\cong Y\setminus E$는 smooth이고 $X$는 $p$에서도 smooth하므로, $X$는 smooth projective surface이고 $f$는 정확히 하나의 irreducible curve $E$를 contract하는 birational morphism이다. [§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7){: data-lid="nagyl" }에 의하여 $f$는 한 점의 blowup과 isomorphism의 합성이고, 그 점은 $f(E)=p$이다. 
 :::
 
-이 $f$를 $E$의 *contraction*이라 부른다. [§Blowup과 교차수, ⁋정리 6](/ko/math/algebraic_surfaces/blowups_and_intersection_numbers#thm6)에 의하여 $\Pic(X)$는 $\Pic(Y)$에서 $E$의 orthogonal complement와 isomorphic하고, $K_X^2=K_Y^2+1$이다. 다음 명제는 contraction이 $Y$와 $E$만으로 결정된다는 것을 보여준다. 
+이 $f$를 $E$의 *contraction*이라 부른다. [§Blowup과 교차수, ⁋정리 6](/ko/math/algebraic_surfaces/blowups_and_intersection_numbers#thm6){: data-lid="q8w3z" }에 의하여 $\Pic(X)$는 $\Pic(Y)$에서 $E$의 orthogonal complement와 isomorphic하고, $K_X^2=K_Y^2+1$이다. 다음 명제는 contraction이 $Y$와 $E$만으로 결정된다는 것을 보여준다. 
 
 ::: 명제 6
-$f:Y\rightarrow X$를 [정리 3](#thm3)의 morphism이라 하자. Scheme $Z$로의 morphism $g:Y\rightarrow Z$가 $E$를 한 점으로 보내면, $g=\bar{g}\circ f$인 morphism $\bar{g}:X\rightarrow Z$가 유일하게 존재한다. 특히 $E$의 contraction $f:Y\rightarrow X$는 $X$의 isomorphism을 무시하면 유일하다. 
+$f:Y\rightarrow X$를 [정리 3](#thm3){: data-lid="x3g0d" }의 morphism이라 하자. Scheme $Z$로의 morphism $g:Y\rightarrow Z$가 $E$를 한 점으로 보내면, $g=\bar{g}\circ f$인 morphism $\bar{g}:X\rightarrow Z$가 유일하게 존재한다. 특히 $E$의 contraction $f:Y\rightarrow X$는 $X$의 isomorphism을 무시하면 유일하다. 
 :::
 ::: 증명
 $f$는 전사이고 $f_\ast\mathcal{O}_Y=\mathcal{O}_X$이므로, $\bar{g}$는 존재한다면 집합 사이의 함수로도, structure sheaf 사이의 map으로도 유일하게 결정된다. $X\setminus\{p\}$에서는 $f$가 isomorphism이므로 $p$의 근방에서 $\bar{g}$를 정의하면 충분하다. $W\subseteq Z$를 점 $g(E)$의 affine open neighborhood라 하자. $f$는 closed map이므로 $V=X\setminus f(Y\setminus g^{-1}(W))$는 $X$의 open subset이고, $E\subseteq g^{-1}(W)$이므로 $p\in V$이며 $f^{-1}(V)\subseteq g^{-1}(W)$이다. 그럼 ring homomorphism
@@ -138,11 +138,11 @@ $$\mathcal{O}_Z(W)\rightarrow\mathcal{O}_Y(f^{-1}(V))=\mathcal{O}_X(V)$$
 이 morphism $V\rightarrow W$를 정의하고, 이를 $f$와 합성하면 $g$를 얻는다. 
 :::
 
-$E\cong\mathbb{P}^1$이라는 조건은 뺄 수 없다. $\mathbb{P}^2$에서 node를 갖는 irreducible cubic $C$의 smooth point 열 개를 택하여 blowup하면, $C$의 proper transform $\widetilde{C}$는 $\widetilde{C}^2=9-10=-1$을 만족하지만 $p_a(\widetilde{C})=p_a(C)=1$이다. [§Rational map의 해소, ⁋따름정리 8](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#cor8)에 의하여 surface 사이의 birational morphism이 contract하는 curve는 $\mathbb{P}^1$이므로, $\widetilde{C}$를 smooth point로 contract하는 것은 불가능하다. 이 경우 $K\cdot\widetilde{C}=1$이므로 [명제 2](#prop2)의 셋째 조건이 성립하지 않는다. 
+$E\cong\mathbb{P}^1$이라는 조건은 뺄 수 없다. $\mathbb{P}^2$에서 node를 갖는 irreducible cubic $C$의 smooth point 열 개를 택하여 blowup하면, $C$의 proper transform $\widetilde{C}$는 $\widetilde{C}^2=9-10=-1$을 만족하지만 $p_a(\widetilde{C})=p_a(C)=1$이다. [§Rational map의 해소, ⁋따름정리 8](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#cor8){: data-lid="pklcg" }에 의하여 surface 사이의 birational morphism이 contract하는 curve는 $\mathbb{P}^1$이므로, $\widetilde{C}$를 smooth point로 contract하는 것은 불가능하다. 이 경우 $K\cdot\widetilde{C}=1$이므로 [명제 2](#prop2){: data-lid="qdhhk" }의 셋째 조건이 성립하지 않는다. 
 
 ## 응용
 
-[명제 2](#prop2)에서 $E^2<0$이라는 조건은, 어떤 plurigenus가 $0$이 아닌 surface에서는 $K_Y\cdot E<0$으로부터 자동으로 따라온다. 
+[명제 2](#prop2){: data-lid="j65rj" }에서 $E^2<0$이라는 조건은, 어떤 plurigenus가 $0$이 아닌 surface에서는 $K_Y\cdot E<0$으로부터 자동으로 따라온다. 
 
 ::: 명제 7
 Surface $Y$가 어떤 $m\geq1$에 대하여 $P_m(Y)\geq1$을 만족한다고 하자. 
@@ -155,15 +155,15 @@ Effective divisor $D\in\lvert mK_Y\rvert$를 택하자. $K_Y\cdot C<0$이면 $D\
 
 $$aC^2=D\cdot C-D'\cdot C<0$$
 
-이므로 $C^2<0$이고, [명제 2](#prop2)에 의하여 $C$는 $(-1)$-curve이다. 특히 모든 $(-1)$-curve는 $D$의 component이므로 유한개이다. 서로 다른 두 $(-1)$-curve $E,E'$이 $E\cdot E'\geq1$을 만족한다고 하자. 그럼 $(E+E')\cdot E\geq0$이고 $(E+E')\cdot E'\geq0$이며, 다른 irreducible curve와 $E+E'$의 intersection number도 $0$ 이상이므로 $(E+E')\cdot D\geq0$이다. 그러나 $(E+E')\cdot D=mK_Y\cdot(E+E')=-2m<0$이므로 모순이다. 
+이므로 $C^2<0$이고, [명제 2](#prop2){: data-lid="cc2ga" }에 의하여 $C$는 $(-1)$-curve이다. 특히 모든 $(-1)$-curve는 $D$의 component이므로 유한개이다. 서로 다른 두 $(-1)$-curve $E,E'$이 $E\cdot E'\geq1$을 만족한다고 하자. 그럼 $(E+E')\cdot E\geq0$이고 $(E+E')\cdot E'\geq0$이며, 다른 irreducible curve와 $E+E'$의 intersection number도 $0$ 이상이므로 $(E+E')\cdot D\geq0$이다. 그러나 $(E+E')\cdot D=mK_Y\cdot(E+E')=-2m<0$이므로 모순이다. 
 :::
 
 $P_m(Y)\geq1$이라는 가정은 필요하다. $\mathbb{P}^2$를 서로 다른 두 점에서 blowup하면 두 점을 지나는 직선의 proper transform은 두 exceptional curve와 모두 만나는 $(-1)$-curve이고, 직선의 pullback $H$는 $K\cdot H=-3$이지만 $H^2=1$이다. 
 
 ::: 예시 8
-$S\subset\mathbb{P}^3$을 degree $d$의 smooth surface라 하고 $H$를 그 hyperplane section이라 하자. Adjunction formula에 의하여 $K_S=(d-4)H$이므로 ([\[대수다양체\] §표준선다발, ⁋명제 9](/ko/math/algebraic_varieties/canonical_bundle#prop9)), $S$에 포함된 직선 $L$은 $-2=L^2+(d-4)$, 곧 $L^2=2-d$를 만족한다. 따라서 $d=3$이면 $S$ 위의 직선은 모두 $(-1)$-curve이다. 거꾸로 이 때 $K_S\cdot E=-H\cdot E$이므로 $(-1)$-curve $E$는 $H\cdot E=1$, 곧 직선이다. 
+$S\subset\mathbb{P}^3$을 degree $d$의 smooth surface라 하고 $H$를 그 hyperplane section이라 하자. Adjunction formula에 의하여 $K_S=(d-4)H$이므로 ([\[대수다양체\] §표준선다발, ⁋명제 9](/ko/math/algebraic_varieties/canonical_bundle#prop9){: data-lid="lmx7o" }), $S$에 포함된 직선 $L$은 $-2=L^2+(d-4)$, 곧 $L^2=2-d$를 만족한다. 따라서 $d=3$이면 $S$ 위의 직선은 모두 $(-1)$-curve이다. 거꾸로 이 때 $K_S\cdot E=-H\cdot E$이므로 $(-1)$-curve $E$는 $H\cdot E=1$, 곧 직선이다. 
 
-이제 $d=3$이고 $S$가 서로 만나지 않는 두 직선 $M,N$을 포함한다고 하자. $N$을 포함하는 평면들은 $S$ 위에서 linear system $\lvert H-N\rvert$에 속하는 pencil을 정의한다. 이 pencil의 fixed component는 $N$을 포함하는 모든 평면에 포함되므로 $kN$ 꼴이고, [§Rational map의 해소, ⁋명제 1](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#prop1)에 의하여
+이제 $d=3$이고 $S$가 서로 만나지 않는 두 직선 $M,N$을 포함한다고 하자. $N$을 포함하는 평면들은 $S$ 위에서 linear system $\lvert H-N\rvert$에 속하는 pencil을 정의한다. 이 pencil의 fixed component는 $N$을 포함하는 모든 평면에 포함되므로 $kN$ 꼴이고, [§Rational map의 해소, ⁋명제 1](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#prop1){: data-lid="t9ays" }에 의하여
 
 $$0\leq(H-(k+1)N)^2=3-2(k+1)-(k+1)^2$$
 
@@ -173,7 +173,7 @@ $$\psi:S\rightarrow\mathbb{P}^1\times\mathbb{P}^1$$
 
 을 얻는다. $(H-N)\cdot(H-M)=3-1-1+0=1$이므로 $\psi$의 일반적인 fiber는 한 점이다. 실제로 $\mathbb{P}^1\times\mathbb{P}^1$의 임의의 점 위의 fiber는 $\lvert H-N\rvert$와 $\lvert H-M\rvert$의 원소의 교집합이므로 유한하다면 정확히 한 점이고 reduced이다. 따라서 $\psi$는 birational morphism이다. 
 
-$K_S^2=H^2=3$이고 $\mathbb{P}^1\times\mathbb{P}^1$에서는 $K^2=8$이므로 [§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7)에 의하여 $\psi$는 정확히 $5$개의 irreducible curve를 contract한다. 이러한 curve $C$는 $C^2<0$이고 $K_S\cdot C=-H\cdot C<0$이므로 $(-1)$-curve, 곧 직선이며, $(H-N)\cdot C=(H-M)\cdot C=0$이므로 $M$, $N$과 한 점씩에서 만난다. 거꾸로 $M$과 $N$을 모두 만나는 $S$ 위의 직선은 $\psi$에 의해 contract된다. 즉 $S$에는 $M$과 $N$을 모두 만나는 직선이 정확히 $5$개 있다. Contract되는 curve들의 intersection matrix는 negative definite이고 대각성분이 모두 $-1$이므로 이들은 서로 만나지 않으며, $\psi$는 $\mathbb{P}^1\times\mathbb{P}^1$의 서로 다른 다섯 점의 blowup이다. $\mathbb{P}^1\times\mathbb{P}^1$의 한 점의 blowup은 $\mathbb{P}^2$의 두 점의 blowup이므로 ([§Rational map의 해소, ⁋예시 11](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#ex11)), $S$에서 $\mathbb{P}^2$로의 birational morphism이 존재하고 이것이 contract하는 curve는 $9-3=6$개이다. 앞에서와 같이 이들은 서로 만나지 않는 $(-1)$-curve이므로, $S$는 $\mathbb{P}^2$의 서로 다른 여섯 점의 blowup이다. 
+$K_S^2=H^2=3$이고 $\mathbb{P}^1\times\mathbb{P}^1$에서는 $K^2=8$이므로 [§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7){: data-lid="2by27" }에 의하여 $\psi$는 정확히 $5$개의 irreducible curve를 contract한다. 이러한 curve $C$는 $C^2<0$이고 $K_S\cdot C=-H\cdot C<0$이므로 $(-1)$-curve, 곧 직선이며, $(H-N)\cdot C=(H-M)\cdot C=0$이므로 $M$, $N$과 한 점씩에서 만난다. 거꾸로 $M$과 $N$을 모두 만나는 $S$ 위의 직선은 $\psi$에 의해 contract된다. 즉 $S$에는 $M$과 $N$을 모두 만나는 직선이 정확히 $5$개 있다. Contract되는 curve들의 intersection matrix는 negative definite이고 대각성분이 모두 $-1$이므로 이들은 서로 만나지 않으며, $\psi$는 $\mathbb{P}^1\times\mathbb{P}^1$의 서로 다른 다섯 점의 blowup이다. $\mathbb{P}^1\times\mathbb{P}^1$의 한 점의 blowup은 $\mathbb{P}^2$의 두 점의 blowup이므로 ([§Rational map의 해소, ⁋예시 11](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#ex11){: data-lid="20lbd" }), $S$에서 $\mathbb{P}^2$로의 birational morphism이 존재하고 이것이 contract하는 curve는 $9-3=6$개이다. 앞에서와 같이 이들은 서로 만나지 않는 $(-1)$-curve이므로, $S$는 $\mathbb{P}^2$의 서로 다른 여섯 점의 blowup이다. 
 :::
 
 ::: 예시 9
@@ -188,7 +188,7 @@ $$\begin{aligned}
 &\{\x_0=-\omega^c\x_2,\x_1=-\omega^c\x_3\}\qquad(c=0,1,2)
 \end{aligned}$$
 
-[예시 8](#ex8)에 의하여 이러한 직선은 이들뿐이다. 
+[예시 8](#ex8){: data-lid="y8qvk" }에 의하여 이러한 직선은 이들뿐이다. 
 :::
 
 ---

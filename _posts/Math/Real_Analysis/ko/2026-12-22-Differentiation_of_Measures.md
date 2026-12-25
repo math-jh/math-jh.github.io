@@ -15,9 +15,9 @@ published: false
 
 ---
 
-[§복소측도와 Radon–Nikodym 정리, ⁋따름정리 9](/ko/math/real_analysis/complex_measures#cor9)의 $h=\dd{\lambda}/\dd{\mu}$는 Hilbert space의 정리로부터 존재만이 보장된 함수이고, $\lambda$와 $\mu$의 값으로부터 $h(x)$를 직접 계산하는 방법은 주지 않는다. $h$가 $x$에서 연속이면 $x$를 포함하는 작은 집합 $E$에 대하여 $\lambda(E)/\mu(E)$는 $h(x)$에 가까우므로, 일반적인 경우에도 이러한 비율의 극한으로 $h$를 얻을 수 있을 것이라 기대할 수 있다. 이 글에서는 $\mu$가 유클리드 공간의 Lebesgue measure일 때 이것이 거의 모든 점에서 성립함을 증명한다.
+[§복소측도와 Radon–Nikodym 정리, ⁋따름정리 9](/ko/math/real_analysis/complex_measures#cor9){: data-lid="zx7di" }의 $h=\dd{\lambda}/\dd{\mu}$는 Hilbert space의 정리로부터 존재만이 보장된 함수이고, $\lambda$와 $\mu$의 값으로부터 $h(x)$를 직접 계산하는 방법은 주지 않는다. $h$가 $x$에서 연속이면 $x$를 포함하는 작은 집합 $E$에 대하여 $\lambda(E)/\mu(E)$는 $h(x)$에 가까우므로, 일반적인 경우에도 이러한 비율의 극한으로 $h$를 얻을 수 있을 것이라 기대할 수 있다. 이 글에서는 $\mu$가 유클리드 공간의 Lebesgue measure일 때 이것이 거의 모든 점에서 성립함을 증명한다.
 
-글 전체에서 $k$를 고정하고 $m$은 $\mathbb{R}^k$의 Lebesgue measure이다. 중심이 $x$이고 반지름이 $r$인 열린공을 $B(x,r)=\{y\in\mathbb{R}^k\mid\lvert y-x\rvert<r\}$로 적자. $\omega=m(B(0,1))$이라 하면 [§Lebesgue 측도, ⁋정리 7](/ko/math/real_analysis/lebesgue_measure#thm7)에 의해 $m(B(x,r))=\omega r^k$이다. Measure를 밝히지 않은 a.e.는 $m$에 대한 것이다.
+글 전체에서 $k$를 고정하고 $m$은 $\mathbb{R}^k$의 Lebesgue measure이다. 중심이 $x$이고 반지름이 $r$인 열린공을 $B(x,r)=\{y\in\mathbb{R}^k\mid\lvert y-x\rvert<r\}$로 적자. $\omega=m(B(0,1))$이라 하면 [§Lebesgue 측도, ⁋정리 7](/ko/math/real_analysis/lebesgue_measure#thm7){: data-lid="ky7jf" }에 의해 $m(B(x,r))=\omega r^k$이다. Measure를 밝히지 않은 a.e.는 $m$에 대한 것이다.
 
 ## Maximal function
 
@@ -72,18 +72,18 @@ $$m(\{x\mid(M\mu)(x)>t\})\leq\frac{3^k}{t}\lvert\mu\rvert(\mathbb{R}^k)$$
 이다.
 :::
 ::: 증명
-$K$를 열린집합 $\{M\mu>t\}$에 포함되는 compact set이라 하자. $K$의 각 점은 $\lvert\mu\rvert(B)>tm(B)$인 어떤 열린공 $B$의 중심이므로 $K$는 이러한 공 유한개로 덮이고, [보조정리 3](#lem3)에 의해 그중 서로소인 $B_1,\ldots,B_n$이 존재하여
+$K$를 열린집합 $\{M\mu>t\}$에 포함되는 compact set이라 하자. $K$의 각 점은 $\lvert\mu\rvert(B)>tm(B)$인 어떤 열린공 $B$의 중심이므로 $K$는 이러한 공 유한개로 덮이고, [보조정리 3](#lem3){: data-lid="t30ea" }에 의해 그중 서로소인 $B_1,\ldots,B_n$이 존재하여
 
 $$m(K)\leq 3^k\sum_{i=1}^nm(B_i)\leq\frac{3^k}{t}\sum_{i=1}^n\lvert\mu\rvert(B_i)\leq\frac{3^k}{t}\lvert\mu\rvert(\mathbb{R}^k)$$
 
-이다. [§Lebesgue 측도, ⁋정리 3](/ko/math/real_analysis/lebesgue_measure#thm3)에 의해 열린집합은 inner regular이므로 $K$에 대해 supremum을 취하면 된다.
+이다. [§Lebesgue 측도, ⁋정리 3](/ko/math/real_analysis/lebesgue_measure#thm3){: data-lid="d596q" }에 의해 열린집합은 inner regular이므로 $K$에 대해 supremum을 취하면 된다.
 :::
 
-$f\in L^1(\mathbb{R}^k)$에 대하여 $\dd{\mu}=f\dd{m}$이라 하면 [§복소측도와 Radon–Nikodym 정리, ⁋명제 13](/ko/math/real_analysis/complex_measures#prop13)에 의해 $\dd{\lvert\mu\rvert}=\lvert f\rvert\dd{m}$이다. 이때 $M\mu$를 $Mf$로 적고 $f$의 *Hardy–Littlewood maximal function*이라 부른다. 즉
+$f\in L^1(\mathbb{R}^k)$에 대하여 $\dd{\mu}=f\dd{m}$이라 하면 [§복소측도와 Radon–Nikodym 정리, ⁋명제 13](/ko/math/real_analysis/complex_measures#prop13){: data-lid="9n95s" }에 의해 $\dd{\lvert\mu\rvert}=\lvert f\rvert\dd{m}$이다. 이때 $M\mu$를 $Mf$로 적고 $f$의 *Hardy–Littlewood maximal function*이라 부른다. 즉
 
 $$(Mf)(x)=\sup_{0<r<\infty}\frac{1}{m(B(x,r))}\int_{B(x,r)}\lvert f(y)\rvert\dd{y}$$
 
-이고, [정리 4](#thm4)에 의해
+이고, [정리 4](#thm4){: data-lid="xiruw" }에 의해
 
 $$m(\{x\mid(Mf)(x)>t\})\leq\frac{3^k}{t}\lVert f\rVert_1\tag{1}$$
 
@@ -131,7 +131,7 @@ $r>0$에 대하여
 
 $$(T_rf)(x)=\frac{1}{m(B(x,r))}\int_{B(x,r)}\lvert f(y)-f(x)\rvert\dd{y},\qquad(Tf)(x)=\limsup_{r\rightarrow 0}(T_rf)(x)$$
 
-라 하고 a.e. $Tf=0$임을 보이자. $t>0$이라 하고 $n$을 자연수라 하자. [§수렴의 종류, ⁋정리 2](/ko/math/real_analysis/modes_of_convergence#thm2)에 의해 $\lVert f-g\rVert_1<1/n$인 $g\in C_c(\mathbb{R}^k)$가 존재하고, $g$는 연속이므로 $Tg=0$이다. $h=f-g$라 하면
+라 하고 a.e. $Tf=0$임을 보이자. $t>0$이라 하고 $n$을 자연수라 하자. [§수렴의 종류, ⁋정리 2](/ko/math/real_analysis/modes_of_convergence#thm2){: data-lid="iylov" }에 의해 $\lVert f-g\rVert_1<1/n$인 $g\in C_c(\mathbb{R}^k)$가 존재하고, $g$는 연속이므로 $Tg=0$이다. $h=f-g$라 하면
 
 $$(T_rh)(x)\leq\frac{1}{m(B(x,r))}\int_{B(x,r)}\lvert h(y)\rvert\dd{y}+\lvert h(x)\rvert\leq(Mh)(x)+\lvert h(x)\rvert$$
 
@@ -144,7 +144,7 @@ $$\{Tf>2t\}\subseteq\{Mh>t\}\cup\{\lvert h\rvert>t\}$$
 
 증명은 먼저 dense subset $C_c(\mathbb{R}^k)$에서 결론을 확인하고, 오차 $h$의 기여를 maximal function으로 통제하는 것이다. $h$의 $L^1$-norm이 작다는 것만으로는 $T_rh$를 각각의 $r$에 대해 통제할 수 있을 뿐이지만, (1)에 의해 모든 $r$에 대한 supremum도 measure가 작은 집합을 제외하면 작다.
 
-Lebesgue point는 점 근처에서의 성질이므로, $\mathbb{R}^k$ 위의 Lebesgue measurable function $f$가 모든 compact set 위에서 적분가능하기만 하면 $\chi_{B(0,n)}f$에 [정리 7](#thm7)을 적용하여 같은 결론을 얻는다.
+Lebesgue point는 점 근처에서의 성질이므로, $\mathbb{R}^k$ 위의 Lebesgue measurable function $f$가 모든 compact set 위에서 적분가능하기만 하면 $\chi_{B(0,n)}f$에 [정리 7](#thm7){: data-lid="gmmi3" }을 적용하여 같은 결론을 얻는다.
 
 평균을 취하는 집합이 공이어야 하는 것도 아니다. Lebesgue measurable set들의 열 $(E_i)$에 대하여, 상수 $c>0$과 $r_i\rightarrow 0$인 양수 $r_i$들이 존재하여 모든 $i$에서
 
@@ -164,7 +164,7 @@ $f\in L^1(\mathbb{R}^k)$이고 $x$가 $f$의 Lebesgue point라 하자.
     $$\left\lvert\frac{1}{m(E_i)}\int_{E_i}f\dd{m}-f(x)\right\rvert\leq\frac{1}{m(E_i)}\int_{E_i}\lvert f-f(x)\rvert\dd{m}\leq\frac{1}{cm(B(x,r_i))}\int_{B(x,r_i)}\lvert f-f(x)\rvert\dd{m}$$
 
     이고, 우변은 $0$으로 수렴한다.
-2. $h_i>0$이고 $h_i\rightarrow 0$이면 $E_i=(x,x+h_i]$는 $B(x,2h_i)$에 포함되고 $m(E_i)=m(B(x,2h_i))/4$이므로 $x$로 shrink nicely하며, $(F(x+h_i)-F(x))/h_i$는 $E_i$에서의 $f$의 평균이다. $h_i<0$인 경우에는 $E_i=(x+h_i,x]$로 둔다. 마지막 주장은 [정리 7](#thm7)이다.
+2. $h_i>0$이고 $h_i\rightarrow 0$이면 $E_i=(x,x+h_i]$는 $B(x,2h_i)$에 포함되고 $m(E_i)=m(B(x,2h_i))/4$이므로 $x$로 shrink nicely하며, $(F(x+h_i)-F(x))/h_i$는 $E_i$에서의 $f$의 평균이다. $h_i<0$인 경우에는 $E_i=(x+h_i,x]$로 둔다. 마지막 주장은 [정리 7](#thm7){: data-lid="dwnuq" }이다.
 :::
 
 ::: 예시 9
@@ -175,7 +175,7 @@ $E\in\mathcal{L}(\mathbb{R}^k)$라 하자. $\chi_E$는 모든 compact set 위에
 
 ## Measure의 derivative
 
-이제 일반적인 complex Borel measure $\mu$를 생각하자. [§복소측도와 Radon–Nikodym 정리, ⁋정리 8](/ko/math/real_analysis/complex_measures#thm8)에 의해 $\dd{\mu}=f\dd{m}+\dd{\mu_s}$, $f\in L^1(\mathbb{R}^k)$, $\mu_s\perp m$으로 쓸 수 있고, $f\dd{m}$ 부분은 [따름정리 8](#cor8)로 다루어진다. Singular한 부분은 measure가 $0$인 집합에 놓여 있으므로, 거의 모든 점의 근처에서 그 기여는 $m$에 비해 작다.
+이제 일반적인 complex Borel measure $\mu$를 생각하자. [§복소측도와 Radon–Nikodym 정리, ⁋정리 8](/ko/math/real_analysis/complex_measures#thm8){: data-lid="egc4p" }에 의해 $\dd{\mu}=f\dd{m}+\dd{\mu_s}$, $f\in L^1(\mathbb{R}^k)$, $\mu_s\perp m$으로 쓸 수 있고, $f\dd{m}$ 부분은 [따름정리 8](#cor8){: data-lid="2vyr7" }로 다루어진다. Singular한 부분은 measure가 $0$인 집합에 놓여 있으므로, 거의 모든 점의 근처에서 그 기여는 $m$에 비해 작다.
 
 ::: 정리 10
 $\mu$가 $\mathbb{R}^k$ 위의 complex Borel measure이고 $\dd{\mu}=f\dd{m}+\dd{\mu_s}$가 $\mu$의 $m$에 대한 Lebesgue decomposition이라 하자. 그럼 a.e. $x$에 대하여, $x$로 shrink nicely하는 Borel set들의 임의의 열 $(E_i)$가
@@ -185,17 +185,17 @@ $$\lim_{i\rightarrow\infty}\frac{\mu(E_i)}{m(E_i)}=f(x)$$
 를 만족한다. 특히 a.e. $D\mu=f$이다. 따라서 $\mu\perp m$인 것은 a.e. $D\mu=0$인 것과 동치이고, $\mu\ll m$인 것은 모든 Borel set $E$에 대하여 $\mu(E)=\int_ED\mu\dd{m}$인 것과 동치이다.
 :::
 ::: 증명
-[정리 7](#thm7)과 [따름정리 8](#cor8)에 의해 $\dd{\mu}=f\dd{m}$인 경우는 성립한다. 따라서 $\mu\perp m$일 때 첫째 주장을 $f=0$에 대하여 보이면 충분하다. $\nu=\lvert\mu\rvert$라 하면 [§복소측도와 Radon–Nikodym 정리, ⁋명제 5](/ko/math/real_analysis/complex_measures#prop5)에 의해 $\nu\perp m$이고, $E_i\subseteq B(x,r_i)$, $m(E_i)\geq cm(B(x,r_i))$이면
+[정리 7](#thm7){: data-lid="ivypx" }과 [따름정리 8](#cor8){: data-lid="ve795" }에 의해 $\dd{\mu}=f\dd{m}$인 경우는 성립한다. 따라서 $\mu\perp m$일 때 첫째 주장을 $f=0$에 대하여 보이면 충분하다. $\nu=\lvert\mu\rvert$라 하면 [§복소측도와 Radon–Nikodym 정리, ⁋명제 5](/ko/math/real_analysis/complex_measures#prop5){: data-lid="ar3m5" }에 의해 $\nu\perp m$이고, $E_i\subseteq B(x,r_i)$, $m(E_i)\geq cm(B(x,r_i))$이면
 
 $$\left\lvert\frac{\mu(E_i)}{m(E_i)}\right\rvert\leq\frac{\nu(E_i)}{m(E_i)}\leq\frac{1}{c}(Q_{r_i}\nu)(x)$$
 
 이므로, $(\overline{D}\nu)(x)=\limsup_{r\rightarrow 0}(Q_r\nu)(x)$라 할 때 a.e. $\overline{D}\nu=0$임을 보이면 된다.
 
-$t>0$이고 $\varepsilon>0$이라 하자. $\nu$는 $m(A)=0$인 어떤 Borel set $A$에 concentrated되어 있고, [§Riesz 표현정리, ⁋따름정리 9](/ko/math/real_analysis/riesz_representation_theorem#cor9)에 의해 $\nu$는 regular measure이므로 $\nu(K)>\nu(\mathbb{R}^k)-\varepsilon$인 compact set $K\subseteq A$가 존재한다. $\nu_2(E)=\nu(E\setminus K)$로 정의하면 $\nu_2(\mathbb{R}^k)<\varepsilon$이다. $x\notin K$이면 충분히 작은 $r$에 대하여 $B(x,r)\cap K=\emptyset$이므로 $(\overline{D}\nu)(x)\leq(M\nu_2)(x)$이다. 따라서
+$t>0$이고 $\varepsilon>0$이라 하자. $\nu$는 $m(A)=0$인 어떤 Borel set $A$에 concentrated되어 있고, [§Riesz 표현정리, ⁋따름정리 9](/ko/math/real_analysis/riesz_representation_theorem#cor9){: data-lid="zl57e" }에 의해 $\nu$는 regular measure이므로 $\nu(K)>\nu(\mathbb{R}^k)-\varepsilon$인 compact set $K\subseteq A$가 존재한다. $\nu_2(E)=\nu(E\setminus K)$로 정의하면 $\nu_2(\mathbb{R}^k)<\varepsilon$이다. $x\notin K$이면 충분히 작은 $r$에 대하여 $B(x,r)\cap K=\emptyset$이므로 $(\overline{D}\nu)(x)\leq(M\nu_2)(x)$이다. 따라서
 
 $$\{\overline{D}\nu>t\}\subseteq K\cup\{M\nu_2>t\}$$
 
-이고, $m(K)=0$이므로 [정리 4](#thm4)에 의해 우변의 measure는 $3^k\varepsilon/t$ 이하이다. $\varepsilon$은 임의이므로 $m(\{\overline{D}\nu>t\})=0$이고, $t=1,1/2,1/3,\ldots$에 대해 합집합을 취하면 된다.
+이고, $m(K)=0$이므로 [정리 4](#thm4){: data-lid="ltiha" }에 의해 우변의 measure는 $3^k\varepsilon/t$ 이하이다. $\varepsilon$은 임의이므로 $m(\{\overline{D}\nu>t\})=0$이고, $t=1,1/2,1/3,\ldots$에 대해 합집합을 취하면 된다.
 
 $E_i=B(x,r_i)$로 두면 a.e. $D\mu=f$를 얻는다. $\mu\perp m$인 것은 $f=0$인 것과, $\mu\ll m$인 것은 $\mu_s=0$인 것과 동치이므로 나머지 주장이 성립한다.
 :::
@@ -216,15 +216,15 @@ $N$과 $j$를 고정하자. 각각의 $x\in A_N$에 대하여
 
 $$B(x,r_x)\subseteq V_j,\qquad\mu(B(x,r_x))<Nm(B(x,r_x))$$
 
-인 $r_x$를 택하고, 공 $B(x,r_x/3)$들의 합집합을 $W_{j,N}$이라 하자. $W_{j,N}$은 $A_N$을 포함하고 $V_j$에 포함되는 열린집합이다. $K$가 $W_{j,N}$의 compact subset이면 $K$는 유한개의 $B(x,r_x/3)$으로 덮이고, [보조정리 3](#lem3)에 의해 그중 서로소인 것들을 유한집합 $F\subseteq A_N$에 대한 $B(x,r_x/3)$ ($x\in F$)으로 골라 $K\subseteq\bigcup_{x\in F}B(x,r_x)$이도록 할 수 있다. 따라서
+인 $r_x$를 택하고, 공 $B(x,r_x/3)$들의 합집합을 $W_{j,N}$이라 하자. $W_{j,N}$은 $A_N$을 포함하고 $V_j$에 포함되는 열린집합이다. $K$가 $W_{j,N}$의 compact subset이면 $K$는 유한개의 $B(x,r_x/3)$으로 덮이고, [보조정리 3](#lem3){: data-lid="18vj1" }에 의해 그중 서로소인 것들을 유한집합 $F\subseteq A_N$에 대한 $B(x,r_x/3)$ ($x\in F$)으로 골라 $K\subseteq\bigcup_{x\in F}B(x,r_x)$이도록 할 수 있다. 따라서
 
 $$\mu(K)\leq\sum_{x\in F}\mu(B(x,r_x))\leq N\sum_{x\in F}m(B(x,r_x))=3^kN\sum_{x\in F}m(B(x,r_x/3))\leq 3^kNm(V_j)<\frac{3^kN}{j}$$
 
-이다. $W_{j,N}$은 증가하는 compact set들의 합집합이므로 ([§Riesz 표현정리, ⁋따름정리 9](/ko/math/real_analysis/riesz_representation_theorem#cor9)) $\mu(W_{j,N})\leq 3^kN/j$이다. 이제 $G_N=\bigcap_jW_{j,N}$은 $A_N$을 포함하는 Borel set이고 모든 $j$에 대하여 $\mu(G_N)\leq 3^kN/j$이므로 $\mu(G_N)=0$이다.
+이다. $W_{j,N}$은 증가하는 compact set들의 합집합이므로 ([§Riesz 표현정리, ⁋따름정리 9](/ko/math/real_analysis/riesz_representation_theorem#cor9){: data-lid="x099y" }) $\mu(W_{j,N})\leq 3^kN/j$이다. 이제 $G_N=\bigcap_jW_{j,N}$은 $A_N$을 포함하는 Borel set이고 모든 $j$에 대하여 $\mu(G_N)\leq 3^kN/j$이므로 $\mu(G_N)=0$이다.
 :::
 
 ::: 예시 12
-$r_1,r_2,\ldots$가 $\mathbb{Q}$의 모든 원소를 한 번씩 나열한 것이라 하고 $\mathbb{R}$ 위의 Borel measure $\mu=\sum_{n=1}^\infty 2^{-n}\delta_{r_n}$을 생각하자. $\mu$는 $\mathbb{Q}$에 concentrated되어 있고 $m(\mathbb{Q})=0$이므로 $\mu\perp m$이다. $(Q_r\mu)(r_n)\geq 2^{-n}/(2r)$이므로 모든 유리수에서 $r\rightarrow 0$일 때 $Q_r\mu$는 $\infty$로 발산하고, 이는 [정리 11](#thm11)의 결론과 같다. 그런데 [정리 10](#thm10)에 의하면 a.e. $D\mu=0$이다. 즉 임의의 열린구간 $I$에 대하여 $\mu(I)>0$이고 $I$ 안에는 $Q_r\mu$가 발산하는 점이 무한히 많음에도, 거의 모든 점에서 $\mu$의 derivative는 $0$이다. $F(y)=\mu((-\infty,y])$로 정의한 함수 $F$는 모든 유리수에서 불연속인 증가함수이고, $x$로 shrink nicely하는 구간 $(x,x+h_i]$와 $(x-h_i,x]$에 [정리 10](#thm10)을 적용하면 a.e. $F'=0$이다.
+$r_1,r_2,\ldots$가 $\mathbb{Q}$의 모든 원소를 한 번씩 나열한 것이라 하고 $\mathbb{R}$ 위의 Borel measure $\mu=\sum_{n=1}^\infty 2^{-n}\delta_{r_n}$을 생각하자. $\mu$는 $\mathbb{Q}$에 concentrated되어 있고 $m(\mathbb{Q})=0$이므로 $\mu\perp m$이다. $(Q_r\mu)(r_n)\geq 2^{-n}/(2r)$이므로 모든 유리수에서 $r\rightarrow 0$일 때 $Q_r\mu$는 $\infty$로 발산하고, 이는 [정리 11](#thm11){: data-lid="84cq4" }의 결론과 같다. 그런데 [정리 10](#thm10){: data-lid="ac9h3" }에 의하면 a.e. $D\mu=0$이다. 즉 임의의 열린구간 $I$에 대하여 $\mu(I)>0$이고 $I$ 안에는 $Q_r\mu$가 발산하는 점이 무한히 많음에도, 거의 모든 점에서 $\mu$의 derivative는 $0$이다. $F(y)=\mu((-\infty,y])$로 정의한 함수 $F$는 모든 유리수에서 불연속인 증가함수이고, $x$로 shrink nicely하는 구간 $(x,x+h_i]$와 $(x-h_i,x]$에 [정리 10](#thm10){: data-lid="4nfv6" }을 적용하면 a.e. $F'=0$이다.
 :::
 
 ---

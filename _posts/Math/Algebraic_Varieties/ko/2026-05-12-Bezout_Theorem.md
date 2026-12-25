@@ -43,7 +43,7 @@ $$C_1 = Z(\x_0^2 + \x_1^2 - \x_2^2),\qquad C_2 = Z(\x_0\x_1)$$
 우리는 일반적인 경우에 증명을 하는 대신, $\mathbb{P}^2$에서의 Bézout theorem만 증명한다. 이를 위해 다음 보조정리를 사용한다.
 
 ::: 명제 3 (Hilbert polynomial)
-Projective variety $X \subseteq \mathbb{P}^n$의 homogeneous coordinate ring $S(X)$에 대하여, 함수 $H(t) = \dim_\mathbb{K} S(X)_t$를 $X$의 **Hilbert function**라 한다. Hilbert-Serre 정리에 의하면 ([\[가환대수학\] §힐베르트-사무엘 함수, ⁋정리 5](/ko/math/commutative_algebra/hilbert-samuel_function#thm5)) 이 함수는 $t \gg 0$에서 다항식 $P_X(t)$와 일치하며, 이 다항식을 $X$의 **Hilbert polynomial**이라 한다.
+Projective variety $X \subseteq \mathbb{P}^n$의 homogeneous coordinate ring $S(X)$에 대하여, 함수 $H(t) = \dim_\mathbb{K} S(X)_t$를 $X$의 **Hilbert function**라 한다. Hilbert-Serre 정리에 의하면 ([\[가환대수학\] §힐베르트-사무엘 함수, ⁋정리 5](/ko/math/commutative_algebra/hilbert-samuel_function#thm5){: data-lid="yruke" }) 이 함수는 $t \gg 0$에서 다항식 $P_X(t)$와 일치하며, 이 다항식을 $X$의 **Hilbert polynomial**이라 한다.
 
 특히 degree $d$인 곡선 $C = Z(F) \subseteq \mathbb{P}^2$의 경우, $S(C) = \mathbb{K}[\x_0, \x_1, \x_2]/(F)$의 Hilbert polynomial은
 
@@ -158,7 +158,7 @@ $$\deg(V \cap W) \leq \deg(V) \cdot \deg(W)$$
 $\operatorname{char}\mathbb{K}\neq2$라 하자. $\mathbb{P}^3$ 안의 두 이차곡면(quadric surface) $Q_1, Q_2$를 생각하자. 각각 degree 2이므로 proper intersection을 가질 때 교차 $Q_1 \cap Q_2$는 차원 1, degree 4인 곡선이다. 구체적으로, $Q_1 = Z(\x_0\x_3 - \x_1\x_2)$와 $Q_2 = Z(\x_0\x_2 - \x_1\x_3)$를 잡으면 교차는 네 개의 직선(line)으로 분해되며, 이들의 degree 합은 여전히 4이다.
 :::
 
-명제 6에서 proper intersection에 대한 등식은 $V$와 $W$의 class의 곱을 $\mathbb{P}^n$의 Chow ring에서 계산하여 얻는다. ([§교차곱](/ko/math/algebraic_varieties/intersection_product){: data-lid="d7zsr" }) Proper가 아닌 경우까지 포함하는 부등식은 [\[교차이론\] §Bézout 정리의 정밀화, ⁋따름정리 3](/ko/math/intersection_theory/refined_bezout_theorem#cor3)이다. [§차원, ⁋예시 14](/ko/math/algebraic_varieties/dimension#ex14){: data-lid="dbxwp" }의 부등식이 성분의 codimension에 대한 것으로 다시 나타난다.
+명제 6에서 proper intersection에 대한 등식은 $V$와 $W$의 class의 곱을 $\mathbb{P}^n$의 Chow ring에서 계산하여 얻는다. ([§교차곱](/ko/math/algebraic_varieties/intersection_product){: data-lid="d7zsr" }) Proper가 아닌 경우까지 포함하는 부등식은 [\[교차이론\] §Bézout 정리의 정밀화, ⁋따름정리 3](/ko/math/intersection_theory/refined_bezout_theorem#cor3){: data-lid="mcwrc" }이다. [§차원, ⁋예시 14](/ko/math/algebraic_varieties/dimension#ex14){: data-lid="dbxwp" }의 부등식이 성분의 codimension에 대한 것으로 다시 나타난다.
 
 ## 응용
 
@@ -197,7 +197,7 @@ $$P = \overline{AB} \cap \overline{DE},\quad Q = \overline{BC} \cap \overline{EF
 
 $$X = \overline{AB} \cup \overline{CD} \cup \overline{EF},\quad Y = \overline{BC} \cup \overline{DE} \cup \overline{FA}$$
 
-을 정의하자. 각각은 세 직선의 합집합이므로 degree 3 곡선이다. $\Gamma$가 irreducible이므로 직선은 $\Gamma$와 많아야 두 점에서 만나고 ([명제 4](#prop4)), 따라서 $\overline{AB} \cap \Gamma = \{A, B\}$이며 나머지 다섯 직선도 마찬가지이다. 특히 여섯 직선은 서로 다르므로 $X$와 $Y$는 공통 성분을 갖지 않는다.
+을 정의하자. 각각은 세 직선의 합집합이므로 degree 3 곡선이다. $\Gamma$가 irreducible이므로 직선은 $\Gamma$와 많아야 두 점에서 만나고 ([명제 4](#prop4){: data-lid="6ipcg" }), 따라서 $\overline{AB} \cap \Gamma = \{A, B\}$이며 나머지 다섯 직선도 마찬가지이다. 특히 여섯 직선은 서로 다르므로 $X$와 $Y$는 공통 성분을 갖지 않는다.
 
 이제 $A, B, C, D, E, F, P, Q, R$이 서로 다른 9점임을 보이자. $\overline{AB} \cap \Gamma = \{A, B\}$와 $\overline{DE} \cap \Gamma = \{D, E\}$가 서로소이므로 $P \notin \Gamma$이고, 같은 이유로 $Q, R \notin \Gamma$이다. 만일 $P = Q$라면 이 점은 $\overline{AB} \cap \overline{BC} = \{B\}$에 속하므로 $P \notin \Gamma$에 모순이다. $P = R$이면 $\overline{AB} \cap \overline{FA} = \{A\}$에서, $Q = R$이면 $\overline{BC} \cap \overline{CD} = \{C\}$에서 같은 모순을 얻는다.
 
@@ -210,7 +210,7 @@ $X \cap Y$는 이 9점을 모두 포함한다. Bézout의 정리에 의하여 $\
 
 ### 이중점의 최대 개수
 
-Bézout 정리로 평면곡선의 singular point 개수에 대한 상한을 얻을 수 있다. 평면곡선의 multiplicity $2$인 점 가운데 tangent cone이 서로 다른 두 직선인 것을 *ordinary double point*라 부른다. [§접공간과 매끄러움, ⁋예시 14](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#ex14)의 node가 그 예이다.
+Bézout 정리로 평면곡선의 singular point 개수에 대한 상한을 얻을 수 있다. 평면곡선의 multiplicity $2$인 점 가운데 tangent cone이 서로 다른 두 직선인 것을 *ordinary double point*라 부른다. [§접공간과 매끄러움, ⁋예시 14](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#ex14){: data-lid="k4c1s" }의 node가 그 예이다.
 
 ::: 명제 10
 Degree $d$ irreducible plane curve가 가질 수 있는 최대 ordinary double point의 개수는 $\binom{d-1}{2} = \frac{(d-1)(d-2)}{2}$이다.
@@ -233,7 +233,7 @@ $$d(d-2) = \sum_p i_p(C, D) \geq 2k + (d - 3) = (d-1)^2$$
 
 $$n \leq \frac{(d-1)(d-2)}{2}$$
 
-이다. 이 상한은 달성 가능하다. $d\geq3$이라 하고, [§선형계, ⁋예시 8](/ko/math/algebraic_varieties/linear_systems#ex8)의 rational normal curve $C\subseteq\mathbb{P}^d$를 일반적인 linear subspace로부터 $\mathbb{P}^2$로 projection하자. $\mathbb{P}^d$의 smooth curve의 일반적인 projection은 image 위로의 birational morphism이고 image의 singular point는 ordinary double point뿐이다. ([Hart], IV, §3) 따라서 image는 normalization이 $\mathbb{P}^1$인 degree $d$ irreducible curve이다. Degree $d$ plane curve의 arithmetic genus는 $\frac{(d-1)(d-2)}{2}$이고, ordinary double point 하나마다 normalization의 genus가 $1$씩 줄어들므로 image는 정확히 $\frac{(d-1)(d-2)}{2}$개의 ordinary double point를 갖는다.
+이다. 이 상한은 달성 가능하다. $d\geq3$이라 하고, [§선형계, ⁋예시 8](/ko/math/algebraic_varieties/linear_systems#ex8){: data-lid="39ukt" }의 rational normal curve $C\subseteq\mathbb{P}^d$를 일반적인 linear subspace로부터 $\mathbb{P}^2$로 projection하자. $\mathbb{P}^d$의 smooth curve의 일반적인 projection은 image 위로의 birational morphism이고 image의 singular point는 ordinary double point뿐이다. ([Hart], IV, §3) 따라서 image는 normalization이 $\mathbb{P}^1$인 degree $d$ irreducible curve이다. Degree $d$ plane curve의 arithmetic genus는 $\frac{(d-1)(d-2)}{2}$이고, ordinary double point 하나마다 normalization의 genus가 $1$씩 줄어들므로 image는 정확히 $\frac{(d-1)(d-2)}{2}$개의 ordinary double point를 갖는다.
 :::
 
 ---

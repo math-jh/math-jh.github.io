@@ -24,7 +24,7 @@ published: false
 열린집합 $\Omega \subseteq \mathbb{C}$ 위의 holomorphic function들의 모임 $\mathcal{F}$가 *normal family<sub>정규족</sub>*라는 것은, $\mathcal{F}$의 임의의 함수열 $(f_n)$이 $\Omega$의 모든 콤팩트 부분집합 위에서 균등수렴하는 부분열 $(f_{n_k})$을 가지는 것을 뜻한다. 그 극한함수가 $\mathcal{F}$에 속할 것까지는 요구하지 않는다.
 :::
 
-콤팩트 집합 위에서의 균등수렴을 보통 *국소균등수렴<sub>locally uniform convergence</sub>*이라 부르며, 이는 $\Omega$의 각 점이 그 위에서 균등수렴이 일어나는 근방을 가진다는 조건과 같다. Holomorphic function 열이 이렇게 국소균등수렴하면 [§Cauchy 적분공식, ⁋정리 8](/ko/math/complex_analysis/cauchy_integral_formula#thm8)에 의해 그 극한도 holomorphic이므로, 정규족의 함수열에서 뽑은 부분열의 극한은 언제나 $\Omega$ 위의 holomorphic function이 된다. 이때 도함수도 국소균등수렴한다. $f_n$이 $f$로 국소균등수렴하고 $\overline{D(z_0, r)} \subseteq \Omega$이면, $\lvert z - z_0\rvert \leq r/2$에서 [§Cauchy 적분공식, ⁋정리 2](/ko/math/complex_analysis/cauchy_integral_formula#thm2)를 $f_n - f$에 적용하여
+콤팩트 집합 위에서의 균등수렴을 보통 *국소균등수렴<sub>locally uniform convergence</sub>*이라 부르며, 이는 $\Omega$의 각 점이 그 위에서 균등수렴이 일어나는 근방을 가진다는 조건과 같다. Holomorphic function 열이 이렇게 국소균등수렴하면 [§Cauchy 적분공식, ⁋정리 8](/ko/math/complex_analysis/cauchy_integral_formula#thm8){: data-lid="h2f0q" }에 의해 그 극한도 holomorphic이므로, 정규족의 함수열에서 뽑은 부분열의 극한은 언제나 $\Omega$ 위의 holomorphic function이 된다. 이때 도함수도 국소균등수렴한다. $f_n$이 $f$로 국소균등수렴하고 $\overline{D(z_0, r)} \subseteq \Omega$이면, $\lvert z - z_0\rvert \leq r/2$에서 [§Cauchy 적분공식, ⁋정리 2](/ko/math/complex_analysis/cauchy_integral_formula#thm2){: data-lid="2ye7o" }를 $f_n - f$에 적용하여
 
 $$\lvert f_n'(z) - f'(z)\rvert \leq \frac{4}{r}\sup_{\lvert w - z_0\rvert = r}\lvert f_n(w) - f(w)\rvert$$
 

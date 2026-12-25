@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§부분수열과 Bolzano–Weierstrass 정리, ⁋정리 4](/ko/math/analysis/bolzano_weierstrass#thm4){: data-lid="rv8sv" }는 $\mathbb{R}$의 bounded sequence가 수렴하는 부분수열을 가진다고 말한다. 함수열에 대해서도 같은 형태의 정리를 원한다면, 수렴을 균등수렴으로 읽어야 한다. Bounded만으로는 정의역의 셀 수 있는 subset 위에서 점별수렴하는 부분수열을 얻을 뿐이고([보조정리 5](#lem5)), 정의역 전체에서는 점별수렴하는 부분수열조차 없을 수 있다. ([예시 8](#ex8)) 전체에서 점별수렴하더라도 극한이 연속이라는 보장도, 수렴이 균등하다는 보장도 없다. 이 글에서는 compact metric space $K$ 위의 연속함수열이 균등수렴하는 부분수열을 가지기 위한 조건이 bounded이면서 동등연속인 것임을 보인다. 값은 $\mathbb{R}$ 또는 $\mathbb{C}$에서 취하고, $C(K)$는 $K$ 위의 연속함수 전체에 상한노름 $\lVert f\rVert=\sup_{x\in K}\lvert f(x)\rvert$을 준 거리공간이다. $B(x,r)$은 $K$의 열린 공을 뜻한다. [§균등수렴, ⁋정의 1](/ko/math/analysis/uniform_convergence#def1){: data-lid="plkp6" }에서 보았듯이 이 노름에 대한 수렴이 균등수렴이다.
+[§부분수열과 Bolzano–Weierstrass 정리, ⁋정리 4](/ko/math/analysis/bolzano_weierstrass#thm4){: data-lid="rv8sv" }는 $\mathbb{R}$의 bounded sequence가 수렴하는 부분수열을 가진다고 말한다. 함수열에 대해서도 같은 형태의 정리를 원한다면, 수렴을 균등수렴으로 읽어야 한다. Bounded만으로는 정의역의 셀 수 있는 subset 위에서 점별수렴하는 부분수열을 얻을 뿐이고([보조정리 5](#lem5){: data-lid="zddwe" }), 정의역 전체에서는 점별수렴하는 부분수열조차 없을 수 있다. ([예시 8](#ex8){: data-lid="nwfo3" }) 전체에서 점별수렴하더라도 극한이 연속이라는 보장도, 수렴이 균등하다는 보장도 없다. 이 글에서는 compact metric space $K$ 위의 연속함수열이 균등수렴하는 부분수열을 가지기 위한 조건이 bounded이면서 동등연속인 것임을 보인다. 값은 $\mathbb{R}$ 또는 $\mathbb{C}$에서 취하고, $C(K)$는 $K$ 위의 연속함수 전체에 상한노름 $\lVert f\rVert=\sup_{x\in K}\lvert f(x)\rvert$을 준 거리공간이다. $B(x,r)$은 $K$의 열린 공을 뜻한다. [§균등수렴, ⁋정의 1](/ko/math/analysis/uniform_convergence#def1){: data-lid="plkp6" }에서 보았듯이 이 노름에 대한 수렴이 균등수렴이다.
 
 ## 유계성과 동등연속성
 

@@ -28,7 +28,7 @@ $$\alpha_t=\iota_t^!\alpha\in A_k(\mathcal{Y}_t)$$
 로 정의한다. 
 :::
 
-즉 $T$ 위의 family $\mathcal{Y}$의 class 하나가 각각의 fiber 위의 class들의 family를 정의한다. $\alpha$가 subvariety $\mathcal{V}\subseteq\mathcal{Y}$의 class이고 $\mathcal{V}\rightarrow T$가 flat이면, $\iota_t$를 정의하는 regular sequence의 $\mathcal{V}$로의 pullback도 regular sequence이다. 따라서 $\mathcal{V}_t\rightarrow\mathcal{V}$는 codimension $m$의 regular embedding이고, [§Refined Gysin homomorphism의 성질, ⁋명제 2](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop2)의 첫째 결과에 의하여 $[\mathcal{V}]_t=[\mathcal{V}_t]$이다. 
+즉 $T$ 위의 family $\mathcal{Y}$의 class 하나가 각각의 fiber 위의 class들의 family를 정의한다. $\alpha$가 subvariety $\mathcal{V}\subseteq\mathcal{Y}$의 class이고 $\mathcal{V}\rightarrow T$가 flat이면, $\iota_t$를 정의하는 regular sequence의 $\mathcal{V}$로의 pullback도 regular sequence이다. 따라서 $\mathcal{V}_t\rightarrow\mathcal{V}$는 codimension $m$의 regular embedding이고, [§Refined Gysin homomorphism의 성질, ⁋명제 2](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop2){: data-lid="put6a" }의 첫째 결과에 의하여 $[\mathcal{V}]_t=[\mathcal{V}_t]$이다. 
 
 ::: 명제 2
 $\mathcal{Y}\rightarrow T$와 $T$의 smooth closed point $t$에 대하여 다음이 성립한다. 
@@ -40,15 +40,15 @@ $\mathcal{Y}\rightarrow T$와 $T$의 smooth closed point $t$에 대하여 다음
 5. $T$와 $\mathcal{Y}$가 smooth variety이고 $\mathcal{Y}\rightarrow T$가 smooth이며 $\mathcal{Y}_t$가 connected라 하자. 그럼 closed subscheme $\mathcal{V},\mathcal{W}\subseteq\mathcal{Y}$와 $\alpha\in A_\ast(\mathcal{V})$, $\beta\in A_\ast(\mathcal{W})$에 대하여 $A_\ast(\mathcal{V}_t\cap\mathcal{W}_t)$에서 $(\alpha\cdot\beta)_t=\alpha_t\cdot\beta_t$이다. 
 :::
 ::: 증명
-처음의 세 결과는 [§Refined Gysin homomorphism의 성질, ⁋정리 1](/ko/math/intersection_theory/refined_gysin_homomorphisms#thm1)을 $\iota_t$에 적용한 것이다. 
+처음의 세 결과는 [§Refined Gysin homomorphism의 성질, ⁋정리 1](/ko/math/intersection_theory/refined_gysin_homomorphisms#thm1){: data-lid="lw5y5" }을 $\iota_t$에 적용한 것이다. 
 
-넷째 결과를 보이자. [§Refined Gysin homomorphism의 성질, §§교환성과 functoriality](/ko/math/intersection_theory/refined_gysin_homomorphisms#교환성과-functoriality)의 식 (2)에 의하여 $\iota_t^!i^!\alpha=i^!\iota_t^!\alpha$이다. $i_t$는 $\mathcal{Y}_t\rightarrow\mathcal{Y}$를 따른 $i$의 base change이고 codimension이 $i$와 같으므로, [§Refined Gysin homomorphism의 성질, ⁋명제 2](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop2)에 의하여 $\mathcal{Y}_t$ 위의 scheme에서 $i^!=i_t^!$이다. 따라서 우변은 $i_t^!\alpha_t$이다. 
+넷째 결과를 보이자. [§Refined Gysin homomorphism의 성질, §§교환성과 functoriality](/ko/math/intersection_theory/refined_gysin_homomorphisms#교환성과-functoriality){: data-lid="thdwj" }의 식 (2)에 의하여 $\iota_t^!i^!\alpha=i^!\iota_t^!\alpha$이다. $i_t$는 $\mathcal{Y}_t\rightarrow\mathcal{Y}$를 따른 $i$의 base change이고 codimension이 $i$와 같으므로, [§Refined Gysin homomorphism의 성질, ⁋명제 2](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop2){: data-lid="htrw1" }에 의하여 $\mathcal{Y}_t$ 위의 scheme에서 $i^!=i_t^!$이다. 따라서 우변은 $i_t^!\alpha_t$이다. 
 
-다섯째 결과를 보이자. $\mathcal{Y}\rightarrow T$는 flat이므로 embedding $j:\mathcal{Y}_t\rightarrow\mathcal{Y}$는 codimension $m$의 regular embedding이고, 같은 명제에 의하여 $\mathcal{Y}$ 위의 scheme에서 $\iota_t^!=j^!$이다. 또 $\mathcal{Y}_t$는 smooth이고 connected이므로 smooth variety이다. $\mathcal{Y}$와 $\mathcal{Y}_t$의 diagonal을 각각 $\Delta$, $\Delta_t$라 하면 $\Delta\circ j=(j\times j)\circ\Delta_t$이므로, [§Refined Gysin homomorphism의 성질, ⁋정리 5](/ko/math/intersection_theory/refined_gysin_homomorphisms#thm5)와 [§Refined Gysin homomorphism의 성질, ⁋명제 6](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop6)에 의하여 
+다섯째 결과를 보이자. $\mathcal{Y}\rightarrow T$는 flat이므로 embedding $j:\mathcal{Y}_t\rightarrow\mathcal{Y}$는 codimension $m$의 regular embedding이고, 같은 명제에 의하여 $\mathcal{Y}$ 위의 scheme에서 $\iota_t^!=j^!$이다. 또 $\mathcal{Y}_t$는 smooth이고 connected이므로 smooth variety이다. $\mathcal{Y}$와 $\mathcal{Y}_t$의 diagonal을 각각 $\Delta$, $\Delta_t$라 하면 $\Delta\circ j=(j\times j)\circ\Delta_t$이므로, [§Refined Gysin homomorphism의 성질, ⁋정리 5](/ko/math/intersection_theory/refined_gysin_homomorphisms#thm5){: data-lid="9c1sj" }와 [§Refined Gysin homomorphism의 성질, ⁋명제 6](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop6){: data-lid="kcbss" }에 의하여 
 
 $$j^!\Delta^!(\alpha\times\beta)=\Delta_t^!(j\times j)^!(\alpha\times\beta)=\Delta_t^!(j^!\alpha\times j^!\beta)$$
 
-이다. 좌변은 $(\alpha\cdot\beta)_t$이고 우변은 $\alpha_t\cdot\beta_t$이다. ([§Smooth variety의 Chow ring, ⁋정의 1](/ko/math/intersection_theory/chow_rings#def1)) 
+이다. 좌변은 $(\alpha\cdot\beta)_t$이고 우변은 $\alpha_t\cdot\beta_t$이다. ([§Smooth variety의 Chow ring, ⁋정의 1](/ko/math/intersection_theory/chow_rings#def1){: data-lid="4z7jk" }) 
 :::
 
 $T$가 smooth curve이면 $\alpha_t$를 극한으로 이해할 수 있다. 
@@ -57,10 +57,10 @@ $T$가 smooth curve이면 $\alpha_t$를 극한으로 이해할 수 있다.
 $T$가 smooth curve이고 $t\in T$가 closed point라 하자. $\mathcal{Y}\rightarrow T$와 $\alpha\in A_{k+1}(\mathcal{Y})$에 대하여, $\alpha_t$는 $\alpha$의 $\mathcal{Y}\setminus\mathcal{Y}_t$로의 restriction에만 의존한다. 이 restriction이 $k+1$차원 subvariety들의 일차결합 $\sum_ln_l[\mathcal{V}_l^\circ]$로 나타내어지면, $\mathcal{V}_l^\circ$의 $\mathcal{Y}$에서의 closure $\mathcal{V}_l$에 대하여 $\alpha_t=\sum_ln_l[(\mathcal{V}_l)_t]$이다. 
 :::
 ::: 증명
-$\alpha$의 $\mathcal{Y}\setminus\mathcal{Y}_t$로의 restriction이 $0$이면, [§Flat pullback과 localization, ⁋명제 8](/ko/math/intersection_theory/flat_pullback#prop8)에 의하여 $\alpha$는 $A_{k+1}(\mathcal{Y}_t)$의 원소 $\beta$의 pushforward이다. $\iota_t^!$은 pushforward와 교환하고 $\mathcal{Y}_t$ 위에서 $\iota_t^!\beta$는 trivial line bundle $N_{\{t\}/T}$의 pullback의 $c_1$을 $\beta$에 적용한 것이므로 ([§Refined Gysin homomorphism의 성질, ⁋명제 2](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop2)) $\alpha_t=0$이다. 이로부터 첫째 주장을 얻는다. 특히 $\alpha=\sum_ln_l[\mathcal{V}_l]$이라 해도 된다. $\mathcal{V}_l$은 $\mathcal{Y}_t$에 포함되지 않는 variety이므로 $t$의 local equation의 $\mathcal{V}_l$로의 pullback은 $0$이 아니고, 따라서 $(\mathcal{V}_l)_t$는 $\mathcal{V}_l$의 effective Cartier divisor이거나 공집합이다. 그럼 같은 명제의 첫째 결과에 의하여 $[\mathcal{V}_l]_t=[(\mathcal{V}_l)_t]$이다. 
+$\alpha$의 $\mathcal{Y}\setminus\mathcal{Y}_t$로의 restriction이 $0$이면, [§Flat pullback과 localization, ⁋명제 8](/ko/math/intersection_theory/flat_pullback#prop8){: data-lid="nrtzg" }에 의하여 $\alpha$는 $A_{k+1}(\mathcal{Y}_t)$의 원소 $\beta$의 pushforward이다. $\iota_t^!$은 pushforward와 교환하고 $\mathcal{Y}_t$ 위에서 $\iota_t^!\beta$는 trivial line bundle $N_{\{t\}/T}$의 pullback의 $c_1$을 $\beta$에 적용한 것이므로 ([§Refined Gysin homomorphism의 성질, ⁋명제 2](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop2){: data-lid="gdagw" }) $\alpha_t=0$이다. 이로부터 첫째 주장을 얻는다. 특히 $\alpha=\sum_ln_l[\mathcal{V}_l]$이라 해도 된다. $\mathcal{V}_l$은 $\mathcal{Y}_t$에 포함되지 않는 variety이므로 $t$의 local equation의 $\mathcal{V}_l$로의 pullback은 $0$이 아니고, 따라서 $(\mathcal{V}_l)_t$는 $\mathcal{V}_l$의 effective Cartier divisor이거나 공집합이다. 그럼 같은 명제의 첫째 결과에 의하여 $[\mathcal{V}_l]_t=[(\mathcal{V}_l)_t]$이다. 
 :::
 
-가령 $\mathbb{P}^2$의 직선 $L=\{\x=0\}$의 자기 자신과의 교차를 생각하자. $T=\mathbb{A}^1$ 위의 family $\mathcal{Y}=\mathbb{P}^2\times\mathbb{A}^1$에서 $L\times\mathbb{A}^1$과 $\mathcal{L}=\{\x=t(\y-c\z)\}$, $c\in\mathbb{K}$를 택하면, $t\neq0$에서의 fiber는 $L$과 직선 $\x=t(\y-c\z)$이고 이들은 $P_c=[0:c:1]$에서 transversal하게 만난다. 따라서 [명제 2](#prop2)와 [명제 3](#prop3)에 의하여 $t=0$에서의 class는 $L\cdot L=[P_c]\in A_0(L)$이다. 즉 두 번째 직선을 움직이는 방법마다 $L$ 위의 점 $P_c$가 하나씩 정해지고, $c$에 의존하지 않는 것은 그 class뿐이다. 이 class는 $c_1(\mathcal{O}(1)\vert_L)\cap[L]$이다. 
+가령 $\mathbb{P}^2$의 직선 $L=\{\x=0\}$의 자기 자신과의 교차를 생각하자. $T=\mathbb{A}^1$ 위의 family $\mathcal{Y}=\mathbb{P}^2\times\mathbb{A}^1$에서 $L\times\mathbb{A}^1$과 $\mathcal{L}=\{\x=t(\y-c\z)\}$, $c\in\mathbb{K}$를 택하면, $t\neq0$에서의 fiber는 $L$과 직선 $\x=t(\y-c\z)$이고 이들은 $P_c=[0:c:1]$에서 transversal하게 만난다. 따라서 [명제 2](#prop2){: data-lid="x017u" }와 [명제 3](#prop3){: data-lid="k4mvm" }에 의하여 $t=0$에서의 class는 $L\cdot L=[P_c]\in A_0(L)$이다. 즉 두 번째 직선을 움직이는 방법마다 $L$ 위의 점 $P_c$가 하나씩 정해지고, $c$에 의존하지 않는 것은 그 class뿐이다. 이 class는 $c_1(\mathcal{O}(1)\vert_L)\cap[L]$이다. 
 
 ## 수의 보존
 
@@ -70,7 +70,7 @@ Fiber가 proper이면 $0$차원 class의 degree를 취할 수 있고, 이 때 �
 $T$가 $m$차원 variety이고 $p:\mathcal{Y}\rightarrow T$가 proper morphism이라 하자. $\alpha\in A_m(\mathcal{Y})$에 대하여 $\alpha_t\in A_0(\mathcal{Y}_t)$의 degree는 $T$의 smooth closed point $t$의 선택에 의존하지 않는다. 
 :::
 ::: 증명
-$T$는 $m$차원 variety이므로 $A_m(T)=\mathbb{Z}[T]$이고, $p_\ast\alpha=N[T]$를 만족하는 $N\in\mathbb{Z}$가 존재한다. $p$의 $\mathcal{Y}_t$로의 restriction을 $p_t:\mathcal{Y}_t\rightarrow\{t\}$라 하면 [명제 2](#prop2)의 첫째 결과에 의하여 
+$T$는 $m$차원 variety이므로 $A_m(T)=\mathbb{Z}[T]$이고, $p_\ast\alpha=N[T]$를 만족하는 $N\in\mathbb{Z}$가 존재한다. $p$의 $\mathcal{Y}_t$로의 restriction을 $p_t:\mathcal{Y}_t\rightarrow\{t\}$라 하면 [명제 2](#prop2){: data-lid="hrrp3" }의 첫째 결과에 의하여 
 
 $$p_{t\ast}\alpha_t=\iota_t^!(p_\ast\alpha)=N\cdot\iota_t^![T]=N[t]$$
 
@@ -87,24 +87,24 @@ $$\deg\bigl(\alpha^{(1)}_t\cdot\ldots\cdot\alpha^{(r)}_t\bigr),\qquad\alpha^{(1)
 는 closed point $t\in T$에 의존하지 않는다. 또 $\mathcal{W}'$이 $\mathcal{W}$의 open이고 closed인 subset이면, 이 class의 $\mathcal{W}'_t$로의 restriction의 degree도 $t$에 의존하지 않는다. 
 :::
 ::: 증명
-$\gamma=\alpha^{(1)}\cdot\ldots\cdot\alpha^{(r)}$은 $\mathcal{W}$ 위의 class이고, 그 차원은 $\sum_j(k_j+m)-(r-1)(n+m)=m+\sum_jk_j-(r-1)n=m$이다. [명제 2](#prop2)의 다섯째 결과를 반복하면 $\gamma_t=\alpha^{(1)}_t\cdot\ldots\cdot\alpha^{(r)}_t$이므로 [정리 4](#thm4)를 $\mathcal{W}\rightarrow T$와 $\gamma$에 적용하면 첫째 주장을 얻는다. $\mathcal{W}'\rightarrow T$도 proper이고 $\gamma_t$의 $\mathcal{W}'_t$로의 restriction은 $(\gamma\vert_{\mathcal{W}'})_t$이므로 둘째 주장도 마찬가지이다. 
+$\gamma=\alpha^{(1)}\cdot\ldots\cdot\alpha^{(r)}$은 $\mathcal{W}$ 위의 class이고, 그 차원은 $\sum_j(k_j+m)-(r-1)(n+m)=m+\sum_jk_j-(r-1)n=m$이다. [명제 2](#prop2){: data-lid="0ncnk" }의 다섯째 결과를 반복하면 $\gamma_t=\alpha^{(1)}_t\cdot\ldots\cdot\alpha^{(r)}_t$이므로 [정리 4](#thm4){: data-lid="edaoh" }를 $\mathcal{W}\rightarrow T$와 $\gamma$에 적용하면 첫째 주장을 얻는다. $\mathcal{W}'\rightarrow T$도 proper이고 $\gamma_t$의 $\mathcal{W}'_t$로의 restriction은 $(\gamma\vert_{\mathcal{W}'})_t$이므로 둘째 주장도 마찬가지이다. 
 :::
 
-이 수를 $N$이라 하고, $\mathcal{V}^{(j)}$가 $T$ 위에서 flat인 variety이며 $\alpha^{(j)}=[\mathcal{V}^{(j)}]$라 하자. 그럼 $\alpha^{(j)}_t=[\mathcal{V}^{(j)}_t]$이다. $\mathcal{W}_t$가 유한집합이면 각각의 교점에서의 intersection multiplicity는 $1$ 이상이므로 ([§Intersection multiplicity, ⁋명제 2](/ko/math/intersection_theory/intersection_multiplicities#prop2)) $\mathcal{W}_t$의 점의 수는 $N$ 이하이고, 이것이 $N$과 같은 것은 모든 교점의 중복도가 $1$인 것과 동치이다. $\mathcal{W}_t$의 차원이 $1$ 이상이면 점의 수는 의미를 잃지만, 그 component들의 기여까지 더한 값은 여전히 $N$이다. 둘째 주장은 이러한 특수한 fiber를 분석할 때 쓰인다. $\mathcal{W}_t$의 connected component 가운데 하나가 $\mathcal{W}'_t$로 분리되면, 그 기여는 다른 fiber에서 $\mathcal{W}'$에 속하는 교점들을 중복도까지 고려하여 센 것과 같다. 
+이 수를 $N$이라 하고, $\mathcal{V}^{(j)}$가 $T$ 위에서 flat인 variety이며 $\alpha^{(j)}=[\mathcal{V}^{(j)}]$라 하자. 그럼 $\alpha^{(j)}_t=[\mathcal{V}^{(j)}_t]$이다. $\mathcal{W}_t$가 유한집합이면 각각의 교점에서의 intersection multiplicity는 $1$ 이상이므로 ([§Intersection multiplicity, ⁋명제 2](/ko/math/intersection_theory/intersection_multiplicities#prop2){: data-lid="7l1x2" }) $\mathcal{W}_t$의 점의 수는 $N$ 이하이고, 이것이 $N$과 같은 것은 모든 교점의 중복도가 $1$인 것과 동치이다. $\mathcal{W}_t$의 차원이 $1$ 이상이면 점의 수는 의미를 잃지만, 그 component들의 기여까지 더한 값은 여전히 $N$이다. 둘째 주장은 이러한 특수한 fiber를 분석할 때 쓰인다. $\mathcal{W}_t$의 connected component 가운데 하나가 $\mathcal{W}'_t$로 분리되면, 그 기여는 다른 fiber에서 $\mathcal{W}'$에 속하는 교점들을 중복도까지 고려하여 센 것과 같다. 
 
 ::: 예시 6
 $\mathbb{P}^n$의 degree $d_1,\ldots,d_n$의 hypersurface들의 교차를 생각하자. $d_j$차 homogeneous polynomial들의 projective space를 $T_j$, $T=T_1\times\cdots\times T_n$이라 하고 $\mathcal{Y}=\mathbb{P}^n\times T$ 안의 effective Cartier divisor
 
 $$\mathcal{D}_j=\{(x,[F_1],\ldots,[F_n])\mid F_j(x)=0\}$$
 
-를 택하자. 모든 $t=([F_1],\ldots,[F_n])$에 대하여 $F_j\neq0$이므로 $(\mathcal{D}_j)_t=Z(F_j)$ 또한 $\mathbb{P}^n$의 effective Cartier divisor이고, [명제 2](#prop2)의 넷째 결과를 $\mathcal{D}_j\rightarrow\mathcal{Y}$와 $[\mathcal{Y}]$에 적용하면 $[\mathcal{D}_j]_t=[Z(F_j)]$이다. $\bigcap_j\mathcal{D}_j$는 $\mathbb{P}^n\times T$의 closed subscheme이므로 $T$ 위에서 proper이다. 따라서 [따름정리 5](#cor5)에 의하여 $\deg(Z(F_1)\cdot\ldots\cdot Z(F_n))$은 $F_1,\ldots,F_n$에 의존하지 않는다. 
+를 택하자. 모든 $t=([F_1],\ldots,[F_n])$에 대하여 $F_j\neq0$이므로 $(\mathcal{D}_j)_t=Z(F_j)$ 또한 $\mathbb{P}^n$의 effective Cartier divisor이고, [명제 2](#prop2){: data-lid="gvanv" }의 넷째 결과를 $\mathcal{D}_j\rightarrow\mathcal{Y}$와 $[\mathcal{Y}]$에 적용하면 $[\mathcal{D}_j]_t=[Z(F_j)]$이다. $\bigcap_j\mathcal{D}_j$는 $\mathbb{P}^n\times T$의 closed subscheme이므로 $T$ 위에서 proper이다. 따라서 [따름정리 5](#cor5){: data-lid="m85y1" }에 의하여 $\deg(Z(F_1)\cdot\ldots\cdot Z(F_n))$은 $F_1,\ldots,F_n$에 의존하지 않는다. 
 
-$F_j$를 $d_j$개의 일차식의 곱으로 택하고, 이렇게 얻은 $\sum_jd_j$개의 hyperplane 가운데 어느 $n$개도 한 점에서만 만나고 어느 $n+1$개도 공통점을 갖지 않게 하자. 그럼 $F_1=\cdots=F_n=0$의 해는 각각의 $j$에 대하여 hyperplane을 하나씩 고른 것의 교점이고, 서로 다른 선택은 서로 다른 점을 준다. 각각의 점의 근방에서 $F_j$는 하나의 일차식에 unit을 곱한 것이므로 교차는 transversal하다. 따라서 intersection number는 $d_1\cdots d_n$이고, 이는 임의의 $F_1,\ldots,F_n$에 대해서도 그러하다. $\bigcap_jZ(F_j)$가 유한집합인 경우가 [\[대수다양체\] §베주 정리, ⁋명제 1](/ko/math/algebraic_varieties/bezout_theorem#prop1)이다. 
+$F_j$를 $d_j$개의 일차식의 곱으로 택하고, 이렇게 얻은 $\sum_jd_j$개의 hyperplane 가운데 어느 $n$개도 한 점에서만 만나고 어느 $n+1$개도 공통점을 갖지 않게 하자. 그럼 $F_1=\cdots=F_n=0$의 해는 각각의 $j$에 대하여 hyperplane을 하나씩 고른 것의 교점이고, 서로 다른 선택은 서로 다른 점을 준다. 각각의 점의 근방에서 $F_j$는 하나의 일차식에 unit을 곱한 것이므로 교차는 transversal하다. 따라서 intersection number는 $d_1\cdots d_n$이고, 이는 임의의 $F_1,\ldots,F_n$에 대해서도 그러하다. $\bigcap_jZ(F_j)$가 유한집합인 경우가 [\[대수다양체\] §베주 정리, ⁋명제 1](/ko/math/algebraic_varieties/bezout_theorem#prop1){: data-lid="svrez" }이다. 
 :::
 
 ## 보존이 실패하는 경우
 
-[따름정리 5](#cor5)의 가정 가운데 $\mathcal{W}\rightarrow T$가 proper라는 것은 교점이 family를 따라 사라지지 않는다는 조건이다. 가령 $\mathbb{A}^2$의 직선 $\y=0$과 $\y=t\x-1$은 $t\neq0$이면 한 점 $(1/t,0)$에서 만나지만 $t=0$이면 만나지 않는다. 여기서 $\mathcal{W}=\{t\x=1\}\subseteq\mathbb{A}^1\times\mathbb{A}^1$은 $T=\mathbb{A}^1$ 위에서 proper가 아니다. $\mathbb{A}^2$를 $\mathbb{P}^2$로 바꾸면 $t=0$에서 교점 $[1:0:0]$이 나타나고 수는 $1$로 보존된다. 
+[따름정리 5](#cor5){: data-lid="nml8e" }의 가정 가운데 $\mathcal{W}\rightarrow T$가 proper라는 것은 교점이 family를 따라 사라지지 않는다는 조건이다. 가령 $\mathbb{A}^2$의 직선 $\y=0$과 $\y=t\x-1$은 $t\neq0$이면 한 점 $(1/t,0)$에서 만나지만 $t=0$이면 만나지 않는다. 여기서 $\mathcal{W}=\{t\x=1\}\subseteq\mathbb{A}^1\times\mathbb{A}^1$은 $T=\mathbb{A}^1$ 위에서 proper가 아니다. $\mathbb{A}^2$를 $\mathbb{P}^2$로 바꾸면 $t=0$에서 교점 $[1:0:0]$이 나타나고 수는 $1$로 보존된다. 
 
 한편 모든 것이 proper여도, 교차가 regular embedding으로부터 정의되지 않으면 보존을 기대할 수 없다. 
 

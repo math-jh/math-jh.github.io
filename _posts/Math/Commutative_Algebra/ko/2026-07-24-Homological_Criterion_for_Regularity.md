@@ -219,7 +219,7 @@ $$x^ma=\pi c$$
 
 이 보조정리의 조건 $x\nmid\pi$는 생략할 수 없다. 가령 $q$가 $x$와 associate가 아닌 $A$의 prime element일 때 $\pi=xq$라 하면, $\pi/1$은 $A_x$에서 $q/1$의 unit배이므로 prime element이지만 $\pi$는 $A$에서 reducible이다. 증명의 귀납 단계가 정확히 이러한 $x$의 거듭제곱을 벗겨내는 과정이다.
 
-다음 세 보조정리는 성격이 다르다. 최종 증명에서 우리는 $x$를 포함하지 않는 codimension $1$의 prime ideal $\mathfrak{p}$에 대하여 $\mathfrak{p}A_x$가 free module임을 보일 것이다. 그럼 $\mathfrak{p}A_x$는 principal ideal이고, 그 generator를 [보조정리 9](#lem9)를 통해 $A$의 prime element로 되돌릴 수 있다. 그런데 처음에 얻을 수 있는 정보는 $\mathfrak{p}A_x$가 stably free라는 것, 곧 적당한 유한한 rank의 free module을 direct sum하면 free가 된다는 것뿐이다. 일반적으로 stably free module은 free가 아닐 수 있지만, rank $1$인 경우, 즉 모든 prime ideal에서의 localization이 rank $1$의 free module인 경우에는 exterior algebra를 통해 free임을 보일 수 있다.
+다음 세 보조정리는 성격이 다르다. 최종 증명에서 우리는 $x$를 포함하지 않는 codimension $1$의 prime ideal $\mathfrak{p}$에 대하여 $\mathfrak{p}A_x$가 free module임을 보일 것이다. 그럼 $\mathfrak{p}A_x$는 principal ideal이고, 그 generator를 [보조정리 9](#lem9){: data-lid="aensi" }를 통해 $A$의 prime element로 되돌릴 수 있다. 그런데 처음에 얻을 수 있는 정보는 $\mathfrak{p}A_x$가 stably free라는 것, 곧 적당한 유한한 rank의 free module을 direct sum하면 free가 된다는 것뿐이다. 일반적으로 stably free module은 free가 아닐 수 있지만, rank $1$인 경우, 즉 모든 prime ideal에서의 localization이 rank $1$의 free module인 경우에는 exterior algebra를 통해 free임을 보일 수 있다.
 
 ::: 보조정리 10
 Ring $A$와 $A$-module $P,Q$가 주어졌다 하고, $\bigwedge^2P=0$이라 하자. 그럼 각각의 $k\geq 1$에 대하여 다음의 $A$-module isomorphism

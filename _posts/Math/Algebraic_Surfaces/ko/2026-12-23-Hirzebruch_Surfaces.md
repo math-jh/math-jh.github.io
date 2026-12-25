@@ -26,11 +26,11 @@ published: false
 
 $$\mathbb{F}_n=\mathbb{P}(\mathcal{O}\oplus\mathcal{O}(n))$$
 
-을 *Hirzebruch surface*라 부른다. Subbundle $\mathcal{O}(n)$과 $\mathcal{O}$에 대응하는 section을 각각 $C_0$과 $C_\infty$라 하자. [§Ruled surface와 Noether–Enriques 정리, ⁋명제 5](/ko/math/algebraic_surfaces/ruled_surfaces#prop5)에 의하여 이 둘은 만나지 않고
+을 *Hirzebruch surface*라 부른다. Subbundle $\mathcal{O}(n)$과 $\mathcal{O}$에 대응하는 section을 각각 $C_0$과 $C_\infty$라 하자. [§Ruled surface와 Noether–Enriques 정리, ⁋명제 5](/ko/math/algebraic_surfaces/ruled_surfaces#prop5){: data-lid="4236f" }에 의하여 이 둘은 만나지 않고
 
 $$C_0^2=-n,\qquad C_\infty^2=n,\qquad C_\infty\sim C_0+nF$$
 
-이다. 또 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 6](/ko/math/algebraic_surfaces/ruled_surfaces#thm6)에서 $h=C_0$이므로 $\Pic(\mathbb{F}_n)=\mathbb{Z}C_0\oplus\mathbb{Z}F$이고
+이다. 또 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 6](/ko/math/algebraic_surfaces/ruled_surfaces#thm6){: data-lid="p8iqd" }에서 $h=C_0$이므로 $\Pic(\mathbb{F}_n)=\mathbb{Z}C_0\oplus\mathbb{Z}F$이고
 
 $$K_{\mathbb{F}_n}\sim-2C_0-(n+2)F,\qquad K_{\mathbb{F}_n}^2=8\tag{1}$$
 
@@ -40,7 +40,7 @@ $$K_{\mathbb{F}_n}\sim-2C_0-(n+2)F,\qquad K_{\mathbb{F}_n}^2=8\tag{1}$$
 $\mathbb{P}^1$ 위의 모든 geometrically ruled surface는 정확히 하나의 $n\geq0$에 대하여 $\mathbb{F}_n$과 isomorphic하다. 특히 $\mathbb{P}^1$ 위의 rank $2$ vector bundle은 모두 두 line bundle의 direct sum이다. 
 :::
 ::: 증명
-$\mathcal{E}$를 $\mathbb{P}^1$ 위의 rank $2$ vector bundle이라 하자. [§Ruled surface와 Noether–Enriques 정리, ⁋명제 9](/ko/math/algebraic_surfaces/ruled_surfaces#prop9)에 의하여 $\mathbb{P}(\mathcal{E})$는 self-intersection number가 $2b=0$ 이하인 section을 갖지만, $\mathcal{E}$가 두 line bundle의 direct sum이 아니면 모든 section의 self-intersection number는 $2-2b=2$ 이상이다. 따라서 $\mathcal{E}\cong\mathcal{O}(k)\oplus\mathcal{O}(l)$이고 $k\leq l$이라 할 수 있다. $\mathcal{O}(-k)$를 tensor하면 $\mathbb{P}(\mathcal{E})\cong\mathbb{F}_{l-k}$이다. 이제 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 4](/ko/math/algebraic_surfaces/ruled_surfaces#thm4)에 의하여 모든 geometrically ruled surface는 어떤 $\mathbb{F}_n$이다. 서로 다른 $n$에 대한 $\mathbb{F}_n$들은 음의 self-intersection number를 갖는 curve로 구별된다. ([\[교차이론\] §사영다발과 벡터다발의 Chow group, ⁋예시 5](/ko/math/intersection_theory/projective_bundles#ex5))
+$\mathcal{E}$를 $\mathbb{P}^1$ 위의 rank $2$ vector bundle이라 하자. [§Ruled surface와 Noether–Enriques 정리, ⁋명제 9](/ko/math/algebraic_surfaces/ruled_surfaces#prop9){: data-lid="es8yl" }에 의하여 $\mathbb{P}(\mathcal{E})$는 self-intersection number가 $2b=0$ 이하인 section을 갖지만, $\mathcal{E}$가 두 line bundle의 direct sum이 아니면 모든 section의 self-intersection number는 $2-2b=2$ 이상이다. 따라서 $\mathcal{E}\cong\mathcal{O}(k)\oplus\mathcal{O}(l)$이고 $k\leq l$이라 할 수 있다. $\mathcal{O}(-k)$를 tensor하면 $\mathbb{P}(\mathcal{E})\cong\mathbb{F}_{l-k}$이다. 이제 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 4](/ko/math/algebraic_surfaces/ruled_surfaces#thm4){: data-lid="1et1r" }에 의하여 모든 geometrically ruled surface는 어떤 $\mathbb{F}_n$이다. 서로 다른 $n$에 대한 $\mathbb{F}_n$들은 음의 self-intersection number를 갖는 curve로 구별된다. ([\[교차이론\] §사영다발과 벡터다발의 Chow group, ⁋예시 5](/ko/math/intersection_theory/projective_bundles#ex5){: data-lid="gu05o" })
 :::
 
 $\mathbb{F}_0\cong\mathbb{P}^1\times\mathbb{P}^1$이다. 식 (1)에 의하여 $\mathbb{F}_n$들은 $K^2$이 모두 같고, $\mathbb{K}=\mathbb{C}$일 때 Betti number도 같으므로, 이러한 불변량으로는 구별되지 않는다. 
@@ -89,7 +89,7 @@ $a=0$이면 $u\neq0$인 두 open subset에서는 위의 계산이 그대로 성�
 
 $C_0\cdot H=a$, $C_\infty\cdot H=n+a$, $F\cdot H=1$이므로, $a\geq1$일 때 fiber들은 직선으로, $C_0$과 $C_\infty$는 각각 degree $a$와 $n+a$인 rational normal curve로 보내진다. 
 
-이 명제에서 $n$이 작은 경우는 실수 위에서 그림으로 그릴 수 있다. $n=0$, $a=1$이면 $\mathbb{F}_0$은 $\mathbb{P}^3$의 quadric surface이고, 그 실수점은 one-sheeted hyperboloid이다. Fiber들은 이 곡면에 놓인 두 직선족 가운데 하나를 이루고, $C_0$과 $C_\infty$는 나머지 직선족에 속하는 서로 만나지 않는 두 직선이다. $n=1$, $a=0$이면 $\mathbb{P}^N=\mathbb{P}^2$이므로 $f:\mathbb{F}_1\rightarrow\mathbb{P}^2$는 점 $o$의 blowup이다. ([§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7)) $C_0$은 exceptional curve, fiber들은 $o$를 지나는 직선들의 proper transform, $C_\infty$는 $o$를 지나지 않는 직선이다. $o$의 근방에서 각 점의 높이를 그 점과 $o$를 잇는 직선이 놓인 방향의 각으로 잡으면, $C_0$은 $o$ 위의 수직선이 되고 fiber들은 이 수직선을 축으로 회전하면서 올라가는 직선들이 된다. $n=2$, $a=0$이면 $f$의 image는 $\mathbb{P}^3$의 quadric cone이고, fiber들은 꼭짓점을 지나는 직선들로 보내진다. $C_0$은 꼭짓점으로 contract되며, $C_\infty$는 꼭짓점을 지나지 않는 평면으로 자른 conic이다. 꼭짓점의 maximal ideal을 blowup하면 다시 $C_0$이 나타난다는 것은 [§Castelnuovo의 contraction 정리, ⁋예시 4](/ko/math/algebraic_surfaces/castelnuovo_contraction#ex4)에서 계산하였다. 다음 그림은 이 세 경우를 나타낸 것이다. 
+이 명제에서 $n$이 작은 경우는 실수 위에서 그림으로 그릴 수 있다. $n=0$, $a=1$이면 $\mathbb{F}_0$은 $\mathbb{P}^3$의 quadric surface이고, 그 실수점은 one-sheeted hyperboloid이다. Fiber들은 이 곡면에 놓인 두 직선족 가운데 하나를 이루고, $C_0$과 $C_\infty$는 나머지 직선족에 속하는 서로 만나지 않는 두 직선이다. $n=1$, $a=0$이면 $\mathbb{P}^N=\mathbb{P}^2$이므로 $f:\mathbb{F}_1\rightarrow\mathbb{P}^2$는 점 $o$의 blowup이다. ([§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7){: data-lid="iy50p" }) $C_0$은 exceptional curve, fiber들은 $o$를 지나는 직선들의 proper transform, $C_\infty$는 $o$를 지나지 않는 직선이다. $o$의 근방에서 각 점의 높이를 그 점과 $o$를 잇는 직선이 놓인 방향의 각으로 잡으면, $C_0$은 $o$ 위의 수직선이 되고 fiber들은 이 수직선을 축으로 회전하면서 올라가는 직선들이 된다. $n=2$, $a=0$이면 $f$의 image는 $\mathbb{P}^3$의 quadric cone이고, fiber들은 꼭짓점을 지나는 직선들로 보내진다. $C_0$은 꼭짓점으로 contract되며, $C_\infty$는 꼭짓점을 지나지 않는 평면으로 자른 conic이다. 꼭짓점의 maximal ideal을 blowup하면 다시 $C_0$이 나타난다는 것은 [§Castelnuovo의 contraction 정리, ⁋예시 4](/ko/math/algebraic_surfaces/castelnuovo_contraction#ex4){: data-lid="bujcf" }에서 계산하였다. 다음 그림은 이 세 경우를 나타낸 것이다. 
 
 ![왼쪽부터 hyperboloid로 나타낸 F_0, 평면의 한 점의 blowup으로 나타낸 F_1, F_2의 image인 quadric cone](/assets/images/Math/Algebraic_Surfaces/Hirzebruch_Models.png){: .align-center width="640px"}
 
@@ -99,7 +99,7 @@ $C_0^2=-n$이 $0$인 경우와 음수인 경우의 차이는 $C_0$을 움직일 
 
 ## Divisor의 cone
 
-Cone of curves $\overline{\operatorname{NE}}(X)$와 nef cone $\operatorname{Nef}(X)$는 $N^1(X)=\Num(X)\otimes\mathbb{R}$ 안의 closed convex cone이다. ([§Curve의 cone과 ample cone, ⁋정의 4](/ko/math/algebraic_surfaces/cone_of_curves#def4)) $\mathbb{F}_n$에서 $N^1$은 $2$차원이므로 이 둘을 완전히 적을 수 있다. 
+Cone of curves $\overline{\operatorname{NE}}(X)$와 nef cone $\operatorname{Nef}(X)$는 $N^1(X)=\Num(X)\otimes\mathbb{R}$ 안의 closed convex cone이다. ([§Curve의 cone과 ample cone, ⁋정의 4](/ko/math/algebraic_surfaces/cone_of_curves#def4){: data-lid="gvl2h" }) $\mathbb{F}_n$에서 $N^1$은 $2$차원이므로 이 둘을 완전히 적을 수 있다. 
 
 ::: 명제 3
 $D\sim aC_0+cF$를 $\mathbb{F}_n$ 위의 divisor라 하자. 
@@ -134,10 +134,10 @@ $D\cdot F=a$이고 $D\cdot C_0=c-na$이다.
 
     $$D\sim\bigl(C_0+(n+1)F\bigr)+(a-1)C_\infty+(c-na-1)F$$
 
-    이고, [명제 2](#prop2)에 의하여 첫째 항은 very ample, 나머지 두 항은 base point를 갖지 않는다. 따라서 $D$는 very ample이다. ([\[대수다양체\] §사영공간의 코호몰로지, ⁋명제 12](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop12)) 
+    이고, [명제 2](#prop2){: data-lid="hem47" }에 의하여 첫째 항은 very ample, 나머지 두 항은 base point를 갖지 않는다. 따라서 $D$는 very ample이다. ([\[대수다양체\] §사영공간의 코호몰로지, ⁋명제 12](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop12){: data-lid="577mz" }) 
 :::
 
-$n\geq1$일 때 $\overline{\operatorname{NE}}(\mathbb{F}_n)$의 두 ray에 대응하는 contraction은 $C_0$의 contraction과 ruling $\varphi$이다. $K\cdot F=-2$이고 $K\cdot C_0=n-2$이므로, 두 ray가 모두 $K$와 음수로 만나는 것은 $n\leq1$일 때이다. 이는 [명제 3](#prop3)에서 $-K\sim2C_0+(n+2)F$가 ample인 것이 $n+2>2n$, 곧 $n\leq1$인 것과 같다는 것과 맞는다. $\mathbb{F}_2$에서는 $K\cdot C_0=0$이고 $-K$는 nef이지만 ample이 아니다. 
+$n\geq1$일 때 $\overline{\operatorname{NE}}(\mathbb{F}_n)$의 두 ray에 대응하는 contraction은 $C_0$의 contraction과 ruling $\varphi$이다. $K\cdot F=-2$이고 $K\cdot C_0=n-2$이므로, 두 ray가 모두 $K$와 음수로 만나는 것은 $n\leq1$일 때이다. 이는 [명제 3](#prop3){: data-lid="0fcjv" }에서 $-K\sim2C_0+(n+2)F$가 ample인 것이 $n+2>2n$, 곧 $n\leq1$인 것과 같다는 것과 맞는다. $\mathbb{F}_2$에서는 $K\cdot C_0=0$이고 $-K$는 nef이지만 ample이 아니다. 
 
 ::: 예시 4
 $n\geq2$라 하자. $\mathbb{A}^1$의 좌표를 $\epsilon$이라 하고, $\mathbb{P}^1$의 두 affine chart의 교집합 위에서의 transition matrix
@@ -155,13 +155,13 @@ $\mathbb{K}=\mathbb{C}$이면 $\mathbb{P}(\mathcal{V})\rightarrow\mathbb{A}^1$�
 
 ## Elementary transformation
 
-이제 다시 일반적인 base $B$를 생각하자. $X\rightarrow B$가 geometrically ruled surface이고 $p\in X$가 fiber $F_q$ 위의 점이면, $p$의 blowup $\pi:\widetilde{X}\rightarrow X$에서 $F_q$의 proper transform $\widetilde{F}_q$는 $\mathbb{P}^1$과 isomorphic하고 $\widetilde{F}_q^2=0-1=-1$이다. 따라서 $\widetilde{F}_q$를 contract할 수 있다. $b\geq1$일 때 $B\times\mathbb{P}^1$에 대하여 이것이 새로운 minimal surface를 준다는 것은 [§Minimal surface, ⁋예시 11](/ko/math/algebraic_surfaces/minimal_surfaces#ex11)에서 보았다. 
+이제 다시 일반적인 base $B$를 생각하자. $X\rightarrow B$가 geometrically ruled surface이고 $p\in X$가 fiber $F_q$ 위의 점이면, $p$의 blowup $\pi:\widetilde{X}\rightarrow X$에서 $F_q$의 proper transform $\widetilde{F}_q$는 $\mathbb{P}^1$과 isomorphic하고 $\widetilde{F}_q^2=0-1=-1$이다. 따라서 $\widetilde{F}_q$를 contract할 수 있다. $b\geq1$일 때 $B\times\mathbb{P}^1$에 대하여 이것이 새로운 minimal surface를 준다는 것은 [§Minimal surface, ⁋예시 11](/ko/math/algebraic_surfaces/minimal_surfaces#ex11){: data-lid="was2x" }에서 보았다. 
 
 ::: 정의 5
 $\varphi:X\rightarrow B$를 geometrically ruled surface, $p\in X$를 점이라 하고 $q=\varphi(p)$라 하자. $p$의 blowup $\pi:\widetilde{X}\rightarrow X$와 $(-1)$-curve $\widetilde{F}_q$의 contraction $f:\widetilde{X}\rightarrow X'$에 대하여, $X'$을 $\operatorname{elm}_p(X)$로 적고 birational map $f\circ\pi^{-1}:X\dashrightarrow\operatorname{elm}_p(X)$를 $p$에서의 *elementary transformation*이라 부른다. 
 :::
 
-$\varphi\circ\pi$는 $\widetilde{F}_q$를 한 점으로 보내므로 $f$를 지난다. ([§Castelnuovo의 contraction 정리, ⁋명제 6](/ko/math/algebraic_surfaces/castelnuovo_contraction#prop6)) 따라서 $\operatorname{elm}_p(X)$는 $B$로의 morphism을 갖는다. 다음 명제는 이것이 다시 geometrically ruled surface라는 것과, 이에 대응하는 vector bundle이 무엇인지를 알려 준다. 
+$\varphi\circ\pi$는 $\widetilde{F}_q$를 한 점으로 보내므로 $f$를 지난다. ([§Castelnuovo의 contraction 정리, ⁋명제 6](/ko/math/algebraic_surfaces/castelnuovo_contraction#prop6){: data-lid="rdf8v" }) 따라서 $\operatorname{elm}_p(X)$는 $B$로의 morphism을 갖는다. 다음 명제는 이것이 다시 geometrically ruled surface라는 것과, 이에 대응하는 vector bundle이 무엇인지를 알려 준다. 
 
 ::: 명제 6
 $X=\mathbb{P}(\mathcal{E})$이고 $p\in F_q$가 직선 $\ell\subset\mathcal{E}_q$에 대응한다고 하자. $\mathcal{E}'=\ker(\mathcal{E}\rightarrow\mathcal{E}_q/\ell)$이라 하면 다음이 성립한다. 
@@ -185,7 +185,7 @@ $X=\mathbb{P}(\mathcal{E})$이고 $p\in F_q$가 직선 $\ell\subset\mathcal{E}_q
 
 2. 1의 증명에서 $\widetilde{X}$는 $p'$의 blowup이기도 하고, $p'$을 지나는 fiber의 proper transform은 세 번째 chart에서 $\tau=0$으로 주어지는 curve, 곧 $p$의 exceptional curve이다. 이를 contract하면 $X$를 얻는다. 
 
-3. $C$가 line subbundle $\mathcal{L}\subset\mathcal{E}$에 대응한다고 하자. $C'$은 $\mathcal{L}'=\mathcal{L}\cap\mathcal{E}'$에 대응한다. $p\in C$이면 $\mathcal{L}_q=\ell$이므로 $\mathcal{L}'=\mathcal{L}$이고, $p\not\in C$이면 $\mathcal{L}'=\mathcal{L}(-q)$이다. $\deg\mathcal{E}'=\deg\mathcal{E}-1$이므로 [§Ruled surface와 Noether–Enriques 정리, ⁋명제 5](/ko/math/algebraic_surfaces/ruled_surfaces#prop5)에 의하여 $C'^2$은 각각
+3. $C$가 line subbundle $\mathcal{L}\subset\mathcal{E}$에 대응한다고 하자. $C'$은 $\mathcal{L}'=\mathcal{L}\cap\mathcal{E}'$에 대응한다. $p\in C$이면 $\mathcal{L}_q=\ell$이므로 $\mathcal{L}'=\mathcal{L}$이고, $p\not\in C$이면 $\mathcal{L}'=\mathcal{L}(-q)$이다. $\deg\mathcal{E}'=\deg\mathcal{E}-1$이므로 [§Ruled surface와 Noether–Enriques 정리, ⁋명제 5](/ko/math/algebraic_surfaces/ruled_surfaces#prop5){: data-lid="j00pg" }에 의하여 $C'^2$은 각각
 
     $$\deg\mathcal{E}-1-2\deg\mathcal{L}=C^2-1,\qquad\deg\mathcal{E}-1-2(\deg\mathcal{L}-1)=C^2+1$$
 
@@ -203,7 +203,7 @@ $X=\mathbb{P}(\mathcal{E})$이고 $p\in F_q$가 직선 $\ell\subset\mathcal{E}_q
 2. $n\geq1$이면, $\operatorname{elm}_p(\mathbb{F}_n)$은 $p\in C_0$일 때 $\mathbb{F}_{n+1}$이고 $p\not\in C_0$일 때 $\mathbb{F}_{n-1}$이다. 
 :::
 ::: 증명
-$\operatorname{elm}_p(\mathbb{F}_n)$은 [정리 1](#thm1)에 의하여 어떤 $\mathbb{F}_m$이다. $m\geq1$이면 self-intersection number가 음수인 curve는 $C_0$뿐이므로, $\mathbb{F}_m$이 self-intersection number가 $-k<0$인 section을 가지면 $m=k$이다. $\mathbb{F}_0$의 임의의 점 $p$는 self-intersection number가 $0$인 section에 놓이므로, [명제 6](#prop6)에 의하여 $\operatorname{elm}_p(\mathbb{F}_0)$은 self-intersection number가 $-1$인 section을 갖는다. $n\geq1$이고 $p\in C_0$이면 $C_0'^2=-n-1$이다. $p\not\in C_0$이면 $C_0'^2=-n+1$이고, $n\geq2$이면 이는 음수이다. $n=1$이면 $C_0'^2=0$인 section을 얻는다. $\mathbb{F}_m$의 section $C\neq C_0$은 $C\sim C_0+cF$이고 $c\geq m$이므로 $C^2=2c-m\geq m$이다. 따라서 $m\geq1$이면 $\mathbb{F}_m$은 self-intersection number가 $0$인 section을 갖지 않고, $m=0$이다. 
+$\operatorname{elm}_p(\mathbb{F}_n)$은 [정리 1](#thm1){: data-lid="rwf4s" }에 의하여 어떤 $\mathbb{F}_m$이다. $m\geq1$이면 self-intersection number가 음수인 curve는 $C_0$뿐이므로, $\mathbb{F}_m$이 self-intersection number가 $-k<0$인 section을 가지면 $m=k$이다. $\mathbb{F}_0$의 임의의 점 $p$는 self-intersection number가 $0$인 section에 놓이므로, [명제 6](#prop6){: data-lid="s5v6p" }에 의하여 $\operatorname{elm}_p(\mathbb{F}_0)$은 self-intersection number가 $-1$인 section을 갖는다. $n\geq1$이고 $p\in C_0$이면 $C_0'^2=-n-1$이다. $p\not\in C_0$이면 $C_0'^2=-n+1$이고, $n\geq2$이면 이는 음수이다. $n=1$이면 $C_0'^2=0$인 section을 얻는다. $\mathbb{F}_m$의 section $C\neq C_0$은 $C\sim C_0+cF$이고 $c\geq m$이므로 $C^2=2c-m\geq m$이다. 따라서 $m\geq1$이면 $\mathbb{F}_m$은 self-intersection number가 $0$인 section을 갖지 않고, $m=0$이다. 
 :::
 
 모든 $\mathbb{F}_n$은 이렇게 $\mathbb{P}^1\times\mathbb{P}^1$에서 유한 번의 elementary transformation으로 얻어진다. 이는 임의의 $B$에 대해서도 성립한다. 
@@ -218,14 +218,14 @@ Effective divisor $A$가 충분히 크면 $\theta^{-1}(\mathcal{E}'(-A))\subsete
 
 $$\mathcal{E}=\mathcal{E}_0\supset\mathcal{E}_1\supset\cdots\supset\mathcal{E}_m=\mathcal{E}'$$
 
-이 존재하여, 각각의 $\mathcal{E}_i/\mathcal{E}_{i+1}$은 한 점 $q_i$에서의 $1$차원 skyscraper sheaf이다. 전사 $\mathcal{E}_i\rightarrow\mathcal{E}_i/\mathcal{E}_{i+1}$은 fiber $(\mathcal{E}_i)_{q_i}$를 지나고 그 kernel은 직선 $\ell_i\subset(\mathcal{E}_i)_{q_i}$이므로, $\mathcal{E}_{i+1}=\ker(\mathcal{E}_i\rightarrow(\mathcal{E}_i)_{q_i}/\ell_i)$이다. 따라서 [명제 6](#prop6)에 의하여 $\mathbb{P}(\mathcal{E}_i)\dashrightarrow\mathbb{P}(\mathcal{E}_{i+1})$은 elementary transformation이다. 
+이 존재하여, 각각의 $\mathcal{E}_i/\mathcal{E}_{i+1}$은 한 점 $q_i$에서의 $1$차원 skyscraper sheaf이다. 전사 $\mathcal{E}_i\rightarrow\mathcal{E}_i/\mathcal{E}_{i+1}$은 fiber $(\mathcal{E}_i)_{q_i}$를 지나고 그 kernel은 직선 $\ell_i\subset(\mathcal{E}_i)_{q_i}$이므로, $\mathcal{E}_{i+1}=\ker(\mathcal{E}_i\rightarrow(\mathcal{E}_i)_{q_i}/\ell_i)$이다. 따라서 [명제 6](#prop6){: data-lid="s9qno" }에 의하여 $\mathbb{P}(\mathcal{E}_i)\dashrightarrow\mathbb{P}(\mathcal{E}_{i+1})$은 elementary transformation이다. 
 
-마지막 주장은 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 3](/ko/math/algebraic_surfaces/ruled_surfaces#thm3)에 의하여 $X$와 $B\times\mathbb{P}^1$이 $B$ 위에서 birational하다는 것에서 나온다. 
+마지막 주장은 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 3](/ko/math/algebraic_surfaces/ruled_surfaces#thm3){: data-lid="32sj2" }에 의하여 $X$와 $B\times\mathbb{P}^1$이 $B$ 위에서 birational하다는 것에서 나온다. 
 :::
 
 ## Minimal ruled surface
 
-$B$의 genus가 $1$ 이상이면 geometrically ruled surface는 정확히 $B$ 위의 minimal ruled surface이다. 여기서 *minimal*은 $(-1)$-curve를 갖지 않는 것을 뜻한다. ([§Minimal surface, ⁋명제 2](/ko/math/algebraic_surfaces/minimal_surfaces#prop2))
+$B$의 genus가 $1$ 이상이면 geometrically ruled surface는 정확히 $B$ 위의 minimal ruled surface이다. 여기서 *minimal*은 $(-1)$-curve를 갖지 않는 것을 뜻한다. ([§Minimal surface, ⁋명제 2](/ko/math/algebraic_surfaces/minimal_surfaces#prop2){: data-lid="vujqd" })
 
 ::: 정리 9
 $b\geq1$이고 $X$를 $B\times\mathbb{P}^1$과 birational한 surface라 하자. 
@@ -235,14 +235,14 @@ $b\geq1$이고 $X$를 $B\times\mathbb{P}^1$과 birational한 surface라 하자.
 3. $X$에서 curve $B'$으로의 morphism $\varphi':X\rightarrow B'$이 어떤 fiber를 $\mathbb{P}^1$로 가지면, isomorphism $\theta:B\rightarrow B'$이 존재하여 $\varphi'=\theta\circ\varphi$이다. 
 :::
 ::: 증명
-1. [§Rational map의 해소, ⁋정리 9](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm9)에 의하여 surface $Y$와, 점의 blowup들과 isomorphism의 합성인 두 morphism $g:Y\rightarrow X$, $g':Y\rightarrow B\times\mathbb{P}^1$이 존재한다. $\pr_1\circ g':Y\rightarrow B$를 $\varphi_Y$라 하자. $g$를 이루는 blowup들 가운데 마지막 것을 $Y\rightarrow Y_1$이라 하면 그 exceptional curve는 $\mathbb{P}^1$이므로, [§Ruled surface와 Noether–Enriques 정리, ⁋보조정리 7](/ko/math/algebraic_surfaces/ruled_surfaces#lem7)에 의하여 $\varphi_Y$는 이를 $B$의 한 점으로 보낸다. 따라서 [§Castelnuovo의 contraction 정리, ⁋명제 6](/ko/math/algebraic_surfaces/castelnuovo_contraction#prop6)에 의하여 $\varphi_Y$는 morphism $Y_1\rightarrow B$를 지난다. 이 morphism에 같은 논증을 되풀이하면 유한 번 만에 $\varphi_Y=\varphi\circ g$인 morphism $\varphi:X\rightarrow B$를 얻고, $\varphi_Y$가 전사이므로 $\varphi$도 전사이다. $g$와 $g'$이 contract하는 curve는 유한개이고 모두 $\varphi_Y$의 fiber에 포함된다. 따라서 유한개를 제외한 $B$의 점 위에서 $\varphi$의 fiber는 $\varphi_Y$의 fiber, 그리고 $\pr_1$의 fiber와 isomorphic하고, 이는 $\mathbb{P}^1$이다. 
+1. [§Rational map의 해소, ⁋정리 9](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm9){: data-lid="qpjtf" }에 의하여 surface $Y$와, 점의 blowup들과 isomorphism의 합성인 두 morphism $g:Y\rightarrow X$, $g':Y\rightarrow B\times\mathbb{P}^1$이 존재한다. $\pr_1\circ g':Y\rightarrow B$를 $\varphi_Y$라 하자. $g$를 이루는 blowup들 가운데 마지막 것을 $Y\rightarrow Y_1$이라 하면 그 exceptional curve는 $\mathbb{P}^1$이므로, [§Ruled surface와 Noether–Enriques 정리, ⁋보조정리 7](/ko/math/algebraic_surfaces/ruled_surfaces#lem7){: data-lid="8ryhy" }에 의하여 $\varphi_Y$는 이를 $B$의 한 점으로 보낸다. 따라서 [§Castelnuovo의 contraction 정리, ⁋명제 6](/ko/math/algebraic_surfaces/castelnuovo_contraction#prop6){: data-lid="ovyl0" }에 의하여 $\varphi_Y$는 morphism $Y_1\rightarrow B$를 지난다. 이 morphism에 같은 논증을 되풀이하면 유한 번 만에 $\varphi_Y=\varphi\circ g$인 morphism $\varphi:X\rightarrow B$를 얻고, $\varphi_Y$가 전사이므로 $\varphi$도 전사이다. $g$와 $g'$이 contract하는 curve는 유한개이고 모두 $\varphi_Y$의 fiber에 포함된다. 따라서 유한개를 제외한 $B$의 점 위에서 $\varphi$의 fiber는 $\varphi_Y$의 fiber, 그리고 $\pr_1$의 fiber와 isomorphic하고, 이는 $\mathbb{P}^1$이다. 
 
-2. $X$가 minimal이면 [§Ruled surface와 Noether–Enriques 정리, ⁋따름정리 12](/ko/math/algebraic_surfaces/ruled_surfaces#cor12)에 의하여 $\varphi$는 geometrically ruled surface이다. 거꾸로 $\varphi$가 geometrically ruled surface이고 $E\subset X$가 $(-1)$-curve라 하자. $E\cong\mathbb{P}^1$이므로 $\varphi(E)$는 한 점이고, $E$는 irreducible인 fiber와 같다. 그러나 $F^2=0\neq-1$이므로 모순이다. 
+2. $X$가 minimal이면 [§Ruled surface와 Noether–Enriques 정리, ⁋따름정리 12](/ko/math/algebraic_surfaces/ruled_surfaces#cor12){: data-lid="hbx5q" }에 의하여 $\varphi$는 geometrically ruled surface이다. 거꾸로 $\varphi$가 geometrically ruled surface이고 $E\subset X$가 $(-1)$-curve라 하자. $E\cong\mathbb{P}^1$이므로 $\varphi(E)$는 한 점이고, $E$는 irreducible인 fiber와 같다. 그러나 $F^2=0\neq-1$이므로 모순이다. 
 
-3. $\varphi$의 fiber 가운데 $\mathbb{P}^1$인 것은 [§Ruled surface와 Noether–Enriques 정리, ⁋따름정리 8](/ko/math/algebraic_surfaces/ruled_surfaces#cor8)에서 $g(B')=b\geq1$이므로 다시 [§Ruled surface와 Noether–Enriques 정리, ⁋보조정리 7](/ko/math/algebraic_surfaces/ruled_surfaces#lem7)에 의하여 $\varphi'$에 의해 한 점으로 보내진다. $\varphi$의 section $\sigma$를 택하여 $\theta=\varphi'\circ\sigma$라 하면, $\varphi'$과 $\theta\circ\varphi$는 이러한 fiber들 위에서 일치하므로 $X$ 전체에서 일치한다. $\varphi$와 $\varphi'$의 역할을 바꾸면 $\varphi=\theta'\circ\varphi'$인 $\theta':B'\rightarrow B$를 얻고, $\varphi$와 $\varphi'$이 전사이므로 $\theta$와 $\theta'$은 서로의 inverse이다. 
+3. $\varphi$의 fiber 가운데 $\mathbb{P}^1$인 것은 [§Ruled surface와 Noether–Enriques 정리, ⁋따름정리 8](/ko/math/algebraic_surfaces/ruled_surfaces#cor8){: data-lid="e7rig" }에서 $g(B')=b\geq1$이므로 다시 [§Ruled surface와 Noether–Enriques 정리, ⁋보조정리 7](/ko/math/algebraic_surfaces/ruled_surfaces#lem7){: data-lid="rnhnl" }에 의하여 $\varphi'$에 의해 한 점으로 보내진다. $\varphi$의 section $\sigma$를 택하여 $\theta=\varphi'\circ\sigma$라 하면, $\varphi'$과 $\theta\circ\varphi$는 이러한 fiber들 위에서 일치하므로 $X$ 전체에서 일치한다. $\varphi$와 $\varphi'$의 역할을 바꾸면 $\varphi=\theta'\circ\varphi'$인 $\theta':B'\rightarrow B$를 얻고, $\varphi$와 $\varphi'$이 전사이므로 $\theta$와 $\theta'$은 서로의 inverse이다. 
 :::
 
-따라서 $b\geq1$인 minimal ruled surface의 분류는 $B$ 위의 rank $2$ vector bundle을 line bundle과의 tensor product와 $B$의 automorphism에 의한 pullback을 무시하고 분류하는 것과 같다. 이는 canonical divisor가 nef인 경우와 대조된다. Canonical divisor가 nef인 surface의 birational class에는 minimal surface가 하나뿐이지만 ([§Minimal surface, ⁋따름정리 8](/ko/math/algebraic_surfaces/minimal_surfaces#cor8)), $B\times\mathbb{P}^1$과 birational한 minimal surface는 무수히 많고 [정리 8](#thm8)에 의하여 elementary transformation들로 연결된다. 
+따라서 $b\geq1$인 minimal ruled surface의 분류는 $B$ 위의 rank $2$ vector bundle을 line bundle과의 tensor product와 $B$의 automorphism에 의한 pullback을 무시하고 분류하는 것과 같다. 이는 canonical divisor가 nef인 경우와 대조된다. Canonical divisor가 nef인 surface의 birational class에는 minimal surface가 하나뿐이지만 ([§Minimal surface, ⁋따름정리 8](/ko/math/algebraic_surfaces/minimal_surfaces#cor8){: data-lid="dez9r" }), $B\times\mathbb{P}^1$과 birational한 minimal surface는 무수히 많고 [정리 8](#thm8){: data-lid="b3msm" }에 의하여 elementary transformation들로 연결된다. 
 
 $b=0$일 때에는 $\mathbb{P}^1\rightarrow B$가 상수가 아닐 수 있으므로 위의 논증이 성립하지 않는다. 실제로 $\mathbb{P}^1\times\mathbb{P}^1$은 서로 다른 두 ruling을 갖고, $\mathbb{P}^2$는 curve로의 상수가 아닌 morphism을 갖지 않는다. 이 경우의 결과는 다음과 같다. 
 
@@ -256,14 +256,14 @@ $b=0$일 때에는 $\mathbb{P}^1\rightarrow B$가 상수가 아닐 수 있으므
 ::: 증명
 1. $\mathbb{F}_n$에서 self-intersection number가 음수인 irreducible curve는 $n\geq1$일 때의 $C_0$뿐이고 $C_0^2=-n$이므로, $\mathbb{F}_n$이 $(-1)$-curve를 갖는 것은 $n=1$인 것과 동치이다. $\mathbb{P}^2$에는 self-intersection number가 음수인 curve가 없다. 
 
-2. [§Ruled surface와 Noether–Enriques 정리, ⁋따름정리 12](/ko/math/algebraic_surfaces/ruled_surfaces#cor12)와 [정리 1](#thm1)에 의하여 $X\cong\mathbb{F}_n$이고, 1에 의하여 $n\neq1$이다. 
+2. [§Ruled surface와 Noether–Enriques 정리, ⁋따름정리 12](/ko/math/algebraic_surfaces/ruled_surfaces#cor12){: data-lid="p3j72" }와 [정리 1](#thm1){: data-lid="6ghft" }에 의하여 $X\cong\mathbb{F}_n$이고, 1에 의하여 $n\neq1$이다. 
 
-3. $X$를 minimal rational surface라 하자. $K_X$가 nef이면 $X$와 birational인 minimal surface의 canonical divisor는 모두 nef이지만 ([§Minimal surface, ⁋따름정리 8](/ko/math/algebraic_surfaces/minimal_surfaces#cor8)), $K_{\mathbb{P}^2}$는 nef가 아니므로 모순이다. 따라서 $K_X$는 nef가 아니고, [§Curve의 cone과 ample cone, ⁋따름정리 16](/ko/math/algebraic_surfaces/cone_of_curves#cor16)에 의하여 $X\cong\mathbb{P}^2$이거나 $X$는 어떤 curve $B$ 위의 geometrically ruled surface이다. 둘째 경우에 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 6](/ko/math/algebraic_surfaces/ruled_surfaces#thm6)에 의하여 $g(B)=q(X)$이고, $q$는 birational 불변량이므로 이 값은 $q(\mathbb{P}^2)=0$이다. 따라서 $B\cong\mathbb{P}^1$이고 2를 적용할 수 있다. 
+3. $X$를 minimal rational surface라 하자. $K_X$가 nef이면 $X$와 birational인 minimal surface의 canonical divisor는 모두 nef이지만 ([§Minimal surface, ⁋따름정리 8](/ko/math/algebraic_surfaces/minimal_surfaces#cor8){: data-lid="cqkjg" }), $K_{\mathbb{P}^2}$는 nef가 아니므로 모순이다. 따라서 $K_X$는 nef가 아니고, [§Curve의 cone과 ample cone, ⁋따름정리 16](/ko/math/algebraic_surfaces/cone_of_curves#cor16){: data-lid="vep77" }에 의하여 $X\cong\mathbb{P}^2$이거나 $X$는 어떤 curve $B$ 위의 geometrically ruled surface이다. 둘째 경우에 [§Ruled surface와 Noether–Enriques 정리, ⁋정리 6](/ko/math/algebraic_surfaces/ruled_surfaces#thm6){: data-lid="8wkea" }에 의하여 $g(B)=q(X)$이고, $q$는 birational 불변량이므로 이 값은 $q(\mathbb{P}^2)=0$이다. 따라서 $B\cong\mathbb{P}^1$이고 2를 적용할 수 있다. 
 :::
 
 ## Rational normal scroll
 
-[명제 2](#prop2)에서 얻은 $\mathbb{P}^N$의 surface를 방정식으로 적어 보자. 정수 $0\leq a\leq b$에 대하여 $b\geq1$이라 하고, $\mathbb{F}_{b-a}$ 위의 divisor $H=C_0+bF$가 정의하는 morphism $f:\mathbb{F}_{b-a}\rightarrow\mathbb{P}^{a+b+1}$의 image를 *rational normal scroll* $S(a,b)$라 부른다. 이 절에서 $b$는 base의 genus가 아니라 이 정수를 뜻한다. $a\geq1$이면 $S(a,b)\cong\mathbb{F}_{b-a}$이고, $S(0,b)$는 degree $b$의 rational normal curve 위의 cone이다. 
+[명제 2](#prop2){: data-lid="mbd3n" }에서 얻은 $\mathbb{P}^N$의 surface를 방정식으로 적어 보자. 정수 $0\leq a\leq b$에 대하여 $b\geq1$이라 하고, $\mathbb{F}_{b-a}$ 위의 divisor $H=C_0+bF$가 정의하는 morphism $f:\mathbb{F}_{b-a}\rightarrow\mathbb{P}^{a+b+1}$의 image를 *rational normal scroll* $S(a,b)$라 부른다. 이 절에서 $b$는 base의 genus가 아니라 이 정수를 뜻한다. $a\geq1$이면 $S(a,b)\cong\mathbb{F}_{b-a}$이고, $S(0,b)$는 degree $b$의 rational normal curve 위의 cone이다. 
 
 $\mathbb{P}^{a+b+1}$의 좌표를 $\x_0,\ldots,\x_a,\y_0,\ldots,\y_b$라 하면 $f$는 $\x_i=vs^{a-i}t^i$, $\y_j=us^{b-j}t^j$이다. $u=0$과 $v=0$은 각각 서로 만나지 않는 $\mathbb{P}^a$와 $\mathbb{P}^b$ 안의 degree $a$와 $b$의 rational normal curve를 주고, $S(a,b)$는 같은 $[s:t]$에 대응하는 두 점을 잇는 직선들의 합집합이다. 
 

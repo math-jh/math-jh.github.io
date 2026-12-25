@@ -33,7 +33,7 @@ $$D_t V = \sum_{k=1}^n \left(\dot{V}^k(t) + \sum_{i, j=1}^n \Gamma_{ij}^k(\gamma
 
 으로 정의한다. $D_t$는 $\mathbb{R}$-linear이고, $I$ 위의 smooth function $f$에 대하여 $D_t(fV) = \dot{f} V + f D_t V$를 만족하며, $V$가 $M$ 위의 벡터장 $\tilde{V}$의 restriction, 즉 $V(t) = \tilde{V}_{\gamma(t)}$이면 $D_t V = \nabla_{\dot{\gamma}(t)} \tilde{V}$이다. $\gamma$ 위의 벡터장은 국소적으로 $\partial/\partial x^k$들의 restriction에 함수를 곱해 더한 것이므로 이 세 성질이 $D_t V$를 결정하고, 따라서 위의 식은 local coordinate의 선택에 무관하다. 이하에서는 $D_t V$를 $\nabla_{\dot{\gamma}(t)} V$로도 적는다.
 
-$D_t V = 0$인 벡터장 $V$를 $\gamma$ 위의 *parallel* 벡터장이라 한다. Local coordinate에서 $D_t V = 0$은 $V^k$들에 대한 일계 선형 상미분방정식이므로, 한 점에서의 값을 주면 그 값을 갖는 parallel 벡터장이 유일하게 존재한다. 이는 [정의 8](#def8){: data-lid="5q2vf" }과 [명제 9](#prop9)에서 자세히 다룬다.
+$D_t V = 0$인 벡터장 $V$를 $\gamma$ 위의 *parallel* 벡터장이라 한다. Local coordinate에서 $D_t V = 0$은 $V^k$들에 대한 일계 선형 상미분방정식이므로, 한 점에서의 값을 주면 그 값을 갖는 parallel 벡터장이 유일하게 존재한다. 이는 [정의 8](#def8){: data-lid="5q2vf" }과 [명제 9](#prop9){: data-lid="d3hqb" }에서 자세히 다룬다.
 
 한편 $g$를 $(0, 2)$-tensor field로 보고 [§접속, §§Tensor field 위에서의 공변미분](/ko/math/riemannian_geometry/connection#tensor-field-위에서의-공변미분){: data-lid="anwec" }을 따라 그 covariant derivative $\nabla g$를 정의할 수 있다. 다음 명제는 호환성 조건을 $\nabla g$와 parallel 벡터장으로 각각 다시 쓴 것이다.
 
@@ -161,7 +161,7 @@ $$\nabla_X Y = \sum_{k=1}^n X(Y^k) \frac{\partial}{\partial x^k}$$
 
 ## 평행 운반
 
-Connection이 있는 임의의 vector bundle 위에서는 곡선을 따라 벡터를 *상수처럼* 옮기는 자료 — *parallel transport* — 가 정의된다. Tangent bundle의 경우 이는 [명제 2](#prop2) 앞에서 정의한 $D_t$를 사용하여 다음과 같이 적을 수 있다.
+Connection이 있는 임의의 vector bundle 위에서는 곡선을 따라 벡터를 *상수처럼* 옮기는 자료 — *parallel transport* — 가 정의된다. Tangent bundle의 경우 이는 [명제 2](#prop2){: data-lid="2kz3w" } 앞에서 정의한 $D_t$를 사용하여 다음과 같이 적을 수 있다.
 
 ::: 정의 8
 Manifold $M$ 위의 tangent bundle $TM$ 위의 connection $\nabla$와 smooth curve $\gamma : I \rightarrow M$이 주어졌다 하자. $\gamma$ 위의 벡터장 $V : I \rightarrow TM$이 다음의 식
@@ -214,7 +214,7 @@ $M$의 local coordinate $(x^1, \ldots, x^n)$에 대응하는 매개화를 $\math
 
 $$\frac{1}{2}\left(\frac{\partial g_{jl}}{\partial x^i} + \frac{\partial g_{il}}{\partial x^j} - \frac{\partial g_{ij}}{\partial x^l}\right) = \langle \mathbf{x}_{ij}, \mathbf{x}_l\rangle$$
 
-이고, [명제 6](#prop6)에 의해 좌변은 $\sum_k \Gamma_{ij}^k g_{kl} = \bigl\langle \sum_k \Gamma_{ij}^k \mathbf{x}_k, \mathbf{x}_l\bigr\rangle$이다. 이것이 모든 $l$에 대해 성립하므로 $\mathbf{x}_{ij}$의 정사영은 $\sum_k \Gamma_{ij}^k \mathbf{x}_k$이다. 이제 $V = \sum_k V^k \mathbf{x}_k$를 미분하면
+이고, [명제 6](#prop6){: data-lid="wpovh" }에 의해 좌변은 $\sum_k \Gamma_{ij}^k g_{kl} = \bigl\langle \sum_k \Gamma_{ij}^k \mathbf{x}_k, \mathbf{x}_l\bigr\rangle$이다. 이것이 모든 $l$에 대해 성립하므로 $\mathbf{x}_{ij}$의 정사영은 $\sum_k \Gamma_{ij}^k \mathbf{x}_k$이다. 이제 $V = \sum_k V^k \mathbf{x}_k$를 미분하면
 
 $$\dot{V} = \sum_k \dot{V}^k \mathbf{x}_k + \sum_{i, j} \dot{\gamma}^i V^j \mathbf{x}_{ij}$$
 

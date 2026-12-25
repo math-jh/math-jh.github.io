@@ -52,17 +52,17 @@ Genus $0$의 primary GW invariant들은 *Kontsevich-Manin axiom*이라 불리는
 
 $$\pi:\overline{\mathcal{M}}_{0, n+1}(X, \beta) \rightarrow \overline{\mathcal{M}}_{0, n}(X, \beta)$$
 
-를 생각하자. $(C,p_1,\ldots,p_n,f)$ 위의 $\pi$의 fiber는 $0$번째 marked point의 위치를 나타내는 $C$이고, 그 위에서 $\mathrm{ev}_0$은 $f$이며 $j\geq1$이면 $\mathrm{ev}_j=\mathrm{ev}_j\circ\pi$이다. 정확히는 fiber는 $C$를 $(C,p_\bullet,f)$의 유한한 automorphism group으로 나눈 것이고, 아래의 적분들은 이를 고려한 것이다. [§Stable maps의 moduli space, §§Virtual fundamental class](/ko/math/symplectic_geometry/stable_maps#virtual-fundamental-class)의 forgetful axiom에 의하여 $[\overline{\mathcal{M}}_{0, n+1}(X, \beta)]^{\mathrm{vir}}=\pi^\ast[\overline{\mathcal{M}}_{0, n}(X, \beta)]^{\mathrm{vir}}$이므로, $\overline{\mathcal{M}}_{0, n+1}(X, \beta)$ 위에서의 적분은 먼저 $\pi$의 fiber를 따라 적분하여 계산할 수 있다. 따라서 $\Phi\in H^\ast(\overline{\mathcal{M}}_{0, n}(X, \beta),\mathbb{Q})$이고 $c\in H^2(\overline{\mathcal{M}}_{0, n+1}(X, \beta),\mathbb{Q})$의 각 fiber $C$ 위에서의 적분이 $\delta$이면
+를 생각하자. $(C,p_1,\ldots,p_n,f)$ 위의 $\pi$의 fiber는 $0$번째 marked point의 위치를 나타내는 $C$이고, 그 위에서 $\mathrm{ev}_0$은 $f$이며 $j\geq1$이면 $\mathrm{ev}_j=\mathrm{ev}_j\circ\pi$이다. 정확히는 fiber는 $C$를 $(C,p_\bullet,f)$의 유한한 automorphism group으로 나눈 것이고, 아래의 적분들은 이를 고려한 것이다. [§Stable maps의 moduli space, §§Virtual fundamental class](/ko/math/symplectic_geometry/stable_maps#virtual-fundamental-class){: data-lid="r6y9h" }의 forgetful axiom에 의하여 $[\overline{\mathcal{M}}_{0, n+1}(X, \beta)]^{\mathrm{vir}}=\pi^\ast[\overline{\mathcal{M}}_{0, n}(X, \beta)]^{\mathrm{vir}}$이므로, $\overline{\mathcal{M}}_{0, n+1}(X, \beta)$ 위에서의 적분은 먼저 $\pi$의 fiber를 따라 적분하여 계산할 수 있다. 따라서 $\Phi\in H^\ast(\overline{\mathcal{M}}_{0, n}(X, \beta),\mathbb{Q})$이고 $c\in H^2(\overline{\mathcal{M}}_{0, n+1}(X, \beta),\mathbb{Q})$의 각 fiber $C$ 위에서의 적분이 $\delta$이면
 
 $$\int_{[\overline{\mathcal{M}}_{0, n+1}(X, \beta)]^{\mathrm{vir}}}\pi^\ast\Phi=0,\qquad \int_{[\overline{\mathcal{M}}_{0, n+1}(X, \beta)]^{\mathrm{vir}}}c\cup\pi^\ast\Phi=\delta\int_{[\overline{\mathcal{M}}_{0, n}(X, \beta)]^{\mathrm{vir}}}\Phi\tag{1}$$
 
-이다. ([\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 5](/ko/math/gromov-witten_theory/descendant_invariants#lem5))
+이다. ([\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 5](/ko/math/gromov-witten_theory/descendant_invariants#lem5){: data-lid="2scdc" })
 
 $\pi$에 의해 $\psi_j$가 어떻게 변하는지는 boundary에서 결정된다. $D_{0j}\subseteq\overline{\mathcal{M}}_{0, n+1}(X, \beta)$를 $0$번째와 $j$번째 marked point만이 하나의 contracted component 위에 놓이는 stable map들로 이루어진 divisor라 하자. $D_{0j}$는 각 fiber $C$와 $p_j$에서만 만나므로 $\pi$는 $D_{0j}$를 $\overline{\mathcal{M}}_{0, n}(X, \beta)$로 isomorphic하게 보낸다. $D_{0j}$ 밖에서는 $0$번째 marked point를 잊어도 $p_j$의 근방이 바뀌지 않으므로 $j$번째 cotangent line은 $\pi$로 당긴 것과 같다. $D_{0j}$의 근방에서는 $z$를 $p_j$가 $z=0$인 $C$의 좌표, $t$를 $0$번째 marked point의 좌표라 하면, $t\rightarrow0$일 때 두 marked point가 놓이는 contracted component의 좌표는 $u=z/t$이다. 그럼 $\dd{z}=t\dd{u}$이므로, $C$의 cotangent line의 generator $\dd{z}$는 $\overline{\mathcal{M}}_{0, n+1}(X, \beta)$의 $j$번째 cotangent line의 section으로서 $D_{0j}=\{t=0\}$ 위에서 한 번 사라진다. 이로부터 다음의 *비교 공식*
 
 $$\psi_j=\pi^\ast\psi_j+[D_{0j}]\tag{2}$$
 
-을 얻는다. ([\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 2](/ko/math/gromov-witten_theory/descendant_invariants#lem2)) 또 $D_{0j}$에서 $0$번째와 $j$번째 marked point가 놓인 component는 세 개의 special point를 갖는 $\mathbb{P}^1$로 고정되어 있어 두 cotangent line은 $D_{0j}$ 위에서 trivial이고, 서로 다른 $D_{0i}$와 $D_{0j}$는 만나지 않으므로
+을 얻는다. ([\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 2](/ko/math/gromov-witten_theory/descendant_invariants#lem2){: data-lid="3c92k" }) 또 $D_{0j}$에서 $0$번째와 $j$번째 marked point가 놓인 component는 세 개의 special point를 갖는 $\mathbb{P}^1$로 고정되어 있어 두 cotangent line은 $D_{0j}$ 위에서 trivial이고, 서로 다른 $D_{0i}$와 $D_{0j}$는 만나지 않으므로
 
 $$\psi_j\cup[D_{0j}]=\psi_0\cup[D_{0j}]=0,\qquad [D_{0i}]\cup[D_{0j}]=0\quad(i\neq j)$$
 
@@ -118,7 +118,7 @@ $0$번째 marked point의 좌표 $t$가 $C$의 marked point와 node를 피해 �
 
 GW invariant의 가장 강력한 정합성 조건은 *splitting axiom*이며, 그것의 가장 사용 빈도 높은 결과가 *WDVV equation*이다. 도메인 curve의 nodal degeneration boundary에서 virtual class가 splitting되며, 네 개의 marked point를 둘씩 나누는 서로 다른 splitting pattern들이 같은 값을 주어야 한다는 정합 조건이 WDVV equation이다.
 
-우선 genus $0$에서 [§Stable maps의 moduli space, §§Virtual fundamental class](/ko/math/symplectic_geometry/stable_maps#virtual-fundamental-class)의 splitting axiom을 적분으로 적자. $\{T_a\}$를 $H^\ast(X,\mathbb{C})$의 homogeneous basis라 하고, $\eta_{ab} = \int_X T_a \cup T_b$의 역행렬을 $(\eta^{ab})$라 하자. $H^{\mathrm{odd}}(X)=0$이면 $X\times X$의 diagonal의 class는
+우선 genus $0$에서 [§Stable maps의 moduli space, §§Virtual fundamental class](/ko/math/symplectic_geometry/stable_maps#virtual-fundamental-class){: data-lid="bnb8r" }의 splitting axiom을 적분으로 적자. $\{T_a\}$를 $H^\ast(X,\mathbb{C})$의 homogeneous basis라 하고, $\eta_{ab} = \int_X T_a \cup T_b$의 역행렬을 $(\eta^{ab})$라 하자. $H^{\mathrm{odd}}(X)=0$이면 $X\times X$의 diagonal의 class는
 
 $$[\Delta_X]=\sum_{e,f}\eta^{ef}T_e\otimes T_f$$
 
@@ -126,9 +126,9 @@ $$[\Delta_X]=\sum_{e,f}\eta^{ef}T_e\otimes T_f$$
 
 $$\int_{[\overline{\mathcal{M}}_{0,n}(X,\beta)]^{\mathrm{vir}}}[D_{S_1\vert S_2}]\cup\prod_{i=1}^n\mathrm{ev}_i^\ast\alpha_i=\sum_{\beta_1+\beta_2=\beta}\sum_{e,f}\eta^{ef}\langle \alpha_{S_1},T_e\rangle_{0,\lvert S_1\rvert+1,\beta_1}^X\langle T_f,\alpha_{S_2}\rangle_{0,\lvert S_2\rvert+1,\beta_2}^X\tag{4}$$
 
-이다. 여기서 $\alpha_{S_1}$은 $i\in S_1$인 $\alpha_i$들을 나열한 것이고, $T_e$와 $T_f$는 node의 두 branch가 $X$의 같은 점으로 간다는 조건 $[\Delta_X]$에서 나온다. $X$가 $\mathbb{P}^n$과 같은 homogeneous variety이면 (4)는 virtual fundamental class 없이 증명할 수 있고 ([\[그로모프-위튼 이론\] §그로모프-위튼 불변량, ⁋명제 5](/ko/math/gromov-witten_theory/gromov-witten_invariants#prop5)), 일반적인 $X$에 대해서는 우리가 증명 없이 받아들인 splitting axiom이다.
+이다. 여기서 $\alpha_{S_1}$은 $i\in S_1$인 $\alpha_i$들을 나열한 것이고, $T_e$와 $T_f$는 node의 두 branch가 $X$의 같은 점으로 간다는 조건 $[\Delta_X]$에서 나온다. $X$가 $\mathbb{P}^n$과 같은 homogeneous variety이면 (4)는 virtual fundamental class 없이 증명할 수 있고 ([\[그로모프-위튼 이론\] §그로모프-위튼 불변량, ⁋명제 5](/ko/math/gromov-witten_theory/gromov-witten_invariants#prop5){: data-lid="u0k8r" }), 일반적인 $X$에 대해서는 우리가 증명 없이 받아들인 splitting axiom이다.
 
-이제 모든 $\beta$에 대한 invariant들을 한꺼번에 다루기 위해 effective class $\beta$마다 형식적인 변수 $q^\beta$를 도입하고 $q^0=1$, $q^\beta q^{\beta'}=q^{\beta+\beta'}$이라 하자. 이들을 *Novikov variable<sub>노비코프 변수</sub>*이라 부르고, $q^\beta$들의 형식적인 급수 $\sum_\beta a_\beta q^\beta$, $a_\beta\in\mathbb{C}$들이 이루는 ring을 $\Lambda$로 적는다. $J$를 하나 고정하면 임의의 $C$에 대해 $\omega\cdot\beta\leq C$인 effective class $\beta$는 유한 개이므로 ([§J-holomorphic curves, §§Energy identity](/ko/math/symplectic_geometry/j_holomorphic_curves#energy-identity)) 주어진 $\beta$를 $\beta_1+\beta_2$로 쓰는 방법도 유한하고, 따라서 $\Lambda$의 곱셈은 잘 정의된다. 다음 명제의 $F$는 $t^a$들을 변수로 하고 $\Lambda$를 계수로 하는 형식적 급수이다.
+이제 모든 $\beta$에 대한 invariant들을 한꺼번에 다루기 위해 effective class $\beta$마다 형식적인 변수 $q^\beta$를 도입하고 $q^0=1$, $q^\beta q^{\beta'}=q^{\beta+\beta'}$이라 하자. 이들을 *Novikov variable<sub>노비코프 변수</sub>*이라 부르고, $q^\beta$들의 형식적인 급수 $\sum_\beta a_\beta q^\beta$, $a_\beta\in\mathbb{C}$들이 이루는 ring을 $\Lambda$로 적는다. $J$를 하나 고정하면 임의의 $C$에 대해 $\omega\cdot\beta\leq C$인 effective class $\beta$는 유한 개이므로 ([§J-holomorphic curves, §§Energy identity](/ko/math/symplectic_geometry/j_holomorphic_curves#energy-identity){: data-lid="s8b5m" }) 주어진 $\beta$를 $\beta_1+\beta_2$로 쓰는 방법도 유한하고, 따라서 $\Lambda$의 곱셈은 잘 정의된다. 다음 명제의 $F$는 $t^a$들을 변수로 하고 $\Lambda$를 계수로 하는 형식적 급수이다.
 
 ::: 명제 6 (WDVV equation, genus-0)
 Gromov-Witten potential
@@ -172,9 +172,9 @@ $$T_a \circ_t T_b := \sum_{c, d}\, \partial_a \partial_b \partial_c F(t)\, \eta^
 
 $$\int_X((T_a\circ_tT_b)\circ_tT_c)\cup T_d=\sum_{e,f}\partial_a\partial_b\partial_eF\eta^{ef}\partial_f\partial_c\partial_dF$$
 
-이다. 또 $\circ_t$는 commutative이므로 $T_a\circ_t(T_b\circ_tT_c)=(T_b\circ_tT_c)\circ_tT_a$이고, 이를 $T_d$와 곱하여 적분한 것은 우변에서 $a,b,c$를 각각 $b,c,a$로 바꾼 $\sum_{e,f}\partial_b\partial_c\partial_eF\eta^{ef}\partial_f\partial_a\partial_dF$이다. 두 값이 같다는 것은 [명제 6](#prop6)의 등식에서 $a$와 $b$의 이름을 맞바꾼 것이고, Poincaré pairing은 nondegenerate이므로 결합법칙은 WDVV equation과 동치이다.
+이다. 또 $\circ_t$는 commutative이므로 $T_a\circ_t(T_b\circ_tT_c)=(T_b\circ_tT_c)\circ_tT_a$이고, 이를 $T_d$와 곱하여 적분한 것은 우변에서 $a,b,c$를 각각 $b,c,a$로 바꾼 $\sum_{e,f}\partial_b\partial_c\partial_eF\eta^{ef}\partial_f\partial_a\partial_dF$이다. 두 값이 같다는 것은 [명제 6](#prop6){: data-lid="xxtno" }의 등식에서 $a$와 $b$의 이름을 맞바꾼 것이고, Poincaré pairing은 nondegenerate이므로 결합법칙은 WDVV equation과 동치이다.
 
-$F(t)$는 형식적 급수이므로 $\circ_t$의 $t$에 $H^\ast(X,\mathbb{C})$의 원소를 대입하는 것은 이 급수가 수렴할 때에만 뜻을 갖는다. 수렴하는 경우 $(H^\ast(X,\mathbb{C}), \circ_t)$은 수렴 영역의 $t$로 매개되는 graded commutative, associative algebra들의 family를 이룬다. $\beta\neq0$인 모든 $q^\beta$에 $0$을 대입하면 small quantum product는 classical cup product가 되며, $\star_q$의 비자명한 항들은 $X$ 위의 rational curve에서 나온다. 한편 $\deg T_a=2$인 방향의 $t^a$는 새로운 변수를 더하지 않는다. $\beta\neq0$인 primary invariant에 $H^2$의 원소 $D$를 $k$번 더 넣으면 [명제 4](#prop4)에 의해 $(D\cdot\beta)^k$이 곱해지므로, $1/k!$을 곱해 더하면 그 효과는 $q^\beta$를 $e^{D\cdot\beta}q^\beta$로 바꾸는 것과 같다.
+$F(t)$는 형식적 급수이므로 $\circ_t$의 $t$에 $H^\ast(X,\mathbb{C})$의 원소를 대입하는 것은 이 급수가 수렴할 때에만 뜻을 갖는다. 수렴하는 경우 $(H^\ast(X,\mathbb{C}), \circ_t)$은 수렴 영역의 $t$로 매개되는 graded commutative, associative algebra들의 family를 이룬다. $\beta\neq0$인 모든 $q^\beta$에 $0$을 대입하면 small quantum product는 classical cup product가 되며, $\star_q$의 비자명한 항들은 $X$ 위의 rational curve에서 나온다. 한편 $\deg T_a=2$인 방향의 $t^a$는 새로운 변수를 더하지 않는다. $\beta\neq0$인 primary invariant에 $H^2$의 원소 $D$를 $k$번 더 넣으면 [명제 4](#prop4){: data-lid="vyuhf" }에 의해 $(D\cdot\beta)^k$이 곱해지므로, $1/k!$을 곱해 더하면 그 효과는 $q^\beta$를 $e^{D\cdot\beta}q^\beta$로 바꾸는 것과 같다.
 
 ## $\mathbb{P}^n$의 GW invariant 예시
 
@@ -185,9 +185,9 @@ $\mathbb{P}^n$의 cohomology basis는 $\{ 1, H, H^2, \ldots, H^n \}$이고 effec
 
 $$\langle H^n, H^n \rangle_{0, 2, 1}^{\mathbb{P}^n} = 1$$
 
-으로 표현된다. 이 등식을 확인하자. Euler sequence에 의해 $T\mathbb{P}^n$은 $\mathcal{O}(1)^{n+1}$의 quotient이므로 genus $0$의 모든 stable map $f:C\rightarrow\mathbb{P}^n$에 대해 $H^1(C,f^\ast T\mathbb{P}^n)=0$이고, 따라서 $\overline{\mathcal{M}}_{0,m}(\mathbb{P}^n,d)$는 expected dimension을 갖는 smooth space이며 그 virtual fundamental class는 보통의 fundamental class이다. ([\[그로모프-위튼 이론\] §안정사상들의 모듈라이 공간, ⁋명제 5](/ko/math/gromov-witten_theory/moduli_of_stable_maps#prop5)) $m=2$, $d=1$일 때 그 차원은 $2n$이고, 이는 $\mathbb{P}^n\times\mathbb{P}^n$의 차원과 같다. Degree $1$ stable map은 한 component를 직선으로 isomorphic하게 보내고 나머지 component들에서 상수인데, 이러한 component가 있으면 stability에 의해 두 marked point가 모두 그 위에 놓여 image가 같아진다. 그러므로 서로 다른 두 점 $(x,y)$ 위에서 $(\mathrm{ev}_1,\mathrm{ev}_2):\overline{\mathcal{M}}_{0,2}(\mathbb{P}^n,1)\rightarrow\mathbb{P}^n\times\mathbb{P}^n$의 fiber는 $x,y$를 지나는 유일한 직선이 주는, 자명하지 않은 automorphism이 없는 점 하나이다. $\overline{\mathcal{M}}_{0,2}(\mathbb{P}^n,1)$이 smooth이므로 generic smoothness에 의해 일반적인 $(x,y)$ 위에서 이 점은 multiplicity $1$로 세어지고, 따라서 $(\mathrm{ev}_1,\mathrm{ev}_2)$의 degree는 $1$이다. $H^n$은 점의 class이므로 위의 적분은 이 degree와 같다 (한 점을 지날 조건이 각각 codimension $n$이므로 둘을 합하면 $\overline{\mathcal{M}}_{0, 2}(\mathbb{P}^n, 1)$의 expected dimension $2n$과 정확히 맞아 떨어진다).
+으로 표현된다. 이 등식을 확인하자. Euler sequence에 의해 $T\mathbb{P}^n$은 $\mathcal{O}(1)^{n+1}$의 quotient이므로 genus $0$의 모든 stable map $f:C\rightarrow\mathbb{P}^n$에 대해 $H^1(C,f^\ast T\mathbb{P}^n)=0$이고, 따라서 $\overline{\mathcal{M}}_{0,m}(\mathbb{P}^n,d)$는 expected dimension을 갖는 smooth space이며 그 virtual fundamental class는 보통의 fundamental class이다. ([\[그로모프-위튼 이론\] §안정사상들의 모듈라이 공간, ⁋명제 5](/ko/math/gromov-witten_theory/moduli_of_stable_maps#prop5){: data-lid="j0fu8" }) $m=2$, $d=1$일 때 그 차원은 $2n$이고, 이는 $\mathbb{P}^n\times\mathbb{P}^n$의 차원과 같다. Degree $1$ stable map은 한 component를 직선으로 isomorphic하게 보내고 나머지 component들에서 상수인데, 이러한 component가 있으면 stability에 의해 두 marked point가 모두 그 위에 놓여 image가 같아진다. 그러므로 서로 다른 두 점 $(x,y)$ 위에서 $(\mathrm{ev}_1,\mathrm{ev}_2):\overline{\mathcal{M}}_{0,2}(\mathbb{P}^n,1)\rightarrow\mathbb{P}^n\times\mathbb{P}^n$의 fiber는 $x,y$를 지나는 유일한 직선이 주는, 자명하지 않은 automorphism이 없는 점 하나이다. $\overline{\mathcal{M}}_{0,2}(\mathbb{P}^n,1)$이 smooth이므로 generic smoothness에 의해 일반적인 $(x,y)$ 위에서 이 점은 multiplicity $1$로 세어지고, 따라서 $(\mathrm{ev}_1,\mathrm{ev}_2)$의 degree는 $1$이다. $H^n$은 점의 class이므로 위의 적분은 이 degree와 같다 (한 점을 지날 조건이 각각 codimension $n$이므로 둘을 합하면 $\overline{\mathcal{M}}_{0, 2}(\mathbb{P}^n, 1)$의 expected dimension $2n$과 정확히 맞아 떨어진다).
 
-$\mathbb{P}^2$에서 5개의 generic point를 지나는 conic ($d = 2$)의 개수는 고전적으로 $1$이며, [\[그로모프-위튼 이론\] §그로모프-위튼 불변량, §§그로모프-위튼 불변량](/ko/math/gromov-witten_theory/gromov-witten_invariants#그로모프-위튼-불변량)에서 확인한 것과 같이 $\mathbb{P}^2$에서 $3d-1$개의 generic point를 지나는 degree $d$ rational curve의 개수 $N_d$는 GW invariant와 일치하므로
+$\mathbb{P}^2$에서 5개의 generic point를 지나는 conic ($d = 2$)의 개수는 고전적으로 $1$이며, [\[그로모프-위튼 이론\] §그로모프-위튼 불변량, §§그로모프-위튼 불변량](/ko/math/gromov-witten_theory/gromov-witten_invariants#그로모프-위튼-불변량){: data-lid="8tesf" }에서 확인한 것과 같이 $\mathbb{P}^2$에서 $3d-1$개의 generic point를 지나는 degree $d$ rational curve의 개수 $N_d$는 GW invariant와 일치하므로
 
 $$\langle H^2, H^2, H^2, H^2, H^2 \rangle_{0, 5, 2}^{\mathbb{P}^2} = 1$$
 
@@ -195,7 +195,7 @@ $$\langle H^2, H^2, H^2, H^2, H^2 \rangle_{0, 5, 2}^{\mathbb{P}^2} = 1$$
 
 $$N_d=\sum_{\substack{d_1+d_2=d\\ d_1,d_2\geq1}}N_{d_1}N_{d_2}\left[d_1^2d_2^2\binom{3d-4}{3d_1-2}-d_1^3d_2\binom{3d-4}{3d_1-1}\right]$$
 
-이다. ([\[그로모프-위튼 이론\] §그로모프-위튼 불변량, ⁋정리 7](/ko/math/gromov-witten_theory/gromov-witten_invariants#thm7)) $N_1=1$에서 시작하면 $N_2=1$, $N_3=12$이고, $\mathbb{P}^2$의 rational curve counting이 모두 결정된다.
+이다. ([\[그로모프-위튼 이론\] §그로모프-위튼 불변량, ⁋정리 7](/ko/math/gromov-witten_theory/gromov-witten_invariants#thm7){: data-lid="qsn2l" }) $N_1=1$에서 시작하면 $N_2=1$, $N_3=12$이고, $\mathbb{P}^2$의 rational curve counting이 모두 결정된다.
 :::
 
 [명제 6](#prop6){: data-lid="xttgj" }의 WDVV equation에 의해 $\mathbb{P}^2$의 *모든* genus-0 rational curve count가 $d = 1$ case ($= 1$)로부터 재귀적으로 결정된다는 것이 Kontsevich (1994)의 유명한 결과이다.

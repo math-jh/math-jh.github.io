@@ -15,13 +15,13 @@ published: false
 
 ---
 
-[§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="izqx4" }는 닫힌 경로를 따른 적분을 경로 안의 극에서의 residue 계산으로 바꾸어 준다. 이를 실변수 적분에 쓰려면 적분 구간을 닫힌 경로의 일부로 만들어야 한다. 실축 위의 구간에 복소평면 안의 호나 선분을 이어 붙여 경로를 닫고, 닫힌 경로 전체의 적분을 residue로 계산한 다음, 우리가 원하지 않는 부분의 적분이 극한에서 $0$이 됨을 보이면 실축 위의 적분만 남는다. 이 글의 계산은 대부분 이 세 단계를 따르며, 경로마다 달라지는 것은 어떤 호를 붙이는가와 그 호 위의 적분이 왜 소멸하는가이다. 소멸의 근거는 대개 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="eo0ok" }, 곧 경로 위의 적분의 절댓값이 경로의 길이와 피적분함수의 최댓값의 곱 이하라는 부등식이고, 이것으로 부족한 Fourier integral에서는 [보조정리 3](#lem3)을 쓴다.
+[§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="izqx4" }는 닫힌 경로를 따른 적분을 경로 안의 극에서의 residue 계산으로 바꾸어 준다. 이를 실변수 적분에 쓰려면 적분 구간을 닫힌 경로의 일부로 만들어야 한다. 실축 위의 구간에 복소평면 안의 호나 선분을 이어 붙여 경로를 닫고, 닫힌 경로 전체의 적분을 residue로 계산한 다음, 우리가 원하지 않는 부분의 적분이 극한에서 $0$이 됨을 보이면 실축 위의 적분만 남는다. 이 글의 계산은 대부분 이 세 단계를 따르며, 경로마다 달라지는 것은 어떤 호를 붙이는가와 그 호 위의 적분이 왜 소멸하는가이다. 소멸의 근거는 대개 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="eo0ok" }, 곧 경로 위의 적분의 절댓값이 경로의 길이와 피적분함수의 최댓값의 곱 이하라는 부등식이고, 이것으로 부족한 Fourier integral에서는 [보조정리 3](#lem3){: data-lid="q8xvf" }을 쓴다.
 
 이 글에서 쓰는 유수정리는 다음 형태이다. $f$가 닫힌 경로 $\gamma$와 그 내부에서 유한 개의 극을 제외하고 holomorphic이고 극이 $\gamma$ 위에 놓이지 않으면, $\gamma$가 내부의 각 극을 한 번씩 반시계방향으로 도는 경우
 
 $$\oint_\gamma f(z)\dd{z} = 2\pi i\sum_j \operatorname{Res}_{z=z_j} f$$
 
-이다. 이는 $\gamma$와 그 내부를 포함하고 유한 개의 극을 제외하면 $f$가 holomorphic인 단순연결 영역 $\Omega$에 유수정리를 적용한 것이다. 이 글의 경로에서는 $\Omega$를 경로를 포함하는 원판이나 정사각형으로 잡을 수 있고, $\log$의 분지를 쓰는 [명제 11](#prop11)과 [예시 12](#ex12)에서는 절단선을 뺀 평면으로 잡는다. 이는 star-shaped이므로 단순연결이다. 극이 단순극이면 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="zzobd" }에 의하여 $\operatorname{Res}_{z=z_0}f = \lim_{z\to z_0}(z-z_0)f(z)$이고, $f=g/h$에서 $h(z_0)=0$, $h'(z_0)\neq0$, $g(z_0)\neq0$이면 $\operatorname{Res}_{z=z_0}f = g(z_0)/h'(z_0)$이다. 이상적분은 [\[미적분학\] §이상적분, ⁋정의 1](/ko/math/calculus/improper_integrals#def1){: data-lid="0z8wk" }로 정의하고, 수렴은 [\[미적분학\] §이상적분, ⁋명제 3](/ko/math/calculus/improper_integrals#prop3){: data-lid="rwtzk" }에 의하여 판정한다. 특히 양쪽이 무한대인 이상적분은 두 극한을 독립적으로 보내어 정의하므로, $\int_{-R}^{R}$에서 $R\to\infty$로 보낸 극한과 일반적으로는 다르다. 이 차이가 아래 여러 곳에서 실제로 문제가 된다.
+이다. 이는 $\gamma$와 그 내부를 포함하고 유한 개의 극을 제외하면 $f$가 holomorphic인 단순연결 영역 $\Omega$에 유수정리를 적용한 것이다. 이 글의 경로에서는 $\Omega$를 경로를 포함하는 원판이나 정사각형으로 잡을 수 있고, $\log$의 분지를 쓰는 [명제 11](#prop11){: data-lid="swb2s" }과 [예시 12](#ex12){: data-lid="01ui6" }에서는 절단선을 뺀 평면으로 잡는다. 이는 star-shaped이므로 단순연결이다. 극이 단순극이면 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="zzobd" }에 의하여 $\operatorname{Res}_{z=z_0}f = \lim_{z\to z_0}(z-z_0)f(z)$이고, $f=g/h$에서 $h(z_0)=0$, $h'(z_0)\neq0$, $g(z_0)\neq0$이면 $\operatorname{Res}_{z=z_0}f = g(z_0)/h'(z_0)$이다. 이상적분은 [\[미적분학\] §이상적분, ⁋정의 1](/ko/math/calculus/improper_integrals#def1){: data-lid="0z8wk" }로 정의하고, 수렴은 [\[미적분학\] §이상적분, ⁋명제 3](/ko/math/calculus/improper_integrals#prop3){: data-lid="rwtzk" }에 의하여 판정한다. 특히 양쪽이 무한대인 이상적분은 두 극한을 독립적으로 보내어 정의하므로, $\int_{-R}^{R}$에서 $R\to\infty$로 보낸 극한과 일반적으로는 다르다. 이 차이가 아래 여러 곳에서 실제로 문제가 된다.
 
 ## 유리함수의 무한적분
 

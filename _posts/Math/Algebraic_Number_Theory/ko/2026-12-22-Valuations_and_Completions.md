@@ -30,11 +30,11 @@ Field $\mathbb{K}$ 위의 *absolute value<sub>절댓값</sub>*는 다음의 세 
 
 둘째 조건으로부터 $\lvert 1\rvert=\lvert -1\rvert=1$이다. $0$이 아닌 모든 원소를 $1$로 보내는 absolute value를 *trivial*하다고 하고, 앞으로는 nontrivial absolute value만을 생각한다. $\lvert-\rvert$가 nonarchimedean이고 $\lvert x\rvert<\lvert y\rvert$라면 $\lvert x+y\rvert=\lvert y\rvert$이다. 만일 $\lvert x+y\rvert<\lvert y\rvert$라면 $\lvert y\rvert=\lvert (x+y)-x\rvert\leq\max(\lvert x+y\rvert,\lvert x\rvert)<\lvert y\rvert$가 되어 모순이기 때문이다. 
 
-Nonarchimedean absolute value는 valuation과 같은 것을 곱셈으로 적은 것이다. 실제로 valuation $v:\mathbb{K}^\times\rightarrow \mathbb{Z}$와 $0<c<1$에 대하여 ([\[가환대수학\] §정칙국소환, ⁋정의 6](/ko/math/commutative_algebra/regular_local_rings#def6)), $\lvert x\rvert=c^{v(x)}$와 $\lvert 0\rvert=0$은 nonarchimedean absolute value를 정의한다. 거꾸로 nonarchimedean absolute value $\lvert-\rvert$에 대하여 다음의 집합
+Nonarchimedean absolute value는 valuation과 같은 것을 곱셈으로 적은 것이다. 실제로 valuation $v:\mathbb{K}^\times\rightarrow \mathbb{Z}$와 $0<c<1$에 대하여 ([\[가환대수학\] §정칙국소환, ⁋정의 6](/ko/math/commutative_algebra/regular_local_rings#def6){: data-lid="xrd7n" }), $\lvert x\rvert=c^{v(x)}$와 $\lvert 0\rvert=0$은 nonarchimedean absolute value를 정의한다. 거꾸로 nonarchimedean absolute value $\lvert-\rvert$에 대하여 다음의 집합
 
 $$\mathcal{O}=\{x\in \mathbb{K}\mid \lvert x\rvert\leq 1\},\qquad \mathfrak{m}=\{x\in \mathbb{K}\mid \lvert x\rvert<1\}$$
 
-을 생각하면, $\mathcal{O}$는 valuation ring이고 $\mathfrak{m}$은 그 유일한 maximal ideal이다. 특히 $\lvert \mathbb{K}^\times\rvert$가 infinite cyclic group일 때 $\lvert-\rvert$를 *discrete*하다고 하자. 이 경우 $\lvert \mathbb{K}^\times\rvert$의 generator $0<c<1$에 대하여 $\lvert x\rvert=c^{v(x)}$로 정의된 $v$는 discrete valuation이고 $\mathcal{O}$는 DVR이다. ([\[가환대수학\] §인자, ⁋정의 5](/ko/math/commutative_algebra/divisors#def5)) 
+을 생각하면, $\mathcal{O}$는 valuation ring이고 $\mathfrak{m}$은 그 유일한 maximal ideal이다. 특히 $\lvert \mathbb{K}^\times\rvert$가 infinite cyclic group일 때 $\lvert-\rvert$를 *discrete*하다고 하자. 이 경우 $\lvert \mathbb{K}^\times\rvert$의 generator $0<c<1$에 대하여 $\lvert x\rvert=c^{v(x)}$로 정의된 $v$는 discrete valuation이고 $\mathcal{O}$는 DVR이다. ([\[가환대수학\] §인자, ⁋정의 5](/ko/math/commutative_algebra/divisors#def5){: data-lid="m0sxw" }) 
 
 ::: 명제 2
 $\mathbb{K}$ 위의 absolute value $\lvert-\rvert$가 nonarchimedean인 것과, 임의의 정수 $m$에 대하여 $\lvert m\rvert\leq 1$인 것이 동치이다. 
@@ -62,13 +62,13 @@ $\lvert x\rvert_i<1$인 것은 수열 $(x^k)$가 $\lvert-\rvert_i$가 정의하�
 이제 둘째 조건을 가정하자. $\lvert-\rvert_1$은 nontrivial이므로 $\lvert y\rvert_1>1$인 $y\in \mathbb{K}$가 존재하고, 가정을 $y^{-1}$에 적용하면 $\lvert y\rvert_2>1$이다. 임의의 $x\in \mathbb{K}^\times$에 대하여 $\lvert x\rvert_1=\lvert y\rvert_1^\alpha$인 실수 $\alpha$를 택하자. 정수 $m,n$이 $n>0$과 $m/n>\alpha$를 만족한다면 $\lvert x^ny^{-m}\rvert_1<1$이므로 $\lvert x^ny^{-m}\rvert_2<1$, 즉 $\lvert x\rvert_2<\lvert y\rvert_2^{m/n}$이다. 같은 방식으로 $m/n<\alpha$라면 $\lvert x\rvert_2>\lvert y\rvert_2^{m/n}$이므로, $\lvert x\rvert_2=\lvert y\rvert_2^\alpha$이다. 따라서 $\lvert y\rvert_2=\lvert y\rvert_1^s$인 $s>0$에 대하여 $\lvert x\rvert_2=\lvert y\rvert_1^{s\alpha}=\lvert x\rvert_1^s$이다. 
 :::
 
-이 동치조건들이 성립할 때 $\lvert-\rvert_1$과 $\lvert-\rvert_2$가 *equivalent*하다고 한다. 셋째 조건에 의하여 이는 equivalence relation이고, equivalent absolute value들은 모두 nonarchimedean이거나 모두 archimedean이다. ([명제 2](#prop2)) 반대로 서로 equivalent가 아닌 absolute value들은 다음의 의미에서 독립적이다. 
+이 동치조건들이 성립할 때 $\lvert-\rvert_1$과 $\lvert-\rvert_2$가 *equivalent*하다고 한다. 셋째 조건에 의하여 이는 equivalence relation이고, equivalent absolute value들은 모두 nonarchimedean이거나 모두 archimedean이다. ([명제 2](#prop2){: data-lid="220cc" }) 반대로 서로 equivalent가 아닌 absolute value들은 다음의 의미에서 독립적이다. 
 
 ::: 정리 4 (Weak approximation)
 $\mathbb{K}$ 위의 nontrivial absolute value들 $\lvert-\rvert_1,\ldots,\lvert-\rvert_r$이 어느 둘도 equivalent가 아니라 하자. 그럼 임의의 $a_1,\ldots,a_r\in \mathbb{K}$와 $\varepsilon>0$에 대하여, 모든 $i$에 대해 $\lvert x-a_i\rvert_i<\varepsilon$을 만족하는 $x\in \mathbb{K}$가 존재한다. 
 :::
 ::: 증명
-$r=1$이면 자명하므로 $r\geq 2$라 하자. 우선 $\lvert z\rvert_1>1$이고 모든 $i\geq 2$에 대하여 $\lvert z\rvert_i<1$인 $z\in \mathbb{K}$가 존재함을 $r$에 대한 귀납법으로 보이자. $r=2$일 때, [명제 3](#prop3)에 의하여 $\lvert a\rvert_1<1$, $\lvert a\rvert_2\geq 1$인 $a$와 $\lvert b\rvert_2<1$, $\lvert b\rvert_1\geq 1$인 $b$가 존재하므로 $z=b/a$로 두면 된다. $r\geq 3$일 때, 귀납적 가정에 의하여 $\lvert z\rvert_1>1$이고 $2\leq i\leq r-1$에 대하여 $\lvert z\rvert_i<1$인 $z$와, $\lvert w\rvert_1>1$이고 $\lvert w\rvert_r<1$인 $w$를 택하자. $\lvert z\rvert_r\leq 1$이라면 충분히 큰 $k$에 대하여 $z^kw$가 원하는 원소이다. $\lvert z\rvert_r>1$이라면 $t_k=z^k/(1+z^k)$은 $k\rightarrow\infty$일 때 $\lvert-\rvert_1$과 $\lvert-\rvert_r$에 대해서는 $1$로, $2\leq i\leq r-1$인 $\lvert-\rvert_i$에 대해서는 $0$으로 수렴하므로, 충분히 큰 $k$에 대하여 $t_kw$가 원하는 원소이다. 
+$r=1$이면 자명하므로 $r\geq 2$라 하자. 우선 $\lvert z\rvert_1>1$이고 모든 $i\geq 2$에 대하여 $\lvert z\rvert_i<1$인 $z\in \mathbb{K}$가 존재함을 $r$에 대한 귀납법으로 보이자. $r=2$일 때, [명제 3](#prop3){: data-lid="vnnqm" }에 의하여 $\lvert a\rvert_1<1$, $\lvert a\rvert_2\geq 1$인 $a$와 $\lvert b\rvert_2<1$, $\lvert b\rvert_1\geq 1$인 $b$가 존재하므로 $z=b/a$로 두면 된다. $r\geq 3$일 때, 귀납적 가정에 의하여 $\lvert z\rvert_1>1$이고 $2\leq i\leq r-1$에 대하여 $\lvert z\rvert_i<1$인 $z$와, $\lvert w\rvert_1>1$이고 $\lvert w\rvert_r<1$인 $w$를 택하자. $\lvert z\rvert_r\leq 1$이라면 충분히 큰 $k$에 대하여 $z^kw$가 원하는 원소이다. $\lvert z\rvert_r>1$이라면 $t_k=z^k/(1+z^k)$은 $k\rightarrow\infty$일 때 $\lvert-\rvert_1$과 $\lvert-\rvert_r$에 대해서는 $1$로, $2\leq i\leq r-1$인 $\lvert-\rvert_i$에 대해서는 $0$으로 수렴하므로, 충분히 큰 $k$에 대하여 $t_kw$가 원하는 원소이다. 
 
 이제 같은 방식으로 각각의 $i$에 대하여 $\lvert z_i\rvert_i>1$이고 $j\neq i$이면 $\lvert z_i\rvert_j<1$인 $z_i$를 택하자. $z_i^k/(1+z_i^k)$는 $k\rightarrow \infty$일 때 $\lvert-\rvert_i$에 대해서는 $1$로, $j\neq i$인 $\lvert-\rvert_j$에 대해서는 $0$으로 수렴한다. 따라서 충분히 큰 $k$에 대하여 $x=\sum_ia_iz_i^k/(1+z_i^k)$로 두면 된다. 
 :::
@@ -92,7 +92,7 @@ Absolute value를 보존하는 $\varphi:\mathbb{K}\rightarrow \mathbb{F}$가 주
 
 이러한 $\widehat{\mathbb{K}}$는 둘째 주장에 의하여 유일하고, 이를 $\lvert-\rvert$에 대한 $\mathbb{K}$의 *completion*이라 부른다. $\lvert-\rvert$를 이와 equivalent인 absolute value로 바꾸어도 Cauchy sequence와 수렴이 변하지 않으므로 $\widehat{\mathbb{K}}$는 변하지 않는다. 
 
-Nonarchimedean인 경우 위의 completion을 ring의 completion과 비교하자. ([\[가환대수학\] §완비화, ⁋정의 1](/ko/math/commutative_algebra/completion#def1)) 
+Nonarchimedean인 경우 위의 completion을 ring의 completion과 비교하자. ([\[가환대수학\] §완비화, ⁋정의 1](/ko/math/commutative_algebra/completion#def1){: data-lid="gx7kc" }) 
 
 ::: 명제 6
 $\lvert-\rvert$가 $\mathbb{K}$ 위의 discrete absolute value이고, $\mathcal{O}$와 $\mathfrak{m}=(\pi)$가 그 valuation ring과 maximal ideal이라 하자. 그럼 $\widehat{\mathbb{K}}$의 absolute value는 discrete이고 $\lvert\widehat{\mathbb{K}}^\times\rvert=\lvert \mathbb{K}^\times\rvert$이다. 또, $\widehat{\mathbb{K}}$의 valuation ring $\widehat{\mathcal{O}}$와 maximal ideal $\widehat{\mathfrak{m}}$에 대하여 $\widehat{\mathfrak{m}}=\pi\widehat{\mathcal{O}}$이고, 임의의 $k\geq 1$에 대하여 
@@ -102,7 +102,7 @@ $$\mathcal{O}/\mathfrak{m}^k\cong\widehat{\mathcal{O}}/\widehat{\mathfrak{m}}^k,
 이다. 
 :::
 ::: 증명
-[명제 2](#prop2)에 의하여 $\widehat{\mathbb{K}}$의 absolute value는 nonarchimedean이다. $x\in\widehat{\mathbb{K}}^\times$에 대하여 $\lvert x-y\rvert<\lvert x\rvert$인 $y\in \mathbb{K}$를 택하면 $\lvert y\rvert=\lvert x\rvert$이므로 $\lvert\widehat{\mathbb{K}}^\times\rvert=\lvert \mathbb{K}^\times\rvert$이다. 특히 $\pi$는 $\widehat{\mathfrak{m}}$의 원소 중 absolute value가 가장 큰 것이므로 $\widehat{\mathfrak{m}}=\pi\widehat{\mathcal{O}}$이고, $\widehat{\mathfrak{m}}^k=\{x\mid \lvert x\rvert\leq \lvert\pi\rvert^k\}$이다. 
+[명제 2](#prop2){: data-lid="9c6h5" }에 의하여 $\widehat{\mathbb{K}}$의 absolute value는 nonarchimedean이다. $x\in\widehat{\mathbb{K}}^\times$에 대하여 $\lvert x-y\rvert<\lvert x\rvert$인 $y\in \mathbb{K}$를 택하면 $\lvert y\rvert=\lvert x\rvert$이므로 $\lvert\widehat{\mathbb{K}}^\times\rvert=\lvert \mathbb{K}^\times\rvert$이다. 특히 $\pi$는 $\widehat{\mathfrak{m}}$의 원소 중 absolute value가 가장 큰 것이므로 $\widehat{\mathfrak{m}}=\pi\widehat{\mathcal{O}}$이고, $\widehat{\mathfrak{m}}^k=\{x\mid \lvert x\rvert\leq \lvert\pi\rvert^k\}$이다. 
 
 따라서 $\mathcal{O}\cap\widehat{\mathfrak{m}}^k=\mathfrak{m}^k$이고, 임의의 $x\in\widehat{\mathcal{O}}$에 대하여 $\lvert x-y\rvert\leq \lvert \pi\rvert^k$인 $y\in \mathbb{K}$는 $\mathcal{O}$에 속하므로 $\mathcal{O}/\mathfrak{m}^k\rightarrow\widehat{\mathcal{O}}/\widehat{\mathfrak{m}}^k$는 isomorphism이다. 이제 canonical homomorphism $\widehat{\mathcal{O}}\rightarrow\varprojlim_k\widehat{\mathcal{O}}/\widehat{\mathfrak{m}}^k$의 kernel은 $\bigcap_k\widehat{\mathfrak{m}}^k=0$이다. 또 우변의 원소 $(\overline{x_k})_k$가 주어졌다면 $x_{k+1}-x_k\in\widehat{\mathfrak{m}}^k$이므로 $(x_k)$는 Cauchy sequence이고, 그 극한은 주어진 원소로 보내진다. 
 :::
@@ -114,7 +114,7 @@ $$\sum_{i=m}^\infty a_i\pi^i,\qquad a_i\in S,\quad a_m\neq 0$$
 으로 유일하게 나타난다. $x\in\widehat{\mathcal{O}}$에 대하여 $x\equiv a_0\pmod{\pi}$인 $a_0\in S$가 유일하게 존재하고, $(x-a_0)/\pi$에 같은 과정을 반복하면 되기 때문이다. 
 
 ::: 예시 7
-Prime $p$에 대하여, 유리수 $x\neq 0$을 $x=p^{v_p(x)}a/b$ ($p\nmid ab$)로 쓰고 $\lvert x\rvert_p=p^{-v_p(x)}$라 하자. 이에 대한 $\mathbb{Q}$의 completion을 $\mathbb{Q}_p$, 그 valuation ring을 $\mathbb{Z}_p$로 적고, 각각의 원소를 *$p$-adic number*, *$p$-adic integer*라 부른다. $\lvert-\rvert_p$의 $\mathbb{Q}$에서의 valuation ring은 $\mathbb{Z}_{(p)}$이고 $\mathbb{Z}_{(p)}/p^k\mathbb{Z}_{(p)}\cong \mathbb{Z}/p^k\mathbb{Z}$이므로 [명제 6](#prop6)에 의하여 $\mathbb{Z}_p\cong\varprojlim_k \mathbb{Z}/p^k\mathbb{Z}$이다. 
+Prime $p$에 대하여, 유리수 $x\neq 0$을 $x=p^{v_p(x)}a/b$ ($p\nmid ab$)로 쓰고 $\lvert x\rvert_p=p^{-v_p(x)}$라 하자. 이에 대한 $\mathbb{Q}$의 completion을 $\mathbb{Q}_p$, 그 valuation ring을 $\mathbb{Z}_p$로 적고, 각각의 원소를 *$p$-adic number*, *$p$-adic integer*라 부른다. $\lvert-\rvert_p$의 $\mathbb{Q}$에서의 valuation ring은 $\mathbb{Z}_{(p)}$이고 $\mathbb{Z}_{(p)}/p^k\mathbb{Z}_{(p)}\cong \mathbb{Z}/p^k\mathbb{Z}$이므로 [명제 6](#prop6){: data-lid="vcddm" }에 의하여 $\mathbb{Z}_p\cong\varprojlim_k \mathbb{Z}/p^k\mathbb{Z}$이다. 
 
 $S=\{0,1,\ldots,p-1\}$에 대한 급수로 $\mathbb{Z}_p$의 원소를 나타내면 가령 
 
@@ -141,14 +141,14 @@ $$m^k=\sum_{i=0}^{r}a_in^i,\qquad 0\leq a_i<n,\quad r\leq \frac{k\log m}{\log n}
 
 $$\lvert m\rvert^k\leq (r+1)n\max(1,\lvert n\rvert)^r\leq\left(\frac{k\log m}{\log n}+1\right)n\max(1,\lvert n\rvert)^{k\log m/\log n}$$
 
-이고, 양변의 $k$제곱근을 취한 후 $k\rightarrow \infty$로 보내면 $\lvert m\rvert\leq\max(1,\lvert n\rvert)^{\log m/\log n}$을 얻는다. [명제 2](#prop2)에 의하여 $\lvert m\rvert>1$인 정수 $m>1$이 존재하므로, 이 부등식에서 모든 정수 $n>1$에 대하여 $\lvert n\rvert>1$이어야 한다. 그럼 임의의 $m,n>1$에 대하여 $\lvert m\rvert^{1/\log m}\leq \lvert n\rvert^{1/\log n}$이고, $m$과 $n$을 바꾸면 등호를 얻는다. 이 공통의 값을 $e^s$이라 하면 $s>0$이고 $\lvert n\rvert=n^s$이다. 따라서 임의의 $x\in \mathbb{Q}$에 대하여 $\lvert x\rvert=\lvert x\rvert_\infty^s$이다. 
+이고, 양변의 $k$제곱근을 취한 후 $k\rightarrow \infty$로 보내면 $\lvert m\rvert\leq\max(1,\lvert n\rvert)^{\log m/\log n}$을 얻는다. [명제 2](#prop2){: data-lid="nodct" }에 의하여 $\lvert m\rvert>1$인 정수 $m>1$이 존재하므로, 이 부등식에서 모든 정수 $n>1$에 대하여 $\lvert n\rvert>1$이어야 한다. 그럼 임의의 $m,n>1$에 대하여 $\lvert m\rvert^{1/\log m}\leq \lvert n\rvert^{1/\log n}$이고, $m$과 $n$을 바꾸면 등호를 얻는다. 이 공통의 값을 $e^s$이라 하면 $s>0$이고 $\lvert n\rvert=n^s$이다. 따라서 임의의 $x\in \mathbb{Q}$에 대하여 $\lvert x\rvert=\lvert x\rvert_\infty^s$이다. 
 :::
 
 이제 number field $\mathbb{K}$를 생각하자. $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal $\mathfrak{p}$는 다음의 absolute value
 
 $$\lvert x\rvert_\mathfrak{p}=\mathfrak{N}(\mathfrak{p})^{-v_\mathfrak{p}(x)}$$
 
-를 정의하고, 이는 discrete이다. 또, embedding $\sigma:\mathbb{K}\rightarrow \mathbb{C}$는 archimedean absolute value $\lvert \sigma(x)\rvert$를 정의하며, 서로 복소켤레인 두 embedding은 같은 absolute value를 정의한다. [정리 8](#thm8)을 일반화하면 이들이 전부라는 것을 알 수 있다. 
+를 정의하고, 이는 discrete이다. 또, embedding $\sigma:\mathbb{K}\rightarrow \mathbb{C}$는 archimedean absolute value $\lvert \sigma(x)\rvert$를 정의하며, 서로 복소켤레인 두 embedding은 같은 absolute value를 정의한다. [정리 8](#thm8){: data-lid="wooyl" }을 일반화하면 이들이 전부라는 것을 알 수 있다. 
 
 ::: 정리 9
 Number field $\mathbb{K}$ 위의 임의의 nontrivial absolute value는 다음 중 정확히 하나와 equivalent이다. 
@@ -160,20 +160,20 @@ Number field $\mathbb{K}$ 위의 임의의 nontrivial absolute value는 다음 �
 또, $\mathbb{K}$의 completion은 둘째 경우 $\mathbb{R}$, 셋째 경우 $\mathbb{C}$이다. 
 :::
 ::: 증명
-$\lvert-\rvert$가 nonarchimedean이고 그 valuation ring과 maximal ideal이 $\mathcal{O},\mathfrak{m}$이라 하자. $\mathcal{O}$는 $\mathbb{Z}$를 포함하고 integrally closed이므로 ([\[가환대수학\] §인자, ⁋명제 6](/ko/math/commutative_algebra/divisors#prop6)) $\mathcal{O}_\mathbb{K}\subseteq \mathcal{O}$이다. $\mathfrak{p}=\mathfrak{m}\cap \mathcal{O}_\mathbb{K}$는 prime ideal이고, 만일 $\mathfrak{p}=0$이라면 $\mathcal{O}_\mathbb{K}$의 $0$이 아닌 원소들의 absolute value가 모두 $1$이므로 $\lvert-\rvert$는 trivial이 되어 모순이다. $x\in \mathbb{K}^\times$가 $v_\mathfrak{p}(x)=0$을 만족한다면 $x$는 $(\mathcal{O}_\mathbb{K})_\mathfrak{p}$의 unit이므로 $\mathcal{O}_\mathbb{K}\setminus \mathfrak{p}$의 두 원소의 비이고, 따라서 $\lvert x\rvert=1$이다. 그럼 $v_\mathfrak{p}(\pi)=1$인 $\pi$에 대하여 $\lvert x\rvert=\lvert\pi\rvert^{v_\mathfrak{p}(x)}$이므로 $\lvert-\rvert$는 $\lvert-\rvert_\mathfrak{p}$와 equivalent이다. 서로 다른 $\mathfrak{p},\mathfrak{q}$에 대하여 $x\in \mathfrak{p}\setminus \mathfrak{q}$를 택하면 $\lvert x\rvert_\mathfrak{p}<1$이고 $\lvert x\rvert_\mathfrak{q}=1$이므로 $\mathfrak{p}$는 유일하다. 
+$\lvert-\rvert$가 nonarchimedean이고 그 valuation ring과 maximal ideal이 $\mathcal{O},\mathfrak{m}$이라 하자. $\mathcal{O}$는 $\mathbb{Z}$를 포함하고 integrally closed이므로 ([\[가환대수학\] §인자, ⁋명제 6](/ko/math/commutative_algebra/divisors#prop6){: data-lid="o58h8" }) $\mathcal{O}_\mathbb{K}\subseteq \mathcal{O}$이다. $\mathfrak{p}=\mathfrak{m}\cap \mathcal{O}_\mathbb{K}$는 prime ideal이고, 만일 $\mathfrak{p}=0$이라면 $\mathcal{O}_\mathbb{K}$의 $0$이 아닌 원소들의 absolute value가 모두 $1$이므로 $\lvert-\rvert$는 trivial이 되어 모순이다. $x\in \mathbb{K}^\times$가 $v_\mathfrak{p}(x)=0$을 만족한다면 $x$는 $(\mathcal{O}_\mathbb{K})_\mathfrak{p}$의 unit이므로 $\mathcal{O}_\mathbb{K}\setminus \mathfrak{p}$의 두 원소의 비이고, 따라서 $\lvert x\rvert=1$이다. 그럼 $v_\mathfrak{p}(\pi)=1$인 $\pi$에 대하여 $\lvert x\rvert=\lvert\pi\rvert^{v_\mathfrak{p}(x)}$이므로 $\lvert-\rvert$는 $\lvert-\rvert_\mathfrak{p}$와 equivalent이다. 서로 다른 $\mathfrak{p},\mathfrak{q}$에 대하여 $x\in \mathfrak{p}\setminus \mathfrak{q}$를 택하면 $\lvert x\rvert_\mathfrak{p}<1$이고 $\lvert x\rvert_\mathfrak{q}=1$이므로 $\mathfrak{p}$는 유일하다. 
 
-이제 $\lvert-\rvert$가 archimedean이라 하자. [명제 2](#prop2)와 [정리 8](#thm8)에 의하여 이를 $\mathbb{Q}$로 제한한 것은 적당한 $s>0$에 대하여 $\lvert-\rvert_\infty^s$이다. 따라서 $\mathbb{K}$의 completion $\widehat{\mathbb{K}}$에서의 $\mathbb{Q}$의 closure는 absolute value $\lvert-\rvert_\infty^s$가 주어진 $\mathbb{R}$이다. $\mathbb{K}=\mathbb{Q}(\theta)$라 하면 $\mathbb{E}=\mathbb{R}(\theta)\subseteq\widehat{\mathbb{K}}$는 $\mathbb{R}$의 finite extension이므로, $\mathbb{R}$을 고정하는 isomorphism을 통해 $\mathbb{R}$ 또는 $\mathbb{C}$와 같은 것으로 볼 수 있다. 이 때 $\mathbb{K}\subseteq \mathbb{E}$는 embedding $\sigma:\mathbb{K}\rightarrow \mathbb{C}$를 정의한다. 
+이제 $\lvert-\rvert$가 archimedean이라 하자. [명제 2](#prop2){: data-lid="uhwcp" }와 [정리 8](#thm8){: data-lid="sxdtb" }에 의하여 이를 $\mathbb{Q}$로 제한한 것은 적당한 $s>0$에 대하여 $\lvert-\rvert_\infty^s$이다. 따라서 $\mathbb{K}$의 completion $\widehat{\mathbb{K}}$에서의 $\mathbb{Q}$의 closure는 absolute value $\lvert-\rvert_\infty^s$가 주어진 $\mathbb{R}$이다. $\mathbb{K}=\mathbb{Q}(\theta)$라 하면 $\mathbb{E}=\mathbb{R}(\theta)\subseteq\widehat{\mathbb{K}}$는 $\mathbb{R}$의 finite extension이므로, $\mathbb{R}$을 고정하는 isomorphism을 통해 $\mathbb{R}$ 또는 $\mathbb{C}$와 같은 것으로 볼 수 있다. 이 때 $\mathbb{K}\subseteq \mathbb{E}$는 embedding $\sigma:\mathbb{K}\rightarrow \mathbb{C}$를 정의한다. 
 
 $\mathbb{E}$ 위에서 $\lvert z\rvert=\lvert z\rvert_\infty^s$임을 보이자. $\mathbb{E}=\mathbb{R}$이면 자명하다. $\mathbb{E}=\mathbb{C}$라면 $\lvert z\rvert_\infty=1$인 $z$에 대하여 보이면 충분하다. 이러한 $z$의 임의의 거듭제곱을 $z^k=a_k+b_ki$라 쓰면 $\lvert z\rvert^k\leq \lvert a_k\rvert+\lvert b_k\rvert\lvert i\rvert\leq 1+\lvert i\rvert$이므로 $\lvert z\rvert\leq 1$이고, 같은 결과를 $z^{-1}$에 적용하면 $\lvert z\rvert=1$이다. 따라서 $\lvert x\rvert=\lvert\sigma(x)\rvert_\infty^s$이다. 이로부터 $\mathbb{E}$는 complete이고 $\mathbb{K}$를 포함하므로 $\widehat{\mathbb{K}}=\mathbb{E}$이며, $\sigma$가 real embedding이면 $\mathbb{K}$의 closure가 $\mathbb{R}$에 포함되므로 $\mathbb{E}=\mathbb{R}$이고, complex embedding이면 $\mathbb{E}=\mathbb{C}$이다. 
 
-마지막으로 두 embedding $\sigma,\tau$가 equivalent absolute value를 정의한다 하자. $\mathbb{Q}$로 제한하면 $\lvert\sigma(x)\rvert_\infty=\lvert\tau(x)\rvert_\infty$이므로, [명제 5](#prop5)에 의하여 $\tau\circ\sigma^{-1}$은 $\sigma(\mathbb{K})$와 $\tau(\mathbb{K})$의 closure들 사이의 absolute value를 보존하는 isomorphism으로 확장된다. 이 isomorphism은 $\mathbb{Q}$의 closure인 $\mathbb{R}$을 고정하므로 항등함수이거나 복소켤레이고, 따라서 $\tau=\sigma$이거나 $\tau=\overline{\sigma}$이다. 
+마지막으로 두 embedding $\sigma,\tau$가 equivalent absolute value를 정의한다 하자. $\mathbb{Q}$로 제한하면 $\lvert\sigma(x)\rvert_\infty=\lvert\tau(x)\rvert_\infty$이므로, [명제 5](#prop5){: data-lid="jfow7" }에 의하여 $\tau\circ\sigma^{-1}$은 $\sigma(\mathbb{K})$와 $\tau(\mathbb{K})$의 closure들 사이의 absolute value를 보존하는 isomorphism으로 확장된다. 이 isomorphism은 $\mathbb{Q}$의 closure인 $\mathbb{R}$을 고정하므로 항등함수이거나 복소켤레이고, 따라서 $\tau=\sigma$이거나 $\tau=\overline{\sigma}$이다. 
 :::
 
 ::: 정의 10
 Number field $\mathbb{K}$ 위의 nontrivial absolute value들의 equivalence class를 $\mathbb{K}$의 *place*라 부른다. Nonarchimedean absolute value로 정의되는 place를 *finite place*, archimedean absolute value로 정의되는 place를 *infinite place*라 하고, infinite place는 대응되는 embedding에 따라 *real place*와 *complex place*로 나눈다. 
 :::
 
-[정리 9](#thm9)에 의하여 finite place는 $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal과 같은 것이고, real place는 $r_1$개, complex place는 $r_2$개이다. Place $v$에 대한 $\mathbb{K}$의 completion을 $\mathbb{K}_v$로 적는다. $v$가 finite place라면 그 valuation ring을 $\mathcal{O}_v$로 적고, $v$가 $\mathfrak{p}$에 대응될 때에는 이들을 $\mathbb{K}_\mathfrak{p}$, $\mathcal{O}_\mathfrak{p}$로도 적는다. $\lvert-\rvert_\mathfrak{p}$의 $\mathbb{K}$에서의 valuation ring은 $(\mathcal{O}_\mathbb{K})_\mathfrak{p}$이므로, [명제 6](#prop6)에 의하여 $\mathcal{O}_\mathfrak{p}$의 maximal ideal은 $\mathfrak{p}\mathcal{O}_\mathfrak{p}$이고 다음의 isomorphism
+[정리 9](#thm9){: data-lid="b2o4v" }에 의하여 finite place는 $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal과 같은 것이고, real place는 $r_1$개, complex place는 $r_2$개이다. Place $v$에 대한 $\mathbb{K}$의 completion을 $\mathbb{K}_v$로 적는다. $v$가 finite place라면 그 valuation ring을 $\mathcal{O}_v$로 적고, $v$가 $\mathfrak{p}$에 대응될 때에는 이들을 $\mathbb{K}_\mathfrak{p}$, $\mathcal{O}_\mathfrak{p}$로도 적는다. $\lvert-\rvert_\mathfrak{p}$의 $\mathbb{K}$에서의 valuation ring은 $(\mathcal{O}_\mathbb{K})_\mathfrak{p}$이므로, [명제 6](#prop6){: data-lid="nahtq" }에 의하여 $\mathcal{O}_\mathfrak{p}$의 maximal ideal은 $\mathfrak{p}\mathcal{O}_\mathfrak{p}$이고 다음의 isomorphism
 
 $$\mathcal{O}_\mathbb{K}/\mathfrak{p}^k\cong \mathcal{O}_\mathfrak{p}/\mathfrak{p}^k\mathcal{O}_\mathfrak{p},\qquad \mathcal{O}_\mathfrak{p}\cong\varprojlim_k \mathcal{O}_\mathbb{K}/\mathfrak{p}^k\tag{1}$$
 
@@ -181,13 +181,13 @@ $$\mathcal{O}_\mathbb{K}/\mathfrak{p}^k\cong \mathcal{O}_\mathfrak{p}/\mathfrak{
 
 ## Hensel의 보조정리와 unit group
 
-$\mathcal{O}_\mathfrak{p}$를 사용하는 가장 큰 이점은 $\mathfrak{p}$의 거듭제곱을 법으로 하는 합동식의 해로부터 실제 해를 얻을 수 있다는 것이다. $\mathcal{O}_\mathfrak{p}$는 $\mathfrak{p}\mathcal{O}_\mathfrak{p}$에 대하여 complete ring이므로 [\[가환대수학\] §완비화의 성질들, ⁋정리 7](/ko/math/commutative_algebra/properties_of_completion#thm7)을 적용할 수 있다. 즉 $f\in \mathcal{O}_\mathfrak{p}[\x]$와 $a\in \mathcal{O}_\mathfrak{p}$가 $f'(a)\neq 0$과 
+$\mathcal{O}_\mathfrak{p}$를 사용하는 가장 큰 이점은 $\mathfrak{p}$의 거듭제곱을 법으로 하는 합동식의 해로부터 실제 해를 얻을 수 있다는 것이다. $\mathcal{O}_\mathfrak{p}$는 $\mathfrak{p}\mathcal{O}_\mathfrak{p}$에 대하여 complete ring이므로 [\[가환대수학\] §완비화의 성질들, ⁋정리 7](/ko/math/commutative_algebra/properties_of_completion#thm7){: data-lid="q17p5" }을 적용할 수 있다. 즉 $f\in \mathcal{O}_\mathfrak{p}[\x]$와 $a\in \mathcal{O}_\mathfrak{p}$가 $f'(a)\neq 0$과 
 
 $$f(a)\equiv 0\pmod{f'(a)^2\mathfrak{p}}\tag{2}$$
 
 를 만족한다면 $f(b)=0$이고 $b\equiv a\pmod{f'(a)\mathfrak{p}}$인 $b\in \mathcal{O}_\mathfrak{p}$가 유일하게 존재한다. 특히 $f$의 residue field에서의 image의 중근이 아닌 해는 $f$의 해로 유일하게 lift된다. 
 
-이를 이용하여 $\mathcal{O}_\mathfrak{p}^\times$의 구조를 살펴보자. $m\geq 1$에 대하여 $U_\mathfrak{p}^{(m)}=1+\mathfrak{p}^m\mathcal{O}_\mathfrak{p}$라 하고, $U_\mathfrak{p}^{(0)}=\mathcal{O}_\mathfrak{p}^\times$라 하자. $\pi$가 $\mathcal{O}_\mathfrak{p}$의 uniformizer라면 $\mathbb{K}_\mathfrak{p}^\times=\pi^\mathbb{Z}\times \mathcal{O}_\mathfrak{p}^\times$이므로 ([\[가환대수학\] §인자, ⁋명제 8](/ko/math/commutative_algebra/divisors#prop8)), $\mathbb{K}_\mathfrak{p}^\times$를 이해하는 것은 이들을 이해하는 것과 같다. 
+이를 이용하여 $\mathcal{O}_\mathfrak{p}^\times$의 구조를 살펴보자. $m\geq 1$에 대하여 $U_\mathfrak{p}^{(m)}=1+\mathfrak{p}^m\mathcal{O}_\mathfrak{p}$라 하고, $U_\mathfrak{p}^{(0)}=\mathcal{O}_\mathfrak{p}^\times$라 하자. $\pi$가 $\mathcal{O}_\mathfrak{p}$의 uniformizer라면 $\mathbb{K}_\mathfrak{p}^\times=\pi^\mathbb{Z}\times \mathcal{O}_\mathfrak{p}^\times$이므로 ([\[가환대수학\] §인자, ⁋명제 8](/ko/math/commutative_algebra/divisors#prop8){: data-lid="dhu1q" }), $\mathbb{K}_\mathfrak{p}^\times$를 이해하는 것은 이들을 이해하는 것과 같다. 
 
 ::: 명제 11
 $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal $\mathfrak{p}$에 대하여 $q=\mathfrak{N}(\mathfrak{p})$라 하자. 그럼 다음이 성립한다. 
@@ -211,7 +211,7 @@ $p$가 홀수 prime이고 $u\in \mathbb{Z}_p^\times$라 하자. $\x^2-u$에 Hens
 
 $$2+1\cdot 5+2\cdot 5^2+1\cdot 5^3+3\cdot 5^4+4\cdot 5^5+\cdots$$
 
-이다. $p=2$일 때 [명제 11](#prop11)의 셋째 결과는 $u\equiv 1\pmod{8}$인 $u$가 $\mathbb{Q}_2$에서 제곱이라는 것이고, 홀수의 제곱은 항상 법 $8$에 대하여 $1$과 합동이므로 그 역도 성립한다. 따라서 $\mathbb{Q}_p^\times/(\mathbb{Q}_p^\times)^2$의 order는 $p$가 홀수이면 $4$, $p=2$이면 $8$이다. 
+이다. $p=2$일 때 [명제 11](#prop11){: data-lid="p4zxi" }의 셋째 결과는 $u\equiv 1\pmod{8}$인 $u$가 $\mathbb{Q}_2$에서 제곱이라는 것이고, 홀수의 제곱은 항상 법 $8$에 대하여 $1$과 합동이므로 그 역도 성립한다. 따라서 $\mathbb{Q}_p^\times/(\mathbb{Q}_p^\times)^2$의 order는 $p$가 홀수이면 $4$, $p=2$이면 $8$이다. 
 
 이제 다음의 polynomial
 
@@ -232,7 +232,7 @@ $$\lVert x\rVert_v=\begin{cases}\mathfrak{N}(\mathfrak{p})^{-v_\mathfrak{p}(x)}&
 으로 정의하고, 이를 $v$의 *normalized absolute value*라 부른다. 여기서 $\lVert 0\rVert_v=0$으로 둔다. 
 :::
 
-$v$가 complex place인 경우 $\lVert-\rVert_v$는 $\lVert 1+1\rVert_v=4$이므로 삼각부등식을 만족하지 않고, 따라서 [정의 1](#def1)의 의미에서의 absolute value가 아니라 그 제곱이다. 그럼에도 이를 택하는 것은 두 embedding $\sigma$와 $\overline{\sigma}$의 기여를 모두 세기 위해서이다. 
+$v$가 complex place인 경우 $\lVert-\rVert_v$는 $\lVert 1+1\rVert_v=4$이므로 삼각부등식을 만족하지 않고, 따라서 [정의 1](#def1){: data-lid="1ci5a" }의 의미에서의 absolute value가 아니라 그 제곱이다. 그럼에도 이를 택하는 것은 두 embedding $\sigma$와 $\overline{\sigma}$의 기여를 모두 세기 위해서이다. 
 
 ::: 정리 14 (Product formula)
 임의의 $x\in \mathbb{K}^\times$에 대하여, 유한 개를 제외한 모든 place $v$에서 $\lVert x\rVert_v=1$이고 
@@ -246,10 +246,10 @@ Infinite place는 유한히 많고, $x\mathcal{O}_\mathbb{K}$의 분해에 나�
 
 $$\prod_{v\mid\infty}\lVert x\rVert_v=\prod_{\sigma:\mathbb{K}\rightarrow \mathbb{C}}\lvert\sigma(x)\rvert=\lvert N_{\mathbb{K}/\mathbb{Q}}(x)\rvert$$
 
-이고 ([§수체와 정수환, ⁋명제 4](/ko/math/algebraic_number_theory/number_fields#prop4)), finite place에 대한 곱은 $\prod_\mathfrak{p}\mathfrak{N}(\mathfrak{p})^{-v_\mathfrak{p}(x)}=\mathfrak{N}(x\mathcal{O}_\mathbb{K})^{-1}$이다. [§Different와 분기, ⁋명제 3](/ko/math/algebraic_number_theory/different_and_ramification#prop3)의 둘째 결과에 의하여 $\mathfrak{N}(x\mathcal{O}_\mathbb{K})=\lvert N_{\mathbb{K}/\mathbb{Q}}(x)\rvert$이므로 원하는 식을 얻는다. 
+이고 ([§수체와 정수환, ⁋명제 4](/ko/math/algebraic_number_theory/number_fields#prop4){: data-lid="4wzl3" }), finite place에 대한 곱은 $\prod_\mathfrak{p}\mathfrak{N}(\mathfrak{p})^{-v_\mathfrak{p}(x)}=\mathfrak{N}(x\mathcal{O}_\mathbb{K})^{-1}$이다. [§Different와 분기, ⁋명제 3](/ko/math/algebraic_number_theory/different_and_ramification#prop3){: data-lid="t23zi" }의 둘째 결과에 의하여 $\mathfrak{N}(x\mathcal{O}_\mathbb{K})=\lvert N_{\mathbb{K}/\mathbb{Q}}(x)\rvert$이므로 원하는 식을 얻는다. 
 :::
 
-증명에서 $v\mid\infty$는 $v$가 infinite place라는 뜻이다. [정리 14](#thm14)는 유리함수의 zero와 pole의 개수가 중복도를 세었을 때 서로 같다는 것에 대응되는 식이다. $\mathbb{K}=\mathbb{Q}$인 경우 이는 $x=\pm\prod_pp^{v_p(x)}$라는 것과 같다. 
+증명에서 $v\mid\infty$는 $v$가 infinite place라는 뜻이다. [정리 14](#thm14){: data-lid="e97c6" }는 유리함수의 zero와 pole의 개수가 중복도를 세었을 때 서로 같다는 것에 대응되는 식이다. $\mathbb{K}=\mathbb{Q}$인 경우 이는 $x=\pm\prod_pp^{v_p(x)}$라는 것과 같다. 
 
 ---
 

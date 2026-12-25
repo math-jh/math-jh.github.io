@@ -59,7 +59,7 @@ $$U(\mathfrak{g})=\T(\mathfrak{g})/\mathfrak{I}$$
 를 $\mathfrak{g}$의 *universal enveloping algebra<sub>보편 포락 대수</sub>*라 부른다. 합성 $\mathfrak{g}=\T^1(\mathfrak{g})\hookrightarrow\T(\mathfrak{g})\twoheadrightarrow U(\mathfrak{g})$로 얻어지는 $k$-linear map을 $\iota:\mathfrak{g}\rightarrow U(\mathfrak{g})$로 표기한다.
 :::
 
-Generator $x\otimes y-y\otimes x-[x,y]$는 $[x,y]\neq 0$일 때 tensor algebra의 degree $2$ 성분과 degree $1$ 성분이 섞인 비동차<sub>inhomogeneous</sub> 원소이다. 만일 $\mathfrak{I}$가 homogeneous 이데알이라면 이 원소의 degree $1$ 성분 $[x,y]$도 $\mathfrak{I}$에 속하여 $\iota([x,y])=0$이어야 하는데, 뒤의 [따름정리 11](#cor11)에 의해 $\iota$는 단사이다. 따라서 abelian이 아닌 $\mathfrak{g}$에 대하여 $\mathfrak{I}$는 homogeneous 이데알이 아니다. 이는 symmetric algebra나 exterior algebra를 정의할 때 사용한 [\[다중선형대수학\] §텐서대수, ⁋정의 5](/ko/math/multilinear_algebra/tensor_algebras#def5){: data-lid="hj1gq" }의 homogeneous 이데알과의 결정적인 차이이며, 따라서 $U(\mathfrak{g})$는 $\T(\mathfrak{g})$의 grading을 물려받지 않는다. 그 대신 $U(\mathfrak{g})$는 아래 [정의 6](#def6){: data-lid="armg4" }에서 보듯 자연스러운 여과를 가지며, PBW 정리의 핵심은 이 여과의 associated graded가 symmetric algebra와 isomorphic이라는 데에 있다.
+Generator $x\otimes y-y\otimes x-[x,y]$는 $[x,y]\neq 0$일 때 tensor algebra의 degree $2$ 성분과 degree $1$ 성분이 섞인 비동차<sub>inhomogeneous</sub> 원소이다. 만일 $\mathfrak{I}$가 homogeneous 이데알이라면 이 원소의 degree $1$ 성분 $[x,y]$도 $\mathfrak{I}$에 속하여 $\iota([x,y])=0$이어야 하는데, 뒤의 [따름정리 11](#cor11){: data-lid="lea4s" }에 의해 $\iota$는 단사이다. 따라서 abelian이 아닌 $\mathfrak{g}$에 대하여 $\mathfrak{I}$는 homogeneous 이데알이 아니다. 이는 symmetric algebra나 exterior algebra를 정의할 때 사용한 [\[다중선형대수학\] §텐서대수, ⁋정의 5](/ko/math/multilinear_algebra/tensor_algebras#def5){: data-lid="hj1gq" }의 homogeneous 이데알과의 결정적인 차이이며, 따라서 $U(\mathfrak{g})$는 $\T(\mathfrak{g})$의 grading을 물려받지 않는다. 그 대신 $U(\mathfrak{g})$는 아래 [정의 6](#def6){: data-lid="armg4" }에서 보듯 자연스러운 여과를 가지며, PBW 정리의 핵심은 이 여과의 associated graded가 symmetric algebra와 isomorphic이라는 데에 있다.
 
 $U(\mathfrak{g})$에서 $\iota(x)\iota(y)-\iota(y)\iota(x)=\iota([x,y])$가 성립함을 강조해 둔다. 정의에 의하여 $x\otimes y-y\otimes x-[x,y]\in\mathfrak{I}$이므로 quotient에서 이 원소는 $0$이 되고, $\iota$가 $\T^1$에서의 morphism이라는 점을 함께 쓰면 위 등식을 얻는다. 표기의 번거로움을 피하기 위해, 이후 $\iota$를 생략하고 $\mathfrak{g}$의 원소와 그 $U(\mathfrak{g})$에서의 상을 같은 기호로 적으며, $U(\mathfrak{g})$에서의 곱은 병치<sub>juxtaposition</sub>로 적는다. 이 표기 하에서 위의 관계는 $U(\mathfrak{g})$ 안에서
 
@@ -298,7 +298,7 @@ $$\begin{aligned}
 
 $$\Omega=2fe+h+\frac{1}{2}h^2$$
 
-으로 다시 쓸 수 있는데, 이는 $ef=fe+h$를 사용해 $ef+fe=2fe+h$로 정렬한 것이다. $k=\mathbb{C}$일 때 이 Casimir element는 $\sl_2$의 유한차원 representation 분류에서 각 irreducible representation 위에 스칼라로 작용하여, representation을 구별하는 불변량의 역할을 한다. ([§sl₂의 표현론, ⁋정의 7](/ko/math/lie_theory/representations_of_sl2#def7))
+으로 다시 쓸 수 있는데, 이는 $ef=fe+h$를 사용해 $ef+fe=2fe+h$로 정렬한 것이다. $k=\mathbb{C}$일 때 이 Casimir element는 $\sl_2$의 유한차원 representation 분류에서 각 irreducible representation 위에 스칼라로 작용하여, representation을 구별하는 불변량의 역할을 한다. ([§sl₂의 표현론, ⁋정의 7](/ko/math/lie_theory/representations_of_sl2#def7){: data-lid="5k9ks" })
 
 ---
 

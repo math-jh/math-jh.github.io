@@ -107,7 +107,7 @@ $$\operatorname{injdim}_A M=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$$
 이 성립한다.
 :::
 ::: 증명
-$s=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$으로 둔다. $M\neq 0$이 finitely generated이므로 [§정수적 확장, ⁋보조정리 8](/ko/math/commutative_algebra/integral_extension#lem8)에 의하여 $\mathfrak{m}M\neq M$이고, 따라서 [§Depth, ⁋정리 2](/ko/math/commutative_algebra/depth#thm2)에 의하여 $i=\operatorname{depth}M$에서 $\Ext_A^i(\kappa,M)\neq 0$이다. 특히 $s\geq 0$이다.
+$s=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$으로 둔다. $M\neq 0$이 finitely generated이므로 [§정수적 확장, ⁋보조정리 8](/ko/math/commutative_algebra/integral_extension#lem8){: data-lid="1l1h5" }에 의하여 $\mathfrak{m}M\neq M$이고, 따라서 [§Depth, ⁋정리 2](/ko/math/commutative_algebra/depth#thm2){: data-lid="82mgd" }에 의하여 $i=\operatorname{depth}M$에서 $\Ext_A^i(\kappa,M)\neq 0$이다. 특히 $s\geq 0$이다.
 
 먼저 $s\leq\operatorname{injdim}_A M$을 보인다. $\operatorname{injdim}_A M=m<\infty$이라 하면 [§호몰로지 차원, ⁋명제 3](/ko/math/commutative_algebra/homological_dimension#prop3){: data-lid="ivhir" }에 의하여 모든 $A$-module $N$과 $i>m$에 대하여 $\Ext_A^i(N,M)=0$이고, 특히 $N=\kappa$에서 $\Ext_A^i(\kappa,M)=0$이 $i>m$에서 성립하므로 $s\leq m$이다. 따라서 $s\leq\operatorname{injdim}_A M$이며, 이로부터 $s=\infty$인 경우에는 $\operatorname{injdim}_A M=\infty$가 되어 등식이 성립한다.
 

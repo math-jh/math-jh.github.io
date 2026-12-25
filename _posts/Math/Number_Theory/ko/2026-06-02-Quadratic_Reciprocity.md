@@ -31,7 +31,7 @@ $$\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\fr
 
 지수 $\frac{p-1}{2}\cdot\frac{q-1}{2}$가 홀수인 것은 두 인수가 모두 홀수인 것, 곧 $p \equiv q \equiv 3 \pmod{4}$인 것과 동치이므로 정리의 둘째 문장이 따른다. 부호가 바뀌는 경우는 이 한 가지뿐이다.
 
-[정리 1](#thm1)의 부호는 $q$의 부호를 바꾸어 없앨 수 있다. $q^\ast = (-1)^{(q-1)/2}q$로 두면, 곧 $q^\ast$는 $q \equiv 1 \pmod{4}$이면 $q$, $q \equiv 3 \pmod{4}$이면 $-q$이다. [§이차 잉여, ⁋따름정리 5](/ko/math/number_theory/quadratic_residues#cor5){: data-lid="0nh1q" }의 $(-1/p) = (-1)^{(p-1)/2}$와 곱셈성에 의하여 $(q^\ast/p) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}(q/p)$이고, [정리 1](#thm1){: data-lid="bxinb" }을 쓰면
+[정리 1](#thm1){: data-lid="lj7c3" }의 부호는 $q$의 부호를 바꾸어 없앨 수 있다. $q^\ast = (-1)^{(q-1)/2}q$로 두면, 곧 $q^\ast$는 $q \equiv 1 \pmod{4}$이면 $q$, $q \equiv 3 \pmod{4}$이면 $-q$이다. [§이차 잉여, ⁋따름정리 5](/ko/math/number_theory/quadratic_residues#cor5){: data-lid="0nh1q" }의 $(-1/p) = (-1)^{(p-1)/2}$와 곱셈성에 의하여 $(q^\ast/p) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}(q/p)$이고, [정리 1](#thm1){: data-lid="bxinb" }을 쓰면
 
 $$\left(\frac{q^\ast}{p}\right) = \left(\frac{p}{q}\right)$$
 

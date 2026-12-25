@@ -170,7 +170,7 @@ $$\int_{\Gamma_{j-1}} f\dd{z} = \int_{\Gamma_j} f\dd{z}$$
 Closed 곡선으로서 homotopic한 두 closed 곡선의 경우도 같은 방식으로 다룬다. 이때는 $H(a,s) = H(b,s)$이므로 $w_{0,j} = w_{n,j}$이고, 양 끝 세로변은 같은 선분을 서로 반대 방향으로 지나 상쇄되므로 두 적분이 같다. 특히 null-homotopic한 closed 곡선의 적분은 상수 곡선의 적분과 같고, 상수 곡선의 적분은 $0$이다.
 :::
 
-[정리 6](#thm6){: data-lid="bho1y" }은 holomorphic function의 적분이 경로 자체가 아니라 경로의 homotopy류에만 의존함을 말한다. 같은 두 끝점을 잇되 영역 안에서 서로 끌어당겨 포갤 수 있는 두 경로는 같은 적분값을 주고, 영역 안에서 한 점으로 오므릴 수 있는 closed path는 적분이 $0$이다. Star-shaped 영역에서는 임의의 closed 곡선이 별중심으로 직선을 따라 수축되어 null-homotopic하므로, [따름정리 4](#cor4){: data-lid="ki98i" }가 이 정리의 특수한 경우로 회복된다. 한편 $\mathbb{C}\setminus\{0\}$에서 원점을 감는 원은 null-homotopic하지 않다. 만일 null-homotopic하다면 [정리 6](#thm6){: data-lid="wrmyo" }에 의해 $\oint \dd{z}/z = 0$이어야 하는데, [§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10)에 의해 이 적분은 $2\pi i$이기 때문이다. 적분이 $0$이 됨을 보장하는 영역은 모든 closed 곡선이 수축되는 영역이며, 이것이 다음 정의이다.
+[정리 6](#thm6){: data-lid="bho1y" }은 holomorphic function의 적분이 경로 자체가 아니라 경로의 homotopy류에만 의존함을 말한다. 같은 두 끝점을 잇되 영역 안에서 서로 끌어당겨 포갤 수 있는 두 경로는 같은 적분값을 주고, 영역 안에서 한 점으로 오므릴 수 있는 closed path는 적분이 $0$이다. Star-shaped 영역에서는 임의의 closed 곡선이 별중심으로 직선을 따라 수축되어 null-homotopic하므로, [따름정리 4](#cor4){: data-lid="ki98i" }가 이 정리의 특수한 경우로 회복된다. 한편 $\mathbb{C}\setminus\{0\}$에서 원점을 감는 원은 null-homotopic하지 않다. 만일 null-homotopic하다면 [정리 6](#thm6){: data-lid="wrmyo" }에 의해 $\oint \dd{z}/z = 0$이어야 하는데, [§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="ea0me" }에 의해 이 적분은 $2\pi i$이기 때문이다. 적분이 $0$이 됨을 보장하는 영역은 모든 closed 곡선이 수축되는 영역이며, 이것이 다음 정의이다.
 
 ::: 정의 7
 영역 $\Omega \subseteq \mathbb{C}$가 *simply connected<sub>단순연결</sub>*라는 것은, $\Omega$ 안의 임의의 closed 곡선이 $\Omega$ 안에서 null-homotopic한 것이다. 곧 어떤 closed 곡선도 $\Omega$ 안에 머물면서 한 점으로 연속적으로 수축될 수 있는 것이다.

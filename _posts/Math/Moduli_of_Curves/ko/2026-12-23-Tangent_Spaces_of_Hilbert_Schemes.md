@@ -14,7 +14,7 @@ weight: 5
 published: false
 ---
 
-[§Hilbert scheme, ⁋정리 11](/ko/math/moduli_of_curves/hilbert_schemes#thm11)은 Hilbert scheme의 존재를 말해 줄 뿐, 그 차원이나 singularity에 대해서는 아무 것도 말해 주지 않는다. 그러나 Hilbert scheme은 functor를 represent하므로, 한 점 근방의 구조는 그 점이 나타내는 subscheme의 infinitesimal deformation으로 읽을 수 있다. 이번 글에서는 이를 normal sheaf의 cohomology로 계산하고, 곡선의 경우에 적용한다. 
+[§Hilbert scheme, ⁋정리 11](/ko/math/moduli_of_curves/hilbert_schemes#thm11){: data-lid="2qzdk" }은 Hilbert scheme의 존재를 말해 줄 뿐, 그 차원이나 singularity에 대해서는 아무 것도 말해 주지 않는다. 그러나 Hilbert scheme은 functor를 represent하므로, 한 점 근방의 구조는 그 점이 나타내는 subscheme의 infinitesimal deformation으로 읽을 수 있다. 이번 글에서는 이를 normal sheaf의 cohomology로 계산하고, 곡선의 경우에 적용한다. 
 
 이 글에서 $\mathbb{K}$는 임의의 표수의 algebraically closed field이고, $X$는 quasi-projective $\mathbb{K}$-scheme, $Z\subseteq X$는 projective인 closed subscheme이다. $Z$의 Hilbert polynomial을 $P$라 하고 $H=\operatorname{Hilb}^P(X)$라 하면 $Z$는 $H$의 $\mathbb{K}$-point $[Z]$를 정한다. $Z$의 ideal sheaf를 $\mathcal{I}$라 하고, $\mathcal{N}_{Z/X}=\sHom(\mathcal{I}/\mathcal{I}^2,\mathcal{O}_Z)$를 $Z$의 *normal sheaf*라 한다. 
 
@@ -33,7 +33,7 @@ $$\mathfrak{a}'=\{f+\epsilon g\mid f\in\mathfrak{a},\quad g\bmod\mathfrak{a}=\ph
 은 $B[\epsilon]$의 ideal이고 $C'$은 flat이다. $\Hom_B(\mathfrak{a},B/\mathfrak{a})=\Hom_{B/\mathfrak{a}}(\mathfrak{a}/\mathfrak{a}^2,B/\mathfrak{a})$이고 이 대응은 localization과 교환되므로, affine open subset들 위의 대응을 붙이면 원하는 bijection을 얻는다. $\mathbb{K}[\epsilon]$ 위의 두 deformation의 합과 스칼라배는 $\phi$의 합과 스칼라배에 대응되므로 이는 linear map이다. 
 :::
 
-가령 $X=\mathbb{P}^N$이고 $Z$가 degree $d$의 hypersurface이면 $\mathcal{N}_{Z/X}=\mathcal{O}_Z(d)$이다. $N\geq2$이면 $H^1(\mathbb{P}^N,\mathcal{O})=0$이므로 $h^0(\mathcal{N}_{Z/X})=\binom{N+d}{N}-1$이고, 이는 [§Hilbert scheme, ⁋예시 13](/ko/math/moduli_of_curves/hilbert_schemes#ex13)의 $\mathbb{P}(\Sym^dW)$의 차원과 같다. 
+가령 $X=\mathbb{P}^N$이고 $Z$가 degree $d$의 hypersurface이면 $\mathcal{N}_{Z/X}=\mathcal{O}_Z(d)$이다. $N\geq2$이면 $H^1(\mathbb{P}^N,\mathcal{O})=0$이므로 $h^0(\mathcal{N}_{Z/X})=\binom{N+d}{N}-1$이고, 이는 [§Hilbert scheme, ⁋예시 13](/ko/math/moduli_of_curves/hilbert_schemes#ex13){: data-lid="7tyfx" }의 $\mathbb{P}(\Sym^dW)$의 차원과 같다. 
 
 ## Obstruction과 차원의 하한
 
@@ -66,7 +66,7 @@ $Z\subseteq X$가 regular embedding이라 하자. Small extension $A'\rightarrow
 2. $J_1\subseteq J$가 부분공간이면, $A'/J_1\rightarrow A$에 대한 obstruction은 $\operatorname{ob}(Z_A)$의 $H^1(Z,\mathcal{N}_{Z/X})\otimes J/J_1$에서의 image이다. 
 :::
 ::: 증명
-$Z$를 덮는 $X$의 affine open subset $U_i$들을 [보조정리 2](#lem2)와 같이 택하고, $U_i$ 위의 lift $Z_i$를 하나씩 택하자. $U_i\cap U_j$ 위에서 $Z_i$와 $Z_j$의 차이는 $\delta_{ij}\in H^0(U_i\cap U_j\cap Z,\mathcal{N}_{Z/X})\otimes J$이고, $\delta_{ij}+\delta_{jk}=\delta_{ik}$이다. $Z_i$를 다른 lift로 바꾸면 $\delta_{ij}$는 coboundary만큼 바뀌므로 cohomology class $\operatorname{ob}(Z_A)=[(\delta_{ij})]$는 선택에 의존하지 않는다. 이것이 $0$인 것은 $Z_i$들을 다시 택하여 모든 $\delta_{ij}$를 $0$으로 만들 수 있다는 것, 즉 $Z_i$들이 붙는다는 것과 동치이다. Lift가 존재하면 두 lift의 차이는 $U_i$마다의 차이를 붙인 global section이다. 2는 $Z_i$를 $A'/J_1$로 제한하면 분명하다. 
+$Z$를 덮는 $X$의 affine open subset $U_i$들을 [보조정리 2](#lem2){: data-lid="lgp0d" }와 같이 택하고, $U_i$ 위의 lift $Z_i$를 하나씩 택하자. $U_i\cap U_j$ 위에서 $Z_i$와 $Z_j$의 차이는 $\delta_{ij}\in H^0(U_i\cap U_j\cap Z,\mathcal{N}_{Z/X})\otimes J$이고, $\delta_{ij}+\delta_{jk}=\delta_{ik}$이다. $Z_i$를 다른 lift로 바꾸면 $\delta_{ij}$는 coboundary만큼 바뀌므로 cohomology class $\operatorname{ob}(Z_A)=[(\delta_{ij})]$는 선택에 의존하지 않는다. 이것이 $0$인 것은 $Z_i$들을 다시 택하여 모든 $\delta_{ij}$를 $0$으로 만들 수 있다는 것, 즉 $Z_i$들이 붙는다는 것과 동치이다. Lift가 존재하면 두 lift의 차이는 $U_i$마다의 차이를 붙인 global section이다. 2는 $Z_i$를 $A'/J_1$로 제한하면 분명하다. 
 :::
 
 이로부터 $H$의 local ring을 묘사할 수 있다. 
@@ -79,7 +79,7 @@ $$h^0(Z,\mathcal{N}_{Z/X})-h^1(Z,\mathcal{N}_{Z/X})\leq\dim_{[Z]}H\leq h^0(Z,\ma
 이고, $H^1(Z,\mathcal{N}_{Z/X})=0$이면 $H$는 $[Z]$에서 smooth이고 차원은 $h^0(Z,\mathcal{N}_{Z/X})$이다. 
 :::
 ::: 증명
-$[Z]$에서의 complete local ring을 $R$이라 하자. [명제 1](#prop1)에 의하여 tangent space의 차원이 $a$이므로, $S=\mathbb{K}[[x_1,\ldots,x_a]]$와 그 maximal ideal $\mathfrak{m}$에 대하여 $R=S/\mathfrak{q}$, $\mathfrak{q}\subseteq\mathfrak{m}^2$으로 쓸 수 있다. Artin–Rees 보조정리에 의하여 $n\geq2$이 충분히 크면 $\mathfrak{q}\cap\mathfrak{m}^n\subseteq\mathfrak{m}\mathfrak{q}$이다. Small extension
+$[Z]$에서의 complete local ring을 $R$이라 하자. [명제 1](#prop1){: data-lid="c2rpu" }에 의하여 tangent space의 차원이 $a$이므로, $S=\mathbb{K}[[x_1,\ldots,x_a]]$와 그 maximal ideal $\mathfrak{m}$에 대하여 $R=S/\mathfrak{q}$, $\mathfrak{q}\subseteq\mathfrak{m}^2$으로 쓸 수 있다. Artin–Rees 보조정리에 의하여 $n\geq2$이 충분히 크면 $\mathfrak{q}\cap\mathfrak{m}^n\subseteq\mathfrak{m}\mathfrak{q}$이다. Small extension
 
 $$A'=S/(\mathfrak{m}\mathfrak{q}+\mathfrak{m}^n)\rightarrow A=S/(\mathfrak{q}+\mathfrak{m}^n)=R/\mathfrak{m}^nR$$
 
@@ -87,7 +87,7 @@ $$A'=S/(\mathfrak{m}\mathfrak{q}+\mathfrak{m}^n)\rightarrow A=S/(\mathfrak{q}+\m
 
 $$\operatorname{ob}(Z_A)=\sum_{j=1}^be_j\otimes\bar{q}_j,\qquad q_j\in\mathfrak{q}$$
 
-로 적자. $\mathfrak{q}'=(q_1,\ldots,q_b)+\mathfrak{m}\mathfrak{q}+\mathfrak{m}^n$이라 하면 [명제 3](#prop3)의 둘째 결과에 의하여 $S/\mathfrak{q}'\rightarrow A$에 대한 obstruction은 $0$이다. 즉 $\Spec A\rightarrow H$는 $\Spec S/\mathfrak{q}'\rightarrow H$로 확장되고, 이는 $R\rightarrow A$의 lift인 local homomorphism $R\rightarrow S/\mathfrak{q}'$을 준다. 
+로 적자. $\mathfrak{q}'=(q_1,\ldots,q_b)+\mathfrak{m}\mathfrak{q}+\mathfrak{m}^n$이라 하면 [명제 3](#prop3){: data-lid="r570j" }의 둘째 결과에 의하여 $S/\mathfrak{q}'\rightarrow A$에 대한 obstruction은 $0$이다. 즉 $\Spec A\rightarrow H$는 $\Spec S/\mathfrak{q}'\rightarrow H$로 확장되고, 이는 $R\rightarrow A$의 lift인 local homomorphism $R\rightarrow S/\mathfrak{q}'$을 준다. 
 
 $S\rightarrow R\rightarrow S/\mathfrak{q}'$을 $\phi$라 하면 $\phi(x_i)=x_i+\delta_i$이고 $\delta_i$는 $(\mathfrak{q}+\mathfrak{m}^n)/\mathfrak{q}'$에 속한다. $f\in\mathfrak{q}$라 하면 $f\in\mathfrak{m}^2$이므로 $\phi(f)=f(x+\delta)$와 $f$의 차이는 $\mathfrak{m}(\delta_1,\ldots,\delta_a)$에 속하고, $\mathfrak{m}(\mathfrak{q}+\mathfrak{m}^n)\subseteq\mathfrak{q}'$이므로 이는 $S/\mathfrak{q}'$에서 $0$이다. 한편 $\phi(f)=0$이므로 $f\in\mathfrak{q}'$이다. 따라서 $\mathfrak{q}\subseteq\mathfrak{q}'$이고, $(q_1,\ldots,q_b)+\mathfrak{m}\mathfrak{q}\subseteq\mathfrak{q}$이므로
 
@@ -102,7 +102,7 @@ $H$의 $[Z]$에서의 local ring과 $R$은 차원이 같고, Krull의 정리에 
 
 ## Nonspecial embedding을 갖는 곡선
 
-이제 $X=\mathbb{P}^N$이고 $Z=C$가 nodal curve인 경우를 보자. 우선 [정리 4](#thm4)를 적용할 수 있음을 확인한다. 
+이제 $X=\mathbb{P}^N$이고 $Z=C$가 nodal curve인 경우를 보자. 우선 [정리 4](#thm4){: data-lid="r1m89" }를 적용할 수 있음을 확인한다. 
 
 ::: 보조정리 5
 $C\subseteq\mathbb{P}^N$이 projective nodal curve이면 이는 codimension $N-1$의 regular embedding이다. 
@@ -125,7 +125,7 @@ $C\subseteq\mathbb{P}^N$이 reduced이고 pure dimension $1$인 projective schem
     이다. 
 :::
 ::: 증명
-[\[스킴\] §미분과 여접층, ⁋정리 10](/ko/math/scheme_theory/sheaf_of_differentials#thm10)의 dual을 $C$로 제한하면 exact sequence
+[\[스킴\] §미분과 여접층, ⁋정리 10](/ko/math/scheme_theory/sheaf_of_differentials#thm10){: data-lid="w9yxi" }의 dual을 $C$로 제한하면 exact sequence
 
 $$0\rightarrow\mathcal{O}_C\rightarrow\mathcal{O}_C(1)^{\oplus(N+1)}\rightarrow\mathcal{T}_{\mathbb{P}^N}\vert_C\rightarrow0\tag{$1$}$$
 
@@ -133,25 +133,25 @@ $$0\rightarrow\mathcal{O}_C\rightarrow\mathcal{O}_C(1)^{\oplus(N+1)}\rightarrow\
 
 $$0\rightarrow\mathcal{I}/\mathcal{I}^2\rightarrow\Omega_{\mathbb{P}^N}\vert_C\rightarrow\Omega_{C/\mathbb{K}}\rightarrow0\tag{$2$}$$
 
-은 왼쪽에서도 exact이다. 실제로 $C$는 reduced이므로 조밀한 open subset 위에서 smooth이고, 그 위에서 첫째 map은 단사이다. ([\[스킴\] §매끄러운 사상과 에탈 사상, ⁋명제 8](/ko/math/scheme_theory/smooth_and_etale_morphisms#prop8)) $\mathcal{I}/\mathcal{I}^2$은 locally free이고 ([\[스킴\] §완전교차, ⁋명제 5](/ko/math/scheme_theory/complete_intersections#prop5)) $C$는 embedded point를 갖지 않으므로, support가 유한집합인 $\mathcal{I}/\mathcal{I}^2$의 subsheaf는 $0$이다. 
+은 왼쪽에서도 exact이다. 실제로 $C$는 reduced이므로 조밀한 open subset 위에서 smooth이고, 그 위에서 첫째 map은 단사이다. ([\[스킴\] §매끄러운 사상과 에탈 사상, ⁋명제 8](/ko/math/scheme_theory/smooth_and_etale_morphisms#prop8){: data-lid="l7ucb" }) $\mathcal{I}/\mathcal{I}^2$은 locally free이고 ([\[스킴\] §완전교차, ⁋명제 5](/ko/math/scheme_theory/complete_intersections#prop5){: data-lid="6muai" }) $C$는 embedded point를 갖지 않으므로, support가 유한집합인 $\mathcal{I}/\mathcal{I}^2$의 subsheaf는 $0$이다. 
 
 식 ($2$)에 $\sHom(-,\mathcal{O}_C)$를 취하면 exact sequence
 
 $$0\rightarrow\mathcal{T}_C\rightarrow\mathcal{T}_{\mathbb{P}^N}\vert_C\rightarrow\mathcal{N}_{C/\mathbb{P}^N}\rightarrow\sExt^1(\Omega_{C/\mathbb{K}},\mathcal{O}_C)\rightarrow0\tag{$3$}$$
 
-을 얻는다. $\mathcal{T}_{\mathbb{P}^N}\vert_C$의 $\mathcal{N}_{C/\mathbb{P}^N}$에서의 image를 $\mathcal{N}'$이라 하면 $H^1(C,\mathcal{N}')$은 $H^1(C,\mathcal{T}_{\mathbb{P}^N}\vert_C)=0$의 quotient이므로 $0$이다. $\sExt^1(\Omega_{C/\mathbb{K}},\mathcal{O}_C)$의 support는 $C$의 singular point들이므로 그 $H^1$도 $0$이고, 따라서 $H^1(C,\mathcal{N}_{C/\mathbb{P}^N})=0$이다. 이제 [정리 4](#thm4)에서 1을 얻는다. 
+을 얻는다. $\mathcal{T}_{\mathbb{P}^N}\vert_C$의 $\mathcal{N}_{C/\mathbb{P}^N}$에서의 image를 $\mathcal{N}'$이라 하면 $H^1(C,\mathcal{N}')$은 $H^1(C,\mathcal{T}_{\mathbb{P}^N}\vert_C)=0$의 quotient이므로 $0$이다. $\sExt^1(\Omega_{C/\mathbb{K}},\mathcal{O}_C)$의 support는 $C$의 singular point들이므로 그 $H^1$도 $0$이고, 따라서 $H^1(C,\mathcal{N}_{C/\mathbb{P}^N})=0$이다. 이제 [정리 4](#thm4){: data-lid="wbzpf" }에서 1을 얻는다. 
 
 식 ($2$)에 $\Hom_C(-,\mathcal{O}_C)$를 취하면 exact sequence
 
 $$H^0(C,\mathcal{N}_{C/\mathbb{P}^N})\rightarrow\Ext^1_C(\Omega_{C/\mathbb{K}},\mathcal{O}_C)\rightarrow\Ext^1_C(\Omega_{\mathbb{P}^N}\vert_C,\mathcal{O}_C)=H^1(C,\mathcal{T}_{\mathbb{P}^N}\vert_C)=0$$
 
-을 얻는다. $\mathbb{K}[\epsilon]$ 위의 embedded deformation에서 embedding을 잊는 것이 첫째 map이라는 것은 affine open subset마다 [\[스킴\] §변형이론과 여접 복합체, ⁋정리 5](/ko/math/scheme_theory/deformation_theory#thm5)의 내용이다. 이것이 2이다. 
+을 얻는다. $\mathbb{K}[\epsilon]$ 위의 embedded deformation에서 embedding을 잊는 것이 첫째 map이라는 것은 affine open subset마다 [\[스킴\] §변형이론과 여접 복합체, ⁋정리 5](/ko/math/scheme_theory/deformation_theory#thm5){: data-lid="lt08j" }의 내용이다. 이것이 2이다. 
 
-3을 위하여 $C$가 $\delta$개의 node와 $c$개의 irreducible component를 갖고, normalization의 component $\widetilde{C}_j$의 genus가 $g_j$이며 node의 preimage를 $m_j$개 포함한다 하자. $\sum_jm_j=2\delta$이고 $g=\sum_jg_j+\delta-c+1$이다. ([\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 2](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop2)) $\mathcal{T}_C\cong\nu_\ast(\mathcal{T}_{\widetilde{C}}(-D))$이므로 ([\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 4](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop4))
+3을 위하여 $C$가 $\delta$개의 node와 $c$개의 irreducible component를 갖고, normalization의 component $\widetilde{C}_j$의 genus가 $g_j$이며 node의 preimage를 $m_j$개 포함한다 하자. $\sum_jm_j=2\delta$이고 $g=\sum_jg_j+\delta-c+1$이다. ([\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 2](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop2){: data-lid="cutyt" }) $\mathcal{T}_C\cong\nu_\ast(\mathcal{T}_{\widetilde{C}}(-D))$이므로 ([\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 4](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop4){: data-lid="rq1g6" })
 
 $$\rchi(\mathcal{T}_C)=\sum_{j=1}^c\bigl((2-2g_j-m_j)+1-g_j\bigr)=3c-3\sum_{j=1}^cg_j-2\delta=3-3g+\delta$$
 
-이다. $\sExt^1(\Omega_{C/\mathbb{K}},\mathcal{O}_C)$는 node마다 $1$차원이다. ([\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 3](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop3)) 식 ($1$)과 식 ($3$)에서
+이다. $\sExt^1(\Omega_{C/\mathbb{K}},\mathcal{O}_C)$는 node마다 $1$차원이다. ([\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 3](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop3){: data-lid="rw7k7" }) 식 ($1$)과 식 ($3$)에서
 
 $$\begin{aligned}h^0(\mathcal{N}_{C/\mathbb{P}^N})&=\rchi(\mathcal{T}_{\mathbb{P}^N}\vert_C)-\rchi(\mathcal{T}_C)+\delta\\&=(N+1)(d+1-g)-(1-g)+3g-3\\&=(N+1)d-(N-3)(g-1)\end{aligned}$$
 
@@ -164,7 +164,7 @@ $$(N+1)d-(N-3)(g-1)=\bigl((N+1)^2-1\bigr)+g+(3g-3)$$
 
 으로 쓸 수 있다. 첫째 항은 $\PGL(N+1;\mathbb{K})$의 차원이고, $g=h^1(C,\mathcal{O}_C)$는 $C$를 고정하고 line bundle $\mathcal{O}_C(1)$만을 변형하는 방향의 개수이며, $3g-3$은 $C$ 자체의 deformation의 개수이다. 
 
-[정리 6](#thm6)의 둘째 결과는 $\mathbb{K}[\epsilon]$ 위의 deformation에 대한 것이지만, 같은 가정에서 더 높은 order의 deformation에 대해서도 다음이 성립한다. 
+[정리 6](#thm6){: data-lid="f5exr" }의 둘째 결과는 $\mathbb{K}[\epsilon]$ 위의 deformation에 대한 것이지만, 같은 가정에서 더 높은 order의 deformation에 대해서도 다음이 성립한다. 
 
 ::: 명제 7
 $A'\rightarrow A$가 kernel이 $J$인 small extension이고, $C_{A'}\rightarrow\Spec A'$이 flat projective morphism, $C_A=C_{A'}\times_{\Spec A'}\Spec A$라 하자. Closed fiber $C$가 pure dimension $1$이고, closed embedding $\iota_A:C_A\rightarrow\mathbb{P}^N_A$에 대하여 $H^1(C,\mathcal{O}_C(1))=0$이라 하자. 그럼 $\iota_A$는 closed embedding $C_{A'}\rightarrow\mathbb{P}^N_{A'}$으로 확장된다. 
@@ -181,9 +181,9 @@ $$1\rightarrow J\otimes_\mathbb{K}\mathcal{O}_C\overset{j\mapsto1+j}{\rightarrow
 $C\subseteq\mathbb{P}^N$이 connected projective nodal curve이고 $H^1(C,\mathcal{O}_C(1))=0$이면, $[C]$는 connected smooth curve를 나타내는 $H$의 점들의 closure에 속한다. 
 :::
 ::: 증명
-Node $p$에서의 first-order local deformation의 공간을 $T_p^1$이라 하자. [정리 6](#thm6)의 전사와 [\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋정리 5](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#thm5)의 전사 $\Ext^1_C(\Omega_{C/\mathbb{K}},\mathcal{O}_C)\rightarrow\bigoplus_pT_p^1$을 합성하여, 모든 $T_p^1$에서의 image가 $0$이 아닌 $v\in H^0(C,\mathcal{N}_{C/\mathbb{P}^N})$을 택하자. $H$가 $[C]$에서 smooth이므로, $[C]$를 지나고 그 점에서의 tangent vector가 $v$인 smooth curve $B\subseteq H$가 존재한다. $B$의 $[C]$에서의 local parameter를 $t$, universal family의 $B$로의 restriction을 $\mathcal{C}_B\rightarrow B$라 하자. 
+Node $p$에서의 first-order local deformation의 공간을 $T_p^1$이라 하자. [정리 6](#thm6){: data-lid="65kmg" }의 전사와 [\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋정리 5](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#thm5){: data-lid="6g7ib" }의 전사 $\Ext^1_C(\Omega_{C/\mathbb{K}},\mathcal{O}_C)\rightarrow\bigoplus_pT_p^1$을 합성하여, 모든 $T_p^1$에서의 image가 $0$이 아닌 $v\in H^0(C,\mathcal{N}_{C/\mathbb{P}^N})$을 택하자. $H$가 $[C]$에서 smooth이므로, $[C]$를 지나고 그 점에서의 tangent vector가 $v$인 smooth curve $B\subseteq H$가 존재한다. $B$의 $[C]$에서의 local parameter를 $t$, universal family의 $B$로의 restriction을 $\mathcal{C}_B\rightarrow B$라 하자. 
 
-[\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 10](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop10)의 versal family를 pull back하면, $\mathcal{C}_B$의 node $p$에서의 complete local ring은 적당한 $s\in t\mathbb{K}[[t]]$에 대하여 $\mathbb{K}[[t,x,y]]/(xy-s)$이다. $v$의 $T_p^1$에서의 image가 $0$이 아니므로 $s$는 $t$에 unit을 곱한 것이고, 이 ring은 $\mathbb{K}[[x,y]]$이다. $\mathcal{C}_B\rightarrow B$가 smooth가 아닌 locus는 이 ring에서 ideal $(x,y)$로 정의되므로 $p$는 그 locus의 isolated point이다. $C$의 다른 점들에서 $\mathcal{C}_B\rightarrow B$는 smooth이다. $\mathcal{C}_B\rightarrow B$가 proper이므로 $B$를 줄이면 smooth가 아닌 점은 $C$의 node들뿐이고, $[C]$가 아닌 $b\in B$ 위의 fiber는 smooth이다. $h^0(C,\mathcal{O}_C)=1$이므로 semicontinuity에 의하여 $B$를 더 줄이면 이 fiber들은 connected이다. ([§Cohomology와 base change, ⁋정리 4](/ko/math/moduli_of_curves/cohomology_and_base_change#thm4))
+[\[그로모프-위튼 이론\] §마디 곡선의 변형, ⁋명제 10](/ko/math/gromov-witten_theory/deformations_of_nodal_curves#prop10){: data-lid="4notd" }의 versal family를 pull back하면, $\mathcal{C}_B$의 node $p$에서의 complete local ring은 적당한 $s\in t\mathbb{K}[[t]]$에 대하여 $\mathbb{K}[[t,x,y]]/(xy-s)$이다. $v$의 $T_p^1$에서의 image가 $0$이 아니므로 $s$는 $t$에 unit을 곱한 것이고, 이 ring은 $\mathbb{K}[[x,y]]$이다. $\mathcal{C}_B\rightarrow B$가 smooth가 아닌 locus는 이 ring에서 ideal $(x,y)$로 정의되므로 $p$는 그 locus의 isolated point이다. $C$의 다른 점들에서 $\mathcal{C}_B\rightarrow B$는 smooth이다. $\mathcal{C}_B\rightarrow B$가 proper이므로 $B$를 줄이면 smooth가 아닌 점은 $C$의 node들뿐이고, $[C]$가 아닌 $b\in B$ 위의 fiber는 smooth이다. $h^0(C,\mathcal{O}_C)=1$이므로 semicontinuity에 의하여 $B$를 더 줄이면 이 fiber들은 connected이다. ([§Cohomology와 base change, ⁋정리 4](/ko/math/moduli_of_curves/cohomology_and_base_change#thm4){: data-lid="maoug" })
 :::
 
 ## Twisted cubic의 Hilbert scheme
@@ -198,7 +198,7 @@ $H=\operatorname{Hilb}^{3n+1}(\mathbb{P}^3)$에서 twisted cubic들의 locus의 
 3. $f=\y^2\w-\x^3-\x^2\w$이고 $Z_0$이 ideal $(\x\z,\y\z,\z^2,f)$로 정의된다 하자. 그럼 $[Z_0]\in H_1\cap H_2$이고 $\dim T_{[Z_0]}H=16$이다. 
 :::
 ::: 증명
-1을 보이자. Twisted cubic $C\cong\mathbb{P}^1$에 대하여 $H^1(C,\mathcal{O}_C(1))=H^1(\mathbb{P}^1,\mathcal{O}(3))=0$이므로, [정리 6](#thm6)에 의하여 $H$는 $[C]$에서 smooth이고 차원은 $4\cdot3-0=12$이다. Twisted cubic들은 모두 projectively equivalent이므로 그 locus는 $\PGL(4;\mathbb{K})$의 orbit이고, stabilizer가 $\Aut(\mathbb{P}^1)=\PGL(2;\mathbb{K})$이므로 이 locus는 irreducible이고 차원은 $15-3=12$이다. 따라서 $H_1$은 component이다. 
+1을 보이자. Twisted cubic $C\cong\mathbb{P}^1$에 대하여 $H^1(C,\mathcal{O}_C(1))=H^1(\mathbb{P}^1,\mathcal{O}(3))=0$이므로, [정리 6](#thm6){: data-lid="3i1ia" }에 의하여 $H$는 $[C]$에서 smooth이고 차원은 $4\cdot3-0=12$이다. Twisted cubic들은 모두 projectively equivalent이므로 그 locus는 $\PGL(4;\mathbb{K})$의 orbit이고, stabilizer가 $\Aut(\mathbb{P}^1)=\PGL(2;\mathbb{K})$이므로 이 locus는 irreducible이고 차원은 $15-3=12$이다. 따라서 $H_1$은 component이다. 
 
 2를 보이자. 평면의 선택이 $3$차원, 그 안의 cubic의 선택이 $9$차원, 점의 선택이 $3$차원이므로 이 locus는 irreducible이고 차원은 $15$이다. $Z=E\sqcup p$에서 $E$는 degree $1$과 degree $3$의 hypersurface의 complete intersection이고 genus는 $1$이므로
 
@@ -243,7 +243,7 @@ $\mathbb{K}$의 표수가 $2$와 $3$이 아니라 하자. $\operatorname{Hilb}^{
 
 ## Mumford의 예
 
-[정리 4](#thm4)의 하한과 상한 사이의 차이는 실제로 나타난다. 더 나쁜 것은, smooth curve만을 보더라도 Hilbert scheme의 component 전체가 non-reduced일 수 있다는 것이다. $S\subseteq\mathbb{P}^3$를 smooth cubic surface, $L\subseteq S$를 직선, $h$를 $S$의 hyperplane class라 하고, linear system $\lvert4h+2L\rvert$의 smooth curve $C$를 생각하자. 
+[정리 4](#thm4){: data-lid="5ojxb" }의 하한과 상한 사이의 차이는 실제로 나타난다. 더 나쁜 것은, smooth curve만을 보더라도 Hilbert scheme의 component 전체가 non-reduced일 수 있다는 것이다. $S\subseteq\mathbb{P}^3$를 smooth cubic surface, $L\subseteq S$를 직선, $h$를 $S$의 hyperplane class라 하고, linear system $\lvert4h+2L\rvert$의 smooth curve $C$를 생각하자. 
 
 ::: 명제 11
 $\lvert4h+2L\rvert$의 일반적인 원소 $C$는 degree $14$, genus $24$의 smooth connected curve이다. $S$, $L$과 $C$를 모두 움직여 얻는 이러한 smooth curve들의 locus $\mathcal{W}\subseteq\operatorname{Hilb}^{14n-23}(\mathbb{P}^3)$은 irreducible이고 차원이 $56$이지만, 모든 $[C]\in\mathcal{W}$에서 tangent space의 차원은 $57$이다. 
@@ -268,13 +268,13 @@ $$0\rightarrow\mathcal{O}_C(C)\rightarrow\mathcal{N}_{C/\mathbb{P}^3}\rightarrow
 에서 $h^0(\mathcal{N}_{C/\mathbb{P}^3})=37+h^0(\mathcal{O}_C(3))$이다. Adjunction에 의하여 $\omega_C=\mathcal{O}_C(C+K_S)=\mathcal{O}_C(3h+2L)$이므로 $h^1(\mathcal{O}_C(3))=h^0(\omega_C(-3))=h^0(\mathcal{O}_C(2L))$이다. $\mathcal{O}_S(2L-C)=\mathcal{O}_S(-4h)$의 $H^0$과 $H^1$은 모두 $0$이므로 $h^0(\mathcal{O}_C(2L))=h^0(\mathcal{O}_S(2L))$이고, $L^2<0$이므로 이는 $1$이다. 따라서 $h^0(\mathcal{O}_C(3))=42-23+1=20$이고 $h^0(\mathcal{N}_{C/\mathbb{P}^3})=57$이다. 
 :::
 
-$56=4\cdot14$는 [정리 4](#thm4)의 하한과 같으므로, 이 계산만으로는 $\mathcal{W}$의 closure가 $57$차원의 component에 포함될 가능성이 남는다. 이를 배제하는 것이 Mumford의 정리이다. 
+$56=4\cdot14$는 [정리 4](#thm4){: data-lid="9dk8m" }의 하한과 같으므로, 이 계산만으로는 $\mathcal{W}$의 closure가 $57$차원의 component에 포함될 가능성이 남는다. 이를 배제하는 것이 Mumford의 정리이다. 
 
 ::: 정리 12 (Mumford)
 $\mathbb{K}$의 표수가 $0$이라 하자. $\mathcal{W}$의 closure는 $\operatorname{Hilb}^{14n-23}(\mathbb{P}^3)$의 irreducible component이다. 따라서 이 component의 모든 점에서 Hilbert scheme은 reduced가 아니다. 
 :::
 
-마지막 문장은 [명제 11](#prop11)에서 나온다. $\mathcal{W}$의 일반적인 점 근방에서 Hilbert scheme이 reduced라면 smooth인 점이 조밀하여야 하는데, 차원은 $56$이고 tangent space는 $57$차원이기 때문이다. Component라는 주장의 핵심은 다음의 차원 계산이다. $\mathcal{W}$의 closure가 component가 아니라면 이를 포함하는 더 큰 irreducible family가 있고, 그 차원은 $57$ 이상이고, 그 일반적인 원소 $C'$은 cubic surface에 포함되지 않는다. $h^0(\mathcal{I}_{C'}(3))=1$이라면 이 cubic surface는 $S$로 specialize되므로 smooth이고, 그러한 $C'$들의 차원은 위의 계산과 같이 $56$이기 때문이다. $\deg\mathcal{O}_{C'}(4)=56>46$이므로 $h^0(\mathcal{O}_{C'}(4))=33$이고, $h^0(\mathcal{O}_{\mathbb{P}^3}(4))=35$이므로 $C'$은 서로 다른 두 irreducible quartic surface에 포함된다. 이 두 quartic의 complete intersection에서 $C'$을 뺀 나머지는 degree $2$, arithmetic genus $0$의 plane conic $Q$이다. $Q$의 선택은 $8$차원이고, $Q$를 포함하는 quartic들의 $26$차원 공간에서 $2$차원 부분공간의 선택은 $2\cdot24=48$차원이며, 이들이 $C'$을 결정하므로 $C'$들의 차원은 $56$ 이하이다. 이는 모순이다. 
+마지막 문장은 [명제 11](#prop11){: data-lid="rd04p" }에서 나온다. $\mathcal{W}$의 일반적인 점 근방에서 Hilbert scheme이 reduced라면 smooth인 점이 조밀하여야 하는데, 차원은 $56$이고 tangent space는 $57$차원이기 때문이다. Component라는 주장의 핵심은 다음의 차원 계산이다. $\mathcal{W}$의 closure가 component가 아니라면 이를 포함하는 더 큰 irreducible family가 있고, 그 차원은 $57$ 이상이고, 그 일반적인 원소 $C'$은 cubic surface에 포함되지 않는다. $h^0(\mathcal{I}_{C'}(3))=1$이라면 이 cubic surface는 $S$로 specialize되므로 smooth이고, 그러한 $C'$들의 차원은 위의 계산과 같이 $56$이기 때문이다. $\deg\mathcal{O}_{C'}(4)=56>46$이므로 $h^0(\mathcal{O}_{C'}(4))=33$이고, $h^0(\mathcal{O}_{\mathbb{P}^3}(4))=35$이므로 $C'$은 서로 다른 두 irreducible quartic surface에 포함된다. 이 두 quartic의 complete intersection에서 $C'$을 뺀 나머지는 degree $2$, arithmetic genus $0$의 plane conic $Q$이다. $Q$의 선택은 $8$차원이고, $Q$를 포함하는 quartic들의 $26$차원 공간에서 $2$차원 부분공간의 선택은 $2\cdot24=48$차원이며, 이들이 $C'$을 결정하므로 $C'$들의 차원은 $56$ 이하이다. 이는 모순이다. 
 
 ---
 

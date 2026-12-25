@@ -17,7 +17,7 @@ $$\chi(X,E)=\int_X \operatorname{ch}(E)\cdot\operatorname{td}(T_X)$$
 의 형태를 갖는다. 여기서 우변을 구성하는 두 가지 핵심적인 불변량이 바로 **Chern character** $\operatorname{ch}(E)$와 **Todd class** $\operatorname{td}(T_X)$이다. 본 글에서는 이들의 정의, 기본 성질, 그리고 저차원에서의 명시적인 계산을 다룬다.
 
 ::: 정의 1 (Chern character)
-vector bundle $E$가 Chern roots $x_1,\ldots,x_r$을 갖는다고 하자. ([§천 특성류, ⁋정의 7](/ko/math/algebraic_varieties/chern_classes#def7)) 그럼 $E$의 **Chern character** $\operatorname{ch}(E)$는
+vector bundle $E$가 Chern roots $x_1,\ldots,x_r$을 갖는다고 하자. ([§천 특성류, ⁋정의 7](/ko/math/algebraic_varieties/chern_classes#def7){: data-lid="hwh2l" }) 그럼 $E$의 **Chern character** $\operatorname{ch}(E)$는
 
 $$\operatorname{ch}(E)=\sum_{i=1}^r e^{x_i}$$
 
@@ -61,7 +61,7 @@ $$\operatorname{ch}(E\otimes F)=\sum_{i,j} e^{x_i+y_j}=\left(\sum_i e^{x_i}\righ
 
 $$\operatorname{ch}: K_0(X)\rightarrow A^\bullet(X)\otimes_\mathbb{Z}\mathbb{Q}$$
 
-으로 확장시킨다. 여기서 $A^\bullet(X)$는 smooth variety $X$의 Chow ring이고, Chern class는 $c_i(E)\in A^i(X)$로 본다. ([\[교차이론\] §Segre class와 Chern class, ⁋정의 4](/ko/math/intersection_theory/chern_classes#def4))
+으로 확장시킨다. 여기서 $A^\bullet(X)$는 smooth variety $X$의 Chow ring이고, Chern class는 $c_i(E)\in A^i(X)$로 본다. ([\[교차이론\] §Segre class와 Chern class, ⁋정의 4](/ko/math/intersection_theory/chern_classes#def4){: data-lid="l8zrr" })
 
 다음으로 Todd class를 정의한다.
 

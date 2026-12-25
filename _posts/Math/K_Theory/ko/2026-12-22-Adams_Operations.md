@@ -32,7 +32,7 @@ Exterior power $\lambda^k$는 vector bundle의 덧셈을 보존하지 않으므�
 ::: 증명
 $X$의 vector bundle은 rank가 상수인 clopen subset들 위의 bundle로 나누어지고 $K^0$은 disjoint union을 곱으로 보내므로, 아래에서 bundle의 rank는 상수라 가정해도 된다.
 
-우선 존재성을 보이자. $\lambda_t(E)$의 상수항은 $1$이므로 이는 멱급수의 ring $K^0(X)[[t]]$에서 가역이고, [§Splitting principle과 Thom isomorphism, §§사영다발의 K-이론](/ko/math/k-theory/thom_isomorphism#사영다발의-k-이론)의 식 $\lambda_t(E\oplus E')=\lambda_t(E)\lambda_t(E')$과 [\[대수적 구조\] §Grothendieck 군, ⁋명제 5](/ko/math/algebraic_structures/Grothendieck_groups#prop5)에 의하여 $\lambda_t$는 $K^0(X)$에서 상수항이 $1$인 멱급수들의 multiplicative group으로의 homomorphism으로 확장된다. 이제 $\Lambda_\alpha(t)=\lambda_{-t}(\alpha)$라 하고, 그 formal derivative를 $\Lambda_\alpha'(t)$라 하여
+우선 존재성을 보이자. $\lambda_t(E)$의 상수항은 $1$이므로 이는 멱급수의 ring $K^0(X)[[t]]$에서 가역이고, [§Splitting principle과 Thom isomorphism, §§사영다발의 K-이론](/ko/math/k-theory/thom_isomorphism#사영다발의-k-이론){: data-lid="x4gr2" }의 식 $\lambda_t(E\oplus E')=\lambda_t(E)\lambda_t(E')$과 [\[대수적 구조\] §Grothendieck 군, ⁋명제 5](/ko/math/algebraic_structures/Grothendieck_groups#prop5){: data-lid="pz3xj" }에 의하여 $\lambda_t$는 $K^0(X)$에서 상수항이 $1$인 멱급수들의 multiplicative group으로의 homomorphism으로 확장된다. 이제 $\Lambda_\alpha(t)=\lambda_{-t}(\alpha)$라 하고, 그 formal derivative를 $\Lambda_\alpha'(t)$라 하여
 
 $$\sum_{k\geq 1}\psi^k(\alpha)t^k=-t\frac{\Lambda_\alpha'(t)}{\Lambda_\alpha(t)}\in K^0(X)[[t]]$$
 
@@ -42,13 +42,13 @@ $$-t\frac{-[L]}{1-[L]t}=\sum_{k\geq 1}[L]^kt^k$$
 
 이고 첫째 조건이 성립한다.
 
-나머지 성질은 [§Splitting principle과 Thom isomorphism, ⁋정리 4](/ko/math/k-theory/thom_isomorphism#thm4)로 보인다. $\psi^k(\alpha\beta)=\psi^k(\alpha)\psi^k(\beta)$의 양변은 $\alpha$와 $\beta$ 각각에 대해 additive이므로 $\alpha=[E]$, $\beta=[E']$이라 해도 되고, $E$와 $E'$이 모두 line bundle들의 direct sum이 되는 공간으로의 단사인 pullback을 취하면 다시 additivity에 의하여 $E$와 $E'$이 line bundle인 경우만 보이면 된다. 이 경우 $[E\otimes E']^k=[E]^k[E']^k$이므로 성립한다. 또 $\psi^k(1)=1$은 $\varepsilon^1$이 line bundle이기 때문이다. $\psi^k\circ\psi^l=\psi^{kl}$도 양변이 additive이므로 line bundle의 경우로 환원되고, 이 때 양변은 모두 $[L]^{kl}$이다. 두 조건을 만족하는 다른 ring homomorphism들이 있다면 이들은 line bundle 위에서 $\psi^k$와 같으므로, 같은 논증에 의하여 모든 원소에서 $\psi^k$와 같다. 즉 유일성이 성립한다.
+나머지 성질은 [§Splitting principle과 Thom isomorphism, ⁋정리 4](/ko/math/k-theory/thom_isomorphism#thm4){: data-lid="gahdv" }로 보인다. $\psi^k(\alpha\beta)=\psi^k(\alpha)\psi^k(\beta)$의 양변은 $\alpha$와 $\beta$ 각각에 대해 additive이므로 $\alpha=[E]$, $\beta=[E']$이라 해도 되고, $E$와 $E'$이 모두 line bundle들의 direct sum이 되는 공간으로의 단사인 pullback을 취하면 다시 additivity에 의하여 $E$와 $E'$이 line bundle인 경우만 보이면 된다. 이 경우 $[E\otimes E']^k=[E]^k[E']^k$이므로 성립한다. 또 $\psi^k(1)=1$은 $\varepsilon^1$이 line bundle이기 때문이다. $\psi^k\circ\psi^l=\psi^{kl}$도 양변이 additive이므로 line bundle의 경우로 환원되고, 이 때 양변은 모두 $[L]^{kl}$이다. 두 조건을 만족하는 다른 ring homomorphism들이 있다면 이들은 line bundle 위에서 $\psi^k$와 같으므로, 같은 논증에 의하여 모든 원소에서 $\psi^k$와 같다. 즉 유일성이 성립한다.
 
 마지막 주장을 보이자. $E$가 rank $n$ vector bundle이고 $\rho^\ast E\cong L_1\oplus\cdots\oplus L_n$이라 하자. 정수계수 polynomial
 
 $$(\x_1+\cdots+\x_n)^p-(\x_1^p+\cdots+\x_n^p)$$
 
-의 계수들은 모두 $p$의 배수이므로 이를 $pg(\x_1,\ldots,\x_n)$으로 쓸 수 있다. $g$는 정수계수 symmetric polynomial이므로, elementary symmetric polynomial $e_i$들과 적당한 정수계수 polynomial $G$에 대하여 $g=G(e_1,\ldots,e_n)$이다. ([\[다중선형대수학\] §대칭텐서, §§대칭함수](/ko/math/multilinear_algebra/symmetric_tensors#대칭함수)) $\rho^\ast[\lambda^i(E)]=e_i([L_1],\ldots,[L_n])$이고 $\rho^\ast$가 단사이므로
+의 계수들은 모두 $p$의 배수이므로 이를 $pg(\x_1,\ldots,\x_n)$으로 쓸 수 있다. $g$는 정수계수 symmetric polynomial이므로, elementary symmetric polynomial $e_i$들과 적당한 정수계수 polynomial $G$에 대하여 $g=G(e_1,\ldots,e_n)$이다. ([\[다중선형대수학\] §대칭텐서, §§대칭함수](/ko/math/multilinear_algebra/symmetric_tensors#대칭함수){: data-lid="64v2v" }) $\rho^\ast[\lambda^i(E)]=e_i([L_1],\ldots,[L_n])$이고 $\rho^\ast$가 단사이므로
 
 $$[E]^p-\psi^p([E])=pG\bigl([\lambda^1(E)],\ldots,[\lambda^n(E)]\bigr)$$
 
@@ -61,10 +61,10 @@ $\psi^k$는 restriction과 호환되므로 $\widetilde{K}^0(X)$를 보존하고,
 $\widetilde{K}^0(S^{2n})\cong\mathbb{Z}$ 위에서 $\psi^k$는 $k^n$을 곱하는 homomorphism이다.
 :::
 ::: 증명
-$b=[H]-1$이고 $b^2=0$이므로 $\psi^k(b)=[H]^k-1=(1+b)^k-1=kb$이다. [§Bott 주기성, ⁋따름정리 18](/ko/math/k-theory/bott_periodicity#cor18)에 의하여 $\widetilde{K}^0(S^{2n})$은 $n$개의 $b$의 곱 $b\ast\cdots\ast b$로 생성되고, $\psi^k(b\ast\cdots\ast b)=kb\ast\cdots\ast kb=k^n(b\ast\cdots\ast b)$이다.
+$b=[H]-1$이고 $b^2=0$이므로 $\psi^k(b)=[H]^k-1=(1+b)^k-1=kb$이다. [§Bott 주기성, ⁋따름정리 18](/ko/math/k-theory/bott_periodicity#cor18){: data-lid="ej2a3" }에 의하여 $\widetilde{K}^0(S^{2n})$은 $n$개의 $b$의 곱 $b\ast\cdots\ast b$로 생성되고, $\psi^k(b\ast\cdots\ast b)=kb\ast\cdots\ast kb=k^n(b\ast\cdots\ast b)$이다.
 :::
 
-[명제 2](#prop2)는 $k\geq 2$일 때 $\psi^k$가 $\widetilde{K}^0(S^{2n})$이 어느 차원의 sphere에서 왔는지를 기억한다는 것을 뜻한다. $K$-group만 보면 Bott periodicity에 의하여 이들은 모두 $\mathbb{Z}$로 구별되지 않으며, 실제로 $\psi^k(\beta\ast b)=k\psi^k(\beta)\ast b$이므로 이러한 $\psi^k$는 Bott periodicity의 isomorphism과 호환되지 않는다.
+[명제 2](#prop2){: data-lid="sf1wi" }는 $k\geq 2$일 때 $\psi^k$가 $\widetilde{K}^0(S^{2n})$이 어느 차원의 sphere에서 왔는지를 기억한다는 것을 뜻한다. $K$-group만 보면 Bott periodicity에 의하여 이들은 모두 $\mathbb{Z}$로 구별되지 않으며, 실제로 $\psi^k(\beta\ast b)=k\psi^k(\beta)\ast b$이므로 이러한 $\psi^k$는 Bott periodicity의 isomorphism과 호환되지 않는다.
 
 ## Hopf invariant
 
@@ -72,7 +72,7 @@ $b=[H]-1$이고 $b^2=0$이므로 $\psi^k(b)=[H]^k-1=(1+b)^k-1=kb$이다. [§Bott
 
 $$C_f=S^{2n}\cup_fD^{4n}$$
 
-이라 하자. $C_f/S^{2n}\cong S^{4n}$이고 $K^{-1}(S^{2n})=0$, $\widetilde{K}^{-1}(S^{4n})=0$이므로, [§K-이론의 코호몰로지적 구조, ⁋정리 6](/ko/math/k-theory/k_theory_as_cohomology#thm6)은 다음의 short exact sequence
+이라 하자. $C_f/S^{2n}\cong S^{4n}$이고 $K^{-1}(S^{2n})=0$, $\widetilde{K}^{-1}(S^{4n})=0$이므로, [§K-이론의 코호몰로지적 구조, ⁋정리 6](/ko/math/k-theory/k_theory_as_cohomology#thm6){: data-lid="f2oju" }은 다음의 short exact sequence
 
 $$0\rightarrow\widetilde{K}^0(S^{4n})\rightarrow\widetilde{K}^0(C_f)\rightarrow\widetilde{K}^0(S^{2n})\rightarrow 0\tag{1}$$
 
@@ -105,25 +105,25 @@ $$3^n-1=(3^m-1)(3^m+1)\prod_{j=1}^{a-1}(3^{2^jm}+1)$$
 연속함수 $f:S^{4n-1}\rightarrow S^{2n}$의 Hopf invariant $h(f)$가 홀수라면 $n=1,2,4$이다.
 :::
 ::: 증명
-$\psi^k$는 (1)의 homomorphism들과 호환되므로, [명제 2](#prop2)에 의하여 적당한 정수 $\mu_k$에 대하여
+$\psi^k$는 (1)의 homomorphism들과 호환되므로, [명제 2](#prop2){: data-lid="fomve" }에 의하여 적당한 정수 $\mu_k$에 대하여
 
 $$\psi^k(\alpha)=k^{2n}\alpha,\qquad\psi^k(\beta)=k^n\beta+\mu_k\alpha$$
 
-이다. [정리 1](#thm1)에 의하여 $\psi^2(\beta)-\beta^2=2^n\beta+(\mu_2-h(f))\alpha$는 $2$의 배수이므로, $h(f)$가 홀수이면 $\mu_2$도 홀수이다. 한편
+이다. [정리 1](#thm1){: data-lid="t3lir" }에 의하여 $\psi^2(\beta)-\beta^2=2^n\beta+(\mu_2-h(f))\alpha$는 $2$의 배수이므로, $h(f)$가 홀수이면 $\mu_2$도 홀수이다. 한편
 
 $$\psi^k(\psi^l(\beta))=\psi^k(l^n\beta+\mu_l\alpha)=k^nl^n\beta+(l^n\mu_k+k^{2n}\mu_l)\alpha$$
 
-이고, [정리 1](#thm1)에 의하여 $\psi^2\circ\psi^3=\psi^6=\psi^3\circ\psi^2$이므로 $\alpha$의 계수를 비교하면 $3^n\mu_2+2^{2n}\mu_3=2^n\mu_3+3^{2n}\mu_2$, 즉
+이고, [정리 1](#thm1){: data-lid="by8ra" }에 의하여 $\psi^2\circ\psi^3=\psi^6=\psi^3\circ\psi^2$이므로 $\alpha$의 계수를 비교하면 $3^n\mu_2+2^{2n}\mu_3=2^n\mu_3+3^{2n}\mu_2$, 즉
 
 $$2^n(2^n-1)\mu_3=3^n(3^n-1)\mu_2\tag{2}$$
 
-이다. $\mu_2$와 $3^n$이 홀수이므로 $2^n$은 $3^n-1$을 나누고, [보조정리 4](#lem4)에 의하여 $n=1,2,4$이다.
+이다. $\mu_2$와 $3^n$이 홀수이므로 $2^n$은 $3^n-1$을 나누고, [보조정리 4](#lem4){: data-lid="xnt2j" }에 의하여 $n=1,2,4$이다.
 :::
 
 ::: 예시 6
 처음 두 경우에 식 (2)를 직접 확인해 보자.
 
-1. $n=1$이고 $f$가 [\[대수적 위상수학\] §호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14)의 함수 $S^3\rightarrow\CP^1\cong S^2$이면, $D^4$를 $\mathbb{C}^2$의 단위공으로 볼 때 함수 $D^4\rightarrow\CP^2$, $v\mapsto[v:\sqrt{1-\lvert v\rvert^2}]$은 $S^3$ 위에서 $f$와 같고 $D^4$의 내부에서 $\CP^2\setminus\CP^1$로의 homeomorphism이므로 $C_f\cong\CP^2$이다. [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14)에 의하여 $\beta=x$로 둘 수 있고 $x^2$은 $\pm\alpha$이므로 $h(f)=\pm 1$이다. $x^3=0$으로부터
+1. $n=1$이고 $f$가 [\[대수적 위상수학\] §호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14){: data-lid="cfk3n" }의 함수 $S^3\rightarrow\CP^1\cong S^2$이면, $D^4$를 $\mathbb{C}^2$의 단위공으로 볼 때 함수 $D^4\rightarrow\CP^2$, $v\mapsto[v:\sqrt{1-\lvert v\rvert^2}]$은 $S^3$ 위에서 $f$와 같고 $D^4$의 내부에서 $\CP^2\setminus\CP^1$로의 homeomorphism이므로 $C_f\cong\CP^2$이다. [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14){: data-lid="y5zsn" }에 의하여 $\beta=x$로 둘 수 있고 $x^2$은 $\pm\alpha$이므로 $h(f)=\pm 1$이다. $x^3=0$으로부터
 
     $$\psi^2(x)=(1+x)^2-1=2x+x^2,\qquad\psi^3(x)=(1+x)^3-1=3x+3x^2$$
 
@@ -132,7 +132,7 @@ $$2^n(2^n-1)\mu_3=3^n(3^n-1)\mu_2\tag{2}$$
 
     $$\pi^\ast y=[H]+[H]^{-1}-2=\frac{x^2}{1+x}=x^2-x^3+x^4-x^5,\qquad\pi^\ast y^2=x^4-2x^5$$
 
-    이고 $\pi^\ast y^3=0$이다. [§Splitting principle과 Thom isomorphism, ⁋정리 2](/ko/math/k-theory/thom_isomorphism#thm2)에 의하여 $\pi^\ast$는 단사이다. $y=m\beta+l\alpha$로 쓰면 $y^2=m^2h(f)\alpha$인데, $\pi^\ast y^2$의 $x^4$의 계수가 $1$이므로 $m^2h(f)=\pm 1$이고, 즉 $m=\pm 1$, $h(f)=\pm 1$이다. 이제 $\psi^k$를 $[H]^k+[H]^{-k}-2$를 통해 계산하면
+    이고 $\pi^\ast y^3=0$이다. [§Splitting principle과 Thom isomorphism, ⁋정리 2](/ko/math/k-theory/thom_isomorphism#thm2){: data-lid="685cu" }에 의하여 $\pi^\ast$는 단사이다. $y=m\beta+l\alpha$로 쓰면 $y^2=m^2h(f)\alpha$인데, $\pi^\ast y^2$의 $x^4$의 계수가 $1$이므로 $m^2h(f)=\pm 1$이고, 즉 $m=\pm 1$, $h(f)=\pm 1$이다. 이제 $\psi^k$를 $[H]^k+[H]^{-k}-2$를 통해 계산하면
 
     $$\psi^2(y)=y^2+4y,\qquad\psi^3(y)=y^3+6y^2+9y=6y^2+9y$$
 
@@ -141,13 +141,13 @@ $$2^n(2^n-1)\mu_3=3^n(3^n-1)\mu_2\tag{2}$$
 
 ## H-space와 Hopf construction
 
-Base point $e$가 주어진 공간 $Y$와 연속함수 $g:Y\times Y\rightarrow Y$가 모든 $y\in Y$에 대하여 $g(y,e)=g(e,y)=y$를 만족할 때, $(Y,g)$를 *H-space*라 부른다. Topological group은 모두 H-space이지만 여기서는 associativity나 역원의 존재를 요구하지 않는다. Sphere 위의 이러한 multiplication은 Hopf invariant를 통해 [정리 5](#thm5)와 연결된다. 짝수 차원의 sphere는 $K^0$의 ring 구조만으로도 제외된다.
+Base point $e$가 주어진 공간 $Y$와 연속함수 $g:Y\times Y\rightarrow Y$가 모든 $y\in Y$에 대하여 $g(y,e)=g(e,y)=y$를 만족할 때, $(Y,g)$를 *H-space*라 부른다. Topological group은 모두 H-space이지만 여기서는 associativity나 역원의 존재를 요구하지 않는다. Sphere 위의 이러한 multiplication은 Hopf invariant를 통해 [정리 5](#thm5){: data-lid="vuxy8" }와 연결된다. 짝수 차원의 sphere는 $K^0$의 ring 구조만으로도 제외된다.
 
 ::: 명제 7
 $k\geq 1$이면 $S^{2k}$는 H-space의 구조를 갖지 않는다.
 :::
 ::: 증명
-$g:S^{2k}\times S^{2k}\rightarrow S^{2k}$가 이러한 구조라 하고, $\gamma$를 $\widetilde{K}^0(S^{2k})$의 generator라 하자. [§K-이론의 코호몰로지적 구조, ⁋명제 13](/ko/math/k-theory/k_theory_as_cohomology#prop13)에 의하여 $K^0(S^{2k}\times S^{2k})$는 $\gamma_1=\pr_1^\ast\gamma$와 $\gamma_2=\pr_2^\ast\gamma$에 대하여 $1,\gamma_1,\gamma_2,\gamma_1\gamma_2$를 basis로 갖고 $\gamma_1^2=\gamma_2^2=0$이다. $g$를 $S^{2k}\times\{e\}$와 $\{e\}\times S^{2k}$로 제한한 것이 항등함수이므로 적당한 정수 $m$에 대하여 $g^\ast\gamma=\gamma_1+\gamma_2+m\gamma_1\gamma_2$이고, 이로부터
+$g:S^{2k}\times S^{2k}\rightarrow S^{2k}$가 이러한 구조라 하고, $\gamma$를 $\widetilde{K}^0(S^{2k})$의 generator라 하자. [§K-이론의 코호몰로지적 구조, ⁋명제 13](/ko/math/k-theory/k_theory_as_cohomology#prop13){: data-lid="bsqrf" }에 의하여 $K^0(S^{2k}\times S^{2k})$는 $\gamma_1=\pr_1^\ast\gamma$와 $\gamma_2=\pr_2^\ast\gamma$에 대하여 $1,\gamma_1,\gamma_2,\gamma_1\gamma_2$를 basis로 갖고 $\gamma_1^2=\gamma_2^2=0$이다. $g$를 $S^{2k}\times\{e\}$와 $\{e\}\times S^{2k}$로 제한한 것이 항등함수이므로 적당한 정수 $m$에 대하여 $g^\ast\gamma=\gamma_1+\gamma_2+m\gamma_1\gamma_2$이고, 이로부터
 
 $$0=g^\ast(\gamma^2)=(\gamma_1+\gamma_2+m\gamma_1\gamma_2)^2=2\gamma_1\gamma_2$$
 
@@ -186,23 +186,23 @@ $$K^0(D_-,\partial D_-)\cong K^0(S^{2n},D_+)\cong\widetilde{K}^0(S^{2n})$$
 
 $$\Phi^\ast\beta_+\cdot\Phi^\ast\beta_-=\pm d_1d_2(\pr_1^\ast c\cdot\pr_2^\ast c)=\pm d_1d_2(c\ast c)$$
 
-이고, [§Bott 주기성, ⁋따름정리 18](/ko/math/k-theory/bott_periodicity#cor18)에 의하여 $c\ast c$는 $\widetilde{K}^0(S^{2n}\wedge S^{2n})=\widetilde{K}^0(S^{4n})$의 generator이다.
+이고, [§Bott 주기성, ⁋따름정리 18](/ko/math/k-theory/bott_periodicity#cor18){: data-lid="vp3ny" }에 의하여 $c\ast c$는 $\widetilde{K}^0(S^{2n}\wedge S^{2n})=\widetilde{K}^0(S^{4n})$의 generator이다.
 :::
 
-[정리 5](#thm5)에서 홀수라는 가정은 제거할 수 없다.
+[정리 5](#thm5){: data-lid="cq1un" }에서 홀수라는 가정은 제거할 수 없다.
 
 ::: 예시 9
 모든 $n\geq 1$에 대하여 Hopf invariant가 $\pm 2$인 연속함수 $S^{4n-1}\rightarrow S^{2n}$이 존재한다. $S^{2n-1}\subseteq\mathbb{R}^{2n}$에 대하여
 
 $$g(x,y)=x-2\langle x,y\rangle y$$
 
-라 하자. $g(-,e)$는 $e$에 수직인 hyperplane에 대한 reflection이다. 이 hyperplane 위의 unit vector 하나를 $\infty$로 보내는 stereographic projection으로 $S^{2n-1}$을 $\mathbb{R}^{2n-1}\cup\{\infty\}$로 보면 이는 $\mathbb{R}^{2n-1}$의 reflection이므로, $K^{-1}(S^{2n-1})=\widetilde{K}^0(S^{2n-1}\wedge S^1)$에 [§K-이론의 코호몰로지적 구조, ⁋보조정리 8](/ko/math/k-theory/k_theory_as_cohomology#lem8)을 적용하여 $d_1=-1$을 얻는다.
+라 하자. $g(-,e)$는 $e$에 수직인 hyperplane에 대한 reflection이다. 이 hyperplane 위의 unit vector 하나를 $\infty$로 보내는 stereographic projection으로 $S^{2n-1}$을 $\mathbb{R}^{2n-1}\cup\{\infty\}$로 보면 이는 $\mathbb{R}^{2n-1}$의 reflection이므로, $K^{-1}(S^{2n-1})=\widetilde{K}^0(S^{2n-1}\wedge S^1)$에 [§K-이론의 코호몰로지적 구조, ⁋보조정리 8](/ko/math/k-theory/k_theory_as_cohomology#lem8){: data-lid="k1a26" }을 적용하여 $d_1=-1$을 얻는다.
 
 $d_2$를 계산하기 위해 $S^{2n-1}$의 점을 $e$에 수직인 unit vector $w$와 $0\leq\theta\leq\pi$에 대하여 $y=\cos\theta e+\sin\theta w$로 쓰면
 
 $$g(e,y)=e-2\cos\theta(\cos\theta e+\sin\theta w)=-\cos 2\theta e-\sin 2\theta w$$
 
-이다. 이는 $\theta=\pi/2$에서 $e$이므로, $g(e,-)$는 $\theta=\pi/2$인 점들을 한 점으로 보내는 quotient map $S^{2n-1}\rightarrow S^{2n-1}\vee S^{2n-1}$을 지난다. $\theta$를 $\min(2\theta,\pi)$와 $\max(2\theta-\pi,0)$으로 바꾸는 $S^{2n-1}$의 함수를 각각 $q_1,q_2$라 하면 이들은 모두 항등함수와 homotopic하고, $g(e,-)$는 $\theta\leq\pi/2$에서 $-q_1$, $\theta\geq\pi/2$에서 $q_2$와 같다. 따라서 [§K-이론의 코호몰로지적 구조, ⁋보조정리 8](/ko/math/k-theory/k_theory_as_cohomology#lem8)의 증명과 같은 방법으로, $d_2$는 antipodal map $y\mapsto-y$와 항등함수가 $K^{-1}(S^{2n-1})$ 위에서 곱하는 정수의 합이다. $\mathbb{R}^{2n}=\mathbb{C}^n$에서 $y\mapsto e^{\pi it}y$는 항등함수와 antipodal map 사이의 homotopy이므로 $d_2=1+1=2$이고, [명제 8](#prop8)에 의하여 $h(\widehat{g})=\pm 2$이다.
+이다. 이는 $\theta=\pi/2$에서 $e$이므로, $g(e,-)$는 $\theta=\pi/2$인 점들을 한 점으로 보내는 quotient map $S^{2n-1}\rightarrow S^{2n-1}\vee S^{2n-1}$을 지난다. $\theta$를 $\min(2\theta,\pi)$와 $\max(2\theta-\pi,0)$으로 바꾸는 $S^{2n-1}$의 함수를 각각 $q_1,q_2$라 하면 이들은 모두 항등함수와 homotopic하고, $g(e,-)$는 $\theta\leq\pi/2$에서 $-q_1$, $\theta\geq\pi/2$에서 $q_2$와 같다. 따라서 [§K-이론의 코호몰로지적 구조, ⁋보조정리 8](/ko/math/k-theory/k_theory_as_cohomology#lem8){: data-lid="zffbk" }의 증명과 같은 방법으로, $d_2$는 antipodal map $y\mapsto-y$와 항등함수가 $K^{-1}(S^{2n-1})$ 위에서 곱하는 정수의 합이다. $\mathbb{R}^{2n}=\mathbb{C}^n$에서 $y\mapsto e^{\pi it}y$는 항등함수와 antipodal map 사이의 homotopy이므로 $d_2=1+1=2$이고, [명제 8](#prop8){: data-lid="cirqi" }에 의하여 $h(\widehat{g})=\pm 2$이다.
 :::
 
 ## 실수 위의 나눗셈 대수
@@ -222,9 +222,9 @@ $\mathbb{R}^m$ 위의 bilinear map $\mathbb{R}^m\times\mathbb{R}^m\rightarrow\ma
 
 둘째 조건을 가정하면, Gram–Schmidt process에 의하여 모든 점 $x$에서 $T_xS^{m-1}$의 orthonormal basis를 이루는 연속인 벡터장 $v_1,\ldots,v_{m-1}$이 존재한다. $x,v_1(x),\ldots,v_{m-1}(x)$를 열로 갖는 행렬을 $M_x\in\operatorname{O}(m)$이라 하고, 첫째 standard basis vector $e_1\in S^{m-1}$에 대하여 $g(x,y)=M_xM_{e_1}^{-1}y$로 정의하자. $M_xe_1=x$이고 특히 $M_{e_1}^{-1}e_1=e_1$이므로 $g(x,e_1)=M_xe_1=x$이고, $g(e_1,y)=y$는 분명하다. 따라서 $S^{m-1}$은 $e_1$을 항등원으로 갖는 H-space이다.
 
-셋째 조건을 가정하자. $m$이 홀수이면 [명제 7](#prop7)에 의하여 $m=1$이다. $m=2n$이면 이 H-space의 bidegree가 $(1,1)$이므로 [명제 8](#prop8)에 의하여 Hopf invariant가 $\pm 1$인 연속함수 $S^{4n-1}\rightarrow S^{2n}$이 존재하고, [정리 5](#thm5)에 의하여 $n=1,2,4$이다.
+셋째 조건을 가정하자. $m$이 홀수이면 [명제 7](#prop7){: data-lid="lgcgb" }에 의하여 $m=1$이다. $m=2n$이면 이 H-space의 bidegree가 $(1,1)$이므로 [명제 8](#prop8){: data-lid="o59n2" }에 의하여 Hopf invariant가 $\pm 1$인 연속함수 $S^{4n-1}\rightarrow S^{2n}$이 존재하고, [정리 5](#thm5){: data-lid="d31zh" }에 의하여 $n=1,2,4$이다.
 
-마지막으로 $m=1,2,4$이면 각각 $\mathbb{R}$, $\mathbb{C}$, [\[환론\] §나눗셈환, ⁋정의 7](/ko/math/ring_theory/division_rings#def7)의 quaternion algebra $\mathbb{H}$가 division algebra이다. $m=8$이면 $\mathbb{H}\oplus\mathbb{H}$ 위에
+마지막으로 $m=1,2,4$이면 각각 $\mathbb{R}$, $\mathbb{C}$, [\[환론\] §나눗셈환, ⁋정의 7](/ko/math/ring_theory/division_rings#def7){: data-lid="ry9ol" }의 quaternion algebra $\mathbb{H}$가 division algebra이다. $m=8$이면 $\mathbb{H}\oplus\mathbb{H}$ 위에
 
 $$(p,q)(r,s)=(pr-\bar{s}q,sp+q\bar{r})$$
 

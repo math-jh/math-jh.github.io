@@ -36,7 +36,7 @@ $$\Lambda := \left\{ \sum_{\beta \in H_2(X, \mathbb{Z})_{\mathrm{eff}}} a_\beta 
 는 effective curve class를 지수로 하는 formal symbol $q^\beta$들의 형식적 power series ring으로 정의된다. 덧셈과 곱셈은 $q^\beta \cdot q^{\beta'} = q^{\beta + \beta'}$로 주어진다.
 :::
 
-여기서 finiteness 조건 ($\omega(\beta) \leq C$인 $\beta$ 중 $a_\beta \neq 0$인 것이 유한 개)은 지수를 effective curve class로 한정하면 저절로 성립한다. [§J-holomorphic curves, §§Energy identity](/ko/math/symplectic_geometry/j_holomorphic_curves#energy-identity)에서 본 것과 같이 $\omega(\beta)\leq C$인 effective curve class $\beta$는 유한 개이기 때문이다. $\Lambda$의 곱셈이 잘 정의되는 것도 이 유한성 덕분이다. $q^\beta$의 계수는 $\beta_1+\beta_2=\beta$인 effective curve class의 쌍들에 대한 합인데, $\omega(\beta_1),\omega(\beta_2)\leq\omega(\beta)$이므로 이러한 쌍은 유한 개이다. 조건이 실제로 급수를 제한하는 것은 effective가 아닌 class도 지수로 허용할 때이다.
+여기서 finiteness 조건 ($\omega(\beta) \leq C$인 $\beta$ 중 $a_\beta \neq 0$인 것이 유한 개)은 지수를 effective curve class로 한정하면 저절로 성립한다. [§J-holomorphic curves, §§Energy identity](/ko/math/symplectic_geometry/j_holomorphic_curves#energy-identity){: data-lid="4meoe" }에서 본 것과 같이 $\omega(\beta)\leq C$인 effective curve class $\beta$는 유한 개이기 때문이다. $\Lambda$의 곱셈이 잘 정의되는 것도 이 유한성 덕분이다. $q^\beta$의 계수는 $\beta_1+\beta_2=\beta$인 effective curve class의 쌍들에 대한 합인데, $\omega(\beta_1),\omega(\beta_2)\leq\omega(\beta)$이므로 이러한 쌍은 유한 개이다. 조건이 실제로 급수를 제한하는 것은 effective가 아닌 class도 지수로 허용할 때이다.
 
 만일 $X$가 Fano variety, 즉 $c_1(TX)$가 ample인 smooth projective variety이면, $c_1(TX)$를 represent하는 Kähler form을 $\omega$로 택할 수 있다. 따라서 $0$이 아닌 effective curve class $\beta$에 대하여 $\int_\beta c_1(TX)>0$이고, 이 값이 주어진 상수 이하인 $\beta$는 유한 개이다. 우리가 small quantum product만 다룬다면 각 cohomology degree에서 기여하는 $\beta$에 대해 $\int_\beta c_1(TX)$가 bounded이므로 단순히 monoid ring $\mathbb{C}[H_2(X, \mathbb{Z})_{\mathrm{eff}}]$로 충분하지만, 일반적 경우를 위해 completion을 둔다.
 
@@ -141,7 +141,7 @@ $$\langle T_a, T_b, T_c \rangle = (-1)^{\deg T_a \deg T_b} \langle T_b, T_a, T_c
 
 $$\sum_{e, f, \beta_1, \beta_2} \langle T_a, T_b, T_e \rangle_{0, 3, \beta_1} \eta^{ef} \langle T_f, T_c, T_d \rangle_{0, 3, \beta_2} q^{\beta_1 + \beta_2}=\sum_{e, f, \beta_1, \beta_2} \langle T_b, T_c, T_e \rangle_{0, 3, \beta_1} \eta^{ef} \langle T_f, T_a, T_d \rangle_{0, 3, \beta_2} q^{\beta_1 + \beta_2}$$
 
-를 얻는다. [정의 4](#def4)를 두 번 적용하면 좌변은 $\int_X ((T_a \ast_q T_b) \ast_q T_c) \cup T_d$이고, 우변은 $\int_X ((T_b \ast_q T_c) \ast_q T_a) \cup T_d$, 즉 (2)에 의해 $\int_X (T_a \ast_q (T_b \ast_q T_c)) \cup T_d$이다. 따라서 모든 $T_d$에 대해 두 값이 같음으로부터 $(T_a \ast_q T_b) \ast_q T_c = T_a \ast_q (T_b \ast_q T_c)$이 따른다. $H^{\mathrm{odd}}(X)\neq0$인 경우의 WDVV equation은 앞 글에서 증명하지 않았으며, 이 경우의 결합법칙은 증명 없이 받아들인다.
+를 얻는다. [정의 4](#def4){: data-lid="2zndh" }를 두 번 적용하면 좌변은 $\int_X ((T_a \ast_q T_b) \ast_q T_c) \cup T_d$이고, 우변은 $\int_X ((T_b \ast_q T_c) \ast_q T_a) \cup T_d$, 즉 (2)에 의해 $\int_X (T_a \ast_q (T_b \ast_q T_c)) \cup T_d$이다. 따라서 모든 $T_d$에 대해 두 값이 같음으로부터 $(T_a \ast_q T_b) \ast_q T_c = T_a \ast_q (T_b \ast_q T_c)$이 따른다. $H^{\mathrm{odd}}(X)\neq0$인 경우의 WDVV equation은 앞 글에서 증명하지 않았으며, 이 경우의 결합법칙은 증명 없이 받아들인다.
 :::
 
 (1)은 $1 \in H^0(X)$이 ring identity로 작동함을 보장하고, (3)은 GW invariant의 깊은 정합성인 [§Gromov-Witten 불변량, ⁋명제 6](/ko/math/symplectic_geometry/gromov_witten#prop6){: data-lid="81wo0" }의 가장 비자명한 결과이다. (3)의 증명에서 사용되는 splitting axiom은 $\overline{\mathcal{M}}_{0, 4}(X, \beta)$의 nodal degeneration boundary 위에서의 virtual class의 분해에 의존한다.
@@ -158,7 +158,7 @@ $q \rightarrow 0$의 극한은 모든 $\beta \neq 0$ 항을 제거하는 것이�
 
 ## 사영공간의 양자 코호몰로지
 
-이제 구체적인 예시로 $\mathbb{P}^n$의 quantum cohomology를 계산한다. $\mathbb{P}^n$은 Fano이므로 [명제 5](#prop5)에 의해 [정의 4](#def4)의 합은 유한합이다. 따라서 이 절에서는 $\Lambda = \mathbb{C}[[q]]$ 대신 polynomial ring $\mathbb{C}[q]$를 계수로 사용하여, $QH^\ast(\mathbb{P}^n)$으로 $H^\ast(\mathbb{P}^n, \mathbb{C}) \otimes_\mathbb{C} \mathbb{C}[q]$에 $\ast_q$를 준 것을 나타낸다. 우선 $\mathbb{P}^1$에서 출발한다.
+이제 구체적인 예시로 $\mathbb{P}^n$의 quantum cohomology를 계산한다. $\mathbb{P}^n$은 Fano이므로 [명제 5](#prop5){: data-lid="atds4" }에 의해 [정의 4](#def4){: data-lid="og2pt" }의 합은 유한합이다. 따라서 이 절에서는 $\Lambda = \mathbb{C}[[q]]$ 대신 polynomial ring $\mathbb{C}[q]$를 계수로 사용하여, $QH^\ast(\mathbb{P}^n)$으로 $H^\ast(\mathbb{P}^n, \mathbb{C}) \otimes_\mathbb{C} \mathbb{C}[q]$에 $\ast_q$를 준 것을 나타낸다. 우선 $\mathbb{P}^1$에서 출발한다.
 
 ::: 예시 8 ($X = \mathbb{P}^1$)
 $H^\ast(\mathbb{P}^1) = \mathbb{C}[H] / (H^2)$, $\deg H = 2$. Effective curve class는 $d \cdot [\mathbb{P}^1]$ ($d \geq 0$)로 매개되며, $[\mathbb{P}^1]$에 대응하는 Novikov variable을 $q$로 표기한다. $c_1(T\mathbb{P}^1) = 2H$이므로
@@ -173,7 +173,7 @@ $$H \ast_q H = \sum_{d \geq 0} \langle H, H, T_c \rangle_{0, 3, d}^{\mathbb{P}^1
 
 $d = 0$ 항은 $\langle H, H, T_c \rangle_{0, 3, 0} = \int_{\mathbb{P}^1} H \cup H \cup T_c = 0$ (왜냐하면 $H^2 = 0$ in $\mathbb{P}^1$).
 
-$d = 1$ 항은 virtual dimension 공식에 의해 $\mathrm{vdim}_\mathbb{C} \overline{\mathcal{M}}_{0, 3}(\mathbb{P}^1, 1) = 2 + (1 - 3) + 3 = 3$. 인자들의 degree 합 $\deg H + \deg H + \deg T_c = 4 + \deg T_c$가 $2 \cdot 3 = 6$이어야 하므로 $\deg T_c = 2$, 즉 $T_c = H$. 이 GW invariant의 값은 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4)에 의해 $\int_{[\mathbb{P}^1]}H=1$과 $\langle H,H\rangle_{0,2,1}^{\mathbb{P}^1}$의 곱이고, 후자는 [§Gromov-Witten 불변량, ⁋예시 8](/ko/math/symplectic_geometry/gromov_witten#ex8)에서 $1$이다. 이는 세 marked point를 주어진 서로 다른 세 점으로 보내는 degree $1$ map $\mathbb{P}^1\rightarrow\mathbb{P}^1$이 domain의 reparametrization을 제외하고 하나라는 것을 나타낸다. 따라서
+$d = 1$ 항은 virtual dimension 공식에 의해 $\mathrm{vdim}_\mathbb{C} \overline{\mathcal{M}}_{0, 3}(\mathbb{P}^1, 1) = 2 + (1 - 3) + 3 = 3$. 인자들의 degree 합 $\deg H + \deg H + \deg T_c = 4 + \deg T_c$가 $2 \cdot 3 = 6$이어야 하므로 $\deg T_c = 2$, 즉 $T_c = H$. 이 GW invariant의 값은 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4){: data-lid="icjb7" }에 의해 $\int_{[\mathbb{P}^1]}H=1$과 $\langle H,H\rangle_{0,2,1}^{\mathbb{P}^1}$의 곱이고, 후자는 [§Gromov-Witten 불변량, ⁋예시 8](/ko/math/symplectic_geometry/gromov_witten#ex8){: data-lid="33e50" }에서 $1$이다. 이는 세 marked point를 주어진 서로 다른 세 점으로 보내는 degree $1$ map $\mathbb{P}^1\rightarrow\mathbb{P}^1$이 domain의 reparametrization을 제외하고 하나라는 것을 나타낸다. 따라서
 
 $$\langle H, H, H \rangle_{0, 3, 1}^{\mathbb{P}^1} = 1.$$
 
@@ -199,7 +199,7 @@ $$H \ast_q H = (\text{classical part}) = H^2$$
 
 $$\langle H, H^2, H^2 \rangle_{0, 3, 1}^{\mathbb{P}^2}$$
 
-이며 (dimension 조건: $2 + 4 + 4 = 10 = 2 \cdot 5 = 2 \mathrm{vdim}_\mathbb{C}$, 여기서 $\mathrm{vdim}_\mathbb{C} \overline{\mathcal{M}}_{0, 3}(\mathbb{P}^2, 1) = 3 + (2 - 3) + 3 = 5$이므로 $\deg H + \deg H^2 + \deg H^2 = 10$임을 만족), 기하학적으로 $\mathbb{P}^2$ 안의 직선 중 두 generic point를 지나는 것의 수이다 (첫째 marked point는 이 직선과 한 generic line의 유일한 교점에 놓인다). 실제로 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4)에 의해 이는 $\int_\ell H=1$과 $\langle H^2,H^2\rangle_{0,2,1}^{\mathbb{P}^2}$의 곱이고, 후자는 [§Gromov-Witten 불변량, ⁋예시 8](/ko/math/symplectic_geometry/gromov_witten#ex8)에서 $1$이므로
+이며 (dimension 조건: $2 + 4 + 4 = 10 = 2 \cdot 5 = 2 \mathrm{vdim}_\mathbb{C}$, 여기서 $\mathrm{vdim}_\mathbb{C} \overline{\mathcal{M}}_{0, 3}(\mathbb{P}^2, 1) = 3 + (2 - 3) + 3 = 5$이므로 $\deg H + \deg H^2 + \deg H^2 = 10$임을 만족), 기하학적으로 $\mathbb{P}^2$ 안의 직선 중 두 generic point를 지나는 것의 수이다 (첫째 marked point는 이 직선과 한 generic line의 유일한 교점에 놓인다). 실제로 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4){: data-lid="v0l48" }에 의해 이는 $\int_\ell H=1$과 $\langle H^2,H^2\rangle_{0,2,1}^{\mathbb{P}^2}$의 곱이고, 후자는 [§Gromov-Witten 불변량, ⁋예시 8](/ko/math/symplectic_geometry/gromov_witten#ex8){: data-lid="ikeqs" }에서 $1$이므로
 
 $$\langle H, H^2, H^2 \rangle_{0, 3, 1}^{\mathbb{P}^2} = 1.$$
 
@@ -238,7 +238,7 @@ $k = n$, $d = 1$ 기여는
 
 $$\langle H, H^n, H^n \rangle_{0, 3, 1}^{\mathbb{P}^n} = 1$$
 
-이다. 이는 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4)에 의해 $\int_\ell H=1$과 $\langle H^n,H^n\rangle_{0,2,1}^{\mathbb{P}^n}$의 곱이고, 후자는 [§Gromov-Witten 불변량, ⁋예시 8](/ko/math/symplectic_geometry/gromov_witten#ex8)에서 $1$이기 때문이다. Poincaré dual에 의해 이 항은 $1 \cdot q$를 준다. 따라서
+이다. 이는 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4){: data-lid="xcocm" }에 의해 $\int_\ell H=1$과 $\langle H^n,H^n\rangle_{0,2,1}^{\mathbb{P}^n}$의 곱이고, 후자는 [§Gromov-Witten 불변량, ⁋예시 8](/ko/math/symplectic_geometry/gromov_witten#ex8){: data-lid="npghk" }에서 $1$이기 때문이다. Poincaré dual에 의해 이 항은 $1 \cdot q$를 준다. 따라서
 
 $$H \ast_q H^n = q \cdot 1.$$
 
@@ -257,7 +257,7 @@ $\mathbb{P}^n$의 경우 $X$가 Fano이므로 ($c_1(TX)$가 ample) 각 cohomolog
 
 $$\sum_{k \ge 0} \frac{1}{k!} \langle T_a, T_b, T_c, \underbrace{t_2, \ldots, t_2}_{k} \rangle_{0, k+3, \beta}^X q^\beta = e^{\langle t_2, \beta\rangle} q^\beta \langle T_a, T_b, T_c \rangle_{0, 3, \beta}^X$$
 
-가 된다. 즉 $H^2$ 방향을 켜는 효과는 Novikov variable을 $q^\beta \mapsto e^{\langle t_2, \beta\rangle} q^\beta$로 reparametrize하는 것에 지나지 않으며, $H^2$ 방향의 deformation은 이미 small quantum product의 $q$ 안에 들어 있다 (이런 의미에서 $q_a = e^{t^a}$로 두기도 한다). 한편 $T_0=1$ 방향은 곱셈을 바꾸지 않는다. 네 개 이상의 class를 넣은 primary invariant는 그 중 하나가 $1$이면 [§Gromov-Witten 불변량, ⁋명제 3](/ko/math/symplectic_geometry/gromov_witten#prop3)에 의해 $0$이기 때문이다. 따라서 새로운 deformation은 degree가 $0$도 $2$도 아닌 방향에서 나오는데, 이 방향들은 divisor equation으로 지수함수로 접히지 않아 $t$에 대한 멱급수로 남는다. 가령 $\mathbb{P}^1$에는 이러한 방향이 없다. 이렇게 cohomology class 자체를 deformation 매개변수로 삼아 모든 방향을 켠 가장 일반적인 곱셈이 *big quantum product*이다.
+가 된다. 즉 $H^2$ 방향을 켜는 효과는 Novikov variable을 $q^\beta \mapsto e^{\langle t_2, \beta\rangle} q^\beta$로 reparametrize하는 것에 지나지 않으며, $H^2$ 방향의 deformation은 이미 small quantum product의 $q$ 안에 들어 있다 (이런 의미에서 $q_a = e^{t^a}$로 두기도 한다). 한편 $T_0=1$ 방향은 곱셈을 바꾸지 않는다. 네 개 이상의 class를 넣은 primary invariant는 그 중 하나가 $1$이면 [§Gromov-Witten 불변량, ⁋명제 3](/ko/math/symplectic_geometry/gromov_witten#prop3){: data-lid="2twhi" }에 의해 $0$이기 때문이다. 따라서 새로운 deformation은 degree가 $0$도 $2$도 아닌 방향에서 나오는데, 이 방향들은 divisor equation으로 지수함수로 접히지 않아 $t$에 대한 멱급수로 남는다. 가령 $\mathbb{P}^1$에는 이러한 방향이 없다. 이렇게 cohomology class 자체를 deformation 매개변수로 삼아 모든 방향을 켠 가장 일반적인 곱셈이 *big quantum product*이다.
 
 ::: 정의 12
 $t^0,\ldots,t^N$을 형식적 변수라 하고 $t = \sum_a t^a T_a$라 하자. *Gromov-Witten potential<sub>그로모프-위튼 퍼텐셜</sub>*을
@@ -273,7 +273,7 @@ $$T_a \circ_t T_b := \sum_{c, d} \partial_a \partial_b \partial_c F(t) \eta^{cd}
 
 Big quantum product에서 $t \rightarrow 0$의 극한은 small quantum product의 specialization과 일치한다. 즉 $T_a \circ_0 T_b = T_a \ast_q T_b$. 더욱이 small quantum product와 마찬가지로 $q \rightarrow 0$의 극한은 classical cup product $T_a \cup T_b$을 회복한다. 이로써 quantum cohomology는 cohomology class 방향 ($t$)과 Novikov variable 방향 ($q$)의 두 deformation을 동시에 갖는 구조임이 드러난다.
 
-[정리 6](#thm6){: data-lid="0yx0k" }의 ring 공리는 small과 big 양쪽에 모두 적용되며, 두 deformation 방향 모두에서 결합법칙과 super-commutativity가 보존된다. 결합법칙은 [§Gromov-Witten 불변량, ⁋명제 6](/ko/math/symplectic_geometry/gromov_witten#prop6)에서, $1$이 항등원이라는 것은 [§Gromov-Witten 불변량, ⁋명제 3](/ko/math/symplectic_geometry/gromov_witten#prop3){: data-lid="vksia" }에서 나오며, 두 방향이 $H^2$ 위에서 서로 맞물리는 것은 위에서 본 것과 같이 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4){: data-lid="qqghc" }에서 나온다.
+[정리 6](#thm6){: data-lid="0yx0k" }의 ring 공리는 small과 big 양쪽에 모두 적용되며, 두 deformation 방향 모두에서 결합법칙과 super-commutativity가 보존된다. 결합법칙은 [§Gromov-Witten 불변량, ⁋명제 6](/ko/math/symplectic_geometry/gromov_witten#prop6){: data-lid="een31" }에서, $1$이 항등원이라는 것은 [§Gromov-Witten 불변량, ⁋명제 3](/ko/math/symplectic_geometry/gromov_witten#prop3){: data-lid="vksia" }에서 나오며, 두 방향이 $H^2$ 위에서 서로 맞물리는 것은 위에서 본 것과 같이 [§Gromov-Witten 불변량, ⁋명제 4](/ko/math/symplectic_geometry/gromov_witten#prop4){: data-lid="qqghc" }에서 나온다.
 
 ---
 

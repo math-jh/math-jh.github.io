@@ -114,7 +114,7 @@ $$S - \eta C \leq L(P, f, \alpha) \leq U(P, f, \alpha) \leq S + \eta C$$
 이다. 그럼 $S - \eta C \leq \underline{\int} f\dd{\alpha} \leq \overline{\int} f\dd{\alpha} \leq S + \eta C$이고 $\eta$가 임의이므로 두 적분은 모두 $S$이다.
 :::
 
-이 정리에서 $f$의 연속성은 $\alpha$가 점프하는 점에서만 필요하고, 다른 점에서 $f$가 얼마나 거칠어도 상관없다. 이는 $\alpha$가 그 밖의 점에서는 증분을 만들지 않기 때문이다. 가령 $\alpha = \lfloor x \rfloor$를 $[0, n]$ 위에서 생각하면 $\alpha$는 $1, 2, \ldots, n$에서 크기 1로 점프하므로, $f(x) = x^2$에 대하여 $\int_0^n x^2\dd{\lfloor x \rfloor} = 1 + 4 + \cdots + n^2$이다. $\lfloor x \rfloor$는 거의 모든 점에서 도함수가 0이지만 이 적분은 0이 아니다. 따라서 $\int f\dd{\alpha}$를 언제나 $\int f\alpha'\dd{x}$로 읽을 수 있는 것은 아니며, $\alpha$가 $C^1$이면 그렇게 읽을 수 있음을 뒤의 [정리 9](#thm9)에서 보인다.
+이 정리에서 $f$의 연속성은 $\alpha$가 점프하는 점에서만 필요하고, 다른 점에서 $f$가 얼마나 거칠어도 상관없다. 이는 $\alpha$가 그 밖의 점에서는 증분을 만들지 않기 때문이다. 가령 $\alpha = \lfloor x \rfloor$를 $[0, n]$ 위에서 생각하면 $\alpha$는 $1, 2, \ldots, n$에서 크기 1로 점프하므로, $f(x) = x^2$에 대하여 $\int_0^n x^2\dd{\lfloor x \rfloor} = 1 + 4 + \cdots + n^2$이다. $\lfloor x \rfloor$는 거의 모든 점에서 도함수가 0이지만 이 적분은 0이 아니다. 따라서 $\int f\dd{\alpha}$를 언제나 $\int f\alpha'\dd{x}$로 읽을 수 있는 것은 아니며, $\alpha$가 $C^1$이면 그렇게 읽을 수 있음을 뒤의 [정리 9](#thm9){: data-lid="nw5co" }에서 보인다.
 
 [정리 6](#thm6){: data-lid="606t8" }의 가정 "$f$가 점프하는 점에서 연속"을 단순히 "$f$와 $\alpha$가 같은 점에서 동시에 불연속이 아님"으로 읽어서는 안 된다. 실제로 필요한 조건은 방향까지 고려한 것이고, 이를 두 단계로 나누어 확인한다. 먼저 같은 쪽으로 불연속이면 적분이 존재하지 않는다.
 
@@ -202,7 +202,7 @@ $$U(P, \alpha, f) - L(P, \alpha, f) = U(P, f, \alpha) - L(P, f, \alpha)$$
 이다. 같은 분할 $P$에서 두 차가 같으므로, [정리 3](#thm3){: data-lid="19ppp" }에 의하여 $f \in \mathcal{R}(\alpha)$이면 $\alpha \in \mathcal{R}(f)$이고 역도 성립한다. 이때 $L(P, \alpha, f) = B - U(P, f, \alpha)$의 supremum을 $P$에 대하여 취하면 $\int \alpha\dd{f} = B - \overline{\int} f\dd{\alpha} = B - \int f\dd{\alpha}$이다.
 :::
 
-$f$와 $\alpha$가 같은 점에서 같은 쪽으로 불연속이면 $f \in \mathcal{R}(\alpha)$도 $\alpha \in \mathcal{R}(f)$도 성립하지 않는다는 점이 [명제 7](#prop7){: data-lid="g06me" }에서 나온다. 부분적분은 두 적분이 존재할 때의 등식이 아니라, 한쪽의 존재가 다른 쪽의 존재를 함축한다는 내용까지 담고 있다. 가령 $f(x) = x$와 $\alpha = \lfloor x \rfloor$를 $[0, n]$에서 생각하면 [정리 6](#thm6){: data-lid="pj7w4" }에 의하여 $\int x\dd{\lfloor x \rfloor} = 1 + \cdots + n = n(n+1)/2$이므로, [정리 10](#thm10){: data-lid="3eobc" }에 의하여 $\int_0^n \lfloor x \rfloor\dd{x} = n^2 - n(n+1)/2 = n(n-1)/2$이다. 이는 [§급수의 재배열과 곱, ⁋정리 1](/ko/math/analysis/rearrangements_and_products#thm1)을 적분의 언어로 쓴 것에 해당한다.
+$f$와 $\alpha$가 같은 점에서 같은 쪽으로 불연속이면 $f \in \mathcal{R}(\alpha)$도 $\alpha \in \mathcal{R}(f)$도 성립하지 않는다는 점이 [명제 7](#prop7){: data-lid="g06me" }에서 나온다. 부분적분은 두 적분이 존재할 때의 등식이 아니라, 한쪽의 존재가 다른 쪽의 존재를 함축한다는 내용까지 담고 있다. 가령 $f(x) = x$와 $\alpha = \lfloor x \rfloor$를 $[0, n]$에서 생각하면 [정리 6](#thm6){: data-lid="pj7w4" }에 의하여 $\int x\dd{\lfloor x \rfloor} = 1 + \cdots + n = n(n+1)/2$이므로, [정리 10](#thm10){: data-lid="3eobc" }에 의하여 $\int_0^n \lfloor x \rfloor\dd{x} = n^2 - n(n+1)/2 = n(n-1)/2$이다. 이는 [§급수의 재배열과 곱, ⁋정리 1](/ko/math/analysis/rearrangements_and_products#thm1){: data-lid="e7d7q" }을 적분의 언어로 쓴 것에 해당한다.
 
 ## 유계변동함수
 

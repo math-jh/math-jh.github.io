@@ -14,7 +14,7 @@ weight: 6
 published: false
 ---
 
-Number field $\mathbb{K}$에 대하여, $\mathcal{O}_\mathbb{K}$의 nonzero fractional ideal들의 group을 principal fractional ideal들의 subgroup으로 나눈 것을 $\mathbb{K}$의 *class group*이라 부르고 $\Cl(\mathbb{K})$로 적는다. 이는 $\mathcal{O}_\mathbb{K}$의 Picard group과 같고 ([\[가환대수학\] §분수아이디얼, ⁋따름정리 6](/ko/math/commutative_algebra/fractional_ideals#cor6)), $\mathcal{O}_\mathbb{K}$가 PID인 것과 $\Cl(\mathbb{K})$가 자명한 것이 동치이다. 일반적인 Dedekind domain의 class group은 무한할 수 있지만, number field의 경우 이는 항상 유한하다. 이 글에서는 $\mathcal{O}_\mathbb{K}$의 ideal을 $\mathbb{R}^n$의 lattice로 보아 이를 증명한다. 증명은 각각의 ideal class를 대표하는 ideal의 absolute norm에 대한 구체적인 upper bound를 주므로, 이를 이용하면 $\Cl(\mathbb{K})$를 직접 계산할 수 있다. 
+Number field $\mathbb{K}$에 대하여, $\mathcal{O}_\mathbb{K}$의 nonzero fractional ideal들의 group을 principal fractional ideal들의 subgroup으로 나눈 것을 $\mathbb{K}$의 *class group*이라 부르고 $\Cl(\mathbb{K})$로 적는다. 이는 $\mathcal{O}_\mathbb{K}$의 Picard group과 같고 ([\[가환대수학\] §분수아이디얼, ⁋따름정리 6](/ko/math/commutative_algebra/fractional_ideals#cor6){: data-lid="jo4nm" }), $\mathcal{O}_\mathbb{K}$가 PID인 것과 $\Cl(\mathbb{K})$가 자명한 것이 동치이다. 일반적인 Dedekind domain의 class group은 무한할 수 있지만, number field의 경우 이는 항상 유한하다. 이 글에서는 $\mathcal{O}_\mathbb{K}$의 ideal을 $\mathbb{R}^n$의 lattice로 보아 이를 증명한다. 증명은 각각의 ideal class를 대표하는 ideal의 absolute norm에 대한 구체적인 upper bound를 주므로, 이를 이용하면 $\Cl(\mathbb{K})$를 직접 계산할 수 있다. 
 
 ## Lattice
 
@@ -32,10 +32,10 @@ $\Lambda$가 lattice라 하고 $v_1,\ldots, v_m$을 $\mathbb{R}^n$의 basis로 �
 
 거꾸로 $\Lambda$가 discrete라 하면 $U\cap \Lambda=\{0\}$인 $0$의 근방 $U$가 존재한다. 만일 어떤 bounded subset이 $\Lambda$의 원소를 무한히 많이 포함한다면, 이들로 이루어진 수렴하는 수열을 택할 수 있고, 따라서 서로 다른 두 원소의 차 중 $U$에 속하는 것이 존재하여 모순이다. 이로써 둘째 주장을 얻는다. 
 
-이제 $\Lambda$가 생성하는 $\mathbb{R}$-벡터공간의 basis $v_1,\ldots, v_m$을 $\Lambda$에서 택하고 $\Lambda_0=\mathbb{Z}v_1\oplus\cdots\oplus \mathbb{Z}v_m$이라 하자. $\Lambda$의 임의의 원소는 $\Lambda_0$의 원소를 더하여 bounded subset $\{\sum t_iv_i\mid 0\leq t_i<1\}$의 원소로 옮길 수 있으므로 $N=[\Lambda:\Lambda_0]$은 유한하다. 따라서 $\Lambda_0\subseteq \Lambda\subseteq \frac{1}{N}\Lambda_0$이고, [§수체와 정수환, ⁋보조정리 7](/ko/math/algebraic_number_theory/number_fields#lem7)에 의하여 $\Lambda$는 rank $m$의 free abelian group이다. $\Lambda$의 $\mathbb{Z}$-basis를 이루는 $m$개의 원소는 $m$차원 공간을 생성하므로 일차독립이다. 
+이제 $\Lambda$가 생성하는 $\mathbb{R}$-벡터공간의 basis $v_1,\ldots, v_m$을 $\Lambda$에서 택하고 $\Lambda_0=\mathbb{Z}v_1\oplus\cdots\oplus \mathbb{Z}v_m$이라 하자. $\Lambda$의 임의의 원소는 $\Lambda_0$의 원소를 더하여 bounded subset $\{\sum t_iv_i\mid 0\leq t_i<1\}$의 원소로 옮길 수 있으므로 $N=[\Lambda:\Lambda_0]$은 유한하다. 따라서 $\Lambda_0\subseteq \Lambda\subseteq \frac{1}{N}\Lambda_0$이고, [§수체와 정수환, ⁋보조정리 7](/ko/math/algebraic_number_theory/number_fields#lem7){: data-lid="mfmr8" }에 의하여 $\Lambda$는 rank $m$의 free abelian group이다. $\Lambda$의 $\mathbb{Z}$-basis를 이루는 $m$개의 원소는 $m$차원 공간을 생성하므로 일차독립이다. 
 :::
 
-Full lattice $\Lambda$의 $\mathbb{Z}$-basis $v_1,\ldots, v_n$에 대하여 $P=\{\sum t_iv_i\mid 0\leq t_i<1\}$이라 하면, $\mathbb{R}^n$은 $\lambda\in \Lambda$에 대한 $P+\lambda$들의 분리합집합이다. $P$의 부피는 $v_1,\ldots, v_n$을 열로 갖는 행렬의 행렬식의 절댓값이고, $\Lambda$의 서로 다른 두 $\mathbb{Z}$-basis는 $\GL_n(\mathbb{Z})$의 원소로 옮겨지므로 이 값은 $\Lambda$에만 의존한다. 이를 $\Lambda$의 *covolume*이라 부르고 $\vol(\mathbb{R}^n/\Lambda)$로 적는다. Full lattice $\Lambda'\subseteq \Lambda$에 대하여는 [§판별식, ⁋보조정리 6](/ko/math/algebraic_number_theory/discriminants#lem6)에 의하여 
+Full lattice $\Lambda$의 $\mathbb{Z}$-basis $v_1,\ldots, v_n$에 대하여 $P=\{\sum t_iv_i\mid 0\leq t_i<1\}$이라 하면, $\mathbb{R}^n$은 $\lambda\in \Lambda$에 대한 $P+\lambda$들의 분리합집합이다. $P$의 부피는 $v_1,\ldots, v_n$을 열로 갖는 행렬의 행렬식의 절댓값이고, $\Lambda$의 서로 다른 두 $\mathbb{Z}$-basis는 $\GL_n(\mathbb{Z})$의 원소로 옮겨지므로 이 값은 $\Lambda$에만 의존한다. 이를 $\Lambda$의 *covolume*이라 부르고 $\vol(\mathbb{R}^n/\Lambda)$로 적는다. Full lattice $\Lambda'\subseteq \Lambda$에 대하여는 [§판별식, ⁋보조정리 6](/ko/math/algebraic_number_theory/discriminants#lem6){: data-lid="mmww3" }에 의하여 
 
 $$\vol(\mathbb{R}^n/\Lambda')=[\Lambda:\Lambda']\vol(\mathbb{R}^n/\Lambda)\tag{1}$$
 
@@ -61,7 +61,7 @@ $$0\neq\lambda-\lambda'=\frac{1}{2}x'+\frac{1}{2}(-x)\in X$$
 
 {% diagram Math/Algebraic_Number_Theory/Minkowski_Theory-1.svg width="36.23em" alt="겹치는 두 평행이동과 X에 속하는 lattice의 원소" %}
 
-이제 $X$가 compact이고 $\vol(X)\geq 2^n\vol(\mathbb{R}^n/\Lambda)$라 하자. $k\geq 1$에 대하여 $(1+\frac{1}{k})X$는 위의 가정을 만족하므로 $\Lambda$의 $0$이 아닌 원소 $\lambda_k$를 포함한다. 이들은 모두 bounded subset $2X$에 속하므로 [명제 2](#prop2)에 의하여 유한히 많은 값만을 갖고, 따라서 어떤 $\lambda\neq 0$이 무한히 많은 $k$에 대하여 $(1+\frac{1}{k})X$에 속한다. $X$는 닫힌집합이므로 $\lambda\in X$이다. 
+이제 $X$가 compact이고 $\vol(X)\geq 2^n\vol(\mathbb{R}^n/\Lambda)$라 하자. $k\geq 1$에 대하여 $(1+\frac{1}{k})X$는 위의 가정을 만족하므로 $\Lambda$의 $0$이 아닌 원소 $\lambda_k$를 포함한다. 이들은 모두 bounded subset $2X$에 속하므로 [명제 2](#prop2){: data-lid="ihyf4" }에 의하여 유한히 많은 값만을 갖고, 따라서 어떤 $\lambda\neq 0$이 무한히 많은 $k$에 대하여 $(1+\frac{1}{k})X$에 속한다. $X$는 닫힌집합이므로 $\lambda\in X$이다. 
 :::
 
 $X=(-1,1)^n$과 $\Lambda=\mathbb{Z}^n$에 대하여 $\vol(X)=2^n\vol(\mathbb{R}^n/\Lambda)$이지만 $X$는 $\Lambda$의 $0$이 아닌 원소를 포함하지 않으므로, 둘째 주장에서 $X$가 compact라는 가정은 생략할 수 없다. 
@@ -86,10 +86,10 @@ $$\vol(\mathbb{R}^n/\iota(\mathfrak{a}))=2^{-r_2}\sqrt{\lvert\Delta_\mathbb{K}\r
 
 $$2^{r_2}\lvert\det M\rvert=\lvert\det(\sigma_i(\alpha_j))\rvert=\sqrt{\lvert\Delta_\mathbb{K}\rvert}$$
 
-이고 ([§판별식, ⁋명제 2](/ko/math/algebraic_number_theory/discriminants#prop2)), 우변은 $0$이 아니므로 $\iota(\mathcal{O}_\mathbb{K})$는 주어진 covolume을 갖는 full lattice이다. $\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$라면 $[\mathcal{O}_\mathbb{K}:\mathfrak{a}]=\mathfrak{N}(\mathfrak{a})$이므로 식 (1)에 의하여 원하는 결과를 얻는다. 일반적인 $\mathfrak{a}$에 대해서는 $m\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$인 양의 정수 $m$을 택하면 $\iota(m\mathfrak{a})=m\iota(\mathfrak{a})$이고, $\mathfrak{a}$를 $m\mathfrak{a}$로 바꿀 때 주어진 식의 양변은 모두 $m^n$배가 된다. 
+이고 ([§판별식, ⁋명제 2](/ko/math/algebraic_number_theory/discriminants#prop2){: data-lid="x6ajm" }), 우변은 $0$이 아니므로 $\iota(\mathcal{O}_\mathbb{K})$는 주어진 covolume을 갖는 full lattice이다. $\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$라면 $[\mathcal{O}_\mathbb{K}:\mathfrak{a}]=\mathfrak{N}(\mathfrak{a})$이므로 식 (1)에 의하여 원하는 결과를 얻는다. 일반적인 $\mathfrak{a}$에 대해서는 $m\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$인 양의 정수 $m$을 택하면 $\iota(m\mathfrak{a})=m\iota(\mathfrak{a})$이고, $\mathfrak{a}$를 $m\mathfrak{a}$로 바꿀 때 주어진 식의 양변은 모두 $m^n$배가 된다. 
 :::
 
-이제 [정리 3](#thm3)을 적용할 집합을 고르자. 우리의 목표는 $\mathfrak{a}$에서 norm이 작은 원소를 찾는 것인데, norm의 절댓값이 일정한 값 이하라는 조건은 일반적으로 볼록한 집합을 정의하지 않는다. 대신 산술평균과 기하평균의 부등식을 이용하여 이 조건을 만족하는 볼록한 집합 
+이제 [정리 3](#thm3){: data-lid="c6ukh" }을 적용할 집합을 고르자. 우리의 목표는 $\mathfrak{a}$에서 norm이 작은 원소를 찾는 것인데, norm의 절댓값이 일정한 값 이하라는 조건은 일반적으로 볼록한 집합을 정의하지 않는다. 대신 산술평균과 기하평균의 부등식을 이용하여 이 조건을 만족하는 볼록한 집합 
 
 $$X_t=\left\{(x_1,\ldots, x_{r_1},z_1,\ldots, z_{r_2})\in \mathbb{R}^{r_1}\times \mathbb{C}^{r_2}\Bigm\vert\sum_{i=1}^{r_1}\lvert x_i\rvert+2\sum_{j=1}^{r_2}\lvert z_j\rvert\leq t\right\}$$
 
@@ -120,11 +120,11 @@ $$M_\mathbb{K}=\frac{n!}{n^n}\left(\frac{4}{\pi}\right)^{r_2}\sqrt{\lvert\Delta_
 라 하자. $\mathcal{O}_\mathbb{K}$의 임의의 nonzero fractional ideal $\mathfrak{a}$는 $\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert\leq M_\mathbb{K}\mathfrak{N}(\mathfrak{a})$를 만족하는 $0$이 아닌 원소 $\alpha$를 포함한다. 
 :::
 ::: 증명
-$X_t$는 compact이고 볼록하며 $X_t=-X_t$이다. [보조정리 5](#lem5)와 [명제 4](#prop4)에 의하여 $\vol(X_t)=2^n\vol(\mathbb{R}^n/\iota(\mathfrak{a}))$인 것은 
+$X_t$는 compact이고 볼록하며 $X_t=-X_t$이다. [보조정리 5](#lem5){: data-lid="yzd4u" }와 [명제 4](#prop4){: data-lid="5hpno" }에 의하여 $\vol(X_t)=2^n\vol(\mathbb{R}^n/\iota(\mathfrak{a}))$인 것은 
 
 $$t^n=n!\left(\frac{4}{\pi}\right)^{r_2}\sqrt{\lvert\Delta_\mathbb{K}\rvert}\mathfrak{N}(\mathfrak{a})=n^nM_\mathbb{K}\mathfrak{N}(\mathfrak{a})$$
 
-인 것과 동치이다. 이러한 $t$에 대하여 [정리 3](#thm3)을 적용하면 $\iota(\alpha)\in X_t$인 $0$이 아닌 원소 $\alpha\in \mathfrak{a}$를 얻는다. 이제 산술평균과 기하평균의 부등식에 의하여 
+인 것과 동치이다. 이러한 $t$에 대하여 [정리 3](#thm3){: data-lid="j5bxj" }을 적용하면 $\iota(\alpha)\in X_t$인 $0$이 아닌 원소 $\alpha\in \mathfrak{a}$를 얻는다. 이제 산술평균과 기하평균의 부등식에 의하여 
 
 $$\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert=\prod_{i=1}^{r_1}\lvert\sigma_i(\alpha)\rvert\prod_{j=r_1+1}^{r_1+r_2}\lvert\sigma_j(\alpha)\rvert^2\leq\left(\frac{1}{n}\left(\sum_{i=1}^{r_1}\lvert\sigma_i(\alpha)\rvert+2\sum_{j=r_1+1}^{r_1+r_2}\lvert\sigma_j(\alpha)\rvert\right)\right)^n\leq\frac{t^n}{n^n}$$
 
@@ -139,21 +139,21 @@ $M_\mathbb{K}$를 $\mathbb{K}$의 *Minkowski bound*라 부른다.
 Number field $\mathbb{K}$의 임의의 ideal class는 $\mathfrak{N}(\mathfrak{a})\leq M_\mathbb{K}$를 만족하는 $\mathcal{O}_\mathbb{K}$의 ideal $\mathfrak{a}$를 포함한다. 특히 $\Cl(\mathbb{K})$는 $\mathfrak{N}(\mathfrak{p})\leq M_\mathbb{K}$를 만족하는 prime ideal $\mathfrak{p}$들의 class로 생성되는 finite group이다. 
 :::
 ::: 증명
-Ideal class $c$가 주어졌다 하고, $c^{-1}$에 속하는 fractional ideal $\mathfrak{b}$를 택하자. [명제 6](#prop6)에 의하여 $\lvert N_{\mathbb{K}/\mathbb{Q}}(\beta)\rvert\leq M_\mathbb{K}\mathfrak{N}(\mathfrak{b})$를 만족하는 $0$이 아닌 $\beta\in \mathfrak{b}$가 존재한다. $\mathfrak{a}=\beta \mathfrak{b}^{-1}$이라 하면 $\beta \mathcal{O}_\mathbb{K}\subseteq \mathfrak{b}$이므로 $\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$이고, $\mathfrak{a}$는 $c$에 속하며, $\mathfrak{N}(\mathfrak{a})=\lvert N_{\mathbb{K}/\mathbb{Q}}(\beta)\rvert\mathfrak{N}(\mathfrak{b})^{-1}\leq M_\mathbb{K}$이다. 
+Ideal class $c$가 주어졌다 하고, $c^{-1}$에 속하는 fractional ideal $\mathfrak{b}$를 택하자. [명제 6](#prop6){: data-lid="ubrll" }에 의하여 $\lvert N_{\mathbb{K}/\mathbb{Q}}(\beta)\rvert\leq M_\mathbb{K}\mathfrak{N}(\mathfrak{b})$를 만족하는 $0$이 아닌 $\beta\in \mathfrak{b}$가 존재한다. $\mathfrak{a}=\beta \mathfrak{b}^{-1}$이라 하면 $\beta \mathcal{O}_\mathbb{K}\subseteq \mathfrak{b}$이므로 $\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$이고, $\mathfrak{a}$는 $c$에 속하며, $\mathfrak{N}(\mathfrak{a})=\lvert N_{\mathbb{K}/\mathbb{Q}}(\beta)\rvert\mathfrak{N}(\mathfrak{b})^{-1}\leq M_\mathbb{K}$이다. 
 
 $\mathfrak{a}$의 소인수의 absolute norm은 $\mathfrak{N}(\mathfrak{a})$ 이하이므로 $\Cl(\mathbb{K})$는 주어진 prime ideal들의 class로 생성된다. 한편 $\mathfrak{N}(\mathfrak{a})=N$이라면 order $N$의 group $\mathcal{O}_\mathbb{K}/\mathfrak{a}$에서 $N$을 곱하는 것은 $0$이므로 $N\in \mathfrak{a}$, 즉 $\mathfrak{a}$는 $N\mathcal{O}_\mathbb{K}$의 약수이다. 따라서 absolute norm이 $N$인 ideal은 유한히 많고, $\mathfrak{N}(\mathfrak{a})\leq M_\mathbb{K}$인 ideal 또한 유한히 많으므로 $\Cl(\mathbb{K})$는 유한하다. 
 :::
 
 $\Cl(\mathbb{K})$의 order를 $\mathbb{K}$의 *class number*라 부르고 $h_\mathbb{K}$로 적는다. $h_\mathbb{K}=1$인 것과 $\mathcal{O}_\mathbb{K}$가 PID인 것이 동치이다. 
 
-[정리 7](#thm7)을 이용하여 class number를 계산하는 과정은 다음과 같다. 우선 $M_\mathbb{K}$ 이하의 prime $p$들을 $\mathcal{O}_\mathbb{K}$에서 분해하여 absolute norm이 $M_\mathbb{K}$ 이하인 prime ideal을 모두 구한다. 그 후 absolute norm이 작은 principal ideal들을 분해하여 이들의 class 사이의 관계식을 얻고, 방정식 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=\pm N$의 해가 존재하지 않는다는 것을 보여 어떤 ideal이 principal이 아님을 확인한다. 
+[정리 7](#thm7){: data-lid="bqqbk" }을 이용하여 class number를 계산하는 과정은 다음과 같다. 우선 $M_\mathbb{K}$ 이하의 prime $p$들을 $\mathcal{O}_\mathbb{K}$에서 분해하여 absolute norm이 $M_\mathbb{K}$ 이하인 prime ideal을 모두 구한다. 그 후 absolute norm이 작은 principal ideal들을 분해하여 이들의 class 사이의 관계식을 얻고, 방정식 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=\pm N$의 해가 존재하지 않는다는 것을 보여 어떤 ideal이 principal이 아님을 확인한다. 
 
 ::: 예시 8
 $\mathbb{K}=\mathbb{Q}(\sqrt{-5})$라 하자. $n=2$, $r_2=1$, $\Delta_\mathbb{K}=-20$이므로 
 
 $$M_\mathbb{K}=\frac{2}{4}\cdot\frac{4}{\pi}\sqrt{20}=\frac{2\sqrt{20}}{\pi}<2.85$$
 
-이다. 따라서 $\Cl(\mathbb{K})$는 absolute norm이 $2$인 prime ideal의 class로 생성된다. [§수체와 정수환, ⁋예시 12](/ko/math/algebraic_number_theory/number_fields#ex12)에 의하여 $2\mathcal{O}_\mathbb{K}=\mathfrak{p}^2$, $\mathfrak{p}=(2,1+\sqrt{-5})$이므로 $2$ 위에 있는 prime ideal은 $\mathfrak{p}$ 하나이고, $\mathfrak{p}$의 class의 order는 $2$의 약수이다. 만일 $\mathfrak{p}=(a+b\sqrt{-5})$라면 
+이다. 따라서 $\Cl(\mathbb{K})$는 absolute norm이 $2$인 prime ideal의 class로 생성된다. [§수체와 정수환, ⁋예시 12](/ko/math/algebraic_number_theory/number_fields#ex12){: data-lid="wk9uk" }에 의하여 $2\mathcal{O}_\mathbb{K}=\mathfrak{p}^2$, $\mathfrak{p}=(2,1+\sqrt{-5})$이므로 $2$ 위에 있는 prime ideal은 $\mathfrak{p}$ 하나이고, $\mathfrak{p}$의 class의 order는 $2$의 약수이다. 만일 $\mathfrak{p}=(a+b\sqrt{-5})$라면 
 
 $$a^2+5b^2=\mathfrak{N}(\mathfrak{p})=2$$
 
@@ -167,7 +167,7 @@ $\mathbb{K}=\mathbb{Q}(\sqrt{-23})$이라 하고 $\omega=(1+\sqrt{-23})/2$라 �
 
 $$N_{\mathbb{K}/\mathbb{Q}}(a+b\omega)=a^2+ab+6b^2,\qquad M_\mathbb{K}=\frac{2\sqrt{23}}{\pi}<3.06$$
 
-이다. $\x^2-\x+6$은 $\mathbb{F}_2[\x]$와 $\mathbb{F}_3[\x]$에서 모두 $\x(\x-1)$이므로 [§소 아이디얼의 분해, ⁋정리 5](/ko/math/algebraic_number_theory/factorization_of_primes#thm5)에 의하여 
+이다. $\x^2-\x+6$은 $\mathbb{F}_2[\x]$와 $\mathbb{F}_3[\x]$에서 모두 $\x(\x-1)$이므로 [§소 아이디얼의 분해, ⁋정리 5](/ko/math/algebraic_number_theory/factorization_of_primes#thm5){: data-lid="i5f7r" }에 의하여 
 
 $$\begin{aligned}
 2\mathcal{O}_\mathbb{K}&=\mathfrak{p}_2\mathfrak{p}_2',&\mathfrak{p}_2&=(2,\omega),&\mathfrak{p}_2'&=(2,\omega-1),\\
@@ -190,9 +190,9 @@ $$(1+\omega)=\mathfrak{p}_2'^3$$
 ::: 예시 10
 $\mathbb{K}=\mathbb{Q}(\sqrt{10})$이라 하면 $\Delta_\mathbb{K}=40$, $r_2=0$이므로 $M_\mathbb{K}=\sqrt{40}/2<3.17$이다. $2$는 ramified이고 $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이며, $10\equiv 1\pmod{3}$이므로 $3\mathcal{O}_\mathbb{K}=\mathfrak{p}_3\mathfrak{p}_3'$이다. $N_{\mathbb{K}/\mathbb{Q}}(2+\sqrt{10})=-6$이므로 $\mathfrak{p}_3$과 $\mathfrak{p}_3'$ 중 하나와 $\mathfrak{p}_2$의 곱은 principal이고, $\mathfrak{p}_2$의 class의 order는 $2$의 약수이므로 $\mathfrak{p}_3$과 $\mathfrak{p}_3'$은 모두 $\mathfrak{p}_2$와 같은 class에 속한다. 만일 $\mathfrak{p}_2$가 principal이라면 $a^2-10b^2=\pm 2$가 정수해를 가져야 하지만, $\pm 2$는 법 $5$의 이차 비잉여이므로 이는 불가능하다. 따라서 $h_\mathbb{K}=2$이다. 
 
-$\mathbb{K}=\mathbb{Q}(\sqrt{-19})$라 하면 $M_\mathbb{K}=2\sqrt{19}/\pi<2.78$이고, $-19\equiv 5\pmod{8}$이므로 $2$는 inert이다. ([§이차체와 원분체, ⁋정리 2](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm2)) 즉 absolute norm이 $2$인 ideal은 존재하지 않으므로 $h_\mathbb{K}=1$이다. 
+$\mathbb{K}=\mathbb{Q}(\sqrt{-19})$라 하면 $M_\mathbb{K}=2\sqrt{19}/\pi<2.78$이고, $-19\equiv 5\pmod{8}$이므로 $2$는 inert이다. ([§이차체와 원분체, ⁋정리 2](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm2){: data-lid="8k8op" }) 즉 absolute norm이 $2$인 ideal은 존재하지 않으므로 $h_\mathbb{K}=1$이다. 
 
-$\x^5-\x-1$의 해 $\theta$에 대하여 $\mathbb{K}=\mathbb{Q}(\theta)$라 하면 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\theta]$이고 $\Delta_\mathbb{K}=2869$이다. ([§판별식, ⁋예시 8](/ko/math/algebraic_number_theory/discriminants#ex8)) $\x^5-\x-1$은 하나의 실수해를 가지므로 $r_1=1$, $r_2=2$이고 
+$\x^5-\x-1$의 해 $\theta$에 대하여 $\mathbb{K}=\mathbb{Q}(\theta)$라 하면 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\theta]$이고 $\Delta_\mathbb{K}=2869$이다. ([§판별식, ⁋예시 8](/ko/math/algebraic_number_theory/discriminants#ex8){: data-lid="kf4z5" }) $\x^5-\x-1$은 하나의 실수해를 가지므로 $r_1=1$, $r_2=2$이고 
 
 $$M_\mathbb{K}=\frac{5!}{5^5}\left(\frac{4}{\pi}\right)^2\sqrt{2869}<3.34$$
 
@@ -201,7 +201,7 @@ $$M_\mathbb{K}=\frac{5!}{5^5}\left(\frac{4}{\pi}\right)^2\sqrt{2869}<3.34$$
 
 ## Discriminant의 lower bound
 
-[명제 6](#prop6)은 discriminant에 대한 정보 또한 준다. $\mathcal{O}_\mathbb{K}$의 ideal의 absolute norm은 $1$ 이상이므로 $M_\mathbb{K}\geq 1$이어야 하기 때문이다. 
+[명제 6](#prop6){: data-lid="8hz2l" }은 discriminant에 대한 정보 또한 준다. $\mathcal{O}_\mathbb{K}$의 ideal의 absolute norm은 $1$ 이상이므로 $M_\mathbb{K}\geq 1$이어야 하기 때문이다. 
 
 ::: 정리 11 (Minkowski)
 $\mathbb{Q}$가 아닌 number field $\mathbb{K}$에 대하여 $\lvert\Delta_\mathbb{K}\rvert>1$이다. 따라서 $\mathbb{K}$에서 ramified인 prime이 적어도 하나 존재한다. 
@@ -215,12 +215,12 @@ $$\sqrt{\lvert\Delta_\mathbb{K}\rvert}\geq\left(\frac{\pi}{4}\right)^{r_2}\frac{
 
 $$\frac{a_{n+1}}{a_n}=\left(\frac{\pi}{4}\right)^{1/2}\left(1+\frac{1}{n}\right)^n\geq 2\left(\frac{\pi}{4}\right)^{1/2}>1$$
 
-이므로 $\lvert\Delta_\mathbb{K}\rvert>1$이다. 둘째 주장은 [§Different와 분기, ⁋따름정리 12](/ko/math/algebraic_number_theory/different_and_ramification#cor12)에서 나온다. 
+이므로 $\lvert\Delta_\mathbb{K}\rvert>1$이다. 둘째 주장은 [§Different와 분기, ⁋따름정리 12](/ko/math/algebraic_number_theory/different_and_ramification#cor12){: data-lid="ekeus" }에서 나온다. 
 :::
 
-이는 $\mathbb{Q}$에 대한 특별한 성질이다. [§Different와 분기, ⁋예시 13](/ko/math/algebraic_number_theory/different_and_ramification#ex13)에서 살펴본 것과 같이 $\mathbb{Q}(\sqrt{-5})$는 모든 nonzero prime ideal이 unramified인 quadratic extension $\mathbb{Q}(\sqrt{-5},i)$를 갖는다. 
+이는 $\mathbb{Q}$에 대한 특별한 성질이다. [§Different와 분기, ⁋예시 13](/ko/math/algebraic_number_theory/different_and_ramification#ex13){: data-lid="8krzr" }에서 살펴본 것과 같이 $\mathbb{Q}(\sqrt{-5})$는 모든 nonzero prime ideal이 unramified인 quadratic extension $\mathbb{Q}(\sqrt{-5},i)$를 갖는다. 
 
-위의 증명에서 $a_n$은 무한대로 발산하므로, discriminant를 제한하면 degree 또한 제한된다. 이를 [정리 3](#thm3)과 결합하면 다음 결과를 얻는다. 
+위의 증명에서 $a_n$은 무한대로 발산하므로, discriminant를 제한하면 degree 또한 제한된다. 이를 [정리 3](#thm3){: data-lid="xt3rq" }과 결합하면 다음 결과를 얻는다. 
 
 ::: 정리 12 (Hermite)
 임의의 $C>0$에 대하여, $\lvert\Delta_\mathbb{K}\rvert\leq C$를 만족하는 $\mathbb{C}$의 subfield인 number field $\mathbb{K}$는 유한히 많다. 
@@ -231,7 +231,7 @@ $$\frac{a_{n+1}}{a_n}=\left(\frac{\pi}{4}\right)^{1/2}\left(1+\frac{1}{n}\right)
 1. $r_1>0$이라면 $\lvert x_1\rvert<C'$이고, $i\geq 2$에 대하여 $\lvert x_i\rvert<1$이며, 모든 $j$에 대하여 $\lvert z_j\rvert<1$인 점들의 집합
 2. $r_1=0$이라면 $\lvert\Real(z_1)\rvert<1$, $\lvert\Img(z_1)\rvert<C'$이고, $j\geq 2$에 대하여 $\lvert z_j\rvert<1$인 점들의 집합
 
-$X$는 볼록하고 $X=-X$이며, 그 부피는 $C'$에 비례한다. 따라서 $\vol(X)>2^n\cdot 2^{-r_2}\sqrt{C}$이도록 $C'$을 잡을 수 있고, [명제 4](#prop4)와 [정리 3](#thm3)에 의하여 $\iota(\alpha)\in X$인 $0$이 아닌 $\alpha\in \mathcal{O}_\mathbb{K}$가 존재한다. 
+$X$는 볼록하고 $X=-X$이며, 그 부피는 $C'$에 비례한다. 따라서 $\vol(X)>2^n\cdot 2^{-r_2}\sqrt{C}$이도록 $C'$을 잡을 수 있고, [명제 4](#prop4){: data-lid="i144e" }와 [정리 3](#thm3){: data-lid="qpd2z" }에 의하여 $\iota(\alpha)\in X$인 $0$이 아닌 $\alpha\in \mathcal{O}_\mathbb{K}$가 존재한다. 
 
 우리의 주장은 $\mathbb{K}=\mathbb{Q}(\alpha)$라는 것이다. $\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert\geq 1$이고, $\sigma_1$과 $\overline{\sigma_1}$을 제외한 모든 embedding $\sigma$에 대하여 $\lvert\sigma(\alpha)\rvert<1$이므로 $\lvert\sigma_1(\alpha)\rvert\geq 1$이다. 따라서 이러한 $\sigma$에 대하여 $\sigma(\alpha)\neq \sigma_1(\alpha)$이다. $r_1=0$인 경우에는 $\lvert\Real(\sigma_1(\alpha))\rvert<1$이므로 $\Img(\sigma_1(\alpha))\neq 0$이고, $\overline{\sigma_1}(\alpha)\neq \sigma_1(\alpha)$ 또한 성립한다. 즉 $\sigma_1$은 $\alpha$에서의 값이 $\sigma_1(\alpha)$인 유일한 embedding이다. 그런데 $\mathbb{Q}(\alpha)$의 embedding은 정확히 $[\mathbb{K}:\mathbb{Q}(\alpha)]$개의 방법으로 $\mathbb{K}$로 확장되므로 $\mathbb{K}=\mathbb{Q}(\alpha)$이다. 
 

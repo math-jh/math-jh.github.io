@@ -38,7 +38,7 @@ $$e^\mu\cdot e^\nu=e^{\mu+\nu},\qquad e^0=1$$
 로 정한 commutative ring이다. 곧 $\mathbb{Z}[P]$의 일반적인 원소는 유한합 $\sum_\mu c_\mu e^\mu$ ($c_\mu\in\mathbb{Z}$, 유한 개를 빼고 $c_\mu=0$)이다.
 :::
 
-기호 $e^\mu$는 단지 lattice element $\mu$를 multiplicative group의 원소로 옮긴 형식적 지수일 뿐이며, $\mathbb{Z}[P]$는 추상적으로 Laurent polynomial ring $\mathbb{Z}[x_1^{\pm 1},\ldots,x_l^{\pm 1}]$과 동형이다. 여기에서 $x_i=e^{\varpi_i}$는 $\varpi_i(h_j)=\delta_{ij}$로 정해지는 *fundamental weight* $\varpi_i$들에 대응하며, $h_1,\ldots,h_l$이 $\mathfrak{h}$의 basis이므로 ([§최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11) 이후의 논의) $\varpi_1,\ldots,\varpi_l$은 lattice $P$의 basis이다. Weyl group $W$는 $\mathfrak{h}^\ast$ 위에 작용하고 $P$를 보존하므로 $w\cdot e^\mu=e^{w\mu}$로 $\mathbb{Z}[P]$ 위에 ring automorphism으로 작용한다. 이 $W$-작용이 character 공식의 분자와 분모를 떠받치는 대칭이다.
+기호 $e^\mu$는 단지 lattice element $\mu$를 multiplicative group의 원소로 옮긴 형식적 지수일 뿐이며, $\mathbb{Z}[P]$는 추상적으로 Laurent polynomial ring $\mathbb{Z}[x_1^{\pm 1},\ldots,x_l^{\pm 1}]$과 동형이다. 여기에서 $x_i=e^{\varpi_i}$는 $\varpi_i(h_j)=\delta_{ij}$로 정해지는 *fundamental weight* $\varpi_i$들에 대응하며, $h_1,\ldots,h_l$이 $\mathfrak{h}$의 basis이므로 ([§최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11){: data-lid="ojv9n" } 이후의 논의) $\varpi_1,\ldots,\varpi_l$은 lattice $P$의 basis이다. Weyl group $W$는 $\mathfrak{h}^\ast$ 위에 작용하고 $P$를 보존하므로 $w\cdot e^\mu=e^{w\mu}$로 $\mathbb{Z}[P]$ 위에 ring automorphism으로 작용한다. 이 $W$-작용이 character 공식의 분자와 분모를 떠받치는 대칭이다.
 
 ::: 정의 2
 유한차원 representation $V$의 weight decomposition $V=\bigoplus_{\mu}V_\mu$에 대하여, $V$의 *formal character<sub>형식 지표</sub>*는 $\mathbb{Z}[P]$의 원소
@@ -64,7 +64,7 @@ Infinite-dimensional highest weight module에서는 weight들이 highest weight�
 $\mathbb{Z}[P]$의 *completion<sub>완비화</sub>* $\widehat{\mathbb{Z}[P]}$는 유한 개의 weight $\lambda_1,\ldots,\lambda_r$이 존재하여 그 support가 $\bigcup_i(\lambda_i-Q^+)$ 안에 들어가는 형식합 $\sum_\mu c_\mu e^\mu$들의 집합이다. 여기에서 $Q^+=\sum_{\alpha\in\Phi^+}\mathbb{Z}_{\geq 0}\,\alpha$는 positive root들의 음이 아닌 정수 결합으로 이루어진 cone이다.
 :::
 
-이 support 조건 아래에서는 곱셈 $\bigl(\sum_\mu c_\mu e^\mu\bigr)\bigl(\sum_\nu d_\nu e^\nu\bigr)=\sum_\xi\bigl(\sum_{\mu+\nu=\xi}c_\mu d_\nu\bigr)e^\xi$의 각 계수가 유한합으로 잘 정의되므로 $\widehat{\mathbb{Z}[P]}$는 commutative ring이 되고 $\mathbb{Z}[P]$를 subring으로 포함한다. 이제 weight들이 모두 $P$에 속하고 각 weight space가 유한차원이며 weight들의 집합이 위의 support 조건을 만족하는 weight module $V$에 대해서도, [정의 2](#def2)와 같은 식으로 그 formal character $\mathrm{ch} V\in\widehat{\mathbb{Z}[P]}$를 정의한다. Weight가 highest weight $\mu\in P$에서 positive root들을 빼서만 얻어지는 highest weight module의 formal character는 정확히 이 ring 안에서 닫힌 형태를 갖는다.
+이 support 조건 아래에서는 곱셈 $\bigl(\sum_\mu c_\mu e^\mu\bigr)\bigl(\sum_\nu d_\nu e^\nu\bigr)=\sum_\xi\bigl(\sum_{\mu+\nu=\xi}c_\mu d_\nu\bigr)e^\xi$의 각 계수가 유한합으로 잘 정의되므로 $\widehat{\mathbb{Z}[P]}$는 commutative ring이 되고 $\mathbb{Z}[P]$를 subring으로 포함한다. 이제 weight들이 모두 $P$에 속하고 각 weight space가 유한차원이며 weight들의 집합이 위의 support 조건을 만족하는 weight module $V$에 대해서도, [정의 2](#def2){: data-lid="n35ec" }와 같은 식으로 그 formal character $\mathrm{ch} V\in\widehat{\mathbb{Z}[P]}$를 정의한다. Weight가 highest weight $\mu\in P$에서 positive root들을 빼서만 얻어지는 highest weight module의 formal character는 정확히 이 ring 안에서 닫힌 형태를 갖는다.
 
 ## Verma module의 형식 지표
 
@@ -111,7 +111,7 @@ $$\rho=\frac{1}{2}\sum_{\alpha\in\Phi^+}\alpha$$
 을 $\mathfrak{g}$의 *Weyl vector<sub>바일 벡터</sub>*라 부른다.
 :::
 
-Simple reflection $s_i$는 $\alpha_i$를 $-\alpha_i$로 보내고 나머지 positive root들을 자기들끼리 치환하므로 ([§Bruhat decomposition, ⁋정의 3](/ko/math/lie_theory/bruhat_decomposition#def3) 이후의 논의) $s_i\rho=\rho-\alpha_i$이다. 이를 $s_i\rho=\rho-\rho(h_i)\alpha_i$와 비교하면 모든 $i$에 대해 $\rho(h_i)=1$이고, $h_i$들이 $\mathfrak{h}$의 basis이므로 $\rho$는 이 조건을 만족하는 유일한 weight이다. 모든 $i$에 대해 $\mu(h_i)>0$인 $\mu\in P$를 *strictly dominant*하다고 하면, $\rho$는 $P$의 원소이고 strictly dominant하다. Positive root 집합의 절반이라는 정의로부터 곧바로 분모를 $\rho$로 대칭화한 형태로 다시 쓸 수 있다. 이 때 개별 $\alpha/2$는 $P$의 원소가 아닐 수 있으므로, 다음 명제의 곱은 $P$를 포함하는 lattice $P/2=\{\mu/2\mid\mu\in P\}$의 group ring $\mathbb{Z}[P/2]$에서 계산한다. $W$는 $\mathbb{Z}[P/2]$에도 $w\cdot e^\mu=e^{w\mu}$로 작용한다.
+Simple reflection $s_i$는 $\alpha_i$를 $-\alpha_i$로 보내고 나머지 positive root들을 자기들끼리 치환하므로 ([§Bruhat decomposition, ⁋정의 3](/ko/math/lie_theory/bruhat_decomposition#def3){: data-lid="s2rhd" } 이후의 논의) $s_i\rho=\rho-\alpha_i$이다. 이를 $s_i\rho=\rho-\rho(h_i)\alpha_i$와 비교하면 모든 $i$에 대해 $\rho(h_i)=1$이고, $h_i$들이 $\mathfrak{h}$의 basis이므로 $\rho$는 이 조건을 만족하는 유일한 weight이다. 모든 $i$에 대해 $\mu(h_i)>0$인 $\mu\in P$를 *strictly dominant*하다고 하면, $\rho$는 $P$의 원소이고 strictly dominant하다. Positive root 집합의 절반이라는 정의로부터 곧바로 분모를 $\rho$로 대칭화한 형태로 다시 쓸 수 있다. 이 때 개별 $\alpha/2$는 $P$의 원소가 아닐 수 있으므로, 다음 명제의 곱은 $P$를 포함하는 lattice $P/2=\{\mu/2\mid\mu\in P\}$의 group ring $\mathbb{Z}[P/2]$에서 계산한다. $W$는 $\mathbb{Z}[P/2]$에도 $w\cdot e^\mu=e^{w\mu}$로 작용한다.
 
 ::: 명제 7
 $\mathbb{Z}[P/2]$의 원소인 *Weyl denominator<sub>바일 분모</sub>*
@@ -137,24 +137,24 @@ $$s_i\Delta=\prod_{\alpha\in\Phi^+}\bigl(e^{s_i\alpha/2}-e^{-s_i\alpha/2}\bigr)$
 
 에서 $\alpha=\alpha_i$에 해당하는 인자만 $e^{-\alpha_i/2}-e^{\alpha_i/2}=-(e^{\alpha_i/2}-e^{-\alpha_i/2})$로 부호가 바뀌고 나머지 인자들은 순서만 뒤바뀌므로, $s_i\Delta=-\Delta=(-1)^{\ell(s_i)}\Delta$이다.
 
-이제 $\Delta$를 전개한다. 각 인자에서 $e^{\alpha/2}$ 또는 $-e^{-\alpha/2}$를 고르는 모든 방식을 합하면, $\Phi^+$의 각 부분집합 $S$에 대해 부호 $(-1)^{\lvert S\rvert}$가 붙은 항 $e^{\rho-\sum_{\alpha\in S}\alpha}$가 나온다. 하나 이상의 positive root들의 합은 $0$이 아니므로 ([§최고 무게 가군, §§Simple root의 성질](/ko/math/lie_theory/highest_weight_modules#simple-root의-성질)) $e^\rho$는 $S=\emptyset$에서만 나타나고 그 계수는 $1$이다. $\Delta$가 $w\Delta=(-1)^{\ell(w)}\Delta$를 만족하므로, $\Delta$에서 $e^{w\mu}$의 계수는 $e^\mu$의 계수의 $(-1)^{\ell(w)}$배이다. 특히 $e^{w\rho}$의 계수는 $(-1)^{\ell(w)}$이다.
+이제 $\Delta$를 전개한다. 각 인자에서 $e^{\alpha/2}$ 또는 $-e^{-\alpha/2}$를 고르는 모든 방식을 합하면, $\Phi^+$의 각 부분집합 $S$에 대해 부호 $(-1)^{\lvert S\rvert}$가 붙은 항 $e^{\rho-\sum_{\alpha\in S}\alpha}$가 나온다. 하나 이상의 positive root들의 합은 $0$이 아니므로 ([§최고 무게 가군, §§Simple root의 성질](/ko/math/lie_theory/highest_weight_modules#simple-root의-성질){: data-lid="do0tl" }) $e^\rho$는 $S=\emptyset$에서만 나타나고 그 계수는 $1$이다. $\Delta$가 $w\Delta=(-1)^{\ell(w)}\Delta$를 만족하므로, $\Delta$에서 $e^{w\mu}$의 계수는 $e^\mu$의 계수의 $(-1)^{\ell(w)}$배이다. 특히 $e^{w\rho}$의 계수는 $(-1)^{\ell(w)}$이다.
 
-일반적으로 $\mu\in P$가 strictly dominant이면 $w\mu$ ($w\in W$)들은 서로 다르다. $w\mu=\mu$라 하고 $\alpha\in\Phi^+$라 하면, $W$의 작용이 $\mathfrak{h}^\ast$ 위의 내적을 보존하므로 $(\mu,w\alpha)=(w\mu,w\alpha)=(\mu,\alpha)>0$이고, 따라서 $w\alpha\in\Phi^+$이다. 곧 $w$는 어떤 positive root도 negative root로 보내지 않으므로 $\ell(w)=0$이고 ([§Bruhat decomposition, ⁋정의 3](/ko/math/lie_theory/bruhat_decomposition#def3) 이후의 논의) $w=e$이다. $\rho$에 이를 적용하면 $w\rho$들은 서로 다른 $\lvert W\rvert$개의 weight이다.
+일반적으로 $\mu\in P$가 strictly dominant이면 $w\mu$ ($w\in W$)들은 서로 다르다. $w\mu=\mu$라 하고 $\alpha\in\Phi^+$라 하면, $W$의 작용이 $\mathfrak{h}^\ast$ 위의 내적을 보존하므로 $(\mu,w\alpha)=(w\mu,w\alpha)=(\mu,\alpha)>0$이고, 따라서 $w\alpha\in\Phi^+$이다. 곧 $w$는 어떤 positive root도 negative root로 보내지 않으므로 $\ell(w)=0$이고 ([§Bruhat decomposition, ⁋정의 3](/ko/math/lie_theory/bruhat_decomposition#def3){: data-lid="1a88c" } 이후의 논의) $w=e$이다. $\rho$에 이를 적용하면 $w\rho$들은 서로 다른 $\lvert W\rvert$개의 weight이다.
 
-이제 $\Delta$에서 $e^\mu$의 계수가 $0$이 아니라 하자. $\mu\in P$이므로 $w\mu$가 dominant가 되는 $w\in W$가 있고 ([§최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11) 이후의 논의), $e^{w\mu}$의 계수도 $0$이 아니다. 만일 $(w\mu)(h_i)=0$인 $i$가 있다면 $s_i$가 $w\mu$를 고정하므로 $e^{w\mu}$의 계수가 자기 자신의 $-1$배가 되어 모순이다. 따라서 $w\mu$는 strictly dominant이다. 한편 위의 전개에서 $w\mu=\rho-q$인 $q\in Q^+$가 있고, 모든 $i$에 대해 $(\rho-q)(h_i)\geq 1=\rho(h_i)$이므로 $-q$는 dominant이다. 그럼 $q$가 positive root들의 음이 아닌 정수계수 결합이라는 데에서 $(-q,q)\geq 0$이고, 따라서 $q=0$, 곧 $\mu=w^{-1}\rho$이다. 그러므로 $\Delta$에 남는 항은 $\sum_{w\in W}(-1)^{\ell(w)}e^{w\rho}$이다.
+이제 $\Delta$에서 $e^\mu$의 계수가 $0$이 아니라 하자. $\mu\in P$이므로 $w\mu$가 dominant가 되는 $w\in W$가 있고 ([§최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11){: data-lid="i5xpp" } 이후의 논의), $e^{w\mu}$의 계수도 $0$이 아니다. 만일 $(w\mu)(h_i)=0$인 $i$가 있다면 $s_i$가 $w\mu$를 고정하므로 $e^{w\mu}$의 계수가 자기 자신의 $-1$배가 되어 모순이다. 따라서 $w\mu$는 strictly dominant이다. 한편 위의 전개에서 $w\mu=\rho-q$인 $q\in Q^+$가 있고, 모든 $i$에 대해 $(\rho-q)(h_i)\geq 1=\rho(h_i)$이므로 $-q$는 dominant이다. 그럼 $q$가 positive root들의 음이 아닌 정수계수 결합이라는 데에서 $(-q,q)\geq 0$이고, 따라서 $q=0$, 곧 $\mu=w^{-1}\rho$이다. 그러므로 $\Delta$에 남는 항은 $\sum_{w\in W}(-1)^{\ell(w)}e^{w\rho}$이다.
 :::
 
 따라서 highest weight $\mu$를 $\mu+\rho$로 옮긴 frame에서 모든 Verma module character는 공통 분모 $\Delta=\sum_w(-1)^{\ell(w)}e^{w\rho}$ 위의 분자 $e^{\mu+\rho}$ 하나로 적힌다. 이 $\rho$-이동된 좌표가 character 공식을 깔끔한 교대합으로 만든다.
 
 ## Weyl character formula
 
-이제 irreducible representation의 character를 Verma module character들로 표현한다. 발상은 두 가지 사실을 결합하는 것이다. 첫째, 임의의 highest weight module은 Jordan–Hölder 인자가 모두 기약 highest weight module $L(\nu)$들이므로, formal character의 수준에서 $\mathrm{ch}\,M(\mu)=\sum_\nu[M(\mu):L(\nu)]\,\mathrm{ch}\,L(\nu)$이고, 이 관계는 $\mathrm{ch}\,L(\lambda)$를 $\mathrm{ch}\,M(\mu)$들의 정수계수 결합으로 거꾸로 푸는 것을 허용한다. 여기에서 $[M(\mu):L(\nu)]$는 $M(\mu)$의 composition series에 $L(\nu)$가 나타나는 횟수이고, $M(\mu)$가 유한한 길이의 composition series를 갖는다는 것은 [정리 9](#thm9)의 증명에서 보인다. 둘째, 그 결합에 어떤 $M(\mu)$가 실제로 들어올 수 있는지를 Casimir element의 고윳값이 강하게 제약한다. 이 절에서 Casimir element는 adjoint representation이 정하는 것을 쓴다. $\mathfrak{g}$가 semisimple이므로 $\ad$는 faithful이고 이에 대한 trace form은 Killing form $\kappa$이며, 따라서 [§Weyl 완전가약성 정리, ⁋정의 2](/ko/math/lie_theory/weyl_complete_reducibility#def2)를 $\rho=\ad$에 적용하여 $U(\mathfrak{g})$의 원소 $\Omega=c_{\ad}$를 얻는다.
+이제 irreducible representation의 character를 Verma module character들로 표현한다. 발상은 두 가지 사실을 결합하는 것이다. 첫째, 임의의 highest weight module은 Jordan–Hölder 인자가 모두 기약 highest weight module $L(\nu)$들이므로, formal character의 수준에서 $\mathrm{ch}\,M(\mu)=\sum_\nu[M(\mu):L(\nu)]\,\mathrm{ch}\,L(\nu)$이고, 이 관계는 $\mathrm{ch}\,L(\lambda)$를 $\mathrm{ch}\,M(\mu)$들의 정수계수 결합으로 거꾸로 푸는 것을 허용한다. 여기에서 $[M(\mu):L(\nu)]$는 $M(\mu)$의 composition series에 $L(\nu)$가 나타나는 횟수이고, $M(\mu)$가 유한한 길이의 composition series를 갖는다는 것은 [정리 9](#thm9){: data-lid="7zipd" }의 증명에서 보인다. 둘째, 그 결합에 어떤 $M(\mu)$가 실제로 들어올 수 있는지를 Casimir element의 고윳값이 강하게 제약한다. 이 절에서 Casimir element는 adjoint representation이 정하는 것을 쓴다. $\mathfrak{g}$가 semisimple이므로 $\ad$는 faithful이고 이에 대한 trace form은 Killing form $\kappa$이며, 따라서 [§Weyl 완전가약성 정리, ⁋정의 2](/ko/math/lie_theory/weyl_complete_reducibility#def2){: data-lid="sj0km" }를 $\rho=\ad$에 적용하여 $U(\mathfrak{g})$의 원소 $\Omega=c_{\ad}$를 얻는다.
 
 ::: 명제 8
 $\mathfrak{g}$의 Casimir element $\Omega\in U(\mathfrak{g})$는 Verma module $M(\mu)$ 위에서 스칼라 $\langle\mu+\rho,\mu+\rho\rangle-\langle\rho,\rho\rangle$로 작용한다. 여기에서 $\langle-,-\rangle$은 Killing form이 $\mathfrak{h}^\ast$ 위에 유도하는 $W$-불변 내적이다. 특히 $\mu'+\rho$가 $\mu+\rho$의 Weyl group orbit 위에 놓이면 $M(\mu)$와 $M(\mu')$ 위의 $\Omega$의 고윳값이 같고, 거꾸로 두 고윳값이 같으면 $\langle\mu+\rho,\mu+\rho\rangle=\langle\mu'+\rho,\mu'+\rho\rangle$이다.
 :::
 ::: 증명
-[§Weyl 완전가약성 정리, ⁋명제 3](/ko/math/lie_theory/weyl_complete_reducibility#prop3)의 증명에서 임의의 $x\in\mathfrak{g}$에 대해 $U(\mathfrak{g})$ 안에서 $[x,\Omega]=0$임을 보였고, $\mathfrak{g}$가 $U(\mathfrak{g})$를 생성하므로 $\Omega$는 $U(\mathfrak{g})$의 중심에 속한다. ($\sl_2$의 경우 $\Omega$는 [§보편 포락 대수, ⁋예시 12](/ko/math/lie_theory/universal_enveloping_algebra#ex12){: data-lid="z7pww" }의 원소의 $1/4$배이다.) 따라서 $\Omega$는 각 weight space를 보존하며 highest weight module 위에서는 스칼라로 작용한다. $\mathfrak{h}$의 기저 $(H_i)$와 Killing form $\kappa$에 대한 그 dual basis $(H^i)$를 잡고 각 $\alpha\in\Phi^+$에 대해 $\kappa(e_\alpha,f_\alpha)=1$이 되도록 $e_\alpha\in\mathfrak{g}_\alpha$, $f_\alpha\in\mathfrak{g}_{-\alpha}$를 택하면 $\Omega=\sum_iH_iH^i+\sum_{\alpha\in\Phi^+}(e_\alpha f_\alpha+f_\alpha e_\alpha)$이다. $[e_\alpha,f_\alpha]=t_\alpha$ ($t_\alpha\in\mathfrak{h}$는 $\kappa$가 $\alpha$에 대응시키는 원소)를 써서 $\mathfrak{n}^+$를 오른쪽으로 몰고 $\sum_{\alpha\in\Phi^+}t_\alpha=t_{2\rho}=2t_\rho$를 쓰면
+[§Weyl 완전가약성 정리, ⁋명제 3](/ko/math/lie_theory/weyl_complete_reducibility#prop3){: data-lid="x22si" }의 증명에서 임의의 $x\in\mathfrak{g}$에 대해 $U(\mathfrak{g})$ 안에서 $[x,\Omega]=0$임을 보였고, $\mathfrak{g}$가 $U(\mathfrak{g})$를 생성하므로 $\Omega$는 $U(\mathfrak{g})$의 중심에 속한다. ($\sl_2$의 경우 $\Omega$는 [§보편 포락 대수, ⁋예시 12](/ko/math/lie_theory/universal_enveloping_algebra#ex12){: data-lid="z7pww" }의 원소의 $1/4$배이다.) 따라서 $\Omega$는 각 weight space를 보존하며 highest weight module 위에서는 스칼라로 작용한다. $\mathfrak{h}$의 기저 $(H_i)$와 Killing form $\kappa$에 대한 그 dual basis $(H^i)$를 잡고 각 $\alpha\in\Phi^+$에 대해 $\kappa(e_\alpha,f_\alpha)=1$이 되도록 $e_\alpha\in\mathfrak{g}_\alpha$, $f_\alpha\in\mathfrak{g}_{-\alpha}$를 택하면 $\Omega=\sum_iH_iH^i+\sum_{\alpha\in\Phi^+}(e_\alpha f_\alpha+f_\alpha e_\alpha)$이다. $[e_\alpha,f_\alpha]=t_\alpha$ ($t_\alpha\in\mathfrak{h}$는 $\kappa$가 $\alpha$에 대응시키는 원소)를 써서 $\mathfrak{n}^+$를 오른쪽으로 몰고 $\sum_{\alpha\in\Phi^+}t_\alpha=t_{2\rho}=2t_\rho$를 쓰면
 
 $$\Omega=\sum_iH_iH^i+2t_\rho+2\sum_{\alpha\in\Phi^+}f_\alpha e_\alpha$$
 
@@ -193,11 +193,11 @@ $$\Delta\cdot\mathrm{ch}\,L(\lambda)=\sum_{\nu\in S}c_\nu\,e^{\nu+\rho}\tag{$\as
 
 이다. 좌변의 성질을 본다. $\mathrm{ch}\,L(\lambda)$는 $W$-불변이고 ([정의 2](#def2){: data-lid="pyopz" } 이후의 논의) $\Delta$는 $w\Delta=(-1)^{\ell(w)}\Delta$를 만족하므로 ([명제 7](#prop7){: data-lid="u3rus" }의 증명), 좌변 $\Delta\cdot\mathrm{ch}\,L(\lambda)$는 $W$-반대칭이다. 곧 임의의 $w\in W$에 대하여 $w\bigl(\Delta\cdot\mathrm{ch}\,L(\lambda)\bigr)=(-1)^{\ell(w)}\Delta\cdot\mathrm{ch}\,L(\lambda)$이다.
 
-따라서 우변 $(\ast\ast)$도 $W$-반대칭이어야 한다. 곧 $c_\nu\neq 0$이고 $w\in W$이면 $w(\nu+\rho)=\nu'+\rho$인 $\nu'\in S$가 존재하여 $c_{\nu'}=(-1)^{\ell(w)}c_\nu$를 만족한다. 여기에서 $w$를 $w(\nu+\rho)$가 dominant가 되도록 고르면 ([§최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11) 이후의 논의) $\nu'+\rho$가 dominant이고, $q=\lambda-\nu'\in Q^+$에 대하여
+따라서 우변 $(\ast\ast)$도 $W$-반대칭이어야 한다. 곧 $c_\nu\neq 0$이고 $w\in W$이면 $w(\nu+\rho)=\nu'+\rho$인 $\nu'\in S$가 존재하여 $c_{\nu'}=(-1)^{\ell(w)}c_\nu$를 만족한다. 여기에서 $w$를 $w(\nu+\rho)$가 dominant가 되도록 고르면 ([§최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11){: data-lid="27ljp" } 이후의 논의) $\nu'+\rho$가 dominant이고, $q=\lambda-\nu'\in Q^+$에 대하여
 
 $$0=\langle\lambda+\rho,\lambda+\rho\rangle-\langle\nu'+\rho,\nu'+\rho\rangle=\bigl\langle q,(\lambda+\rho)+(\nu'+\rho)\bigr\rangle$$
 
-이 성립한다. $\lambda+\rho$는 strictly dominant이고 $\nu'+\rho$는 dominant이므로 그 합은 strictly dominant이며, $q\neq 0$이면 우변이 양수가 되어 모순이다. 따라서 $\nu'=\lambda$이고, $c_\nu\neq 0$인 $\nu$는 모두 $\nu+\rho\in W(\lambda+\rho)$를 만족한다. $\lambda+\rho$가 strictly dominant이므로 [명제 7](#prop7)의 증명에서 보았듯 $w(\lambda+\rho)$들은 서로 다른 $\lvert W\rvert$개의 weight이고, $c_\lambda=1$과 위의 부호 관계로부터 $\nu=w(\lambda+\rho)-\rho$에서 $c_\nu=(-1)^{\ell(w)}$이다. 그러므로
+이 성립한다. $\lambda+\rho$는 strictly dominant이고 $\nu'+\rho$는 dominant이므로 그 합은 strictly dominant이며, $q\neq 0$이면 우변이 양수가 되어 모순이다. 따라서 $\nu'=\lambda$이고, $c_\nu\neq 0$인 $\nu$는 모두 $\nu+\rho\in W(\lambda+\rho)$를 만족한다. $\lambda+\rho$가 strictly dominant이므로 [명제 7](#prop7){: data-lid="obd97" }의 증명에서 보았듯 $w(\lambda+\rho)$들은 서로 다른 $\lvert W\rvert$개의 weight이고, $c_\lambda=1$과 위의 부호 관계로부터 $\nu=w(\lambda+\rho)-\rho$에서 $c_\nu=(-1)^{\ell(w)}$이다. 그러므로
 
 $$\Delta\cdot\mathrm{ch}\,L(\lambda)=\sum_{w\in W}(-1)^{\ell(w)}e^{w(\lambda+\rho)}$$
 
@@ -264,7 +264,7 @@ $$\langle\theta+\rho,\alpha_1\rangle=\langle 2\alpha_1+2\alpha_2,\alpha_1\rangle
 
 $$\dim L(\theta)=\frac{2}{1}\cdot\frac{2}{1}\cdot\frac{4}{2}=8$$
 
-로, $\sl_3$ 자신의 차원 $3^2-1=8$과 일치한다. 이 $8$차원 representation에서 weight $0$은 Cartan subalgebra에 대응하여 중복도 $2$로 나타난다. 이를 [정리 9](#thm9){: data-lid="93qka" }로 확인하자. [명제 5](#prop5)와 [명제 7](#prop7)에 의해 $1/\Delta=\sum_{\nu\in Q^+}\mathcal{P}(\nu)e^{-\rho-\nu}$이므로, $\operatorname{ch} L(\theta)$에서 $e^0$의 계수는
+로, $\sl_3$ 자신의 차원 $3^2-1=8$과 일치한다. 이 $8$차원 representation에서 weight $0$은 Cartan subalgebra에 대응하여 중복도 $2$로 나타난다. 이를 [정리 9](#thm9){: data-lid="93qka" }로 확인하자. [명제 5](#prop5){: data-lid="4q1h8" }와 [명제 7](#prop7){: data-lid="wbmyu" }에 의해 $1/\Delta=\sum_{\nu\in Q^+}\mathcal{P}(\nu)e^{-\rho-\nu}$이므로, $\operatorname{ch} L(\theta)$에서 $e^0$의 계수는
 
 $$\sum_{w\in W}(-1)^{\ell(w)}\mathcal{P}\bigl(w(\theta+\rho)-\rho\bigr)$$
 

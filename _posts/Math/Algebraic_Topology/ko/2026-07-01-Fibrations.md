@@ -34,7 +34,7 @@ $$(f\ast g)(t_1,\ldots,t_n)=\begin{cases}f(2t_1,t_2,\ldots,t_n)&0\leq t_1\leq 1/
 
 $$(f\ast g)\ast_2(h\ast k)=(f\ast_2h)\ast(g\ast_2k)$$
 
-를 만족한다. 두 곱의 항등원은 모두 상수함수의 homotopy class이므로, [\[대수적 구조\] §반군, 모노이드, 군, ⁋정리 7](/ko/math/algebraic_structures/groups#thm7)에 의하여 $\pi_n(X,x_0)$은 abelian group이 된다. 즉 fundamental group과 달리 고차 homotopy group은 항상 commutative하다.
+를 만족한다. 두 곱의 항등원은 모두 상수함수의 homotopy class이므로, [\[대수적 구조\] §반군, 모노이드, 군, ⁋정리 7](/ko/math/algebraic_structures/groups#thm7){: data-lid="xz393" }에 의하여 $\pi_n(X,x_0)$은 abelian group이 된다. 즉 fundamental group과 달리 고차 homotopy group은 항상 commutative하다.
 
 이렇게 정의된 $\pi_n$은 fundamental group과 마찬가지로 base point를 갖는 공간들과 그 사이의 연속함수들에 대한 functor이다. 또, $x_0$에서 $x_1$로의 path $\gamma$가 주어지면 $f:(I^n,\partial I^n)\rightarrow(X,x_1)$을 $I^n$의 중심에 놓인 작은 cube로 옮기고, 그 바깥 껍질에서는 $\partial I^n$에서 작은 cube의 boundary로 향하는 각 선분을 따라 $\gamma$의 값을 갖도록 하여 $(I^n,\partial I^n)\rightarrow(X,x_0)$을 얻는다. 이 대응은 isomorphism $\pi_n(X,x_1)\cong\pi_n(X,x_0)$을 주고, 그 역은 $\gamma$를 거꾸로 돈 path가 준다. 따라서 path-connected space에서 $\pi_n(X,x_0)$은 isomorphism을 제외하면 $x_0$의 선택에 의존하지 않는다. 이후 우리는 base point가 문맥에서 분명할 때 이를 생략하고 $\pi_n(X)$로 적기도 한다.
 
@@ -56,7 +56,7 @@ $$H_1(X)\cong \pi_1(X)/\ker h_1=\pi_1(X)/[\pi_1(X),\pi_1(X)]=\pi_1(X)^\ab$$
 이 성립한다. 더 일반적으로, $n\geq 2$이고 모든 $i< n$에 대하여 $\pi_i(X)=0$이라면 $h_n$은 isomorphism이고 $h_{n+1}$은 surjective이다.
 :::
 
-Hurewicz homomorphism $h_n$은 임의의 $f:S^n \rightarrow X$가 주어졌을 때 $f_\ast([S^n])$으로 주어진다. 여기에서 $[S^n]$은 $H_n(S^n)\cong\mathbb{Z}$의 generator이다. ([§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋명제 1](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#prop1)) 이 정리의 증명은 이 글의 범위를 벗어나므로 생략하고 [Hat]에 위임한다.
+Hurewicz homomorphism $h_n$은 임의의 $f:S^n \rightarrow X$가 주어졌을 때 $f_\ast([S^n])$으로 주어진다. 여기에서 $[S^n]$은 $H_n(S^n)\cong\mathbb{Z}$의 generator이다. ([§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋명제 1](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#prop1){: data-lid="79zq0" }) 이 정리의 증명은 이 글의 범위를 벗어나므로 생략하고 [Hat]에 위임한다.
 
 ## 호모토피 올림 성질과 fibration
 
@@ -81,7 +81,7 @@ Covering space에 대한 우리의 논의에서 가장 핵심적인 성질은 pa
 이 때 $E$를 *total space<sub>전공간</sub>*, $B$를 *base space<sub>밑공간</sub>*라 부르며, base point $b_0\in B$을 고정했을 때 그 preimage $F=p^{-1}(b_0)$을 $b_0$ 위의 *fiber<sub>올</sub>*라 부른다. 문맥에 따라 $p$ 자체 또는 자료 $F\rightarrow E\rightarrow B$를 *fibration<sub>올뭉치</sub>*이라 부른다.
 :::
 
-Hurewicz fibration은 정의상 임의의 공간 $X$에 대하여 HLP를 가지므로, 특히 $X=I^n$인 경우에도 HLP를 만족하여 Serre fibration의 조건을 자동으로 충족한다. 그 역은 성립하지 않지만, 뒤에서 구성할 long exact sequence는 Serre fibration에 대해서도 성립하므로 우리의 목적에는 더 약한 Serre fibration의 개념으로 충분하다. 한편 CW complex ([§CW 복체, ⁋정의 1](/ko/math/algebraic_topology/cw_complexes#def1)) 는 원판, 곧 cube들을 붙여 얻어지는 공간이므로, Serre fibration의 조건은 모든 CW complex에 대한 HLP와 동치임이 알려져 있다.
+Hurewicz fibration은 정의상 임의의 공간 $X$에 대하여 HLP를 가지므로, 특히 $X=I^n$인 경우에도 HLP를 만족하여 Serre fibration의 조건을 자동으로 충족한다. 그 역은 성립하지 않지만, 뒤에서 구성할 long exact sequence는 Serre fibration에 대해서도 성립하므로 우리의 목적에는 더 약한 Serre fibration의 개념으로 충분하다. 한편 CW complex ([§CW 복체, ⁋정의 1](/ko/math/algebraic_topology/cw_complexes#def1){: data-lid="tvlyl" }) 는 원판, 곧 cube들을 붙여 얻어지는 공간이므로, Serre fibration의 조건은 모든 CW complex에 대한 HLP와 동치임이 알려져 있다.
 
 ::: 참고 5
 Fibration의 가장 풍부한 공급원은 locally trivial fiber bundle, 곧 밑공간이 열린집합들로 덮여 각 열린집합 $U$ 위에서 $p^{-1}(U)$가 $U\times F$와 자연스럽게 homeomorphic한 경우이다. 이러한 fiber bundle은 항상 Serre fibration이며, 밑공간이 paracompact이면 Hurewicz fibration이기도 하다. 이는 [Hat]의 §4.2에 상세히 다루어져 있다.
@@ -252,7 +252,7 @@ $$0=\pi_1(F)\rightarrow\pi_1(E)\overset{p_\ast}{\rightarrow}\pi_1(B)\overset{\pa
 
 $$\pi_n(S^1)\cong\pi_n(\mathbb{R})=0\qquad(n\geq 2)$$
 
-임을 안다. 한편 $n=1$일 때, 이 universal cover의 deck transformation은 정수만큼의 평행이동들이므로 $\pi_1(S^1)\cong\mathbb{Z}$이다. ([§피복공간, ⁋따름정리 12](/ko/math/algebraic_topology/covering_spaces#cor12) 이후의 논의) 곧 $S^1$은 $\pi_1(S^1)\cong\mathbb{Z}$ 외의 모든 homotopy group이 자명하다.
+임을 안다. 한편 $n=1$일 때, 이 universal cover의 deck transformation은 정수만큼의 평행이동들이므로 $\pi_1(S^1)\cong\mathbb{Z}$이다. ([§피복공간, ⁋따름정리 12](/ko/math/algebraic_topology/covering_spaces#cor12){: data-lid="x7ar7" } 이후의 논의) 곧 $S^1$은 $\pi_1(S^1)\cong\mathbb{Z}$ 외의 모든 homotopy group이 자명하다.
 :::
 
 다음 예시를 위해 구의 낮은 homotopy group에 대한 기본적인 사실이 필요하다.
@@ -263,7 +263,7 @@ $n\geq 1$에 대하여, 구 $S^n$은 $(n-1)$-connected이다. 곧 모든 $0<i<n$
 ::: 증명
 $0<i<n$일 때 임의의 연속함수 $f:S^i\rightarrow S^n$이 null-homotopic임을 보이면 된다. 이 때 base point를 고정하지 않는 homotopy를 써도 되는데, $f$가 null-homotopic이면 $f$는 $D^{i+1}$ 위의 연속함수 $\bar{f}$로 확장되고, $D^{i+1}$을 base point $s_0\in S^i$로 수축하는 직선 homotopy를 $S^i$로 제한하여 $\bar{f}$와 합성하면 $s_0$의 image를 고정하는 homotopy로 $f$가 상수함수와 이어지기 때문이다.
 
-핵심은 $f$가 전사가 아니도록 변형할 수 있다는 것이다. 연속함수는 항상 smooth 함수와 homotopic하며, $i<n$이면 smooth 함수 $S^i\rightarrow S^n$의 모든 점이 critical point이므로 그 image는 measure zero이고 ([\[미분다양체\] §Sard 정리와 횡단성, ⁋정리 4](/ko/math/manifolds/transversality#thm4)) 전사일 수 없다. 따라서 $f$는 어떤 점 $q\in S^n$을 image로 갖지 않는 함수와 homotopic하고, 그 함수는
+핵심은 $f$가 전사가 아니도록 변형할 수 있다는 것이다. 연속함수는 항상 smooth 함수와 homotopic하며, $i<n$이면 smooth 함수 $S^i\rightarrow S^n$의 모든 점이 critical point이므로 그 image는 measure zero이고 ([\[미분다양체\] §Sard 정리와 횡단성, ⁋정리 4](/ko/math/manifolds/transversality#thm4){: data-lid="dxpn3" }) 전사일 수 없다. 따라서 $f$는 어떤 점 $q\in S^n$을 image로 갖지 않는 함수와 homotopic하고, 그 함수는
 
 $$S^n\setminus\{q\}\cong\mathbb{R}^n$$
 
@@ -293,7 +293,7 @@ $$\pi_3(S^2)\cong\pi_3(S^3)$$
 
 $$h_3:\pi_3(S^3)\rightarrow H_3(S^3)$$
 
-이 isomorphism이다. 한편 $S^3$을 두 반구를 조금씩 부풀린 열린집합들로 덮고 [§호몰로지의 계산, ⁋명제 7](/ko/math/algebraic_topology/computation_of_homology#prop7){: data-lid="xgede" }을 적용하면 $H_3(S^3)\cong H_2(S^2)$이고, 이를 되풀이하면 $H_3(S^3)\cong\mathbb{Z}$이다. ([§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋명제 1](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#prop1)) 따라서
+이 isomorphism이다. 한편 $S^3$을 두 반구를 조금씩 부풀린 열린집합들로 덮고 [§호몰로지의 계산, ⁋명제 7](/ko/math/algebraic_topology/computation_of_homology#prop7){: data-lid="xgede" }을 적용하면 $H_3(S^3)\cong H_2(S^2)$이고, 이를 되풀이하면 $H_3(S^3)\cong\mathbb{Z}$이다. ([§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋명제 1](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#prop1){: data-lid="qud0m" }) 따라서
 
 $$\pi_3(S^2)\cong\pi_3(S^3)\cong H_3(S^3)\cong\mathbb{Z}$$
 
@@ -304,7 +304,7 @@ $$\pi_3(S^2)\cong\pi_3(S^3)\cong H_3(S^3)\cong\mathbb{Z}$$
 
 ## Serre spectral sequence
 
-이 계산을 체계화하는 장치가 Serre spectral sequence로, 밑공간과 fiber의 cohomology에서 출발하여 전공간의 cohomology를 근사해 나가는 [\[호몰로지 대수학\] §스펙트럼 열, ⁋정의 1](/ko/math/homological_algebra/spectral_sequences#def1){: data-lid="sfi3e" }의 spectral sequence이다. Cohomology는 [§코호몰로지](/ko/math/algebraic_topology/cohomology)에서 정의하며, 이 절에서는 그 정의와 기본 성질을 미리 사용하여 Serre spectral sequence를 증명 없이 서술한다.
+이 계산을 체계화하는 장치가 Serre spectral sequence로, 밑공간과 fiber의 cohomology에서 출발하여 전공간의 cohomology를 근사해 나가는 [\[호몰로지 대수학\] §스펙트럼 열, ⁋정의 1](/ko/math/homological_algebra/spectral_sequences#def1){: data-lid="sfi3e" }의 spectral sequence이다. Cohomology는 [§코호몰로지](/ko/math/algebraic_topology/cohomology){: data-lid="j9kqj" }에서 정의하며, 이 절에서는 그 정의와 기본 성질을 미리 사용하여 Serre spectral sequence를 증명 없이 서술한다.
 
 우선 fibration에서 $\pi_1(B,b_0)$이 $H^\bullet(F;\mathbb{Z})$에 어떻게 작용하는지 보자. $p:E\rightarrow B$가 Hurewicz fibration일 때, loop $\gamma$가 주어지면 homotopy $F\times I\rightarrow B$, $(x,t)\mapsto\gamma(t)$를 inclusion $F\hookrightarrow E$에서 시작하도록 들어올릴 수 있고, $t=1$에서 함수 $F\rightarrow F$를 얻는다. 이 함수의 homotopy class는 lifting의 선택과 무관하게 $\gamma$의 homotopy class에만 의존하며, 이것이 $H^\bullet(F;\mathbb{Z})$에 유도하는 homomorphism들이 $\pi_1(B,b_0)$의 action을 정의한다. Serre fibration에 대해서는 CW complex $F'$과 모든 homotopy group의 isomorphism을 유도하는 함수 $F'\rightarrow F$를 택하고, $F$를 $F'$으로 바꾸어 같은 방식으로 정의한다. Covering space의 경우 $F$는 discrete이고, 이는 $\pi_1(B,b_0)$이 fiber에 작용하는 monodromy가 $H^0(F;\mathbb{Z})$에 유도하는 action이다.
 
@@ -316,7 +316,7 @@ $$E_2^{p,q}=H^p\bigl(B;H^q(F;\mathbb{Z})\bigr)$$
 이고, 미분은 $d_r:E_r^{p,q}\rightarrow E_r^{p+r,q-r+1}$의 형태이며, 이 spectral sequence는 전공간의 cohomology에 수렴한다. 곧 $E_2^{p,q}\Rightarrow H^{p+q}(E;\mathbb{Z})$이다.
 :::
 
-$E_2$-page는 밑공간의 cohomology를 fiber의 cohomology를 계수로 삼아 적은 것이다. 만일 모든 미분 $d_r$이 소멸한다면 $E_2=E_\infty$가 되어 전공간의 cohomology가 $H^\bullet(B)$와 $H^\bullet(F)$의 tensor product처럼 나타나는데, 이는 [§코호몰로지, ⁋따름정리 10](/ko/math/algebraic_topology/cohomology#cor10){: data-lid="rfq5k" }과 [§코호몰로지, ⁋정리 5](/ko/math/algebraic_topology/cohomology#thm5)가 곱공간 $B\times F$의 cohomology에 대해 주던 결론의 뒤틀린 fibration 판본이다. 일반적으로는 미분들이 이 곱을 보정하며, 그 보정을 누적한 것이 전공간의 cohomology를 준다. [정리 15](#thm15){: data-lid="30ld0" }에서 수렴이 뜻하는 바는 [\[호몰로지 대수학\] §스펙트럼 열, ⁋정의 5](/ko/math/homological_algebra/spectral_sequences#def5){: data-lid="8oy6q" }에서와 같이 $H^n(E)$ 위의 filtration의 associated graded가 $\bigoplus_{p+q=n}E_\infty^{p,q}$이라는 것이다.
+$E_2$-page는 밑공간의 cohomology를 fiber의 cohomology를 계수로 삼아 적은 것이다. 만일 모든 미분 $d_r$이 소멸한다면 $E_2=E_\infty$가 되어 전공간의 cohomology가 $H^\bullet(B)$와 $H^\bullet(F)$의 tensor product처럼 나타나는데, 이는 [§코호몰로지, ⁋따름정리 10](/ko/math/algebraic_topology/cohomology#cor10){: data-lid="rfq5k" }과 [§코호몰로지, ⁋정리 5](/ko/math/algebraic_topology/cohomology#thm5){: data-lid="81lhc" }가 곱공간 $B\times F$의 cohomology에 대해 주던 결론의 뒤틀린 fibration 판본이다. 일반적으로는 미분들이 이 곱을 보정하며, 그 보정을 누적한 것이 전공간의 cohomology를 준다. [정리 15](#thm15){: data-lid="30ld0" }에서 수렴이 뜻하는 바는 [\[호몰로지 대수학\] §스펙트럼 열, ⁋정의 5](/ko/math/homological_algebra/spectral_sequences#def5){: data-lid="8oy6q" }에서와 같이 $H^n(E)$ 위의 filtration의 associated graded가 $\bigoplus_{p+q=n}E_\infty^{p,q}$이라는 것이다.
 
 $B$가 유한차원 CW complex인 경우, 이 spectral sequence는 전공간의 singular cochain complex를 밑공간의 skeleton들의 preimage로 여과하여 얻은 filtered complex에 [\[호몰로지 대수학\] §스펙트럼 열, ⁋명제 10](/ko/math/homological_algebra/spectral_sequences#prop10){: data-lid="mk91e" }을 적용하여 얻어지며, 비자명한 부분은 그 $E_2$-page가 위와 같이 밑공간의 cohomology로 식별된다는 데 있다. $B$가 무한차원 CW complex이면 이 filtered complex는 bounded가 아니다. 그러나 $B$의 $p$-skeleton의 preimage를 $E_p$라 하면 $n\leq p$일 때 $H^n(E,E_p;\mathbb{Z})=0$이므로 $H^n(E;\mathbb{Z})$ 위의 filtration은 여전히 유한하고, 이로부터 같은 결론을 얻는다. $\pi_1(B)$의 action이 자명하지 않을 때에는 이 action으로 뒤틀린 계수를 갖는 cohomology로 $E_2$를 적어야 한다. 곧 $B$의 universal cover $\widetilde{B}$에 대하여, $H^p(B;H^q(F;\mathbb{Z}))$ 대신 $\pi_1(B)$-equivariant homomorphism들의 cochain complex $\Hom_{\pi_1(B)}(C_\bullet(\widetilde{B}),H^q(F;\mathbb{Z}))$의 $p$번째 cohomology가 온다.
 

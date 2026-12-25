@@ -99,7 +99,7 @@ $$\omega=\sum_{i\in I}\phi_i\,\omega_{U_{\alpha(i)}}$$
 :::
 
 ::: 예시 3
-임의의 Lie group은 orientable이다. 이는 [\[리 이론\] §리 군, ⁋정의 13](/ko/math/lie_theory/Lie_groups#def13){: data-lid="xfh4p" }의 $\Omega_\text{l.inv}^1(G)$에서의 임의의 basis $\omega_1,\ldots,\omega_n$을 택한 후, 이들의 wedge $\omega_1\wedge\cdots\wedge\omega_n$을 생각하면 이것이 $G$ 위에서 nonvanishing $n$-form을 정의하고, 따라서 $G$의 각 component에 [명제 2](#prop2)를 적용할 수 있기 때문이다.
+임의의 Lie group은 orientable이다. 이는 [\[리 이론\] §리 군, ⁋정의 13](/ko/math/lie_theory/Lie_groups#def13){: data-lid="xfh4p" }의 $\Omega_\text{l.inv}^1(G)$에서의 임의의 basis $\omega_1,\ldots,\omega_n$을 택한 후, 이들의 wedge $\omega_1\wedge\cdots\wedge\omega_n$을 생각하면 이것이 $G$ 위에서 nonvanishing $n$-form을 정의하고, 따라서 $G$의 각 component에 [명제 2](#prop2){: data-lid="uz7rl" }를 적용할 수 있기 때문이다.
 :::
 
 ---

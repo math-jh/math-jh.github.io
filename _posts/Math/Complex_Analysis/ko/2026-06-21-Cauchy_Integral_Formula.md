@@ -89,7 +89,7 @@ $$\frac{1}{h}\left( \frac{1}{(w - z - h)^{n+1}} - \frac{1}{(w - z)^{n+1}} \right
 
 $$\frac{(n+1)(w - z)^n}{(w - z)^{2n+2}} = \frac{n+1}{(w - z)^{n+2}}$$
 
-으로 수렴한다. 균등수렴인 까닭은 $w$가 콤팩트집합 $C_r$ 위를 움직일 때 $\lvert w - z\rvert$이 양의 최솟값 $\delta = r - \lvert z - z_0\rvert > 0$을 가져, 위 식의 우변이 컴팩트집합 $C_r \times \{\lvert h\rvert \leq \delta/2\}$ 위에서 $(w, h)$의 연속함수이고, 따라서 [\[해석학\] §연속함수의 성질, ⁋정리 6](/ko/math/analysis/continuous_functions#thm6)에 의해 균등연속이기 때문이다. 따라서 차분비의 극한을 적분기호 안으로 옮길 수 있어 ($C_r$ 위 균등수렴이므로 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="jp3oh" }에 의해 극한과 적분의 교환이 정당화된다)
+으로 수렴한다. 균등수렴인 까닭은 $w$가 콤팩트집합 $C_r$ 위를 움직일 때 $\lvert w - z\rvert$이 양의 최솟값 $\delta = r - \lvert z - z_0\rvert > 0$을 가져, 위 식의 우변이 컴팩트집합 $C_r \times \{\lvert h\rvert \leq \delta/2\}$ 위에서 $(w, h)$의 연속함수이고, 따라서 [\[해석학\] §연속함수의 성질, ⁋정리 6](/ko/math/analysis/continuous_functions#thm6){: data-lid="bbfny" }에 의해 균등연속이기 때문이다. 따라서 차분비의 극한을 적분기호 안으로 옮길 수 있어 ($C_r$ 위 균등수렴이므로 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="jp3oh" }에 의해 극한과 적분의 교환이 정당화된다)
 
 $$f^{(n+1)}(z) = \frac{n!}{2\pi i}\oint_{C_r} f(w)\cdot \frac{n+1}{(w - z)^{n+2}}\dd{w} = \frac{(n+1)!}{2\pi i}\oint_{C_r} \frac{f(w)}{(w - z)^{(n+1)+1}}\dd{w}$$
 
@@ -206,7 +206,7 @@ $$f(z_0) = \frac{1}{2\pi i}\int_0^{2\pi} \frac{f(z_0 + r e^{i\theta})}{r e^{i\th
 이다.
 :::
 
-평균값 성질은 holomorphic function이 어떤 점에서도 주위 원을 따른 평균을 그 중심값으로 되돌려 받음을 말한다. Holomorphic function의 실수부와 허수부는 조화함수이므로 ([§복소정칙함수, ⁋명제 12](/ko/math/complex_analysis/holomorphic_functions#prop12){: data-lid="1pxvc" }), 양변의 실수부를 취하면 이들도 같은 성질을 갖는다. 나아가 $\overline{D(z_0, r)}$을 포함하는 열린 원판에서 조화인 임의의 함수 $u$가 평균값 성질을 갖는다. 이 원판에서 $u_x - iu_y$는 [§복소정칙함수, ⁋따름정리 6](/ko/math/complex_analysis/holomorphic_functions#cor6)에 의해 holomorphic이고, [§Cauchy 정리, ⁋정리 3](/ko/math/complex_analysis/cauchy_theorem#thm3)에 의해 원시함수 $F$를 가지며, $\Real F$와 $u$는 편미분이 같아 상수만큼만 다르기 때문이다. 이는 조화함수가 따르는 최대값 원리와 같은 정성적 결론의 출발점이 된다. 이제 적분공식이 의지하던 Cauchy 정리의 방향을 뒤집는다. Cauchy 정리는 holomorphicity에서 삼각형 적분의 소멸을 끌어냈는데, Morera 정리는 그 역으로 삼각형 적분의 소멸에서 holomorphicity를 회복한다.
+평균값 성질은 holomorphic function이 어떤 점에서도 주위 원을 따른 평균을 그 중심값으로 되돌려 받음을 말한다. Holomorphic function의 실수부와 허수부는 조화함수이므로 ([§복소정칙함수, ⁋명제 12](/ko/math/complex_analysis/holomorphic_functions#prop12){: data-lid="1pxvc" }), 양변의 실수부를 취하면 이들도 같은 성질을 갖는다. 나아가 $\overline{D(z_0, r)}$을 포함하는 열린 원판에서 조화인 임의의 함수 $u$가 평균값 성질을 갖는다. 이 원판에서 $u_x - iu_y$는 [§복소정칙함수, ⁋따름정리 6](/ko/math/complex_analysis/holomorphic_functions#cor6){: data-lid="hiom9" }에 의해 holomorphic이고, [§Cauchy 정리, ⁋정리 3](/ko/math/complex_analysis/cauchy_theorem#thm3){: data-lid="skyy7" }에 의해 원시함수 $F$를 가지며, $\Real F$와 $u$는 편미분이 같아 상수만큼만 다르기 때문이다. 이는 조화함수가 따르는 최대값 원리와 같은 정성적 결론의 출발점이 된다. 이제 적분공식이 의지하던 Cauchy 정리의 방향을 뒤집는다. Cauchy 정리는 holomorphicity에서 삼각형 적분의 소멸을 끌어냈는데, Morera 정리는 그 역으로 삼각형 적분의 소멸에서 holomorphicity를 회복한다.
 
 ::: 정리 8 (Morera)
 $f$가 영역 $\Omega \subseteq \mathbb{C}$에서 연속이고, $\Omega$에 (interior와 boundary를 포함하여) 들어 있는 임의의 삼각형 $T$에 대하여

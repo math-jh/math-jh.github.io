@@ -15,7 +15,7 @@ published: false
 
 ---
 
-$L^p$ space들 가운데 $L^2(\mu)$의 norm은 내적에서 얻어진다. 유한차원 복소내적공간에서는 임의의 부분공간 $U$에 대하여 $V=U\oplus U^\perp$이 성립하고 ([\[선형대수학\] §복소내적공간, ⁋명제 4](/ko/math/linear_algebra/complex_inner_product_spaces#prop4)), 이는 orthonormal basis를 유한개의 단계로 만들어 증명하였다. 무한차원에서는 이러한 방법을 쓸 수 없는 대신, 완비성을 이용하여 정사영을 최단거리를 주는 점으로 얻는다. 이 글에서는 이 분해와, 그 결과로 얻어지는 linear functional의 표현을 다룬다.
+$L^p$ space들 가운데 $L^2(\mu)$의 norm은 내적에서 얻어진다. 유한차원 복소내적공간에서는 임의의 부분공간 $U$에 대하여 $V=U\oplus U^\perp$이 성립하고 ([\[선형대수학\] §복소내적공간, ⁋명제 4](/ko/math/linear_algebra/complex_inner_product_spaces#prop4){: data-lid="0ssmu" }), 이는 orthonormal basis를 유한개의 단계로 만들어 증명하였다. 무한차원에서는 이러한 방법을 쓸 수 없는 대신, 완비성을 이용하여 정사영을 최단거리를 주는 점으로 얻는다. 이 글에서는 이 분해와, 그 결과로 얻어지는 linear functional의 표현을 다룬다.
 
 ## Hilbert space의 정의
 
@@ -23,17 +23,17 @@ $L^p$ space들 가운데 $L^2(\mu)$의 norm은 내적에서 얻어진다. 유한
 복소내적공간 $H$가 norm $\lVert x\rVert=\sqrt{\langle x,x\rangle}$에서 얻어지는 거리 $\lVert x-y\rVert$에 대하여 완비 거리공간일 때, $H$를 *Hilbert space*라 부른다.
 :::
 
-내적은 [\[선형대수학\] §복소내적공간, ⁋정의 1](/ko/math/linear_algebra/complex_inner_product_spaces#def1)을 따라 둘째 변수에 대해 linear이고 첫째 변수에 대해 conjugate-linear이다. 즉 $\langle\alpha x,y\rangle=\overline{\alpha}\langle x,y\rangle$이고 $\langle x,\alpha y\rangle=\alpha\langle x,y\rangle$이다.
+내적은 [\[선형대수학\] §복소내적공간, ⁋정의 1](/ko/math/linear_algebra/complex_inner_product_spaces#def1){: data-lid="csjr5" }을 따라 둘째 변수에 대해 linear이고 첫째 변수에 대해 conjugate-linear이다. 즉 $\langle\alpha x,y\rangle=\overline{\alpha}\langle x,y\rangle$이고 $\langle x,\alpha y\rangle=\alpha\langle x,y\rangle$이다.
 
 Measure space $(X,\mathcal{M},\mu)$에 대하여 $f,g\in L^2(\mu)$의 내적을
 
 $$\langle f,g\rangle=\int_X\overline{f}g\dd{\mu}$$
 
-로 정의하자. [§Lp 공간, ⁋정리 5](/ko/math/real_analysis/lp_spaces#thm5)에 의해 $\overline{f}g\in L^1(\mu)$이므로 이 적분은 유한하고, 이 내적이 정하는 norm은 $\lVert-\rVert_2$이다. [§Lp 공간, ⁋정리 6](/ko/math/real_analysis/lp_spaces#thm6)에 의해 $L^2(\mu)$는 Hilbert space이다. $\mu$가 집합 $A$ 위의 counting measure이면 $\ell^2(A)$를 얻고, $A=\{1,\ldots,n\}$이면 standard Hermitian inner product를 갖춘 $\mathbb{C}^n$을 얻는다. 임의의 유한차원 복소내적공간은 orthonormal basis를 택하면 $\mathbb{C}^n$과 내적을 보존하며 isomorphic하므로 Hilbert space이다. 특히 Hilbert space의 유한차원 부분공간은 완비이므로 닫힌집합이다. ([\[해석학\] §완비 거리공간과 축소사상 정리, ⁋명제 2](/ko/math/analysis/contraction_mapping#prop2))
+로 정의하자. [§Lp 공간, ⁋정리 5](/ko/math/real_analysis/lp_spaces#thm5){: data-lid="9b3ij" }에 의해 $\overline{f}g\in L^1(\mu)$이므로 이 적분은 유한하고, 이 내적이 정하는 norm은 $\lVert-\rVert_2$이다. [§Lp 공간, ⁋정리 6](/ko/math/real_analysis/lp_spaces#thm6){: data-lid="i4t0i" }에 의해 $L^2(\mu)$는 Hilbert space이다. $\mu$가 집합 $A$ 위의 counting measure이면 $\ell^2(A)$를 얻고, $A=\{1,\ldots,n\}$이면 standard Hermitian inner product를 갖춘 $\mathbb{C}^n$을 얻는다. 임의의 유한차원 복소내적공간은 orthonormal basis를 택하면 $\mathbb{C}^n$과 내적을 보존하며 isomorphic하므로 Hilbert space이다. 특히 Hilbert space의 유한차원 부분공간은 완비이므로 닫힌집합이다. ([\[해석학\] §완비 거리공간과 축소사상 정리, ⁋명제 2](/ko/math/analysis/contraction_mapping#prop2){: data-lid="dmw2n" })
 
-반면 $[0,1]$ 위의 연속인 복소함수들의 공간 $C([0,1])$에 $L^2([0,1])$의 내적을 준 것은 Hilbert space가 아니다. [§수렴의 종류, ⁋정리 2](/ko/math/real_analysis/modes_of_convergence#thm2)에 의해 $C([0,1])$은 $L^2([0,1])$에서 dense이지만, $\chi_{[0,1/2]}$과 a.e. 같은 연속함수는 없으므로 $L^2([0,1])$ 전체와 다르다. 따라서 $C([0,1])$은 닫힌집합이 아니고, 완비일 수 없다.
+반면 $[0,1]$ 위의 연속인 복소함수들의 공간 $C([0,1])$에 $L^2([0,1])$의 내적을 준 것은 Hilbert space가 아니다. [§수렴의 종류, ⁋정리 2](/ko/math/real_analysis/modes_of_convergence#thm2){: data-lid="dyti9" }에 의해 $C([0,1])$은 $L^2([0,1])$에서 dense이지만, $\chi_{[0,1/2]}$과 a.e. 같은 연속함수는 없으므로 $L^2([0,1])$ 전체와 다르다. 따라서 $C([0,1])$은 닫힌집합이 아니고, 완비일 수 없다.
 
-복소내적공간 $H$의 벡터 $x,x',y$에 대하여 [\[선형대수학\] §복소내적공간, ⁋명제 3](/ko/math/linear_algebra/complex_inner_product_spaces#prop3)에 의해
+복소내적공간 $H$의 벡터 $x,x',y$에 대하여 [\[선형대수학\] §복소내적공간, ⁋명제 3](/ko/math/linear_algebra/complex_inner_product_spaces#prop3){: data-lid="0k3ci" }에 의해
 
 $$\lvert\langle x,y\rangle-\langle x',y\rangle\rvert\leq\lVert x-x'\rVert\lVert y\rVert$$
 
@@ -41,7 +41,7 @@ $$\lvert\langle x,y\rangle-\langle x',y\rangle\rvert\leq\lVert x-x'\rVert\lVert 
 
 $$\lVert x\pm y\rVert^2=\lVert x\rVert^2\pm 2\Real\langle x,y\rangle+\lVert y\rVert^2$$
 
-의 두 식을 더하면, 실수의 경우의 [\[선형대수학\] §내적공간, ⁋명제 5](/ko/math/linear_algebra/inner_product_spaces#prop5)와 같은 평행사변형 법칙
+의 두 식을 더하면, 실수의 경우의 [\[선형대수학\] §내적공간, ⁋명제 5](/ko/math/linear_algebra/inner_product_spaces#prop5){: data-lid="c6ifk" }와 같은 평행사변형 법칙
 
 $$\lVert x+y\rVert^2+\lVert x-y\rVert^2=2\lVert x\rVert^2+2\lVert y\rVert^2\tag{1}$$
 
@@ -109,10 +109,10 @@ $M$을 Hilbert space $H$의 닫힌 부분공간이라 하자.
     이다. 좌변은 $M$에, 우변은 $M^\perp$에 속하므로 양변은 $0$이고, $P$와 $Q$는 선형사상이다. 마지막 식은 $\langle Px,Qx\rangle=0$에서 나온다.
 :::
 
-$P$를 $M$으로의 *정사영*이라 부른다. $x\in M$이면 $Px=x$이므로 $P^2=P$이고, 셋째 결과에 의해 $\lVert Px\rVert\leq\lVert x\rVert$이다. [\[선형대수학\] §최소제곱법, ⁋명제 1](/ko/math/linear_algebra/least_squares_method#prop1)은 [정리 4](#thm4)의 둘째 결과를 $\mathbb{R}^m$에서 행렬의 image에 적용한 것에 해당한다.
+$P$를 $M$으로의 *정사영*이라 부른다. $x\in M$이면 $Px=x$이므로 $P^2=P$이고, 셋째 결과에 의해 $\lVert Px\rVert\leq\lVert x\rVert$이다. [\[선형대수학\] §최소제곱법, ⁋명제 1](/ko/math/linear_algebra/least_squares_method#prop1){: data-lid="b02fo" }은 [정리 4](#thm4){: data-lid="761d9" }의 둘째 결과를 $\mathbb{R}^m$에서 행렬의 image에 적용한 것에 해당한다.
 
 ::: 예시 5
-$L^2([-1,1])$에서 $1,x,x^2$이 span하는 부분공간을 $M$이라 하고 $f(x)=x^3$이라 하자. $M$은 유한차원이므로 닫힌집합이다. $\int_{-1}^1x^n\dd{x}$는 $n$이 홀수이면 $0$, 짝수이면 $2/(n+1)$이므로 $x^3-bx$는 $1,x^2$과 orthogonal하고, $x$와의 내적은 $2/5-2b/3$이다. 따라서 $b=3/5$일 때 $x^3-3x/5\in M^\perp$이고, $Pf=3x/5$, $Qf=x^3-3x/5$이다. [정리 4](#thm4)에 의해
+$L^2([-1,1])$에서 $1,x,x^2$이 span하는 부분공간을 $M$이라 하고 $f(x)=x^3$이라 하자. $M$은 유한차원이므로 닫힌집합이다. $\int_{-1}^1x^n\dd{x}$는 $n$이 홀수이면 $0$, 짝수이면 $2/(n+1)$이므로 $x^3-bx$는 $1,x^2$과 orthogonal하고, $x$와의 내적은 $2/5-2b/3$이다. 따라서 $b=3/5$일 때 $x^3-3x/5\in M^\perp$이고, $Pf=3x/5$, $Qf=x^3-3x/5$이다. [정리 4](#thm4){: data-lid="74emz" }에 의해
 
 $$\min_{a,b,c\in\mathbb{C}}\int_{-1}^1\left\lvert x^3-a-bx-cx^2\right\rvert^2\dd{x}=\lVert Qf\rVert_2^2=\frac{2}{7}-\frac{12}{25}+\frac{6}{25}=\frac{8}{175}$$
 
@@ -123,10 +123,10 @@ $$\min_{a,b,c\in\mathbb{C}}\int_{-1}^1\left\lvert x^3-a-bx-cx^2\right\rvert^2\dd
 Hilbert space $H$의 부분공간 $M$에 대하여 $(M^\perp)^\perp=\cl(M)$이다. 특히 $M$이 $H$에서 dense인 것은 $M^\perp=\{0\}$인 것과 동치이다.
 :::
 ::: 증명
-$M\subseteq(M^\perp)^\perp$이고 우변은 닫힌집합이므로 $\cl(M)\subseteq(M^\perp)^\perp$이다. 거꾸로 $x\in(M^\perp)^\perp$이라 하자. 벡터공간의 연산은 연속이므로 $\cl(M)$은 닫힌 부분공간이고, [정리 4](#thm4)에 의해 $x=y+z$, $y\in\cl(M)$, $z\in\cl(M)^\perp\subseteq M^\perp$으로 쓸 수 있다. $\langle z,x\rangle=0$이고 $\langle z,y\rangle=0$이므로 $\langle z,z\rangle=0$이고, 따라서 $x=y\in\cl(M)$이다. $M$이 dense이면 내적의 연속성에 의해 $M^\perp=\cl(M)^\perp=H^\perp=\{0\}$이고, $M^\perp=\{0\}$이면 $\cl(M)=\{0\}^\perp=H$이다.
+$M\subseteq(M^\perp)^\perp$이고 우변은 닫힌집합이므로 $\cl(M)\subseteq(M^\perp)^\perp$이다. 거꾸로 $x\in(M^\perp)^\perp$이라 하자. 벡터공간의 연산은 연속이므로 $\cl(M)$은 닫힌 부분공간이고, [정리 4](#thm4){: data-lid="i7w0u" }에 의해 $x=y+z$, $y\in\cl(M)$, $z\in\cl(M)^\perp\subseteq M^\perp$으로 쓸 수 있다. $\langle z,x\rangle=0$이고 $\langle z,y\rangle=0$이므로 $\langle z,z\rangle=0$이고, 따라서 $x=y\in\cl(M)$이다. $M$이 dense이면 내적의 연속성에 의해 $M^\perp=\cl(M)^\perp=H^\perp=\{0\}$이고, $M^\perp=\{0\}$이면 $\cl(M)=\{0\}^\perp=H$이다.
 :::
 
-[정리 4](#thm4)에서 $M$이 닫힌집합이라는 가정과 $H$가 완비라는 가정은 모두 필요하다.
+[정리 4](#thm4){: data-lid="zm6lc" }에서 $M$이 닫힌집합이라는 가정과 $H$가 완비라는 가정은 모두 필요하다.
 
 ::: 예시 7
 $\ell^2$에서 유한개의 항만이 $0$이 아닌 수열들의 부분공간을 $M$이라 하자. $(1,0,0,\ldots)$, $(0,1,0,\ldots)$ 등이 $M$에 속하므로 $M^\perp=\{0\}$이지만, $(1/n)_{n\geq 1}\in\ell^2\setminus M$이므로 $M\oplus M^\perp\neq\ell^2$이다.
@@ -153,7 +153,7 @@ Normed space $V$ 위의 linear functional $L:V\rightarrow\mathbb{C}$에 대하�
 첫째 조건에서 둘째 조건이 나오는 것은 자명하다. 둘째 조건을 가정하면 $\lVert x\rVert\leq\delta$일 때 $\lvert Lx\rvert\leq 1$인 $\delta>0$이 존재하고, $x\neq 0$이면 $\delta x/\lVert x\rVert$에 이를 적용하여 $\lvert Lx\rvert\leq\delta^{-1}\lVert x\rVert$를 얻는다. 셋째 조건을 가정하면 $\lvert Lx-Lx'\rvert\leq C\lVert x-x'\rVert$이므로 $L$은 연속이다.
 :::
 
-가령 $C([0,1])$에 $L^2([0,1])$의 내적을 주고 $Lf=f(0)$이라 하자. $f_n(x)=\max(0,1-nx)$이면 $Lf_n=1$이지만 $\lVert f_n\rVert_2^2=1/(3n)\rightarrow 0$이므로 $L$은 연속이 아니다. 무한차원 Hilbert space $H$에도 연속이 아닌 linear functional이 존재한다. $H$의 벡터공간으로서의 basis를 단위벡터들로 잡고 그중 서로 다른 $e_1,e_2,\ldots$를 택하여, $Le_n=n$이고 나머지 basis의 원소에서는 $0$이 되도록 $L$을 정하면 [보조정리 8](#lem8)의 셋째 조건이 성립하지 않기 때문이다.
+가령 $C([0,1])$에 $L^2([0,1])$의 내적을 주고 $Lf=f(0)$이라 하자. $f_n(x)=\max(0,1-nx)$이면 $Lf_n=1$이지만 $\lVert f_n\rVert_2^2=1/(3n)\rightarrow 0$이므로 $L$은 연속이 아니다. 무한차원 Hilbert space $H$에도 연속이 아닌 linear functional이 존재한다. $H$의 벡터공간으로서의 basis를 단위벡터들로 잡고 그중 서로 다른 $e_1,e_2,\ldots$를 택하여, $Le_n=n$이고 나머지 basis의 원소에서는 $0$이 되도록 $L$을 정하면 [보조정리 8](#lem8){: data-lid="xku30" }의 셋째 조건이 성립하지 않기 때문이다.
 
 ::: 정리 9 (Riesz representation theorem)
 Hilbert space $H$ 위의 continuous linear functional $L:H\rightarrow\mathbb{C}$에 대하여, 모든 $x\in H$에 대하여
@@ -165,7 +165,7 @@ $$Lx=\langle y,x\rangle$$
 ::: 증명
 $\langle y,x\rangle=\langle y',x\rangle$가 모든 $x$에 대해 성립하면 $x=y-y'$을 대입하여 $y=y'$을 얻으므로 유일성이 성립한다.
 
-$L=0$이면 $y=0$으로 둔다. $L\neq 0$이면 $M=\ker L$은 $H$와 다른 닫힌 부분공간이므로, [정리 4](#thm4)에 의해 $\lVert z\rVert=1$인 $z\in M^\perp$이 존재한다. $x\in H$에 대하여
+$L=0$이면 $y=0$으로 둔다. $L\neq 0$이면 $M=\ker L$은 $H$와 다른 닫힌 부분공간이므로, [정리 4](#thm4){: data-lid="xhaqw" }에 의해 $\lVert z\rVert=1$인 $z\in M^\perp$이 존재한다. $x\in H$에 대하여
 
 $$u=(Lx)z-(Lz)x$$
 
@@ -174,18 +174,18 @@ $$u=(Lx)z-(Lz)x$$
 마지막으로 $\lVert x\rVert\leq 1$이면 $\lvert Lx\rvert\leq\lVert y\rVert$이고, $y\neq 0$이면 $x=y/\lVert y\rVert$에서 $Lx=\lVert y\rVert$이다.
 :::
 
-이 정리는 [§Riesz 표현정리, ⁋정리 5](/ko/math/real_analysis/riesz_representation_theorem#thm5)와 이름이 같지만 서로 다른 정리이다. $L\neq 0$일 때 증명의 $u$는 $x\in M^\perp$이면 $M\cap M^\perp=\{0\}$에 속하므로 $x$는 $z$의 상수배이다. 즉 $(\ker L)^\perp$은 $1$차원이고, $y$는 이 공간을 span한다.
+이 정리는 [§Riesz 표현정리, ⁋정리 5](/ko/math/real_analysis/riesz_representation_theorem#thm5){: data-lid="j8ue6" }와 이름이 같지만 서로 다른 정리이다. $L\neq 0$일 때 증명의 $u$는 $x\in M^\perp$이면 $M\cap M^\perp=\{0\}$에 속하므로 $x$는 $z$의 상수배이다. 즉 $(\ker L)^\perp$은 $1$차원이고, $y$는 이 공간을 span한다.
 
-유한차원 벡터공간의 dual space는 모든 linear functional들의 공간이었지만 ([\[선형대수학\] §선형사상들의 공간, ⁋정의 4](/ko/math/linear_algebra/space_of_linear_maps#def4)), normed space $V$에 대해서는 continuous linear functional들만을 모은 공간을 $V$의 dual space라 부르고 $V^\ast$로 적는다. $L\in V^\ast$의 norm은 $\lVert L\rVert=\sup_{\lVert x\rVert\leq 1}\lvert Lx\rvert$로 정의하며, [보조정리 8](#lem8)에 의해 이 값은 유한하다. 유한차원 복소내적공간에서는 orthonormal basis를 이용하면 모든 linear functional이 $\langle y,-\rangle$ 꼴이므로 두 정의가 같다. [정리 9](#thm9)에 의해
+유한차원 벡터공간의 dual space는 모든 linear functional들의 공간이었지만 ([\[선형대수학\] §선형사상들의 공간, ⁋정의 4](/ko/math/linear_algebra/space_of_linear_maps#def4){: data-lid="vobcz" }), normed space $V$에 대해서는 continuous linear functional들만을 모은 공간을 $V$의 dual space라 부르고 $V^\ast$로 적는다. $L\in V^\ast$의 norm은 $\lVert L\rVert=\sup_{\lVert x\rVert\leq 1}\lvert Lx\rvert$로 정의하며, [보조정리 8](#lem8){: data-lid="xc6e5" }에 의해 이 값은 유한하다. 유한차원 복소내적공간에서는 orthonormal basis를 이용하면 모든 linear functional이 $\langle y,-\rangle$ 꼴이므로 두 정의가 같다. [정리 9](#thm9){: data-lid="atq5z" }에 의해
 
 $$H\rightarrow H^\ast;\qquad y\mapsto\langle y,-\rangle$$
 
-는 norm을 보존하는 전단사함수이다. 다만 내적의 첫째 변수가 conjugate-linear이므로 이 함수도 linear가 아니라 conjugate-linear이다. $H=L^2(\mu)$이면 [정리 9](#thm9)는 $L^2(\mu)$ 위의 모든 continuous linear functional이 유일한 $g\in L^2(\mu)$에 의하여 $f\mapsto\int_Xfg\dd{\mu}$로 주어진다는 것이다. [정리 9](#thm9)의 $y$를 $\overline{g}$로 두면 된다.
+는 norm을 보존하는 전단사함수이다. 다만 내적의 첫째 변수가 conjugate-linear이므로 이 함수도 linear가 아니라 conjugate-linear이다. $H=L^2(\mu)$이면 [정리 9](#thm9){: data-lid="jufyp" }는 $L^2(\mu)$ 위의 모든 continuous linear functional이 유일한 $g\in L^2(\mu)$에 의하여 $f\mapsto\int_Xfg\dd{\mu}$로 주어진다는 것이다. [정리 9](#thm9){: data-lid="cuym7" }의 $y$를 $\overline{g}$로 두면 된다.
 
-[정리 9](#thm9)에서도 완비성은 빠질 수 없다.
+[정리 9](#thm9){: data-lid="h2424" }에서도 완비성은 빠질 수 없다.
 
 ::: 예시 10
-$C([0,1])$에 $L^2([0,1])$의 내적을 주고 $Lf=\int_0^{1/2}f(x)\dd{x}$라 하자. [\[선형대수학\] §복소내적공간, ⁋명제 3](/ko/math/linear_algebra/complex_inner_product_spaces#prop3)을 $L^2([0,1])$의 $\chi_{[0,1/2]}$과 $f$에 적용하면 $\lvert Lf\rvert\leq\lVert f\rVert_2/\sqrt{2}$이므로 $L$은 연속이다. $g\in C([0,1])$이 모든 $f\in C([0,1])$에 대하여 $Lf=\langle g,f\rangle$를 만족한다 하면 $\chi_{[0,1/2]}-g$는 $C([0,1])$의 모든 원소와 orthogonal하다. $C([0,1])$은 $L^2([0,1])$에서 dense이므로 [따름정리 6](#cor6)에 의해 a.e. $g=\chi_{[0,1/2]}$이고, 이는 $g$가 연속이라는 데 모순이다.
+$C([0,1])$에 $L^2([0,1])$의 내적을 주고 $Lf=\int_0^{1/2}f(x)\dd{x}$라 하자. [\[선형대수학\] §복소내적공간, ⁋명제 3](/ko/math/linear_algebra/complex_inner_product_spaces#prop3){: data-lid="z5ub6" }을 $L^2([0,1])$의 $\chi_{[0,1/2]}$과 $f$에 적용하면 $\lvert Lf\rvert\leq\lVert f\rVert_2/\sqrt{2}$이므로 $L$은 연속이다. $g\in C([0,1])$이 모든 $f\in C([0,1])$에 대하여 $Lf=\langle g,f\rangle$를 만족한다 하면 $\chi_{[0,1/2]}-g$는 $C([0,1])$의 모든 원소와 orthogonal하다. $C([0,1])$은 $L^2([0,1])$에서 dense이므로 [따름정리 6](#cor6){: data-lid="kdv7o" }에 의해 a.e. $g=\chi_{[0,1/2]}$이고, 이는 $g$가 연속이라는 데 모순이다.
 :::
 
 ---

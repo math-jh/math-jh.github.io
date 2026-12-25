@@ -55,7 +55,7 @@ $$\sum_{i=1}^{p-1}\frac{i+1}{2i}\left(x_i-\frac{i}{i+1}x_{i+1}\right)^2=\sum_{i=
 
 $$q(d)=\sum_{j=1}^3\sum_{i=1}^{p_j-1}\frac{i+1}{2i}\left(x_{j,i}-\frac{i}{i+1}x_{j,i+1}\right)^2+\frac{x^2}{2}\left(\frac{1}{p_1}+\frac{1}{p_2}+\frac{1}{p_3}-1\right)\tag{1}$$
 
-을 얻는다. 따라서 이 그래프 위에서 $q$가 positive definite인 것은 $1/p_1+1/p_2+1/p_3>1$인 것과 동치이다. 이 값이 $1$ 이하이면 $x=p_1p_2p_3$, $x_{j,i}=ix/p_j$가 $q\leq 0$인 nonzero 정수 벡터를 주기 때문이다. $p_1\leq p_2\leq p_3$이라 하면 부등식을 만족하는 것은 $p_1=1$인 경우, $(2,2,p_3)$, $(2,3,3)$, $(2,3,4)$, $(2,3,5)$뿐이고, 그래프는 차례로 $A_n$, $D_n$ ($n\geq 4$), $E_6$, $E_7$, $E_8$의 Dynkin diagram이다 ([\[리 이론\] §Borel subgroup, ⁋정리 6](/ko/math/lie_theory/borel_subgroup#thm6)). 이로써 조건 2가 조건 1을 함의함을 안다.
+을 얻는다. 따라서 이 그래프 위에서 $q$가 positive definite인 것은 $1/p_1+1/p_2+1/p_3>1$인 것과 동치이다. 이 값이 $1$ 이하이면 $x=p_1p_2p_3$, $x_{j,i}=ix/p_j$가 $q\leq 0$인 nonzero 정수 벡터를 주기 때문이다. $p_1\leq p_2\leq p_3$이라 하면 부등식을 만족하는 것은 $p_1=1$인 경우, $(2,2,p_3)$, $(2,3,3)$, $(2,3,4)$, $(2,3,5)$뿐이고, 그래프는 차례로 $A_n$, $D_n$ ($n\geq 4$), $E_6$, $E_7$, $E_8$의 Dynkin diagram이다 ([\[리 이론\] §Borel subgroup, ⁋정리 6](/ko/math/lie_theory/borel_subgroup#thm6){: data-lid="mxwy7" }). 이로써 조건 2가 조건 1을 함의함을 안다.
 
 거꾸로 $q$가 positive definite라 하자. Underlying graph가 위와 같은 꼴임을 보이면 된다. 이를 위해 $q(d)\leq 0$인 $d\neq 0$이 나타나는 그래프들을 살핀다. 다음은 *extended Dynkin diagram* $\widetilde{A}_n,\widetilde{D}_n,\widetilde{E}_6,\widetilde{E}_7,\widetilde{E}_8$과, 그 위에서 $q(\delta)=0$이고 모든 좌표가 양인 벡터 $\delta$이다.
 
@@ -66,7 +66,7 @@ $$q(d)=\sum_{j=1}^3\sum_{i=1}^{p_j-1}\frac{i+1}{2i}\left(x_{j,i}-\frac{i}{i+1}x_
 마지막으로 $q$가 positive definite인 경우 $\Phi=\{d\in\mathbb{Z}^n\mid q(d)=1\}$이 [\[리 이론\] §근계, ⁋정의 9](/ko/math/lie_theory/root_systems#def9){: data-lid="oyihv" }의 조건을 만족함을 보인다. $q(d)=(d,d)/2$이므로 $d\in\Phi$는 $(d,d)=2$와 같다. $(-,-)$가 positive definite이므로 $\Phi$는 유한집합이고, $e_1,\ldots,e_n\in\Phi$이므로 $\mathbb{R}^n$을 span한다. $d\in\Phi$이고 실수 $t$에 대하여 $td\in\Phi$이면 $t^2=1$이다. 또 $d,d'\in\Phi$이면 $2(d',d)/(d,d)=(d',d)$는 정수이고, $d$에 대한 reflection은 $(-,-)$를 보존하므로 $d'-(d',d)d\in\Phi$이다. 따라서 $\Phi$는 root system이다. 이제 $d\in\Phi$라 하고, $d=d^+-d^-$를 $d$의 양의 좌표와 음의 좌표가 이루는 부분으로 나눈 것이라 하자. $d^+$와 $d^-$는 음이 아닌 좌표를 가지고 $0$이 아닌 좌표가 서로 겹치지 않으므로, $(e_i,e_j)\leq 0$ ($i\neq j$)으로부터 $(d^+,d^-)\leq 0$이다. 따라서 $1=q(d)=q(d^+)+q(d^-)-(d^+,d^-)\geq q(d^+)+q(d^-)$이고, $q$는 $0$이 아닌 정수 벡터에서 양의 정수이므로 $d^+$와 $d^-$ 중 하나는 $0$이다. 곧 $d$의 좌표는 모두 음이 아니거나 모두 양이 아니다. 따라서 좌표가 음이 아닌 root들을 positive root로 택할 수 있고, 각 $e_i$는 두 positive root의 합이 아니므로 simple root이다. 이제 $d$의 좌표가 음이 아니라 하자. $2=(d,d)=\sum_id_i(d,e_i)$이므로 $d_i>0$이고 $(d,e_i)>0$인 $i$가 있다. $d\neq e_i$이면 Cauchy–Schwarz 부등식에 의하여 $(d,e_i)<2$, 곧 $(d,e_i)=1$이므로 $s_i(d)=d-e_i$이고, 이는 다시 음이 아닌 좌표를 가지며 $q(s_i(d))=q(d)=1$이다. 따라서 $d=(d-e_i)+e_i$는 두 positive root의 합이므로 simple root가 아니고, simple root는 $e_1,\ldots,e_n$뿐이다. 또한 좌표의 합이 매번 $1$씩 줄어들므로 이를 반복하면 유한 번 만에 어떤 $e_j$에 이르고, 곧 모든 root는 simple root에 simple reflection들을 적용하여 얻어진다. Underlying graph는 tree이므로 $i\neq j$이면 $m_{ij}\in\{0,1\}$이고, $e_i$와 $e_j$를 Dynkin diagram에서 잇는 edge는 $(e_i,e_j)^2=m_{ij}$개이다. 따라서 $\Phi$의 Dynkin diagram은 $Q$의 underlying graph이다.
 :::
 
-명제 2는 Gabriel 정리에서 ADE라는 조건이 등장하는 근원을 설명한다. Quiver의 representation 이론이 직접 보는 것은 그 dimension vector lattice 위의 이차형식 $q$ 하나이며, 이 $q$가 positive definite인가 아닌가가 모든 것을 가른다. $q$가 positive definite이면 명제의 마지막 주장에 의하여 $q(d)=1$인 dimension vector가 유한개뿐이고, 이들이 root와 일대일로 대응한다. 다음 절에서 indecomposable의 dimension vector가 항상 $q(d)=1$을 만족함을 보이면, indecomposable이 유한개일 수밖에 없다는 결론으로 이어진다. 거꾸로 indecomposable이 유한개뿐이면 $q$가 positive definite여야 한다는 것은 [정리 5](#thm5)의 증명에서 보인다.
+명제 2는 Gabriel 정리에서 ADE라는 조건이 등장하는 근원을 설명한다. Quiver의 representation 이론이 직접 보는 것은 그 dimension vector lattice 위의 이차형식 $q$ 하나이며, 이 $q$가 positive definite인가 아닌가가 모든 것을 가른다. $q$가 positive definite이면 명제의 마지막 주장에 의하여 $q(d)=1$인 dimension vector가 유한개뿐이고, 이들이 root와 일대일로 대응한다. 다음 절에서 indecomposable의 dimension vector가 항상 $q(d)=1$을 만족함을 보이면, indecomposable이 유한개일 수밖에 없다는 결론으로 이어진다. 거꾸로 indecomposable이 유한개뿐이면 $q$가 positive definite여야 한다는 것은 [정리 5](#thm5){: data-lid="lgy85" }의 증명에서 보인다.
 
 ## Indecomposable의 차원벡터
 
@@ -93,7 +93,7 @@ $$d_m=\underline{\dim}\bigl((C^+)^m V\bigr)=c^m(\underline{\dim} V)$$
 $Q$의 Tits form $q$가 positive definite이라 하자. 그럼 임의의 indecomposable representation $V$에 대하여 $q(\underline{\dim} V)=1$이다. 곧 $\underline{\dim} V$는 명제 2의 root system의 positive root이다.
 :::
 ::: 증명
-Admissible sink sequence $(k_1,\ldots,k_n)$을 잡고, 이를 되풀이하여 $k_{i+n}=k_i$로 무한히 연장하자. $V^{(0)}=V$, $V^{(i)}=S_{k_i}^+V^{(i-1)}$이라 하면 명제 3에 의하여 $V^{(r)}=0$인 $r\geq 1$이 존재하므로, 그러한 $r$ 가운데 가장 작은 것을 택하자. Sink reflection $S_k^+$는 $S_k$가 아닌 indecomposable을 indecomposable로 보내므로 ([§반사 함자, ⁋명제 8](/ko/math/representation_theory/reflection_functors#prop8)), $i<r$이면 $V^{(i-1)}\not\cong S_{k_i}$이고 $V^{(i)}$는 indecomposable이며, $V^{(r-1)}\cong S_{k_r}$이다. 따라서 [§반사 함자, ⁋명제 7](/ko/math/representation_theory/reflection_functors#prop7)에 의하여 $e_{k_r}=s_{k_{r-1}}\cdots s_{k_1}(\underline{\dim} V)$, 곧
+Admissible sink sequence $(k_1,\ldots,k_n)$을 잡고, 이를 되풀이하여 $k_{i+n}=k_i$로 무한히 연장하자. $V^{(0)}=V$, $V^{(i)}=S_{k_i}^+V^{(i-1)}$이라 하면 명제 3에 의하여 $V^{(r)}=0$인 $r\geq 1$이 존재하므로, 그러한 $r$ 가운데 가장 작은 것을 택하자. Sink reflection $S_k^+$는 $S_k$가 아닌 indecomposable을 indecomposable로 보내므로 ([§반사 함자, ⁋명제 8](/ko/math/representation_theory/reflection_functors#prop8){: data-lid="5ldfj" }), $i<r$이면 $V^{(i-1)}\not\cong S_{k_i}$이고 $V^{(i)}$는 indecomposable이며, $V^{(r-1)}\cong S_{k_r}$이다. 따라서 [§반사 함자, ⁋명제 7](/ko/math/representation_theory/reflection_functors#prop7){: data-lid="yuz9u" }에 의하여 $e_{k_r}=s_{k_{r-1}}\cdots s_{k_1}(\underline{\dim} V)$, 곧
 
 $$\underline{\dim} V=s_{k_1}\cdots s_{k_{r-1}}(e_{k_r})$$
 
@@ -128,7 +128,7 @@ $$V=S_{k_1}^-\cdots S_{k_{r-1}}^-S_{k_r}$$
 
 전단사가 확립되었으므로 indecomposable의 개수는 positive root의 개수와 같고, root system이 유한하므로 ([\[리 이론\] §근계, ⁋정의 9](/ko/math/lie_theory/root_systems#def9){: data-lid="gcvtg" }) 유한이다. 따라서 ADE인 경우 $Q$는 representation-finite이다.
 
-역으로 $Q$가 representation-finite라 하고 $q$가 positive definite임을 보이자. 그럼 [명제 2](#prop2){: data-lid="b2f1c" }에 의하여 $Q$의 underlying graph는 ADE Dynkin diagram이다. [§반사 함자, §§Coxeter functor와 preprojective module](/ko/math/representation_theory/reflection_functors#coxeter-functor와-preprojective-module)에서와 같이 $P_i=kQe_i$, $I_i=\D(e_ikQ)$라 하면, 그곳에서 보인 것에 의하여 indecomposable $V$에 대하여 $C^+V=0$인 것은 $V$가 어떤 $P_i$와 isomorphic한 것과, $C^-V=0$인 것은 $V$가 어떤 $I_i$와 isomorphic한 것과 동치이고, $c(\underline{\dim}P_i)=-\underline{\dim}I_i$이다.
+역으로 $Q$가 representation-finite라 하고 $q$가 positive definite임을 보이자. 그럼 [명제 2](#prop2){: data-lid="b2f1c" }에 의하여 $Q$의 underlying graph는 ADE Dynkin diagram이다. [§반사 함자, §§Coxeter functor와 preprojective module](/ko/math/representation_theory/reflection_functors#coxeter-functor와-preprojective-module){: data-lid="8hix1" }에서와 같이 $P_i=kQe_i$, $I_i=\D(e_ikQ)$라 하면, 그곳에서 보인 것에 의하여 indecomposable $V$에 대하여 $C^+V=0$인 것은 $V$가 어떤 $P_i$와 isomorphic한 것과, $C^-V=0$인 것은 $V$가 어떤 $I_i$와 isomorphic한 것과 동치이고, $c(\underline{\dim}P_i)=-\underline{\dim}I_i$이다.
 
 *Orbit의 끝.* $0$이 아닌 $(C^-)^mP_i$들은 서로 다른 $(m,i)$에 대하여 isomorphic하지 않다. $m\leq m'$이고 $(C^-)^mP_i\cong(C^-)^{m'}P_j\neq 0$이라 하자. 여기에 $(C^+)^m$을 적용하면 $P_i\cong(C^-)^{m'-m}P_j$이다. $m'>m$이면 $C^+$를 한 번 더 적용하여 $0\cong(C^-)^{m'-m-1}P_j$를 얻으므로 모순이다. 따라서 $m=m'$이고 $P_i\cong P_j$인데, 이는 $i$에서 $j$로 가는 path와 $j$에서 $i$로 가는 path가 모두 있음을 뜻하므로 $i=j$이다. $Q$가 representation-finite이므로 각 $i$에 대하여 $(C^-)^{m_i}P_i\neq 0$이고 $(C^-)^{m_i+1}P_i=0$인 $m_i\geq 0$이 존재한다. 그럼 $(C^-)^{m_i}P_i$는 $I_1,\ldots,I_n$ 중 하나와 isomorphic하고, 이들은 서로 isomorphic하지 않으므로 $I_1,\ldots,I_n$이 정확히 한 번씩 나타난다.
 
@@ -136,7 +136,7 @@ $$V=S_{k_1}^-\cdots S_{k_{r-1}}^-S_{k_r}$$
 
 $$u=\sum_{i=1}^n\sum_{m=0}^{m_i}\underline{\dim}\bigl((C^-)^mP_i\bigr)$$
 
-이라 하자. $m\geq 1$이면 [§반사 함자, ⁋명제 10](/ko/math/representation_theory/reflection_functors#prop10)에 의하여 $c$는 $(C^-)^mP_i$의 dimension vector를 $(C^-)^{m-1}P_i$의 dimension vector로 옮긴다. 따라서 $c(u)$는 $u$에서 각 orbit의 끝인 $I_1,\ldots,I_n$의 dimension vector를 빼고 $c(\underline{\dim}P_i)=-\underline{\dim}I_i$들을 더한 것이고, 곧
+이라 하자. $m\geq 1$이면 [§반사 함자, ⁋명제 10](/ko/math/representation_theory/reflection_functors#prop10){: data-lid="l6ctu" }에 의하여 $c$는 $(C^-)^mP_i$의 dimension vector를 $(C^-)^{m-1}P_i$의 dimension vector로 옮긴다. 따라서 $c(u)$는 $u$에서 각 orbit의 끝인 $I_1,\ldots,I_n$의 dimension vector를 빼고 $c(\underline{\dim}P_i)=-\underline{\dim}I_i$들을 더한 것이고, 곧
 
 $$c(u)=u-2\sum_{i=1}^n\underline{\dim}I_i$$
 

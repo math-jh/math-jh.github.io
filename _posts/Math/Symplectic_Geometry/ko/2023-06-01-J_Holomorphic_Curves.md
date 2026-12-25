@@ -39,7 +39,7 @@ Compatible $J$가 주어지면
 
 $$g_J(v, w) := \omega(v, J w)$$
 
-은 symmetric positive-definite bilinear form, 즉 *Riemannian metric*이 된다. 이로써 $(M, \omega, J)$는 *almost Kähler structure*를 갖는다. 만일 $J$가 $M$의 어떤 complex manifold 구조에서 오는 것이면 $J$를 *integrable*이라 하며 ([\[복소기하학\] §거의 복소구조, ⁋정의 8](/ko/math/complex_geometry/almost_complex_structures#def8)), 이는 $J$의 Nijenhuis tensor $N_J$가 $0$인 것과 동치이다. ([\[복소기하학\] §거의 복소구조, ⁋정리 12](/ko/math/complex_geometry/almost_complex_structures#thm12)) $J$가 integrable이면 $(M, \omega, J, g_J)$는 Kähler manifold이다.
+은 symmetric positive-definite bilinear form, 즉 *Riemannian metric*이 된다. 이로써 $(M, \omega, J)$는 *almost Kähler structure*를 갖는다. 만일 $J$가 $M$의 어떤 complex manifold 구조에서 오는 것이면 $J$를 *integrable*이라 하며 ([\[복소기하학\] §거의 복소구조, ⁋정의 8](/ko/math/complex_geometry/almost_complex_structures#def8){: data-lid="x1kg1" }), 이는 $J$의 Nijenhuis tensor $N_J$가 $0$인 것과 동치이다. ([\[복소기하학\] §거의 복소구조, ⁋정리 12](/ko/math/complex_geometry/almost_complex_structures#thm12){: data-lid="zym09" }) $J$가 integrable이면 $(M, \omega, J, g_J)$는 Kähler manifold이다.
 
 ::: 명제 3
 임의의 symplectic manifold $(M, \omega)$ 위에는 compatible almost complex structure $J$가 존재한다. 더욱이 compatible $J$들의 공간 $\mathcal{J}(M, \omega)$는 contractible (특히 path-connected) 하다.
@@ -161,7 +161,7 @@ $$F:[\rho,r]\times[0,1]\times\mathbb{R}/2\pi\mathbb{Z}\rightarrow M,\qquad F(s,\
 
 $$\int_{\{\rho\leq\lvert z\rvert\leq r\}}u^\ast\omega=a(\gamma_r)-a(\gamma_\rho)$$
 
-이다. [명제 6](#prop6)의 증명의 계산은 각 점에서 이루어지므로 좌변은 $u$를 이 annulus로 제한한 것의 energy이고, (2)에 의하여 이는 $C_1(\ell(\gamma_r)^2+\ell(\gamma_\rho)^2)$ 이하이다. $\rho\rightarrow0$이라 하면 $E(r)\leq C_1\ell(\gamma_r)^2$을 얻는다. 한편 Cauchy-Schwarz 부등식과 (3)에 의해
+이다. [명제 6](#prop6){: data-lid="lt0sn" }의 증명의 계산은 각 점에서 이루어지므로 좌변은 $u$를 이 annulus로 제한한 것의 energy이고, (2)에 의하여 이는 $C_1(\ell(\gamma_r)^2+\ell(\gamma_\rho)^2)$ 이하이다. $\rho\rightarrow0$이라 하면 $E(r)\leq C_1\ell(\gamma_r)^2$을 얻는다. 한편 Cauchy-Schwarz 부등식과 (3)에 의해
 
 $$\ell(\gamma_r)^2\leq2\pi\int_0^{2\pi}\lvert\gamma_r'(\theta)\rvert^2\dd{\theta}=2\pi r\cdot\frac{1}{2}\int_0^{2\pi}\lvert\dd{u}(re^{i\theta})\rvert_J^2r\dd{\theta}=2\pi rE'(r)$$
 
@@ -196,7 +196,7 @@ Genus가 $g$이고 $n$개의 marked point를 갖는 stable map들의 sequence $(
 $(M, \omega)$를 compact symplectic manifold, $J$를 $\omega$-compatible almost complex structure라 하고 $\beta \in H_2(M, \mathbb{Z})$를 고정하자. $\Sigma$가 $n$개의 marked point를 갖는 genus $g$의 connected closed Riemann surface이고, $\beta\neq0$이거나 $2g-2+n>0$이라 하자. 그럼 homology class $\beta$를 represent하는 J-holomorphic map들의 sequence $u_\nu: \Sigma \rightarrow M$은 어떤 stable map으로 Gromov 수렴하는 부분수열을 가지며, 그 극한은 genus가 $g$이고 $n$개의 marked point를 가지며 $\beta$를 represent한다.
 :::
 
-우리는 이 정리를 증명 없이 받아들인다. $\beta$와 $g,n$에 대한 가정은 $u_\nu$ 자신이 stable map이라는 것과 같다. 상수가 아닌 J-holomorphic map을 보존하는 $\Sigma$의 automorphism은 유한 개이므로 $\beta\neq0$이면 $u_\nu$는 stable하다. $\beta=0$이면 [명제 6](#prop6)에 의해 $u_\nu$는 상수이므로, stable하려면 marked point들을 고정하는 $\Sigma$의 automorphism이 유한 개여야 하고 이는 $2g-2+n>0$일 때이다. 정리에서 쓰이는 것은 [명제 6](#prop6)에 의해 $u_\nu$들의 energy가 모두 $\omega\cdot\beta$로 같다는 것으로, 이로부터 부분수열은 energy가 집중되는 유한 개의 점 밖에서 수렴하고 그 점들에서는 위의 rescaling이 bubble들을 준다.
+우리는 이 정리를 증명 없이 받아들인다. $\beta$와 $g,n$에 대한 가정은 $u_\nu$ 자신이 stable map이라는 것과 같다. 상수가 아닌 J-holomorphic map을 보존하는 $\Sigma$의 automorphism은 유한 개이므로 $\beta\neq0$이면 $u_\nu$는 stable하다. $\beta=0$이면 [명제 6](#prop6){: data-lid="4y1e1" }에 의해 $u_\nu$는 상수이므로, stable하려면 marked point들을 고정하는 $\Sigma$의 automorphism이 유한 개여야 하고 이는 $2g-2+n>0$일 때이다. 정리에서 쓰이는 것은 [명제 6](#prop6){: data-lid="n71v3" }에 의해 $u_\nu$들의 energy가 모두 $\omega\cdot\beta$로 같다는 것으로, 이로부터 부분수열은 energy가 집중되는 유한 개의 점 밖에서 수렴하고 그 점들에서는 위의 rescaling이 bubble들을 준다.
 
 Gromov compactness의 의미: J-holomorphic curve들의 sequence가 limit을 가질 때, 그 limit은 *smooth* J-holomorphic curve가 아닐 수 있으며 *bubble*들이 떨어져 나가는 nodal 구조가 형성될 수 있다. 그러나 이 nodal 구조가 *유한히 많은* bubble만 가지며 *총 homology class는 보존*된다 ($\sum_i \beta_i = \beta$). 실제로 상수가 아닌 J-holomorphic sphere $v$의 energy는 (1)의 $\varepsilon_0$ 이상이다. $E(v)<\varepsilon_0$이면 $v\vert_{\mathbb{C}}$에 (1)을 모든 $r>0$에 대해 적용할 수 있어 $\dd{v}=0$이기 때문이다. 따라서 상수가 아닌 bubble은 $\omega\cdot\beta/\varepsilon_0$개 이하이다.
 

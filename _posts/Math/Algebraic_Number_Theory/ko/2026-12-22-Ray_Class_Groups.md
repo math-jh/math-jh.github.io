@@ -14,7 +14,7 @@ weight: 12
 published: false
 ---
 
-$\mathbb{Q}(\zeta_n)/\mathbb{Q}$의 Artin symbol은 $n$과 서로소인 양의 정수 $a$에 대하여 $(a)$를 $\sigma_a$로 보낸다. ([§분해군과 Frobenius, ⁋명제 12](/ko/math/algebraic_number_theory/frobenius_elements#prop12)) 따라서 그 kernel은 $a\equiv 1\pmod{n}$인 양의 유리수 $a$로 생성되는 fractional ideal들로 이루어지고, $n$과 서로소인 fractional ideal들의 group을 이 kernel로 나눈 것이 $(\mathbb{Z}/n\mathbb{Z})^\times$이다. 여기에는 $n$을 법으로 하는 합동식과 부호라는 두 종류의 조건이 함께 나타난다. 이번 글에서는 임의의 number field에서 이러한 조건을 하나의 대상으로 다루고, 그에 따른 class group을 정의하여 그 order를 계산한다. 
+$\mathbb{Q}(\zeta_n)/\mathbb{Q}$의 Artin symbol은 $n$과 서로소인 양의 정수 $a$에 대하여 $(a)$를 $\sigma_a$로 보낸다. ([§분해군과 Frobenius, ⁋명제 12](/ko/math/algebraic_number_theory/frobenius_elements#prop12){: data-lid="zq1ka" }) 따라서 그 kernel은 $a\equiv 1\pmod{n}$인 양의 유리수 $a$로 생성되는 fractional ideal들로 이루어지고, $n$과 서로소인 fractional ideal들의 group을 이 kernel로 나눈 것이 $(\mathbb{Z}/n\mathbb{Z})^\times$이다. 여기에는 $n$을 법으로 하는 합동식과 부호라는 두 종류의 조건이 함께 나타난다. 이번 글에서는 임의의 number field에서 이러한 조건을 하나의 대상으로 다루고, 그에 따른 class group을 정의하여 그 order를 계산한다. 
 
 ## Modulus
 
@@ -49,14 +49,14 @@ $\mathfrak{p}\mid \mathfrak{m}_0$에 대하여 $m_\mathfrak{p}=v_\mathfrak{p}(\m
 
 $$\mathbb{K}^\mathfrak{m}\rightarrow\prod_{\mathfrak{p}\mid \mathfrak{m}_0}\mathcal{O}_\mathfrak{p}^\times/U_\mathfrak{p}^{(m_\mathfrak{p})}\times\prod_{v\in \mathfrak{m}_\infty}\{\pm 1\},\qquad \alpha\mapsto\bigl((\alpha)_\mathfrak{p},(\sgn(\sigma_v(\alpha)))_v\bigr)$$
 
-을 생각하자. 그 kernel은 정의에 의하여 $\mathbb{K}^{\mathfrak{m},1}$이다. 또, $\mathbb{K}$는 $\mathbb{K}_\mathfrak{p}$에서 dense이고 $U_\mathfrak{p}^{(m_\mathfrak{p})}$의 coset들은 열린집합이므로, [§Valuation과 완비화, ⁋정리 4](/ko/math/algebraic_number_theory/valuations_and_completions#thm4)에 의하여 이 homomorphism은 전사이다. 한편 [§Valuation과 완비화, ⁋정의 10](/ko/math/algebraic_number_theory/valuations_and_completions#def10) 이후의 식 (1)에 의하여 $\mathcal{O}_\mathbb{K}/\mathfrak{p}^{m_\mathfrak{p}}\cong \mathcal{O}_\mathfrak{p}/\mathfrak{p}^{m_\mathfrak{p}}\mathcal{O}_\mathfrak{p}$이고, $\mathcal{O}_\mathfrak{p}$는 local ring이므로 $\mathcal{O}_\mathfrak{p}^\times/U_\mathfrak{p}^{(m_\mathfrak{p})}\cong(\mathcal{O}_\mathbb{K}/\mathfrak{p}^{m_\mathfrak{p}})^\times$이다. 이제 [\[환론\] §중국인의 나머지정리, ⁋명제 6](/ko/math/ring_theory/chinese_remainder_theorem#prop6)에 의하여 첫째 주장을 얻는다. 
+을 생각하자. 그 kernel은 정의에 의하여 $\mathbb{K}^{\mathfrak{m},1}$이다. 또, $\mathbb{K}$는 $\mathbb{K}_\mathfrak{p}$에서 dense이고 $U_\mathfrak{p}^{(m_\mathfrak{p})}$의 coset들은 열린집합이므로, [§Valuation과 완비화, ⁋정리 4](/ko/math/algebraic_number_theory/valuations_and_completions#thm4){: data-lid="tcq3x" }에 의하여 이 homomorphism은 전사이다. 한편 [§Valuation과 완비화, ⁋정의 10](/ko/math/algebraic_number_theory/valuations_and_completions#def10){: data-lid="nur81" } 이후의 식 (1)에 의하여 $\mathcal{O}_\mathbb{K}/\mathfrak{p}^{m_\mathfrak{p}}\cong \mathcal{O}_\mathfrak{p}/\mathfrak{p}^{m_\mathfrak{p}}\mathcal{O}_\mathfrak{p}$이고, $\mathcal{O}_\mathfrak{p}$는 local ring이므로 $\mathcal{O}_\mathfrak{p}^\times/U_\mathfrak{p}^{(m_\mathfrak{p})}\cong(\mathcal{O}_\mathbb{K}/\mathfrak{p}^{m_\mathfrak{p}})^\times$이다. 이제 [\[환론\] §중국인의 나머지정리, ⁋명제 6](/ko/math/ring_theory/chinese_remainder_theorem#prop6){: data-lid="apeqh" }에 의하여 첫째 주장을 얻는다. 
 
-[§Valuation과 완비화, ⁋명제 11](/ko/math/algebraic_number_theory/valuations_and_completions#prop11)에 의하여 $m\geq 1$에 대한 $\mathcal{O}_\mathfrak{p}^\times/U_\mathfrak{p}^{(m)}$의 order는 $(\mathfrak{N}(\mathfrak{p})-1)\mathfrak{N}(\mathfrak{p})^{m-1}$이므로 둘째 주장이 성립한다. 
+[§Valuation과 완비화, ⁋명제 11](/ko/math/algebraic_number_theory/valuations_and_completions#prop11){: data-lid="m8s2m" }에 의하여 $m\geq 1$에 대한 $\mathcal{O}_\mathfrak{p}^\times/U_\mathfrak{p}^{(m)}$의 order는 $(\mathfrak{N}(\mathfrak{p})-1)\mathfrak{N}(\mathfrak{p})^{m-1}$이므로 둘째 주장이 성립한다. 
 :::
 
 ## Ray class group의 정의와 유한성
 
-$\mathfrak{m}_0$을 나누는 prime ideal들의 집합을 $S$라 하고, [§분해군과 Frobenius, ⁋정의 10](/ko/math/algebraic_number_theory/frobenius_elements#def10)의 $\mathcal{I}_\mathbb{K}^S$를 $\mathcal{I}_\mathbb{K}^\mathfrak{m}$으로 적자. 즉 이는 $\mathfrak{m}_0$과 서로소인 fractional ideal들의 group이다. $\alpha\in \mathbb{K}^\times$에 대하여 $\alpha \mathcal{O}_\mathbb{K}\in \mathcal{I}_\mathbb{K}^\mathfrak{m}$인 것과 $\alpha\in \mathbb{K}^\mathfrak{m}$인 것이 동치이다. 
+$\mathfrak{m}_0$을 나누는 prime ideal들의 집합을 $S$라 하고, [§분해군과 Frobenius, ⁋정의 10](/ko/math/algebraic_number_theory/frobenius_elements#def10){: data-lid="p4xmr" }의 $\mathcal{I}_\mathbb{K}^S$를 $\mathcal{I}_\mathbb{K}^\mathfrak{m}$으로 적자. 즉 이는 $\mathfrak{m}_0$과 서로소인 fractional ideal들의 group이다. $\alpha\in \mathbb{K}^\times$에 대하여 $\alpha \mathcal{O}_\mathbb{K}\in \mathcal{I}_\mathbb{K}^\mathfrak{m}$인 것과 $\alpha\in \mathbb{K}^\mathfrak{m}$인 것이 동치이다. 
 
 ::: 정의 3
 $\mathbb{K}$의 modulus $\mathfrak{m}$에 대하여 $\mathcal{P}_\mathbb{K}^\mathfrak{m}=\{\alpha \mathcal{O}_\mathbb{K}\mid \alpha\in \mathbb{K}^{\mathfrak{m},1}\}$이라 하고, 다음의 quotient group
@@ -72,7 +72,7 @@ $\mathfrak{m}=1$이라면 $\Cl_\mathfrak{m}(\mathbb{K})=\Cl(\mathbb{K})$이다. 
 $\mathfrak{n}\mid \mathfrak{m}$이라면 $\Cl_\mathfrak{m}(\mathbb{K})\rightarrow\Cl_\mathfrak{n}(\mathbb{K})$는 전사이다. 특히 $\Cl(\mathbb{K})$의 임의의 원소는 $\mathfrak{m}_0$과 서로소인 fractional ideal을 포함한다. 
 :::
 ::: 증명
-$\mathfrak{a}\in \mathcal{I}_\mathbb{K}^\mathfrak{n}$이라 하자. [§Valuation과 완비화, ⁋정리 4](/ko/math/algebraic_number_theory/valuations_and_completions#thm4)에 의하여 다음의 세 조건
+$\mathfrak{a}\in \mathcal{I}_\mathbb{K}^\mathfrak{n}$이라 하자. [§Valuation과 완비화, ⁋정리 4](/ko/math/algebraic_number_theory/valuations_and_completions#thm4){: data-lid="l0gjh" }에 의하여 다음의 세 조건
 
 1. $\mathfrak{n}_0$을 나누지 않는 $\mathfrak{p}\mid \mathfrak{m}_0$에 대하여 $v_\mathfrak{p}(\alpha)=v_\mathfrak{p}(\mathfrak{a})$이다. 
 2. $\mathfrak{p}\mid \mathfrak{n}_0$에 대하여 $v_\mathfrak{p}(\alpha-1)\geq v_\mathfrak{p}(\mathfrak{n}_0)$이다. 
@@ -93,15 +93,15 @@ $$h_\mathfrak{m}=\frac{h_\mathbb{K}\cdot 2^{\lvert \mathfrak{m}_\infty\rvert}\cd
 이다. 
 :::
 ::: 증명
-$\mathcal{O}_\mathbb{K}^\times\subseteq \mathbb{K}^\mathfrak{m}$이고, $\mathcal{O}_\mathbb{K}^\times\rightarrow \mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}$의 kernel은 정의에 의하여 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}$이다. $\mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}\rightarrow\Cl_\mathfrak{m}(\mathbb{K})$는 $\alpha$를 $\alpha \mathcal{O}_\mathbb{K}$의 class로 보내는 homomorphism이다. $\alpha\in \mathbb{K}^\mathfrak{m}$의 image가 자명한 것은 적당한 $\beta\in \mathbb{K}^{\mathfrak{m},1}$에 대하여 $\alpha \mathcal{O}_\mathbb{K}=\beta \mathcal{O}_\mathbb{K}$인 것, 즉 $\alpha\in \mathcal{O}_\mathbb{K}^\times \mathbb{K}^{\mathfrak{m},1}$인 것과 동치이다. $\Cl_\mathfrak{m}(\mathbb{K})\rightarrow\Cl(\mathbb{K})$의 kernel은 $\mathcal{I}_\mathbb{K}^\mathfrak{m}$에 속하는 principal fractional ideal들의 class로 이루어지고, 이들은 정확히 $\alpha\in \mathbb{K}^\mathfrak{m}$에 대한 $\alpha \mathcal{O}_\mathbb{K}$들이다. 마지막 homomorphism이 전사라는 것은 [명제 4](#prop4)이다. 
+$\mathcal{O}_\mathbb{K}^\times\subseteq \mathbb{K}^\mathfrak{m}$이고, $\mathcal{O}_\mathbb{K}^\times\rightarrow \mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}$의 kernel은 정의에 의하여 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}$이다. $\mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}\rightarrow\Cl_\mathfrak{m}(\mathbb{K})$는 $\alpha$를 $\alpha \mathcal{O}_\mathbb{K}$의 class로 보내는 homomorphism이다. $\alpha\in \mathbb{K}^\mathfrak{m}$의 image가 자명한 것은 적당한 $\beta\in \mathbb{K}^{\mathfrak{m},1}$에 대하여 $\alpha \mathcal{O}_\mathbb{K}=\beta \mathcal{O}_\mathbb{K}$인 것, 즉 $\alpha\in \mathcal{O}_\mathbb{K}^\times \mathbb{K}^{\mathfrak{m},1}$인 것과 동치이다. $\Cl_\mathfrak{m}(\mathbb{K})\rightarrow\Cl(\mathbb{K})$의 kernel은 $\mathcal{I}_\mathbb{K}^\mathfrak{m}$에 속하는 principal fractional ideal들의 class로 이루어지고, 이들은 정확히 $\alpha\in \mathbb{K}^\mathfrak{m}$에 대한 $\alpha \mathcal{O}_\mathbb{K}$들이다. 마지막 homomorphism이 전사라는 것은 [명제 4](#prop4){: data-lid="d7so8" }이다. 
 
-[명제 2](#prop2)에 의하여 $\mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}$은 order가 $2^{\lvert \mathfrak{m}_\infty\rvert}\varphi(\mathfrak{m}_0)$인 finite group이고, [§Minkowski 이론과 class number, ⁋정리 7](/ko/math/algebraic_number_theory/minkowski_theory#thm7)에 의하여 $\Cl(\mathbb{K})$ 또한 유한하다. 따라서 exact sequence로부터 나머지 주장을 얻는다. 
+[명제 2](#prop2){: data-lid="lwb73" }에 의하여 $\mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}$은 order가 $2^{\lvert \mathfrak{m}_\infty\rvert}\varphi(\mathfrak{m}_0)$인 finite group이고, [§Minkowski 이론과 class number, ⁋정리 7](/ko/math/algebraic_number_theory/minkowski_theory#thm7){: data-lid="n6in5" }에 의하여 $\Cl(\mathbb{K})$ 또한 유한하다. 따라서 exact sequence로부터 나머지 주장을 얻는다. 
 :::
 
 즉 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\Cl(\mathbb{K})$를 $\mathfrak{m}$을 법으로 하는 합동식과 부호로 세분한 것이고, principal ideal의 generator가 unit만큼의 자유도를 가지므로 $\mathcal{O}_\mathbb{K}^\times$의 image만큼 그 크기가 줄어든다. 
 
 ::: 예시 6
-$\mathbb{K}=\mathbb{Q}$라 하고 $m$을 양의 정수라 하자. $h_\mathbb{Q}=1$이므로 [정리 5](#thm5)에 의하여 $\Cl_\mathfrak{m}(\mathbb{Q})$는 $\mathbb{Q}^\mathfrak{m}/\mathbb{Q}^{\mathfrak{m},1}$을 $-1$의 image로 생성되는 subgroup으로 나눈 것이다. 
+$\mathbb{K}=\mathbb{Q}$라 하고 $m$을 양의 정수라 하자. $h_\mathbb{Q}=1$이므로 [정리 5](#thm5){: data-lid="3ci09" }에 의하여 $\Cl_\mathfrak{m}(\mathbb{Q})$는 $\mathbb{Q}^\mathfrak{m}/\mathbb{Q}^{\mathfrak{m},1}$을 $-1$의 image로 생성되는 subgroup으로 나눈 것이다. 
 
 1. $\mathfrak{m}=(m)\infty$라 하면 $\mathbb{Q}^\mathfrak{m}/\mathbb{Q}^{\mathfrak{m},1}\cong(\mathbb{Z}/m\mathbb{Z})^\times\times\{\pm 1\}$이고 $-1$의 image는 $(-1,-1)$이다. 따라서 $(a,\epsilon)\mapsto \epsilon a$는 다음의 isomorphism
 
@@ -120,7 +120,7 @@ Imaginary quadratic field에는 real place가 없으므로 $\mathfrak{m}=\mathfr
 
     {% diagram Math/Algebraic_Number_Theory/Ray_Class_Groups-1.svg width="23.10em" alt="법 (1+i)^3으로 1과 합동인 Gauss 정수" %}
 
-2. $\mathbb{K}=\mathbb{Q}(\sqrt{-5})$이고 $\mathfrak{m}=(2)$라 하자. $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이므로 $\varphi(\mathfrak{m})=4\cdot\frac{1}{2}=2$이고, $(\mathcal{O}_\mathbb{K}/2\mathcal{O}_\mathbb{K})^\times$는 $1$과 $\sqrt{-5}$의 class로 이루어진다. $-1\equiv 1\pmod{2}$이므로 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}=\mathcal{O}_\mathbb{K}^\times$이고 $h_\mathfrak{m}=2\cdot 2=4$이다. $\mathfrak{p}_3=(3,1+\sqrt{-5})$의 class의 order를 구하자. $2-\sqrt{-5}=3-(1+\sqrt{-5})$는 $\mathfrak{p}_3$의 원소이고 norm이 $9$이며 $3$으로 나누어떨어지지 않으므로 $\mathfrak{p}_3^2=(2-\sqrt{-5})$이다. 이 ideal의 generator는 $\pm(2-\sqrt{-5})$뿐이고 이들은 모두 법 $2$로 $\sqrt{-5}$와 합동이므로, $\mathfrak{p}_3^2$의 class는 자명하지 않다. 따라서 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\mathfrak{p}_3$의 class로 생성되는 order $4$의 cyclic group이다. 즉 [정리 5](#thm5)에서 $\Cl_\mathfrak{m}(\mathbb{K})$는 일반적으로 $\Cl(\mathbb{K})$와 kernel의 곱으로 분해되지 않는다. 
+2. $\mathbb{K}=\mathbb{Q}(\sqrt{-5})$이고 $\mathfrak{m}=(2)$라 하자. $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이므로 $\varphi(\mathfrak{m})=4\cdot\frac{1}{2}=2$이고, $(\mathcal{O}_\mathbb{K}/2\mathcal{O}_\mathbb{K})^\times$는 $1$과 $\sqrt{-5}$의 class로 이루어진다. $-1\equiv 1\pmod{2}$이므로 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}=\mathcal{O}_\mathbb{K}^\times$이고 $h_\mathfrak{m}=2\cdot 2=4$이다. $\mathfrak{p}_3=(3,1+\sqrt{-5})$의 class의 order를 구하자. $2-\sqrt{-5}=3-(1+\sqrt{-5})$는 $\mathfrak{p}_3$의 원소이고 norm이 $9$이며 $3$으로 나누어떨어지지 않으므로 $\mathfrak{p}_3^2=(2-\sqrt{-5})$이다. 이 ideal의 generator는 $\pm(2-\sqrt{-5})$뿐이고 이들은 모두 법 $2$로 $\sqrt{-5}$와 합동이므로, $\mathfrak{p}_3^2$의 class는 자명하지 않다. 따라서 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\mathfrak{p}_3$의 class로 생성되는 order $4$의 cyclic group이다. 즉 [정리 5](#thm5){: data-lid="n6hsh" }에서 $\Cl_\mathfrak{m}(\mathbb{K})$는 일반적으로 $\Cl(\mathbb{K})$와 kernel의 곱으로 분해되지 않는다. 
 :::
 
 ## Narrow class group
@@ -136,17 +136,17 @@ Real quadratic field $\mathbb{K}=\mathbb{Q}(\sqrt{d})$와 그 fundamental unit $
 2. $N_{\mathbb{K}/\mathbb{Q}}(\varepsilon)=1$이라면 $h_\mathbb{K}^+=2h_\mathbb{K}$이고, $\Cl^+(\mathbb{K})\rightarrow\Cl(\mathbb{K})$의 kernel은 $\sqrt{d}\mathcal{O}_\mathbb{K}$의 class로 생성된다. 
 :::
 ::: 증명
-$\mathbb{K}\subseteq \mathbb{R}$로 보고 $\mathbb{K}$의 항등함수가 아닌 automorphism을 $\alpha\mapsto \alpha'$으로 적으면, [명제 2](#prop2)의 isomorphism은 $\alpha\in \mathbb{K}^\times$를 $(\sgn(\alpha),\sgn(\alpha'))$으로 보낸다. $\mathcal{O}_\mathbb{K}^\times$는 $-1$과 $\varepsilon$으로 생성되고, $-1$의 image는 $(-1,-1)$이다. $\varepsilon\varepsilon'=-1$이라면 $\varepsilon$의 image는 $(1,-1)$이므로 $\mathcal{O}_\mathbb{K}^\times\rightarrow\{\pm 1\}^2$은 전사이다. $\varepsilon\varepsilon'=1$이라면 $\varepsilon'>0$이므로 $\varepsilon$의 image는 $(1,1)$이고, $\mathcal{O}_\mathbb{K}^\times$의 image는 order $2$의 subgroup $\{(1,1),(-1,-1)\}$이다. $\sqrt{d}$의 image는 $(1,-1)$이므로 이 subgroup에 속하지 않는다. 이제 [정리 5](#thm5)의 exact sequence로부터 원하는 결과를 얻는다. 
+$\mathbb{K}\subseteq \mathbb{R}$로 보고 $\mathbb{K}$의 항등함수가 아닌 automorphism을 $\alpha\mapsto \alpha'$으로 적으면, [명제 2](#prop2){: data-lid="jbqnr" }의 isomorphism은 $\alpha\in \mathbb{K}^\times$를 $(\sgn(\alpha),\sgn(\alpha'))$으로 보낸다. $\mathcal{O}_\mathbb{K}^\times$는 $-1$과 $\varepsilon$으로 생성되고, $-1$의 image는 $(-1,-1)$이다. $\varepsilon\varepsilon'=-1$이라면 $\varepsilon$의 image는 $(1,-1)$이므로 $\mathcal{O}_\mathbb{K}^\times\rightarrow\{\pm 1\}^2$은 전사이다. $\varepsilon\varepsilon'=1$이라면 $\varepsilon'>0$이므로 $\varepsilon$의 image는 $(1,1)$이고, $\mathcal{O}_\mathbb{K}^\times$의 image는 order $2$의 subgroup $\{(1,1),(-1,-1)\}$이다. $\sqrt{d}$의 image는 $(1,-1)$이므로 이 subgroup에 속하지 않는다. 이제 [정리 5](#thm5){: data-lid="6szyb" }의 exact sequence로부터 원하는 결과를 얻는다. 
 :::
 
 두 real place 중 하나 $v$만을 포함하는 modulus $\mathfrak{m}=v$에 대해서는 $-1$의 image가 이미 $\{\pm 1\}$을 생성하므로 항상 $\Cl_\mathfrak{m}(\mathbb{K})\cong\Cl(\mathbb{K})$이다. 
 
 ::: 예시 9
-$\mathbb{Q}(\sqrt{2})$와 $\mathbb{Q}(\sqrt{3})$의 Minkowski bound는 각각 $\sqrt{8}/2$와 $\sqrt{12}/2$로 모두 $2$보다 작으므로 class number는 모두 $1$이다. Fundamental unit은 각각 $1+\sqrt{2}$와 $2+\sqrt{3}$이고 그 norm은 $-1$과 $1$이다. ([§Dirichlet 단원 정리, ⁋예시 11](/ko/math/algebraic_number_theory/unit_theorem#ex11)) 따라서 $\Cl^+(\mathbb{Q}(\sqrt{2}))$는 자명하지만 $\Cl^+(\mathbb{Q}(\sqrt{3}))\cong \mathbb{Z}/2\mathbb{Z}$이고, 그 nontrivial class는 $(\sqrt{3})$으로 대표된다. 실제로 $(\sqrt{3})$의 임의의 generator의 norm은 $-3$이므로 totally positive일 수 없다. 
+$\mathbb{Q}(\sqrt{2})$와 $\mathbb{Q}(\sqrt{3})$의 Minkowski bound는 각각 $\sqrt{8}/2$와 $\sqrt{12}/2$로 모두 $2$보다 작으므로 class number는 모두 $1$이다. Fundamental unit은 각각 $1+\sqrt{2}$와 $2+\sqrt{3}$이고 그 norm은 $-1$과 $1$이다. ([§Dirichlet 단원 정리, ⁋예시 11](/ko/math/algebraic_number_theory/unit_theorem#ex11){: data-lid="3hdab" }) 따라서 $\Cl^+(\mathbb{Q}(\sqrt{2}))$는 자명하지만 $\Cl^+(\mathbb{Q}(\sqrt{3}))\cong \mathbb{Z}/2\mathbb{Z}$이고, 그 nontrivial class는 $(\sqrt{3})$으로 대표된다. 실제로 $(\sqrt{3})$의 임의의 generator의 norm은 $-3$이므로 totally positive일 수 없다. 
 
-$\mathbb{K}=\mathbb{Q}(\sqrt{10})$이라 하면 $h_\mathbb{K}=2$이고 ([§Minkowski 이론과 class number, ⁋예시 10](/ko/math/algebraic_number_theory/minkowski_theory#ex10)) $\varepsilon=3+\sqrt{10}$의 norm은 $-1$이므로 $h_\mathbb{K}^+=2$이다. 
+$\mathbb{K}=\mathbb{Q}(\sqrt{10})$이라 하면 $h_\mathbb{K}=2$이고 ([§Minkowski 이론과 class number, ⁋예시 10](/ko/math/algebraic_number_theory/minkowski_theory#ex10){: data-lid="6k2xk" }) $\varepsilon=3+\sqrt{10}$의 norm은 $-1$이므로 $h_\mathbb{K}^+=2$이다. 
 
-$\mathbb{K}=\mathbb{Q}(\sqrt{34})$라 하면 $\varepsilon=35+6\sqrt{34}$의 norm은 $1$이므로 ([§Dirichlet 단원 정리, ⁋예시 11](/ko/math/algebraic_number_theory/unit_theorem#ex11)) $h_\mathbb{K}^+=2h_\mathbb{K}$이다. $M_\mathbb{K}=\sqrt{136}/2<5.84$이므로 $\Cl(\mathbb{K})$는 $2,3,5$ 위에 있는 prime ideal들의 class로 생성된다. $2$는 ramified이고 $N_{\mathbb{K}/\mathbb{Q}}(6+\sqrt{34})=2$이므로 $2$ 위에 있는 prime ideal은 principal이다. $34\equiv 1\pmod{3}$이고 $34\equiv 2^2\pmod{5}$이므로 $3$과 $5$는 모두 split completely하고, $N_{\mathbb{K}/\mathbb{Q}}(7+\sqrt{34})=15$이므로 $\Cl(\mathbb{K})$는 $3$ 위에 있는 prime ideal $\mathfrak{p}_3$의 class로 생성된다. $5+\sqrt{34}$는 norm이 $-9$이고 $3$으로 나누어떨어지지 않으므로, 필요하다면 $\mathfrak{p}_3$을 그 conjugate로 바꾸어 $\mathfrak{p}_3^2=(5+\sqrt{34})$라 할 수 있다. 모든 unit의 norm이 $1$이므로 $\mathfrak{p}_3^2$의 임의의 generator의 norm은 $-9$이고, 따라서 $\mathfrak{p}_3^2$은 $\Cl^+(\mathbb{K})$에서 자명하지 않다. 
+$\mathbb{K}=\mathbb{Q}(\sqrt{34})$라 하면 $\varepsilon=35+6\sqrt{34}$의 norm은 $1$이므로 ([§Dirichlet 단원 정리, ⁋예시 11](/ko/math/algebraic_number_theory/unit_theorem#ex11){: data-lid="mw9yk" }) $h_\mathbb{K}^+=2h_\mathbb{K}$이다. $M_\mathbb{K}=\sqrt{136}/2<5.84$이므로 $\Cl(\mathbb{K})$는 $2,3,5$ 위에 있는 prime ideal들의 class로 생성된다. $2$는 ramified이고 $N_{\mathbb{K}/\mathbb{Q}}(6+\sqrt{34})=2$이므로 $2$ 위에 있는 prime ideal은 principal이다. $34\equiv 1\pmod{3}$이고 $34\equiv 2^2\pmod{5}$이므로 $3$과 $5$는 모두 split completely하고, $N_{\mathbb{K}/\mathbb{Q}}(7+\sqrt{34})=15$이므로 $\Cl(\mathbb{K})$는 $3$ 위에 있는 prime ideal $\mathfrak{p}_3$의 class로 생성된다. $5+\sqrt{34}$는 norm이 $-9$이고 $3$으로 나누어떨어지지 않으므로, 필요하다면 $\mathfrak{p}_3$을 그 conjugate로 바꾸어 $\mathfrak{p}_3^2=(5+\sqrt{34})$라 할 수 있다. 모든 unit의 norm이 $1$이므로 $\mathfrak{p}_3^2$의 임의의 generator의 norm은 $-9$이고, 따라서 $\mathfrak{p}_3^2$은 $\Cl^+(\mathbb{K})$에서 자명하지 않다. 
 
 만일 $\mathfrak{p}_3$이 principal이라면 $\mathfrak{p}_3=(\alpha)$에 대하여 $\mathfrak{p}_3^2=(\alpha^2)$이고 $\alpha^2$은 totally positive이므로 모순이다. 따라서 $\mathfrak{p}_3$은 principal이 아니고 $\mathfrak{p}_3^2$은 principal이므로 $h_\mathbb{K}=2$, $h_\mathbb{K}^+=4$이다. $\Cl^+(\mathbb{K})$에서 $\mathfrak{p}_3^2$의 class는 자명하지 않으므로, $\Cl^+(\mathbb{K})$는 $\mathfrak{p}_3$의 class로 생성되는 order $4$의 cyclic group이다. 
 :::

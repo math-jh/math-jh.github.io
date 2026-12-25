@@ -41,7 +41,7 @@ $$\forall \varepsilon > 0\quad \exists N \in \mathbb{N}\quad \forall n \ge N\qua
 
 정의를 부정하면 한정사가 각각 뒤집혀 $(a_n)$이 $L$로 수렴하지 않는다는 것은 $$\exists \varepsilon > 0\quad \forall N \in \mathbb{N}\quad \exists n \ge N\quad \lvert a_n - L\rvert \ge \varepsilon$$ 이 성립한다는 것과 같다. 곧 어떤 고정된 $\varepsilon$에 대해, 아무리 큰 $N$ 뒤에서도 $L$에서 $\varepsilon$ 이상 떨어진 항이 계속 나타난다. 발산은 이것이 모든 실수 $L$에 대해 성립한다는 뜻이다.
 
-수렴의 정의를 쓸 때 흔히 틀리는 지점이 몇 가지 있다. 첫째, $\lvert a_n - L\rvert<\varepsilon$이 *무한히 많은* $n$에 대해서만 성립하는 것은 수렴이 아니다. $a_n=(-1)^n$은 $L=1$에 대해 짝수 $n$에서 $\lvert a_n-L\rvert=0$이지만 수렴하지 않는다. ([예시 4](#ex4)) 둘째, 정의의 부등식은 $<$이든 $\le$이든 같은 수렴을 준다. $\varepsilon$이 임의의 양수이므로 $\le\varepsilon$을 만족시키는 $N$을 $\varepsilon/2$에 대해 구하면 $<\varepsilon$이 되고, 같은 이유로 결론이 $\lvert a_n-L\rvert<C\varepsilon$ 꼴($C>0$ 고정)로 끝나도 증명은 완결된다. 셋째, 이웃한 항의 차 $\lvert a_{n+1}-a_n\rvert$가 $0$으로 가는 것만으로는 수렴하지 않는다. $a_n=\sqrt{n}$에서 $a_{n+1}-a_n = 1/(\sqrt{n+1}+\sqrt{n})\to 0$이지만 $a_n$은 위로 유계가 아니므로 [명제 3](#prop3)에 의하여 수렴하지 않는다.
+수렴의 정의를 쓸 때 흔히 틀리는 지점이 몇 가지 있다. 첫째, $\lvert a_n - L\rvert<\varepsilon$이 *무한히 많은* $n$에 대해서만 성립하는 것은 수렴이 아니다. $a_n=(-1)^n$은 $L=1$에 대해 짝수 $n$에서 $\lvert a_n-L\rvert=0$이지만 수렴하지 않는다. ([예시 4](#ex4){: data-lid="tnmsf" }) 둘째, 정의의 부등식은 $<$이든 $\le$이든 같은 수렴을 준다. $\varepsilon$이 임의의 양수이므로 $\le\varepsilon$을 만족시키는 $N$을 $\varepsilon/2$에 대해 구하면 $<\varepsilon$이 되고, 같은 이유로 결론이 $\lvert a_n-L\rvert<C\varepsilon$ 꼴($C>0$ 고정)로 끝나도 증명은 완결된다. 셋째, 이웃한 항의 차 $\lvert a_{n+1}-a_n\rvert$가 $0$으로 가는 것만으로는 수렴하지 않는다. $a_n=\sqrt{n}$에서 $a_{n+1}-a_n = 1/(\sqrt{n+1}+\sqrt{n})\to 0$이지만 $a_n$은 위로 유계가 아니므로 [명제 3](#prop3){: data-lid="mi4qv" }에 의하여 수렴하지 않는다.
 
 ## 극한의 기본 성질
 

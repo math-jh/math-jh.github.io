@@ -115,7 +115,7 @@ $$\frac{\partial y^m}{\partial x^j}(x(p))=0\quad(j<m),\qquad \frac{\partial y^m}
 
 $$\frac{\partial y^m}{\partial x^m}(x(p))=\lim_{t\rightarrow0^+}\frac{(y^m\circ x^{-1})(x(p)+te_m)-0}{t}\geq0$$
 
-이다. 한편 $\tau$와 그 역함수 $\sigma=x\circ y^{-1}$의 $C^\infty$ 확장 $\tilde{\tau}$, $\tilde{\sigma}$를 각각 $x(p)$와 $y(p)$의 근방에서 택하면, $\tilde{\sigma}\circ\tilde{\tau}$는 $x(p)$의 근방과 $\mathbb{H}^m$의 교집합 위에서 identity와 같다. [정의 1](#def1) 뒤에서 본 것과 같이 $x(p)$에서의 편미분은 $\mathbb{H}^m$ 위의 값으로 결정되므로 $D\tilde{\sigma}(y(p))\circ D\tilde{\tau}(x(p))=\id$이고, 따라서 $D\tau(x(p))$는 invertible이다. 그럼 마지막 행이 $(0,\ldots,0,\partial y^m/\partial x^m)$인 행렬의 행렬식
+이다. 한편 $\tau$와 그 역함수 $\sigma=x\circ y^{-1}$의 $C^\infty$ 확장 $\tilde{\tau}$, $\tilde{\sigma}$를 각각 $x(p)$와 $y(p)$의 근방에서 택하면, $\tilde{\sigma}\circ\tilde{\tau}$는 $x(p)$의 근방과 $\mathbb{H}^m$의 교집합 위에서 identity와 같다. [정의 1](#def1){: data-lid="p9fyy" } 뒤에서 본 것과 같이 $x(p)$에서의 편미분은 $\mathbb{H}^m$ 위의 값으로 결정되므로 $D\tilde{\sigma}(y(p))\circ D\tilde{\tau}(x(p))=\id$이고, 따라서 $D\tau(x(p))$는 invertible이다. 그럼 마지막 행이 $(0,\ldots,0,\partial y^m/\partial x^m)$인 행렬의 행렬식
 
 $$\det D\tau(x(p))=\frac{\partial y^m}{\partial x^m}(x(p))\cdot\det\left(\frac{\partial y^i}{\partial x^j}\right)_{1\leq i,j\leq m-1}(x(p))$$
 

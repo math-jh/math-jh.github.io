@@ -55,18 +55,18 @@ $C_{X^\vee}$의 정의에 의하여, smooth point $H\in X^\vee$ 위의 $C_{X^\ve
 $\gamma:C_X\rightarrow X^\vee$가 separable이라 하자. 그럼 임의의 $H\in(X^\vee)_\sm$에 대하여 $\gamma^{-1}(H)$는 $\mathbb{P}^N$의 $N-1-\dim X^\vee$차원 linear subspace이다. 특히 $X^\vee$가 hypersurface이면 $\gamma$는 birational이다. 
 :::
 ::: 증명
-첫째 주장은 [정리 2](#thm2)와 위의 논의이다. $X^\vee$가 hypersurface이면 $\gamma$의 일반적인 fiber는 한 점이고 $\gamma$는 separable이므로 $[K(C_X):K(X^\vee)]=1$이다. 
+첫째 주장은 [정리 2](#thm2){: data-lid="q002q" }와 위의 논의이다. $X^\vee$가 hypersurface이면 $\gamma$의 일반적인 fiber는 한 점이고 $\gamma$는 separable이므로 $[K(C_X):K(X^\vee)]=1$이다. 
 :::
 
 즉 $X^\vee$가 hypersurface이면 일반적인 접하는 hyperplane은 정확히 한 점에서 $X$에 접하고, 그 점은 $H$에서의 $X^\vee$의 접평면이 정하는 점이다. $\operatorname{char}\mathbb{K}>0$이면 separable이라는 가정은 성립하지 않을 수 있고, 이 때에는 정리의 두 결론이 모두 실패하거나 둘째 결론만 성립할 수 있다. 
 
 ::: 예시 4
 1. $\operatorname{char}\mathbb{K}=2$이고 $X\subseteq\mathbb{P}^2$가 smooth conic $\x_0\x_1+\x_2^2=0$이라 하자. 편미분은 $\x_1,\x_0,0$이므로 점 $[x_0:x_1:x_2]$에서의 접선은 $x_1\x_0+x_0\x_1=0$이고, 이는 항상 점 $P=[0:0:1]$을 지난다. 따라서 $X^\vee$는 $P$를 지나는 직선들로 이루어진 $\mathbb{P}^{2\vee}$의 직선이고, $(X^\vee)^\vee=\{P\}\neq X$이다. $X$를 $[s:t]\mapsto[s^2:t^2:st]$로 매개화하면 $\gamma$는 $[s:t]\mapsto[t^2:s^2]$이므로 degree $2$의 purely inseparable morphism이다. 
-2. $\operatorname{char}\mathbb{K}=p>0$, $N\geq2$이고 $X\subseteq\mathbb{P}^N$이 $\sum_{i=0}^N\x_i^{p+1}=0$이 정의하는 hypersurface라 하자. 편미분은 $\x_i^p$이므로 이는 smooth이고, $\gamma$는 $[x_i]\mapsto[x_i^p]$이다. $\sum_ix_i^{p(p+1)}=(\sum_ix_i^{p+1})^p=0$이므로 $X^\vee$는 $\mathbb{P}^{N\vee}$에서 $X$와 같은 식으로 정의되고, 따라서 $(X^\vee)^\vee=X$이다. 그러나 $C_{X^\vee}$는 $X^\vee$의 점 $[y_i]$와 $\mathbb{P}^N$의 점 $[y_i^p]$의 쌍들로 이루어지고, $y_i=x_i^p$이면 $[y_i^p]=[x_i^{p^2}]$은 일반적으로 $[x_i]$와 다르다. 즉 $C_{X^\vee}\neq C_X$이고, $(X^\vee)^\vee=X$는 [정리 2](#thm2)의 첫째 등식보다 약한 조건이다. 
+2. $\operatorname{char}\mathbb{K}=p>0$, $N\geq2$이고 $X\subseteq\mathbb{P}^N$이 $\sum_{i=0}^N\x_i^{p+1}=0$이 정의하는 hypersurface라 하자. 편미분은 $\x_i^p$이므로 이는 smooth이고, $\gamma$는 $[x_i]\mapsto[x_i^p]$이다. $\sum_ix_i^{p(p+1)}=(\sum_ix_i^{p+1})^p=0$이므로 $X^\vee$는 $\mathbb{P}^{N\vee}$에서 $X$와 같은 식으로 정의되고, 따라서 $(X^\vee)^\vee=X$이다. 그러나 $C_{X^\vee}$는 $X^\vee$의 점 $[y_i]$와 $\mathbb{P}^N$의 점 $[y_i^p]$의 쌍들로 이루어지고, $y_i=x_i^p$이면 $[y_i^p]=[x_i^{p^2}]$은 일반적으로 $[x_i]$와 다르다. 즉 $C_{X^\vee}\neq C_X$이고, $(X^\vee)^\vee=X$는 [정리 2](#thm2){: data-lid="cns2p" }의 첫째 등식보다 약한 조건이다. 
 :::
 
 ::: 예시 5
-$2\leq e\leq f$라 하고, $1\leq r\leq e-1$에 대하여 rank가 $r$ 이하인 $f\times e$ matrix들이 이루는 $\mathbb{P}^{ef-1}$의 subvariety를 $X_r$이라 하자. ([§Degeneracy locus, ⁋보조정리 2](/ko/math/intersection_theory/degeneracy_loci#lem2)) $e\times f$ matrix $B$를 linear functional $A\mapsto\operatorname{tr}(BA)$로 보아 $\mathbb{P}^{ef-1}$의 dual을 $e\times f$ matrix들의 projective space와 identify하고, $X_r'$을 rank가 $r$ 이하인 $e\times f$ matrix들의 subvariety라 하자. 
+$2\leq e\leq f$라 하고, $1\leq r\leq e-1$에 대하여 rank가 $r$ 이하인 $f\times e$ matrix들이 이루는 $\mathbb{P}^{ef-1}$의 subvariety를 $X_r$이라 하자. ([§Degeneracy locus, ⁋보조정리 2](/ko/math/intersection_theory/degeneracy_loci#lem2){: data-lid="xcy65" }) $e\times f$ matrix $B$를 linear functional $A\mapsto\operatorname{tr}(BA)$로 보아 $\mathbb{P}^{ef-1}$의 dual을 $e\times f$ matrix들의 projective space와 identify하고, $X_r'$을 rank가 $r$ 이하인 $e\times f$ matrix들의 subvariety라 하자. 
 
 Rank가 정확히 $r$인 $M$에서 $X_r$의 cone의 tangent space는 $A(\ker M)\subseteq\im M$인 $A$들로 이루어진다. 실제로 $M=I_r\oplus0$이라 하면 $M$의 근방에서 rank가 $r$ 이하라는 조건을 $M+\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}$에 대하여 적으면 $A_{22}=A_{21}(I_r+A_{11})^{-1}A_{12}$이고, 이 식의 선형 부분은 $A_{22}=0$이다. 이러한 $A$들은 $MP+QM$ 꼴의 matrix들과 같으므로, $B$가 이들 위에서 $0$인 것은 모든 $P,Q$에 대하여 $\operatorname{tr}(BMP)=\operatorname{tr}(MBQ)=0$인 것, 즉 
 
@@ -83,9 +83,9 @@ $\mathbb{P}^{N\vee}$ 위의 $\mathcal{O}(1)$의 first Chern class를 $h^\vee$로
 
 $$\delta_X=\deg\bigl((h^\vee)^{N-1}\cap\gamma_\ast[C_X]\bigr)$$
 
-를 정의하자. $\dim C_X=N-1$이므로 $X^\vee$가 hypersurface이면 $\delta_X=[K(C_X):K(X^\vee)]\cdot\deg X^\vee$이고, 그렇지 않으면 $\delta_X=0$이다. [따름정리 3](#cor3)에 의하여 $\operatorname{char}\mathbb{K}=0$이고 $X^\vee$가 hypersurface이면 $\delta_X=\deg X^\vee$이다. 
+를 정의하자. $\dim C_X=N-1$이므로 $X^\vee$가 hypersurface이면 $\delta_X=[K(C_X):K(X^\vee)]\cdot\deg X^\vee$이고, 그렇지 않으면 $\delta_X=0$이다. [따름정리 3](#cor3){: data-lid="51usx" }에 의하여 $\operatorname{char}\mathbb{K}=0$이고 $X^\vee$가 hypersurface이면 $\delta_X=\deg X^\vee$이다. 
 
-$X$가 smooth이면 $C_X$는 $X$ 전체 위의 projective bundle이므로 $\delta_X$를 $X$의 Chern class로 계산할 수 있다. Smooth projective scheme $Y$에 대하여 $\chi(Y)=\deg(c_{\dim Y}(T_Y)\cap[Y])$라 하자. $\mathbb{K}=\mathbb{C}$이면 이는 topological Euler characteristic이다. ([\[대수다양체\] §천 특성류, ⁋명제 10](/ko/math/algebraic_varieties/chern_classes#prop10)) 
+$X$가 smooth이면 $C_X$는 $X$ 전체 위의 projective bundle이므로 $\delta_X$를 $X$의 Chern class로 계산할 수 있다. Smooth projective scheme $Y$에 대하여 $\chi(Y)=\deg(c_{\dim Y}(T_Y)\cap[Y])$라 하자. $\mathbb{K}=\mathbb{C}$이면 이는 topological Euler characteristic이다. ([\[대수다양체\] §천 특성류, ⁋명제 10](/ko/math/algebraic_varieties/chern_classes#prop10){: data-lid="7etqx" }) 
 
 ::: 정리 6
 $X\subseteq\mathbb{P}^N$을 $n$차원 smooth closed subvariety, $X\neq\mathbb{P}^N$이라 하고 $h=c_1(\mathcal{O}_X(1))$이라 하자. 
@@ -102,7 +102,7 @@ $X\subseteq\mathbb{P}^N$을 $n$차원 smooth closed subvariety, $X\neq\mathbb{P}
     이다. 
 :::
 ::: 증명
-1. $\mathbb{P}^N$의 점 $x$ 위에서 $0$인 linear functional들은 $V^\vee\otimes\mathcal{O}\rightarrow\mathcal{O}(1)$의 kernel의 fiber를 이루고, Euler exact sequence에 의하여 ([\[스킴\] §미분과 여접층, ⁋정리 10](/ko/math/scheme_theory/sheaf_of_differentials#thm10)) 이 kernel은 $\Omega_{\mathbb{P}^N}(1)$이다. 따라서 $X$ 위의 두 exact sequence 
+1. $\mathbb{P}^N$의 점 $x$ 위에서 $0$인 linear functional들은 $V^\vee\otimes\mathcal{O}\rightarrow\mathcal{O}(1)$의 kernel의 fiber를 이루고, Euler exact sequence에 의하여 ([\[스킴\] §미분과 여접층, ⁋정리 10](/ko/math/scheme_theory/sheaf_of_differentials#thm10){: data-lid="zc79i" }) 이 kernel은 $\Omega_{\mathbb{P}^N}(1)$이다. 따라서 $X$ 위의 두 exact sequence 
 
     $$\begin{gathered}0\rightarrow\Omega_{\mathbb{P}^N}(1)\vert_X\rightarrow V^\vee\otimes\mathcal{O}_X\rightarrow\mathcal{O}_X(1)\rightarrow0,\\0\rightarrow N_{X/\mathbb{P}^N}^\vee(1)\rightarrow\Omega_{\mathbb{P}^N}(1)\vert_X\rightarrow\Omega_X(1)\rightarrow0\end{gathered}$$
 
@@ -110,12 +110,12 @@ $X\subseteq\mathbb{P}^N$을 $n$차원 smooth closed subvariety, $X\neq\mathbb{P}
 
     $$\delta_X=\deg\bigl(c_1(\mathcal{O}_{\mathbb{P}(\mathcal{N})}(1))^{N-1}\cap[\mathbb{P}(\mathcal{N})]\bigr)=\deg(s_n(\mathcal{N})\cap[X])$$
 
-    이다. 위의 두 exact sequence에 의하여 $s(\mathcal{N})=c(\Omega_X(1))c(\mathcal{O}_X(1))=c((\Omega_X\oplus\mathcal{O}_X)\otimes\mathcal{O}_X(1))$이고, $\Omega_X\oplus\mathcal{O}_X$는 rank $n+1$이므로 [§Segre class와 Chern class, ⁋명제 10](/ko/math/intersection_theory/chern_classes#prop10)의 셋째 결과로부터 
+    이다. 위의 두 exact sequence에 의하여 $s(\mathcal{N})=c(\Omega_X(1))c(\mathcal{O}_X(1))=c((\Omega_X\oplus\mathcal{O}_X)\otimes\mathcal{O}_X(1))$이고, $\Omega_X\oplus\mathcal{O}_X$는 rank $n+1$이므로 [§Segre class와 Chern class, ⁋명제 10](/ko/math/intersection_theory/chern_classes#prop10){: data-lid="ighzk" }의 셋째 결과로부터 
 
     $$s_n(\mathcal{N})=\sum_{j=0}^n\binom{n+1-j}{n-j}c_j(\Omega_X)h^{n-j}=\sum_{i=0}^n(i+1)h^ic_{n-i}(\Omega_X)$$
 
     를 얻는다. $c_{n-i}(\Omega_X)=(-1)^{n-i}c_{n-i}(T_X)$이고 $(1+h)^{-2}=\sum_i(-1)^i(i+1)h^i$이므로 둘째 등식도 성립한다. 마지막 주장은 $\delta_X$의 정의로부터 나온다. 
-2. $X\cap H$와 $X\cap H\cap H'$은 smooth이고 ([\[대수다양체\] §선형계, ⁋명제 11](/ko/math/algebraic_varieties/linear_systems#prop11)) 그 normal bundle은 $\mathcal{O}(1)$과 $\mathcal{O}(1)^{\oplus2}$의 restriction이다. 따라서 
+2. $X\cap H$와 $X\cap H\cap H'$은 smooth이고 ([\[대수다양체\] §선형계, ⁋명제 11](/ko/math/algebraic_varieties/linear_systems#prop11){: data-lid="ukrrn" }) 그 normal bundle은 $\mathcal{O}(1)$과 $\mathcal{O}(1)^{\oplus2}$의 restriction이다. 따라서 
 
     $$\chi(X\cap H)=\deg\biggl(\frac{hc(T_X)}{1+h}\cap[X]\biggr),\qquad\chi(X\cap H\cap H')=\deg\biggl(\frac{h^2c(T_X)}{(1+h)^2}\cap[X]\biggr)$$
 
@@ -130,12 +130,12 @@ $\operatorname{char}\mathbb{K}=0$이고 $X^\vee$가 hypersurface이면, $\mathbb
 
     $$c(\Omega_{\mathbb{P}^m}\otimes\mathcal{O}(a))c(\mathcal{O}(a))=c(\mathcal{O}(a-1))^{m+1}=(1+(a-1)l)^{m+1}$$
 
-    이고, [정리 6](#thm6)의 증명에 의하여 그 $m$차 성분의 degree인 
+    이고, [정리 6](#thm6){: data-lid="62ans" }의 증명에 의하여 그 $m$차 성분의 degree인 
 
     $$\delta_X=(m+1)(a-1)^m$$
 
     을 얻는다. $a=2$이면 이는 $(m+1)\times(m+1)$ symmetric matrix의 determinant의 degree이다. $m=2$, $a=3$이면 $\delta_X=12$이므로, $\operatorname{char}\mathbb{K}=0$일 때 plane cubic들의 일반적인 pencil은 $12$개의 singular cubic을 포함한다. 
-3. [예시 5](#ex5)의 $\mathbb{P}^{e-1}\times\mathbb{P}^{f-1}$에 대하여 [정리 6](#thm6)의 식을 계산하면 $e<f$일 때 $0$, $e=f$일 때 $e$가 되어야 한다. $e=2$, $f=3$이면 두 factor의 hyperplane class $\alpha$, $\beta$에 대하여 $c(T_X)=(1+\alpha)^2(1+\beta)^3$이고 $h=\alpha+\beta$이다. $\chi(X)=6$이고, $X\cap H$는 $\mathbb{P}^2$를 한 점에서 blowup한 surface이므로 $\chi(X\cap H)=4$이며, $X\cap H\cap H'$은 twisted cubic이므로 $\chi=2$이다. 따라서 실제로 $\delta_X=-(6-8+2)=0$이다. 
+3. [예시 5](#ex5){: data-lid="mvbe0" }의 $\mathbb{P}^{e-1}\times\mathbb{P}^{f-1}$에 대하여 [정리 6](#thm6){: data-lid="v4iuu" }의 식을 계산하면 $e<f$일 때 $0$, $e=f$일 때 $e$가 되어야 한다. $e=2$, $f=3$이면 두 factor의 hyperplane class $\alpha$, $\beta$에 대하여 $c(T_X)=(1+\alpha)^2(1+\beta)^3$이고 $h=\alpha+\beta$이다. $\chi(X)=6$이고, $X\cap H$는 $\mathbb{P}^2$를 한 점에서 blowup한 surface이므로 $\chi(X\cap H)=4$이며, $X\cap H\cap H'$은 twisted cubic이므로 $\chi=2$이다. 따라서 실제로 $\delta_X=-(6-8+2)=0$이다. 
 :::
 
 ## Singular hypersurface
@@ -150,7 +150,7 @@ $$\delta_X=a(a-1)^n-\deg\bigl(c(\mathcal{O}_X(a-1)\vert_J)^n\cap s(J,X)\bigr)$$
 이 성립한다. 특히 $X$가 smooth이면 $\delta_X=a(a-1)^n$이고, $J$가 유한하면 $\delta_X=a(a-1)^n-\sum_{x\in J}(e_JX)_x$이다. 
 :::
 ::: 증명
-$\pi:\widetilde{X}=\Bl_JX\rightarrow X$라 하고 편미분들이 정의하는 morphism을 $\varphi:\widetilde{X}\rightarrow\mathbb{P}^{(n+1)\vee}$이라 하자. $\pi$는 $X_\sm$ 위에서 isomorphism이고, $x\in X_\sm$에 대하여 $\varphi(x)$는 $\mathbb{T}_xX$이다. 따라서 $(\pi,\varphi):\widetilde{X}\rightarrow\mathbb{P}^{n+1}\times\mathbb{P}^{(n+1)\vee}$의 image는 $C_X^\circ$의 closure인 $C_X$이고 $\widetilde{X}\rightarrow C_X$는 birational이다. 그러므로 $\delta_X=\deg(c_1(\mathcal{O}(1))^n\cap\varphi_\ast[\widetilde{X}])$이다. 편미분들이 일차종속이면 $\varphi$의 image는 이들이 생성하는 linear system이 주는 linear subspace에 포함되고, 이 subspace 위에서 $\mathcal{O}(1)$의 restriction은 $\mathcal{O}(1)$이다. 따라서 첫째 식은 $\mathcal{L}=\mathcal{O}_X(a-1)$에 대한 [§Segre class의 계산, ⁋명제 1](/ko/math/intersection_theory/computing_segre_classes#prop1)이다. $X$가 smooth이면 $J=\emptyset$이고, $J$가 유한하면 $s(J,X)=\sum_x(e_JX)_x[x]$이다. 
+$\pi:\widetilde{X}=\Bl_JX\rightarrow X$라 하고 편미분들이 정의하는 morphism을 $\varphi:\widetilde{X}\rightarrow\mathbb{P}^{(n+1)\vee}$이라 하자. $\pi$는 $X_\sm$ 위에서 isomorphism이고, $x\in X_\sm$에 대하여 $\varphi(x)$는 $\mathbb{T}_xX$이다. 따라서 $(\pi,\varphi):\widetilde{X}\rightarrow\mathbb{P}^{n+1}\times\mathbb{P}^{(n+1)\vee}$의 image는 $C_X^\circ$의 closure인 $C_X$이고 $\widetilde{X}\rightarrow C_X$는 birational이다. 그러므로 $\delta_X=\deg(c_1(\mathcal{O}(1))^n\cap\varphi_\ast[\widetilde{X}])$이다. 편미분들이 일차종속이면 $\varphi$의 image는 이들이 생성하는 linear system이 주는 linear subspace에 포함되고, 이 subspace 위에서 $\mathcal{O}(1)$의 restriction은 $\mathcal{O}(1)$이다. 따라서 첫째 식은 $\mathcal{L}=\mathcal{O}_X(a-1)$에 대한 [§Segre class의 계산, ⁋명제 1](/ko/math/intersection_theory/computing_segre_classes#prop1){: data-lid="k7crk" }이다. $X$가 smooth이면 $J=\emptyset$이고, $J$가 유한하면 $s(J,X)=\sum_x(e_JX)_x[x]$이다. 
 :::
 
 $\operatorname{char}\mathbb{K}=0$이고 $X$의 singular point가 모두 isolated인 경우, 각 점에서의 보정항은 더 잘 알려진 불변량으로 나타난다. $\mathbb{P}^{n+1}$의 점 $x$의 affine 근방에서 $X$를 정의하는 polynomial을 $g(\x_1,\ldots,\x_{n+1})$이라 하자. $X$의 isolated singular point $x$에 대하여 
@@ -159,7 +159,7 @@ $$\mu_x(X)=\length\bigl(\mathcal{O}_{\mathbb{P}^{n+1},x}/(\partial g/\partial\x_
 
 을 $x$에서의 $X$의 *Milnor number*라 부른다. 또 $x$를 지나는 일반적인 hyperplane $H$에 대하여 $H$의 hypersurface $X\cap H$의 $x$에서의 Milnor number를 $\mu_x'(X)$로 적는다. $\partial g/\partial\x_i$들이 $x$를 지나는 어떤 curve 위에서 모두 $0$이면 $g$는 그 위에서 상수이고 $g(x)=0$이므로, 이 curve는 $X$의 singular locus에 포함된다. $x$는 isolated singular point이므로 이러한 curve는 없고, 따라서 $\mu_x(X)$는 유한하다. $\mu_x'(X)$가 유한하다는 것은 다음 정리의 증명에서 함께 얻어진다. 
 
-Milnor number는 affine 근방과 $g$의 선택에 의존하지 않는다. $R=\mathcal{O}_{\mathbb{P}^{n+1},x}$에서 $g$의 편미분들이 생성하는 ideal은 coordinate의 선택에 의존하지 않으므로, $g$를 unit $u\in R$에 대한 $ug$로 바꾸는 경우만 보면 된다. $g$와 $ug$의 편미분들이 생성하는 ideal을 각각 $\mathfrak{j}$, $\mathfrak{j}'$이라 하자. $x$를 지나는 formal curve $\x_i=\x_i(t)$, $\x_i(0)=0$ 위에서 $\dd{g(t)}/\dd{t}$는 $\partial g/\partial\x_i$들의 일차결합이고 $g(0)=0$이다. $\operatorname{char}\mathbb{K}=0$이므로 $g(t)$의 order는 $\mathfrak{j}$의 order보다 크거나, $\mathfrak{j}$와 $g$가 이 curve 위에서 모두 $0$이다. $\partial(ug)/\partial\x_i=u\partial g/\partial\x_i+g\partial u/\partial\x_i$이므로 이 curve 위에서 $\mathfrak{j}$와 $\mathfrak{j}'$의 order는 같다. 이제 $x$의 근방을 $\mathfrak{j}\mathfrak{j}'$을 따라 blowup한 뒤 normalization을 취한 variety를 $Y$라 하면, $\mathfrak{j}$와 $\mathfrak{j}'$은 $Y$ 위에서 effective Cartier divisor를 정의한다. $x$ 위에 있는 $Y$의 codimension $1$ subvariety의 일반적인 점을 지나고 이에 transverse한 curve를 생각하면 그 계수들이 서로 같으므로, $Y$가 normal이라는 것으로부터 두 divisor는 $x$의 근방에서 같다. 따라서 [§Cone과 Segre class, ⁋정리 9](/ko/math/intersection_theory/cones_and_segre_classes#thm9)에 의하여 $\mathfrak{j}$와 $\mathfrak{j}'$이 정의하는 closed subscheme들의 Segre class의 $[x]$의 계수가 같다. $R$은 $n+1$차원 regular local ring이고 두 ideal은 모두 $n+1$개의 원소로 생성되므로, 이 계수는 [§Intersection multiplicity, ⁋명제 2](/ko/math/intersection_theory/intersection_multiplicities#prop2)에 의하여 $R/\mathfrak{j}$와 $R/\mathfrak{j}'$의 length이다. 
+Milnor number는 affine 근방과 $g$의 선택에 의존하지 않는다. $R=\mathcal{O}_{\mathbb{P}^{n+1},x}$에서 $g$의 편미분들이 생성하는 ideal은 coordinate의 선택에 의존하지 않으므로, $g$를 unit $u\in R$에 대한 $ug$로 바꾸는 경우만 보면 된다. $g$와 $ug$의 편미분들이 생성하는 ideal을 각각 $\mathfrak{j}$, $\mathfrak{j}'$이라 하자. $x$를 지나는 formal curve $\x_i=\x_i(t)$, $\x_i(0)=0$ 위에서 $\dd{g(t)}/\dd{t}$는 $\partial g/\partial\x_i$들의 일차결합이고 $g(0)=0$이다. $\operatorname{char}\mathbb{K}=0$이므로 $g(t)$의 order는 $\mathfrak{j}$의 order보다 크거나, $\mathfrak{j}$와 $g$가 이 curve 위에서 모두 $0$이다. $\partial(ug)/\partial\x_i=u\partial g/\partial\x_i+g\partial u/\partial\x_i$이므로 이 curve 위에서 $\mathfrak{j}$와 $\mathfrak{j}'$의 order는 같다. 이제 $x$의 근방을 $\mathfrak{j}\mathfrak{j}'$을 따라 blowup한 뒤 normalization을 취한 variety를 $Y$라 하면, $\mathfrak{j}$와 $\mathfrak{j}'$은 $Y$ 위에서 effective Cartier divisor를 정의한다. $x$ 위에 있는 $Y$의 codimension $1$ subvariety의 일반적인 점을 지나고 이에 transverse한 curve를 생각하면 그 계수들이 서로 같으므로, $Y$가 normal이라는 것으로부터 두 divisor는 $x$의 근방에서 같다. 따라서 [§Cone과 Segre class, ⁋정리 9](/ko/math/intersection_theory/cones_and_segre_classes#thm9){: data-lid="fvth4" }에 의하여 $\mathfrak{j}$와 $\mathfrak{j}'$이 정의하는 closed subscheme들의 Segre class의 $[x]$의 계수가 같다. $R$은 $n+1$차원 regular local ring이고 두 ideal은 모두 $n+1$개의 원소로 생성되므로, 이 계수는 [§Intersection multiplicity, ⁋명제 2](/ko/math/intersection_theory/intersection_multiplicities#prop2){: data-lid="v1im5" }에 의하여 $R/\mathfrak{j}$와 $R/\mathfrak{j}'$의 length이다. 
 
 ::: 정리 9 (Teissier)
 $\operatorname{char}\mathbb{K}=0$이라 하고, $X\subseteq\mathbb{P}^{n+1}$을 singular point가 유한한 degree $a\geq2$의 irreducible hypersurface, $n\geq1$이라 하자. 그럼 
@@ -169,7 +169,7 @@ $$\delta_X=a(a-1)^n-\sum_{x\in X\setminus X_\sm}\bigl(\mu_x(X)+\mu_x'(X)\bigr)$$
 이다. 
 :::
 ::: 증명
-일반적인 $n$차원 부분공간 $U\subseteq V=\mathbb{K}^{n+2}$를 택하고, $U$의 basis $v_1,\ldots,v_n$에 대한 $f$의 방향미분 $D_{v_j}f=\sum_i(v_j)_i\partial f/\partial\x_i$들을 $\mathcal{O}_X(a-1)$의 section으로 보자. 이들의 공통의 zero scheme을 $Z\subseteq X$라 하자. $\widetilde{X}$와 $\varphi$를 [명제 8](#prop8)의 증명에서와 같이 정의하면, $v_1,\ldots,v_n$은 $\mathbb{P}^{(n+1)\vee}$의 일반적인 $n$개의 hyperplane에 대응된다. $\pi$의 exceptional divisor $E$에 대하여 $\dim\varphi(E)\leq n-1$이므로 이 hyperplane들의 교집합은 $\varphi(E)$와 만나지 않는다. 또 $\dim\varphi(\widetilde{X})<n$이면 교집합은 $\varphi(\widetilde{X})$와 만나지 않고, $\dim\varphi(\widetilde{X})=n$이면 $\varphi$의 fiber가 유한하지 않은 점들의 차원은 $n-1$ 이하이므로 교집합은 이러한 점을 포함하지 않는다. 따라서 이 교집합의 $\varphi$에 의한 preimage는 유한하다. 이 preimage는 $\widetilde{X}\setminus E\cong X\setminus J$에서 $Z\setminus J$와 같다. $X$는 smooth variety의 hypersurface이므로 Cohen–Macaulay이고, 유한한 zero scheme을 갖는 $n$개의 section은 regular section을 이룬다. 따라서 [§Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11)을 $\widetilde{X}$와 $X$에 각각 적용하면 
+일반적인 $n$차원 부분공간 $U\subseteq V=\mathbb{K}^{n+2}$를 택하고, $U$의 basis $v_1,\ldots,v_n$에 대한 $f$의 방향미분 $D_{v_j}f=\sum_i(v_j)_i\partial f/\partial\x_i$들을 $\mathcal{O}_X(a-1)$의 section으로 보자. 이들의 공통의 zero scheme을 $Z\subseteq X$라 하자. $\widetilde{X}$와 $\varphi$를 [명제 8](#prop8){: data-lid="sifyg" }의 증명에서와 같이 정의하면, $v_1,\ldots,v_n$은 $\mathbb{P}^{(n+1)\vee}$의 일반적인 $n$개의 hyperplane에 대응된다. $\pi$의 exceptional divisor $E$에 대하여 $\dim\varphi(E)\leq n-1$이므로 이 hyperplane들의 교집합은 $\varphi(E)$와 만나지 않는다. 또 $\dim\varphi(\widetilde{X})<n$이면 교집합은 $\varphi(\widetilde{X})$와 만나지 않고, $\dim\varphi(\widetilde{X})=n$이면 $\varphi$의 fiber가 유한하지 않은 점들의 차원은 $n-1$ 이하이므로 교집합은 이러한 점을 포함하지 않는다. 따라서 이 교집합의 $\varphi$에 의한 preimage는 유한하다. 이 preimage는 $\widetilde{X}\setminus E\cong X\setminus J$에서 $Z\setminus J$와 같다. $X$는 smooth variety의 hypersurface이므로 Cohen–Macaulay이고, 유한한 zero scheme을 갖는 $n$개의 section은 regular section을 이룬다. 따라서 [§Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11){: data-lid="2610d" }을 $\widetilde{X}$와 $X$에 각각 적용하면 
 
 $$\delta_X=\sum_{x\in Z\setminus J}\length(\mathcal{O}_{Z,x}),\qquad a(a-1)^n=\sum_{x\in Z}\length(\mathcal{O}_{Z,x})$$
 
@@ -181,7 +181,7 @@ $$\mathcal{O}_{Z,x}=R/(g,g_1,\ldots,g_n)$$
 
 이다. 이 ring의 length가 유한하고 $R$은 $n+1$차원 regular local ring이므로 $g_1,\ldots,g_n$은 regular sequence이고, $A=R/(g_1,\ldots,g_n)$은 $1$차원 Cohen–Macaulay local ring이다. 
 
-$A$의 minimal prime ideal $\mathfrak{p}$마다 $A/\mathfrak{p}$의 normalization의 maximal ideal들은 유한히 많고, 이들에서의 localization은 residue field가 $\mathbb{K}$인 discrete valuation ring이다. 이렇게 얻은 모든 valuation $v$에 대하여 $m_v=\length(A_\mathfrak{p})$라 하자. $A/uA$가 유한한 length를 갖는 $u\in A$는 $A$의 non-zerodivisor이므로, [§Cycle과 rational equivalence, ⁋보조정리 1](/ko/math/intersection_theory/cycles_and_rational_equivalence#lem1)의 넷째 결과와 [§Cycle과 rational equivalence, ⁋명제 5](/ko/math/intersection_theory/cycles_and_rational_equivalence#prop5)에 의하여 
+$A$의 minimal prime ideal $\mathfrak{p}$마다 $A/\mathfrak{p}$의 normalization의 maximal ideal들은 유한히 많고, 이들에서의 localization은 residue field가 $\mathbb{K}$인 discrete valuation ring이다. 이렇게 얻은 모든 valuation $v$에 대하여 $m_v=\length(A_\mathfrak{p})$라 하자. $A/uA$가 유한한 length를 갖는 $u\in A$는 $A$의 non-zerodivisor이므로, [§Cycle과 rational equivalence, ⁋보조정리 1](/ko/math/intersection_theory/cycles_and_rational_equivalence#lem1){: data-lid="scpxp" }의 넷째 결과와 [§Cycle과 rational equivalence, ⁋명제 5](/ko/math/intersection_theory/cycles_and_rational_equivalence#prop5){: data-lid="8c8q1" }에 의하여 
 
 $$\length(A/uA)=\sum_vm_vv(u)\tag{1}$$
 
@@ -200,7 +200,7 @@ $$\length(\mathcal{O}_{Z,x})=\length(A/g_{n+1}A)+\length(A/\x_{n+1}A)$$
 이다. 첫째 항은 $R/(g_1,\ldots,g_{n+1})$의 length인 $\mu_x(X)$이고, 둘째 항은 $R/(\x_{n+1},g_1,\ldots,g_n)$의 length, 즉 $g\vert_H$의 편미분들로 정의되는 $\mu_x'(X)$이다. 
 :::
 
-$X$가 plane curve이고 $x$에서의 multiplicity가 $m$이면, $x$를 지나는 일반적인 직선에 $g$를 제한한 것의 order는 $m$이므로 $\mu_x'(X)=m-1$이다. 따라서 $n=1$일 때 [정리 9](#thm9)는 다음의 식 
+$X$가 plane curve이고 $x$에서의 multiplicity가 $m$이면, $x$를 지나는 일반적인 직선에 $g$를 제한한 것의 order는 $m$이므로 $\mu_x'(X)=m-1$이다. 따라서 $n=1$일 때 [정리 9](#thm9){: data-lid="0m0c4" }는 다음의 식 
 
 $$\delta_X=a(a-1)-\sum_x\bigl(\mu_x(X)+m_x-1\bigr)$$
 
@@ -210,7 +210,7 @@ $$\delta_X=a(a-1)-\sum_x\bigl(\mu_x(X)+m_x-1\bigr)$$
 $\operatorname{char}\mathbb{K}=0$이고 $X$가 plane curve라 하자. 
 
 1. $X$가 $x$의 근방에서 서로소인 $2\leq p<q$에 대한 $\y^p=\x^q$로 정의되면 $\mu_x=(p-1)(q-1)$이고 $m_x=p$이므로 보정항은 $(p-1)(q-1)+(p-1)=(p-1)q$이다. 
-2. $X$가 nodal cubic이면 $\deg X^\vee=6-2=4$이다. [정리 2](#thm2)에 의하여 $X^\vee$의 dual은 다시 $X$이므로, quartic curve $X^\vee$에 [정리 9](#thm9)를 적용하면 그 singular point들의 보정항의 합은 $4\cdot3-3=9$이다. 이를 $\y^2\z=\x^3+\x^2\z$에 대하여 확인하자. $[t^2-1:t(t^2-1):1]$로 $X$를 매개화하면 $\gamma$는 
+2. $X$가 nodal cubic이면 $\deg X^\vee=6-2=4$이다. [정리 2](#thm2){: data-lid="svhpv" }에 의하여 $X^\vee$의 dual은 다시 $X$이므로, quartic curve $X^\vee$에 [정리 9](#thm9){: data-lid="lkb1k" }를 적용하면 그 singular point들의 보정항의 합은 $4\cdot3-3=9$이다. 이를 $\y^2\z=\x^3+\x^2\z$에 대하여 확인하자. $[t^2-1:t(t^2-1):1]$로 $X$를 매개화하면 $\gamma$는 
 
     $$t\mapsto[1-3t^2:2t:(t^2-1)^2]$$
 
@@ -235,9 +235,9 @@ $$M\mapsto w^\mathsf{T}Mw=2qr\x+2pr\y+2pq\z+(p^2+q^2+r^2)\t$$
 
 $$\mathbb{P}^2\rightarrow\mathbb{P}^{3\vee};\qquad[p:q:r]\mapsto[2qr:2pr:2pq:p^2+q^2+r^2]$$
 
-의 image에 포함되고, 두 variety는 모두 $2$차원이므로 서로 같다. 즉 이 $4$개의 node를 갖는 cubic surface의 dual은 [§Degeneracy locus, ⁋예시 12](/ko/math/intersection_theory/degeneracy_loci#ex12)의 Steiner surface를 coordinate의 상수배로 옮긴 것이다. 거꾸로 Steiner surface의 dual은 [정리 2](#thm2)에 의하여 이 cubic surface이다. 따라서 Steiner surface $S$에 대하여 $\delta_S=3$이지만, $S$는 세 직선을 따라 singular이므로 이 값은 [정리 9](#thm9)로 계산되지 않는다. 
+의 image에 포함되고, 두 variety는 모두 $2$차원이므로 서로 같다. 즉 이 $4$개의 node를 갖는 cubic surface의 dual은 [§Degeneracy locus, ⁋예시 12](/ko/math/intersection_theory/degeneracy_loci#ex12){: data-lid="b0a69" }의 Steiner surface를 coordinate의 상수배로 옮긴 것이다. 거꾸로 Steiner surface의 dual은 [정리 2](#thm2){: data-lid="p26uh" }에 의하여 이 cubic surface이다. 따라서 Steiner surface $S$에 대하여 $\delta_S=3$이지만, $S$는 세 직선을 따라 singular이므로 이 값은 [정리 9](#thm9){: data-lid="53dl9" }로 계산되지 않는다. 
 
-같은 식을 $10$개의 node를 갖는 일반적인 quartic symmetroid에 적용하면 ([§Degeneracy locus, ⁋예시 14](/ko/math/intersection_theory/degeneracy_loci#ex14)) 그 dual의 degree는 $36-20=16$이다. 
+같은 식을 $10$개의 node를 갖는 일반적인 quartic symmetroid에 적용하면 ([§Degeneracy locus, ⁋예시 14](/ko/math/intersection_theory/degeneracy_loci#ex14){: data-lid="iacv8" }) 그 dual의 degree는 $36-20=16$이다. 
 :::
 
 ---

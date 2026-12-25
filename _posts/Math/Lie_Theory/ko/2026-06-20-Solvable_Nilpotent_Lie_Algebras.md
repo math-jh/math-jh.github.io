@@ -202,7 +202,7 @@ $$(\mathfrak{a}+\mathfrak{b})/\mathfrak{b}\cong\mathfrak{a}/(\mathfrak{a}\cap\ma
 유한차원 Lie algebra $\mathfrak{g}$의 *radical<sub>근기</sub>* $\rad\mathfrak{g}$은 $\mathfrak{g}$의 solvable ideal 가운데 포함관계에 대하여 가장 큰 것이다.
 :::
 
-이러한 가장 큰 solvable ideal이 유일하게 존재함을 확인해 둔다. $\mathfrak{g}$가 유한차원이므로, 차원이 최대인 solvable ideal $\mathfrak{r}$을 택할 수 있다. 만일 $\mathfrak{a}$가 임의의 solvable ideal이면 위에서 본 대로 $\mathfrak{r}+\mathfrak{a}$도 solvable ideal이고 $\mathfrak{r}\subseteq\mathfrak{r}+\mathfrak{a}$이다. $\mathfrak{r}$의 차원이 최대이므로 $\mathfrak{r}+\mathfrak{a}=\mathfrak{r}$, 곧 $\mathfrak{a}\subseteq\mathfrak{r}$이다. 따라서 $\mathfrak{r}$은 모든 solvable ideal을 포함하는 유일한 가장 큰 solvable ideal이다. Quotient $\mathfrak{g}/\rad\mathfrak{g}$은 자명하지 않은 solvable ideal을 갖지 않으며, 이러한 Lie algebra를 *semisimple*이라 부른다. 표수 $0$에서 이는 [§근계, ⁋정의 2](/ko/math/lie_theory/root_systems#def2)의 semisimple과 같으며, 이는 다음 글에서 증명한다. 임의의 유한차원 Lie algebra는 이렇게 solvable 부분과 semisimple 부분으로 나뉘어 분석된다.
+이러한 가장 큰 solvable ideal이 유일하게 존재함을 확인해 둔다. $\mathfrak{g}$가 유한차원이므로, 차원이 최대인 solvable ideal $\mathfrak{r}$을 택할 수 있다. 만일 $\mathfrak{a}$가 임의의 solvable ideal이면 위에서 본 대로 $\mathfrak{r}+\mathfrak{a}$도 solvable ideal이고 $\mathfrak{r}\subseteq\mathfrak{r}+\mathfrak{a}$이다. $\mathfrak{r}$의 차원이 최대이므로 $\mathfrak{r}+\mathfrak{a}=\mathfrak{r}$, 곧 $\mathfrak{a}\subseteq\mathfrak{r}$이다. 따라서 $\mathfrak{r}$은 모든 solvable ideal을 포함하는 유일한 가장 큰 solvable ideal이다. Quotient $\mathfrak{g}/\rad\mathfrak{g}$은 자명하지 않은 solvable ideal을 갖지 않으며, 이러한 Lie algebra를 *semisimple*이라 부른다. 표수 $0$에서 이는 [§근계, ⁋정의 2](/ko/math/lie_theory/root_systems#def2){: data-lid="7a87v" }의 semisimple과 같으며, 이는 다음 글에서 증명한다. 임의의 유한차원 Lie algebra는 이렇게 solvable 부분과 semisimple 부분으로 나뉘어 분석된다.
 
 ## Engel의 정리
 

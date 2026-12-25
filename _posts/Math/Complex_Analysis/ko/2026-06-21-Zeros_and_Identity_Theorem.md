@@ -153,7 +153,7 @@ $f : \mathbb{D} \rightarrow \mathbb{D}$가 holomorphic이고 $f(0) = 0$이라 �
 :::
 
 ::: 증명
-[§멱급수와 해석성, ⁋정리 1](/ko/math/complex_analysis/power_series_and_analyticity#thm1)에 의해 $\mathbb{D}$에서 $f(z) = \sum_{n=0}^{\infty} a_n z^n$이고, $a_0 = f(0) = 0$이다. 이제 $g(z) = \sum_{k=0}^{\infty} a_{k+1} z^k$로 두면 이 급수는 $f$의 급수와 같은 수렴반지름을 가지므로 $g$는 $\mathbb{D}$에서 holomorphic이고, $f(z) = z g(z)$이다. 특히 $g(0) = a_1 = f'(0)$이다.
+[§멱급수와 해석성, ⁋정리 1](/ko/math/complex_analysis/power_series_and_analyticity#thm1){: data-lid="gz310" }에 의해 $\mathbb{D}$에서 $f(z) = \sum_{n=0}^{\infty} a_n z^n$이고, $a_0 = f(0) = 0$이다. 이제 $g(z) = \sum_{k=0}^{\infty} a_{k+1} z^k$로 두면 이 급수는 $f$의 급수와 같은 수렴반지름을 가지므로 $g$는 $\mathbb{D}$에서 holomorphic이고, $f(z) = z g(z)$이다. 특히 $g(0) = a_1 = f'(0)$이다.
 
 이제 $0 < r < 1$을 고정하고 closed 원판 $\overline{D(0, r)}$에 [따름정리 6](#cor6){: data-lid="7r8iv" }을 적용한다. 경계원 $\lvert z\rvert = r$ 위에서는 $\lvert f(z)\rvert < 1$이므로 (치역이 $\mathbb{D}$에 들어 있다)
 

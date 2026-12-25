@@ -45,7 +45,7 @@ $$\arg (f \circ \gamma_2)'(t_0) - \arg (f \circ \gamma_1)'(t_0) = \arg \gamma_2'
 
 이 보존된다. 따라서 $f$는 $z_0$에서 방향이 매겨진 각을 보존하여 등각이다.
 
-역으로 $f'(z_0) = 0$이라 하자. $f$가 $z_0$의 한 근방에서 상수이면 상곡선이 한 점에 머물러 향하는 방향이 없으므로 $f$는 $z_0$에서 등각이 아니다. 그렇지 않으면 $f - f(z_0)$은 $z_0$에서 order $m$인 영점을 가지고, $f'(z_0) = 0$이므로 $m \geq 2$이다. [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6)에 의해 $z_0$의 한 근방에서
+역으로 $f'(z_0) = 0$이라 하자. $f$가 $z_0$의 한 근방에서 상수이면 상곡선이 한 점에 머물러 향하는 방향이 없으므로 $f$는 $z_0$에서 등각이 아니다. 그렇지 않으면 $f - f(z_0)$은 $z_0$에서 order $m$인 영점을 가지고, $f'(z_0) = 0$이므로 $m \geq 2$이다. [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="icmek" }에 의해 $z_0$의 한 근방에서
 
 $$f(z) - f(z_0) = (z - z_0)^m g(z), \qquad g(z_0) \neq 0$$
 
@@ -82,7 +82,7 @@ $$T(z) = \frac{az + b}{cz + d}$$
 
 $$T'(z) = \frac{a(cz + d) - c(az + b)}{(cz + d)^2} = \frac{ad - bc}{(cz + d)^2}$$
 
-이므로, $ad - bc \neq 0$인 한 $T'$는 분모가 정의되는 모든 점에서 $0$이 아니다. 따라서 Möbius 변환은 그 holomorphic한 영역에서 [명제 2](#prop2){: data-lid="2us1i" }에 의해 등각사상이다. 확장복소평면에서는 $\infty$의 근방에서 $\zeta = 1/z$를 좌표로 쓰고, 값이 $\infty$인 점에서는 $T$ 대신 $1/T$를 보아 holomorphic인지를 정한다. $c \neq 0$이면 $T(1/\zeta) = (a + b\zeta)/(c + d\zeta)$는 $\zeta = 0$에서 holomorphic이고, $z = -d/c$에서 $az + b$의 값은 $-(ad - bc)/c \neq 0$이므로 $1/T(z) = (cz + d)/(az + b)$는 이 점에서 holomorphic이다. $c = 0$이면 $T(\infty) = \infty$이고 $1/T(1/\zeta) = d\zeta/(a + b\zeta)$는 $\zeta = 0$에서 holomorphic이다. 따라서 $T$는 $\widehat{\mathbb{C}}$ 전체에서 holomorphic이고, 아래의 [명제 5](#prop5)에 의해 그 역도 Möbius 변환이므로 $\widehat{\mathbb{C}}$의 automorphism이다. 이들이 group을 이룸을 행렬과의 대응으로 가장 깔끔하게 본다.
+이므로, $ad - bc \neq 0$인 한 $T'$는 분모가 정의되는 모든 점에서 $0$이 아니다. 따라서 Möbius 변환은 그 holomorphic한 영역에서 [명제 2](#prop2){: data-lid="2us1i" }에 의해 등각사상이다. 확장복소평면에서는 $\infty$의 근방에서 $\zeta = 1/z$를 좌표로 쓰고, 값이 $\infty$인 점에서는 $T$ 대신 $1/T$를 보아 holomorphic인지를 정한다. $c \neq 0$이면 $T(1/\zeta) = (a + b\zeta)/(c + d\zeta)$는 $\zeta = 0$에서 holomorphic이고, $z = -d/c$에서 $az + b$의 값은 $-(ad - bc)/c \neq 0$이므로 $1/T(z) = (cz + d)/(az + b)$는 이 점에서 holomorphic이다. $c = 0$이면 $T(\infty) = \infty$이고 $1/T(1/\zeta) = d\zeta/(a + b\zeta)$는 $\zeta = 0$에서 holomorphic이다. 따라서 $T$는 $\widehat{\mathbb{C}}$ 전체에서 holomorphic이고, 아래의 [명제 5](#prop5){: data-lid="ihilv" }에 의해 그 역도 Möbius 변환이므로 $\widehat{\mathbb{C}}$의 automorphism이다. 이들이 group을 이룸을 행렬과의 대응으로 가장 깔끔하게 본다.
 
 ::: 명제 5
 Möbius 변환 전체의 모임은 사상의 합성에 대하여 group을 이룬다. 행렬 $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{GL}(2, \mathbb{C})$에 Möbius 변환 $z \mapsto (az+b)/(cz+d)$를 대응시키는 사상은 group의 homomorphism이며, 그 kernel은 $0$이 아닌 스칼라배의 항등행렬들 $\{\lambda I \mid \lambda \in \mathbb{C}^\times\}$이다. 따라서 Möbius 변환군은
@@ -195,7 +195,7 @@ $\widehat{\mathbb{C}}$의 서로 다른 세 점 $z_1, z_2, z_3$과 서로 다른
 
 $$S(z) = (z, z_2; z_1, z_3) = \frac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}$$
 
-는 $z$에 대한 일차분수변환이고, 그 행렬식이 $(z_2 - z_3)(z_2 - z_1)(z_1 - z_3) \neq 0$이므로 nondegenerate하다. 세 점 가운데 하나가 $\infty$이면 [정의 8](#def8)의 약속대로 그 점이 든 두 인수를 뺀 식을 쓰며, 이때도 같은 방식으로 nondegenerate하다. 대입하면 $S(z_1) = 0$, $S(z_2) = 1$, $S(z_3) = \infty$이다 ($z_3$에서 분모가 $0$이 된다). 마찬가지로 $w_1, w_2, w_3$을 $0, 1, \infty$로 보내는 $S'(w) = (w, w_2; w_1, w_3)$을 잡으면, 합성 $T = S'^{-1} \circ S$이 Möbius 변환이고 $T(z_i) = S'^{-1}(S(z_i)) = S'^{-1}(\{0, 1, \infty\}\text{의 해당 점}) = w_i$이다.
+는 $z$에 대한 일차분수변환이고, 그 행렬식이 $(z_2 - z_3)(z_2 - z_1)(z_1 - z_3) \neq 0$이므로 nondegenerate하다. 세 점 가운데 하나가 $\infty$이면 [정의 8](#def8){: data-lid="lzy8q" }의 약속대로 그 점이 든 두 인수를 뺀 식을 쓰며, 이때도 같은 방식으로 nondegenerate하다. 대입하면 $S(z_1) = 0$, $S(z_2) = 1$, $S(z_3) = \infty$이다 ($z_3$에서 분모가 $0$이 된다). 마찬가지로 $w_1, w_2, w_3$을 $0, 1, \infty$로 보내는 $S'(w) = (w, w_2; w_1, w_3)$을 잡으면, 합성 $T = S'^{-1} \circ S$이 Möbius 변환이고 $T(z_i) = S'^{-1}(S(z_i)) = S'^{-1}(\{0, 1, \infty\}\text{의 해당 점}) = w_i$이다.
 
 유일성을 본다. $T, \widetilde{T}$가 모두 세 점을 같은 image로 보낸다고 하면, $U = \widetilde{T}^{-1} \circ T$은 Möbius 변환이고 $z_1, z_2, z_3$을 모두 고정한다. Möbius 변환이 서로 다른 세 fixed point를 가지면 항등사상임을 보이면 된다. $U(z) = (az + b)/(cz + d)$가 점 $z_0$을 고정하면 $az_0 + b = z_0(cz_0 + d)$, 곧 $cz_0^2 + (d - a)z_0 - b = 0$이다. 이 이차방정식 (만일 $c \neq 0$) 은 많아야 두 해를 가지므로, 유한한 fixed point가 셋 이상이려면 $c = 0$이어야 한다. 그러면 식은 $(d - a)z_0 = b$라는 일차식이 되어, $d \neq a$이면 fixed point가 하나뿐이고 ($\infty$ 포함 둘), $b \neq 0$이고 $d = a$이면 유한 fixed point가 없다. 서로 다른 유한 fixed point가 셋 (또는 둘 이상이면서 $\infty$도 고정) 이려면 $c = 0$, $d = a$, $b = 0$이어야 하고, 이는 $U(z) = z$, 곧 항등사상이다. 따라서 $\widetilde{T}^{-1} \circ T = \id$이고 $T = \widetilde{T}$이다.
 :::
@@ -299,7 +299,7 @@ $$\lvert F'(0)\rvert = \frac{1 - \lvert w\rvert^2}{1 - \lvert f(w)\rvert^2}\lver
 
 이고, 따라서 $w$에서 둘째 부등식이 등호인 것은 $\lvert F'(0)\rvert = 1$인 것과 동치이다.
 
-등호의 경우를 본다. 첫 부등식이 어떤 $z_0 \neq w$에서 등호이면 $\lvert F(\zeta_0)\rvert = \lvert \zeta_0\rvert$ ($\zeta_0 = \varphi_w(z_0) \neq 0$) 이고, 둘째 부등식이 어떤 점에서 등호이면 그 점에 대응하는 $w$에서 $\lvert F'(0)\rvert = 1$이다. 어느 경우든 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="a0zde" }의 등호조건에 의해 어떤 $\lambda$ ($\lvert \lambda\rvert = 1$) 가 있어 $F(\zeta) = \lambda \zeta$이다. 그러면 $F$가 $\mathbb{D}$의 automorphism이고, $f = \varphi_{f(w)}^{-1} \circ F \circ \varphi_w$도 automorphism들의 합성이라 automorphism이다. 이제 임의의 $w' \in \mathbb{D}$에 대하여 $\varphi_{f(w')} \circ f \circ \varphi_{-w'}$은 원점을 고정하는 $\mathbb{D}$의 automorphism이므로 [§영점과 일치정리, ⁋예시 8](/ko/math/complex_analysis/zeros_and_identity_theorem#ex8)에 의해 회전이다. 따라서 $w'$과 모든 $z$에 대하여 두 부등식이 모두 등호이다.
+등호의 경우를 본다. 첫 부등식이 어떤 $z_0 \neq w$에서 등호이면 $\lvert F(\zeta_0)\rvert = \lvert \zeta_0\rvert$ ($\zeta_0 = \varphi_w(z_0) \neq 0$) 이고, 둘째 부등식이 어떤 점에서 등호이면 그 점에 대응하는 $w$에서 $\lvert F'(0)\rvert = 1$이다. 어느 경우든 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="a0zde" }의 등호조건에 의해 어떤 $\lambda$ ($\lvert \lambda\rvert = 1$) 가 있어 $F(\zeta) = \lambda \zeta$이다. 그러면 $F$가 $\mathbb{D}$의 automorphism이고, $f = \varphi_{f(w)}^{-1} \circ F \circ \varphi_w$도 automorphism들의 합성이라 automorphism이다. 이제 임의의 $w' \in \mathbb{D}$에 대하여 $\varphi_{f(w')} \circ f \circ \varphi_{-w'}$은 원점을 고정하는 $\mathbb{D}$의 automorphism이므로 [§영점과 일치정리, ⁋예시 8](/ko/math/complex_analysis/zeros_and_identity_theorem#ex8){: data-lid="j2gfj" }에 의해 회전이다. 따라서 $w'$과 모든 $z$에 대하여 두 부등식이 모두 등호이다.
 :::
 
 Schwarz–Pick 정리는 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="zsl0m" }을 원점이라는 특정 점에 매이지 않게 풀어낸 형태이다. 좌변의 양
@@ -344,7 +344,7 @@ Cayley 변환은 상반평면 위의 문제를 단위원판 위의 문제로, �
 
 $$z \mapsto \frac{\alpha z + \beta}{\gamma z + \delta}, \qquad \alpha, \beta, \gamma, \delta \in \mathbb{R}, \alpha\delta - \beta\gamma > 0$$
 
-들, 곧 $\mathrm{PSL}(2, \mathbb{R})$의 원소들임을 얻는다. 실제로 옮겨진 변환 $T$는 $\mathbb{R} \cup \{\infty\}$를 보존하는 Möbius 변환이다. 따라서 $T$가 $0, 1, \infty$로 보내는 세 점은 모두 $\mathbb{R} \cup \{\infty\}$에 있고, [정리 10](#thm10)의 증명에서 이 세 점을 $0, 1, \infty$로 보내는 변환은 실계수로 적힌다. 또 계수가 실수이면
+들, 곧 $\mathrm{PSL}(2, \mathbb{R})$의 원소들임을 얻는다. 실제로 옮겨진 변환 $T$는 $\mathbb{R} \cup \{\infty\}$를 보존하는 Möbius 변환이다. 따라서 $T$가 $0, 1, \infty$로 보내는 세 점은 모두 $\mathbb{R} \cup \{\infty\}$에 있고, [정리 10](#thm10){: data-lid="8dpye" }의 증명에서 이 세 점을 $0, 1, \infty$로 보내는 변환은 실계수로 적힌다. 또 계수가 실수이면
 
 $$\Img T(z) = \frac{(\alpha\delta - \beta\gamma)\Img z}{\lvert \gamma z + \delta\rvert^2}$$
 

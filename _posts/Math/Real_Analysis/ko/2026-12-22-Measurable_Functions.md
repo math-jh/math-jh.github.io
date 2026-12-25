@@ -15,7 +15,7 @@ published: false
 
 ---
 
-Riemann 적분은 정의역을 작은 구간으로 나누고, 각 구간에서 함수의 supremum과 infimum을 비교하여 정의된다. ([\[해석학\] §Riemann 적분, ⁋정의 1](/ko/math/analysis/riemann_integral#def1)) 유리수에서 $1$, 무리수에서 $0$인 함수는 어떤 구간에서도 두 값의 차이가 $1$이므로 Riemann integrable하지 않으며 ([\[해석학\] §Riemann 적분, ⁋예시 9](/ko/math/analysis/riemann_integral#ex9)), 이 함수가 유한개의 점에서만 $0$이 아닌 함수들의 점별극한이라는 사실도 도움이 되지 않는다. Lebesgue의 방법은 정의역 대신 공역을 나누는 것이다. 함수 $f$의 값이 $[y_{i-1},y_i)$에 속하는 점들을 모은 집합 $E_i=f^{-1}([y_{i-1},y_i))$ 위에서는 $f$의 값이 정의상 거의 일정하므로, $E_i$의 크기 $\mu(E_i)$를 알기만 하면 $\sum y_{i-1}\mu(E_i)$가 적분의 근사가 된다. 이를 위해서는 구간보다 훨씬 복잡한 집합 $E_i$의 크기를 말할 수 있어야 한다. 이 글에서는 크기를 잴 집합들의 모임, 이로부터 정해지는 measurable function, 그리고 크기 자체를 차례로 정의한다.
+Riemann 적분은 정의역을 작은 구간으로 나누고, 각 구간에서 함수의 supremum과 infimum을 비교하여 정의된다. ([\[해석학\] §Riemann 적분, ⁋정의 1](/ko/math/analysis/riemann_integral#def1){: data-lid="rxdtu" }) 유리수에서 $1$, 무리수에서 $0$인 함수는 어떤 구간에서도 두 값의 차이가 $1$이므로 Riemann integrable하지 않으며 ([\[해석학\] §Riemann 적분, ⁋예시 9](/ko/math/analysis/riemann_integral#ex9){: data-lid="7vpdi" }), 이 함수가 유한개의 점에서만 $0$이 아닌 함수들의 점별극한이라는 사실도 도움이 되지 않는다. Lebesgue의 방법은 정의역 대신 공역을 나누는 것이다. 함수 $f$의 값이 $[y_{i-1},y_i)$에 속하는 점들을 모은 집합 $E_i=f^{-1}([y_{i-1},y_i))$ 위에서는 $f$의 값이 정의상 거의 일정하므로, $E_i$의 크기 $\mu(E_i)$를 알기만 하면 $\sum y_{i-1}\mu(E_i)$가 적분의 근사가 된다. 이를 위해서는 구간보다 훨씬 복잡한 집합 $E_i$의 크기를 말할 수 있어야 한다. 이 글에서는 크기를 잴 집합들의 모임, 이로부터 정해지는 measurable function, 그리고 크기 자체를 차례로 정의한다.
 
 {% diagram Math/Real_Analysis/Measurable_Functions-1.svg width="44.89em" alt="정의역을 나누는 방법과 공역을 나누어 얻는 집합 E_i" %}
 
@@ -33,7 +33,7 @@ Riemann 적분은 정의역을 작은 구간으로 나누고, 각 구간에서 �
 이때 $(X,\mathcal{M})$을 *measurable space*, $\mathcal{M}$의 원소를 $X$의 *measurable set*이라 부른다.
 :::
 
-처음 두 조건에서 $\emptyset\in\mathcal{M}$이고, 셋째 조건에서 $A_{n+1}=A_{n+2}=\cdots=\emptyset$으로 두면 $\mathcal{M}$은 유한한 합집합에 대해서도 닫혀 있다. 또 [\[집합론\] §합집합과 교집합, ⁋명제 8](/ko/math/set_theory/union_and_intersection#prop8)에 의하여 $\bigcap A_n=X\setminus\bigcup(X\setminus A_n)$이므로 $\mathcal{M}$은 countable한 교집합에 대해서 닫혀 있고, $A\setminus B=A\cap(X\setminus B)$이므로 차집합에 대해서도 닫혀 있다. $E\in\mathcal{M}$이면 $E$에 포함되는 $\mathcal{M}$의 원소들은 $E$ 위의 $\sigma$-algebra를 이루며, measurable set $E$는 언제나 이 방식으로 measurable space로 본다.
+처음 두 조건에서 $\emptyset\in\mathcal{M}$이고, 셋째 조건에서 $A_{n+1}=A_{n+2}=\cdots=\emptyset$으로 두면 $\mathcal{M}$은 유한한 합집합에 대해서도 닫혀 있다. 또 [\[집합론\] §합집합과 교집합, ⁋명제 8](/ko/math/set_theory/union_and_intersection#prop8){: data-lid="6o7qi" }에 의하여 $\bigcap A_n=X\setminus\bigcup(X\setminus A_n)$이므로 $\mathcal{M}$은 countable한 교집합에 대해서 닫혀 있고, $A\setminus B=A\cap(X\setminus B)$이므로 차집합에 대해서도 닫혀 있다. $E\in\mathcal{M}$이면 $E$에 포함되는 $\mathcal{M}$의 원소들은 $E$ 위의 $\sigma$-algebra를 이루며, measurable set $E$는 언제나 이 방식으로 measurable space로 본다.
 
 실제로 $\sigma$-algebra의 원소를 모두 나열하는 것은 대부분 불가능하고, 포함되어야 할 집합들을 먼저 정한 뒤 이들이 생성하는 $\sigma$-algebra를 생각한다.
 
@@ -50,9 +50,9 @@ $\mathcal{F}$를 포함하는 $\sigma$-algebra들의 모임을 $\Omega$라 하�
 
 닫힌집합은 열린집합의 여집합이므로 Borel set이고, 열린집합들의 countable한 교집합과 닫힌집합들의 countable한 합집합도 그렇다. 앞의 것을 *$G_\delta$ set*, 뒤의 것을 *$F_\sigma$ set*이라 부른다. 가령 $\mathbb{Q}$는 한점집합들의 countable한 합집합이므로 $\mathbb{R}$의 $F_\sigma$ set이고, 무리수의 집합은 $G_\delta$ set이다.
 
-$\mathbb{R}$의 임의의 열린집합은 그 안에 포함되는, 양 끝점이 유리수인 열린구간들의 합집합이다. 이는 유리수가 $\mathbb{R}$에서 dense이기 때문이며 ([\[해석학\] §실수의 완비성, ⁋정리 8](/ko/math/analysis/completeness_of_reals#thm8)), 이러한 구간은 countable개뿐이므로 $\mathcal{B}(\mathbb{R})$은 열린구간들로 생성된다. 마찬가지로 $\mathbb{R}^k$의 열린집합은 끝점이 유리수인 열린구간 $k$개의 곱들의 countable한 합집합이다.
+$\mathbb{R}$의 임의의 열린집합은 그 안에 포함되는, 양 끝점이 유리수인 열린구간들의 합집합이다. 이는 유리수가 $\mathbb{R}$에서 dense이기 때문이며 ([\[해석학\] §실수의 완비성, ⁋정리 8](/ko/math/analysis/completeness_of_reals#thm8){: data-lid="eaj4v" }), 이러한 구간은 countable개뿐이므로 $\mathcal{B}(\mathbb{R})$은 열린구간들로 생성된다. 마찬가지로 $\mathbb{R}^k$의 열린집합은 끝점이 유리수인 열린구간 $k$개의 곱들의 countable한 합집합이다.
 
-앞으로 supremum과 극한을 자유롭게 취하기 위해 $\pm\infty$를 값으로 허용한다. $\overline{\mathbb{R}}=[-\infty,\infty]$에는 $a,b\in\mathbb{R}$에 대한 $(a,b)$, $[-\infty,a)$, $(a,\infty]$ 꼴의 집합들을 base로 하는 위상을 주고 ([\[위상수학\] §위상공간의 기저, ⁋정의 1](/ko/math/topology/topological_bases#def1)), $[0,\infty]$는 그 부분공간으로 본다. 여기에서도 $a,b$를 유리수로 제한하여도 되므로 $\overline{\mathbb{R}}$의 열린집합은 이러한 꼴의 집합들의 countable한 합집합이다. 그런데
+앞으로 supremum과 극한을 자유롭게 취하기 위해 $\pm\infty$를 값으로 허용한다. $\overline{\mathbb{R}}=[-\infty,\infty]$에는 $a,b\in\mathbb{R}$에 대한 $(a,b)$, $[-\infty,a)$, $(a,\infty]$ 꼴의 집합들을 base로 하는 위상을 주고 ([\[위상수학\] §위상공간의 기저, ⁋정의 1](/ko/math/topology/topological_bases#def1){: data-lid="lvcbd" }), $[0,\infty]$는 그 부분공간으로 본다. 여기에서도 $a,b$를 유리수로 제한하여도 되므로 $\overline{\mathbb{R}}$의 열린집합은 이러한 꼴의 집합들의 countable한 합집합이다. 그런데
 
 $$[-\infty,a)=\bigcup_{n=1}^\infty\left(\overline{\mathbb{R}}\setminus(a-1/n,\infty]\right),\qquad (a,b)=[-\infty,b)\cap(a,\infty]$$
 
@@ -93,7 +93,7 @@ Measurable space $(X,\mathcal{M})$과 위상공간 $Y$, 함수 $f:X\rightarrow Y
 Measurable function $u,v:X\rightarrow\mathbb{R}$과 연속함수 $\Phi:\mathbb{R}^2\rightarrow Y$에 대하여, 함수 $x\mapsto\Phi(u(x),v(x))$는 measurable function이다.
 :::
 ::: 증명
-$h(x)=(u(x),v(x))$로 두면 [명제 5](#prop5)의 셋째 결과에 의해 $h:X\rightarrow\mathbb{R}^2$가 measurable function임을 보이면 충분하다. 열린구간 $I,J$에 대하여 $h^{-1}(I\times J)=u^{-1}(I)\cap v^{-1}(J)$는 measurable set이다. $\mathbb{R}^2$의 임의의 열린집합은 $I\times J$ 꼴의 집합들의 countable한 합집합이므로 그 preimage도 measurable set이다.
+$h(x)=(u(x),v(x))$로 두면 [명제 5](#prop5){: data-lid="20wq7" }의 셋째 결과에 의해 $h:X\rightarrow\mathbb{R}^2$가 measurable function임을 보이면 충분하다. 열린구간 $I,J$에 대하여 $h^{-1}(I\times J)=u^{-1}(I)\cap v^{-1}(J)$는 measurable set이다. $\mathbb{R}^2$의 임의의 열린집합은 $I\times J$ 꼴의 집합들의 countable한 합집합이므로 그 preimage도 measurable set이다.
 :::
 
 ::: 따름정리 7
@@ -104,8 +104,8 @@ Measurable space $X$에 대하여 다음이 성립한다.
 3. $f:X\rightarrow\mathbb{C}$가 measurable function이면 $\lvert\alpha\rvert=1$이고 $f=\alpha\lvert f\rvert$인 measurable function $\alpha:X\rightarrow\mathbb{C}$가 존재한다.
 :::
 ::: 증명
-1. $u,v$가 measurable function이면 [명제 6](#prop6)을 $\Phi(s,t)=s+it$에 적용한다. 거꾸로 $f$가 measurable function이면 $u,v$는 $f$와 연속함수 $\operatorname{Re},\operatorname{Im}$의 합성이므로 [명제 5](#prop5)의 셋째 결과에 의해 measurable function이다.
-2. $f,g$가 real-valued인 경우 [명제 6](#prop6)을 $\Phi(s,t)=s+t$와 $\Phi(s,t)=st$에 적용하면 된다. 일반적인 경우는 실수부와 허수부로 나누어 첫째 결과를 적용한다. $\lvert f\rvert$는 $f$와 연속함수 $z\mapsto\lvert z\rvert$의 합성이다.
+1. $u,v$가 measurable function이면 [명제 6](#prop6){: data-lid="j275a" }을 $\Phi(s,t)=s+it$에 적용한다. 거꾸로 $f$가 measurable function이면 $u,v$는 $f$와 연속함수 $\operatorname{Re},\operatorname{Im}$의 합성이므로 [명제 5](#prop5){: data-lid="0deas" }의 셋째 결과에 의해 measurable function이다.
+2. $f,g$가 real-valued인 경우 [명제 6](#prop6){: data-lid="r3mlr" }을 $\Phi(s,t)=s+t$와 $\Phi(s,t)=st$에 적용하면 된다. 일반적인 경우는 실수부와 허수부로 나누어 첫째 결과를 적용한다. $\lvert f\rvert$는 $f$와 연속함수 $z\mapsto\lvert z\rvert$의 합성이다.
 3. $E=\{x\mid f(x)=0\}$은 닫힌집합 $\{0\}$의 preimage이므로 measurable set이다. $f+\chi_E$는 $Y=\mathbb{C}\setminus\{0\}$에 값을 갖는 measurable function이고, $\varphi(z)=z/\lvert z\rvert$는 $Y$에서 연속이므로 $\alpha=\varphi\circ(f+\chi_E)$는 measurable function이다. $x\in E$이면 $\alpha(x)=1$이고 $f(x)=0$이며, $x\notin E$이면 $\alpha(x)=f(x)/\lvert f(x)\rvert$이므로 어느 경우에나 $f=\alpha\lvert f\rvert$이다.
 :::
 
@@ -113,7 +113,7 @@ Measurable space $X$에 대하여 다음이 성립한다.
 
 $$\limsup_{n\rightarrow\infty}a_n=\inf_{n\geq 1}\sup_{k\geq n}a_k,\qquad\liminf_{n\rightarrow\infty}a_n=\sup_{n\geq 1}\inf_{k\geq n}a_k$$
 
-로 정의한다. 실수열의 경우는 [\[해석학\] §상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1)과 같고, $(a_n)$이 $\overline{\mathbb{R}}$에서 $L$로 수렴하는 것이 두 값이 모두 $L$인 것과 동치라는 [\[해석학\] §상극한과 하극한, ⁋정리 5](/ko/math/analysis/limsup_and_liminf#thm5)도 같은 논증으로 성립한다. 함수열에 대한 $\sup f_n$, $\limsup f_n$ 등은 점마다 취한 값으로 정의한다.
+로 정의한다. 실수열의 경우는 [\[해석학\] §상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1){: data-lid="pke0y" }과 같고, $(a_n)$이 $\overline{\mathbb{R}}$에서 $L$로 수렴하는 것이 두 값이 모두 $L$인 것과 동치라는 [\[해석학\] §상극한과 하극한, ⁋정리 5](/ko/math/analysis/limsup_and_liminf#thm5){: data-lid="tnhny" }도 같은 논증으로 성립한다. 함수열에 대한 $\sup f_n$, $\limsup f_n$ 등은 점마다 취한 값으로 정의한다.
 
 ::: 명제 8
 Measurable function $f_n:X\rightarrow\overline{\mathbb{R}}$ ($n=1,2,\ldots$)에 대하여 $\sup_n f_n$, $\inf_n f_n$, $\limsup_n f_n$, $\liminf_n f_n$은 모두 measurable function이다. 특히 $\overline{\mathbb{R}}$ 또는 $\mathbb{C}$에 값을 갖는 measurable function들의 점별극한은 measurable function이다.
@@ -123,7 +123,7 @@ $g=\sup_n f_n$이라 하면 임의의 $a\in\mathbb{R}$에 대하여
 
 $$g^{-1}((a,\infty])=\bigcup_{n=1}^\infty f_n^{-1}((a,\infty])$$
 
-이므로 [명제 5](#prop5)의 둘째 결과에 의해 $g$는 measurable function이다. $t\mapsto-t$는 $\overline{\mathbb{R}}$에서 연속이므로 $\inf_n f_n=-\sup_n(-f_n)$도 measurable function이고, 상극한과 하극한은 이 두 연산을 이어서 취한 것이다. $\overline{\mathbb{R}}$에 값을 갖는 함수열의 점별극한은 상극한과 같고, $\mathbb{C}$에 값을 갖는 경우에는 실수부와 허수부에 각각 적용한 뒤 [따름정리 7](#cor7)을 쓴다.
+이므로 [명제 5](#prop5){: data-lid="qya71" }의 둘째 결과에 의해 $g$는 measurable function이다. $t\mapsto-t$는 $\overline{\mathbb{R}}$에서 연속이므로 $\inf_n f_n=-\sup_n(-f_n)$도 measurable function이고, 상극한과 하극한은 이 두 연산을 이어서 취한 것이다. $\overline{\mathbb{R}}$에 값을 갖는 함수열의 점별극한은 상극한과 같고, $\mathbb{C}$에 값을 갖는 경우에는 실수부와 허수부에 각각 적용한 뒤 [따름정리 7](#cor7){: data-lid="78wzy" }을 쓴다.
 :::
 
 특히 measurable function $f,g:X\rightarrow\overline{\mathbb{R}}$에 대하여 $\max(f,g)$, $\min(f,g)$가 measurable function이고, 따라서 $f$의 *positive part* $f^+=\max(f,0)$과 *negative part* $f^-=-\min(f,0)$도 그러하다. 이들은 $f=f^+-f^-$와 $\lvert f\rvert=f^++f^-$를 만족한다. 또 measurable function $f_n:X\rightarrow\mathbb{C}$에 대하여 $(f_n(x))$가 수렴하는 점 $x$들의 집합은 Cauchy 조건을 풀어 쓴
@@ -132,7 +132,7 @@ $$\bigcap_{j=1}^\infty\bigcup_{N=1}^\infty\bigcap_{m,n\geq N}\left\{x\mid\lvert 
 
 이므로 measurable set이다.
 
-[명제 8](#prop8)에서 함수들이 countable개라는 조건은 빠질 수 없다.
+[명제 8](#prop8){: data-lid="yfxrg" }에서 함수들이 countable개라는 조건은 빠질 수 없다.
 
 ::: 예시 9
 $X=\mathbb{R}$에서 countable set이거나 그 여집합이 countable set인 subset들의 모임을 $\mathcal{M}$이라 하자. $A_1,A_2,\ldots\in\mathcal{M}$이 모두 countable set이면 $\bigcup A_n$도 countable set이고, 어떤 $A_m$의 여집합이 countable set이면 $\bigcup A_n$의 여집합은 $X\setminus A_m$에 포함되므로 countable set이다. 따라서 $\mathcal{M}$은 $\sigma$-algebra이다.
@@ -181,7 +181,7 @@ Measurable space $X$에 대하여 다음이 성립한다.
 
 {% diagram Math/Real_Analysis/Measurable_Functions-2.svg width="37.07em" alt="함수 f와 이를 아래에서 근사하는 simple function s_1, s_2" %}
 
-앞으로 $[0,\infty]$에서의 연산은 $a+\infty=\infty$, $0<a\leq\infty$일 때 $a\cdot\infty=\infty$, 그리고 $0\cdot\infty=0$으로 약속한다. 이 약속 아래에서 $[0,\infty]$의 덧셈과 곱셈은 교환법칙, 결합법칙, 분배법칙을 만족하며, $0\leq a_1\leq a_2\leq\cdots$이고 $0\leq b_1\leq b_2\leq\cdots$일 때 $a_n\rightarrow a$, $b_n\rightarrow b$이면 $a_n+b_n\rightarrow a+b$, $a_nb_n\rightarrow ab$이다. 따라서 [정리 11](#thm11)과 [명제 8](#prop8)에 의해 $[0,\infty]$에 값을 갖는 두 measurable function의 합과 곱은 다시 measurable function이다.
+앞으로 $[0,\infty]$에서의 연산은 $a+\infty=\infty$, $0<a\leq\infty$일 때 $a\cdot\infty=\infty$, 그리고 $0\cdot\infty=0$으로 약속한다. 이 약속 아래에서 $[0,\infty]$의 덧셈과 곱셈은 교환법칙, 결합법칙, 분배법칙을 만족하며, $0\leq a_1\leq a_2\leq\cdots$이고 $0\leq b_1\leq b_2\leq\cdots$일 때 $a_n\rightarrow a$, $b_n\rightarrow b$이면 $a_n+b_n\rightarrow a+b$, $a_nb_n\rightarrow ab$이다. 따라서 [정리 11](#thm11){: data-lid="itnp0" }과 [명제 8](#prop8){: data-lid="kbqfb" }에 의해 $[0,\infty]$에 값을 갖는 두 measurable function의 합과 곱은 다시 measurable function이다.
 
 ## Positive measure
 
@@ -238,7 +238,7 @@ $E\in\mathcal{M}$이면 $A=B=E$로 둘 수 있으므로 $\mathcal{M}\subseteq\ma
 
 $$B\setminus A\subseteq\bigcup_{n=1}^\infty(B_n\setminus A_n)$$
 
-이므로 [명제 13](#prop13)의 다섯째 결과에 의해 $\mu(B\setminus A)=0$이다. 따라서 $E\in\mathcal{M}^\ast$이고 $\mathcal{M}^\ast$는 $\sigma$-algebra이다. 여기에서 $E_n$들이 서로소이면 $A_n$들도 서로소이므로 $\mu^\ast(E)=\mu(A)=\sum\mu(A_n)=\sum\mu^\ast(E_n)$이고, $\mu^\ast$는 measure이다.
+이므로 [명제 13](#prop13){: data-lid="6j86p" }의 다섯째 결과에 의해 $\mu(B\setminus A)=0$이다. 따라서 $E\in\mathcal{M}^\ast$이고 $\mathcal{M}^\ast$는 $\sigma$-algebra이다. 여기에서 $E_n$들이 서로소이면 $A_n$들도 서로소이므로 $\mu^\ast(E)=\mu(A)=\sum\mu(A_n)=\sum\mu^\ast(E_n)$이고, $\mu^\ast$는 measure이다.
 
 마지막으로 $\mu^\ast(E)=0$이고 $A,B$가 위와 같다면 $\mu(B)=\mu(A)+\mu(B\setminus A)=0$이다. 임의의 $S\subseteq E$에 대하여 $\emptyset\subseteq S\subseteq B$이고 $\mu(B\setminus\emptyset)=0$이므로 $S\in\mathcal{M}^\ast$이다.
 :::
@@ -249,11 +249,11 @@ $(X,\mathcal{M}^\ast,\mu^\ast)$를 $(X,\mathcal{M},\mu)$의 *completion*이라 �
 $f$가 $\mathcal{M}^\ast$에 대한 measurable function이고 $[0,\infty]$ 또는 $\mathbb{C}$에 값을 갖는다 하자. 그럼 $\mathcal{M}$에 대한 measurable function $g$와 $\mu(N)=0$인 $N\in\mathcal{M}$이 존재하여 $X\setminus N$에서 $f=g$이다.
 :::
 ::: 증명
-$f:X\rightarrow[0,\infty]$인 경우를 먼저 보자. [정리 11](#thm11)의 열 $(s_n)$을 택하고 $s_0=0$으로 두면 $s_n-s_{n-1}$은 음이 아닌 simple function이므로 특성함수들의 유한한 합으로 쓰인다. 따라서 상수 $c_i>0$과 $E_i\in\mathcal{M}^\ast$에 대하여
+$f:X\rightarrow[0,\infty]$인 경우를 먼저 보자. [정리 11](#thm11){: data-lid="rss55" }의 열 $(s_n)$을 택하고 $s_0=0$으로 두면 $s_n-s_{n-1}$은 음이 아닌 simple function이므로 특성함수들의 유한한 합으로 쓰인다. 따라서 상수 $c_i>0$과 $E_i\in\mathcal{M}^\ast$에 대하여
 
 $$f=\sum_{n=1}^\infty(s_n-s_{n-1})=\sum_{i=1}^\infty c_i\chi_{E_i}$$
 
-이다. $A_i\subseteq E_i\subseteq B_i$이고 $\mu(B_i\setminus A_i)=0$인 $A_i,B_i\in\mathcal{M}$을 택하고 $g=\sum_i c_i\chi_{A_i}$, $N=\bigcup_i(B_i\setminus A_i)$로 두자. $g$는 $\mathcal{M}$에 대한 measurable function들의 점별극한이므로 [명제 8](#prop8)에 의해 measurable function이고, $\mu(N)=0$이다. $x\notin N$이면 모든 $i$에 대하여 $\chi_{E_i}(x)=\chi_{A_i}(x)$이므로 $f(x)=g(x)$이다. 또 $0\leq g\leq f$이므로 $f$가 유한한 값만을 가지면 $g$도 그러하다.
+이다. $A_i\subseteq E_i\subseteq B_i$이고 $\mu(B_i\setminus A_i)=0$인 $A_i,B_i\in\mathcal{M}$을 택하고 $g=\sum_i c_i\chi_{A_i}$, $N=\bigcup_i(B_i\setminus A_i)$로 두자. $g$는 $\mathcal{M}$에 대한 measurable function들의 점별극한이므로 [명제 8](#prop8){: data-lid="1y72t" }에 의해 measurable function이고, $\mu(N)=0$이다. $x\notin N$이면 모든 $i$에 대하여 $\chi_{E_i}(x)=\chi_{A_i}(x)$이므로 $f(x)=g(x)$이다. 또 $0\leq g\leq f$이므로 $f$가 유한한 값만을 가지면 $g$도 그러하다.
 
 $f$가 복소함수이면 실수부와 허수부의 positive part와 negative part에 위의 결과를 각각 적용하고, 얻어진 네 개의 $N$의 합집합을 택하면 된다.
 :::

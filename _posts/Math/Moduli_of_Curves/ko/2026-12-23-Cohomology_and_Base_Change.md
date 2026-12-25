@@ -14,7 +14,7 @@ weight: 2
 published: false
 ---
 
-[§곡선의 family](/ko/math/moduli_of_curves/families_of_curves)에서 우리는 곡선 $C$ 하나를 $H^0(C,\omega_C^{\otimes3})$이 정의하는 projective space에 넣었다. 이를 family $\pi:\mathcal{C}\rightarrow T$에서 하려면 fiber마다 있는 벡터공간 $H^0(\mathcal{C}_t,\omega_{\mathcal{C}_t}^{\otimes3})$들이 $T$ 위의 vector bundle 하나로 모여야 한다. 자연스러운 후보는 pushforward이지만, pushforward의 fiber가 fiber의 cohomology와 같다는 보장은 없다. 이번 글에서는 이 둘을 비교하는 일반적인 결과를 증명하고, 이를 곡선의 family에 적용한다. 
+[§곡선의 family](/ko/math/moduli_of_curves/families_of_curves){: data-lid="e7ghi" }에서 우리는 곡선 $C$ 하나를 $H^0(C,\omega_C^{\otimes3})$이 정의하는 projective space에 넣었다. 이를 family $\pi:\mathcal{C}\rightarrow T$에서 하려면 fiber마다 있는 벡터공간 $H^0(\mathcal{C}_t,\omega_{\mathcal{C}_t}^{\otimes3})$들이 $T$ 위의 vector bundle 하나로 모여야 한다. 자연스러운 후보는 pushforward이지만, pushforward의 fiber가 fiber의 cohomology와 같다는 보장은 없다. 이번 글에서는 이 둘을 비교하는 일반적인 결과를 증명하고, 이를 곡선의 family에 적용한다. 
 
 이 글에서 $T$는 locally Noetherian scheme이고, $\varphi:X\rightarrow T$는 proper morphism, $\mathcal{F}$는 $X$ 위의 coherent sheaf이다. 점 $t\in T$에 대하여 $X_t=X\times_T\Spec\kappa(t)$이고 $\mathcal{F}_t$는 $\mathcal{F}$의 $X_t$로의 pullback이며, $h^i(\mathcal{F}_t)=\dim_{\kappa(t)}H^i(X_t,\mathcal{F}_t)$로 적는다. 임의의 morphism $u:T'\rightarrow T$에 대한 cartesian diagram 
 
@@ -28,7 +28,7 @@ $$\beta^i_u:u^\ast R^i\varphi_\ast\mathcal{F}\rightarrow R^i\varphi'_\ast\mathca
 
 ## Coherence
 
-우선 필요한 유한성을 확인한다. [\[스킴\] §스킴의 층 코호몰로지, ⁋정리 9](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm9)는 field 위의 projective scheme에 대한 것이므로, 이를 Noetherian base 위의 proper morphism으로 확장해야 한다. $T=\Spec A$가 affine이면 $X$는 separated이고 유한개의 affine open subset들로 덮이므로, $H^i(X,\mathcal{F})$는 이 cover의 Čech complex로 계산된다. ([\[스킴\] §스킴의 층 코호몰로지, ⁋따름정리 5](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#cor5)) $A$의 localization은 flat이므로 이 complex의 cohomology와 교환되고, 따라서 $R^i\varphi_\ast\mathcal{F}$는 $A$-module $H^i(X,\mathcal{F})$에 대응되는 quasi-coherent sheaf이다. 
+우선 필요한 유한성을 확인한다. [\[스킴\] §스킴의 층 코호몰로지, ⁋정리 9](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm9){: data-lid="16use" }는 field 위의 projective scheme에 대한 것이므로, 이를 Noetherian base 위의 proper morphism으로 확장해야 한다. $T=\Spec A$가 affine이면 $X$는 separated이고 유한개의 affine open subset들로 덮이므로, $H^i(X,\mathcal{F})$는 이 cover의 Čech complex로 계산된다. ([\[스킴\] §스킴의 층 코호몰로지, ⁋따름정리 5](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#cor5){: data-lid="wq738" }) $A$의 localization은 flat이므로 이 complex의 cohomology와 교환되고, 따라서 $R^i\varphi_\ast\mathcal{F}$는 $A$-module $H^i(X,\mathcal{F})$에 대응되는 quasi-coherent sheaf이다. 
 
 ::: 정리 1 (Grothendieck)
 $\varphi:X\rightarrow T$가 proper이고 $\mathcal{F}$가 coherent이면, 모든 $i$에 대하여 $R^i\varphi_\ast\mathcal{F}$는 coherent이다. 
@@ -36,11 +36,11 @@ $\varphi:X\rightarrow T$가 proper이고 $\mathcal{F}$가 coherent이면, 모든
 ::: 증명
 주장은 $T$에 대하여 local하므로 $T=\Spec A$이고 $A$가 Noetherian ring이라 하자. 
 
-먼저 $X$가 $\mathbb{P}^N_A$의 closed subscheme인 경우를 생각하자. $\mathcal{F}$를 $\mathbb{P}^N_A$로의 pushforward로 바꾸어 $X=\mathbb{P}^N_A$라 해도 된다. $i>N$이면 $H^i(\mathbb{P}^N_A,\mathcal{F})=0$이다. $\mathcal{O}(1)$을 충분히 많이 곱하면 $\mathcal{F}$가 globally generated가 된다는 [\[스킴\] §스킴의 층 코호몰로지, ⁋보조정리 8](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#lem8)의 증명은 계수가 field라는 것을 쓰지 않으므로, 어떤 $d$에 대하여 coherent sheaf들의 exact sequence
+먼저 $X$가 $\mathbb{P}^N_A$의 closed subscheme인 경우를 생각하자. $\mathcal{F}$를 $\mathbb{P}^N_A$로의 pushforward로 바꾸어 $X=\mathbb{P}^N_A$라 해도 된다. $i>N$이면 $H^i(\mathbb{P}^N_A,\mathcal{F})=0$이다. $\mathcal{O}(1)$을 충분히 많이 곱하면 $\mathcal{F}$가 globally generated가 된다는 [\[스킴\] §스킴의 층 코호몰로지, ⁋보조정리 8](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#lem8){: data-lid="kds1w" }의 증명은 계수가 field라는 것을 쓰지 않으므로, 어떤 $d$에 대하여 coherent sheaf들의 exact sequence
 
 $$0\rightarrow\mathcal{K}\rightarrow\mathcal{O}(-d)^{\oplus r}\rightarrow\mathcal{F}\rightarrow0$$
 
-이 존재한다. $H^i(\mathbb{P}^N_A,\mathcal{O}(-d))$는 finitely generated $A$-module이므로 ([\[스킴\] §스킴의 층 코호몰로지, ⁋정리 7](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm7)), long exact sequence와 $i$에 대한 내림차순 귀납법에 의하여 모든 $H^i(\mathbb{P}^N_A,\mathcal{F})$는 finitely generated이다. 같은 sequence에 $\mathcal{O}(n)$을 곱하고 같은 귀납법을 쓰면, $n$이 충분히 크면 모든 $i>0$에 대하여 $H^i(\mathbb{P}^N_A,\mathcal{F}(n))=0$이라는 것도 얻는다. 
+이 존재한다. $H^i(\mathbb{P}^N_A,\mathcal{O}(-d))$는 finitely generated $A$-module이므로 ([\[스킴\] §스킴의 층 코호몰로지, ⁋정리 7](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#thm7){: data-lid="80nm4" }), long exact sequence와 $i$에 대한 내림차순 귀납법에 의하여 모든 $H^i(\mathbb{P}^N_A,\mathcal{F})$는 finitely generated이다. 같은 sequence에 $\mathcal{O}(n)$을 곱하고 같은 귀납법을 쓰면, $n$이 충분히 크면 모든 $i>0$에 대하여 $H^i(\mathbb{P}^N_A,\mathcal{F}(n))=0$이라는 것도 얻는다. 
 
 일반적인 경우를 위하여, 모든 $R^i\varphi_\ast\mathcal{F}$가 coherent인 $X$ 위의 coherent sheaf $\mathcal{F}$들의 모임을 $\mathfrak{K}$라 하자. Long exact sequence에 의하여, coherent sheaf들의 short exact sequence에서 두 항이 $\mathfrak{K}$에 속하면 나머지 하나도 $\mathfrak{K}$에 속한다. $X$의 closed subset에 대한 Noetherian induction에 의하여, closed subset $Z\subseteq X$에 대하여 support가 $Z$의 proper closed subset에 포함되는 coherent sheaf들이 모두 $\mathfrak{K}$에 속한다고 가정하고, support가 $Z$에 포함되는 $\mathcal{F}$가 $\mathfrak{K}$에 속함을 보이면 된다. $Z$에 reduced scheme structure를 주고 그 ideal sheaf를 $\mathcal{I}$라 하면, $\mathcal{I}^n\mathcal{F}=0$인 $n$이 존재하므로 filtration $\mathcal{I}^k\mathcal{F}$와 이 성질에 의하여 $\mathcal{F}$가 $\mathcal{O}_Z$-module이라 해도 된다. 
 
@@ -74,7 +74,7 @@ $$0\rightarrow K^0\rightarrow K^1\oplus C^0\rightarrow K^2\oplus C^1\rightarrow\
 이고, $K^0$을 제외한 모든 항이 flat이다. 전사인 flat module들 사이의 map의 kernel은 flat이므로 오른쪽부터 차례로 kernel을 취하면 $K^0$ 또한 flat이고, Noetherian ring 위의 finitely generated flat module이므로 projective이다. 또 이 sequence는 flat module들로 이루어진 bounded exact complex이므로 $M$을 tensor하여도 exact이고, 이는 $K^\bullet\otimes_AM\rightarrow C^\bullet\otimes_AM$이 quasi-isomorphism이라는 것과 같다. 
 :::
 
-[정리 1](#thm1)에 의하여 Čech complex는 이 보조정리의 가정을 만족하므로 다음을 얻는다. 
+[정리 1](#thm1){: data-lid="rivlz" }에 의하여 Čech complex는 이 보조정리의 가정을 만족하므로 다음을 얻는다. 
 
 ::: 정리 3
 $T=\Spec A$가 Noetherian affine scheme이고, $\varphi:X\rightarrow T$가 proper, $\mathcal{F}$가 $T$ 위에서 flat인 $X$ 위의 coherent sheaf라 하자. 그럼 $i\geq0$에 놓인 finitely generated projective $A$-module들의 bounded complex $K^\bullet$이 존재하여, 임의의 $A$-algebra $B$에 대하여 $B$에 대하여 functorial한 isomorphism
@@ -157,36 +157,36 @@ $T$가 locally Noetherian scheme이고, $\varphi:X\rightarrow T$가 proper, $\ma
 2. $\beta^{i-1}_t$가 전사인 것은 $R^i\varphi_\ast\mathcal{F}$가 $t$의 어떤 neighborhood에서 locally free인 것과 동치이다. 
 :::
 ::: 증명
-$T=\Spec A$이고 Grothendieck complex $K^\bullet$이 free module들로 이루어졌다고 해도 된다. [보조정리 6](#lem6)을 $\mathcal{O}_{T,t}$ 위에서 적용하면 $\coker d^i$는 $t$에서 free이고, $\coker d^i$는 finitely generated이므로 $t$의 affine open neighborhood $U$에서 locally free이다. 그럼 $U$ 위에서 $\im d^i$와 $\ker d^i$는 locally free이고 $K^{i+1}$과 $K^i$의 direct summand이므로, [보조정리 6](#lem6)의 증명의 첫째 문단을 $U$ 위의 임의의 algebra $M=B$에 적용하여 첫째 주장을 얻는다. 
+$T=\Spec A$이고 Grothendieck complex $K^\bullet$이 free module들로 이루어졌다고 해도 된다. [보조정리 6](#lem6){: data-lid="vuiax" }을 $\mathcal{O}_{T,t}$ 위에서 적용하면 $\coker d^i$는 $t$에서 free이고, $\coker d^i$는 finitely generated이므로 $t$의 affine open neighborhood $U$에서 locally free이다. 그럼 $U$ 위에서 $\im d^i$와 $\ker d^i$는 locally free이고 $K^{i+1}$과 $K^i$의 direct summand이므로, [보조정리 6](#lem6){: data-lid="9lgmz" }의 증명의 첫째 문단을 $U$ 위의 임의의 algebra $M=B$에 적용하여 첫째 주장을 얻는다. 
 
 둘째 주장을 보이자. $U$ 위에서 exact sequence
 
 $$0\rightarrow H^i(K^\bullet)\rightarrow\coker d^{i-1}\rightarrow\im d^i\rightarrow0$$
 
-을 생각하면, $\im d^i$가 locally free이므로 이는 $U$의 affine open subset들 위에서 split된다. 따라서 $H^i(K^\bullet)$이 $t$에서 free인 것은 $\coker d^{i-1}$이 $t$에서 free인 것과 같고, [보조정리 6](#lem6)에 의하여 이는 $\beta^{i-1}_t$가 전사인 것과 같다. 
+을 생각하면, $\im d^i$가 locally free이므로 이는 $U$의 affine open subset들 위에서 split된다. 따라서 $H^i(K^\bullet)$이 $t$에서 free인 것은 $\coker d^{i-1}$이 $t$에서 free인 것과 같고, [보조정리 6](#lem6){: data-lid="nr3in" }에 의하여 이는 $\beta^{i-1}_t$가 전사인 것과 같다. 
 :::
 
 $i<0$이면 두 cohomology가 모두 $0$이므로 $\beta^i_t$는 언제나 전사이다. 특히 $\beta^0_t$가 전사이면 $\varphi_\ast\mathcal{F}$는 $t$ 근방에서 locally free이고 base change와 교환된다. $\beta^i_t$의 전사성을 확인하는 가장 흔한 방법은 다음과 같이 degree가 하나 높은 cohomology가 소멸하는 것을 보는 것이다. 
 
 ::: 따름정리 8
-[정리 7](#thm7)의 상황에서 다음이 성립한다. 
+[정리 7](#thm7){: data-lid="hvhun" }의 상황에서 다음이 성립한다. 
 
 1. $H^{i+1}(X_t,\mathcal{F}_t)=0$이면, $t$의 open neighborhood $U$ 위에서 $R^{i+1}\varphi_\ast\mathcal{F}=0$이고 $R^i\varphi_\ast\mathcal{F}$는 base change와 교환된다. 
 2. 모든 $t\in T$와 모든 $i>0$에 대하여 $H^i(X_t,\mathcal{F}_t)=0$이면, 모든 $i>0$에 대하여 $R^i\varphi_\ast\mathcal{F}=0$이고 $\varphi_\ast\mathcal{F}$는 rank $h^0(\mathcal{F}_t)=\rchi(\mathcal{F}_t)$의 locally free sheaf이며 base change와 교환된다. 
 :::
 ::: 증명
-첫째 주장의 가정에서 $\beta^{i+1}_t$는 target이 $0$이므로 전사이고, [정리 7](#thm7)에 의하여 isomorphism이다. 즉 $R^{i+1}\varphi_\ast\mathcal{F}\otimes\kappa(t)=0$이므로 [정리 1](#thm1)과 Nakayama lemma에 의하여 $R^{i+1}\varphi_\ast\mathcal{F}$는 $t$의 neighborhood에서 $0$이고, 특히 locally free이다. 다시 [정리 7](#thm7)의 둘째 주장에 의하여 $\beta^i_t$는 전사이고, 첫째 주장에 의하여 $R^i\varphi_\ast\mathcal{F}$는 $t$ 근방에서 base change와 교환된다. 둘째 주장은 첫째 주장을 모든 $i\geq0$에 적용하고, $i=0$에 대하여 $\beta^0_t$와 $\beta^{-1}_t$가 전사임을 쓴 것이다. 
+첫째 주장의 가정에서 $\beta^{i+1}_t$는 target이 $0$이므로 전사이고, [정리 7](#thm7){: data-lid="javba" }에 의하여 isomorphism이다. 즉 $R^{i+1}\varphi_\ast\mathcal{F}\otimes\kappa(t)=0$이므로 [정리 1](#thm1){: data-lid="uaced" }과 Nakayama lemma에 의하여 $R^{i+1}\varphi_\ast\mathcal{F}$는 $t$의 neighborhood에서 $0$이고, 특히 locally free이다. 다시 [정리 7](#thm7){: data-lid="4xd62" }의 둘째 주장에 의하여 $\beta^i_t$는 전사이고, 첫째 주장에 의하여 $R^i\varphi_\ast\mathcal{F}$는 $t$ 근방에서 base change와 교환된다. 둘째 주장은 첫째 주장을 모든 $i\geq0$에 적용하고, $i=0$에 대하여 $\beta^0_t$와 $\beta^{-1}_t$가 전사임을 쓴 것이다. 
 :::
 
 $T$가 reduced이면 cohomology의 차원이 일정하다는 것만으로 충분하다. 
 
 ::: 따름정리 9 (Grauert)
-[정리 7](#thm7)의 상황에서 $T$가 reduced이고, 어떤 $i$에 대하여 $t\mapsto h^i(\mathcal{F}_t)$가 locally constant라 하자. 그럼 $R^i\varphi_\ast\mathcal{F}$는 rank $h^i(\mathcal{F}_t)$의 locally free sheaf이고, $R^i\varphi_\ast\mathcal{F}$와 $R^{i-1}\varphi_\ast\mathcal{F}$는 모두 base change와 교환된다. 
+[정리 7](#thm7){: data-lid="wxiuq" }의 상황에서 $T$가 reduced이고, 어떤 $i$에 대하여 $t\mapsto h^i(\mathcal{F}_t)$가 locally constant라 하자. 그럼 $R^i\varphi_\ast\mathcal{F}$는 rank $h^i(\mathcal{F}_t)$의 locally free sheaf이고, $R^i\varphi_\ast\mathcal{F}$와 $R^{i-1}\varphi_\ast\mathcal{F}$는 모두 base change와 교환된다. 
 :::
 ::: 증명
 식 ($1$)에 의하여 $\rho_i+\rho_{i-1}$은 locally constant이다. $\rho_i$와 $\rho_{i-1}$이 모두 lower semicontinuous이므로 이들은 각각 locally constant이고, 따라서 $N=\coker d^i$와 $N=\coker d^{i-1}$ 모두에 대하여 $\dim_{\kappa(t)}N\otimes\kappa(t)$는 locally constant이다. 이로부터 $N$이 locally free임을 보이자. $t$에서 $N$의 minimal generator $e_1,\ldots,e_r$을 택하면 이들은 $t$의 어떤 neighborhood에서 $N$을 생성하고, 이 neighborhood의 모든 점 $t'$에서 $\dim N\otimes\kappa(t')=r$이므로 $N\otimes\kappa(t')$의 basis이다. 따라서 relation $\sum_ja_je_j=0$이 있다면 모든 $a_j$는 이 neighborhood의 모든 점에서 $0$이고, $T$가 reduced이므로 $a_j=0$이다. 
 
-이제 [보조정리 6](#lem6)에 의하여 모든 $t$에 대하여 $\beta^i_t$와 $\beta^{i-1}_t$는 전사이고, [정리 7](#thm7)에서 주장을 얻는다. 
+이제 [보조정리 6](#lem6){: data-lid="cxuw6" }에 의하여 모든 $t$에 대하여 $\beta^i_t$와 $\beta^{i-1}_t$는 전사이고, [정리 7](#thm7){: data-lid="j7dib" }에서 주장을 얻는다. 
 :::
 
 $T$가 reduced라는 가정은 뺄 수 없다. 
@@ -199,7 +199,7 @@ $$a_1+\epsilon b_1=(1+\epsilon\eta)(a_2+\epsilon b_2)$$
 를 만족하는 $a_i,b_i\in\mathcal{O}_E(U_i)$이다. 이는 $a_1=a_2$가 상수 $a$이고 $b_1-b_2=a\eta$라는 것인데, $\eta$가 coboundary가 아니므로 $a=0$이고 $b_1=b_2$는 상수이다. 따라서 $H^0(E[\epsilon],\mathcal{L})=\epsilon\mathbb{K}$이고, 이는 $\mathbb{K}[\epsilon]$-module로서 free가 아니며 $\beta^0_t$는 $0$ map이다. 이 경우의 Grothendieck complex는 $\mathbb{K}[\epsilon]\overset{\epsilon}{\rightarrow}\mathbb{K}[\epsilon]$이다. 
 :::
 
-이 예시는 [예시 5](#ex5)의 family를 $T=E$의 원점의 first-order neighborhood로 제한한 것이기도 하다. 실제로 uniformizer $\tau$를 적당히 잡아 $\mathcal{O}_{E,0}/\tau^2\cong\mathbb{K}[\epsilon]$으로 보면 두 line bundle은 isomorphic하고, 두 complex가 일치한다. 
+이 예시는 [예시 5](#ex5){: data-lid="8obgp" }의 family를 $T=E$의 원점의 first-order neighborhood로 제한한 것이기도 하다. 실제로 uniformizer $\tau$를 적당히 잡아 $\mathcal{O}_{E,0}/\tau^2\cong\mathbb{K}[\epsilon]$으로 보면 두 line bundle은 isomorphic하고, 두 complex가 일치한다. 
 
 ## 곡선의 family
 
@@ -213,11 +213,11 @@ $\pi:\mathcal{C}\rightarrow T$가 flat proper morphism이고, 그 모든 geometr
 3. $R^1\pi_\ast\mathcal{O}_\mathcal{C}$는 locally free이고 base change와 교환된다. 특히 $t\mapsto h^1(\mathcal{C}_t,\mathcal{O}_{\mathcal{C}_t})$는 locally constant이다. 
 :::
 ::: 증명
-$\mathcal{C}_t$는 $1$차원 proper scheme이므로 $i\geq2$에 대하여 $H^i(\mathcal{C}_t,\mathcal{F}_t)=0$이다. 따라서 첫째 주장은 [따름정리 8](#cor8)에서 나온다. 
+$\mathcal{C}_t$는 $1$차원 proper scheme이므로 $i\geq2$에 대하여 $H^i(\mathcal{C}_t,\mathcal{F}_t)=0$이다. 따라서 첫째 주장은 [따름정리 8](#cor8){: data-lid="wg306" }에서 나온다. 
 
-둘째 주장을 보이자. $\mathcal{C}_{\bar{t}}$는 algebraically closed field 위의 connected reduced proper scheme이므로 그 global function은 상수뿐이고, 따라서 $\kappa(t)\rightarrow H^0(\mathcal{C}_t,\mathcal{O}_{\mathcal{C}_t})$는 $\overline{\kappa(t)}$를 tensor하면 isomorphism이 되므로 isomorphism이다. $\beta^0_t$는 $1$을 $1$로 보내므로 전사이고, [정리 7](#thm7)에 의하여 $\pi_\ast\mathcal{O}_\mathcal{C}$는 rank $1$의 locally free sheaf이며 $\beta^0_t$는 isomorphism이다. $\mathcal{O}_T\rightarrow\pi_\ast\mathcal{O}_\mathcal{C}$는 두 line bundle 사이의 morphism으로서 모든 점 $t$에서 fiber 사이의 isomorphism을 유도하므로 isomorphism이다. 가정이 base change에 대하여 유지되므로 임의의 base change 뒤에도 같다. 
+둘째 주장을 보이자. $\mathcal{C}_{\bar{t}}$는 algebraically closed field 위의 connected reduced proper scheme이므로 그 global function은 상수뿐이고, 따라서 $\kappa(t)\rightarrow H^0(\mathcal{C}_t,\mathcal{O}_{\mathcal{C}_t})$는 $\overline{\kappa(t)}$를 tensor하면 isomorphism이 되므로 isomorphism이다. $\beta^0_t$는 $1$을 $1$로 보내므로 전사이고, [정리 7](#thm7){: data-lid="irzd3" }에 의하여 $\pi_\ast\mathcal{O}_\mathcal{C}$는 rank $1$의 locally free sheaf이며 $\beta^0_t$는 isomorphism이다. $\mathcal{O}_T\rightarrow\pi_\ast\mathcal{O}_\mathcal{C}$는 두 line bundle 사이의 morphism으로서 모든 점 $t$에서 fiber 사이의 isomorphism을 유도하므로 isomorphism이다. 가정이 base change에 대하여 유지되므로 임의의 base change 뒤에도 같다. 
 
-$\beta^1_t$와 $\beta^0_t$가 모두 전사이므로 셋째 주장은 [정리 7](#thm7)의 둘째 주장이다. 
+$\beta^1_t$와 $\beta^0_t$가 모두 전사이므로 셋째 주장은 [정리 7](#thm7){: data-lid="clnaw" }의 둘째 주장이다. 
 :::
 
 이하에서는 fiber에서 확인한 성질을 family 전체로 올리는 다음의 두 가지 사실이 필요하다. 
@@ -229,7 +229,7 @@ $X$와 $Y$를 $T$ 위의 finite type scheme이라 하자.
 2. $X$와 $Y$가 $T$ 위에서 proper이고 $\psi:X\rightarrow Y$가 $T$-morphism이라 하자. 모든 $t\in T$에 대하여 $\psi_t:X_t\rightarrow Y_t$가 closed embedding이면 $\psi$는 closed embedding이다. 만일 추가로 $X$가 $T$ 위에서 flat이고 모든 $\psi_t$가 isomorphism이면 $\psi$는 isomorphism이다. 
 :::
 ::: 증명
-1. $x\in X$의 $Y$와 $T$에서의 image를 $y,t$라 하고, 이들의 local ring을 $E=\mathcal{O}_{X,x}$, $B=\mathcal{O}_{Y,y}$, $A=\mathcal{O}_{T,t}$, $M=\mathcal{F}_x$라 하자. [\[가환대수학\] §평탄성과 국소화, ⁋정리 1](/ko/math/commutative_algebra/local_criterion_for_flatness#thm1)에 의하여 $\Tor_1^B(\kappa(y),M)=0$을 보이면 충분하다. $F_\bullet\rightarrow M$을 $B$-module로서의 free resolution이라 하자. $F_\bullet$과 $M$은 모두 $A$ 위에서 flat이므로 $F_\bullet\otimes_A\kappa(t)$는 $B\otimes_A\kappa(t)$ 위에서의 $M\otimes_A\kappa(t)$의 free resolution이고, 따라서
+1. $x\in X$의 $Y$와 $T$에서의 image를 $y,t$라 하고, 이들의 local ring을 $E=\mathcal{O}_{X,x}$, $B=\mathcal{O}_{Y,y}$, $A=\mathcal{O}_{T,t}$, $M=\mathcal{F}_x$라 하자. [\[가환대수학\] §평탄성과 국소화, ⁋정리 1](/ko/math/commutative_algebra/local_criterion_for_flatness#thm1){: data-lid="j9smp" }에 의하여 $\Tor_1^B(\kappa(y),M)=0$을 보이면 충분하다. $F_\bullet\rightarrow M$을 $B$-module로서의 free resolution이라 하자. $F_\bullet$과 $M$은 모두 $A$ 위에서 flat이므로 $F_\bullet\otimes_A\kappa(t)$는 $B\otimes_A\kappa(t)$ 위에서의 $M\otimes_A\kappa(t)$의 free resolution이고, 따라서
     
     $$\Tor_1^B(\kappa(y),M)\cong\Tor_1^{B\otimes_A\kappa(t)}\bigl(\kappa(y),M\otimes_A\kappa(t)\bigr)$$
     
@@ -241,7 +241,7 @@ $X$와 $Y$를 $T$ 위의 finite type scheme이라 하자.
     은 exact이므로, 모든 $\psi_t$가 isomorphism이면 $\mathcal{J}\otimes\kappa(t)=0$이고 다시 Nakayama lemma에 의하여 $\mathcal{J}=0$이다. 
 :::
 
-Smooth curve의 family $\pi:\mathcal{C}\rightarrow T$에 대하여 $\omega_\pi=\Omega_{\mathcal{C}/T}$라 적자. 이는 line bundle이고, 그 $\mathcal{C}_t$로의 restriction은 $\omega_{\mathcal{C}_t}$이다. 아래에서 vector bundle $\mathcal{E}$에 대하여 $\mathbb{P}(\mathcal{E})$는 $\mathcal{E}$의 fiber들의 직선들의 공간이며, 따라서 전사 $\pi^\ast\mathcal{E}\rightarrow\mathcal{L}$은 $T$-morphism $\mathcal{C}\rightarrow\mathbb{P}(\mathcal{E}^\vee)$를 정의한다. ([\[스킴\] §점함자, ⁋정리 5](/ko/math/scheme_theory/functor_of_points#thm5)) 
+Smooth curve의 family $\pi:\mathcal{C}\rightarrow T$에 대하여 $\omega_\pi=\Omega_{\mathcal{C}/T}$라 적자. 이는 line bundle이고, 그 $\mathcal{C}_t$로의 restriction은 $\omega_{\mathcal{C}_t}$이다. 아래에서 vector bundle $\mathcal{E}$에 대하여 $\mathbb{P}(\mathcal{E})$는 $\mathcal{E}$의 fiber들의 직선들의 공간이며, 따라서 전사 $\pi^\ast\mathcal{E}\rightarrow\mathcal{L}$은 $T$-morphism $\mathcal{C}\rightarrow\mathbb{P}(\mathcal{E}^\vee)$를 정의한다. ([\[스킴\] §점함자, ⁋정리 5](/ko/math/scheme_theory/functor_of_points#thm5){: data-lid="h4nhh" }) 
 
 ::: 정리 13
 $\pi:\mathcal{C}\rightarrow T$가 genus $g$의 smooth curve의 family이고 $\mathcal{L}$이 $\mathcal{C}$ 위의 line bundle이라 하자. 그럼 $t\mapsto\deg\mathcal{L}_t$는 locally constant이다. 이제 이 값이 상수 $d$라 하자. 
@@ -253,18 +253,18 @@ $\pi:\mathcal{C}\rightarrow T$가 genus $g$의 smooth curve의 family이고 $\ma
 특히 $g\geq2$이고 $n\geq2$이면 $\pi_\ast\omega_\pi^{\otimes n}$은 rank $(2n-1)(g-1)$의 vector bundle이고 base change와 교환되며, $n\geq3$이면 $\mathcal{C}\rightarrow\mathbb{P}\bigl((\pi_\ast\omega_\pi^{\otimes n})^\vee\bigr)$은 closed embedding이다. 
 :::
 ::: 증명
-$\rchi(\mathcal{L}_t)=\deg\mathcal{L}_t+1-g$이므로 첫 주장은 [정리 4](#thm4)에서 나온다. $h^i(\mathcal{L}_t)$는 $\mathcal{C}_{\bar{t}}$에서 계산할 수 있으므로, $d\geq2g-1$이면 [§곡선의 family, ⁋보조정리 3](/ko/math/moduli_of_curves/families_of_curves#lem3)에 의하여 $H^1(\mathcal{C}_t,\mathcal{L}_t)=0$이고 [따름정리 8](#cor8)에서 첫째 결과를 얻는다. 
+$\rchi(\mathcal{L}_t)=\deg\mathcal{L}_t+1-g$이므로 첫 주장은 [정리 4](#thm4){: data-lid="qayxs" }에서 나온다. $h^i(\mathcal{L}_t)$는 $\mathcal{C}_{\bar{t}}$에서 계산할 수 있으므로, $d\geq2g-1$이면 [§곡선의 family, ⁋보조정리 3](/ko/math/moduli_of_curves/families_of_curves#lem3){: data-lid="hhzzv" }에 의하여 $H^1(\mathcal{C}_t,\mathcal{L}_t)=0$이고 [따름정리 8](#cor8){: data-lid="58qpu" }에서 첫째 결과를 얻는다. 
 
-$d\geq2g$이면 $\mathcal{L}_{\bar{t}}$는 globally generated이고, 따라서 $\mathcal{L}_t$도 그러하다. $\pi_\ast\mathcal{L}\otimes\kappa(t)\cong H^0(\mathcal{C}_t,\mathcal{L}_t)$이므로 $x\in\mathcal{C}_t$에 대하여 $\pi^\ast\pi_\ast\mathcal{L}\rightarrow\mathcal{L}\otimes\kappa(x)$는 전사이고, Nakayama lemma에서 둘째 결과를 얻는다. $d\geq2g+1$이면 셋째 결과의 morphism을 $\mathcal{C}_{\bar{t}}$로 제한한 것은 complete linear system $\lvert\mathcal{L}_{\bar{t}}\rvert$가 정의하는 closed embedding이다. Closed embedding인지의 여부는 field extension 뒤에 확인할 수 있으므로 $\mathcal{C}_t$로 제한한 것도 closed embedding이고, [보조정리 12](#lem12)의 둘째 결과를 적용하면 된다. 
+$d\geq2g$이면 $\mathcal{L}_{\bar{t}}$는 globally generated이고, 따라서 $\mathcal{L}_t$도 그러하다. $\pi_\ast\mathcal{L}\otimes\kappa(t)\cong H^0(\mathcal{C}_t,\mathcal{L}_t)$이므로 $x\in\mathcal{C}_t$에 대하여 $\pi^\ast\pi_\ast\mathcal{L}\rightarrow\mathcal{L}\otimes\kappa(x)$는 전사이고, Nakayama lemma에서 둘째 결과를 얻는다. $d\geq2g+1$이면 셋째 결과의 morphism을 $\mathcal{C}_{\bar{t}}$로 제한한 것은 complete linear system $\lvert\mathcal{L}_{\bar{t}}\rvert$가 정의하는 closed embedding이다. Closed embedding인지의 여부는 field extension 뒤에 확인할 수 있으므로 $\mathcal{C}_t$로 제한한 것도 closed embedding이고, [보조정리 12](#lem12){: data-lid="qyyq0" }의 둘째 결과를 적용하면 된다. 
 
 $g\geq2$이면 $\deg\omega_{\mathcal{C}_t}^{\otimes n}=n(2g-2)$이다. 이는 $n\geq2$이면 $2g-1$ 이상이고 $n\geq3$이면 $2g+1$ 이상이며, $n(2g-2)+1-g=(2n-1)(g-1)$이다. 
 :::
 
-따라서 $g\geq2$인 smooth curve의 family는 $T$에서 local하게 항상 projective morphism이며, 그 embedding은 family 자신으로부터 canonical하게 정해진다. $n=2$이면 $\pi_\ast\omega_\pi^{\otimes2}$는 rank $3g-3$의 vector bundle이고, [§곡선의 family, ⁋명제 7](/ko/math/moduli_of_curves/families_of_curves#prop7)에 의하여 그 $t$에서의 fiber는 $H^1(\mathcal{C}_t,\mathcal{T}_{\mathcal{C}_t})$의 dual이다. 
+따라서 $g\geq2$인 smooth curve의 family는 $T$에서 local하게 항상 projective morphism이며, 그 embedding은 family 자신으로부터 canonical하게 정해진다. $n=2$이면 $\pi_\ast\omega_\pi^{\otimes2}$는 rank $3g-3$의 vector bundle이고, [§곡선의 family, ⁋명제 7](/ko/math/moduli_of_curves/families_of_curves#prop7){: data-lid="6j7tl" }에 의하여 그 $t$에서의 fiber는 $H^1(\mathcal{C}_t,\mathcal{T}_{\mathcal{C}_t})$의 dual이다. 
 
-한편 $\omega_\pi$ 자체에는 이 정리를 쓸 수 없다. $h^1(\omega_{\mathcal{C}_t})=1$이기 때문이다. $h^0(\omega_{\mathcal{C}_t})=g$가 일정하므로 $T$가 reduced이면 [따름정리 9](#cor9)에 의하여 $\pi_\ast\omega_\pi$는 rank $g$의 vector bundle이지만, [예시 10](#ex10)에서 본 것과 같이 일반적인 $T$에서는 별도의 논증이 필요하다. 이는 다음 글에서 duality를 통해 해결한다. 
+한편 $\omega_\pi$ 자체에는 이 정리를 쓸 수 없다. $h^1(\omega_{\mathcal{C}_t})=1$이기 때문이다. $h^0(\omega_{\mathcal{C}_t})=g$가 일정하므로 $T$가 reduced이면 [따름정리 9](#cor9){: data-lid="cfprg" }에 의하여 $\pi_\ast\omega_\pi$는 rank $g$의 vector bundle이지만, [예시 10](#ex10){: data-lid="j8ydl" }에서 본 것과 같이 일반적인 $T$에서는 별도의 논증이 필요하다. 이는 다음 글에서 duality를 통해 해결한다. 
 
-[정리 13](#thm13)은 genus $0$의 family에도 적용된다. [§곡선의 family, ⁋예시 2](/ko/math/moduli_of_curves/families_of_curves#ex2)의 family가 projective bundle이 아니었던 것은 section이 없었기 때문이다. 
+[정리 13](#thm13){: data-lid="tazki" }은 genus $0$의 family에도 적용된다. [§곡선의 family, ⁋예시 2](/ko/math/moduli_of_curves/families_of_curves#ex2){: data-lid="luze6" }의 family가 projective bundle이 아니었던 것은 section이 없었기 때문이다. 
 
 ::: 명제 14
 $\pi:\mathcal{C}\rightarrow T$가 genus $0$의 smooth curve의 family이고 section $\sigma:T\rightarrow\mathcal{C}$를 갖는다 하자. 그럼 $\sigma(T)$는 $\mathcal{C}$의 effective Cartier divisor이고, $\mathcal{E}=\pi_\ast\mathcal{O}_\mathcal{C}(\sigma(T))$는 rank $2$의 vector bundle이며 $\mathcal{C}\cong\mathbb{P}(\mathcal{E}^\vee)$이다. 특히 genus $0$의 임의의 family는 $T$에서 étale-local하게 $\mathbb{P}^1\times T$와 isomorphic하다. 
@@ -274,7 +274,7 @@ $\pi$가 separated이므로 $\sigma$는 closed embedding이고, exact sequence
 
 $$0\rightarrow\mathcal{I}\rightarrow\mathcal{O}_\mathcal{C}\rightarrow\sigma_\ast\mathcal{O}_T\rightarrow0$$
 
-에서 뒤의 두 항이 $T$ 위에서 flat이므로 $\mathcal{I}$도 flat이고, $\mathcal{I}_t$는 $\mathcal{C}_t$의 $\kappa(t)$-rational point $\sigma(t)$의 ideal sheaf이다. $\mathcal{C}_t$가 regular curve이므로 $\mathcal{I}_t$는 line bundle이고, [보조정리 12](#lem12)에 의하여 $\mathcal{I}$는 line bundle이다. 따라서 $\sigma(T)$는 effective Cartier divisor이고 $\mathcal{L}=\mathcal{I}^\vee=\mathcal{O}_\mathcal{C}(\sigma(T))$의 fiber에서의 degree는 $1$이다. $g=0$이므로 [정리 13](#thm13)에 의하여 $\mathcal{E}=\pi_\ast\mathcal{L}$은 rank $2$의 vector bundle이고 $\mathcal{C}\rightarrow\mathbb{P}(\mathcal{E}^\vee)$는 closed embedding이다. 각 fiber에서 이는 $1$차원 integral scheme들 사이의 closed embedding이므로 isomorphism이고, [보조정리 12](#lem12)에 의하여 전체에서도 isomorphism이다. 
+에서 뒤의 두 항이 $T$ 위에서 flat이므로 $\mathcal{I}$도 flat이고, $\mathcal{I}_t$는 $\mathcal{C}_t$의 $\kappa(t)$-rational point $\sigma(t)$의 ideal sheaf이다. $\mathcal{C}_t$가 regular curve이므로 $\mathcal{I}_t$는 line bundle이고, [보조정리 12](#lem12){: data-lid="3crbb" }에 의하여 $\mathcal{I}$는 line bundle이다. 따라서 $\sigma(T)$는 effective Cartier divisor이고 $\mathcal{L}=\mathcal{I}^\vee=\mathcal{O}_\mathcal{C}(\sigma(T))$의 fiber에서의 degree는 $1$이다. $g=0$이므로 [정리 13](#thm13){: data-lid="03sjr" }에 의하여 $\mathcal{E}=\pi_\ast\mathcal{L}$은 rank $2$의 vector bundle이고 $\mathcal{C}\rightarrow\mathbb{P}(\mathcal{E}^\vee)$는 closed embedding이다. 각 fiber에서 이는 $1$차원 integral scheme들 사이의 closed embedding이므로 isomorphism이고, [보조정리 12](#lem12){: data-lid="9hft5" }에 의하여 전체에서도 isomorphism이다. 
 
 마지막 주장을 위해서는 $\pi$가 $T$에서 étale-local하게 section을 갖는다는 것을 보이면 충분하다. $t\in T$와 $\mathcal{C}_t$의 한 점의 근방에서 $\pi$는 étale morphism $\psi:W\rightarrow\mathbb{A}^1_T$와 projection의 합성이다. $\psi(W)$는 $\mathbb{A}^1_T$의 open subset이고 $\kappa(t)$는 $\mathbb{K}$를 포함하므로 무한하다. 따라서 $\psi(W)\cap\mathbb{A}^1_{\kappa(t)}$에 속하는 $\kappa(t)$-rational point가 존재하고, 그 좌표를 $\mathcal{O}_{T,t}$로 lift하여 $t$의 neighborhood 위의 section $T_0\rightarrow\mathbb{A}^1_T$를 얻는다. 이를 따라 $\psi$를 당긴 $T'=W\times_{\mathbb{A}^1_T}T_0\rightarrow T_0$은 étale이고 image가 $t$를 포함하며, projection $T'\rightarrow W\subseteq\mathcal{C}$는 $\mathcal{C}\times_TT'\rightarrow T'$의 section을 정의한다. 
 :::
@@ -284,13 +284,13 @@ $$0\rightarrow\mathcal{I}\rightarrow\mathcal{O}_\mathcal{C}\rightarrow\sigma_\as
 마지막으로, fiber마다 trivial한 line bundle은 다음과 같이 다룬다. 
 
 ::: 따름정리 15
-$\pi:\mathcal{C}\rightarrow T$가 [명제 11](#prop11)의 가정을 만족하고 $T$가 reduced라 하자. $\mathcal{C}$ 위의 line bundle $\mathcal{L}$이 모든 $t\in T$에 대하여 $\mathcal{L}_t\cong\mathcal{O}_{\mathcal{C}_t}$를 만족하면, $\pi_\ast\mathcal{L}$은 line bundle이고 $\pi^\ast\pi_\ast\mathcal{L}\rightarrow\mathcal{L}$은 isomorphism이다. 
+$\pi:\mathcal{C}\rightarrow T$가 [명제 11](#prop11){: data-lid="9akcr" }의 가정을 만족하고 $T$가 reduced라 하자. $\mathcal{C}$ 위의 line bundle $\mathcal{L}$이 모든 $t\in T$에 대하여 $\mathcal{L}_t\cong\mathcal{O}_{\mathcal{C}_t}$를 만족하면, $\pi_\ast\mathcal{L}$은 line bundle이고 $\pi^\ast\pi_\ast\mathcal{L}\rightarrow\mathcal{L}$은 isomorphism이다. 
 :::
 ::: 증명
-[명제 11](#prop11)에 의하여 모든 $t$에 대하여 $h^0(\mathcal{L}_t)=1$이므로, [따름정리 9](#cor9)에 의하여 $\pi_\ast\mathcal{L}$은 line bundle이고 base change와 교환된다. $\pi^\ast\pi_\ast\mathcal{L}\rightarrow\mathcal{L}$을 $\mathcal{C}_t$로 제한한 것은 $H^0(\mathcal{C}_t,\mathcal{L}_t)\otimes\mathcal{O}_{\mathcal{C}_t}\rightarrow\mathcal{L}_t$이고, 이는 isomorphism이다. 따라서 이는 line bundle들 사이의 전사이고, isomorphism이다. 
+[명제 11](#prop11){: data-lid="x2yzd" }에 의하여 모든 $t$에 대하여 $h^0(\mathcal{L}_t)=1$이므로, [따름정리 9](#cor9){: data-lid="q0187" }에 의하여 $\pi_\ast\mathcal{L}$은 line bundle이고 base change와 교환된다. $\pi^\ast\pi_\ast\mathcal{L}\rightarrow\mathcal{L}$을 $\mathcal{C}_t$로 제한한 것은 $H^0(\mathcal{C}_t,\mathcal{L}_t)\otimes\mathcal{O}_{\mathcal{C}_t}\rightarrow\mathcal{L}_t$이고, 이는 isomorphism이다. 따라서 이는 line bundle들 사이의 전사이고, isomorphism이다. 
 :::
 
-$T$가 reduced가 아니면 [예시 10](#ex10)의 $\mathcal{L}$이 반례이다. $\mathcal{L}$은 $T$의 유일한 점 위에서 trivial하지만 $\pi_\ast\mathcal{L}$은 line bundle이 아니다. 
+$T$가 reduced가 아니면 [예시 10](#ex10){: data-lid="ryj80" }의 $\mathcal{L}$이 반례이다. $\mathcal{L}$은 $T$의 유일한 점 위에서 trivial하지만 $\pi_\ast\mathcal{L}$은 line bundle이 아니다. 
 
 ---
 

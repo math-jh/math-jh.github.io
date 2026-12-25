@@ -91,7 +91,7 @@ $$q:X_G=EG\times_G X\rightarrow X/G,\qquad [e,x]\mapsto Gx$$
 
 $$q^{-1}(U)=EG\times_G(U\times G)\cong U\times EG$$
 
-이다. 마지막 동형은 $[e,(u,g)]\mapsto(u,e\cdot g)$로 주어지며 ($G$가 두 번째 성분에서 simply transitive하게 작용하므로 잘 정의된 homeomorphism이다), 따라서 $q:X_G\rightarrow X/G$는 fiber $EG$를 갖는 fiber bundle이고, 특히 Serre fibration이다. ([\[대수적 위상수학\] §호모토피의 계산, ⁋참고 5](/ko/math/algebraic_topology/fibrations#rmk5)) $EG$가 contractible이므로 $q$는 path component들 사이의 일대일대응을 주고, [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 10](/ko/math/algebraic_topology/fibrations#thm10)에 의하여 임의의 base point와 $k\geq 1$에 대하여 $\pi_k(X_G)\rightarrow\pi_k(X/G)$는 isomorphism이다. 즉 $q$는 weak homotopy equivalence이고, 따라서 [\[대수적 위상수학\] §CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22)에 의하여
+이다. 마지막 동형은 $[e,(u,g)]\mapsto(u,e\cdot g)$로 주어지며 ($G$가 두 번째 성분에서 simply transitive하게 작용하므로 잘 정의된 homeomorphism이다), 따라서 $q:X_G\rightarrow X/G$는 fiber $EG$를 갖는 fiber bundle이고, 특히 Serre fibration이다. ([\[대수적 위상수학\] §호모토피의 계산, ⁋참고 5](/ko/math/algebraic_topology/fibrations#rmk5){: data-lid="i3bdv" }) $EG$가 contractible이므로 $q$는 path component들 사이의 일대일대응을 주고, [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 10](/ko/math/algebraic_topology/fibrations#thm10){: data-lid="wdzqo" }에 의하여 임의의 base point와 $k\geq 1$에 대하여 $\pi_k(X_G)\rightarrow\pi_k(X/G)$는 isomorphism이다. 즉 $q$는 weak homotopy equivalence이고, 따라서 [\[대수적 위상수학\] §CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22){: data-lid="tntvl" }에 의하여
 
 $$H^\bullet(X/G)\xrightarrow[\cong]{q^\ast}H^\bullet(X_G)=H_G^\bullet(X)$$
 
@@ -133,11 +133,11 @@ Tautological 포함 $\mathcal{O}(-1)\hookrightarrow\pi^\ast E$은 어디서도 �
 
 $$c_r\big(\pi^\ast E\otimes\mathcal{O}(1)\big)=0$$
 
-이다. 그런데 $\pi^\ast E\otimes\mathcal{O}(1)=\bigoplus_{i=1}^r\pi^\ast L_i\otimes\mathcal{O}(1)$이고 line bundle의 tensor product의 $c_1$은 $c_1$들의 합이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8)), [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 9](/ko/math/algebraic_topology/characteristic_classes#thm9)에 의하여
+이다. 그런데 $\pi^\ast E\otimes\mathcal{O}(1)=\bigoplus_{i=1}^r\pi^\ast L_i\otimes\mathcal{O}(1)$이고 line bundle의 tensor product의 $c_1$은 $c_1$들의 합이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8){: data-lid="2iyv9" }), [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 9](/ko/math/algebraic_topology/characteristic_classes#thm9){: data-lid="59m9v" }에 의하여
 
 $$0=c_r\big(\pi^\ast E\otimes\mathcal{O}(1)\big)=\prod_{i=1}^r\big(\pi^\ast c_1(L_i)-h\big)$$
 
-이고, 전체 부호 $(-1)^r$을 정리하면 진술한 관계식을 얻는다. 한편 $\mathcal{O}(-1)$은 [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 3](/ko/math/algebraic_topology/projective_bundles#thm3)의 tautological line bundle이므로, 같은 정리에 의하여 $1,h,\ldots,h^{r-1}$은 $H^\bullet(\mathbb{P}(E))$의 free $H^\bullet(B)$-module로서의 기저이다. 위의 관계식이 $h$에 대한 $r$차 monic polynomial이므로 $H^\bullet(B)[h]\big/\prod_{i=1}^r(h-c_1(L_i))$도 $1,h,\ldots,h^{r-1}$을 기저로 갖는 free module이고, 이로부터 $H^\bullet(\mathbb{P}(E))$로의 homomorphism은 기저를 기저로 보내므로 isomorphism이다.
+이고, 전체 부호 $(-1)^r$을 정리하면 진술한 관계식을 얻는다. 한편 $\mathcal{O}(-1)$은 [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 3](/ko/math/algebraic_topology/projective_bundles#thm3){: data-lid="tq9me" }의 tautological line bundle이므로, 같은 정리에 의하여 $1,h,\ldots,h^{r-1}$은 $H^\bullet(\mathbb{P}(E))$의 free $H^\bullet(B)$-module로서의 기저이다. 위의 관계식이 $h$에 대한 $r$차 monic polynomial이므로 $H^\bullet(B)[h]\big/\prod_{i=1}^r(h-c_1(L_i))$도 $1,h,\ldots,h^{r-1}$을 기저로 갖는 free module이고, 이로부터 $H^\bullet(\mathbb{P}(E))$로의 homomorphism은 기저를 기저로 보내므로 isomorphism이다.
 :::
 
 이 정리에서 $E$가 일반적인 vector bundle일 때는 관계식이 $E$의 Chern class들로 쓰이지만, 우리가 다룰 torus의 경우 $E$가 항상 character에 대응하는 line bundle들의 직합으로 나타나므로 위의 분해된 형태로 충분하다. 이제 $h$를 $H^\bullet(B)$-계수 polynomial ring의 변수로 보면, $H^\bullet(\mathbb{P}(E))$은 $h$에 대해 $r$차의 monic polynomial 하나를 법으로 하는 quotient임을 알 수 있다.
@@ -229,7 +229,7 @@ $$H_T^\bullet(X)\otimes_{H_T^\bullet(\mathrm{pt})}\mathbb{Z}\xrightarrow{\cong}H
 이 동형인 것이다.
 :::
 
-여기서 오른쪽으로 가는 morphism은 [명제 2](#prop2){: data-lid="1lfk5" }의 restriction $\iota^\ast$이 유도하는 것이다. [예시 6](#ex6){: data-lid="ipk9a" }의 $S^2$와 [정리 7](#thm7){: data-lid="6hh5r" }의 $\mathbb{P}^n$은 모두 equivariantly formal이다. 두 경우 모두 $H_T^\bullet(X)$이 $h$의 거듭제곱을 free basis로 가졌고, $t_i\mapsto 0$이 $H^\bullet(X)$를 회복하였기 때문이다. 더 일반적으로 $BT$는 simply connected이므로, fiber bundle $X\rightarrow X_T\rightarrow BT$에 [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 15](/ko/math/algebraic_topology/fibrations#thm15)를 적용하여 얻는 spectral sequence
+여기서 오른쪽으로 가는 morphism은 [명제 2](#prop2){: data-lid="1lfk5" }의 restriction $\iota^\ast$이 유도하는 것이다. [예시 6](#ex6){: data-lid="ipk9a" }의 $S^2$와 [정리 7](#thm7){: data-lid="6hh5r" }의 $\mathbb{P}^n$은 모두 equivariantly formal이다. 두 경우 모두 $H_T^\bullet(X)$이 $h$의 거듭제곱을 free basis로 가졌고, $t_i\mapsto 0$이 $H^\bullet(X)$를 회복하였기 때문이다. 더 일반적으로 $BT$는 simply connected이므로, fiber bundle $X\rightarrow X_T\rightarrow BT$에 [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 15](/ko/math/algebraic_topology/fibrations#thm15){: data-lid="4flx4" }를 적용하여 얻는 spectral sequence
 
 $$E_2^{p,q}=H^p\big(BT;H^q(X)\big)\Rightarrow H_T^{p+q}(X)$$
 
@@ -237,7 +237,7 @@ $$E_2^{p,q}=H^p\big(BT;H^q(X)\big)\Rightarrow H_T^{p+q}(X)$$
 
 실제로 $X$가 equivariantly formal이면 fiber로의 restriction $\iota^\ast:H_T^\bullet(X)\rightarrow H^\bullet(X)$은 전사이다. $\iota^\ast$의 image는 $E_\infty^{0,q}\subseteq E_2^{0,q}=H^q(X)$이므로 $E_r^{0,q}$에서 나가는 미분은 모두 $0$이고, $E_r^{p,0}$에서 나가는 미분도 $0$이다. $H^\bullet(BT)$가 각 degree에서 finite rank의 free abelian group이므로 $E_2=H^\bullet(BT)\otimes_{\mathbb{Z}}H^\bullet(X)$는 이들의 곱으로 생성되고, 미분이 Leibniz rule을 만족하므로 $d_2=0$이다. 그럼 $E_3=E_2$에 같은 논증을 반복하여 모든 미분이 $0$임을 안다. 거꾸로 $H^\bullet(X)$가 free이고 $E_2=E_\infty$라 하자. 그럼 $\iota^\ast$이 전사이므로 $H^\bullet(X)$의 homogeneous basis를 $H_T^\bullet(X)$의 원소들 $a_j$로 들어올릴 수 있다. $a_j$들을 basis로 하는 free $H^\bullet(BT)$-module에서 $H_T^\bullet(X)$로의 homomorphism은 각 degree에서 유한한 filtration의 associated graded 위에서 isomorphism $H^\bullet(BT)\otimes_{\mathbb{Z}}H^\bullet(X)\cong E_\infty$를 유도하므로 isomorphism이고, 따라서 $X$는 equivariantly formal이다. 이 경우 $H_T^\bullet(X)$은 $H^\bullet(BT)$-module로서 $H^\bullet(X)\otimes_{\mathbb{Z}}H^\bullet(BT)$와 동형이 된다. 
 
-특히 cohomology가 free이고 짝수 degree에만 있는 공간은 degree의 parity 때문에 미분이 모두 사라져 항상 equivariantly formal이다. 가령 $\mathbb{P}^n$과 같이 cell이 모두 짝수 차원인 CW complex가 그러하고, smooth projective toric variety도 [§토릭 다양체의 교차 이론, ⁋참고 6](/ko/math/toric_geometry/toric_intersection_theory#rmk6)에 의하여 그러하다. 이 freeness가 fixed point로의 restriction을 단사로 만들어, 다음 글에서 다룰 localization 정리를 통한 계산을 가능하게 한다.
+특히 cohomology가 free이고 짝수 degree에만 있는 공간은 degree의 parity 때문에 미분이 모두 사라져 항상 equivariantly formal이다. 가령 $\mathbb{P}^n$과 같이 cell이 모두 짝수 차원인 CW complex가 그러하고, smooth projective toric variety도 [§토릭 다양체의 교차 이론, ⁋참고 6](/ko/math/toric_geometry/toric_intersection_theory#rmk6){: data-lid="5cuei" }에 의하여 그러하다. 이 freeness가 fixed point로의 restriction을 단사로 만들어, 다음 글에서 다룰 localization 정리를 통한 계산을 가능하게 한다.
 
 ::: 참고 9
 $X$가 smooth manifold이고 $G$가 compact Lie group으로 매끄럽게 작용할 때는, 위의 위상적 Borel construction과 같은 $H_G^\bullet(X;\mathbb{R})$을 differential form으로 계산하는 model이 존재한다. Cartan model에서는 equivariant differential form의 복합체

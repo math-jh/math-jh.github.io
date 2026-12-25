@@ -64,7 +64,7 @@ $$(M,\omega,\mathbb{T}^n,\mu)\mapsto\mu(M)$$
 3. 임의의 Delzant polytope $\Delta\subseteq\mathbb{R}^n$에 대하여, $\mu(M)=\Delta$인 symplectic toric manifold $(M_\Delta,\omega_\Delta,\mathbb{T}^n,\mu_\Delta)$이 존재한다.
 :::
 
-세 주장 가운데 가장 내용이 풍부한 것은 존재성 3이다. 1은 [참고 3](#rmk3){: data-lid="172y7" }의 모형에 대응하는 fixed point 근방의 $\mathbb{T}^n$-동변 표준형에서 나오고, 2는 여기에 더하여 $\Delta$의 각 점 근방에서 얻은 국소적인 isomorphism들을 $\Delta$ 전체 위에서 이어붙이는 논증을 필요로 한다. 우리는 1과 2를 증명 없이 받아들인다. 반면 3은 주어진 조합론적 데이터로부터 실제로 variety를 만들어야 하며, 우리는 이를 [정리 6](#thm6)에서 증명한다. 구성의 출발점은 다면체의 facet들이 주는 선형 데이터를 short exact sequence로 묶는 것이다.
+세 주장 가운데 가장 내용이 풍부한 것은 존재성 3이다. 1은 [참고 3](#rmk3){: data-lid="172y7" }의 모형에 대응하는 fixed point 근방의 $\mathbb{T}^n$-동변 표준형에서 나오고, 2는 여기에 더하여 $\Delta$의 각 점 근방에서 얻은 국소적인 isomorphism들을 $\Delta$ 전체 위에서 이어붙이는 논증을 필요로 한다. 우리는 1과 2를 증명 없이 받아들인다. 반면 3은 주어진 조합론적 데이터로부터 실제로 variety를 만들어야 하며, 우리는 이를 [정리 6](#thm6){: data-lid="nh54t" }에서 증명한다. 구성의 출발점은 다면체의 facet들이 주는 선형 데이터를 short exact sequence로 묶는 것이다.
 
 ## Facet 데이터와 부분 torus
 
@@ -76,7 +76,7 @@ $$\Delta=\{x\in\mathbb{R}^n\mid\langle x,u_i\rangle\geq-\lambda_i,\ i=1,\ldots,d
 
 $$\beta:\mathbb{R}^d\rightarrow\mathbb{R}^n,\qquad \beta(e_i)=u_i$$
 
-을 정의하자. 여기서 $e_1,\ldots,e_d$은 $\mathbb{R}^d$의 표준 basis이다. $\Delta$의 한 꼭짓점에서 만나는 $n$개의 facet의 법선을 $u_1,\ldots,u_n$이라 하고, 이 꼭짓점에서 나가는 모서리 가운데 $F_i$에 놓이지 않는 것의 방향을 $v_i$라 하자. $v_i$는 $i\neq j$인 $F_j$ 위에 놓이므로 $\langle v_i,u_j\rangle=0$이고, $\Delta$의 안쪽을 향하므로 $\langle v_i,u_i\rangle>0$이다. [정의 2](#def2)의 조건 3에 의해 $v_1,\ldots,v_n$은 $\mathbb{Z}^n$의 basis이므로 $u_i$는 그 dual basis의 $i$번째 원소의 양의 정수배이고, $u_i$가 primitive이므로 dual basis의 원소와 같다. 즉 Delzant polytope의 각 꼭짓점에서 만나는 $n$개의 facet의 법선은 $\mathbb{Z}^n$의 basis를 이룬다. 특히 $\beta$은 $\mathbb{Z}^d$을 $\mathbb{Z}^n$ 위로 보내는 전사이다. 다음 보조정리가 이 전사성을 정확히 만들고 subtorus를 추출한다.
+을 정의하자. 여기서 $e_1,\ldots,e_d$은 $\mathbb{R}^d$의 표준 basis이다. $\Delta$의 한 꼭짓점에서 만나는 $n$개의 facet의 법선을 $u_1,\ldots,u_n$이라 하고, 이 꼭짓점에서 나가는 모서리 가운데 $F_i$에 놓이지 않는 것의 방향을 $v_i$라 하자. $v_i$는 $i\neq j$인 $F_j$ 위에 놓이므로 $\langle v_i,u_j\rangle=0$이고, $\Delta$의 안쪽을 향하므로 $\langle v_i,u_i\rangle>0$이다. [정의 2](#def2){: data-lid="b0g5v" }의 조건 3에 의해 $v_1,\ldots,v_n$은 $\mathbb{Z}^n$의 basis이므로 $u_i$는 그 dual basis의 $i$번째 원소의 양의 정수배이고, $u_i$가 primitive이므로 dual basis의 원소와 같다. 즉 Delzant polytope의 각 꼭짓점에서 만나는 $n$개의 facet의 법선은 $\mathbb{Z}^n$의 basis를 이룬다. 특히 $\beta$은 $\mathbb{Z}^d$을 $\mathbb{Z}^n$ 위로 보내는 전사이다. 다음 보조정리가 이 전사성을 정확히 만들고 subtorus를 추출한다.
 
 ::: 보조정리 5
 $\Delta$이 $d$개 facet을 갖는 Delzant polytope이고 $\beta:\mathbb{Z}^d\rightarrow\mathbb{Z}^n$이 $\beta(e_i)=u_i$로 주어진다고 하자. 그럼 $\beta$은 전사이며, 그 kernel $\mathfrak{n}:=\ker\beta\subseteq\mathbb{Z}^d$은 rank $d-n$의 자유 subgroup이고 $\mathbb{Z}^d$의 direct sum 인자(direct summand)이다. 따라서 $\beta$을 실수계수로 확장한 $\beta:\mathbb{R}^d\rightarrow\mathbb{R}^n$은 short exact sequence
@@ -164,7 +164,7 @@ $\Delta\subseteq\mathbb{R}^n$을 Delzant 다면체라 하자. [정리 6](#thm6){
 ::: 증명
 $\Delta$의 simple 조건은 $\Sigma_\Delta$의 모든 maximal cone이 simplicial임을, smooth 조건은 그 generator들이 $\mathbb{Z}^n$의 basis를 이룸을 준다. 따라서 [§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="04o1i" }에 의해 $X_{\Sigma_\Delta}$은 smooth이다. 또 $\Delta$이 simple이므로 상수 $\lambda_k$을 유리수로 조금 움직여도 normal fan이 $\Sigma_\Delta$ 그대로이고, 거기에 적당한 양의 정수배를 취하면 같은 normal fan을 갖는 full-dimensional lattice polytope을 얻으므로 [§토릭 다양체의 정의, ⁋명제 8](/ko/math/toric_geometry/toric_varieties#prop8){: data-lid="vtoc4" }에 의해 $X_{\Sigma_\Delta}$은 projective이다.
 
-Diffeomorphism은 $X_{\Sigma_\Delta}$도 $\mathbb{C}^d$에서 출발하는 quotient라는 데에서 나온다. $N$의 complexification $N_\mathbb{C}=\ker\bigl((\mathbb{C}^\ast)^d\rightarrow(\mathbb{C}^\ast)^n\bigr)$을 생각하면, $\Sigma_\Delta$의 ray generator들이 $u_1,\ldots,u_d$이므로 [§Cox 구성과 GIT quotient, ⁋명제 9](/ko/math/toric_geometry/cox_construction#prop9)에 의해 $X_{\Sigma_\Delta}$은 geometric quotient $(\mathbb{C}^d\setminus Z(\Sigma_\Delta))/N_\mathbb{C}$이다. 여기서 $z\notin Z(\Sigma_\Delta)$인 것은 $\{u_k\mid k\in I(z)\}$이 $\Sigma_\Delta$의 cone을 생성하는 것, 곧 facet $F_k$ ($k\in I(z)$)들이 공통점을 갖는 것과 동치이다. [정리 6](#thm6){: data-lid="xuehf" }의 증명에서 본 대로 $z\in\phi_N^{-1}(c)$이면 $I(z)=\{k\mid x\in F_k\}$이므로 $\phi_N^{-1}(c)\subseteq\mathbb{C}^d\setminus Z(\Sigma_\Delta)$이다.
+Diffeomorphism은 $X_{\Sigma_\Delta}$도 $\mathbb{C}^d$에서 출발하는 quotient라는 데에서 나온다. $N$의 complexification $N_\mathbb{C}=\ker\bigl((\mathbb{C}^\ast)^d\rightarrow(\mathbb{C}^\ast)^n\bigr)$을 생각하면, $\Sigma_\Delta$의 ray generator들이 $u_1,\ldots,u_d$이므로 [§Cox 구성과 GIT quotient, ⁋명제 9](/ko/math/toric_geometry/cox_construction#prop9){: data-lid="j1h05" }에 의해 $X_{\Sigma_\Delta}$은 geometric quotient $(\mathbb{C}^d\setminus Z(\Sigma_\Delta))/N_\mathbb{C}$이다. 여기서 $z\notin Z(\Sigma_\Delta)$인 것은 $\{u_k\mid k\in I(z)\}$이 $\Sigma_\Delta$의 cone을 생성하는 것, 곧 facet $F_k$ ($k\in I(z)$)들이 공통점을 갖는 것과 동치이다. [정리 6](#thm6){: data-lid="xuehf" }의 증명에서 본 대로 $z\in\phi_N^{-1}(c)$이면 $I(z)=\{k\mid x\in F_k\}$이므로 $\phi_N^{-1}(c)\subseteq\mathbb{C}^d\setminus Z(\Sigma_\Delta)$이다.
 
 이제 $\mathbb{C}^d\setminus Z(\Sigma_\Delta)$의 각 $N_\mathbb{C}$-orbit이 $\phi_N^{-1}(c)$과 정확히 하나의 $N$-orbit에서 만남을 보인다. $N_\mathbb{C}$의 원소는 $N$의 원소와 $\xi\in\mathfrak{n}_\mathbb{R}$이 주는 $e^\xi=(e^{\xi_1},\ldots,e^{\xi_d})$의 곱으로 유일하게 적히고 $N$은 $\phi_N^{-1}(c)$을 보존하므로, 고정된 $z$에 대해 $\phi_N(e^\xi z)=c$인 $\xi$가 유일하게 존재함을 보이면 된다. 이 $\xi$는 함수
 
@@ -182,7 +182,7 @@ $$M_\Delta=\phi_N^{-1}(c)/N\rightarrow(\mathbb{C}^d\setminus Z(\Sigma_\Delta))/N
 
 이제 $\lambda_k$이 모두 정수라 하고 $D=\sum_k\lambda_kD_{\rho_k}$라 하자. $\langle x,u_k\rangle\geq-\lambda_k$으로 정의되는 $D$의 polytope은 정확히 $\Delta$이다. $\Delta$의 꼭짓점 $p$에 대응하는 $\Sigma_\Delta$의 maximal cone을 $\sigma_p$라 하면, $p\in F_k$인 $u_k$들은 $\mathbb{Z}^n$의 basis이고 $\langle p,u_k\rangle=-\lambda_k$이므로 $p\in\mathbb{Z}^n$이다. 따라서 $D$는 Cartier divisor이고 $\psi_D$는 $\sigma_p$ 위에서 $\langle p,\cdot\rangle$이다. $v\in\sigma_p$이면 $\langle x,v\rangle$은 $x\in\Delta$ 가운데 $x=p$에서 최소이고, 다른 꼭짓점 $p'$에서도 최소인 것은 $v\in\sigma_{p'}$인 것과 동치이다. 즉 $\psi_D$는 strictly convex이고, [§토러스 인자와 선다발, ⁋명제 9](/ko/math/toric_geometry/toric_divisors#prop9){: data-lid="9pb94" }에 의해 $D$는 ample이다. 우리는 위의 diffeomorphism으로 $M_\Delta$과 $X_{\Sigma_\Delta}$을 identify하고, $i/2\pi$를 곱한 curvature가 $\omega_\Delta$인 connection을 $\mathcal{O}(D)$ 위에 정의하여 $[\omega_\Delta]=c_1(\mathcal{O}(D))$임을 보인다.
 
-먼저 $\mathcal{O}(D)$의 section을 $\mathbb{C}^d$의 함수로 적는다. Quotient map을 $q:\mathbb{C}^d\setminus Z(\Sigma_\Delta)\rightarrow X_{\Sigma_\Delta}$이라 하면, [§Cox 구성과 GIT quotient, ⁋명제 9](/ko/math/toric_geometry/cox_construction#prop9)의 증명에서 $q^\ast\rchi^m=\prod_kz_k^{\langle m,u_k\rangle}$이다. 열린집합 $U\subseteq X_{\Sigma_\Delta}$ 위의 $\mathcal{O}(D)$의 section $f$에 대하여 $s=(q^\ast f)\prod_kz_k^{\lambda_k}$이라 하면, $q^\ast f$가 $N_\mathbb{C}$-불변이므로
+먼저 $\mathcal{O}(D)$의 section을 $\mathbb{C}^d$의 함수로 적는다. Quotient map을 $q:\mathbb{C}^d\setminus Z(\Sigma_\Delta)\rightarrow X_{\Sigma_\Delta}$이라 하면, [§Cox 구성과 GIT quotient, ⁋명제 9](/ko/math/toric_geometry/cox_construction#prop9){: data-lid="5eefo" }의 증명에서 $q^\ast\rchi^m=\prod_kz_k^{\langle m,u_k\rangle}$이다. 열린집합 $U\subseteq X_{\Sigma_\Delta}$ 위의 $\mathcal{O}(D)$의 section $f$에 대하여 $s=(q^\ast f)\prod_kz_k^{\lambda_k}$이라 하면, $q^\ast f$가 $N_\mathbb{C}$-불변이므로
 
 $$s(gz)=\Bigl(\prod_{k=1}^dg_k^{\lambda_k}\Bigr)s(z)\qquad(g\in N_\mathbb{C})$$
 
@@ -194,7 +194,7 @@ $$\nabla s=\dd{s}-2\pi is\alpha$$
 
 라 하자. $N$이 $s$에 작용하는 식을 $X\in\mathfrak{n}_\mathbb{R}$ 방향으로 미분하면 $\dd{s}(X_{\mathbb{C}^d})=2\pi i\langle\lambda,X\rangle s$이므로 $(\nabla s)(X_{\mathbb{C}^d})=0$이고, $\alpha$가 $N$-불변이므로 $\nabla s$는 $N$에 대하여 $s$와 같은 식으로 변한다. 따라서 $\nabla s$는 $M_\Delta$ 위의 $\mathcal{O}(D)$-값 $1$-form이고, $\nabla$는 $\mathcal{O}(D)$의 connection이다. 그 curvature를 $\phi_N^{-1}(c)$으로 pullback한 것은 $-2\pi i\dd{\alpha}=-2\pi i\omega_0$의 제한, 곧 $-2\pi iq^\ast\omega_\Delta$이고, $q^\ast$은 differential form 위에서 injective이므로 $\nabla$의 curvature는 $-2\pi i\omega_\Delta$이다.
 
-같은 line bundle의 두 connection의 차는 전역적인 $1$-form이고 curvature의 차는 그 exterior derivative이므로, curvature의 cohomology class는 connection에 무관하다. 그러므로 [\[복소기하학\] §Kodaira 매장정리, ⁋정의 3](/ko/math/complex_geometry/kodaira_embedding_theorem#def3)의 first Chern form과 비교하면
+같은 line bundle의 두 connection의 차는 전역적인 $1$-form이고 curvature의 차는 그 exterior derivative이므로, curvature의 cohomology class는 connection에 무관하다. 그러므로 [\[복소기하학\] §Kodaira 매장정리, ⁋정의 3](/ko/math/complex_geometry/kodaira_embedding_theorem#def3){: data-lid="gv1ep" }의 first Chern form과 비교하면
 
 $$c_1(\mathcal{O}(D))=\left[\frac{i}{2\pi}(-2\pi i\omega_\Delta)\right]=[\omega_\Delta]\in H^2(M_\Delta;\mathbb{R})$$
 
@@ -246,7 +246,7 @@ $$\Delta_a=\{x\in\mathbb{R}^2\mid x_1\geq0,\ x_2\geq0,\ x_1\leq1,\ x_2\leq h-a x
 
 을 생각하자 (여기서 $h>a$로 두어 다면체가 비지 않게 한다). 네 facet의 안쪽 법선은 $u_1=e_1$, $u_2=e_2$, $u_3=-e_1$, $u_4=(-a,-1)$이고, 위쪽 모서리의 기울기가 $-a$이다. 각 꼭짓점에서 만나는 두 법선의 행렬식을 보면, 가령 $(1,h-a)$에서 $\{-e_1,(-a,-1)\}$의 행렬식은 $\det\begin{pmatrix}-1&-a\\0&-1\end{pmatrix}=1$이고 나머지 꼭짓점에서도 $\pm1$이므로 $\Delta_a$은 Delzant polytope이다.
 
-이 다면체가 정의하는 symplectic toric manifold $M_{\Delta_a}$은 *Hirzebruch surface<sub>히르체브루흐 곡면</sub>* $\mathbb{F}_a=\mathbb{P}(\mathcal{O}_{\mathbb{P}^1}\oplus\mathcal{O}_{\mathbb{P}^1}(a))$이다. $a=0$이면 $\Delta_0$은 직사각형이 되어 [예시 9](#ex9){: data-lid="d7g0y" }의 $\mathbb{F}_0=\mathbb{CP}^1\times\mathbb{CP}^1$로 환원되고, $a$이 커질수록 사다리꼴이 기울어지며 위쪽 모서리의 법선 $(-a,-1)$이 비틀린다. $\beta:\mathbb{Z}^4\rightarrow\mathbb{Z}^2$은 네 법선 $e_1,e_2,-e_1,(-a,-1)$로 주어지고 그 kernel은 $\mathfrak{n}=\mathbb{Z}\cdot(1,0,1,0)\oplus\mathbb{Z}\cdot(0,1,-a,1)$이다. [명제 7](#prop7)의 증명에서와 같이 $M_{\Delta_a}$은 $\mathbb{C}^4\setminus Z(\Sigma_{\Delta_a})$을 $N_\mathbb{C}\cong(\mathbb{C}^\ast)^2$의 action
+이 다면체가 정의하는 symplectic toric manifold $M_{\Delta_a}$은 *Hirzebruch surface<sub>히르체브루흐 곡면</sub>* $\mathbb{F}_a=\mathbb{P}(\mathcal{O}_{\mathbb{P}^1}\oplus\mathcal{O}_{\mathbb{P}^1}(a))$이다. $a=0$이면 $\Delta_0$은 직사각형이 되어 [예시 9](#ex9){: data-lid="d7g0y" }의 $\mathbb{F}_0=\mathbb{CP}^1\times\mathbb{CP}^1$로 환원되고, $a$이 커질수록 사다리꼴이 기울어지며 위쪽 모서리의 법선 $(-a,-1)$이 비틀린다. $\beta:\mathbb{Z}^4\rightarrow\mathbb{Z}^2$은 네 법선 $e_1,e_2,-e_1,(-a,-1)$로 주어지고 그 kernel은 $\mathfrak{n}=\mathbb{Z}\cdot(1,0,1,0)\oplus\mathbb{Z}\cdot(0,1,-a,1)$이다. [명제 7](#prop7){: data-lid="3357u" }의 증명에서와 같이 $M_{\Delta_a}$은 $\mathbb{C}^4\setminus Z(\Sigma_{\Delta_a})$을 $N_\mathbb{C}\cong(\mathbb{C}^\ast)^2$의 action
 
 $$(s,r)\cdot(z_1,z_2,z_3,z_4)=(sz_1,rz_2,sr^{-a}z_3,rz_4)$$
 

@@ -60,7 +60,7 @@ $$V(t) := \left.\frac{\partial \Gamma}{\partial s}\right\vert_{s = 0}(t) \in T_{
 
 {% diagram Math/Riemannian_Geometry/Geodesics-2.svg width="20.49em" alt="끝점 γ(a), γ(b)를 고정한 변분 곡선족 γ_s(t)=Γ(s,t)와, γ 위의 속도벡터 γ̇(t) 및 양 끝에서 소멸하는 변분장 V(t)" %}
 
-이제 곡선을 따른 미분을 명시하기 위해, $\Gamma$를 따라 정의된 vector field $\partial_t \Gamma$와 $\partial_s \Gamma$를 생각한다. Levi-Civita connection $\nabla$는 곡선을 따른 covariant derivative $D_t, D_s$를 유도하며 ([§레비-치비타 접속, §§리만 계량과의 호환성](/ko/math/riemannian_geometry/Levi-Civita_connection#리만-계량과의-호환성)), $\Gamma$의 좌표성분에 대한 직접적인 계산으로부터 다음의 *대칭 보조정리*
+이제 곡선을 따른 미분을 명시하기 위해, $\Gamma$를 따라 정의된 vector field $\partial_t \Gamma$와 $\partial_s \Gamma$를 생각한다. Levi-Civita connection $\nabla$는 곡선을 따른 covariant derivative $D_t, D_s$를 유도하며 ([§레비-치비타 접속, §§리만 계량과의 호환성](/ko/math/riemannian_geometry/Levi-Civita_connection#리만-계량과의-호환성){: data-lid="k5p56" }), $\Gamma$의 좌표성분에 대한 직접적인 계산으로부터 다음의 *대칭 보조정리*
 
 $$D_s \partial_t \Gamma = D_t \partial_s \Gamma$$
 
@@ -79,7 +79,7 @@ $$\left.\frac{d}{\dd{s}}\right\vert_{s = 0} E(\gamma_s) = -\int_a^b \langle V(t)
 :::
 
 ::: 증명
-$E(\gamma_s) = \frac{1}{2}\int_a^b \langle \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t}$이므로 적분기호 안에서 $s$에 대해 미분하면, $\nabla$가 metric과 compatible, 즉 [§레비-치비타 접속, ⁋정의 1](/ko/math/riemannian_geometry/Levi-Civita_connection#def1){: data-lid="x0m19" }의 식이 [§레비-치비타 접속, ⁋명제 2](/ko/math/riemannian_geometry/Levi-Civita_connection#prop2)의 증명에서와 같이 곡선을 따른 미분 $D_s$에 대해서도 성립하므로
+$E(\gamma_s) = \frac{1}{2}\int_a^b \langle \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t}$이므로 적분기호 안에서 $s$에 대해 미분하면, $\nabla$가 metric과 compatible, 즉 [§레비-치비타 접속, ⁋정의 1](/ko/math/riemannian_geometry/Levi-Civita_connection#def1){: data-lid="x0m19" }의 식이 [§레비-치비타 접속, ⁋명제 2](/ko/math/riemannian_geometry/Levi-Civita_connection#prop2){: data-lid="8kkfa" }의 증명에서와 같이 곡선을 따른 미분 $D_s$에 대해서도 성립하므로
 
 $$\frac{d}{\dd{s}} E(\gamma_s) = \frac{1}{2}\int_a^b \partial_s \langle \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t} = \int_a^b \langle D_s \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t}$$
 
@@ -184,7 +184,7 @@ $$A = \{t \in J \mid \gamma_1(t) = \gamma_2(t) \text{ and } \dot{\gamma}_1(t) = 
 는 $t_0$을 포함하고, 연속성에 의해 $J$에서 닫혀 있다. 또한 임의의 $t \in A$에 대하여 $\gamma_1(t)$ 근방의 local coordinate에서 Picard-Lindelöf 정리의 유일성을 적용하면 $\gamma_1$과 $\gamma_2$가 $t$의 근방에서 일치하므로, $A$는 $J$에서 열려 있다. $J$가 connected이므로 $A = J$이고, 두 측지선은 정의역의 공통부분에서 일치한다.
 :::
 
-위 정리의 해가 정의되는 구간 $I$는 일반적으로 $\mathbb{R}$ 전체가 아닐 수 있다. 임의의 시간에 대해 측지선이 항상 정의되는 manifold를 *geodesically complete<sub>측지적으로 완비된</sub>*, 혹은 간단히 *complete*라 부른다. Connected manifold의 경우 이는 거리공간 $(M, d_g)$의 완비성과 동치이며, 이를 [§지수사상, ⁋정리 13](/ko/math/riemannian_geometry/exponential_map#thm13)에서 증명한다. 측지선의 정의역을 최대한 늘려 얻는 자료가 exponential map의 출발점이 된다 ([참고 10](#rmk10){: data-lid="qxlmh" }).
+위 정리의 해가 정의되는 구간 $I$는 일반적으로 $\mathbb{R}$ 전체가 아닐 수 있다. 임의의 시간에 대해 측지선이 항상 정의되는 manifold를 *geodesically complete<sub>측지적으로 완비된</sub>*, 혹은 간단히 *complete*라 부른다. Connected manifold의 경우 이는 거리공간 $(M, d_g)$의 완비성과 동치이며, 이를 [§지수사상, ⁋정리 13](/ko/math/riemannian_geometry/exponential_map#thm13){: data-lid="g7bwz" }에서 증명한다. 측지선의 정의역을 최대한 늘려 얻는 자료가 exponential map의 출발점이 된다 ([참고 10](#rmk10){: data-lid="qxlmh" }).
 
 ## 예시
 
@@ -207,7 +207,7 @@ $$\gamma(t) = (\cos t) p + (\sin t) v$$
 
 $$\ddot{\gamma}(t) = -(\cos t) p - (\sin t) v = -\gamma(t)$$
 
-이다. 한편 $S^2$의 점 $\gamma(t)$에서 unit normal vector는 위치벡터 $\gamma(t)$ 자신이므로, $\ddot{\gamma}(t) = -\gamma(t)$는 모든 $t$에서 $T_{\gamma(t)} S^2$에 수직이다. [§레비-치비타 접속, ⁋명제 11](/ko/math/riemannian_geometry/Levi-Civita_connection#prop11)에 의해 $D_t \dot{\gamma}$는 $\ddot{\gamma}$를 $T_{\gamma(t)} S^2$ 위로 정사영한 것이므로 $D_t \dot{\gamma} = 0$이다. 따라서 대원은 측지선이며, [정리 7](#thm7){: data-lid="npmy0" }의 유일성에 의해 $S^2$의 측지선은 정확히 대원들 (을 일정한 속력으로 매개화한 곡선들) 임을 알 수 있다.
+이다. 한편 $S^2$의 점 $\gamma(t)$에서 unit normal vector는 위치벡터 $\gamma(t)$ 자신이므로, $\ddot{\gamma}(t) = -\gamma(t)$는 모든 $t$에서 $T_{\gamma(t)} S^2$에 수직이다. [§레비-치비타 접속, ⁋명제 11](/ko/math/riemannian_geometry/Levi-Civita_connection#prop11){: data-lid="f7glu" }에 의해 $D_t \dot{\gamma}$는 $\ddot{\gamma}$를 $T_{\gamma(t)} S^2$ 위로 정사영한 것이므로 $D_t \dot{\gamma} = 0$이다. 따라서 대원은 측지선이며, [정리 7](#thm7){: data-lid="npmy0" }의 유일성에 의해 $S^2$의 측지선은 정확히 대원들 (을 일정한 속력으로 매개화한 곡선들) 임을 알 수 있다.
 :::
 
 [예시 9](#ex9){: data-lid="bajro" }에서 사용한 정사영은 [§리만 계량, §§Normal bundle](/ko/math/riemannian_geometry/Riemannian_metric#normal-bundle){: data-lid="szp2l" }에서 도입한 tangential-normal 분해를 곡선의 가속도에 적용한 것이다. 이 관찰은 일반적인 embedded submanifold의 측지선을 다룰 때 핵심적인 도구가 된다.

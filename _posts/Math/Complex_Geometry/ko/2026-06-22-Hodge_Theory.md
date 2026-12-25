@@ -254,7 +254,7 @@ $$
 대칭을 본다. 계량 $g$가 실계량이고 $X$가 Kähler이므로 Laplace 작용소 $\Delta_d$는 실작용소이고 복소켤레와 교환한다. 곧 $\alpha$가 조화이면 $\bar{\alpha}$도 조화이다. 한편 복소켤레는 $(p,q)$-형식을 $(q,p)$-형식으로 보낸다 (좌표에서 $\overline{\dd{z_I} \wedge \dd{\bar{z}_J}} = \dd{\bar{z}_I} \wedge \dd{z_J}$이므로 holomorphic·antiholomorphic index가 맞바뀐다). 따라서 켤레사상 $\alpha \mapsto \bar{\alpha}$는 $\mathcal{H}^{p,q}_{\bar{\partial}}(X)$를 $\mathcal{H}^{q,p}_{\bar{\partial}}(X)$로 보내는 $\mathbb{R}$-선형 동형(반선형 $\mathbb{C}$-동형)이다. 이것이 cohomology 수준에서 $\overline{H^{p,q}(X)} = H^{q,p}(X)$를 준다. 반선형 동형은 복소차원을 보존하므로 $h^{p,q}(X) = \dim_{\mathbb{C}} H^{p,q}(X) = \dim_{\mathbb{C}} H^{q,p}(X) = h^{q,p}(X)$이다.
 :::
 
-Hodge 분해는 [§돌보 코호몰로지](/ko/math/complex_geometry/dolbeault_cohomology){: data-lid="57gf7" }에서 예고한 등식 $H^k_{\mathrm{dR}}(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}$가 콤팩트 Kähler manifold에서 정확히 성립함을 확인해 준다. 결정적으로 이 분해는 Kähler 조건에 의존한다. 일반 콤팩트 complex manifold에서는 위 direct sum이나 Hodge symmetry가 성립하지 않을 수 있다. 가령 대각성분이 $1$인 $3 \times 3$ upper triangular 복소행렬의 group을 Gaussian integer 성분의 subgroup으로 나눈 Iwasawa manifold를 생각하자. 행렬의 $(1,2)$, $(2,3)$, $(1,3)$-성분을 $z_1,z_2,z_3$이라 하면 $\dd{z_1}$, $\dd{z_2}$, $\dd{z_3}-z_1\dd{z_2}$는 왼쪽에서의 곱에 불변이므로 이 manifold 위의 holomorphic $1$-form을 정의하는데, $\dd{(\dd{z_3}-z_1\dd{z_2})}=-\dd{z_1}\wedge\dd{z_2}$이므로 셋째는 닫혀 있지 않다. 한편 콤팩트 Kähler manifold의 holomorphic $p$-form $\alpha$는 $\bar{\partial}\alpha=0$과 (degree 때문에) $\bar{\partial}^\ast\alpha=0$을 만족하여 $\Delta_{\bar{\partial}}\alpha=0$이므로 [정리 7](#thm7)과 [명제 5](#prop5)에 의하여 닫혀 있다. 따라서 Iwasawa manifold는 Kähler 계량을 갖지 않는다. 실제로 이 manifold의 Dolbeault cohomology의 차원은 $h^{1,0} = 3$, $h^{0,1} = 2$이고 $b_1 = 4$이므로 direct sum이 깨진다. 또 Hopf 곡면은 $h^{1,0} = 0$, $h^{0,1} = 1$이므로 Hodge symmetry가 깨지고, 역시 Kähler 계량을 가질 수 없다. 이 두 manifold의 Hodge 수의 값은 계산 없이 받아들인다. Hodge symmetry는 holomorphic과 antiholomorphic을 맞바꾸는 복소켤레가 cohomology에 남기는 흔적으로, 이로부터 Hodge 수의 표가 대각선에 대해 대칭이 된다.
+Hodge 분해는 [§돌보 코호몰로지](/ko/math/complex_geometry/dolbeault_cohomology){: data-lid="57gf7" }에서 예고한 등식 $H^k_{\mathrm{dR}}(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}$가 콤팩트 Kähler manifold에서 정확히 성립함을 확인해 준다. 결정적으로 이 분해는 Kähler 조건에 의존한다. 일반 콤팩트 complex manifold에서는 위 direct sum이나 Hodge symmetry가 성립하지 않을 수 있다. 가령 대각성분이 $1$인 $3 \times 3$ upper triangular 복소행렬의 group을 Gaussian integer 성분의 subgroup으로 나눈 Iwasawa manifold를 생각하자. 행렬의 $(1,2)$, $(2,3)$, $(1,3)$-성분을 $z_1,z_2,z_3$이라 하면 $\dd{z_1}$, $\dd{z_2}$, $\dd{z_3}-z_1\dd{z_2}$는 왼쪽에서의 곱에 불변이므로 이 manifold 위의 holomorphic $1$-form을 정의하는데, $\dd{(\dd{z_3}-z_1\dd{z_2})}=-\dd{z_1}\wedge\dd{z_2}$이므로 셋째는 닫혀 있지 않다. 한편 콤팩트 Kähler manifold의 holomorphic $p$-form $\alpha$는 $\bar{\partial}\alpha=0$과 (degree 때문에) $\bar{\partial}^\ast\alpha=0$을 만족하여 $\Delta_{\bar{\partial}}\alpha=0$이므로 [정리 7](#thm7){: data-lid="p3fpp" }과 [명제 5](#prop5){: data-lid="0rwqj" }에 의하여 닫혀 있다. 따라서 Iwasawa manifold는 Kähler 계량을 갖지 않는다. 실제로 이 manifold의 Dolbeault cohomology의 차원은 $h^{1,0} = 3$, $h^{0,1} = 2$이고 $b_1 = 4$이므로 direct sum이 깨진다. 또 Hopf 곡면은 $h^{1,0} = 0$, $h^{0,1} = 1$이므로 Hodge symmetry가 깨지고, 역시 Kähler 계량을 가질 수 없다. 이 두 manifold의 Hodge 수의 값은 계산 없이 받아들인다. Hodge symmetry는 holomorphic과 antiholomorphic을 맞바꾸는 복소켤레가 cohomology에 남기는 흔적으로, 이로부터 Hodge 수의 표가 대각선에 대해 대칭이 된다.
 
 ## 위상적 귀결
 
@@ -321,7 +321,7 @@ $$
 L([\alpha]) = [\omega \wedge \alpha] = [\omega] \cup [\alpha]
 $$
 
-로 정의한다. 또 [정리 6](#thm6)의 동형 $H^\bullet(X,\mathbb{C})\cong\mathcal{H}^\bullet_d(X)$를 통해 $L$을 조화형식 위의 작용소로 보았을 때, 그 $L^2$-수반작용소 $\Lambda : H^k(X, \mathbb{C}) \rightarrow H^{k-2}(X, \mathbb{C})$를 *contraction operator<sub>축약 연산자</sub>*라 한다.
+로 정의한다. 또 [정리 6](#thm6){: data-lid="ubsjh" }의 동형 $H^\bullet(X,\mathbb{C})\cong\mathcal{H}^\bullet_d(X)$를 통해 $L$을 조화형식 위의 작용소로 보았을 때, 그 $L^2$-수반작용소 $\Lambda : H^k(X, \mathbb{C}) \rightarrow H^{k-2}(X, \mathbb{C})$를 *contraction operator<sub>축약 연산자</sub>*라 한다.
 :::
 
 연산자 $L$이 cohomology에서 잘 정의됨은 $\omega$가 닫힌형식이라 닫힌형식을 닫힌형식으로, 완전형식을 완전형식으로 보내기 때문이다. $L$은 degree를 $2$씩 올리며, $\omega$가 실 $(1,1)$-형식이므로 $H^{p,q}$를 $H^{p+1, q+1}$로 보내 Hodge 분해와 어울린다. 형식 수준에서 $L$과 $\Lambda = L^\ast$는 [§Kähler manifold, ⁋정리 12](/ko/math/complex_geometry/kahler_manifolds#thm12){: data-lid="6kjl3" }에 나온 바로 그 작용소들이다. 이들이 cohomology에 작용하려면 조화형식을 조화형식으로 보내야 한다. $\partial\omega=0$이고 $\omega$의 degree가 짝수이므로 $[L,\partial]=0$이고, $[\Lambda,\partial]=i\bar{\partial}^\ast$의 양변의 수반을 취하면 $[\partial^\ast,L]=-i\bar{\partial}$이다. 따라서
@@ -330,7 +330,7 @@ $$
 [\Delta_\partial,L]=\partial[\partial^\ast,L]+[\partial^\ast,L]\partial=-i(\partial\bar{\partial}+\bar{\partial}\partial)=0
 $$
 
-이고, $\Delta_\partial$가 self-adjoint이므로 수반을 취하면 $[\Delta_\partial,\Lambda]=0$이다. [정리 7](#thm7)에 의하여 $\Delta_d=2\Delta_\partial$이므로 $L$과 $\Lambda$는 모두 $\mathcal{H}^\bullet_d(X)$를 보존한다. 형식 수준의 $\Lambda$를 $\mathcal{H}^\bullet_d(X)$로 제한한 것은 $L$을 제한한 것의 수반작용소이므로, 이는 [정의 12](#def12)의 $\Lambda$와 같다. 이제 다음이 성립한다.
+이고, $\Delta_\partial$가 self-adjoint이므로 수반을 취하면 $[\Delta_\partial,\Lambda]=0$이다. [정리 7](#thm7){: data-lid="abzm4" }에 의하여 $\Delta_d=2\Delta_\partial$이므로 $L$과 $\Lambda$는 모두 $\mathcal{H}^\bullet_d(X)$를 보존한다. 형식 수준의 $\Lambda$를 $\mathcal{H}^\bullet_d(X)$로 제한한 것은 $L$을 제한한 것의 수반작용소이므로, 이는 [정의 12](#def12){: data-lid="c4ski" }의 $\Lambda$와 같다. 이제 다음이 성립한다.
 
 ::: 정리 13 (Hard Lefschetz 정리)
 $X$를 콤팩트 Kähler manifold, $n = \dim_{\mathbb{C}} X$라 하자. 그러면 각 $0 \leq k \leq n$에 대하여 $L$의 거듭제곱
@@ -357,7 +357,7 @@ $$
 
 이다. $j\neq l$이면 $L_j$와 $\Lambda_l$은 교환하므로 $H=\sum_j[L_j,\Lambda_j]$이다. $\beta$를 $\dd{z_j}$와 $\dd{\bar{z}_j}$를 포함하지 않는 형식이라 하면 $\Lambda_jL_j\beta=\frac{1}{4}\bar{i}_ji_je_j\bar{e}_j\beta=\beta$이고 $\Lambda_j\beta=0$이므로 $[L_j,\Lambda_j]$는 $\beta$를 $-\beta$로, $\dd{z_j}\wedge\dd{\bar{z}_j}\wedge\beta$를 자기 자신으로 보내며, $\dd{z_j}\wedge\beta$와 $\dd{\bar{z}_j}\wedge\beta$에서는 $L_j$와 $\Lambda_j$가 모두 $0$이므로 $0$이다. 즉 $[L_j,\Lambda_j]$는 형식에 나타나는 $\dd{z_j}$와 $\dd{\bar{z}_j}$의 개수에서 $1$을 뺀 수를 곱한다. 이를 $j=1,\ldots,n$에 대하여 더하면 $H=k-n$이다.
 
-$L$과 $\Lambda$는 degree를 각각 $2$만큼 올리고 내리므로 $[H,L]=2L$이고 $[H,\Lambda]=-2\Lambda$이다. 따라서 $e=L$, $f=\Lambda$, $h=H$는 $\mathcal{H}^\bullet_d(X)=\bigoplus_k\mathcal{H}^k_d(X)$ 위에 $\mathfrak{sl}_2$의 representation을 정의하고, [정리 6](#thm6)에 의하여 이는 유한차원이며 $H^k(X,\mathbb{C})$는 weight $k-n$인 weight space이다. [\[리 이론\] §sl₂의 표현론, ⁋정리 9](/ko/math/lie_theory/representations_of_sl2#thm9)와 [\[리 이론\] §sl₂의 표현론, ⁋명제 6](/ko/math/lie_theory/representations_of_sl2#prop6)에 의하여 이 representation은 [\[리 이론\] §sl₂의 표현론, ⁋정의 5](/ko/math/lie_theory/representations_of_sl2#def5)의 $V(m)$들의 direct sum이므로, 각각의 $V(m)$에서 확인하면 된다.
+$L$과 $\Lambda$는 degree를 각각 $2$만큼 올리고 내리므로 $[H,L]=2L$이고 $[H,\Lambda]=-2\Lambda$이다. 따라서 $e=L$, $f=\Lambda$, $h=H$는 $\mathcal{H}^\bullet_d(X)=\bigoplus_k\mathcal{H}^k_d(X)$ 위에 $\mathfrak{sl}_2$의 representation을 정의하고, [정리 6](#thm6){: data-lid="zc2t9" }에 의하여 이는 유한차원이며 $H^k(X,\mathbb{C})$는 weight $k-n$인 weight space이다. [\[리 이론\] §sl₂의 표현론, ⁋정리 9](/ko/math/lie_theory/representations_of_sl2#thm9){: data-lid="lmek0" }와 [\[리 이론\] §sl₂의 표현론, ⁋명제 6](/ko/math/lie_theory/representations_of_sl2#prop6){: data-lid="y1www" }에 의하여 이 representation은 [\[리 이론\] §sl₂의 표현론, ⁋정의 5](/ko/math/lie_theory/representations_of_sl2#def5){: data-lid="9abom" }의 $V(m)$들의 direct sum이므로, 각각의 $V(m)$에서 확인하면 된다.
 
 $V(m)$의 weight는 $-m,-m+2,\ldots,m$이고 각 weight space는 $1$차원이며, $e$는 weight가 $m$보다 작은 weight space를 다음 weight space로 보내는 isomorphism이다. 따라서 $0\leq r$에 대하여 $e^r$은 weight $-r$인 공간을 weight $r$인 공간으로 보내는 isomorphism이고 ($r>m$이거나 $r\not\equiv m\pmod 2$이면 두 공간이 모두 $0$이다), $r=n-k$로 두면 첫째 주장을 얻는다. 또 $r\geq 0$에 대하여 $V(m)$의 weight $-r$인 $0$이 아닌 벡터가 $e^{r+1}$에 의해 $0$이 되는 것은 $m=r$인 것과 동치이다. 즉 $k\leq n$일 때 $P^k$는 $V(n-k)$와 isomorphic한 성분들의 lowest weight space들의 direct sum이다. $V(m)$에서 lowest weight space의 $e^j$에 의한 image는 weight $-m+2j$인 weight space이므로, 모든 성분에 대하여 weight가 $k-n$인 부분을 모으면 $H^k(X,\mathbb{C})=\bigoplus_{j\geq 0}L^jP^{k-2j}$이다.
 :::
@@ -366,7 +366,7 @@ Hard Lefschetz 정리의 한 가지 즉각적 귀결은 Betti 수의 단봉성, 
 
 ## $\partial\bar{\partial}$-보조정리
 
-콤팩트 Kähler manifold에서 두 실 $(1,1)$-형식이 같은 cohomology class를 가지면 그 차이는 어떤 실 $1$-형식의 exterior derivative이다. [정리 7](#thm7)을 쓰면 이 차이를 함수 하나로 나타낼 수 있다.
+콤팩트 Kähler manifold에서 두 실 $(1,1)$-형식이 같은 cohomology class를 가지면 그 차이는 어떤 실 $1$-형식의 exterior derivative이다. [정리 7](#thm7){: data-lid="zktcm" }을 쓰면 이 차이를 함수 하나로 나타낼 수 있다.
 
 ::: 보조정리 14 ($\partial\bar{\partial}$-보조정리)
 $X$를 콤팩트 Kähler manifold라 하고, $\eta$를 $d$-exact인 실 $(1,1)$-형식이라 하자. 그럼 $\eta=i\partial\bar{\partial}F$를 만족하는 smooth function $F:X\rightarrow\mathbb{R}$이 존재한다.
@@ -381,7 +381,7 @@ $$
 \gamma=\gamma_0+\partial f+\partial^\ast\xi,\qquad \Delta_\partial\gamma_0=0
 $$
 
-인 smooth complex function $f$와 $\xi\in\Omega^{2,0}(X)$가 존재한다. [정리 7](#thm7)에 의하여 $\Delta_{\bar{\partial}}\gamma_0=0$이므로 $\bar{\partial}\gamma_0=0$이다. 또 [정리 7](#thm7)의 증명에서 $\bar{\partial}\partial^\ast=-\partial^\ast\bar{\partial}$임을 보았으므로
+인 smooth complex function $f$와 $\xi\in\Omega^{2,0}(X)$가 존재한다. [정리 7](#thm7){: data-lid="tnoj9" }에 의하여 $\Delta_{\bar{\partial}}\gamma_0=0$이므로 $\bar{\partial}\gamma_0=0$이다. 또 [정리 7](#thm7){: data-lid="vek1l" }의 증명에서 $\bar{\partial}\partial^\ast=-\partial^\ast\bar{\partial}$임을 보았으므로
 
 $$
 \eta=\bar{\partial}\gamma=\bar{\partial}\partial f-\partial^\ast\bar{\partial}\xi
@@ -390,7 +390,7 @@ $$
 이다. $\partial\eta=0$이고 $\partial\bar{\partial}\partial f=-\bar{\partial}\partial^2f=0$이므로 $\partial\partial^\ast\bar{\partial}\xi=0$이고, 따라서 $\lVert\partial^\ast\bar{\partial}\xi\rVert^2=(\partial\partial^\ast\bar{\partial}\xi,\bar{\partial}\xi)=0$이다. 그러므로 $\eta=\bar{\partial}\partial f=i\partial\bar{\partial}(if)$이다. $\overline{i\partial\bar{\partial}u}=-i\bar{\partial}\partial\bar{u}=i\partial\bar{\partial}\bar{u}$이고 $\eta$가 real form이므로, 양변의 실수부를 취하면 $if$의 실수부 $F$에 대하여 $\eta=i\partial\bar{\partial}F$이다.
 :::
 
-두 Kähler 형식 $\omega$와 $\omega'$이 같은 Kähler class를 가지면 [보조정리 14](#lem14)에 의하여 $\omega'=\omega+i\partial\bar{\partial}F$이다. 즉 주어진 Kähler class 안의 Kähler 형식들은 실함수 하나로 매개된다.
+두 Kähler 형식 $\omega$와 $\omega'$이 같은 Kähler class를 가지면 [보조정리 14](#lem14){: data-lid="fwx8o" }에 의하여 $\omega'=\omega+i\partial\bar{\partial}F$이다. 즉 주어진 Kähler class 안의 Kähler 형식들은 실함수 하나로 매개된다.
 
 ---
 

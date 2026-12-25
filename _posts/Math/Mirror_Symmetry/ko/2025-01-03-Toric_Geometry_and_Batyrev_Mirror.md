@@ -30,7 +30,7 @@ $$f_\Delta(\x) = \sum_{i=0}^{s} c_i \x^{m_i} \in \mathbb{C}[M]$$
 여기서 $c_i \in \mathbb{C}$는 일반적인 계수이고, $\x^{m_i}$는 character $\chi^{m_i} : T_N \rightarrow \mathbb{C}^\ast$에 해당하는 monomial이다. $f_\Delta = 0$으로 정의되는 $T_N$의 부분다양체를 ambient $X_\Delta$ 안으로 취한 closure를 $Y_\Delta$라 하면, 일반적인 $c_i$에 대해 $Y_\Delta$는 canonical Gorenstein singularity만을 갖고 canonical divisor가 trivial한 *Calabi-Yau variety<sub>칼라비-야우 다양체</sub>*가 된다 ([Bat]).
 :::
 
-여기서 normal Gorenstein variety가 *canonical singularity*만을 갖는다는 것은, 임의의 resolution의 discrepancy $a_i$가 모두 $0$ 이상인 것이다. ([\[토릭 기하학\] §파노 다양체, ⁋정의 8](/ko/math/toric_geometry/reflexive_polytope_fano#def8) 앞의 논의)
+여기서 normal Gorenstein variety가 *canonical singularity*만을 갖는다는 것은, 임의의 resolution의 discrepancy $a_i$가 모두 $0$ 이상인 것이다. ([\[토릭 기하학\] §파노 다양체, ⁋정의 8](/ko/math/toric_geometry/reflexive_polytope_fano#def8){: data-lid="8ml35" } 앞의 논의)
 
 Batyrev의 핵심 관찰은 다음과 같다. $\Delta$가 reflexive이면 $\Delta^\circ$ 또한 reflexive이므로, 동일한 construction을 $\Delta^\circ$에 대해 반복하여 mirror Calabi-Yau $Y_{\Delta^\circ}$를 얻는다. 즉 $\Delta^\circ$의 lattice points로부터 toric variety $X_{\Delta^\circ}$ 위의 anticanonical section을 정의하고, 그 zero locus를 취한다.
 
@@ -42,7 +42,7 @@ $$E(Z;u,v)=\sum_{p,q}\sum_k(-1)^kh^{p,q}\bigl(H^k_c(Z;\mathbb{C})\bigr)u^pv^q$$
 
 $$E_{\mathrm{st}}(Y;u,v)=\sum_{J\subseteq I}E(D_J^\circ;u,v)\prod_{j\in J}\frac{uv-1}{(uv)^{a_j+1}-1}$$
 
-은 $\pi$의 선택에 의존하지 않는다는 것이 알려져 있다. 만일 이 식이 polynomial이라면, $u^pv^q$의 계수에 $(-1)^{p+q}$를 곱한 것을 $Y$의 *stringy Hodge number*라 부르고 $h^{p,q}_{\mathrm{st}}(Y)$로 적는다. $Y_\Delta$의 경우 이 식은 항상 polynomial이다. 특히 $\pi$가 crepant라면 ([\[토릭 기하학\] §파노 다양체, ⁋정의 8](/ko/math/toric_geometry/reflexive_polytope_fano#def8)) 모든 $a_j$가 $0$이어서 위의 식은 $\sum_JE(D_J^\circ;u,v)=E(Z;u,v)$가 되므로, $h^{p,q}_{\mathrm{st}}(Y)=h^{p,q}(Z)$이다.
+은 $\pi$의 선택에 의존하지 않는다는 것이 알려져 있다. 만일 이 식이 polynomial이라면, $u^pv^q$의 계수에 $(-1)^{p+q}$를 곱한 것을 $Y$의 *stringy Hodge number*라 부르고 $h^{p,q}_{\mathrm{st}}(Y)$로 적는다. $Y_\Delta$의 경우 이 식은 항상 polynomial이다. 특히 $\pi$가 crepant라면 ([\[토릭 기하학\] §파노 다양체, ⁋정의 8](/ko/math/toric_geometry/reflexive_polytope_fano#def8){: data-lid="9w3tc" }) 모든 $a_j$가 $0$이어서 위의 식은 $\sum_JE(D_J^\circ;u,v)=E(Z;u,v)$가 되므로, $h^{p,q}_{\mathrm{st}}(Y)=h^{p,q}(Z)$이다.
 
 ::: 명제 2 (Batyrev mirror symmetry)
 $\dim X_\Delta = n \ge 4$이고 $\Delta$가 reflexive polytope라 하자. $\Delta$와 그 dual $\Delta^\circ$로부터 얻어지는 Calabi-Yau pair $(Y_\Delta, Y_{\Delta^\circ})$의 *stringy* Hodge number는 다음 mirror symmetry를 만족한다:

@@ -15,11 +15,11 @@ published: false
 
 ---
 
-Compact Riemann surface 위의 holomorphic function은 상수뿐이다. ([\[복소기하학\] §복소다양체, ⁋정리 14](/ko/math/complex_geometry/complex_manifolds#thm14)) 따라서 compact Riemann surface를 함수를 통해 살펴보기 위해서는 극을 허용해야 한다. 이 글에서 우리는 유리형함수를 정의하고, [§리만 곡면](/ko/math/riemann_surfaces/riemann_surfaces)에서 살펴본 예시들 위에 어떤 유리형함수가 존재하는지를 살펴본다.
+Compact Riemann surface 위의 holomorphic function은 상수뿐이다. ([\[복소기하학\] §복소다양체, ⁋정리 14](/ko/math/complex_geometry/complex_manifolds#thm14){: data-lid="d17c4" }) 따라서 compact Riemann surface를 함수를 통해 살펴보기 위해서는 극을 허용해야 한다. 이 글에서 우리는 유리형함수를 정의하고, [§리만 곡면](/ko/math/riemann_surfaces/riemann_surfaces){: data-lid="htvwh" }에서 살펴본 예시들 위에 어떤 유리형함수가 존재하는지를 살펴본다.
 
 ## 유리형함수와 order
 
-유리형함수는 $\mathbb{C}$의 열린집합 위에서 이미 정의하였으므로 ([\[복소해석학\] §편각원리와 Rouché 정리, ⁋정의 1](/ko/math/complex_analysis/argument_principle#def1)) 이를 chart를 통해 옮기면 된다.
+유리형함수는 $\mathbb{C}$의 열린집합 위에서 이미 정의하였으므로 ([\[복소해석학\] §편각원리와 Rouché 정리, ⁋정의 1](/ko/math/complex_analysis/argument_principle#def1){: data-lid="5au0w" }) 이를 chart를 통해 옮기면 된다.
 
 ::: 정의 1
 Riemann surface $X$ 위의 *유리형함수<sub>meromorphic function</sub>* $f$는 $X$ 안에 limit point를 갖지 않는 적당한 subset $P\subseteq X$에 대하여 $X\setminus P$에서 정의된 holomorphic function으로서, $X$의 임의의 chart $\varphi:U\rightarrow \mathbb{C}$에 대하여 $f\circ\varphi^{-1}$이 $\varphi(U)$ 위의 유리형함수인 것이다. $X$ 위의 유리형함수들의 모임을 $\mathcal{M}(X)$로 적는다.
@@ -27,7 +27,7 @@ Riemann surface $X$ 위의 *유리형함수<sub>meromorphic function</sub>* $f$�
 
 여기서 두 유리형함수가 유한 개의 점, 혹은 더 일반적으로 limit point를 갖지 않는 집합을 제외한 곳에서 일치하면 이들을 같은 것으로 본다.
 
-$X$ 위의 유리형함수 $f$와 점 $p\in X$를 생각하고, $p$를 중심으로 하는 local coordinate $z$를 택하자. $f$가 $p$의 근방에서 항등적으로 $0$이 아니라면 $f$는 $p$의 근방에서 유일한 정수 $k$와 $u(0)\neq 0$을 만족하는 holomorphic function $u$에 대하여 $f=z^ku(z)$로 나타난다. ([\[복소해석학\] §멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6), [\[복소해석학\] §고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6)) 만일 $w$가 $p$를 중심으로 하는 또 다른 local coordinate라면, transition map $z=T(w)$는 $T(0)=0$과 $T'(0)\neq 0$을 만족하므로 $v(0)\neq 0$인 holomorphic function $v$에 대하여 $T(w)=wv(w)$이고,
+$X$ 위의 유리형함수 $f$와 점 $p\in X$를 생각하고, $p$를 중심으로 하는 local coordinate $z$를 택하자. $f$가 $p$의 근방에서 항등적으로 $0$이 아니라면 $f$는 $p$의 근방에서 유일한 정수 $k$와 $u(0)\neq 0$을 만족하는 holomorphic function $u$에 대하여 $f=z^ku(z)$로 나타난다. ([\[복소해석학\] §멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="8vof8" }, [\[복소해석학\] §고립특이점과 Laurent 급수, ⁋명제 6](/ko/math/complex_analysis/isolated_singularities#prop6){: data-lid="tgac2" }) 만일 $w$가 $p$를 중심으로 하는 또 다른 local coordinate라면, transition map $z=T(w)$는 $T(0)=0$과 $T'(0)\neq 0$을 만족하므로 $v(0)\neq 0$인 holomorphic function $v$에 대하여 $T(w)=wv(w)$이고,
 
 $$f=T(w)^ku(T(w))=w^k\cdot v(w)^ku(T(w))$$
 
@@ -72,7 +72,7 @@ $A=\{p\in X\mid \ord_p(f)=\infty\}$라 하자. 정의에 의하여 $A$는 열린
 $\mathcal{M}(X)$는 field이다. 또, $0$이 아닌 $f\in\mathcal{M}(X)$의 zero와 극들의 집합은 $X$ 안에 limit point를 갖지 않으며, 특히 $X$가 compact라면 이는 유한집합이다.
 :::
 ::: 증명
-[정리 5](#thm5)의 증명에서 $f\neq 0$이면 $A=\emptyset$이고, 이 경우 모든 점 $p$는 자기 자신을 제외하고는 zero와 극을 포함하지 않는 근방을 가지므로 둘째 주장이 성립한다. Compact space의 무한집합은 항상 limit point를 가지므로 마지막 주장도 성립한다. 이제 $f\neq 0$이라면 $p$ 근방에서 $1/f=z^{-k}u^{-1}$이므로 $1/f$ 또한 유리형함수이고, [명제 3](#prop3)과 함께 이는 $\mathcal{M}(X)$가 field임을 보여준다.
+[정리 5](#thm5){: data-lid="9u5p3" }의 증명에서 $f\neq 0$이면 $A=\emptyset$이고, 이 경우 모든 점 $p$는 자기 자신을 제외하고는 zero와 극을 포함하지 않는 근방을 가지므로 둘째 주장이 성립한다. Compact space의 무한집합은 항상 limit point를 가지므로 마지막 주장도 성립한다. 이제 $f\neq 0$이라면 $p$ 근방에서 $1/f=z^{-k}u^{-1}$이므로 $1/f$ 또한 유리형함수이고, [명제 3](#prop3){: data-lid="sbf4h" }과 함께 이는 $\mathcal{M}(X)$가 field임을 보여준다.
 :::
 
 ## 사영직선 위의 유리형함수
@@ -91,16 +91,16 @@ $$\ord_{\lambda_i}(r)=e_i,\qquad \ord_\infty(r)=-\sum_{i=1}^m e_i$$
 $\mathbb{P}^1$ 위의 유리형함수는 모두 유리함수이다. 즉 $\mathcal{M}(\mathbb{P}^1)=\mathbb{C}(z)$이다. 특히 $0$이 아닌 임의의 $f\in\mathcal{M}(\mathbb{P}^1)$에 대하여 $\sum_{p\in\mathbb{P}^1}\ord_p(f)=0$이다.
 :::
 ::: 증명
-$f\in\mathcal{M}(\mathbb{P}^1)$이 $0$이 아니라 하면, [따름정리 6](#cor6)에 의하여 $\mathbb{C}$에서 $f$의 zero와 극은 유한 개이다. 이들을 $\lambda_1,\ldots,\lambda_m$이라 하고 $e_i=\ord_{\lambda_i}(f)$, $r=\prod(z-\lambda_i)^{e_i}$라 하면, $f_1=f/r$은 $\mathbb{C}$에서 zero도 극도 갖지 않는다. $\ord_\infty(f_1)\geq 0$이면 $f_1$은 $\mathbb{P}^1$ 위의 holomorphic function이므로 [\[복소기하학\] §복소다양체, ⁋정리 14](/ko/math/complex_geometry/complex_manifolds#thm14)에 의하여 상수이다. $\ord_\infty(f_1)<0$이면 $1/f_1$이 $\mathbb{P}^1$ 위의 holomorphic function이므로 상수인데, $\infty$에서의 값이 $0$이므로 $1/f_1=0$이 되어 모순이다. 따라서 $f$는 $r$의 상수배이고, 나머지 주장은 위의 계산에서 나온다.
+$f\in\mathcal{M}(\mathbb{P}^1)$이 $0$이 아니라 하면, [따름정리 6](#cor6){: data-lid="f69ig" }에 의하여 $\mathbb{C}$에서 $f$의 zero와 극은 유한 개이다. 이들을 $\lambda_1,\ldots,\lambda_m$이라 하고 $e_i=\ord_{\lambda_i}(f)$, $r=\prod(z-\lambda_i)^{e_i}$라 하면, $f_1=f/r$은 $\mathbb{C}$에서 zero도 극도 갖지 않는다. $\ord_\infty(f_1)\geq 0$이면 $f_1$은 $\mathbb{P}^1$ 위의 holomorphic function이므로 [\[복소기하학\] §복소다양체, ⁋정리 14](/ko/math/complex_geometry/complex_manifolds#thm14){: data-lid="2k4fq" }에 의하여 상수이다. $\ord_\infty(f_1)<0$이면 $1/f_1$이 $\mathbb{P}^1$ 위의 holomorphic function이므로 상수인데, $\infty$에서의 값이 $0$이므로 $1/f_1=0$이 되어 모순이다. 따라서 $f$는 $r$의 상수배이고, 나머지 주장은 위의 계산에서 나온다.
 :::
 
 Order의 합이 $0$이라는 결과는 임의의 compact Riemann surface에서도 성립하는데, $\mathbb{P}^1$에서는 $\ord_\infty$의 계산으로 바로 확인된다. $\mathbb{P}^1$의 또 다른 특징은 이것이 zero와 극에 대한 유일한 제약이라는 것이다. 즉 $\sum e_i=0$을 만족하도록 유한 개의 점에 정수 $e_i$를 임의로 지정하면, 이를 order로 갖는 유리형함수가 상수배를 제외하고 유일하게 존재한다.
 
 ## 곡선 위의 유리형함수
 
-Nonsingular projective plane curve $X$가 homogeneous polynomial $F$로 정의되었다 하자. 같은 degree의 두 homogeneous polynomial $G,H\in\mathbb{C}[\x_0,\x_1,\x_2]$에 대하여, $G/H$의 값은 homogeneous coordinate의 선택에 의존하지 않는다. 만일 $H$가 $F$로 나누어떨어지지 않는다면, $F$는 irreducible이므로 ([§리만 곡면, ⁋정리 8](/ko/math/riemann_surfaces/riemann_surfaces#thm8)의 증명) 두 곡선 $F=0$과 $H=0$은 공통 성분을 갖지 않고, [\[대수다양체\] §베주 정리, ⁋명제 5](/ko/math/algebraic_varieties/bezout_theorem#prop5)에 의하여 유한 개의 점에서만 만난다. 따라서 $H$는 $X$에서 항등적으로 $0$이 아니고, $X\cap\{x_0\neq 0\}$에서 $G/H$는 두 holomorphic function $G(1,x,y)$와 $H(1,x,y)$의 비로 주어지므로 $G/H$는 $X$ 위의 유리형함수를 정의한다. 특히 $X$의 서로 다른 두 점 $p,q$에 대하여, $p$에서 $0$이고 $q$에서 $0$이 아닌 degree $1$의 $G$와, $p,q$ 중 어느 곳에서도 $0$이 아닌 degree $1$의 $H$를 택하면 $G/H$는 $p$와 $q$에서 서로 다른 값을 갖는다. 즉 $\mathcal{M}(X)$는 상수가 아닌 원소를 갖는다.
+Nonsingular projective plane curve $X$가 homogeneous polynomial $F$로 정의되었다 하자. 같은 degree의 두 homogeneous polynomial $G,H\in\mathbb{C}[\x_0,\x_1,\x_2]$에 대하여, $G/H$의 값은 homogeneous coordinate의 선택에 의존하지 않는다. 만일 $H$가 $F$로 나누어떨어지지 않는다면, $F$는 irreducible이므로 ([§리만 곡면, ⁋정리 8](/ko/math/riemann_surfaces/riemann_surfaces#thm8){: data-lid="xgipt" }의 증명) 두 곡선 $F=0$과 $H=0$은 공통 성분을 갖지 않고, [\[대수다양체\] §베주 정리, ⁋명제 5](/ko/math/algebraic_varieties/bezout_theorem#prop5){: data-lid="66w94" }에 의하여 유한 개의 점에서만 만난다. 따라서 $H$는 $X$에서 항등적으로 $0$이 아니고, $X\cap\{x_0\neq 0\}$에서 $G/H$는 두 holomorphic function $G(1,x,y)$와 $H(1,x,y)$의 비로 주어지므로 $G/H$는 $X$ 위의 유리형함수를 정의한다. 특히 $X$의 서로 다른 두 점 $p,q$에 대하여, $p$에서 $0$이고 $q$에서 $0$이 아닌 degree $1$의 $G$와, $p,q$ 중 어느 곳에서도 $0$이 아닌 degree $1$의 $H$를 택하면 $G/H$는 $p$와 $q$에서 서로 다른 값을 갖는다. 즉 $\mathcal{M}(X)$는 상수가 아닌 원소를 갖는다.
 
-Hyperelliptic curve의 경우에는 모든 유리형함수를 명시적으로 적을 수 있다. [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12)에서와 같이 multiple root를 갖지 않는 degree $2g+1$ 혹은 $2g+2$의 polynomial $h(\x)$에 대하여 $\y^2=h(\x)$가 정의하는 compact Riemann surface를 $X=X_0\cup X_\infty$라 하자.
+Hyperelliptic curve의 경우에는 모든 유리형함수를 명시적으로 적을 수 있다. [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12){: data-lid="inhaj" }에서와 같이 multiple root를 갖지 않는 degree $2g+1$ 혹은 $2g+2$의 polynomial $h(\x)$에 대하여 $\y^2=h(\x)$가 정의하는 compact Riemann surface를 $X=X_0\cup X_\infty$라 하자.
 
 ::: 예시 8
 $X$ 위의 유리형함수 $x$와 $y$의 zero와 극을 계산하자. $X_0$에서 이들은 holomorphic이고, $f=\y^2-h(\x)$의 두 편미분은 $-h'(\x)$와 $2\y$이다. $h(e)\neq 0$이라면 $x$-coordinate가 $e$인 두 점에서 $x-e$가 local coordinate이므로 $\ord(x-e)=1$이고 $\ord(y)=0$이다. $h(e)=0$이라면 점 $p_e=(e,0)$에서 $y$가 local coordinate이고, $h(\x)=(\x-e)h_1(\x)$로 적으면 $h_1(e)\neq 0$이므로
@@ -130,7 +130,7 @@ $$f=r(x)+s(x)y$$
 의 꼴로 유일하게 나타난다. 따라서 $\mathcal{M}(X)\cong \mathbb{C}(\x)[\y]/(\y^2-h(\x))$이다.
 :::
 ::: 증명
-우선 $f\circ\sigma=f$를 만족하는 유리형함수 $f$가 $r(x)$의 꼴임을 보이자. $f$의 극들의 $x$-coordinate와 $h$의 해들을 모두 모은 유한집합을 $B\subseteq\mathbb{C}$라 하자. $e\in\mathbb{C}\setminus B$에 대하여 $x$-coordinate가 $e$인 두 점은 $\sigma$에 의해 서로 옮겨지므로 이들 점에서 $f$의 값은 같고, 이를 $r(e)$라 하자. 이들 점의 근방에서 $x$가 chart이므로 $r$은 $\mathbb{C}\setminus B$에서 holomorphic이다. 이제 $e\in B\cup\{\infty\}$를 생각하자. $e$ 위에 있는 $X$의 각각의 점에서 $x-e$는 ($e=\infty$라면 $1/x$는) 양의 order를 가지므로, 충분히 큰 정수 $N$에 대하여 $(x-e)^Nf$는 ($e=\infty$라면 $x^{-N}f$는) 이들 점에서 holomorphic이다. 한편 [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12)의 증명에서 정의한 $\pi:X\rightarrow\mathbb{P}^1$에 대하여, $X$는 compact이므로 $e$ 위의 점들의 임의의 근방은 $e$의 충분히 작은 근방의 preimage를 포함한다. 따라서 $(x-e)^Nr(x)$는 ($e=\infty$라면 $x^{-N}r(x)$는) $e$의 근방에서 $e$를 제외한 곳에서 bounded이고, [\[복소해석학\] §고립특이점과 Laurent 급수, ⁋정리 5](/ko/math/complex_analysis/isolated_singularities#thm5)에 의하여 $r$은 $e$에서도 유리형이다. 즉 $r$은 $\mathbb{P}^1$ 위의 유리형함수이므로 [정리 7](#thm7)에 의하여 유리함수이다.
+우선 $f\circ\sigma=f$를 만족하는 유리형함수 $f$가 $r(x)$의 꼴임을 보이자. $f$의 극들의 $x$-coordinate와 $h$의 해들을 모두 모은 유한집합을 $B\subseteq\mathbb{C}$라 하자. $e\in\mathbb{C}\setminus B$에 대하여 $x$-coordinate가 $e$인 두 점은 $\sigma$에 의해 서로 옮겨지므로 이들 점에서 $f$의 값은 같고, 이를 $r(e)$라 하자. 이들 점의 근방에서 $x$가 chart이므로 $r$은 $\mathbb{C}\setminus B$에서 holomorphic이다. 이제 $e\in B\cup\{\infty\}$를 생각하자. $e$ 위에 있는 $X$의 각각의 점에서 $x-e$는 ($e=\infty$라면 $1/x$는) 양의 order를 가지므로, 충분히 큰 정수 $N$에 대하여 $(x-e)^Nf$는 ($e=\infty$라면 $x^{-N}f$는) 이들 점에서 holomorphic이다. 한편 [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12){: data-lid="ksluy" }의 증명에서 정의한 $\pi:X\rightarrow\mathbb{P}^1$에 대하여, $X$는 compact이므로 $e$ 위의 점들의 임의의 근방은 $e$의 충분히 작은 근방의 preimage를 포함한다. 따라서 $(x-e)^Nr(x)$는 ($e=\infty$라면 $x^{-N}r(x)$는) $e$의 근방에서 $e$를 제외한 곳에서 bounded이고, [\[복소해석학\] §고립특이점과 Laurent 급수, ⁋정리 5](/ko/math/complex_analysis/isolated_singularities#thm5){: data-lid="ulva1" }에 의하여 $r$은 $e$에서도 유리형이다. 즉 $r$은 $\mathbb{P}^1$ 위의 유리형함수이므로 [정리 7](#thm7){: data-lid="miopx" }에 의하여 유리함수이다.
 
 이제 임의의 $f$에 대하여 두 함수
 
@@ -172,7 +172,7 @@ $$\theta(z+\tau)=\sum_{n\in\mathbb{Z}}e^{\pi i((n+1)^2\tau-\tau+2(n+1)z-2z)}=e^{
 
 이다.
 
-둘째 주장을 보이자. 우선 급수를 항별로 적분하면 $\int_0^1\theta(t)\dd{t}=1$이므로 $\theta$는 항등적으로 $0$이 아니다. 첫째 주장에 의하여 $\theta$의 zero들의 집합과 각각의 zero의 order는 $\Lambda$만큼의 translation에 대하여 invariant이다. $\theta$의 zero들은 isolated이므로 적당한 $c\in\mathbb{C}$를 택하여 $c,c+1,c+1+\tau,c+\tau$를 vertex로 갖는 parallelogram의 boundary $\gamma$가 $\theta$의 zero를 지나지 않도록 할 수 있다. $\operatorname{Im}\tau>0$이므로 이 순서가 $\gamma$의 양의 방향이다. [\[복소해석학\] §편각원리와 Rouché 정리, ⁋정리 3](/ko/math/complex_analysis/argument_principle#thm3)에 의하여 $\gamma$ 안쪽의 zero의 개수는 order를 고려하면 $\frac{1}{2\pi i}\oint_\gamma\frac{\theta'}{\theta}\dd{z}$이다. 첫째 주장에서
+둘째 주장을 보이자. 우선 급수를 항별로 적분하면 $\int_0^1\theta(t)\dd{t}=1$이므로 $\theta$는 항등적으로 $0$이 아니다. 첫째 주장에 의하여 $\theta$의 zero들의 집합과 각각의 zero의 order는 $\Lambda$만큼의 translation에 대하여 invariant이다. $\theta$의 zero들은 isolated이므로 적당한 $c\in\mathbb{C}$를 택하여 $c,c+1,c+1+\tau,c+\tau$를 vertex로 갖는 parallelogram의 boundary $\gamma$가 $\theta$의 zero를 지나지 않도록 할 수 있다. $\operatorname{Im}\tau>0$이므로 이 순서가 $\gamma$의 양의 방향이다. [\[복소해석학\] §편각원리와 Rouché 정리, ⁋정리 3](/ko/math/complex_analysis/argument_principle#thm3){: data-lid="vhiyt" }에 의하여 $\gamma$ 안쪽의 zero의 개수는 order를 고려하면 $\frac{1}{2\pi i}\oint_\gamma\frac{\theta'}{\theta}\dd{z}$이다. 첫째 주장에서
 
 $$\frac{\theta'(z+1)}{\theta(z+1)}=\frac{\theta'(z)}{\theta(z)},\qquad \frac{\theta'(z+\tau)}{\theta(z+\tau)}=\frac{\theta'(z)}{\theta(z)}-2\pi i$$
 
@@ -191,7 +191,7 @@ $$\theta\left(\frac{1+\tau}{2}\right)=\sum_{n\in\mathbb{Z}}e^{\pi i(n^2\tau+n+n\
 인데, $n$을 $-1-n$으로 바꾸면 $n(n+1)$은 변하지 않고 $(-1)^n$의 부호는 바뀌므로 이 값은 $0$이다. 즉 $z_0=\frac{1+\tau}{2}$로 잡을 수 있다.
 :::
 
-이제 $a\in\mathbb{C}$에 대하여 $\theta_a(z)=\theta\left(z-\frac{1+\tau}{2}-a\right)$로 정의하자. 그럼 $\theta_a$는 $a+\Lambda$에서만 단순영점을 갖고, [명제 11](#prop11)에 의하여
+이제 $a\in\mathbb{C}$에 대하여 $\theta_a(z)=\theta\left(z-\frac{1+\tau}{2}-a\right)$로 정의하자. 그럼 $\theta_a$는 $a+\Lambda$에서만 단순영점을 갖고, [명제 11](#prop11){: data-lid="kbppe" }에 의하여
 
 $$\theta_a(z+1)=\theta_a(z),\qquad \theta_a(z+\tau)=e^{-\pi i(\tau+2z-1-\tau-2a)}\theta_a(z)=-e^{-2\pi i(z-a)}\theta_a(z)\tag{1}$$
 
@@ -213,11 +213,11 @@ $$\prod_{i=1}^n\frac{\theta_{a_i}(z)}{\theta_{b_i}(z)}$$
 으로 주어진다.
 :::
 ::: 증명
-$f$를 $\mathbb{C}$ 위의 $\Lambda$-periodic 유리형함수로 보고, [명제 11](#prop11)의 증명에서와 같이 $f$의 zero와 극을 지나지 않는 parallelogram의 boundary $\gamma$를 택하자. $\gamma$ 안쪽에 있는 $f$의 zero와 극을 $c_1,\ldots,c_m$이라 하고 $k_i$를 $c_i$에서의 $f$의 order라 하면, $c_i$들은 $f$의 zero와 극인 $\mathbb{C}/\Lambda$의 점들을 정확히 한 번씩 대표한다. $f'/f$는 $\Lambda$-periodic이므로 마주보는 변에서의 적분이 상쇄되어 [\[복소해석학\] §편각원리와 Rouché 정리, ⁋정리 3](/ko/math/complex_analysis/argument_principle#thm3)으로부터
+$f$를 $\mathbb{C}$ 위의 $\Lambda$-periodic 유리형함수로 보고, [명제 11](#prop11){: data-lid="vvqc6" }의 증명에서와 같이 $f$의 zero와 극을 지나지 않는 parallelogram의 boundary $\gamma$를 택하자. $\gamma$ 안쪽에 있는 $f$의 zero와 극을 $c_1,\ldots,c_m$이라 하고 $k_i$를 $c_i$에서의 $f$의 order라 하면, $c_i$들은 $f$의 zero와 극인 $\mathbb{C}/\Lambda$의 점들을 정확히 한 번씩 대표한다. $f'/f$는 $\Lambda$-periodic이므로 마주보는 변에서의 적분이 상쇄되어 [\[복소해석학\] §편각원리와 Rouché 정리, ⁋정리 3](/ko/math/complex_analysis/argument_principle#thm3){: data-lid="jl1ob" }으로부터
 
 $$\sum_{i=1}^mk_i=\frac{1}{2\pi i}\oint_\gamma\frac{f'(z)}{f(z)}\dd{z}=0$$
 
-이다. 둘째 식을 위해 $zf'/f$를 적분한다. [\[복소해석학\] §편각원리와 Rouché 정리, ⁋보조정리 2](/ko/math/complex_analysis/argument_principle#lem2)에 의하여 $f'/f$는 $c_i$에서 residue가 $k_i$인 단순극을 가지므로 $zf'/f$의 $c_i$에서의 residue는 $k_ic_i$이고, 따라서 [\[복소해석학\] §유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2)에 의하여
+이다. 둘째 식을 위해 $zf'/f$를 적분한다. [\[복소해석학\] §편각원리와 Rouché 정리, ⁋보조정리 2](/ko/math/complex_analysis/argument_principle#lem2){: data-lid="06unc" }에 의하여 $f'/f$는 $c_i$에서 residue가 $k_i$인 단순극을 가지므로 $zf'/f$의 $c_i$에서의 residue는 $k_ic_i$이고, 따라서 [\[복소해석학\] §유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="zpd4u" }에 의하여
 
 $$\begin{aligned}\sum_{i=1}^mk_ic_i&=\frac{1}{2\pi i}\oint_\gamma z\frac{f'(z)}{f(z)}\dd{z}\\&=\frac{1}{2\pi i}\int_c^{c+\tau}\bigl((z+1)-z\bigr)\frac{f'(z)}{f(z)}\dd{z}+\frac{1}{2\pi i}\int_c^{c+1}\bigl(z-(z+\tau)\bigr)\frac{f'(z)}{f(z)}\dd{z}\\&=\frac{1}{2\pi i}\int_c^{c+\tau}\frac{f'(z)}{f(z)}\dd{z}-\frac{\tau}{2\pi i}\int_c^{c+1}\frac{f'(z)}{f(z)}\dd{z}\end{aligned}$$
 
@@ -236,7 +236,7 @@ $$f(z+\tau)=\prod_{i=1}^n\frac{-e^{-2\pi i(z-a_i)}}{-e^{-2\pi i(z-b_i)}}\cdot f(
 $\mathbb{C}/\Lambda$ 위에는 하나의 단순극만을 극으로 갖는 유리형함수가 존재하지 않는다.
 :::
 ::: 증명
-$f$가 $q$에서 단순극을 갖고 다른 극을 갖지 않는다면, [정리 12](#thm12)의 첫째 식에 의하여 $f$는 정확히 하나의 zero $p$를 가지며 이는 단순영점이다. 그럼 둘째 식에서 $p-q=0$이므로 $p=q$가 되어 모순이다.
+$f$가 $q$에서 단순극을 갖고 다른 극을 갖지 않는다면, [정리 12](#thm12){: data-lid="yk86b" }의 첫째 식에 의하여 $f$는 정확히 하나의 zero $p$를 가지며 이는 단순영점이다. 그럼 둘째 식에서 $p-q=0$이므로 $p=q$가 되어 모순이다.
 :::
 
 반면 $\mathbb{P}^1$ 위의 유리형함수 $z$는 $\infty$에서만 단순극을 가지므로, $\mathbb{C}/\Lambda$와 $\mathbb{P}^1$은 genus를 비교하지 않고도 유리형함수만으로 구별된다. $\mathbb{C}/\Lambda$에서 존재할 수 있는 가장 간단한 유리형함수는 두 개의 극을, 혹은 하나의 order $2$인 극을 갖는 것이다.
@@ -256,7 +256,7 @@ $$f_a(-z)=\frac{\theta_{-a}(z+1+\tau)\theta_a(z+1+\tau)}{\theta_0(z+1+\tau)^2}=\
 
 $$\frac{f_a(z)}{c_a}-\frac{f_b(z)}{c_b}=\frac{f_a(b)}{c_a}$$
 
-이고, $0$에서만 order $2$ 이하의 극을 갖는 유리형함수들은 모두 $1$과 $f_a$의 일차결합이다. 실제로 이러한 함수 $f$에 대하여 적당한 상수 $c$를 택하면 $f-cf_a$는 많아야 하나의 단순극을 가지므로, [따름정리 13](#cor13)에 의하여 이는 상수이다.
+이고, $0$에서만 order $2$ 이하의 극을 갖는 유리형함수들은 모두 $1$과 $f_a$의 일차결합이다. 실제로 이러한 함수 $f$에 대하여 적당한 상수 $c$를 택하면 $f-cf_a$는 많아야 하나의 단순극을 가지므로, [따름정리 13](#cor13){: data-lid="lrtbu" }에 의하여 이는 상수이다.
 :::
 
 ---

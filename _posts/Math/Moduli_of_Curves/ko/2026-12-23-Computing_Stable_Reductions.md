@@ -14,9 +14,9 @@ weight: 9
 published: false
 ---
 
-[§Stable reduction 정리, ⁋정리 7](/ko/math/moduli_of_curves/stable_reduction#thm7)의 증명은 stable limit을 구하는 절차이기도 하다. 이번 글에서는 이를 special fiber가 cusp, tacnode, 또는 ordinary triple point를 갖는 family에 적용한다. 세 경우 모두 singular point는 genus $1$의 곡선으로 바뀐다. 우리는 이 곡선이 언제 special fiber만으로 정해지고 언제 family의 선택에 의존하는지, 그리고 얼마나 큰 base change가 필요한지를 구한다. 
+[§Stable reduction 정리, ⁋정리 7](/ko/math/moduli_of_curves/stable_reduction#thm7){: data-lid="euj2q" }의 증명은 stable limit을 구하는 절차이기도 하다. 이번 글에서는 이를 special fiber가 cusp, tacnode, 또는 ordinary triple point를 갖는 family에 적용한다. 세 경우 모두 singular point는 genus $1$의 곡선으로 바뀐다. 우리는 이 곡선이 언제 special fiber만으로 정해지고 언제 family의 선택에 의존하는지, 그리고 얼마나 큰 base change가 필요한지를 구한다. 
 
-[§Stable reduction 정리](/ko/math/moduli_of_curves/stable_reduction)에서와 같이 $R$은 $\mathbb{K}$를 포함하고 residue field가 $\mathbb{K}$인 discrete valuation ring이고, $t$는 uniformizer, $K$는 fraction field, $v$는 $v(t)=1$인 valuation이다. $\widehat{R}$은 $R$의 completion이다. 이 글에서는 추가로 $R$이 complete이거나 $\mathbb{K}$ 위의 smooth curve의 closed point에서의 local ring이라 가정한다. $\mathcal{X}\rightarrow\Spec R$는 integral scheme에서 오는 flat projective morphism이고, $\mathcal{X}_K$는 genus $g$의 geometrically connected smooth curve이다. 
+[§Stable reduction 정리](/ko/math/moduli_of_curves/stable_reduction){: data-lid="9ai0p" }에서와 같이 $R$은 $\mathbb{K}$를 포함하고 residue field가 $\mathbb{K}$인 discrete valuation ring이고, $t$는 uniformizer, $K$는 fraction field, $v$는 $v(t)=1$인 valuation이다. $\widehat{R}$은 $R$의 completion이다. 이 글에서는 추가로 $R$이 complete이거나 $\mathbb{K}$ 위의 smooth curve의 closed point에서의 local ring이라 가정한다. $\mathcal{X}\rightarrow\Spec R$는 integral scheme에서 오는 flat projective morphism이고, $\mathcal{X}_K$는 genus $g$의 geometrically connected smooth curve이다. 
 
 ## Tail의 genus
 
@@ -37,10 +37,10 @@ $$f=y^2-x^3,\qquad f=y^2-x^4,\qquad f=x^3+y^3\tag{1}$$
 
 ## Multiplicity에 의한 계산
 
-$\mathcal{X}$가 $p$에서 regular이면 [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4)를 그대로 따라갈 수 있다. 이를 위해 normalization의 component들의 genus를 multiplicity로 나타내자. 
+$\mathcal{X}$가 $p$에서 regular이면 [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4){: data-lid="0er65" }를 그대로 따라갈 수 있다. 이를 위해 normalization의 component들의 genus를 multiplicity로 나타내자. 
 
 ::: 명제 2
-$\mathcal{X}$와 $m$이 [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4)의 가정을 만족한다 하고, $\mathcal{X}_0=\sum_im_iC_i$라 하자. $C_i$의 genus를 $g_i$, $C_i$가 다른 component들과 만나는 점을 $z_1,\ldots,z_l$, $z_j$를 지나는 다른 component의 multiplicity를 $m_{(j)}$라 하고, $D_i\subseteq Y_0$를 $C_i$의 preimage라 하자. 
+$\mathcal{X}$와 $m$이 [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4){: data-lid="am9mm" }의 가정을 만족한다 하고, $\mathcal{X}_0=\sum_im_iC_i$라 하자. $C_i$의 genus를 $g_i$, $C_i$가 다른 component들과 만나는 점을 $z_1,\ldots,z_l$, $z_j$를 지나는 다른 component의 multiplicity를 $m_{(j)}$라 하고, $D_i\subseteq Y_0$를 $C_i$의 preimage라 하자. 
 
 1. $D_i$는 smooth이고, $D_i\rightarrow C_i$는 $z_1,\ldots,z_l$ 밖에서 étale인 degree $m_i$의 morphism이며, $z_j$ 위의 점은 $\gcd(m_i,m_{(j)})$개이다. 따라서 $D_i$의 connected component들의 genus를 $h_1,\ldots,h_e$라 하면
     
@@ -50,9 +50,9 @@ $\mathcal{X}$와 $m$이 [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli
 2. $C_i\cong\mathbb{P}^1$이고 $z$가 $z_j\neq\infty$인 좌표이면, $D_i$는 $w^{m_i}=\prod_j(z-z_j)^{m_{(j)}}$의 smooth projective model이다. 특히 $D_i$의 connected component의 개수는 $\gcd(m_i,m_{(1)},\ldots,m_{(l)})$이다. 
 :::
 ::: 증명
-[§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4)에 의하여 $z_j$가 아닌 $C_i$의 점의 preimage는 $m_i$개의 smooth point이고, $z_j$의 preimage는 $\gcd(m_i,m_{(j)})$개의 node로서 각각에서 $D_i$는 두 branch 가운데 하나이다. 이로부터 첫째 결과의 앞부분을 얻고, $m_i$가 $\mathbb{K}$에서 가역이므로 등식은 Riemann–Hurwitz 공식이다. 
+[§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4){: data-lid="7mjgf" }에 의하여 $z_j$가 아닌 $C_i$의 점의 preimage는 $m_i$개의 smooth point이고, $z_j$의 preimage는 $\gcd(m_i,m_{(j)})$개의 node로서 각각에서 $D_i$는 두 branch 가운데 하나이다. 이로부터 첫째 결과의 앞부분을 얻고, $m_i$가 $\mathbb{K}$에서 가역이므로 등식은 Riemann–Hurwitz 공식이다. 
 
-둘째 결과를 보이자. $C_i$의 generic point에서 $C_i$의 local equation인 $\mathcal{X}$ 위의 rational function $x$를 택하고 $u=t/x^{m_i}$라 하자. $w=s^{m/m_i}/x$는 $w^{m_i}=u$를 만족하고, [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4)의 증명에서 $C_i$의 generic point 위의 $m_i$개의 branch는 $w$의 값으로 구별된다. 따라서 $D_i$의 function field들의 곱은 $\mathbb{K}(z)[w]/(w^{m_i}-\overline{u})$이고, 여기에서 $\overline{u}$는 $u$의 $C_i$로의 restriction이다. $x$의 divisor를 $C_i+\sum_an_aG_a$라 하면 $u$의 divisor는 $\sum_{j\neq i}m_jC_j-m_i\sum_an_aG_a$이므로, $\overline{u}$의 $z_j$에서의 order는 $m_i$를 법으로 $m_{(j)}$와 합동이고 다른 점에서는 $m_i$의 배수이다. 즉 $\overline{u}$는 $\prod_j(z-z_j)^{m_{(j)}}$에 $m_i$제곱을 곱한 것이고, 이로부터 방정식을 얻는다. $\mathbb{K}(z)$ 위의 $w^{m_i}-\overline{u}$의 irreducible factor의 개수는 $\overline{u}$가 $e$제곱이 되는 $m_i$의 최대의 약수 $e$이다. 
+둘째 결과를 보이자. $C_i$의 generic point에서 $C_i$의 local equation인 $\mathcal{X}$ 위의 rational function $x$를 택하고 $u=t/x^{m_i}$라 하자. $w=s^{m/m_i}/x$는 $w^{m_i}=u$를 만족하고, [§Stable reduction 정리, ⁋정리 4](/ko/math/moduli_of_curves/stable_reduction#thm4){: data-lid="l67km" }의 증명에서 $C_i$의 generic point 위의 $m_i$개의 branch는 $w$의 값으로 구별된다. 따라서 $D_i$의 function field들의 곱은 $\mathbb{K}(z)[w]/(w^{m_i}-\overline{u})$이고, 여기에서 $\overline{u}$는 $u$의 $C_i$로의 restriction이다. $x$의 divisor를 $C_i+\sum_an_aG_a$라 하면 $u$의 divisor는 $\sum_{j\neq i}m_jC_j-m_i\sum_an_aG_a$이므로, $\overline{u}$의 $z_j$에서의 order는 $m_i$를 법으로 $m_{(j)}$와 합동이고 다른 점에서는 $m_i$의 배수이다. 즉 $\overline{u}$는 $\prod_j(z-z_j)^{m_{(j)}}$에 $m_i$제곱을 곱한 것이고, 이로부터 방정식을 얻는다. $\mathbb{K}(z)$ 위의 $w^{m_i}-\overline{u}$의 irreducible factor의 개수는 $\overline{u}$가 $e$제곱이 되는 $m_i$의 최대의 약수 $e$이다. 
 :::
 
 ::: 예시 3
@@ -62,7 +62,7 @@ $$\widetilde{C}+2E_1+3E_2+6E_3$$
 
 이며 normal crossing이다. $E_3$만이 나머지 셋과 각각 한 점에서 만난다. 각 $E_i$와 special fiber의 intersection number가 $0$이라는 것으로부터 $E_1,E_2,E_3$의 self-intersection은 $-3,-2,-1$이다. 
 
-$m=6$이라 하자. $E_i$의 preimage를 $D_i$라 하면 [명제 2](#prop2)로부터 $D_1$과 $D_2$는 각각 두 개와 세 개의 $\mathbb{P}^1$이고, $D_3$은 connected이며 $6(2-3)+1+2+3=0$이므로 genus가 $1$이다. $p$의 preimage에 놓인 node들의 thickness는 모두 $6\cdot2/12=6\cdot3/18=6\cdot1/6=1$이므로 $Y$는 $p$의 preimage 근방에서 regular이고, $D_1$과 $D_2$의 다섯 component는 $D_3$과 한 점에서만 만나는 self-intersection $-1$의 $\mathbb{P}^1$이다. 이들을 contract하면 $\widetilde{C}$와 $E=D_3$이 한 점에서 만나는 곡선을 얻는다. $D_3\rightarrow E_3$의 deck transformation $w\mapsto\zeta w$는 $\widetilde{C}$와의 교점을 고정하는 order $6$의 automorphism이므로, $E$는 $j=0$인 타원곡선이다. 
+$m=6$이라 하자. $E_i$의 preimage를 $D_i$라 하면 [명제 2](#prop2){: data-lid="28bxx" }로부터 $D_1$과 $D_2$는 각각 두 개와 세 개의 $\mathbb{P}^1$이고, $D_3$은 connected이며 $6(2-3)+1+2+3=0$이므로 genus가 $1$이다. $p$의 preimage에 놓인 node들의 thickness는 모두 $6\cdot2/12=6\cdot3/18=6\cdot1/6=1$이므로 $Y$는 $p$의 preimage 근방에서 regular이고, $D_1$과 $D_2$의 다섯 component는 $D_3$과 한 점에서만 만나는 self-intersection $-1$의 $\mathbb{P}^1$이다. 이들을 contract하면 $\widetilde{C}$와 $E=D_3$이 한 점에서 만나는 곡선을 얻는다. $D_3\rightarrow E_3$의 deck transformation $w\mapsto\zeta w$는 $\widetilde{C}$와의 교점을 고정하는 order $6$의 automorphism이므로, $E$는 $j=0$인 타원곡선이다. 
 
 {% diagram Math/Moduli_of_Curves/Computing_Stable_Reductions-1.svg width="45.09em" alt="cusp y^2=x^3+t의 normal crossing model, base change의 normalization, stable model의 special fiber" %}
 
@@ -142,17 +142,17 @@ $$\begin{aligned}
 
 과 $\tau\xi=s^e$를 얻는다. $\xi=0$이고 $\eta\neq0$일 때 이들은 각각 $\eta=1$, $\eta=\pm1$, $\eta^3=-1$을 주고, 표수에 대한 가정에 의하여 그 점들에서 $\eta$에 대한 partial derivative는 $0$이 아니다. 따라서 이 방정식들이 정의하는 scheme $N_2$는 $\tau=\xi=0$인 $r$개의 점의 neighborhood에서 $\Spec\widehat{R}'[\tau,\xi]/(\tau\xi-s^e)$ 위에서 étale이고, normal이다. $N_2$ 위에서 $J$는 $\tau^D$으로 생성되므로 $N_2$에서 $N$으로 가는 morphism이 있고, 이는 $z$의 neighborhood에서 $N_2$로 가는 위의 morphism의 역이다. 따라서 $N$은 $0$ 위의 점 가운데 $N_1$에 속하지 않는 점을 정확히 $r$개 갖고, 이들은 thickness가 $e$인 node이다. $\tau=0$은 $\xi=s^e/\tau$를 좌표로 갖는 $E$의 무한대에서의 branch이고, $\xi=0$은 $\tau$를 좌표로 갖는 $C$의 normalization의 branch이다. 
 
-이로써 $Z_0=\widetilde{C}\cup E$이고 $Z_0$은 reduced이다. $Z$는 integral이므로 $\Spec R'$ 위에서 flat이다. Cusp의 경우 $E$는 irreducible이다. Tacnode의 경우 식 (2)의 quartic polynomial이 제곱이 아니면 $E$는 irreducible이고, 제곱이면 $X^3$항이 없으므로 $c\neq0$에 대한 $(X^2-c)^2$이며 $E$는 $X^2=c$인 두 점에서 만나는 두 $\mathbb{P}^1$의 합집합이다. Ordinary triple point의 경우 $E$는 plane cubic이다. 따라서 $E$는 항상 connected이고, 그 arithmetic genus는 [명제 1](#prop1)의 증명과 같은 계산에 의하여 $\delta-r+1=1$이다. 
+이로써 $Z_0=\widetilde{C}\cup E$이고 $Z_0$은 reduced이다. $Z$는 integral이므로 $\Spec R'$ 위에서 flat이다. Cusp의 경우 $E$는 irreducible이다. Tacnode의 경우 식 (2)의 quartic polynomial이 제곱이 아니면 $E$는 irreducible이고, 제곱이면 $X^3$항이 없으므로 $c\neq0$에 대한 $(X^2-c)^2$이며 $E$는 $X^2=c$인 두 점에서 만나는 두 $\mathbb{P}^1$의 합집합이다. Ordinary triple point의 경우 $E$는 plane cubic이다. 따라서 $E$는 항상 connected이고, 그 arithmetic genus는 [명제 1](#prop1){: data-lid="aqu4a" }의 증명과 같은 계산에 의하여 $\delta-r+1=1$이다. 
 
-$E$가 nodal curve라 하자. 그럼 $Z$는 prestable curve이다. 둘째 결과를 보이기 위해서는 $E$의 각 component가 special point를 충분히 갖는지 확인하면 된다. $E$가 irreducible이면 $(g_v,n_v)$는 $E$가 smooth일 때 $(1,r)$, node를 하나 가질 때 $(0,r+2)$이므로 어느 경우에나 $\ell_v=2g_v-2+n_v=r>0$이다. $E$가 두 $\mathbb{P}^1$의 합집합인 tacnode의 경우 각각은 special point를 셋 갖는다. $E$가 직선과 smooth conic의 합집합이면 special point는 각각 $1+2$개와 $2+2$개이고, 세 직선의 합집합이면 각각 $1+2$개이다. 따라서 [§Stable curve, ⁋따름정리 5](/ko/math/moduli_of_curves/stable_curves#cor5)에 의하여 $Z_0$은 stable이다. 
+$E$가 nodal curve라 하자. 그럼 $Z$는 prestable curve이다. 둘째 결과를 보이기 위해서는 $E$의 각 component가 special point를 충분히 갖는지 확인하면 된다. $E$가 irreducible이면 $(g_v,n_v)$는 $E$가 smooth일 때 $(1,r)$, node를 하나 가질 때 $(0,r+2)$이므로 어느 경우에나 $\ell_v=2g_v-2+n_v=r>0$이다. $E$가 두 $\mathbb{P}^1$의 합집합인 tacnode의 경우 각각은 special point를 셋 갖는다. $E$가 직선과 smooth conic의 합집합이면 special point는 각각 $1+2$개와 $2+2$개이고, 세 직선의 합집합이면 각각 $1+2$개이다. 따라서 [§Stable curve, ⁋따름정리 5](/ko/math/moduli_of_curves/stable_curves#cor5){: data-lid="ertnz" }에 의하여 $Z_0$은 stable이다. 
 
-셋째 결과에서 $m'\mu\in\mathbb{Z}$이면 앞의 결과를 적용하면 된다. 거꾸로 $\Spec R[t^{1/m'}]$ 위의 stable model $\mathcal{C}$가 존재한다 하고, $q_1$에 해당하는 $\mathcal{C}_0$의 node의 thickness를 $k$라 하자. 이 대응은 $\mathcal{C}$와 $Z$를 $R[t^{1/mm'}]$으로 당긴 뒤 [§Stable reduction 정리, ⁋정리 8](/ko/math/moduli_of_curves/stable_reduction#thm8)의 유일한 isomorphism을 이용하여 얻는다. 이 ring 위에서 node의 thickness는 한편으로 $mk$이고 다른 한편으로 $m'e=mm'\mu$이므로 $m'\mu=k\in\mathbb{Z}$이다. 
+셋째 결과에서 $m'\mu\in\mathbb{Z}$이면 앞의 결과를 적용하면 된다. 거꾸로 $\Spec R[t^{1/m'}]$ 위의 stable model $\mathcal{C}$가 존재한다 하고, $q_1$에 해당하는 $\mathcal{C}_0$의 node의 thickness를 $k$라 하자. 이 대응은 $\mathcal{C}$와 $Z$를 $R[t^{1/mm'}]$으로 당긴 뒤 [§Stable reduction 정리, ⁋정리 8](/ko/math/moduli_of_curves/stable_reduction#thm8){: data-lid="wi772" }의 유일한 isomorphism을 이용하여 얻는다. 이 ring 위에서 node의 thickness는 한편으로 $mk$이고 다른 한편으로 $m'e=mm'\mu$이므로 $m'\mu=k\in\mathbb{Z}$이다. 
 :::
 
-$\mathcal{X}$가 regular인 경우는 [예시 3](#ex3)과 일치한다. 
+$\mathcal{X}$가 regular인 경우는 [예시 3](#ex3){: data-lid="djpip" }과 일치한다. 
 
 ::: 따름정리 6
-[정리 5](#thm5)의 상황에서 $\mathcal{X}$가 $p$에서 regular라 하자. 그럼 $\mu=1/D$이고, $E$는 cusp, tacnode, ordinary triple point의 경우 각각 다음 곡선의 smooth projective model이다. 
+[정리 5](#thm5){: data-lid="vmebi" }의 상황에서 $\mathcal{X}$가 $p$에서 regular라 하자. 그럼 $\mu=1/D$이고, $E$는 cusp, tacnode, ordinary triple point의 경우 각각 다음 곡선의 smooth projective model이다. 
 
 $$Y^2=X^3+1,\qquad Y^2=X^4+1,\qquad X^3+Y^3+1=0$$
 
@@ -191,10 +191,10 @@ $p$가 $C$의 tacnode이고 $F=y^2-(x^4+a_2x^2+a_3x+a_4)$라 하자. $E$의 무�
 1. $Q$가 triple root를 갖지 않으면 $E$는 nodal curve이다. $E$는 $Q$가 double root를 갖지 않으면 smooth이고, 하나를 가지면 node가 하나인 irreducible curve이며, 둘을 가지면 $\infty_+$와 $\infty_-$를 하나씩 포함하는 두 $\mathbb{P}^1$이 두 점에서 만나는 곡선이다. 
 2. Genus $1$의 임의의 smooth curve와 그 위의 서로 다른 두 점의 순서쌍은, 식 (2)의 계수를 적당히 택하면 $(E,\infty_+,\infty_-)$와 isomorphic하다. 
 3. $E$가 smooth일 때 $2\infty_+\sim2\infty_-$인 것은 $\overline{a}_3(0)=0$인 것과 동치이다. 
-4. $Q$가 triple root를 가지면 $E$는 cusp를 하나 갖는 rational curve이다. 표수가 $3$이 아니면 [정리 5](#thm5)를 $Z$의 이 cusp에 다시 적용할 수 있고, $(\widetilde{C},q_1,q_2)$의 모든 connected component가 stable이면 stable limit은 $\widetilde{C}$의 $q_1,q_2$에 $\mathbb{P}^1$이 붙고 이 $\mathbb{P}^1$의 셋째 점에 cusp의 tail이 붙은 곡선이다. 
+4. $Q$가 triple root를 가지면 $E$는 cusp를 하나 갖는 rational curve이다. 표수가 $3$이 아니면 [정리 5](#thm5){: data-lid="vaueq" }를 $Z$의 이 cusp에 다시 적용할 수 있고, $(\widetilde{C},q_1,q_2)$의 모든 connected component가 stable이면 stable limit은 $\widetilde{C}$의 $q_1,q_2$에 $\mathbb{P}^1$이 붙고 이 $\mathbb{P}^1$의 셋째 점에 cusp의 tail이 붙은 곡선이다. 
 :::
 ::: 증명
-첫째 결과는 $Y^2=Q(X)$의 singularity가 $Q$의 multiple root에만 놓이고, double root에서는 node, triple root에서는 cusp라는 것과 [정리 5](#thm5)의 증명에서 얻는다. $\overline{a}_i(0)$이 모두 $0$이지는 않으므로 $Q$는 quadruple root를 갖지 않는다. 
+첫째 결과는 $Y^2=Q(X)$의 singularity가 $Q$의 multiple root에만 놓이고, double root에서는 node, triple root에서는 cusp라는 것과 [정리 5](#thm5){: data-lid="u1cgw" }의 증명에서 얻는다. $\overline{a}_i(0)$이 모두 $0$이지는 않으므로 $Q$는 quadruple root를 갖지 않는다. 
 
 둘째 결과를 보이자. $q_1\neq q_2$를 $E$의 두 점이라 하면 $\mathcal{L}=\mathcal{O}_E(q_1+q_2)$에 대하여 $h^0(\mathcal{L})=2$, $h^0(\mathcal{L}^{\otimes2})=4$이다. $1,X$를 $H^0(\mathcal{L})$의 basis라 하고 $1,X,X^2$과 독립인 $Y\in H^0(\mathcal{L}^{\otimes2})$을 택하자. $X$의 polynomial 가운데 $H^0(\mathcal{L}^{\otimes2})$에 속하는 것은 degree가 $2$ 이하인 것뿐이므로 $Y\not\in\mathbb{K}(X)$이다. $h^0(\mathcal{L}^{\otimes4})=8$이고 $1,X,\ldots,X^4,Y,XY,X^2Y,Y^2$은 아홉 개이므로 이들 사이에 관계가 있고, $Y\not\in\mathbb{K}(X)$이므로 이 관계에서 $Y^2$의 계수는 $0$이 아니다. 표수가 $2$가 아니므로 제곱을 완성하여 $Y^2=Q(X)$, $\deg Q\leq4$로 쓸 수 있다. $E$의 genus가 $1$이고 $X=\infty$ 위의 점이 둘이므로 $\deg Q=4$이다. $X$의 translation으로 $X^3$항을 없애고 $Y$에 상수를 곱하면 $Q$는 식 (2)의 꼴이 되고, 필요하면 $Y\mapsto-Y$에 의하여 $q_1=\infty_+$로 할 수 있다. 
 
@@ -204,10 +204,10 @@ $$Y+X^2+\frac{\overline{a}_2(0)}{2}=-\frac{\overline{a}_3(0)}{2}X^{-1}+\left(\fr
 
 이다. 좌변은 $2\infty_+$에만 pole을 갖는다. $\overline{a}_3(0)=0$이면 이 함수의 divisor는 $2\infty_--2\infty_+$이다. 거꾸로 divisor가 $2\infty_--2\infty_+$인 함수가 존재하면 이는 $H^0(\mathcal{O}_E(2\infty_+))$에 속한다. 이 공간의 차원은 $2$이고 $1$과 위의 함수가 basis이므로, $\infty_-$에서 $0$이 되는 원소는 위의 함수의 상수배이고 $\overline{a}_3(0)=0$이다. 
 
-넷째 결과를 보이자. $\alpha\neq\beta$에 대하여 $Q=(X-\alpha)^3(X-\beta)$이면 $E$의 normalization은 $\mathbb{P}^1$이고 $E$는 $X=\alpha$에서 cusp를 갖는다. $Z$는 [정리 5](#thm5)의 가정을 만족하는 scheme이므로 이 cusp에 정리를 다시 적용할 수 있고, [명제 7](#prop7)에 의하여 새로운 tail은 항상 nodal curve이다. $E$의 normalization은 $\infty_+,\infty_-$와 cusp의 preimage를 special point로 가지므로 결과는 stable이다. 
+넷째 결과를 보이자. $\alpha\neq\beta$에 대하여 $Q=(X-\alpha)^3(X-\beta)$이면 $E$의 normalization은 $\mathbb{P}^1$이고 $E$는 $X=\alpha$에서 cusp를 갖는다. $Z$는 [정리 5](#thm5){: data-lid="gzt5h" }의 가정을 만족하는 scheme이므로 이 cusp에 정리를 다시 적용할 수 있고, [명제 7](#prop7){: data-lid="ll25g" }에 의하여 새로운 tail은 항상 nodal curve이다. $E$의 normalization은 $\infty_+,\infty_-$와 cusp의 preimage를 special point로 가지므로 결과는 stable이다. 
 :::
 
-셋째 결과에 의하여 $a_3=0$인 family, 가령 $y^2$이 $x^2$의 polynomial로 주어지는 family의 tail은 특별한 위치의 두 점을 갖는다. 일반적인 tacnode의 tail은 이 조건을 만족하지 않으며, [따름정리 6](#cor6)의 $Y^2=X^4+1$은 이를 만족한다. 
+셋째 결과에 의하여 $a_3=0$인 family, 가령 $y^2$이 $x^2$의 polynomial로 주어지는 family의 tail은 특별한 위치의 두 점을 갖는다. 일반적인 tacnode의 tail은 이 조건을 만족하지 않으며, [따름정리 6](#cor6){: data-lid="iflmu" }의 $Y^2=X^4+1$은 이를 만족한다. 
 
 ::: 명제 9
 $p$가 $C$의 ordinary triple point라 하자. $E$는 plane cubic으로서 line at infinity와 서로 다른 세 점에서 만난다. Genus $1$의 임의의 smooth curve와 그 위의 서로 다른 세 점은, 식 (2)의 계수를 적당히 택하면 $E$와 그 무한대의 점들로 주어진다. $E$가 nodal curve가 아니면 $E$는 cuspidal cubic이거나 smooth conic과 그 tangent line의 합집합이고, 표수가 $2$가 아니면 후자의 singular point는 tacnode이다. 
@@ -218,9 +218,9 @@ $q_1,q_2,q_3$이 $E$의 서로 다른 세 점이면 $\mathcal{O}_E(q_1+q_2+q_3)$
 $E$는 line at infinity와 서로 다른 세 점에서 만나므로 reduced이다. Reduced plane cubic 가운데 nodal curve가 아닌 것은 cuspidal cubic, smooth conic과 그 tangent line의 합집합, 그리고 한 점을 지나는 세 직선의 합집합이다. 마지막 경우 그 점을 $(\alpha,\beta)$라 하면 방정식은 $(X-\alpha)^3+(Y-\beta)^3=0$이고, 식 (2)에는 $X^2$항과 $Y^2$항이 없으므로 $\alpha=\beta=0$이다. 그럼 모든 $\overline{a}_i(0)$이 $0$이 되어 모순이다. 
 :::
 
-$E$가 nodal curve가 아닌 경우에는 표수가 $2$와 $3$이 아니라는 가정 아래에서 $Z$에 [정리 5](#thm5)를 다시 적용한다. 새로운 singular point는 cusp이거나 tacnode이고, tacnode에 적용한 결과로 다시 생길 수 있는 것은 cusp뿐이며, cusp에서는 [명제 7](#prop7)에 의하여 과정이 끝난다. 따라서 이 과정은 많아야 세 번의 적용으로 끝난다. $E$가 smooth conic과 그 tangent line의 합집합이면 이 과정 뒤에 tangent line은 special point를 둘만 가지므로, stable model을 얻으려면 이를 contract해야 한다. 
+$E$가 nodal curve가 아닌 경우에는 표수가 $2$와 $3$이 아니라는 가정 아래에서 $Z$에 [정리 5](#thm5){: data-lid="6tbp5" }를 다시 적용한다. 새로운 singular point는 cusp이거나 tacnode이고, tacnode에 적용한 결과로 다시 생길 수 있는 것은 cusp뿐이며, cusp에서는 [명제 7](#prop7){: data-lid="aa326" }에 의하여 과정이 끝난다. 따라서 이 과정은 많아야 세 번의 적용으로 끝난다. $E$가 smooth conic과 그 tangent line의 합집합이면 이 과정 뒤에 tangent line은 special point를 둘만 가지므로, stable model을 얻으려면 이를 contract해야 한다. 
 
-마찬가지로 $(\widetilde{C},q_1,\ldots,q_r)$의 component들이 stable이라는 가정이 성립하지 않으면, [§Stable reduction 정리, ⁋정리 6](/ko/math/moduli_of_curves/stable_reduction#thm6)에 의하여 $Z$의 resolution에서 불안정한 component를 contract해야 한다. 가령 $C$가 tacnode 하나만을 singular point로 갖는 genus $2$의 irreducible curve이면 $\widetilde{C}$는 $q_1,q_2$를 포함하는 $\mathbb{P}^1$이고, stable limit은 $\widetilde{C}$를 contract하여 $E$의 $\infty_+$와 $\infty_-$를 붙인 곡선이다. 
+마찬가지로 $(\widetilde{C},q_1,\ldots,q_r)$의 component들이 stable이라는 가정이 성립하지 않으면, [§Stable reduction 정리, ⁋정리 6](/ko/math/moduli_of_curves/stable_reduction#thm6){: data-lid="2dx2m" }에 의하여 $Z$의 resolution에서 불안정한 component를 contract해야 한다. 가령 $C$가 tacnode 하나만을 singular point로 갖는 genus $2$의 irreducible curve이면 $\widetilde{C}$는 $q_1,q_2$를 포함하는 $\mathbb{P}^1$이고, stable limit은 $\widetilde{C}$를 contract하여 $E$의 $\infty_+$와 $\infty_-$를 붙인 곡선이다. 
 
 다음 그림은 세 singularity와 $E$가 nodal curve인 경우의 stable limit을 나타낸다. 
 
@@ -233,13 +233,13 @@ $$F=\x^3\z-\y^2\z^2+\x^4+\y^4$$
 
 로 정의되는 plane quartic $C$를 생각하자. $C$의 singular point는 $p=[0:0:1]$ 하나이고, $\z=1$일 때 $\x^3(1+\x)=\y^2(1-\y^2)$이므로 $p$는 cusp이다. $C$의 arithmetic genus는 $3$이므로 $\widetilde{C}$는 genus $2$의 smooth curve이다. Quartic $G$에 대하여 $R=\mathbb{K}[t]_{(t)}$ 위의 pencil $F+tG=0$을 생각하고 generic fiber가 smooth라 하자. 
 
-$G(p)\neq0$이면 total space는 $p$에서 regular이다. 따라서 [따름정리 6](#cor6)에 의하여 stable limit은 $\widetilde{C}$에 $j=0$인 tail이 붙은 곡선이고, 필요한 base change의 degree는 $6$이다. $G=\z^4$은 generic fiber가 smooth인 예이다. 
+$G(p)\neq0$이면 total space는 $p$에서 regular이다. 따라서 [따름정리 6](#cor6){: data-lid="ao9g0" }에 의하여 stable limit은 $\widetilde{C}$에 $j=0$인 tail이 붙은 곡선이고, 필요한 base change의 degree는 $6$이다. $G=\z^4$은 generic fiber가 smooth인 예이다. 
 
-$G=\x\z^3$이면 generic fiber는 smooth이지만 $p$는 pencil의 base point이다. $x=\x(1+\x)^{1/3}$, $y=\y(1-\y^2)^{1/2}$이라 하면 $\z=1$에서 방정식은 $y^2-x^3=t\x$이고, $\x$는 $\mathbb{K}[[x,y]]/(y,x^2)$에서 $x$와 같으므로 [보조정리 4](#lem4)의 증명에서 $n=1$인 단계로부터 
+$G=\x\z^3$이면 generic fiber는 smooth이지만 $p$는 pencil의 base point이다. $x=\x(1+\x)^{1/3}$, $y=\y(1-\y^2)^{1/2}$이라 하면 $\z=1$에서 방정식은 $y^2-x^3=t\x$이고, $\x$는 $\mathbb{K}[[x,y]]/(y,x^2)$에서 $x$와 같으므로 [보조정리 4](#lem4){: data-lid="f3jt3" }의 증명에서 $n=1$인 단계로부터 
 
 $$a_4\equiv t,\qquad a_6\equiv0\pmod{t^2}$$
 
-을 얻는다. $v(a_4)/4=1/4<1/3\leq v(a_6)/6$이므로 [명제 7](#prop7)에 의하여 $\mu=1/4$이고 $j(E)=1728$이며, 필요한 base change의 degree는 $4$이다. 같은 곡선 $C$를 special fiber로 갖는 두 pencil의 stable limit이 서로 다른 것이다. 둘째 pencil의 조건은 $G(p)=0$이고 $p$에서 cusp의 tangent line 방향으로의 $G$의 derivative가 $0$이 아니라는 것이며, 이를 만족하는 모든 $G$에 대하여 같은 계산이 성립한다. 
+을 얻는다. $v(a_4)/4=1/4<1/3\leq v(a_6)/6$이므로 [명제 7](#prop7){: data-lid="i8yvo" }에 의하여 $\mu=1/4$이고 $j(E)=1728$이며, 필요한 base change의 degree는 $4$이다. 같은 곡선 $C$를 special fiber로 갖는 두 pencil의 stable limit이 서로 다른 것이다. 둘째 pencil의 조건은 $G(p)=0$이고 $p$에서 cusp의 tangent line 방향으로의 $G$의 derivative가 $0$이 아니라는 것이며, 이를 만족하는 모든 $G$에 대하여 같은 계산이 성립한다. 
 
 $A,B\in\mathbb{K}$가 $4A^3+27B^2\neq0$을 만족할 때, 같은 $C$를 special fiber로 갖는 family 
 

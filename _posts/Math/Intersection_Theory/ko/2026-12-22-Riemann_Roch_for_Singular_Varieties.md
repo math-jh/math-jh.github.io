@@ -14,7 +14,7 @@ weight: 30
 published: false
 ---
 
-Smooth variety $X$에서는 coherent sheaf가 vector bundle들의 유한 길이의 resolution을 가지므로 $\operatorname{ch}$를 $G_0(X)$ 위에서 정의할 수 있었고, 이것이 $\varphi_\ast$와 얼마나 어긋나는지를 $\operatorname{td}(T_X)$가 설명하였다. ([§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 8](/ko/math/intersection_theory/grothendieck_riemann_roch#thm8)) $X$가 singular이면 resolution도, tangent bundle도 없다. 이러한 $X$에 대하여 Baum, Fulton, MacPherson은 $\operatorname{ch}(-)\operatorname{td}(T_X)\cap[X]$를 하나의 homomorphism $\tau_X:G_0(X)\rightarrow A_\ast(X)_\mathbb{Q}$로 대신하였다. 이번 글에서는 이 homomorphism을 구성하고, 그 성질을 진술한 뒤 간단한 singularity에서 계산해 본다. 
+Smooth variety $X$에서는 coherent sheaf가 vector bundle들의 유한 길이의 resolution을 가지므로 $\operatorname{ch}$를 $G_0(X)$ 위에서 정의할 수 있었고, 이것이 $\varphi_\ast$와 얼마나 어긋나는지를 $\operatorname{td}(T_X)$가 설명하였다. ([§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 8](/ko/math/intersection_theory/grothendieck_riemann_roch#thm8){: data-lid="3iwiq" }) $X$가 singular이면 resolution도, tangent bundle도 없다. 이러한 $X$에 대하여 Baum, Fulton, MacPherson은 $\operatorname{ch}(-)\operatorname{td}(T_X)\cap[X]$를 하나의 homomorphism $\tau_X:G_0(X)\rightarrow A_\ast(X)_\mathbb{Q}$로 대신하였다. 이번 글에서는 이 homomorphism을 구성하고, 그 성질을 진술한 뒤 간단한 singularity에서 계산해 본다. 
 
 이 글에서 모든 scheme은 quasi-projective이다. $X$를 smooth variety $M$의 closed subscheme으로 보면 $X$ 위의 coherent sheaf $\mathcal{F}$는 $M$ 위의 vector bundle들의 resolution $\mathcal{E}_\bullet$을 갖는다. 그런데 $\sum_i(-1)^i\operatorname{ch}(\mathcal{E}_i)\cap[M]$은 $A_\ast(M)_\mathbb{Q}$의 원소이고, 우리가 원하는 것은 $A_\ast(X)_\mathbb{Q}$의 원소이다. $\mathcal{E}_\bullet$이 $M\setminus X$에서 exact라는 것을 사용하면 이 원소를 $X$ 위로 옮길 수 있고, 이것이 다음 두 절의 내용이다. 
 
@@ -55,13 +55,13 @@ $$H=\Gr(k_n,\mathcal{E}_n)\times_Y\cdots\times_Y\Gr(k_0,\mathcal{E}_0)$$
 2. $U$ 위에서 국소적으로 $\mathcal{E}_i=\mathcal{K}_i\oplus\mathcal{C}_i$로 쓰면 $d_i$는 $\mathcal{C}_i$에서 $\mathcal{K}_{i-1}$로의 isomorphism이다. $\lambda d_i$의 graph는 $\mathcal{K}_i$와 $\{(v,\lambda d_iv)\mid v\in\mathcal{C}_i\}$의 direct sum이고, $\lambda\neq0$이면 뒤의 것은 $\{(\lambda^{-1}v,d_iv)\mid v\in\mathcal{C}_i\}$와 같다. 이 표현은 $\lambda^{-1}=0$에서도 rank $e_i-k_i$ subbundle을 정의하고, 그 값은 $0\oplus\mathcal{K}_{i-1}$이다. 따라서 $U\times\mathbb{P}^1$ 위에서 $\mathcal{E}_i\oplus\mathcal{E}_{i-1}$의 rank $e_i$ subbundle이 정의되고, 이는 $\infty$에서 $\mathcal{K}_i\oplus\mathcal{K}_{i-1}$이다. 이들이 정의하는 $U\times\mathbb{P}^1\rightarrow G_U\times\mathbb{P}^1$은 projection $G_U\times\mathbb{P}^1\rightarrow U\times\mathbb{P}^1$의 section이므로 closed embedding이다. 
 :::
 
-$k$차원 subvariety $V\subseteq Y$에 대하여 $\varphi(V\times\mathbb{A}^1)$의 $G\times\mathbb{P}^1$에서의 closure를 $W_V$라 하자. $W_V$는 $\mathbb{P}^1$로 dominant한 $(k+1)$차원 variety이므로 그 $\infty$ 위의 fiber는 $k$-cycle $[W_V(\infty)]\in Z_k(G)$를 정의한다. $V\not\subseteq X$이면 [보조정리 1](#lem1)에 의하여 $U$ 위에서 $W_V(\infty)$는 variety $h(s_\infty(V\cap U))$이다. 따라서 $s_\infty(V\cap U)$의 $H$에서의 closure를 $V'$이라 하면 
+$k$차원 subvariety $V\subseteq Y$에 대하여 $\varphi(V\times\mathbb{A}^1)$의 $G\times\mathbb{P}^1$에서의 closure를 $W_V$라 하자. $W_V$는 $\mathbb{P}^1$로 dominant한 $(k+1)$차원 variety이므로 그 $\infty$ 위의 fiber는 $k$-cycle $[W_V(\infty)]\in Z_k(G)$를 정의한다. $V\not\subseteq X$이면 [보조정리 1](#lem1){: data-lid="hdhnn" }에 의하여 $U$ 위에서 $W_V(\infty)$는 variety $h(s_\infty(V\cap U))$이다. 따라서 $s_\infty(V\cap U)$의 $H$에서의 closure를 $V'$이라 하면 
 
 $$[W_V(\infty)]=h_\ast[V']+\Gamma_V,\qquad\Gamma_V\in Z_k(G_X)\tag{1}$$
 
 이다. $V\subseteq X$이면 $[V']=0$, $\Gamma_V=[W_V(\infty)]$로 두면 같은 식이 성립한다. 즉 $\Gamma_V$는 극한에서 exact한 부분이 설명하지 못하는 나머지이고, $X$ 위에 놓여 있다. 
 
-$\Gamma_V$는 $[W_V(\infty)]$의 component 가운데 $G_X$에 포함되는 것들의 합이므로 $H$에 의존하지 않는다. 이제 morphism $Y'\rightarrow Y$에 대하여 $U$의 preimage를 $U'$이라 하고, $\mathcal{E}_\bullet$의 $Y'$으로의 pullback을 생각하자. 이에 대응되는 $G$는 $G\times_YY'$이고, $U'$이 공집합이 아니면 대응되는 $H$는 $H\times_YY'$이다. $U'$이 공집합이면 (1)의 $[V']$은 모두 $0$이므로, 이 경우에도 공집합 대신 $H\times_YY'$을 사용하여도 (1)과 [보조정리 1](#lem1)의 첫째 결과는 그대로 성립한다. 앞으로 pullback에 대해서는 항상 $H\times_YY'$을 사용한다. 
+$\Gamma_V$는 $[W_V(\infty)]$의 component 가운데 $G_X$에 포함되는 것들의 합이므로 $H$에 의존하지 않는다. 이제 morphism $Y'\rightarrow Y$에 대하여 $U$의 preimage를 $U'$이라 하고, $\mathcal{E}_\bullet$의 $Y'$으로의 pullback을 생각하자. 이에 대응되는 $G$는 $G\times_YY'$이고, $U'$이 공집합이 아니면 대응되는 $H$는 $H\times_YY'$이다. $U'$이 공집합이면 (1)의 $[V']$은 모두 $0$이므로, 이 경우에도 공집합 대신 $H\times_YY'$을 사용하여도 (1)과 [보조정리 1](#lem1){: data-lid="xhdae" }의 첫째 결과는 그대로 성립한다. 앞으로 pullback에 대해서는 항상 $H\times_YY'$을 사용한다. 
 
 ## Localized Chern character
 
@@ -89,7 +89,7 @@ $\mathcal{E}_\bullet\vert_D$에 대해서는 $G_D$와 $H_D$를 사용한다. $G\
 
 $$\widetilde{D}\cdot[W_V]=\sum_jm_j[W_{V_j}]+T$$
 
-이고, 여기서 $T$는 support가 $G\times\infty$에 포함되는 cycle이다. $\mathcal{O}(G\times\infty)$는 $\lvert T\rvert$ 위에서 trivial이므로 $(G\times\infty)\cdot T=0$이다. ([§Divisor와의 교차, ⁋명제 4](/ko/math/intersection_theory/intersecting_with_divisors#prop4)) 따라서 [§Divisor와의 교차, ⁋따름정리 6](/ko/math/intersection_theory/intersecting_with_divisors#cor6)의 둘째 결과와 (1)에 의하여, $\widetilde{D}\cap W_V(\infty)$의 Chow group에서 
+이고, 여기서 $T$는 support가 $G\times\infty$에 포함되는 cycle이다. $\mathcal{O}(G\times\infty)$는 $\lvert T\rvert$ 위에서 trivial이므로 $(G\times\infty)\cdot T=0$이다. ([§Divisor와의 교차, ⁋명제 4](/ko/math/intersection_theory/intersecting_with_divisors#prop4){: data-lid="cqaxd" }) 따라서 [§Divisor와의 교차, ⁋따름정리 6](/ko/math/intersection_theory/intersecting_with_divisors#cor6){: data-lid="zv010" }의 둘째 결과와 (1)에 의하여, $\widetilde{D}\cap W_V(\infty)$의 Chow group에서 
 
 $$\sum_jm_j\bigl(h_\ast[V_j']+\Gamma_{V_j}\bigr)=\widetilde{D}\cdot[W_V(\infty)]=\widetilde{D}\cdot h_\ast[V']+\widetilde{D}\cdot\Gamma_V\tag{2}$$
 
@@ -97,7 +97,7 @@ $$\sum_jm_j\bigl(h_\ast[V_j']+\Gamma_{V_j}\bigr)=\widetilde{D}\cdot[W_V(\infty)]
 
 $$z=h_\ast\kappa+\sum_jm_j\Gamma_{V_j}-\widetilde{D}\cdot\Gamma_V\in A_{k-1}(G_{X_D})$$
 
-의 $h(H_D)\cup G_{X_D}$로의 pushforward는 (2)에 의하여 $0$이다. $h(H_D)\cap G_{X_D}=h(H_{X_D})$이므로 [§Flat pullback과 localization, ⁋명제 9](/ko/math/intersection_theory/flat_pullback#prop9)에 의하여 $z$는 $h_\ast A_{k-1}(H_{X_D})$에 속한다. 즉 $\sum_jm_j\Gamma_{V_j}$와 $\widetilde{D}\cdot\Gamma_V$는 $h_\ast A_{k-1}(H_{X_D})$의 원소만큼 다르고, $\operatorname{ch}(\xi)$는 이러한 원소를 $0$으로 보낸다. $\operatorname{ch}(\xi)$는 divisor와의 교차와 교환하므로 projection formula에 의하여 
+의 $h(H_D)\cup G_{X_D}$로의 pushforward는 (2)에 의하여 $0$이다. $h(H_D)\cap G_{X_D}=h(H_{X_D})$이므로 [§Flat pullback과 localization, ⁋명제 9](/ko/math/intersection_theory/flat_pullback#prop9){: data-lid="jppr3" }에 의하여 $z$는 $h_\ast A_{k-1}(H_{X_D})$에 속한다. 즉 $\sum_jm_j\Gamma_{V_j}$와 $\widetilde{D}\cdot\Gamma_V$는 $h_\ast A_{k-1}(H_{X_D})$의 원소만큼 다르고, $\operatorname{ch}(\xi)$는 이러한 원소를 $0$으로 보낸다. $\operatorname{ch}(\xi)$는 divisor와의 교차와 교환하므로 projection formula에 의하여 
 
 $$\operatorname{ch}^D_{X_D}(\mathcal{E}_\bullet\vert_D)\cap[V\cap D]=\eta_\ast\bigl(\operatorname{ch}(\xi)\cap(\widetilde{D}\cdot\Gamma_V)\bigr)=D\cdot\eta_{X\ast}\bigl(\operatorname{ch}(\xi)\cap\Gamma_V\bigr)$$
 
@@ -117,7 +117,7 @@ $$\operatorname{ch}^D_{X_D}(\mathcal{E}_\bullet\vert_D)\cap[V\cap D]=\eta_\ast\b
 4. Relative dimension $r$의 flat morphism $\psi:Y'\rightarrow Y$에 대하여 $X'=\psi^{-1}(X)$라 하면, $\alpha\in A_k(Y)$에 대하여 $\operatorname{ch}^{Y'}_{X'}(\psi^\ast\mathcal{E}_\bullet)\cap\psi^\ast\alpha=\psi^\ast(\operatorname{ch}^Y_X(\mathcal{E}_\bullet)\cap\alpha)$이다. 
 :::
 ::: 증명
-1. [§Flat pullback과 localization, ⁋명제 1](/ko/math/intersection_theory/flat_pullback#prop1)에 의하여, $\mathbb{P}^1$로 dominant한 $(k+1)$차원 subvariety $V\subseteq Y\times\mathbb{P}^1$에 대하여 $\alpha=[V(0)]-[V(\infty)]$라 해도 된다. $\pr_1^\ast\mathcal{E}_\bullet$은 $X\times\mathbb{P}^1$ 밖에서 exact이므로 $\gamma=\operatorname{ch}^{Y\times\mathbb{P}^1}_{X\times\mathbb{P}^1}(\pr_1^\ast\mathcal{E}_\bullet)\cap[V]$라 하자. $a\in\mathbb{P}^1$에 대하여 $\iota_a:X\times a\rightarrow X\times\mathbb{P}^1$라 하면, [보조정리 3](#lem3)을 $D=Y\times a$에 적용하여 $\operatorname{ch}^Y_X(\mathcal{E}_\bullet)\cap[V(a)]=\iota_a^!\gamma$를 얻는다. 그런데 $\pr_1\circ\iota_a=\id_X$이므로 [§Divisor와의 교차, ⁋명제 12](/ko/math/intersection_theory/intersecting_with_divisors#prop12)에 의하여 
+1. [§Flat pullback과 localization, ⁋명제 1](/ko/math/intersection_theory/flat_pullback#prop1){: data-lid="rin8b" }에 의하여, $\mathbb{P}^1$로 dominant한 $(k+1)$차원 subvariety $V\subseteq Y\times\mathbb{P}^1$에 대하여 $\alpha=[V(0)]-[V(\infty)]$라 해도 된다. $\pr_1^\ast\mathcal{E}_\bullet$은 $X\times\mathbb{P}^1$ 밖에서 exact이므로 $\gamma=\operatorname{ch}^{Y\times\mathbb{P}^1}_{X\times\mathbb{P}^1}(\pr_1^\ast\mathcal{E}_\bullet)\cap[V]$라 하자. $a\in\mathbb{P}^1$에 대하여 $\iota_a:X\times a\rightarrow X\times\mathbb{P}^1$라 하면, [보조정리 3](#lem3){: data-lid="xn991" }을 $D=Y\times a$에 적용하여 $\operatorname{ch}^Y_X(\mathcal{E}_\bullet)\cap[V(a)]=\iota_a^!\gamma$를 얻는다. 그런데 $\pr_1\circ\iota_a=\id_X$이므로 [§Divisor와의 교차, ⁋명제 12](/ko/math/intersection_theory/intersecting_with_divisors#prop12){: data-lid="knltd" }에 의하여 
 
     $$\iota_a^!\gamma=\pr_{1\ast}\iota_{a\ast}\iota_a^!\gamma=\pr_{1\ast}\bigl(c_1(\pr_2^\ast\mathcal{O}(1))\cap\gamma\bigr)$$
 
@@ -128,7 +128,7 @@ $$\operatorname{ch}^D_{X_D}(\mathcal{E}_\bullet\vert_D)\cap[V\cap D]=\eta_\ast\b
 
     이다. 한편 (1)과 $h^\ast\xi=0$에 의하여 $\eta_\ast(\operatorname{ch}(\xi)\cap[W_V(\infty)])=\eta_\ast(\operatorname{ch}(\xi)\cap\Gamma_V)$이고, 이것이 좌변이다. 
 3. $G'=G\times_YY'$과 $H'=H\times_YY'$을 $\psi^\ast\mathcal{E}_\bullet$에 사용하고, projection을 $\Psi:G'\rightarrow G$라 하자. $\alpha=[V_1]$, $V=\psi(V_1)$이라 하고 $\psi_\ast[V_1]=m[V]$라 하자. $\Psi\times\id$는 $W_{V_1}$을 $W_V$로 보내고 $(\Psi\times\id)_\ast[W_{V_1}]=m[W_V]$이다. $W_V(\infty)$의 차원은 $\dim V\leq k$이므로 $A_k(W_V(\infty))=Z_k(W_V(\infty))$이고, 따라서 $\infty$ 위의 fiber를 취하면 $\Psi_\ast[W_{V_1}(\infty)]=m[W_V(\infty)]$가 cycle로서 성립한다. $V_1\subseteq X'$인 것과 $V\subseteq X$인 것은 동치이므로, (1)에 의하여 $\Psi_\ast\Gamma_{V_1}-m\Gamma_V$는 $G_X$ 위의 cycle이면서 $h(H)$ 위의 cycle이므로 $h_\ast Z_k(H_X)$에 속하고, $\operatorname{ch}(\xi)$는 이를 $0$으로 보낸다. 이제 $\Psi_\ast(\operatorname{ch}(\Psi^\ast\xi)\cap\Gamma_{V_1})=\operatorname{ch}(\xi)\cap\Psi_\ast\Gamma_{V_1}$에 $\eta_{X\ast}$를 적용하면 된다. 
-4. $\Psi:G'\rightarrow G$를 위와 같다 하고 $\alpha=[V]$, $\psi^\ast[V]=\sum_jm_j[V_j]$라 하자. $\Psi\times\id$는 flat이므로 $(\Psi\times\id)^{-1}(W_V)$의 모든 component는 $W_V$로 dominant하고, 따라서 $\infty$ 위의 fiber에 포함되지 않는다. $G'\times\mathbb{A}^1$로의 restriction을 비교하면 $(\Psi\times\id)^\ast[W_V]=\sum_jm_j[W_{V_j}]$이고, $\infty$ 위의 fiber를 취하면 $\Psi^\ast[W_V(\infty)]=\sum_jm_j[W_{V_j}(\infty)]$이다. 셋째 결과의 증명에서와 같이 $\Psi^\ast\Gamma_V-\sum_jm_j\Gamma_{V_j}$는 $H'_{X'}$ 위의 cycle이므로, $\operatorname{ch}$가 flat pullback과 교환한다는 것과 [§Flat pullback과 localization, ⁋명제 6](/ko/math/intersection_theory/flat_pullback#prop6)으로부터 주장을 얻는다. 
+4. $\Psi:G'\rightarrow G$를 위와 같다 하고 $\alpha=[V]$, $\psi^\ast[V]=\sum_jm_j[V_j]$라 하자. $\Psi\times\id$는 flat이므로 $(\Psi\times\id)^{-1}(W_V)$의 모든 component는 $W_V$로 dominant하고, 따라서 $\infty$ 위의 fiber에 포함되지 않는다. $G'\times\mathbb{A}^1$로의 restriction을 비교하면 $(\Psi\times\id)^\ast[W_V]=\sum_jm_j[W_{V_j}]$이고, $\infty$ 위의 fiber를 취하면 $\Psi^\ast[W_V(\infty)]=\sum_jm_j[W_{V_j}(\infty)]$이다. 셋째 결과의 증명에서와 같이 $\Psi^\ast\Gamma_V-\sum_jm_j\Gamma_{V_j}$는 $H'_{X'}$ 위의 cycle이므로, $\operatorname{ch}$가 flat pullback과 교환한다는 것과 [§Flat pullback과 localization, ⁋명제 6](/ko/math/intersection_theory/flat_pullback#prop6){: data-lid="v7ejb" }으로부터 주장을 얻는다. 
 :::
 
 둘째 결과에 의하여 $\operatorname{ch}^Y_X(\mathcal{E}_\bullet)\cap\alpha$는 원하던 대로 $\sum_i(-1)^i\operatorname{ch}(\mathcal{E}_i)\cap\alpha$를 $X$ 위로 옮긴 것이다. $X$가 effective Cartier divisor인 경우에 이를 정의대로 계산해 보자. 
@@ -142,18 +142,18 @@ $$\lambda_1b=\lambda_0sa$$
 
 $$[W_Y(\infty)]=[\{a=0\}]+[\eta^{-1}(D)]$$
 
-이다. $k_1=0$, $k_0=1$이므로 $\{a=0\}$은 $h(H)$이고, $\Gamma_Y=\eta_D^\ast[D]$이다. Total Segre class의 정의에 의하여 $\eta_{D\ast}(\zeta^{m+1}\cap\eta_D^\ast[D])$는 $s(\mathcal{O}(-D)\vert_D\oplus\mathcal{O})=(1-x)^{-1}$의 degree $m$ 성분 $x^m$을 $[D]$에 작용한 것이므로 ([§Segre class와 Chern class, ⁋정의 1](/ko/math/intersection_theory/chern_classes#def1)) 
+이다. $k_1=0$, $k_0=1$이므로 $\{a=0\}$은 $h(H)$이고, $\Gamma_Y=\eta_D^\ast[D]$이다. Total Segre class의 정의에 의하여 $\eta_{D\ast}(\zeta^{m+1}\cap\eta_D^\ast[D])$는 $s(\mathcal{O}(-D)\vert_D\oplus\mathcal{O})=(1-x)^{-1}$의 degree $m$ 성분 $x^m$을 $[D]$에 작용한 것이므로 ([§Segre class와 Chern class, ⁋정의 1](/ko/math/intersection_theory/chern_classes#def1){: data-lid="1tiea" }) 
 
 $$\operatorname{ch}^Y_D(\mathcal{E}_\bullet)\cap[Y]=\sum_{m\geq1}\frac{(-1)^{m-1}}{m!}x^{m-1}\cap[D]=\frac{1-e^{-x}}{x}\cap[D]=\operatorname{td}(N_{D/Y})^{-1}\cap[D]$$
 
 이다. 
 :::
 
-이를 $Y$로 pushforward하면 [§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 4](/ko/math/intersection_theory/grothendieck_riemann_roch#thm4)의 $i_\ast(\operatorname{td}(N)^{-1}\cap[D])$를 얻는다. Localized Chern character는 이 식을 pushforward하기 전의 class로 준다. 
+이를 $Y$로 pushforward하면 [§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 4](/ko/math/intersection_theory/grothendieck_riemann_roch#thm4){: data-lid="11rw2" }의 $i_\ast(\operatorname{td}(N)^{-1}\cap[D])$를 얻는다. Localized Chern character는 이 식을 pushforward하기 전의 class로 준다. 
 
 ## Riemann–Roch map
 
-이제 scheme $X$를 smooth variety $M$의 closed subscheme으로 보자. $X$는 quasi-projective이므로 $M$으로 projective space의 open subscheme을 택할 수 있다. $X$ 위의 coherent sheaf $\mathcal{F}$의 $M$으로의 pushforward는 유한 길이의 resolution $\mathcal{E}_\bullet$을 갖고 ([\[K-이론\] §대수적 K-이론, ⁋정리 4](/ko/math/k-theory/algebraic_k_theory#thm4)), 이는 $M\setminus X$에서 exact이다. 
+이제 scheme $X$를 smooth variety $M$의 closed subscheme으로 보자. $X$는 quasi-projective이므로 $M$으로 projective space의 open subscheme을 택할 수 있다. $X$ 위의 coherent sheaf $\mathcal{F}$의 $M$으로의 pushforward는 유한 길이의 resolution $\mathcal{E}_\bullet$을 갖고 ([\[K-이론\] §대수적 K-이론, ⁋정리 4](/ko/math/k-theory/algebraic_k_theory#thm4){: data-lid="1fm15" }), 이는 $M\setminus X$에서 exact이다. 
 
 ::: 정의 6
 위의 상황에서 
@@ -163,7 +163,7 @@ $$\tau_X(\mathcal{F})=\operatorname{td}(T_M\vert_X)\cap\bigl(\operatorname{ch}^M
 으로 정의한다. 또 $\operatorname{Td}(X)=\tau_X(\mathcal{O}_X)$를 $X$의 *Todd class*라 부른다. 
 :::
 
-$X$가 smooth variety이면 $M=X$로 택할 수 있고, 이 때 [정리 4](#thm4)의 둘째 결과에 의하여 $\tau_X(\mathcal{F})=\operatorname{ch}(\mathcal{F})\operatorname{td}(T_X)\cap[X]$이다. 특히 $\operatorname{Td}(X)=\operatorname{td}(T_X)\cap[X]$이고, $X=\Spec\mathbb{K}$에서 $\tau_X$는 $\mathbb{Z}$에서 $\mathbb{Q}$로의 inclusion이다. 일반적인 경우의 기본 정리는 다음과 같다. 
+$X$가 smooth variety이면 $M=X$로 택할 수 있고, 이 때 [정리 4](#thm4){: data-lid="6ayr4" }의 둘째 결과에 의하여 $\tau_X(\mathcal{F})=\operatorname{ch}(\mathcal{F})\operatorname{td}(T_X)\cap[X]$이다. 특히 $\operatorname{Td}(X)=\operatorname{td}(T_X)\cap[X]$이고, $X=\Spec\mathbb{K}$에서 $\tau_X$는 $\mathbb{Z}$에서 $\mathbb{Q}$로의 inclusion이다. 일반적인 경우의 기본 정리는 다음과 같다. 
 
 ::: 정리 7 (Baum–Fulton–MacPherson)
 $\tau_X(\mathcal{F})$는 $M$과 $\mathcal{E}_\bullet$의 선택에 의존하지 않고, homomorphism $\tau_X:G_0(X)\rightarrow A_\ast(X)_\mathbb{Q}$를 정의한다. 또 다음이 성립한다. 
@@ -178,11 +178,11 @@ $\tau_X(\mathcal{F})$는 $M$과 $\mathcal{E}_\bullet$의 선택에 의존하지 
 4. $k$차원 subvariety $V\subseteq X$에 대하여 $\tau_X(\mathcal{O}_V)$는 $[V]$와 $\bigoplus_{j<k}A_j(X)_\mathbb{Q}$의 원소의 합이다. 
 :::
 
-첫째 결과가 Grothendieck–Riemann–Roch 정리이다. $X$와 $Y$가 smooth이면 이는 [§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 8](/ko/math/intersection_theory/grothendieck_riemann_roch#thm8)과 같은 식이고, 일반적인 경우에는 $\operatorname{ch}$와 $\operatorname{td}$로 나누어지지 않는 하나의 homomorphism에 대한 식이다. 셋째 결과에서 $\varphi$가 open embedding이면 $T_\varphi=0$이므로 $\tau$는 open subscheme으로의 restriction과 교환한다. 또 structure morphism $X\rightarrow\Spec\mathbb{K}$가 lci morphism이면 그 virtual tangent bundle을 $T_X$로 적을 때 
+첫째 결과가 Grothendieck–Riemann–Roch 정리이다. $X$와 $Y$가 smooth이면 이는 [§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 8](/ko/math/intersection_theory/grothendieck_riemann_roch#thm8){: data-lid="pjxcb" }과 같은 식이고, 일반적인 경우에는 $\operatorname{ch}$와 $\operatorname{td}$로 나누어지지 않는 하나의 homomorphism에 대한 식이다. 셋째 결과에서 $\varphi$가 open embedding이면 $T_\varphi=0$이므로 $\tau$는 open subscheme으로의 restriction과 교환한다. 또 structure morphism $X\rightarrow\Spec\mathbb{K}$가 lci morphism이면 그 virtual tangent bundle을 $T_X$로 적을 때 
 
 $$\operatorname{Td}(X)=\operatorname{td}(T_X)\cap[X]\tag{3}$$
 
-이다. 가령 $X$가 smooth variety $M$에 regular embedding을 가지면 $T_X=[T_M\vert_X]-[N_{X/M}]$이다. ([§Local complete intersection morphism, ⁋정의 8](/ko/math/intersection_theory/local_complete_intersection_morphisms#def8)) 
+이다. 가령 $X$가 smooth variety $M$에 regular embedding을 가지면 $T_X=[T_M\vert_X]-[N_{X/M}]$이다. ([§Local complete intersection morphism, ⁋정의 8](/ko/math/intersection_theory/local_complete_intersection_morphisms#def8){: data-lid="twnxg" }) 
 
 ::: 따름정리 8
 $X$를 scheme이라 하자. 
@@ -195,15 +195,15 @@ $X$를 scheme이라 하자.
 2. $\tau_X\otimes\mathbb{Q}:G_0(X)\otimes\mathbb{Q}\rightarrow A_\ast(X)_\mathbb{Q}$는 isomorphism이다. 
 :::
 ::: 증명
-1. 첫째 식은 [정리 7](#thm7)의 첫째 결과를 $X\rightarrow\Spec\mathbb{K}$에 적용한 것이고, 둘째 식은 여기에 [정리 7](#thm7)의 둘째 결과를 $\alpha=[\mathcal{E}]$, $\beta=[\mathcal{O}_X]$에 적용한 것이다. 
-2. [§Grothendieck–Riemann–Roch 정리의 증명, ⁋명제 10](/ko/math/intersection_theory/grothendieck_riemann_roch#prop10)의 전사인 homomorphism $\psi_k:A_k(X)\rightarrow F_kG_0(X)/F_{k-1}G_0(X)$를 생각하자. [정리 7](#thm7)의 넷째 결과에 의하여 $\tau_X$는 $F_kG_0(X)$를 $\bigoplus_{j\leq k}A_j(X)_\mathbb{Q}$로 보내고, 이것이 유도하는 $F_kG_0(X)/F_{k-1}G_0(X)\rightarrow A_k(X)_\mathbb{Q}$와 $\psi_k$의 합성은 $[V]$를 $[V]$로 옮긴다. 따라서 [§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 11](/ko/math/intersection_theory/grothendieck_riemann_roch#thm11)의 증명이 그대로 적용된다. 
+1. 첫째 식은 [정리 7](#thm7){: data-lid="mvjtl" }의 첫째 결과를 $X\rightarrow\Spec\mathbb{K}$에 적용한 것이고, 둘째 식은 여기에 [정리 7](#thm7){: data-lid="jrg5e" }의 둘째 결과를 $\alpha=[\mathcal{E}]$, $\beta=[\mathcal{O}_X]$에 적용한 것이다. 
+2. [§Grothendieck–Riemann–Roch 정리의 증명, ⁋명제 10](/ko/math/intersection_theory/grothendieck_riemann_roch#prop10){: data-lid="0qwj9" }의 전사인 homomorphism $\psi_k:A_k(X)\rightarrow F_kG_0(X)/F_{k-1}G_0(X)$를 생각하자. [정리 7](#thm7){: data-lid="6pax6" }의 넷째 결과에 의하여 $\tau_X$는 $F_kG_0(X)$를 $\bigoplus_{j\leq k}A_j(X)_\mathbb{Q}$로 보내고, 이것이 유도하는 $F_kG_0(X)/F_{k-1}G_0(X)\rightarrow A_k(X)_\mathbb{Q}$와 $\psi_k$의 합성은 $[V]$를 $[V]$로 옮긴다. 따라서 [§Grothendieck–Riemann–Roch 정리의 증명, ⁋정리 11](/ko/math/intersection_theory/grothendieck_riemann_roch#thm11){: data-lid="0ucj4" }의 증명이 그대로 적용된다. 
 :::
 
-$X$가 singular일 때 유리수계수의 Chow group과 같아지는 것은 $K_0(X)$가 아니라 $G_0(X)$이다. 두 group의 차이는 아래의 [예시 11](#ex11)에서 볼 수 있다. 
+$X$가 singular일 때 유리수계수의 Chow group과 같아지는 것은 $K_0(X)$가 아니라 $G_0(X)$이다. 두 group의 차이는 아래의 [예시 11](#ex11){: data-lid="tpkva" }에서 볼 수 있다. 
 
 ## 곡선과 곡면의 Todd class
 
-$\operatorname{Td}(X)$를 정의로부터 계산하려면 embedding과 resolution이 필요하다. $X$의 desingularization을 알고 있으면 [정리 7](#thm7)의 첫째 결과를 사용하는 편이 간단하다. 
+$\operatorname{Td}(X)$를 정의로부터 계산하려면 embedding과 resolution이 필요하다. $X$의 desingularization을 알고 있으면 [정리 7](#thm7){: data-lid="3p1bs" }의 첫째 결과를 사용하는 편이 간단하다. 
 
 ::: 명제 9
 $X$를 pure dimension $n\geq1$인 reduced scheme, $\pi:\widetilde{X}\rightarrow X$를 smooth scheme $\widetilde{X}$로부터의 proper morphism이라 하고, $\pi$가 유한 개의 점 $P\in S$를 제외한 곳에서 isomorphism이며 $\pi^{-1}(X\setminus S)$가 $\widetilde{X}$에서 dense라 하자. 그럼 
@@ -221,7 +221,7 @@ $n\geq1$이므로 $X\setminus S$는 $X$의 dense open subset이고, $X$는 reduc
 
 $$[\mathcal{O}_X]=\pi_\ast[\mathcal{O}_{\widetilde{X}}]-[\pi_\ast\mathcal{O}_{\widetilde{X}}/\mathcal{O}_X]+\sum_{i\geq1}(-1)^{i-1}[R^i\pi_\ast\mathcal{O}_{\widetilde{X}}]$$
 
-이다. $\pi_\ast[\mathcal{O}_{\widetilde{X}}]$를 제외한 항들은 support가 $S$에 포함되는 coherent sheaf의 class이므로 $[\mathcal{O}_P]$에 $P$에서의 length를 곱한 것들의 합이다. Closed embedding $P\rightarrow X$에 [정리 7](#thm7)의 첫째 결과를 적용하면 $\tau_X(\mathcal{O}_P)=[P]$이고, $\pi$에 적용하면 $\tau_X(\pi_\ast[\mathcal{O}_{\widetilde{X}}])=\pi_\ast\operatorname{Td}(\widetilde{X})$이므로 주장을 얻는다. 
+이다. $\pi_\ast[\mathcal{O}_{\widetilde{X}}]$를 제외한 항들은 support가 $S$에 포함되는 coherent sheaf의 class이므로 $[\mathcal{O}_P]$에 $P$에서의 length를 곱한 것들의 합이다. Closed embedding $P\rightarrow X$에 [정리 7](#thm7){: data-lid="0izsk" }의 첫째 결과를 적용하면 $\tau_X(\mathcal{O}_P)=[P]$이고, $\pi$에 적용하면 $\tau_X(\pi_\ast[\mathcal{O}_{\widetilde{X}}])=\pi_\ast\operatorname{Td}(\widetilde{X})$이므로 주장을 얻는다. 
 :::
 
 $X$가 reduced curve $C$이면 $\pi$로 normalization $\nu:\widetilde{C}\rightarrow C$를 택할 수 있고, 이는 finite이므로 $R^i\nu_\ast=0$ ($i\geq1$)이다. $\delta_P=\length((\nu_\ast\mathcal{O}_{\widetilde{C}}/\mathcal{O}_C)_P)$라 하면 
@@ -249,7 +249,7 @@ $$\operatorname{Td}(C)=[C]+\frac{3-d}{2}h\cap[C]$$
 (3)에는 singularity가 나타나지 않는다. Plane curve의 virtual tangent bundle은 $T_{\mathbb{P}^2}$와 $\mathcal{O}(d)$의 restriction만으로 정해지고, 그래서 smooth cubic과 nodal cubic, cuspidal cubic의 Todd class가 모두 $[C]$이다. 이 세 curve의 차이는 vector bundle의 $K$-group에서 나타난다. 
 
 ::: 예시 11
-$\mathbb{K}=\mathbb{C}$라 하고 $C$를 [예시 10](#ex10)의 nodal cubic 또는 cuspidal cubic이라 하자. [따름정리 8](#cor8)에 의하여 $G_0(C)\otimes\mathbb{Q}\cong A_1(C)_\mathbb{Q}\oplus A_0(C)_\mathbb{Q}\cong\mathbb{Q}^2$이다. 한편 exact sequence $1\rightarrow\mathcal{O}_C^\times\rightarrow\nu_\ast\mathcal{O}_{\widetilde{C}}^\times\rightarrow\nu_\ast\mathcal{O}_{\widetilde{C}}^\times/\mathcal{O}_C^\times\rightarrow1$에서 $H^0(C,\mathcal{O}_C^\times)=H^0(\widetilde{C},\mathcal{O}_{\widetilde{C}}^\times)=\mathbb{C}^\times$이므로 
+$\mathbb{K}=\mathbb{C}$라 하고 $C$를 [예시 10](#ex10){: data-lid="c6npf" }의 nodal cubic 또는 cuspidal cubic이라 하자. [따름정리 8](#cor8){: data-lid="okphy" }에 의하여 $G_0(C)\otimes\mathbb{Q}\cong A_1(C)_\mathbb{Q}\oplus A_0(C)_\mathbb{Q}\cong\mathbb{Q}^2$이다. 한편 exact sequence $1\rightarrow\mathcal{O}_C^\times\rightarrow\nu_\ast\mathcal{O}_{\widetilde{C}}^\times\rightarrow\nu_\ast\mathcal{O}_{\widetilde{C}}^\times/\mathcal{O}_C^\times\rightarrow1$에서 $H^0(C,\mathcal{O}_C^\times)=H^0(\widetilde{C},\mathcal{O}_{\widetilde{C}}^\times)=\mathbb{C}^\times$이므로 
 
 $$0\rightarrow(\nu_\ast\mathcal{O}_{\widetilde{C}}^\times/\mathcal{O}_C^\times)_P\rightarrow\Pic(C)\rightarrow\Pic(\mathbb{P}^1)\rightarrow0$$
 
@@ -263,7 +263,7 @@ $\mathcal{L}$을 이 kernel의 torsion이 아닌 원소라 하자. $c_1(\mathcal
 ::: 예시 12
 $C\subseteq\mathbb{P}^3$을 한 점 $P$를 지나는 서로 다른 세 직선의 합집합에 reduced 구조를 준 것이라 하자. $\widetilde{C}$는 세 $\mathbb{P}^1$의 disjoint union이고 $\nu_\ast(\frac{1}{2}c_1(T_{\widetilde{C}})\cap[\widetilde{C}])=3[P]$이므로 $\operatorname{Td}(C)=[C]+(3-\delta_P)[P]$이다. 
 
-세 직선이 한 평면에 있지 않으면 $P$ 근방에서 $C$는 $\mathbb{A}^3$의 세 coordinate axis이다. 이 때 coordinate ring은 $\mathbb{K}[\x]\times\mathbb{K}[\y]\times\mathbb{K}[\z]$에서 상수항이 모두 같은 원소들의 subring이므로 $\delta_P=2$이고 $\rchi(C,\mathcal{O}_C)=1$이다. 세 직선이 한 평면에 있으면 $C$는 plane cubic이므로 [예시 10](#ex10)에서와 같이 $\rchi(C,\mathcal{O}_C)=0$이고 $\delta_P=3$이다. 
+세 직선이 한 평면에 있지 않으면 $P$ 근방에서 $C$는 $\mathbb{A}^3$의 세 coordinate axis이다. 이 때 coordinate ring은 $\mathbb{K}[\x]\times\mathbb{K}[\y]\times\mathbb{K}[\z]$에서 상수항이 모두 같은 원소들의 subring이므로 $\delta_P=2$이고 $\rchi(C,\mathcal{O}_C)=1$이다. 세 직선이 한 평면에 있으면 $C$는 plane cubic이므로 [예시 10](#ex10){: data-lid="e78tw" }에서와 같이 $\rchi(C,\mathcal{O}_C)=0$이고 $\delta_P=3$이다. 
 
 $\mathbb{A}^3$의 세 coordinate axis의 ideal $(\x\y,\y\z,\z\x)$는 두 개의 원소로 생성되지 않으므로 첫째 경우의 $C$는 local complete intersection이 아니다. 이 경우에는 virtual tangent bundle이 정의되지 않지만 $\operatorname{Td}(C)=[C]+[P]$는 여전히 의미를 갖는다. 
 :::
@@ -271,9 +271,9 @@ $\mathbb{A}^3$의 세 coordinate axis의 ideal $(\x\y,\y\z,\z\x)$는 두 개의 
 곡면에서는 $R^1\pi_\ast\mathcal{O}_{\widetilde{X}}$의 기여가 나타난다. 
 
 ::: 예시 13
-$B\subseteq\mathbb{P}^2$을 degree $d$인 smooth curve, $X\subseteq\mathbb{P}^3$을 vertex가 $P$인 $B$ 위의 cone이라 하자. $\mathbb{P}^3$을 $P$에서 blowup한 것은 $\mathbb{P}^2$ 위의 $\mathbb{P}^1$-bundle이고, $B$의 preimage $\widetilde{X}$는 $B$ 위의 $\mathbb{P}^1$-bundle이므로 smooth이다. $\pi:\widetilde{X}\rightarrow X$는 $P$ 밖에서 isomorphism이다. $\pi$에 [명제 9](#prop9)를 적용하여 $n_P$를 구하자. 
+$B\subseteq\mathbb{P}^2$을 degree $d$인 smooth curve, $X\subseteq\mathbb{P}^3$을 vertex가 $P$인 $B$ 위의 cone이라 하자. $\mathbb{P}^3$을 $P$에서 blowup한 것은 $\mathbb{P}^2$ 위의 $\mathbb{P}^1$-bundle이고, $B$의 preimage $\widetilde{X}$는 $B$ 위의 $\mathbb{P}^1$-bundle이므로 smooth이다. $\pi:\widetilde{X}\rightarrow X$는 $P$ 밖에서 isomorphism이다. $\pi$에 [명제 9](#prop9){: data-lid="0gnpk" }를 적용하여 $n_P$를 구하자. 
 
-$\widetilde{X}\rightarrow B$를 따른 $\mathcal{O}_{\widetilde{X}}$의 pushforward는 $\mathcal{O}_B$이고 higher direct image는 $0$이므로 $\rchi(\widetilde{X},\mathcal{O}_{\widetilde{X}})=\rchi(B,\mathcal{O}_B)=1-\binom{d-1}{2}$이다. 한편 $0\rightarrow\mathcal{O}_{\mathbb{P}^3}(-d)\rightarrow\mathcal{O}_{\mathbb{P}^3}\rightarrow\mathcal{O}_X\rightarrow0$으로부터 $\rchi(X,\mathcal{O}_X)=1+\binom{d-1}{3}$이다. 따라서 [따름정리 8](#cor8)에 의하여 
+$\widetilde{X}\rightarrow B$를 따른 $\mathcal{O}_{\widetilde{X}}$의 pushforward는 $\mathcal{O}_B$이고 higher direct image는 $0$이므로 $\rchi(\widetilde{X},\mathcal{O}_{\widetilde{X}})=\rchi(B,\mathcal{O}_B)=1-\binom{d-1}{2}$이다. 한편 $0\rightarrow\mathcal{O}_{\mathbb{P}^3}(-d)\rightarrow\mathcal{O}_{\mathbb{P}^3}\rightarrow\mathcal{O}_X\rightarrow0$으로부터 $\rchi(X,\mathcal{O}_X)=1+\binom{d-1}{3}$이다. 따라서 [따름정리 8](#cor8){: data-lid="5i78k" }에 의하여 
 
 $$n_P=\binom{d-1}{3}+\binom{d-1}{2}=\binom{d}{3}$$
 

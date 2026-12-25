@@ -91,7 +91,7 @@ Bisection method에서 무한히 많은 항이 들어 있는 쪽을 택하는 �
 
 ## 집적점
 
-수렴하는 부분수열의 극한을 수열의 *집적점<sub>cluster point</sub>*이라 한다. 이 용어는 수열에 대한 것이며, 집합의 집적점(accumulation point)과 다르다. 점 $x$가 집합 $A\subseteq\mathbb{R}$의 집적점이라는 것은 모든 $r>0$에 대하여 $0<\lvert y-x\rvert<r$인 $y\in A$가 존재한다는 것이고, [§거리공간과 열린집합·닫힌집합, ⁋정의 11](/ko/math/analysis/metric_spaces#def11)에서는 이를 limit point라 부른다. $(-1)^n$의 집적점은 $1$과 $-1$ 둘이지만, 이 수열의 값의 집합 $\{1, -1\}$은 집적점을 갖지 않는다. 수열은 같은 값을 반복해서 취할 수 있고, 그 값이 수열의 집적점이 되기 때문이다.
+수렴하는 부분수열의 극한을 수열의 *집적점<sub>cluster point</sub>*이라 한다. 이 용어는 수열에 대한 것이며, 집합의 집적점(accumulation point)과 다르다. 점 $x$가 집합 $A\subseteq\mathbb{R}$의 집적점이라는 것은 모든 $r>0$에 대하여 $0<\lvert y-x\rvert<r$인 $y\in A$가 존재한다는 것이고, [§거리공간과 열린집합·닫힌집합, ⁋정의 11](/ko/math/analysis/metric_spaces#def11){: data-lid="6on9k" }에서는 이를 limit point라 부른다. $(-1)^n$의 집적점은 $1$과 $-1$ 둘이지만, 이 수열의 값의 집합 $\{1, -1\}$은 집적점을 갖지 않는다. 수열은 같은 값을 반복해서 취할 수 있고, 그 값이 수열의 집적점이 되기 때문이다.
 
 [정리 4](#thm4){: data-lid="nmyhe" }는 bounded sequence가 집적점을 적어도 하나 가진다는 말이다. 수렴하는 수열은 [명제 2](#prop2){: data-lid="v6wel" }에 의해 집적점이 하나뿐이다. 다음 명제는 bounded 수열에 한하여 그 역이 성립함을 보인다.
 

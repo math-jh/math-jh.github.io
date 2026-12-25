@@ -93,7 +93,7 @@ $$\begin{aligned}
 이 때 $P_{v, w}(q)$를 $v, w$에 대한 *Kazhdan–Lusztig polynomial*이라 부른다.
 :::
 
-편의상 $v\not\le w$이면 $P_{v,w}=0$으로 둔다. 뒤에서 볼 [정리 8](#thm8)에서 $C_w$는 Schubert variety의 intersection cohomology sheaf에 대응하며, 이 때 조건 1은 그 sheaf의 self-duality에, 조건 2의 degree bound는 그 stalk cohomology의 차수에 대한 조건에 대응한다.
+편의상 $v\not\le w$이면 $P_{v,w}=0$으로 둔다. 뒤에서 볼 [정리 8](#thm8){: data-lid="7zp2q" }에서 $C_w$는 Schubert variety의 intersection cohomology sheaf에 대응하며, 이 때 조건 1은 그 sheaf의 self-duality에, 조건 2의 degree bound는 그 stalk cohomology의 차수에 대한 조건에 대응한다.
 
 아래의 증명에서는 Bruhat order의 다음 성질을 사용한다. $s\in S$와 $sw<w$인 $w$에 대하여, $v\le sw$이면 $v\le w$이고 $sv\le w$이다. 거꾸로 $v\le w$이면 $v$와 $sv$ 중 길이가 짧은 것은 $sw$ 이하이다. 이는 $v\le w$이면 $w$의 어느 reduced expression에서든 그 부분수열로 $v$의 reduced expression을 얻을 수 있다는 것에서 나오며, 이 사실은 증명 없이 받아들인다. $w$의 reduced expression으로 $s$로 시작하는 것을 택하자. 앞의 주장은 $sw$의 reduced expression의 부분수열로 쓰인 $v$의 reduced expression 앞에 $s$를 덧붙이거나, $sv<v$인 경우 $sv\le v$를 쓰면 된다. 뒤의 주장에서 $v$의 reduced expression을 $w$의 부분수열로 택했을 때, 맨 앞의 $s$를 쓰지 않았다면 $v\le sw$이고 두 원소 중 짧은 것도 그러하다. 맨 앞의 $s$를 썼다면 $sv<v$이고 이를 뺀 것이 $sv$의 reduced expression이므로 $sv\le sw$이다.
 
@@ -181,7 +181,7 @@ KL basis의 self-duality $\overline{C_w} = C_w$를 [정리 4](#thm4){: data-lid=
 
 $$q^{-\ell(w)/2} \sum_{v \le w} P_{v, w}(q) T_v = \overline{q^{-\ell(w)/2} \sum_{v \le w} P_{v, w}(q) T_v} = q^{\ell(w)/2} \sum_{v \le w} \overline{P_{v, w}(q)} \cdot \overline{T_v}$$
 
-가 성립한다. 우변의 합의 첨자를 $z$로 바꾸고 $\overline{T_z}$에 [정의 6](#def6)의 전개를 대입하여 $T_v$의 계수를 비교하면
+가 성립한다. 우변의 합의 첨자를 $z$로 바꾸고 $\overline{T_z}$에 [정의 6](#def6){: data-lid="on93l" }의 전개를 대입하여 $T_v$의 계수를 비교하면
 
 $$P_{v,w}(q)=\sum_{v\le z\le w}(-1)^{\ell(z)-\ell(v)}q^{\ell(w)-\ell(z)}R_{v,z}(q)\overline{P_{z,w}(q)}\tag{2}$$
 
@@ -210,7 +210,7 @@ $$\overline{P_{v,w}(q)}=\sum_{v\le z\le w}(-1)^{\ell(z)-\ell(v)}q^{\ell(z)-\ell(
 
 지금까지 정의한 KL polynomial은 순수히 조합적인 대상이지만, 본 글의 motivation에서 언급한 대로 이는 Schubert variety의 singular point에 대한 깊은 기하학적 정보를 담고 있다. 본 절에서는 그 핵심 statement만을 정리한다.
 
-$G$를 complex reductive algebraic group, $B$를 그 Borel subgroup, $W$를 Weyl group이라 하고, [§Bruhat decomposition, ⁋정의 16](/ko/math/lie_theory/bruhat_decomposition#def16){: data-lid="v93c3" }에서와 같이 Schubert variety $X_w = \overline{BwB/B} \subseteq G/B$를 생각한다. $X_w$ 위의 *intersection cohomology sheaf* $\operatorname{IC}_{X_w}$는 ([\[층론\] §Perverse 층, ⁋정의 10](/ko/math/sheaf_theory/perverse_sheaves#def10)) $X_w$가 smooth한 경우에는 constant sheaf $\underline{\mathbb{C}}$와 일치하지만, singular point가 있는 경우에는 이를 적절히 보정하여 Poincaré duality를 회복시키는 derived category $D^b_c(X_w)$의 ([\[층론\] §Verdier duality, ⁋정의 6](/ko/math/sheaf_theory/verdier_duality#def6)) object로 정의된다. 여기서 우리는 smooth locus에서 degree $0$에 놓인 $\underline{\mathbb{C}}$와 일치하도록 normalize하였으며, 따라서 perverse sheaf가 되는 것은 이를 shift한 $\operatorname{IC}_{X_w}[\ell(w)]$이다. 인용한 정의의 IC sheaf가 바로 이 $\operatorname{IC}_{X_w}[\ell(w)]$이다. 점 $p \in X_w$의 어떤 근방의 모든 점에서 $\operatorname{IC}_{X_w}$의 stalk cohomology가 degree $0$에 집중되고 그 차원이 $1$일 때 $X_w$가 $p$에서 *rationally smooth*하다고 한다. Smooth한 점은 항상 rationally smooth하지만 그 역은 일반적으로 성립하지 않는다.
+$G$를 complex reductive algebraic group, $B$를 그 Borel subgroup, $W$를 Weyl group이라 하고, [§Bruhat decomposition, ⁋정의 16](/ko/math/lie_theory/bruhat_decomposition#def16){: data-lid="v93c3" }에서와 같이 Schubert variety $X_w = \overline{BwB/B} \subseteq G/B$를 생각한다. $X_w$ 위의 *intersection cohomology sheaf* $\operatorname{IC}_{X_w}$는 ([\[층론\] §Perverse 층, ⁋정의 10](/ko/math/sheaf_theory/perverse_sheaves#def10){: data-lid="6ceb5" }) $X_w$가 smooth한 경우에는 constant sheaf $\underline{\mathbb{C}}$와 일치하지만, singular point가 있는 경우에는 이를 적절히 보정하여 Poincaré duality를 회복시키는 derived category $D^b_c(X_w)$의 ([\[층론\] §Verdier duality, ⁋정의 6](/ko/math/sheaf_theory/verdier_duality#def6){: data-lid="4x3us" }) object로 정의된다. 여기서 우리는 smooth locus에서 degree $0$에 놓인 $\underline{\mathbb{C}}$와 일치하도록 normalize하였으며, 따라서 perverse sheaf가 되는 것은 이를 shift한 $\operatorname{IC}_{X_w}[\ell(w)]$이다. 인용한 정의의 IC sheaf가 바로 이 $\operatorname{IC}_{X_w}[\ell(w)]$이다. 점 $p \in X_w$의 어떤 근방의 모든 점에서 $\operatorname{IC}_{X_w}$의 stalk cohomology가 degree $0$에 집중되고 그 차원이 $1$일 때 $X_w$가 $p$에서 *rationally smooth*하다고 한다. Smooth한 점은 항상 rationally smooth하지만 그 역은 일반적으로 성립하지 않는다.
 
 ::: 정리 8 (Kazhdan–Lusztig 1980)
 Schubert variety $X_w \subseteq G/B$와 그 안의 점 $v B/B \in X_v^\circ \subseteq X_w$ ($v \le w$)에 대하여, intersection cohomology sheaf의 stalk cohomology의 Poincaré 다항식은 KL polynomial로 주어진다.
@@ -221,7 +221,7 @@ $$\sum_{i \ge 0} \dim \mathcal{H}^i(\operatorname{IC}_{X_w})_{vB/B} \cdot q^{i/2
 :::
 
 ::: 증명
-증명의 개요만 적는다. 첫째 주장은 $X_w$를 유한체 위에서 정의된 것으로 보고 Frobenius의 작용까지 기억하여 얻는다. 우선 $G/B$ 위의 $B$-equivariant sheaf에 대하여, cell $X_v^\circ$ 위에서의 stalk cohomology에 대한 Frobenius의 alternating trace를 $T_v$의 계수로 하는 $H$의 원소를 대응시키면, *Grothendieck group* 수준에서 Verdier duality가 ([\[층론\] §Verdier duality, ⁋정의 2](/ko/math/sheaf_theory/verdier_duality#def2)) bar involution에 대응한다. 그런데 $\operatorname{IC}_{X_w}[\ell(w)]$는 (Tate twist까지 고려하여) self-dual이므로, $\operatorname{IC}_{X_w}$에 대응하는 원소에 $q^{-\ell(w)/2}$를 곱한 것은 bar-invariant이다. 한편 $\operatorname{IC}_{X_w}$의 stalk cohomology는 홀수 차수에서 $0$이고 $2j$차에서는 Frobenius가 $q^j$로 작용한다. Verdier duality가 bar involution에 대응한다는 것과 stalk cohomology에 대한 이 두 사실은 증명 없이 받아들인다. 그럼 이 원소에서 $T_v$의 계수는 $q^{-\ell(w)/2}$와 정리의 좌변에 있는 polynomial의 곱이다. 마지막으로 IC sheaf의 support 조건에 의하여 $v < w$이면 $\mathcal{H}^i(\operatorname{IC}_{X_w})_{vB/B}$는 $i < \ell(w) - \ell(v)$에서만 $0$이 아닐 수 있고, 따라서 이 polynomial의 degree는 $(\ell(w) - \ell(v) - 1)/2$ 이하이다. 즉 이 원소는 [정리 4](#thm4)의 두 조건을 모두 만족하므로 유일성에 의해 $C_w$와 같고, 이로부터 원하는 식을 얻는다.
+증명의 개요만 적는다. 첫째 주장은 $X_w$를 유한체 위에서 정의된 것으로 보고 Frobenius의 작용까지 기억하여 얻는다. 우선 $G/B$ 위의 $B$-equivariant sheaf에 대하여, cell $X_v^\circ$ 위에서의 stalk cohomology에 대한 Frobenius의 alternating trace를 $T_v$의 계수로 하는 $H$의 원소를 대응시키면, *Grothendieck group* 수준에서 Verdier duality가 ([\[층론\] §Verdier duality, ⁋정의 2](/ko/math/sheaf_theory/verdier_duality#def2){: data-lid="ckv8e" }) bar involution에 대응한다. 그런데 $\operatorname{IC}_{X_w}[\ell(w)]$는 (Tate twist까지 고려하여) self-dual이므로, $\operatorname{IC}_{X_w}$에 대응하는 원소에 $q^{-\ell(w)/2}$를 곱한 것은 bar-invariant이다. 한편 $\operatorname{IC}_{X_w}$의 stalk cohomology는 홀수 차수에서 $0$이고 $2j$차에서는 Frobenius가 $q^j$로 작용한다. Verdier duality가 bar involution에 대응한다는 것과 stalk cohomology에 대한 이 두 사실은 증명 없이 받아들인다. 그럼 이 원소에서 $T_v$의 계수는 $q^{-\ell(w)/2}$와 정리의 좌변에 있는 polynomial의 곱이다. 마지막으로 IC sheaf의 support 조건에 의하여 $v < w$이면 $\mathcal{H}^i(\operatorname{IC}_{X_w})_{vB/B}$는 $i < \ell(w) - \ell(v)$에서만 $0$이 아닐 수 있고, 따라서 이 polynomial의 degree는 $(\ell(w) - \ell(v) - 1)/2$ 이하이다. 즉 이 원소는 [정리 4](#thm4){: data-lid="3nl03" }의 두 조건을 모두 만족하므로 유일성에 의해 $C_w$와 같고, 이로부터 원하는 식을 얻는다.
 
 둘째 주장은 $vB/B$의 충분히 작은 근방이 만나는 Schubert cell이 정확히 $v \le x \le w$인 $X_x^\circ$들이고, stalk cohomology의 차원이 각 cell 위에서 일정하다는 것으로부터 따라온다.
 :::
@@ -237,11 +237,11 @@ $X_w$가 rationally smooth하다는 것은 모든 점 $vB/B \in X_w$에서 $\ope
 
 이 따름정리는 rational smoothness 판정 문제가 KL polynomial의 계산으로 환원됨을 보여준다. 일반적으로 smoothness는 rational smoothness보다 강한 조건이지만 simply-laced type $A$, $D$, $E$에서는 두 조건이 일치하며 (Peterson), type $A$의 경우 이는 Lakshmibai–Sandhya 정리에 의해 permutation $w$가 패턴 $3412$와 $4231$을 피한다는 것, 곧 $w$의 one-line notation에서 순서대로 고른 네 항의 대소 관계가 $3412$나 $4231$과 같은 경우가 없다는 것과 동치이다. 이 두 결과는 증명 없이 받아들인다. 다른 type에 대해서도 유사한 조합적 판정이 알려져 있다.
 
-한편 [정리 8](#thm8)은 표현론에서 *Kazhdan–Lusztig conjecture*를 증명하는 데에 쓰인다. $G$가 semisimple이라 하고 그 Lie algebra $\mathfrak{g}$를 생각하자. $\mathfrak{g}$의 positive root들의 합의 절반을 $\rho$라 하고, highest weight $-w\rho - \rho$의 Verma module을 $M_w$, 그 irreducible quotient를 $L_w$라 하면 ([§최고 무게 가군, ⁋정의 5](/ko/math/lie_theory/highest_weight_modules#def5)) 이들의 formal character 사이에
+한편 [정리 8](#thm8){: data-lid="0h4hi" }은 표현론에서 *Kazhdan–Lusztig conjecture*를 증명하는 데에 쓰인다. $G$가 semisimple이라 하고 그 Lie algebra $\mathfrak{g}$를 생각하자. $\mathfrak{g}$의 positive root들의 합의 절반을 $\rho$라 하고, highest weight $-w\rho - \rho$의 Verma module을 $M_w$, 그 irreducible quotient를 $L_w$라 하면 ([§최고 무게 가군, ⁋정의 5](/ko/math/lie_theory/highest_weight_modules#def5){: data-lid="3xb6b" }) 이들의 formal character 사이에
 
 $$\operatorname{ch} L_w = \sum_{y \le w} (-1)^{\ell(w) - \ell(y)} P_{y, w}(1) \operatorname{ch} M_y$$
 
-가 성립한다는 것이 Kazhdan–Lusztig가 1979년 논문에서 제시한 conjecture이며, 이는 1981년 Beilinson–Bernstein과 Brylinski–Kashiwara가 독립적으로 증명하였다. 여기에서는 이를 증명 없이 받아들이고 [정리 8](#thm8)이 쓰이는 곳만을 살펴본다. 증명은 *Beilinson–Bernstein localization*을 통해 위의 module들을 flag variety $G/B$ 위의 holonomic $D$-module로 옮기고, 다시 *Riemann–Hilbert correspondence*를 통해 이들을 perverse sheaf로 옮기는 것으로 이루어진다. 이 때 $L_w$는 $\operatorname{IC}_{X_w}[\ell(w)]$에 대응하고, $M_y$는 cell $X_y^\circ$ 위의 $\underline{\mathbb{C}}[\ell(y)]$를 cell 밖에서 $0$으로 확장한 perverse sheaf에 대응하므로, 두 character 사이의 관계는 $\operatorname{IC}_{X_w}$의 stalk cohomology의 차원으로 환원되고 이를 [정리 8](#thm8)이 계산해 준다.
+가 성립한다는 것이 Kazhdan–Lusztig가 1979년 논문에서 제시한 conjecture이며, 이는 1981년 Beilinson–Bernstein과 Brylinski–Kashiwara가 독립적으로 증명하였다. 여기에서는 이를 증명 없이 받아들이고 [정리 8](#thm8){: data-lid="kwbyj" }이 쓰이는 곳만을 살펴본다. 증명은 *Beilinson–Bernstein localization*을 통해 위의 module들을 flag variety $G/B$ 위의 holonomic $D$-module로 옮기고, 다시 *Riemann–Hilbert correspondence*를 통해 이들을 perverse sheaf로 옮기는 것으로 이루어진다. 이 때 $L_w$는 $\operatorname{IC}_{X_w}[\ell(w)]$에 대응하고, $M_y$는 cell $X_y^\circ$ 위의 $\underline{\mathbb{C}}[\ell(y)]$를 cell 밖에서 $0$으로 확장한 perverse sheaf에 대응하므로, 두 character 사이의 관계는 $\operatorname{IC}_{X_w}$의 stalk cohomology의 차원으로 환원되고 이를 [정리 8](#thm8){: data-lid="0s7sc" }이 계산해 준다.
 
 ## 작은 예시
 

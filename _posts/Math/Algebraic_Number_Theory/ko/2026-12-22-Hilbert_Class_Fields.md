@@ -14,7 +14,7 @@ weight: 16
 published: false
 ---
 
-$\mathbb{Q}(\sqrt{-5})$의 모든 place는 $\mathbb{Q}(\sqrt{-5},i)$에서 unramified이고, $\mathbb{Q}(\sqrt{-23})$의 모든 place는 $\x^3-\x-1$의 splitting field에서 unramified이다. ([§국소체의 확대, ⁋예시 17](/ko/math/algebraic_number_theory/extensions_of_local_fields#ex17), [§분해군과 Frobenius, ⁋예시 14](/ko/math/algebraic_number_theory/frobenius_elements#ex14)) 이들의 degree는 $2$와 $3$이고, 이는 각각의 class number와 같다. 이번 글에서는 이것이 우연이 아니라, 임의의 number field $\mathbb{K}$가 $\Cl(\mathbb{K})$를 Galois group으로 갖는 extension을 갖는다는 것을 보인다. 그럼 $\mathcal{O}_\mathbb{K}$의 prime ideal이 principal인지는 이 extension에서의 분해로 판정되고, 특히 어떤 prime이 $x^2+5y^2$의 꼴인지와 같은 문제를 polynomial의 $\mathbb{F}_p$에서의 해에 대한 문제로 바꿀 수 있다. 
+$\mathbb{Q}(\sqrt{-5})$의 모든 place는 $\mathbb{Q}(\sqrt{-5},i)$에서 unramified이고, $\mathbb{Q}(\sqrt{-23})$의 모든 place는 $\x^3-\x-1$의 splitting field에서 unramified이다. ([§국소체의 확대, ⁋예시 17](/ko/math/algebraic_number_theory/extensions_of_local_fields#ex17){: data-lid="x9ovz" }, [§분해군과 Frobenius, ⁋예시 14](/ko/math/algebraic_number_theory/frobenius_elements#ex14){: data-lid="2u78v" }) 이들의 degree는 $2$와 $3$이고, 이는 각각의 class number와 같다. 이번 글에서는 이것이 우연이 아니라, 임의의 number field $\mathbb{K}$가 $\Cl(\mathbb{K})$를 Galois group으로 갖는 extension을 갖는다는 것을 보인다. 그럼 $\mathcal{O}_\mathbb{K}$의 prime ideal이 principal인지는 이 extension에서의 분해로 판정되고, 특히 어떤 prime이 $x^2+5y^2$의 꼴인지와 같은 문제를 polynomial의 $\mathbb{F}_p$에서의 해에 대한 문제로 바꿀 수 있다. 
 
 이번 글에서도 $\mathbb{K}$의 algebraic closure를 고정하고, abelian extension은 이에 포함된 finite extension을 의미한다. 
 
@@ -35,13 +35,13 @@ Number field $\mathbb{K}$의 Hilbert class field $\mathbb{H}$에 대하여 다�
 4. Subfield $\mathbb{F}\subseteq \mathbb{K}$에 대하여 $\mathbb{K}/\mathbb{F}$가 Galois extension이라면 $\mathbb{H}/\mathbb{F}$ 또한 Galois extension이다. 
 :::
 ::: 증명
-1. [§존재정리와 분류정리, ⁋명제 10](/ko/math/algebraic_number_theory/existence_theorem#prop10)에 의하여 abelian extension $\mathbb{L}$이 $\mathbb{H}$에 포함되는 것은 $\mathfrak{f}_{\mathbb{L}/\mathbb{K}}=1$인 것과 동치이고, [§Conductor와 norm residue symbol, ⁋정리 4](/ko/math/algebraic_number_theory/conductors#thm4)에 의하여 이는 $\mathbb{K}$의 모든 place가 $\mathbb{L}$에서 unramified인 것과 동치이다. 
+1. [§존재정리와 분류정리, ⁋명제 10](/ko/math/algebraic_number_theory/existence_theorem#prop10){: data-lid="r89ta" }에 의하여 abelian extension $\mathbb{L}$이 $\mathbb{H}$에 포함되는 것은 $\mathfrak{f}_{\mathbb{L}/\mathbb{K}}=1$인 것과 동치이고, [§Conductor와 norm residue symbol, ⁋정리 4](/ko/math/algebraic_number_theory/conductors#thm4){: data-lid="rtcmk" }에 의하여 이는 $\mathbb{K}$의 모든 place가 $\mathbb{L}$에서 unramified인 것과 동치이다. 
 2. $\Cl_\mathfrak{m}(\mathbb{K})$는 $\mathfrak{m}=1$일 때 $\Cl(\mathbb{K})$이다. 
-3. 이는 [§Artin 상호법칙, ⁋따름정리 3](/ko/math/algebraic_number_theory/artin_reciprocity#cor3)에서 $\mathfrak{m}=1$로 둔 것이다. 
+3. 이는 [§Artin 상호법칙, ⁋따름정리 3](/ko/math/algebraic_number_theory/artin_reciprocity#cor3){: data-lid="lexq4" }에서 $\mathfrak{m}=1$로 둔 것이다. 
 4. $\mathbb{F}$를 고정하는 embedding $\sigma:\mathbb{H}\rightarrow\overline{\mathbb{K}}$에 대하여 $\sigma(\mathbb{K})=\mathbb{K}$이고, $\sigma(\mathbb{H})$는 $\mathbb{K}$의 모든 place가 unramified인 abelian extension이다. 따라서 첫째 결과에 의하여 $\sigma(\mathbb{H})\subseteq \mathbb{H}$이고, degree가 같으므로 $\sigma(\mathbb{H})=\mathbb{H}$이다. 
 :::
 
-첫째 결과에서 infinite place에 대한 조건은 생략할 수 없다. 이를 생략한 경우는 이 글의 마지막 절에서 다룬다. 또, 셋째 결과를 [§존재정리와 분류정리, ⁋명제 10](/ko/math/algebraic_number_theory/existence_theorem#prop10)의 둘째 결과와 비교하면, $\mathfrak{m}=1$인 경우에는 합동식에 대한 조건이 없으므로 모든 nonzero prime ideal에 대하여 판정이 성립한다. 
+첫째 결과에서 infinite place에 대한 조건은 생략할 수 없다. 이를 생략한 경우는 이 글의 마지막 절에서 다룬다. 또, 셋째 결과를 [§존재정리와 분류정리, ⁋명제 10](/ko/math/algebraic_number_theory/existence_theorem#prop10){: data-lid="le89l" }의 둘째 결과와 비교하면, $\mathfrak{m}=1$인 경우에는 합동식에 대한 조건이 없으므로 모든 nonzero prime ideal에 대하여 판정이 성립한다. 
 
 이 결과를 사용하면 주어진 extension이 $\mathbb{H}$인지를 쉽게 확인할 수 있다. $\mathbb{K}$의 모든 place가 unramified이고 degree가 $h_\mathbb{K}$인 abelian extension은 정리의 첫째와 둘째 결과에 의하여 반드시 $\mathbb{H}$이기 때문이다. 
 
@@ -53,21 +53,21 @@ $\mathbb{K}$가 imaginary quadratic field라면 principal ideal의 absolute norm
 Imaginary quadratic field $\mathbb{K}$와 그 Hilbert class field $\mathbb{H}$, 그리고 $\Delta_\mathbb{K}$를 나누지 않는 prime $p$에 대하여, $p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)$인 $\alpha\in \mathcal{O}_\mathbb{K}$가 존재하는 것과 $p$가 $\mathbb{H}$에서 split completely하는 것이 동치이다. 
 :::
 ::: 증명
-$p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)$라 하자. $\mathfrak{p}=(\alpha)$의 absolute norm은 $p$이므로 $\mathfrak{p}$는 residue degree가 $1$인 prime ideal이고, $p$는 $\mathbb{K}$에서 unramified이므로 split completely한다. $p$ 위에 있는 다른 prime ideal은 $\alpha$의 conjugate로 생성되므로 역시 principal이다. 따라서 [정리 2](#thm2)에 의하여 두 prime ideal은 모두 $\mathbb{H}$에서 split completely하고, $p$는 $\mathbb{H}$에서 split completely한다. 
+$p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)$라 하자. $\mathfrak{p}=(\alpha)$의 absolute norm은 $p$이므로 $\mathfrak{p}$는 residue degree가 $1$인 prime ideal이고, $p$는 $\mathbb{K}$에서 unramified이므로 split completely한다. $p$ 위에 있는 다른 prime ideal은 $\alpha$의 conjugate로 생성되므로 역시 principal이다. 따라서 [정리 2](#thm2){: data-lid="4kfzq" }에 의하여 두 prime ideal은 모두 $\mathbb{H}$에서 split completely하고, $p$는 $\mathbb{H}$에서 split completely한다. 
 
-거꾸로 $p$가 $\mathbb{H}$에서 split completely한다면 $p$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 prime ideal $\mathfrak{p}$는 $\mathfrak{N}(\mathfrak{p})=p$를 만족하고 $\mathbb{H}$에서 split completely한다. [정리 2](#thm2)에 의하여 $\mathfrak{p}=(\alpha)$이고, $\mathbb{K}$가 imaginary quadratic field이므로 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)>0$, 즉 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=p$이다. 
+거꾸로 $p$가 $\mathbb{H}$에서 split completely한다면 $p$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 prime ideal $\mathfrak{p}$는 $\mathfrak{N}(\mathfrak{p})=p$를 만족하고 $\mathbb{H}$에서 split completely한다. [정리 2](#thm2){: data-lid="j45l4" }에 의하여 $\mathfrak{p}=(\alpha)$이고, $\mathbb{K}$가 imaginary quadratic field이므로 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)>0$, 즉 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=p$이다. 
 :::
 
 ::: 예시 4
-$\mathbb{K}=\mathbb{Q}(\sqrt{-5})$라 하고 $\mathbb{L}=\mathbb{K}(i)$라 하자. $-1$은 unit이므로 $2$ 위에 있지 않은 prime ideal은 $\mathbb{L}$에서 unramified이고, $(-1)(\sqrt{-5})^2=5\equiv 1\pmod{4}$이므로 $2$ 위에 있는 prime ideal도 unramified이다. ([§국소체의 확대, ⁋따름정리 15](/ko/math/algebraic_number_theory/extensions_of_local_fields#cor15)) $\mathbb{K}$의 infinite place는 complex place 하나이므로 역시 unramified이다. 즉 $\mathbb{L}/\mathbb{K}$는 모든 place가 unramified인 degree $2$의 abelian extension이고, $h_\mathbb{K}=2$이므로 ([§Minkowski 이론과 class number, ⁋예시 8](/ko/math/algebraic_number_theory/minkowski_theory#ex8)) $\mathbb{H}=\mathbb{K}(i)=\mathbb{Q}(i,\sqrt{5})$이다. 
+$\mathbb{K}=\mathbb{Q}(\sqrt{-5})$라 하고 $\mathbb{L}=\mathbb{K}(i)$라 하자. $-1$은 unit이므로 $2$ 위에 있지 않은 prime ideal은 $\mathbb{L}$에서 unramified이고, $(-1)(\sqrt{-5})^2=5\equiv 1\pmod{4}$이므로 $2$ 위에 있는 prime ideal도 unramified이다. ([§국소체의 확대, ⁋따름정리 15](/ko/math/algebraic_number_theory/extensions_of_local_fields#cor15){: data-lid="zacnd" }) $\mathbb{K}$의 infinite place는 complex place 하나이므로 역시 unramified이다. 즉 $\mathbb{L}/\mathbb{K}$는 모든 place가 unramified인 degree $2$의 abelian extension이고, $h_\mathbb{K}=2$이므로 ([§Minkowski 이론과 class number, ⁋예시 8](/ko/math/algebraic_number_theory/minkowski_theory#ex8){: data-lid="7poza" }) $\mathbb{H}=\mathbb{K}(i)=\mathbb{Q}(i,\sqrt{5})$이다. 
 
-$p$가 $2,5$가 아닌 prime이라 하자. [명제 3](#prop3)에 의하여 $p=x^2+5y^2$이 정수해를 갖는 것은 $p$가 $\mathbb{Q}(i)$와 $\mathbb{Q}(\sqrt{5})$에서 모두 split completely하는 것과 동치이고, 이는 $p\equiv 1\pmod{4}$이고 $p\equiv\pm 1\pmod{5}$라는 것이다. 따라서 
+$p$가 $2,5$가 아닌 prime이라 하자. [명제 3](#prop3){: data-lid="jv60a" }에 의하여 $p=x^2+5y^2$이 정수해를 갖는 것은 $p$가 $\mathbb{Q}(i)$와 $\mathbb{Q}(\sqrt{5})$에서 모두 split completely하는 것과 동치이고, 이는 $p\equiv 1\pmod{4}$이고 $p\equiv\pm 1\pmod{5}$라는 것이다. 따라서 
 
 $$p=x^2+5y^2\iff p\equiv 1,9\pmod{20}$$
 
 이다. 가령 $29=3^2+5\cdot 2^2$, $41=6^2+5\cdot 1^2$, $61=4^2+5\cdot 3^2$이다. 제외한 두 prime 중 $5=0^2+5\cdot 1^2$은 이 꼴이고 $2$는 그렇지 않다. 
 
-$\mathbb{K}$에서 split completely하는 나머지 prime은 $p\equiv 3,7\pmod{20}$인 것들이다. ([§이차체와 원분체, ⁋예시 10](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#ex10)) 이러한 $p$ 위에 있는 $\mathfrak{p}$는 principal이 아니므로 $\mathfrak{p}_2=(2,1+\sqrt{-5})$와 같은 class에 속하고, $\mathfrak{p}_2^2=(2)$이므로 $\mathfrak{p}\mathfrak{p}_2=(a+b\sqrt{-5})$의 꼴이다. $a^2+5b^2=2p$이므로 $a$와 $b$의 홀짝은 같고, $a=2x+y$, $b=y$로 두면 
+$\mathbb{K}$에서 split completely하는 나머지 prime은 $p\equiv 3,7\pmod{20}$인 것들이다. ([§이차체와 원분체, ⁋예시 10](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#ex10){: data-lid="awcp0" }) 이러한 $p$ 위에 있는 $\mathfrak{p}$는 principal이 아니므로 $\mathfrak{p}_2=(2,1+\sqrt{-5})$와 같은 class에 속하고, $\mathfrak{p}_2^2=(2)$이므로 $\mathfrak{p}\mathfrak{p}_2=(a+b\sqrt{-5})$의 꼴이다. $a^2+5b^2=2p$이므로 $a$와 $b$의 홀짝은 같고, $a=2x+y$, $b=y$로 두면 
 
 $$p=\frac{(2x+y)^2+5y^2}{2}=2x^2+2xy+3y^2$$
 
@@ -77,15 +77,15 @@ $$p=\frac{(2x+y)^2+5y^2}{2}=2x^2+2xy+3y^2$$
 위의 예시에서 $\mathbb{H}$는 $\mathbb{Q}$의 abelian extension이고, 따라서 판정이 $p$에 대한 합동식으로 주어졌다. $\mathbb{Q}(\sqrt{-23})$에서는 상황이 다르다. 
 
 ::: 예시 5
-$\mathbb{K}=\mathbb{Q}(\sqrt{-23})$이라 하고, $h=\x^3-\x-1$의 세 해를 $\theta_1,\theta_2,\theta_3$, $h$의 $\mathbb{Q}$ 위에서의 splitting field를 $\mathbb{L}$이라 하자. $\Gal(\mathbb{L}/\mathbb{Q})\cong S_3$이고 $\mathbb{K}\subseteq \mathbb{L}$이므로 ([§분해군과 Frobenius, ⁋예시 14](/ko/math/algebraic_number_theory/frobenius_elements#ex14)) $\mathbb{L}/\mathbb{K}$는 degree $3$의 cyclic extension이고, $\mathbb{L}=\mathbb{K}(\theta_i)$이며 $h$는 $\mathbb{K}$ 위에서의 $\theta_i$의 minimal polynomial이다. 
+$\mathbb{K}=\mathbb{Q}(\sqrt{-23})$이라 하고, $h=\x^3-\x-1$의 세 해를 $\theta_1,\theta_2,\theta_3$, $h$의 $\mathbb{Q}$ 위에서의 splitting field를 $\mathbb{L}$이라 하자. $\Gal(\mathbb{L}/\mathbb{Q})\cong S_3$이고 $\mathbb{K}\subseteq \mathbb{L}$이므로 ([§분해군과 Frobenius, ⁋예시 14](/ko/math/algebraic_number_theory/frobenius_elements#ex14){: data-lid="8lfcu" }) $\mathbb{L}/\mathbb{K}$는 degree $3$의 cyclic extension이고, $\mathbb{L}=\mathbb{K}(\theta_i)$이며 $h$는 $\mathbb{K}$ 위에서의 $\theta_i$의 minimal polynomial이다. 
 
-$\mathbb{L}/\mathbb{K}$가 모든 place에서 unramified임을 different를 이용하여 확인하자. [§Different와 분기, ⁋정리 6](/ko/math/algebraic_number_theory/different_and_ramification#thm6)에 의하여 세 원소 $h'(\theta_i)=3\theta_i^2-1$은 모두 $\mathfrak{D}_{\mathbb{L}/\mathbb{K}}$에 속한다. $\mathfrak{P}$가 $\mathcal{O}_\mathbb{L}$의 nonzero prime ideal이라 하자. 세 원소의 곱은 $\pm\Delta(h)=\pm 23$이므로, $\mathfrak{P}$가 $23$ 위에 있지 않다면 $h'(\theta_i)\not\in \mathfrak{P}$이다. $\mathfrak{P}$가 $23$ 위에 있다면, $\mathbb{F}_{23}[\x]$에서의 분해 
+$\mathbb{L}/\mathbb{K}$가 모든 place에서 unramified임을 different를 이용하여 확인하자. [§Different와 분기, ⁋정리 6](/ko/math/algebraic_number_theory/different_and_ramification#thm6){: data-lid="8kghz" }에 의하여 세 원소 $h'(\theta_i)=3\theta_i^2-1$은 모두 $\mathfrak{D}_{\mathbb{L}/\mathbb{K}}$에 속한다. $\mathfrak{P}$가 $\mathcal{O}_\mathbb{L}$의 nonzero prime ideal이라 하자. 세 원소의 곱은 $\pm\Delta(h)=\pm 23$이므로, $\mathfrak{P}$가 $23$ 위에 있지 않다면 $h'(\theta_i)\not\in \mathfrak{P}$이다. $\mathfrak{P}$가 $23$ 위에 있다면, $\mathbb{F}_{23}[\x]$에서의 분해 
 
 $$\x^3-\x-1=(\x-3)(\x-10)^2$$
 
-에 의하여 적당한 $i$에 대해 $\theta_i\equiv 3\pmod{\mathfrak{P}}$이고, 이 때 $h'(\theta_i)\equiv 26\equiv 3\not\equiv 0\pmod{\mathfrak{P}}$이다. 어느 경우에나 $\mathfrak{P}$는 $\mathfrak{D}_{\mathbb{L}/\mathbb{K}}$를 나누지 않으므로 [§Different와 분기, ⁋따름정리 8](/ko/math/algebraic_number_theory/different_and_ramification#cor8)에 의하여 $\mathbb{K}$ 위에서 unramified이다. $\mathbb{K}$의 infinite place는 complex place이므로 unramified이다. $h_\mathbb{K}=3$이므로 ([§Minkowski 이론과 class number, ⁋예시 9](/ko/math/algebraic_number_theory/minkowski_theory#ex9)) $\mathbb{H}=\mathbb{L}=\mathbb{K}(\theta)$, $\theta^3-\theta-1=0$이다. 
+에 의하여 적당한 $i$에 대해 $\theta_i\equiv 3\pmod{\mathfrak{P}}$이고, 이 때 $h'(\theta_i)\equiv 26\equiv 3\not\equiv 0\pmod{\mathfrak{P}}$이다. 어느 경우에나 $\mathfrak{P}$는 $\mathfrak{D}_{\mathbb{L}/\mathbb{K}}$를 나누지 않으므로 [§Different와 분기, ⁋따름정리 8](/ko/math/algebraic_number_theory/different_and_ramification#cor8){: data-lid="qgqpx" }에 의하여 $\mathbb{K}$ 위에서 unramified이다. $\mathbb{K}$의 infinite place는 complex place이므로 unramified이다. $h_\mathbb{K}=3$이므로 ([§Minkowski 이론과 class number, ⁋예시 9](/ko/math/algebraic_number_theory/minkowski_theory#ex9){: data-lid="o01iu" }) $\mathbb{H}=\mathbb{L}=\mathbb{K}(\theta)$, $\theta^3-\theta-1=0$이다. 
 
-$p\neq 23$이라 하자. $\mathbb{L}$에서 $p$ 위에 있는 prime ideal의 Frobenius element의 order가 $1,2,3$인 것은 각각 $\mathbb{F}_p[\x]$에서 $h$가 서로 다른 세 일차식의 곱인 것, 일차식과 irreducible 이차식의 곱인 것, irreducible인 것과 동치이고, 둘째 경우는 $p$가 $\mathbb{K}$에서 inert인 경우이다. 따라서 [명제 3](#prop3)에 의하여 
+$p\neq 23$이라 하자. $\mathbb{L}$에서 $p$ 위에 있는 prime ideal의 Frobenius element의 order가 $1,2,3$인 것은 각각 $\mathbb{F}_p[\x]$에서 $h$가 서로 다른 세 일차식의 곱인 것, 일차식과 irreducible 이차식의 곱인 것, irreducible인 것과 동치이고, 둘째 경우는 $p$가 $\mathbb{K}$에서 inert인 경우이다. 따라서 [명제 3](#prop3){: data-lid="y8i35" }에 의하여 
 
 $$p=x^2+xy+6y^2\iff\text{$\x^3-\x-1$ has three distinct roots in $\mathbb{F}_p$}$$
 
@@ -106,13 +106,13 @@ $$x^2+xy+6y^2=\left(x+\frac{y}{2}\right)^2+23\left(\frac{y}{2}\right)^2$$
 
 이므로 위의 조건은 $p=x^2+23y^2$이 정수해를 갖는 것과도 동치이다. 가령 $59=6^2+23$이고 $101=3^2+23\cdot 2^2$이다. 
 
-$59\equiv 13\pmod{23}$이지만 $59$와 $13$은 [예시 5](#ex5)에서 서로 다른 종류에 속한다. 즉 $p$를 $\lvert\Delta_\mathbb{K}\rvert$로 나눈 나머지로는 이들을 구별할 수 없고, 이는 다른 어떤 법을 사용하더라도 마찬가지이다. 
+$59\equiv 13\pmod{23}$이지만 $59$와 $13$은 [예시 5](#ex5){: data-lid="wpwmq" }에서 서로 다른 종류에 속한다. 즉 $p$를 $\lvert\Delta_\mathbb{K}\rvert$로 나눈 나머지로는 이들을 구별할 수 없고, 이는 다른 어떤 법을 사용하더라도 마찬가지이다. 
 
 ::: 명제 6
 $\mathbb{Q}$의 Galois extension $\mathbb{L}$과 양의 정수 $N$, 그리고 $(\mathbb{Z}/N\mathbb{Z})^\times$의 subset $A$가 주어졌다 하자. 유한히 많은 예외를 제외한 모든 prime $p$에 대하여 $p$가 $\mathbb{L}$에서 split completely하는 것과 $p\bmod N\in A$인 것이 동치라면, $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 특히 $\mathbb{L}/\mathbb{Q}$는 abelian extension이다. 
 :::
 ::: 증명
-$\mathbb{L}\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 무한히 많고 ([§Zeta 함수와 L-함수, ⁋명제 13](/ko/math/algebraic_number_theory/zeta_and_l_functions#prop13)), 이러한 $p$는 $\mathbb{L}$과 $\mathbb{Q}(\zeta_N)$에서 모두 split completely한다. $N\equiv 2\pmod{4}$라면 $N$을 $N/2$로 바꾸어도 $\mathbb{Q}(\zeta_N)$과 홀수 prime에 대한 조건은 달라지지 않으므로, $N\not\equiv 2\pmod{4}$라 해도 좋다. 그럼 유한 개를 제외한 이러한 $p$는 $p\equiv 1\pmod{N}$이고 ([§이차체와 원분체, ⁋따름정리 6](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#cor6)), 따라서 $1\in A$이다. 그럼 유한히 많은 예외를 제외하고 $p\equiv 1\pmod{N}$인 모든 prime은 $\mathbb{L}$에서 split completely한다. 즉 $\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 유한 개를 제외하고 $\mathbb{L}$에서도 split completely하므로, [§Zeta 함수와 L-함수, ⁋따름정리 14](/ko/math/algebraic_number_theory/zeta_and_l_functions#cor14)에 의하여 $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 
+$\mathbb{L}\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 무한히 많고 ([§Zeta 함수와 L-함수, ⁋명제 13](/ko/math/algebraic_number_theory/zeta_and_l_functions#prop13){: data-lid="j2556" }), 이러한 $p$는 $\mathbb{L}$과 $\mathbb{Q}(\zeta_N)$에서 모두 split completely한다. $N\equiv 2\pmod{4}$라면 $N$을 $N/2$로 바꾸어도 $\mathbb{Q}(\zeta_N)$과 홀수 prime에 대한 조건은 달라지지 않으므로, $N\not\equiv 2\pmod{4}$라 해도 좋다. 그럼 유한 개를 제외한 이러한 $p$는 $p\equiv 1\pmod{N}$이고 ([§이차체와 원분체, ⁋따름정리 6](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#cor6){: data-lid="md30a" }), 따라서 $1\in A$이다. 그럼 유한히 많은 예외를 제외하고 $p\equiv 1\pmod{N}$인 모든 prime은 $\mathbb{L}$에서 split completely한다. 즉 $\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 유한 개를 제외하고 $\mathbb{L}$에서도 split completely하므로, [§Zeta 함수와 L-함수, ⁋따름정리 14](/ko/math/algebraic_number_theory/zeta_and_l_functions#cor14){: data-lid="3kwbt" }에 의하여 $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 
 :::
 
 $\mathbb{Q}(\sqrt{-23})$의 Hilbert class field는 $\mathbb{Q}$ 위에서의 Galois group이 $S_3$이므로, $p=x^2+xy+6y^2$이 정수해를 갖는지를 $p$에 대한 합동식으로 판정하는 것은 불가능하다. 이 경우 $\x^3-\x-1$의 $\mathbb{F}_p$에서의 해의 개수가 그 역할을 대신한다. 
@@ -125,10 +125,10 @@ Hilbert class field는 $\mathbb{K}$의 ideal을 principal로 만드는 extension
 Number field $\mathbb{K}$의 Hilbert class field $\mathbb{H}$와 $\mathcal{O}_\mathbb{K}$의 임의의 fractional ideal $\mathfrak{a}$에 대하여, $\mathfrak{a}\mathcal{O}_\mathbb{H}$는 principal ideal이다. 
 :::
 
-우리는 이 정리를 증명하지 않고 아래에서 두 예시를 직접 확인한다. 이는 $\mathbb{K}$의 ideal에 대한 주장이고, $\mathcal{O}_\mathbb{H}$가 PID라는 것을 의미하지는 않는다. 또 [정리 2](#thm2)와는 다른 종류의 결과이다. [정리 2](#thm2)에 의하면 principal이 아닌 prime ideal $\mathfrak{p}$는 $\mathbb{H}$에서 residue degree가 $1$보다 큰 prime ideal들로 분해되는데, [정리 7](#thm7)은 이러한 prime ideal들의 곱이 principal이라는 것이다. 
+우리는 이 정리를 증명하지 않고 아래에서 두 예시를 직접 확인한다. 이는 $\mathbb{K}$의 ideal에 대한 주장이고, $\mathcal{O}_\mathbb{H}$가 PID라는 것을 의미하지는 않는다. 또 [정리 2](#thm2){: data-lid="jcjia" }와는 다른 종류의 결과이다. [정리 2](#thm2){: data-lid="m9y8c" }에 의하면 principal이 아닌 prime ideal $\mathfrak{p}$는 $\mathbb{H}$에서 residue degree가 $1$보다 큰 prime ideal들로 분해되는데, [정리 7](#thm7){: data-lid="v0i0y" }은 이러한 prime ideal들의 곱이 principal이라는 것이다. 
 
 ::: 예시 8
-$\mathbb{K}=\mathbb{Q}(\sqrt{-5})$이고 $\mathbb{H}=\mathbb{K}(i)$라 하자. $\Cl(\mathbb{K})$는 $\mathfrak{p}_2=(2,1+\sqrt{-5})$의 class로 생성되므로 $\mathfrak{p}_2 \mathcal{O}_\mathbb{H}$가 principal임을 보이면 충분하다. $(1+i)^2=2i$이므로 $(\mathfrak{p}_2 \mathcal{O}_\mathbb{H})^2=2\mathcal{O}_\mathbb{H}=(1+i)^2$이고, 따라서 $\mathfrak{p}_2 \mathcal{O}_\mathbb{H}=(1+i)$이다. $\mathfrak{p}_3=(3,1+\sqrt{-5})$에 대해서는 $\mathfrak{p}_2\mathfrak{p}_3=(1+\sqrt{-5})$이므로 ([§Minkowski 이론과 class number, ⁋예시 8](/ko/math/algebraic_number_theory/minkowski_theory#ex8)) $\varepsilon=(1+\sqrt{5})/2$에 대하여 
+$\mathbb{K}=\mathbb{Q}(\sqrt{-5})$이고 $\mathbb{H}=\mathbb{K}(i)$라 하자. $\Cl(\mathbb{K})$는 $\mathfrak{p}_2=(2,1+\sqrt{-5})$의 class로 생성되므로 $\mathfrak{p}_2 \mathcal{O}_\mathbb{H}$가 principal임을 보이면 충분하다. $(1+i)^2=2i$이므로 $(\mathfrak{p}_2 \mathcal{O}_\mathbb{H})^2=2\mathcal{O}_\mathbb{H}=(1+i)^2$이고, 따라서 $\mathfrak{p}_2 \mathcal{O}_\mathbb{H}=(1+i)$이다. $\mathfrak{p}_3=(3,1+\sqrt{-5})$에 대해서는 $\mathfrak{p}_2\mathfrak{p}_3=(1+\sqrt{-5})$이므로 ([§Minkowski 이론과 class number, ⁋예시 8](/ko/math/algebraic_number_theory/minkowski_theory#ex8){: data-lid="si6ar" }) $\varepsilon=(1+\sqrt{5})/2$에 대하여 
 
 $$\mathfrak{p}_3 \mathcal{O}_\mathbb{H}=\left(\frac{1+i\sqrt{5}}{1+i}\right)=\left(\frac{1+\sqrt{5}}{2}+\frac{\sqrt{5}-1}{2}i\right)=(\varepsilon+\varepsilon^{-1}i)$$
 
@@ -157,13 +157,13 @@ Number field $\mathbb{K}$의 narrow Hilbert class field $\mathbb{H}^+$에 대하
 3. $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal $\mathfrak{p}$가 $\mathbb{H}^+$에서 split completely하는 것과 $\mathfrak{p}$가 totally positive generator를 갖는 것이 동치이다. 
 :::
 ::: 증명
-$\mathbb{L}\subseteq \mathbb{H}^+$인 것은 $\mathfrak{f}_{\mathbb{L}/\mathbb{K}}$의 finite part가 $\mathcal{O}_\mathbb{K}$인 것과 동치이므로, 첫째 결과는 [정리 2](#thm2)와 같이 [§Conductor와 norm residue symbol, ⁋정리 4](/ko/math/algebraic_number_theory/conductors#thm4)에서 나온다. 나머지는 [§존재정리와 분류정리, ⁋정의 9](/ko/math/algebraic_number_theory/existence_theorem#def9)와 [§존재정리와 분류정리, ⁋명제 10](/ko/math/algebraic_number_theory/existence_theorem#prop10)이다. 
+$\mathbb{L}\subseteq \mathbb{H}^+$인 것은 $\mathfrak{f}_{\mathbb{L}/\mathbb{K}}$의 finite part가 $\mathcal{O}_\mathbb{K}$인 것과 동치이므로, 첫째 결과는 [정리 2](#thm2){: data-lid="paqca" }와 같이 [§Conductor와 norm residue symbol, ⁋정리 4](/ko/math/algebraic_number_theory/conductors#thm4){: data-lid="x9hza" }에서 나온다. 나머지는 [§존재정리와 분류정리, ⁋정의 9](/ko/math/algebraic_number_theory/existence_theorem#def9){: data-lid="sc52f" }와 [§존재정리와 분류정리, ⁋명제 10](/ko/math/algebraic_number_theory/existence_theorem#prop10){: data-lid="pa0iz" }이다. 
 :::
 
-정의에 의하여 $\mathbb{H}\subseteq \mathbb{H}^+$이고, $\mathbb{K}$가 real place를 갖지 않으면 $\mathbb{H}=\mathbb{H}^+$이다. Real quadratic field의 경우 [§Ray class group, ⁋명제 8](/ko/math/algebraic_number_theory/ray_class_groups#prop8)에 의하여 $[\mathbb{H}^+:\mathbb{H}]$는 fundamental unit의 norm이 $-1$일 때 $1$, $1$일 때 $2$이다. $\mathcal{O}_\mathbb{K}$의 principal ideal $(\alpha)$가 totally positive generator를 갖는 것은, $N_{\mathbb{K}/\mathbb{Q}}(\alpha\eta)>0$인 unit $\eta$가 존재하는 것과 동치이다. $\alpha\eta$와 $-\alpha\eta$ 중 하나가 totally positive이기 때문이다. 
+정의에 의하여 $\mathbb{H}\subseteq \mathbb{H}^+$이고, $\mathbb{K}$가 real place를 갖지 않으면 $\mathbb{H}=\mathbb{H}^+$이다. Real quadratic field의 경우 [§Ray class group, ⁋명제 8](/ko/math/algebraic_number_theory/ray_class_groups#prop8){: data-lid="fsl5w" }에 의하여 $[\mathbb{H}^+:\mathbb{H}]$는 fundamental unit의 norm이 $-1$일 때 $1$, $1$일 때 $2$이다. $\mathcal{O}_\mathbb{K}$의 principal ideal $(\alpha)$가 totally positive generator를 갖는 것은, $N_{\mathbb{K}/\mathbb{Q}}(\alpha\eta)>0$인 unit $\eta$가 존재하는 것과 동치이다. $\alpha\eta$와 $-\alpha\eta$ 중 하나가 totally positive이기 때문이다. 
 
 ::: 예시 10
-$\mathbb{K}=\mathbb{Q}(\sqrt{3})$이라 하면 $h_\mathbb{K}=1$이고 $h_\mathbb{K}^+=2$이므로 ([§Ray class group, ⁋예시 9](/ko/math/algebraic_number_theory/ray_class_groups#ex9)) $\mathbb{H}=\mathbb{K}$이다. $\mathbb{K}(i)/\mathbb{K}$의 모든 finite place는 unramified이므로 ([§국소체의 확대, ⁋예시 17](/ko/math/algebraic_number_theory/extensions_of_local_fields#ex17)) $\mathbb{H}^+=\mathbb{K}(i)=\mathbb{Q}(\zeta_{12})$이다. $p\neq 2,3$이 $\mathbb{K}$에서 split completely한다 하면 $p\equiv\pm 1\pmod{12}$이고, $p$ 위에 있는 prime ideal은 principal이므로 $p$와 $-p$ 중 하나는 $x^2-3y^2$의 꼴이다. $p$가 $\mathbb{Q}(\zeta_{12})$에서 split completely하는 것은 $p\equiv 1\pmod{12}$인 것과 동치이므로, [명제 9](#prop9)에 의하여 
+$\mathbb{K}=\mathbb{Q}(\sqrt{3})$이라 하면 $h_\mathbb{K}=1$이고 $h_\mathbb{K}^+=2$이므로 ([§Ray class group, ⁋예시 9](/ko/math/algebraic_number_theory/ray_class_groups#ex9){: data-lid="bi2nn" }) $\mathbb{H}=\mathbb{K}$이다. $\mathbb{K}(i)/\mathbb{K}$의 모든 finite place는 unramified이므로 ([§국소체의 확대, ⁋예시 17](/ko/math/algebraic_number_theory/extensions_of_local_fields#ex17){: data-lid="kt2z7" }) $\mathbb{H}^+=\mathbb{K}(i)=\mathbb{Q}(\zeta_{12})$이다. $p\neq 2,3$이 $\mathbb{K}$에서 split completely한다 하면 $p\equiv\pm 1\pmod{12}$이고, $p$ 위에 있는 prime ideal은 principal이므로 $p$와 $-p$ 중 하나는 $x^2-3y^2$의 꼴이다. $p$가 $\mathbb{Q}(\zeta_{12})$에서 split completely하는 것은 $p\equiv 1\pmod{12}$인 것과 동치이므로, [명제 9](#prop9){: data-lid="qhct7" }에 의하여 
 
 $$p=x^2-3y^2\iff p\equiv 1\pmod{12},\qquad -p=x^2-3y^2\iff p\equiv 11\pmod{12}$$
 
@@ -173,25 +173,25 @@ $$p=x^2-3y^2\iff p\equiv 1\pmod{12},\qquad -p=x^2-3y^2\iff p\equiv 11\pmod{12}$$
 마지막으로 $\mathbb{H}$와 $\mathbb{H}^+$가 모두 자명하지 않은 경우를 살펴보자. 
 
 ::: 예시 11
-$\mathbb{K}=\mathbb{Q}(\sqrt{34})$라 하자. $h_\mathbb{K}=2$이고 $\Cl^+(\mathbb{K})$는 order $4$의 cyclic group이다. ([§Ray class group, ⁋예시 9](/ko/math/algebraic_number_theory/ray_class_groups#ex9)) 우리의 주장은 다음의 두 식
+$\mathbb{K}=\mathbb{Q}(\sqrt{34})$라 하자. $h_\mathbb{K}=2$이고 $\Cl^+(\mathbb{K})$는 order $4$의 cyclic group이다. ([§Ray class group, ⁋예시 9](/ko/math/algebraic_number_theory/ray_class_groups#ex9){: data-lid="i7iqu" }) 우리의 주장은 다음의 두 식
 
 $$\mathbb{H}=\mathbb{K}(\sqrt{2})=\mathbb{Q}(\sqrt{2},\sqrt{17}),\qquad \mathbb{H}^+=\mathbb{H}\left(\sqrt{-(5+2\sqrt{2})}\right)$$
 
 이 성립한다는 것이다. 
 
-$2$ 위에 있지 않은 prime ideal은 $\mathbb{K}(\sqrt{2})$에서 unramified이다. $\mathbb{K}(\sqrt{2})=\mathbb{K}(\sqrt{17})$이고 $17\equiv 1\pmod{4}$이므로 $2$ 위에 있는 prime ideal도 unramified이고, $2>0$이므로 두 real place도 unramified이다. ([§국소체의 확대, ⁋따름정리 15](/ko/math/algebraic_number_theory/extensions_of_local_fields#cor15)) $h_\mathbb{K}=2$이므로 첫째 식을 얻는다. 
+$2$ 위에 있지 않은 prime ideal은 $\mathbb{K}(\sqrt{2})$에서 unramified이다. $\mathbb{K}(\sqrt{2})=\mathbb{K}(\sqrt{17})$이고 $17\equiv 1\pmod{4}$이므로 $2$ 위에 있는 prime ideal도 unramified이고, $2>0$이므로 두 real place도 unramified이다. ([§국소체의 확대, ⁋따름정리 15](/ko/math/algebraic_number_theory/extensions_of_local_fields#cor15){: data-lid="w32q0" }) $h_\mathbb{K}=2$이므로 첫째 식을 얻는다. 
 
 $a=-(5+2\sqrt{2})$, $a'=-(5-2\sqrt{2})$라 하면 $aa'=17$이고 $a+a'=-10$이다. $\mathbb{L}=\mathbb{H}(\sqrt{a})$라 하고 $\mathbb{L}/\mathbb{H}$의 finite place를 살펴보자. $\mathcal{O}_\mathbb{H}$의 prime ideal $\mathfrak{P}$가 $2$와 $17$ 위에 있지 않으면 $v_\mathfrak{P}(a)=0$이다. $\mathfrak{P}$가 $17$ 위에 있다면, $a$와 $a'$이 생성하는 ideal은 $10$과 $17$을 포함하므로 $v_\mathfrak{P}(a)$와 $v_\mathfrak{P}(a')$ 중 하나는 $0$이고, 이들의 합은 $v_\mathfrak{P}(17)=2v_\mathfrak{P}(\sqrt{17})$이므로 $v_\mathfrak{P}(a)$는 짝수이다. 또 
 
 $$a-(1+\sqrt{2})^2=-(5+2\sqrt{2})-(3+2\sqrt{2})=-4(2+\sqrt{2})$$
 
-이고 $1+\sqrt{2}$는 unit이므로, $c=(1+\sqrt{2})^{-1}$에 대하여 $ac^2\equiv 1\pmod{4}$이다. 따라서 [§국소체의 확대, ⁋따름정리 15](/ko/math/algebraic_number_theory/extensions_of_local_fields#cor15)에 의하여 $\mathcal{O}_\mathbb{H}$의 모든 nonzero prime ideal은 $\mathbb{L}$에서 unramified이고, $\mathbb{K}$의 모든 finite place 또한 $\mathbb{L}$에서 unramified이다. 
+이고 $1+\sqrt{2}$는 unit이므로, $c=(1+\sqrt{2})^{-1}$에 대하여 $ac^2\equiv 1\pmod{4}$이다. 따라서 [§국소체의 확대, ⁋따름정리 15](/ko/math/algebraic_number_theory/extensions_of_local_fields#cor15){: data-lid="01jz3" }에 의하여 $\mathcal{O}_\mathbb{H}$의 모든 nonzero prime ideal은 $\mathbb{L}$에서 unramified이고, $\mathbb{K}$의 모든 finite place 또한 $\mathbb{L}$에서 unramified이다. 
 
 $\Gal(\mathbb{H}/\mathbb{K})$의 generator $\tau$는 $\sqrt{2}$와 $\sqrt{17}$의 부호를 모두 바꾼다. $\tau(a)=a'=(\sqrt{17}/\sqrt{a})^2$이므로 $\mathbb{L}/\mathbb{K}$는 Galois extension이고, $\tau$의 $\mathbb{L}$로의 임의의 extension $\widetilde{\tau}$는 $s\in\{\pm 1\}$에 대하여 $\widetilde{\tau}(\sqrt{a})=s\sqrt{17}/\sqrt{a}$를 만족한다. 그럼 $s$의 값에 관계없이 
 
 $$\widetilde{\tau}^2(\sqrt{a})=\frac{-s\sqrt{17}}{s\sqrt{17}/\sqrt{a}}=-\sqrt{a}$$
 
-이다. 즉 $\widetilde{\tau}$의 order는 $4$이고, $[\mathbb{L}:\mathbb{K}]\leq 4$이므로 $\mathbb{L}/\mathbb{K}$는 $\widetilde{\tau}$로 생성되는 degree $4$의 cyclic extension이고, $h_\mathbb{K}^+=4$이므로 [명제 9](#prop9)에 의하여 $\mathbb{L}=\mathbb{H}^+$이다. $\sqrt{2}$를 $\pm\sqrt{2}$ 중 어느 것으로 보내더라도 $a$의 image는 음수이므로 $\mathbb{H}$의 네 real place는 모두 $\mathbb{H}^+$에서 ramified이다. 
+이다. 즉 $\widetilde{\tau}$의 order는 $4$이고, $[\mathbb{L}:\mathbb{K}]\leq 4$이므로 $\mathbb{L}/\mathbb{K}$는 $\widetilde{\tau}$로 생성되는 degree $4$의 cyclic extension이고, $h_\mathbb{K}^+=4$이므로 [명제 9](#prop9){: data-lid="ju0ve" }에 의하여 $\mathbb{L}=\mathbb{H}^+$이다. $\sqrt{2}$를 $\pm\sqrt{2}$ 중 어느 것으로 보내더라도 $a$의 image는 음수이므로 $\mathbb{H}$의 네 real place는 모두 $\mathbb{H}^+$에서 ramified이다. 
 
 $\mathbb{K}$에서 split completely하는 홀수 prime $p$를 생각하자. 모든 unit의 norm은 $1$이므로, $p$ 위에 있는 prime ideal이 totally positive generator를 갖는 것은 $p=x^2-34y^2$이 정수해를 갖는 것과, principal이지만 totally positive generator를 갖지 않는 것은 $-p=x^2-34y^2$이 정수해를 갖는 것과 동치이다. 위의 결과에 의하여 $2$가 법 $p$의 이차 비잉여라면 $p$와 $-p$는 모두 $x^2-34y^2$의 꼴이 아니다. $2$가 법 $p$의 이차 잉여라면 $s^2\equiv 2\pmod{p}$인 $s$를 택할 때, $-(5+2s)$가 이차 잉여인 경우 $p$가, 이차 비잉여인 경우 $-p$가 $x^2-34y^2$의 꼴이다. $p=3$은 첫째 경우이다. $p=47$이면 $s=7$로 둘 때 $-(5+2s)\equiv 28\equiv 13^2$이고 $47=9^2-34$이다. $p=127$이면 $s=16$으로 둘 때 $-(5+2s)\equiv 90$이 이차 비잉여이고 $-127=3^2-34\cdot 2^2$이다. 
 :::

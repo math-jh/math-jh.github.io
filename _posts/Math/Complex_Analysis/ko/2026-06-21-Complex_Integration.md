@@ -70,7 +70,7 @@ $$\int_a^b \alpha h\dd{t} = \Bigl(p\int_a^b h_1\dd{t} - q\int_a^b h_2\dd{t}\Bigr
 
 이다.
 
-(2) $\gamma$가 $C^1$인 구간들로 $[a, b]$를 나누고 그에 맞추어 $\varphi$로 $[c, d]$를 나누면, [\[해석학\] §Riemann 적분, ⁋명제 16](/ko/math/analysis/riemann_integral#prop16)에 의해 양변은 각 구간에서의 적분의 합이다. 따라서 $\gamma$가 $C^1$이라 해도 된다. 이때 피적분함수가 연속이므로 [\[해석학\] §미적분의 기본정리, ⁋명제 8](/ko/math/analysis/fundamental_theorem_of_calculus#prop8){: data-lid="kjyut" }을 쓸 수 있다. $\tilde{\gamma}'(s) = \gamma'(\varphi(s))\varphi'(s)$이므로
+(2) $\gamma$가 $C^1$인 구간들로 $[a, b]$를 나누고 그에 맞추어 $\varphi$로 $[c, d]$를 나누면, [\[해석학\] §Riemann 적분, ⁋명제 16](/ko/math/analysis/riemann_integral#prop16){: data-lid="8pnyh" }에 의해 양변은 각 구간에서의 적분의 합이다. 따라서 $\gamma$가 $C^1$이라 해도 된다. 이때 피적분함수가 연속이므로 [\[해석학\] §미적분의 기본정리, ⁋명제 8](/ko/math/analysis/fundamental_theorem_of_calculus#prop8){: data-lid="kjyut" }을 쓸 수 있다. $\tilde{\gamma}'(s) = \gamma'(\varphi(s))\varphi'(s)$이므로
 
 $$\int_{\tilde{\gamma}} f\dd{z} = \int_c^d f(\gamma(\varphi(s)))\gamma'(\varphi(s))\varphi'(s)\dd{s}$$
 

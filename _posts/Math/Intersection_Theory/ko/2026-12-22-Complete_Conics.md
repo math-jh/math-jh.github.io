@@ -69,13 +69,13 @@ $$\epsilon=[E],\qquad\mu=\pi^!h,\qquad\nu=2\mu-\epsilon\qquad\in A^1(X)$$
 로 적는다. 
 :::
 
-$X$와 $E$는 smooth variety이다. ([§Blowup의 Chow ring, ⁋보조정리 3](/ko/math/intersection_theory/chow_rings_of_blowups#lem3)) $A$의 $2\times2$ minor들은 부호를 무시하면 adjugate matrix $\operatorname{adj}A$의 성분들이므로, [보조정리 2](#lem2)에 의하여 $A\mapsto\operatorname{adj}A$는 $X$에서 dual conic들의 projective space로의 morphism으로 확장되고 이를 따른 hyperplane class의 pullback은 $\nu$이다. ([§Segre class의 계산, §§Linear system의 base scheme](/ko/math/intersection_theory/computing_segre_classes#linear-system의-base-scheme)) 즉 $\mu$와 $\nu$는 conic과 그 dual conic에 대응되는 class이다. 
+$X$와 $E$는 smooth variety이다. ([§Blowup의 Chow ring, ⁋보조정리 3](/ko/math/intersection_theory/chow_rings_of_blowups#lem3){: data-lid="imoy9" }) $A$의 $2\times2$ minor들은 부호를 무시하면 adjugate matrix $\operatorname{adj}A$의 성분들이므로, [보조정리 2](#lem2){: data-lid="3krw4" }에 의하여 $A\mapsto\operatorname{adj}A$는 $X$에서 dual conic들의 projective space로의 morphism으로 확장되고 이를 따른 hyperplane class의 pullback은 $\nu$이다. ([§Segre class의 계산, §§Linear system의 base scheme](/ko/math/intersection_theory/computing_segre_classes#linear-system의-base-scheme){: data-lid="blybx" }) 즉 $\mu$와 $\nu$는 conic과 그 dual conic에 대응되는 class이다. 
 
 $S$의 점 $l^2$에서의 tangent space는 $(l+\varepsilon l')^2=l^2+2\varepsilon ll'+\cdots$에 의하여 $l$의 배수인 quadratic form들에 대응된다. 따라서 $l^2$에서의 normal space는 quadratic form들의 공간을 $l$의 배수들로 나눈 것이고, 이는 직선 $\ell'=\{l=0\}$ 위의 binary quadratic form들의 공간이다. 즉 $l^2$ 위의 $\pi$의 fiber는 $\ell'$ 위의 $0$이 아닌 binary quadratic form들의 projective space이고, 각각의 form을 그 두 zero로 나타내면 다음과 같이 적을 수 있다. 
 
 $$E=\{(\ell',\{p',q'\})\mid\ell'\in\mathbb{P}^{2\vee},p',q'\in\ell'\}$$
 
-$p'=q'$인 경우도 허용한다. [보조정리 2](#lem2)의 증명의 coordinate에서 이 form은 $B(x_1,x_2)$에 비례한다. 
+$p'=q'$인 경우도 허용한다. [보조정리 2](#lem2){: data-lid="nva2n" }의 증명의 coordinate에서 이 form은 $B(x_1,x_2)$에 비례한다. 
 
 $\mathbb{P}^5$ 위의 $\PGL_3$-action은 $S$를 보존하므로 $X$ 위의 $\PGL_3$-action을 정의하고, 이는 $E$의 점을 직선과 두 점의 쌍 $(\ell',\{p',q'\})$으로서 옮긴다. 임의의 직선 $\ell'$과 그 위의 서로 다른 두 점은 다른 이러한 쌍으로 옮길 수 있으므로 $X$는 다음 네 개의 orbit으로 나누어진다. 
 
@@ -102,7 +102,7 @@ $$\pi^\ast H_p=Z_p,\qquad\pi^\ast H_\ell=Z_\ell+E,\qquad\pi^\ast H_D=Z_D+2E$$
 3. 이 점이 $Z_D$에 속하는 것은 $\ell'$이 $D$에 접하거나, $p'$ 또는 $q'$이 $D$에 속하는 것과 동치이다. 
 :::
 ::: 증명
-$Z_p=\pi^\ast H_p$에 대한 주장은 자명하다. 나머지는 [보조정리 2](#lem2)의 증명의 coordinate에서 계산한다. $S$의 ideal은 $(b_{11},b_{12},b_{22})$이므로, $E$의 점의 근방에서는 $E$의 local equation $\tau$에 의하여 $B=\tau B_0$으로 쓰이고 $B_0$은 $E$ 위에서 $0$이 되지 않는 binary quadratic form이다. $l=x_0+u_1x_1+u_2x_2$라 하면 quadratic form은 $l^2+\tau B_0$이고, $E$의 이 점은 $\ell'=\{l=0\}$과 $B_0\vert_{\ell'}$의 두 zero $p',q'$에 대응된다. 
+$Z_p=\pi^\ast H_p$에 대한 주장은 자명하다. 나머지는 [보조정리 2](#lem2){: data-lid="nvmeq" }의 증명의 coordinate에서 계산한다. $S$의 ideal은 $(b_{11},b_{12},b_{22})$이므로, $E$의 점의 근방에서는 $E$의 local equation $\tau$에 의하여 $B=\tau B_0$으로 쓰이고 $B_0$은 $E$ 위에서 $0$이 되지 않는 binary quadratic form이다. $l=x_0+u_1x_1+u_2x_2$라 하면 quadratic form은 $l^2+\tau B_0$이고, $E$의 이 점은 $\ell'=\{l=0\}$과 $B_0\vert_{\ell'}$의 두 zero $p',q'$에 대응된다. 
 
 $\ell$로 제한하여 $l$이 binary linear form $\lambda=\alpha s+\beta t$를, $B_0$이 $g$를 준다 하자. 그럼 
 
@@ -130,11 +130,11 @@ $\deg:A^5(X)\rightarrow\mathbb{Z}$에 대하여 다음이 성립한다.
 2. $k=0,1,\ldots,5$에 대하여 $\deg\mu^{5-k}\nu^k$는 차례로 $1,2,4,4,2,1$이다. 
 :::
 ::: 증명
-$N=N_{S/\mathbb{P}^5}$이라 하자. $h\vert_S=2a$이므로 exact sequence $0\rightarrow T_S\rightarrow T_{\mathbb{P}^5}\vert_S\rightarrow N\rightarrow0$과 [§Segre class와 Chern class, ⁋예시 12](/ko/math/intersection_theory/chern_classes#ex12)에 의하여 
+$N=N_{S/\mathbb{P}^5}$이라 하자. $h\vert_S=2a$이므로 exact sequence $0\rightarrow T_S\rightarrow T_{\mathbb{P}^5}\vert_S\rightarrow N\rightarrow0$과 [§Segre class와 Chern class, ⁋예시 12](/ko/math/intersection_theory/chern_classes#ex12){: data-lid="f5p8l" }에 의하여 
 
 $$c(N)=\frac{(1+2a)^6}{(1+a)^3}=1+9a+30a^2,\qquad s(N)=c(N)^{-1}=1-9a+51a^2$$
 
-이다. $g:E=\mathbb{P}(N)\rightarrow S$를 projection, $j:E\rightarrow X$를 embedding이라 하고 $\zeta=c_1(\mathcal{O}_{\mathbb{P}(N)}(1))$이라 하자. [§Blowup의 Chow ring, §§Blowup의 곱](/ko/math/intersection_theory/chow_rings_of_blowups#blowup의-곱)의 식 (1)에 의하여 $l\geq1$에 대하여 $\epsilon^l=(-1)^{l-1}j_\ast(\zeta^{l-1})$이고, $N$의 rank가 $3$이므로 $g_\ast\zeta^{l-1}=s_{l-3}(N)$이다. 따라서 projection formula에 의하여 
+이다. $g:E=\mathbb{P}(N)\rightarrow S$를 projection, $j:E\rightarrow X$를 embedding이라 하고 $\zeta=c_1(\mathcal{O}_{\mathbb{P}(N)}(1))$이라 하자. [§Blowup의 Chow ring, §§Blowup의 곱](/ko/math/intersection_theory/chow_rings_of_blowups#blowup의-곱){: data-lid="mzcma" }의 식 (1)에 의하여 $l\geq1$에 대하여 $\epsilon^l=(-1)^{l-1}j_\ast(\zeta^{l-1})$이고, $N$의 rank가 $3$이므로 $g_\ast\zeta^{l-1}=s_{l-3}(N)$이다. 따라서 projection formula에 의하여 
 
 $$\deg\mu^{5-l}\epsilon^l=(-1)^{l-1}\deg\bigl((2a)^{5-l}s_{l-3}(N)\bigr)$$
 
@@ -161,22 +161,22 @@ $\operatorname{char}\mathbb{K}\neq2$라 하자. 일반적인 다섯 smooth conic
 ::: 증명
 $X$의 점 $y$에 대하여 $T_y=\{D\in U\mid y\in Z_D\}$라 하자. $g\in\PGL_3$에 대하여 $Z_{gD}=gZ_D$이고, $U$는 하나의 orbit이므로 smooth conic $D_0$을 고정하면 $T_y$는 closed subset $\{g\in\PGL_3\mid g^{-1}y\in Z_{D_0}\}$의 $g\mapsto gD_0$에 의한 image이다. 이 closed subset은 $D_0$의 stabilizer의 right translation에 의하여 보존되고 $U$는 stabilizer에 의한 quotient이므로, $T_y$는 $U$의 closed subset이다. 
 
-우선 $Z_{D_1},\ldots,Z_{D_5}$가 $X\setminus U$에서 만나지 않음을 보이자. $y\in X\setminus U$이면 $T_y\neq U$이다. $y\in O_2$가 두 직선의 합집합이면, 두 직선에 접하지 않고 이들의 교점을 지나지 않는 $D$는 $T_y$에 속하지 않는다. $y=(\ell',\{p',q'\})\in E$이면, $\ell'$에 접하지 않고 $p',q'$을 지나지 않는 $D$가 [명제 4](#prop4)의 셋째 결과에 의하여 $T_y$에 속하지 않는다. $U$는 $5$차원 variety이므로 $\dim T_y\leq4$이다. 이제 
+우선 $Z_{D_1},\ldots,Z_{D_5}$가 $X\setminus U$에서 만나지 않음을 보이자. $y\in X\setminus U$이면 $T_y\neq U$이다. $y\in O_2$가 두 직선의 합집합이면, 두 직선에 접하지 않고 이들의 교점을 지나지 않는 $D$는 $T_y$에 속하지 않는다. $y=(\ell',\{p',q'\})\in E$이면, $\ell'$에 접하지 않고 $p',q'$을 지나지 않는 $D$가 [명제 4](#prop4){: data-lid="md3bt" }의 셋째 결과에 의하여 $T_y$에 속하지 않는다. $U$는 $5$차원 variety이므로 $\dim T_y\leq4$이다. 이제 
 
 $$\{(y,D_1,\ldots,D_5)\in(X\setminus U)\times U^5\mid y\in Z_{D_1}\cap\cdots\cap Z_{D_5}\}$$
 
 를 생각하자. $y$ 위의 fiber는 $T_y^5$이므로 그 차원은 $20$ 이하이고, $\dim(X\setminus U)=4$이므로 전체의 차원은 $24$ 이하이다. $\dim U^5=25$이므로 이 집합의 $U^5$로의 projection은 조밀하지 않고, 따라서 일반적인 $(D_1,\ldots,D_5)$에 대하여 $Z_{D_1}\cap\cdots\cap Z_{D_5}\subseteq U$이다. 
 
-다음으로 $U$에서의 교차를 살펴보자. $C\in U$를 고정하고, $D\in T_C$ 가운데 [보조정리 1](#lem1)의 둘째 가정을 만족하지 않는 것들의 집합을 $T_C'$이라 하자. $C\cong\mathbb{P}^1$로의 restriction은 conic $D\neq C$를 binary quartic form으로 옮기고, 이는 $\mathbb{P}^5$의 점 $C$로부터의 projection $\mathbb{P}^5\setminus\{C\}\rightarrow\mathbb{P}^4$이므로 그 fiber는 모두 $1$차원이다. $T_C$에 속하는 $D\neq C$는 double root를 갖는 quartic form에 대응되고, 이러한 form들은 $\mathbb{P}^4$의 $3$차원 closed subset을 이루므로 $\dim T_C\leq4$이다. $T_C'$에 속하는 $D\neq C$는 triple root를 갖거나 두 개의 double root를 갖는 quartic form에 대응되고, 이러한 form들은 $\mathbb{P}^4$의 $2$차원 closed subset을 이룬다. 따라서 $\dim T_C'\leq3$이다. 한편 점 $p\in C$를 고정하면 $p$에서 double root를 갖는 quartic form들은 $2$차원이므로, $C$와 $p$에서 접하는 $D$들은 $3$차원이다. 따라서 $C$와 같은 점에서 접하는 쌍 $(D,D')$들의 집합은 $1+3+3=7$차원 이하이다. 
+다음으로 $U$에서의 교차를 살펴보자. $C\in U$를 고정하고, $D\in T_C$ 가운데 [보조정리 1](#lem1){: data-lid="1y4jo" }의 둘째 가정을 만족하지 않는 것들의 집합을 $T_C'$이라 하자. $C\cong\mathbb{P}^1$로의 restriction은 conic $D\neq C$를 binary quartic form으로 옮기고, 이는 $\mathbb{P}^5$의 점 $C$로부터의 projection $\mathbb{P}^5\setminus\{C\}\rightarrow\mathbb{P}^4$이므로 그 fiber는 모두 $1$차원이다. $T_C$에 속하는 $D\neq C$는 double root를 갖는 quartic form에 대응되고, 이러한 form들은 $\mathbb{P}^4$의 $3$차원 closed subset을 이루므로 $\dim T_C\leq4$이다. $T_C'$에 속하는 $D\neq C$는 triple root를 갖거나 두 개의 double root를 갖는 quartic form에 대응되고, 이러한 form들은 $\mathbb{P}^4$의 $2$차원 closed subset을 이룬다. 따라서 $\dim T_C'\leq3$이다. 한편 점 $p\in C$를 고정하면 $p$에서 double root를 갖는 quartic form들은 $2$차원이므로, $C$와 $p$에서 접하는 $D$들은 $3$차원이다. 따라서 $C$와 같은 점에서 접하는 쌍 $(D,D')$들의 집합은 $1+3+3=7$차원 이하이다. 
 
 이제 $C\in U$와 $D_1,\ldots,D_5\in T_C$로 이루어진 $(C,D_1,\ldots,D_5)$들 가운데 어떤 $D_i$가 $T_C'$에 속하는 것들의 차원은 $5+4\cdot4+3=24$ 이하이고, 서로 다른 $D_i$, $D_j$가 $C$와 같은 점에서 접하는 것들의 차원은 $5+3\cdot4+7=24$ 이하이다. 따라서 일반적인 $(D_1,\ldots,D_5)$에 대하여 이러한 $C$는 존재하지 않는다. 즉 $C\in Z_{D_1}\cap\cdots\cap Z_{D_5}$이면 $C\in U$이고, $C$는 각각의 $D_i$와 하나의 점 $p_i$에서만 중복도 $2$로 접하며 $p_1,\ldots,p_5$는 서로 다르다. 
 
-$\pi$는 $U$ 위에서 isomorphism이므로 $Z_{D_i}$는 $C$의 근방에서 $H_{D_i}$와 같고, [보조정리 1](#lem1)에 의하여 이는 $C$에서 smooth이며 tangent hyperplane은 $H_{p_i}$이다. $H_{p_1}\cap\cdots\cap H_{p_5}$의 원소는 $C$의 서로 다른 다섯 점을 지나는 conic이고, $C$는 irreducible이므로 이러한 conic은 [\[대수다양체\] §베주 정리, ⁋명제 5](/ko/math/algebraic_varieties/bezout_theorem#prop5)에 의하여 $C$뿐이다. 즉 $\mathbb{P}^5$의 다섯 hyperplane $H_{p_i}$가 한 점에서 만나므로 이들의 식은 일차독립이고, $Z_{D_1},\ldots,Z_{D_5}$의 local equation들은 $\mathcal{O}_{X,C}$의 maximal ideal을 생성한다. 
+$\pi$는 $U$ 위에서 isomorphism이므로 $Z_{D_i}$는 $C$의 근방에서 $H_{D_i}$와 같고, [보조정리 1](#lem1){: data-lid="yqg8v" }에 의하여 이는 $C$에서 smooth이며 tangent hyperplane은 $H_{p_i}$이다. $H_{p_1}\cap\cdots\cap H_{p_5}$의 원소는 $C$의 서로 다른 다섯 점을 지나는 conic이고, $C$는 irreducible이므로 이러한 conic은 [\[대수다양체\] §베주 정리, ⁋명제 5](/ko/math/algebraic_varieties/bezout_theorem#prop5){: data-lid="seb33" }에 의하여 $C$뿐이다. 즉 $\mathbb{P}^5$의 다섯 hyperplane $H_{p_i}$가 한 점에서 만나므로 이들의 식은 일차독립이고, $Z_{D_1},\ldots,Z_{D_5}$의 local equation들은 $\mathcal{O}_{X,C}$의 maximal ideal을 생성한다. 
 
-따라서 $Z_{D_1}\cap\cdots\cap Z_{D_5}$는 reduced이고 $0$차원이며, 각각의 점의 intersection multiplicity는 $1$이다. ([§Intersection multiplicity, ⁋명제 2](/ko/math/intersection_theory/intersection_multiplicities#prop2)) 그 점의 수는 $\deg[Z_{D_1}]\cdots[Z_{D_5}]=\deg(2\mu+2\nu)^5=3264$이고, 이들이 $D_1,\ldots,D_5$에 모두 접하는 smooth conic들이다. 
+따라서 $Z_{D_1}\cap\cdots\cap Z_{D_5}$는 reduced이고 $0$차원이며, 각각의 점의 intersection multiplicity는 $1$이다. ([§Intersection multiplicity, ⁋명제 2](/ko/math/intersection_theory/intersection_multiplicities#prop2){: data-lid="ty63z" }) 그 점의 수는 $\deg[Z_{D_1}]\cdots[Z_{D_5}]=\deg(2\mu+2\nu)^5=3264$이고, 이들이 $D_1,\ldots,D_5$에 모두 접하는 smooth conic들이다. 
 :::
 
-$X$에는 $\PGL_3$이 네 개의 orbit을 가지고 작용하므로, $\mathbb{K}=\mathbb{C}$이면 각각의 orbit에 [\[대수적 조합론\] §Schubert calculus, ⁋정리 4](/ko/math/algebraic_combinatorics/schubert_calculus#thm4)를 적용하는 방법도 있다. 첫째 결과에 의하여 $X\setminus U$에서는 교차가 없고, 둘째 결과에 의하여 $U$에서의 교차는 transversal하다. 이 가운데 transversality에 대한 결과는 characteristic $p$에서 일반적으로 성립하지 않지만, 위의 증명은 tangent space를 직접 계산하므로 $2$가 아닌 모든 characteristic에서 유효하다. 
+$X$에는 $\PGL_3$이 네 개의 orbit을 가지고 작용하므로, $\mathbb{K}=\mathbb{C}$이면 각각의 orbit에 [\[대수적 조합론\] §Schubert calculus, ⁋정리 4](/ko/math/algebraic_combinatorics/schubert_calculus#thm4){: data-lid="d5nfx" }를 적용하는 방법도 있다. 첫째 결과에 의하여 $X\setminus U$에서는 교차가 없고, 둘째 결과에 의하여 $U$에서의 교차는 transversal하다. 이 가운데 transversality에 대한 결과는 characteristic $p$에서 일반적으로 성립하지 않지만, 위의 증명은 tangent space를 직접 계산하므로 $2$가 아닌 모든 characteristic에서 유효하다. 
 
 같은 논증은 점을 지나는 조건과 직선에 접하는 조건에도 적용된다. 
 
@@ -184,9 +184,9 @@ $X$에는 $\PGL_3$이 네 개의 orbit을 가지고 작용하므로, $\mathbb{K}
 $\operatorname{char}\mathbb{K}\neq2$이고 $0\leq k\leq5$라 하자. 일반적인 $5-k$개의 점을 지나고 일반적인 $k$개의 직선에 접하는 smooth conic의 수는 $k=0,1,\ldots,5$에 대하여 차례로 $1,2,4,4,2,1$이다. 
 :::
 ::: 증명
-$y\in X\setminus U$에 대하여 $y\in Z_p$인 점 $p$들과 $y\in Z_\ell$인 직선 $\ell$들은 각각 $\mathbb{P}^2$와 $\mathbb{P}^{2\vee}$의 $1$차원 이하의 closed subset을 이룬다. $y\in O_2$이면 앞의 것은 두 직선의 합집합이고 뒤의 것은 두 직선의 교점을 지나는 직선들이며, $y\in E$이면 [명제 4](#prop4)에 의하여 그러하다. 따라서 $y$와 다섯 개의 조건으로 이루어진 집합의 차원은 $4+5=9$ 이하이고, 조건들의 공간은 $10$차원이므로 일반적인 조건들에 대하여 교차는 $U$에 포함된다. 
+$y\in X\setminus U$에 대하여 $y\in Z_p$인 점 $p$들과 $y\in Z_\ell$인 직선 $\ell$들은 각각 $\mathbb{P}^2$와 $\mathbb{P}^{2\vee}$의 $1$차원 이하의 closed subset을 이룬다. $y\in O_2$이면 앞의 것은 두 직선의 합집합이고 뒤의 것은 두 직선의 교점을 지나는 직선들이며, $y\in E$이면 [명제 4](#prop4){: data-lid="up8v8" }에 의하여 그러하다. 따라서 $y$와 다섯 개의 조건으로 이루어진 집합의 차원은 $4+5=9$ 이하이고, 조건들의 공간은 $10$차원이므로 일반적인 조건들에 대하여 교차는 $U$에 포함된다. 
 
-$C\in U$이면 $C\in Z_p$인 $p$들은 $C$를, $C\in Z_\ell$인 $\ell$들은 $C$의 접선들을 이루고 이들은 모두 $1$차원이다. $C$와 조건들로 이루어진 집합은 $5+5=10$차원이고, 다섯 개의 점, 즉 주어진 점 $p_i$들과 접점 $q_j$들 가운데 둘이 같은 경우는 $9$차원 이하이므로 일반적인 조건들에 대하여 일어나지 않는다. [보조정리 1](#lem1)에 의하여 $Z_{p_i}$와 $Z_{\ell_j}$의 $C$에서의 tangent hyperplane은 $H_{p_i}$와 $H_{q_j}$이므로 [정리 6](#thm6)의 증명과 같이 교차는 transversal하고, 구하는 수는 $\deg\mu^{5-k}\nu^k$이다. 이는 [명제 5](#prop5)에서 계산하였다. 
+$C\in U$이면 $C\in Z_p$인 $p$들은 $C$를, $C\in Z_\ell$인 $\ell$들은 $C$의 접선들을 이루고 이들은 모두 $1$차원이다. $C$와 조건들로 이루어진 집합은 $5+5=10$차원이고, 다섯 개의 점, 즉 주어진 점 $p_i$들과 접점 $q_j$들 가운데 둘이 같은 경우는 $9$차원 이하이므로 일반적인 조건들에 대하여 일어나지 않는다. [보조정리 1](#lem1){: data-lid="r66n2" }에 의하여 $Z_{p_i}$와 $Z_{\ell_j}$의 $C$에서의 tangent hyperplane은 $H_{p_i}$와 $H_{q_j}$이므로 [정리 6](#thm6){: data-lid="w0kz1" }의 증명과 같이 교차는 transversal하고, 구하는 수는 $\deg\mu^{5-k}\nu^k$이다. 이는 [명제 5](#prop5){: data-lid="9fma3" }에서 계산하였다. 
 :::
 
 $k$와 $5-k$에 대한 수가 같은 것은 conic을 dual conic으로 옮기는 대응이 점을 지나는 조건과 직선에 접하는 조건을 서로 바꾸기 때문이다. 
@@ -195,7 +195,7 @@ $k$와 $5-k$에 대한 수가 같은 것은 conic을 dual conic으로 옮기는 
 
 Characteristic $2$에서는 이 대칭성이 사라진다. 이 때 conic은 symmetric matrix가 아니라 quadratic form $F=\sum_{i\leq j}a_{ij}\x_i\x_j$의 계수로 나타내어야 하고, $F$의 직선 $\ell$로의 restriction $as^2+bst+ct^2$의 discriminant는 $b^2-4ac=b^2$이다. 즉 직선에 접하는 조건은 quadric이 아니라 두 번 센 hyperplane이다. 또 $F$가 정의하는 smooth conic의 점 $p$에서의 접선은 alternating bilinear form $F(x+x')-F(x)-F(x')$에 $p$를 대입하여 얻어지는데, 이 form의 rank는 $2$이므로 모든 접선이 한 점 $[a_{12}:a_{02}:a_{01}]$을 지난다. 따라서 접선들은 dual plane의 직선을 이룰 뿐 conic을 이루지 않는다. Double line들의 집합도 Veronese surface가 아니라 $a_{01}=a_{02}=a_{12}=0$으로 정의되는 평면이다. 
 
-[보조정리 1](#lem1)과 [명제 4](#prop4)의 증명에 나타나는 계수 $4$와 $16$은 이 경우 모두 $0$이므로 앞의 논증은 적용되지 않는다. $\mathbb{P}^5$를 이 평면을 따라 blowup하고 $\mu=\pi^!h$, $\nu=\mu-\epsilon$이라 하면, $\nu$는 평면으로부터의 projection이 정의하는 morphism $X\rightarrow\mathbb{P}^2$를 따른 hyperplane class의 pullback이므로 $\nu^3=0$이고 $\deg\mu^5=\deg\mu^4\nu=\deg\mu^3\nu^2=1$이다. Characteristic $2$에서 smooth conic $D$에 접하는 conic들의 closure의 strict transform은 $\mu+2\nu$를 class로 갖는 것이 알려져 있고, 일반적인 다섯 conic에 접하는 smooth conic의 수는 
+[보조정리 1](#lem1){: data-lid="tv67s" }과 [명제 4](#prop4){: data-lid="83ji7" }의 증명에 나타나는 계수 $4$와 $16$은 이 경우 모두 $0$이므로 앞의 논증은 적용되지 않는다. $\mathbb{P}^5$를 이 평면을 따라 blowup하고 $\mu=\pi^!h$, $\nu=\mu-\epsilon$이라 하면, $\nu$는 평면으로부터의 projection이 정의하는 morphism $X\rightarrow\mathbb{P}^2$를 따른 hyperplane class의 pullback이므로 $\nu^3=0$이고 $\deg\mu^5=\deg\mu^4\nu=\deg\mu^3\nu^2=1$이다. Characteristic $2$에서 smooth conic $D$에 접하는 conic들의 closure의 strict transform은 $\mu+2\nu$를 class로 갖는 것이 알려져 있고, 일반적인 다섯 conic에 접하는 smooth conic의 수는 
 
 $$\deg(\mu+2\nu)^5=1+5\cdot2+10\cdot4=51$$
 

@@ -29,7 +29,7 @@ $f : X \rightarrow Y$가 연속이고 $K \subseteq X$가 컴팩트이면 $f(K)$�
 $f(K)$의 점열 $(y_n)$을 임의로 택하자. 각 $y_n$에 대해 $y_n = f(x_n)$인 $x_n \in K$를 하나씩 고른다. $K$가 컴팩트이므로 어떤 부분수열 $x_{n_k}$와 $x \in K$가 있어 $x_{n_k} \rightarrow x$이다. $f$가 $x$에서 연속이므로 [§함수의 극한과 연속, ⁋정리 4](/ko/math/analysis/limits_and_continuity#thm4){: data-lid="ivnb8" }의 (b)에 의하여 $f(x_{n_k}) \rightarrow f(x)$, 즉 $y_{n_k} \rightarrow f(x)$이고, $f(x) \in f(K)$이다. 따라서 $f(K)$의 모든 점열은 $f(K)$의 점으로 수렴하는 부분수열을 갖는다.
 :::
 
-$\mathbb{R}^n$의 subset이 컴팩트인 것은 [§컴팩트성, ⁋정리 7](/ko/math/analysis/compactness#thm7)에 의하여 닫히고 bounded인 것과 같지만, 두 성질은 각각으로는 연속함수에 의해 보존되지 않는다. $\arctan$은 닫힌집합 $\mathbb{R}$를 닫혀 있지 않은 $(-\pi/2, \pi/2)$로 보내고, $1/x$는 bounded인 $(0,1]$을 bounded가 아닌 $[1,\infty)$로 보낸다. 반면 컴팩트 집합의 상은 닫히고 bounded이다. 또 정리의 역방향, 곧 상이 컴팩트이면 정의역이 컴팩트라는 주장은 성립하지 않는다. 상수함수는 아무 정의역에서나 상이 한 점이다.
+$\mathbb{R}^n$의 subset이 컴팩트인 것은 [§컴팩트성, ⁋정리 7](/ko/math/analysis/compactness#thm7){: data-lid="qy44d" }에 의하여 닫히고 bounded인 것과 같지만, 두 성질은 각각으로는 연속함수에 의해 보존되지 않는다. $\arctan$은 닫힌집합 $\mathbb{R}$를 닫혀 있지 않은 $(-\pi/2, \pi/2)$로 보내고, $1/x$는 bounded인 $(0,1]$을 bounded가 아닌 $[1,\infty)$로 보낸다. 반면 컴팩트 집합의 상은 닫히고 bounded이다. 또 정리의 역방향, 곧 상이 컴팩트이면 정의역이 컴팩트라는 주장은 성립하지 않는다. 상수함수는 아무 정의역에서나 상이 한 점이다.
 
 ## 최대·최소 정리
 

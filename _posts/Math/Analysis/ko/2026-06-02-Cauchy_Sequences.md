@@ -15,7 +15,7 @@ published: false
 
 ---
 
-수열 $(a_n)$이 $L$로 수렴한다는 [§수열의 수렴, ⁋정의 1](/ko/math/analysis/convergence_of_sequences#def1){: data-lid="51qjt" }는 극한 $L$을 미리 알고 있어야 쓸 수 있다. 극한을 모르고 수렴을 확정하는 방법으로 지금까지 얻은 것은 단조수열에 대한 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="svth4" }과, 상극한과 하극한을 비교하는 [§상극한과 하극한, ⁋정리 5](/ko/math/analysis/limsup_and_liminf#thm5)이다. 그러나 점화식이나 급수로 정의된 수열은 대개 단조하지 않고, 상극한과 하극한을 직접 구하는 것도 쉽지 않다. 이 글의 목표는 항들 서로 사이의 거리만으로 수렴을 판정하는 조건, 곧 Cauchy 조건이 실수에서는 수렴과 동치임을 보이는 것이다. 이 동치는 $\mathbb{Q}$에서는 성립하지 않으며, 그 차이가 실수의 완비성이 하는 일을 드러낸다.
+수열 $(a_n)$이 $L$로 수렴한다는 [§수열의 수렴, ⁋정의 1](/ko/math/analysis/convergence_of_sequences#def1){: data-lid="51qjt" }는 극한 $L$을 미리 알고 있어야 쓸 수 있다. 극한을 모르고 수렴을 확정하는 방법으로 지금까지 얻은 것은 단조수열에 대한 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="svth4" }과, 상극한과 하극한을 비교하는 [§상극한과 하극한, ⁋정리 5](/ko/math/analysis/limsup_and_liminf#thm5){: data-lid="3xy91" }이다. 그러나 점화식이나 급수로 정의된 수열은 대개 단조하지 않고, 상극한과 하극한을 직접 구하는 것도 쉽지 않다. 이 글의 목표는 항들 서로 사이의 거리만으로 수렴을 판정하는 조건, 곧 Cauchy 조건이 실수에서는 수렴과 동치임을 보이는 것이다. 이 동치는 $\mathbb{Q}$에서는 성립하지 않으며, 그 차이가 실수의 완비성이 하는 일을 드러낸다.
 
 ## Cauchy 수열
 

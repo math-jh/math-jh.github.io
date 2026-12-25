@@ -18,7 +18,7 @@ published: false
 
 ## Leray–Hirsch 정리
 
-[§코호몰로지, ⁋따름정리 10](/ko/math/algebraic_topology/cohomology#cor10){: data-lid="kqdpx" }과 [§코호몰로지, ⁋정리 5](/ko/math/algebraic_topology/cohomology#thm5)는 한 인자의 cohomology가 finite rank의 자유 abelian group일 때 product space $X\times Y$의 cohomology를 두 인자의 cohomology의 tensor product로 계산해 주었다. Fiber bundle $\pi:E\rightarrow B$는 밑공간 $B$ 위에 fiber $F$를 비틀어 붙인 뒤틀린 곱으로, 국소적으로는 $U\times F$의 꼴이지만 전역적으로는 그렇지 않을 수 있다. 그럼에도 전공간의 cohomology $H^\bullet(E)$가 product space에서와 마찬가지로 밑공간과 fiber의 cohomology만으로 결정되는 경우가 있는데, Leray–Hirsch 정리는 이를 보장하는 충분조건을 준다. 그 조건은 fiber의 cohomology를 이루는 class들이 전공간 위의 전역적인 class의 restriction으로 실현되는 것이다.
+[§코호몰로지, ⁋따름정리 10](/ko/math/algebraic_topology/cohomology#cor10){: data-lid="kqdpx" }과 [§코호몰로지, ⁋정리 5](/ko/math/algebraic_topology/cohomology#thm5){: data-lid="ht6k2" }는 한 인자의 cohomology가 finite rank의 자유 abelian group일 때 product space $X\times Y$의 cohomology를 두 인자의 cohomology의 tensor product로 계산해 주었다. Fiber bundle $\pi:E\rightarrow B$는 밑공간 $B$ 위에 fiber $F$를 비틀어 붙인 뒤틀린 곱으로, 국소적으로는 $U\times F$의 꼴이지만 전역적으로는 그렇지 않을 수 있다. 그럼에도 전공간의 cohomology $H^\bullet(E)$가 product space에서와 마찬가지로 밑공간과 fiber의 cohomology만으로 결정되는 경우가 있는데, Leray–Hirsch 정리는 이를 보장하는 충분조건을 준다. 그 조건은 fiber의 cohomology를 이루는 class들이 전공간 위의 전역적인 class의 restriction으로 실현되는 것이다.
 
 우리가 이 정리를 사용하는 주된 목적은 splitting principle이다. [§벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8){: data-lid="ctdtb" }에서 보았듯 line bundle의 Chern class는 first Chern class 하나로 완전히 통제되고 Whitney 합에 대해서도 단순하게 행동하므로, rank가 높은 bundle의 Chern class 계산은 그 bundle을 line bundle들의 합으로 쪼갤 수 있을 때 크게 간단해진다. 임의의 vector bundle이 실제로 line bundle들의 합인 것은 아니지만, Leray–Hirsch 정리를 아래에서 구성할 projective bundle에 적용하면 cohomology 계산에 관한 한 언제나 그렇게 취급해도 좋다는 것이 splitting principle의 내용이다.
 
@@ -41,7 +41,7 @@ $$\Phi_U:H^\bullet(U)\otimes H^\bullet(F)\rightarrow H^\bullet(E_U),\qquad \Phi_
 
 을 생각하자. $a_j\vert_{E_U}$은 여전히 각 fiber로 제한하면 basis를 주므로, 우리가 보일 것은 $U=B$에서 $\Phi_B=\Phi$가 isomorphism이라는 것이다. 이를 $B$의 유한 trivializing covering의 크기에 대한 귀납으로 보인다.
 
-우선 $U$가 하나의 trivializing open인 경우, $E_U\cong U\times F$이고 $\pi$는 projection이 된다. [§코호몰로지, ⁋정리 9](/ko/math/algebraic_topology/cohomology#thm9)에 의하여 $H^\bullet(U\times F)$는 다음의 complex
+우선 $U$가 하나의 trivializing open인 경우, $E_U\cong U\times F$이고 $\pi$는 projection이 된다. [§코호몰로지, ⁋정리 9](/ko/math/algebraic_topology/cohomology#thm9){: data-lid="mn3w0" }에 의하여 $H^\bullet(U\times F)$는 다음의 complex
 
 $$\Hom(C_\bullet(U)\otimes C_\bullet(F),\mathbb{Z})\cong\Hom\bigl(C_\bullet(U),C^\bullet(F)\bigr)$$
 
@@ -59,11 +59,11 @@ $$a_j\vert_{E_U}=\sum_{k=1}^rc_{jk}\times(a_k\vert_F),\qquad c_{jk}\in H^{\deg a
 
 Trivializing open들의 교집합은 다시 trivializing open이므로, $B$가 유한 trivializing covering을 가지면 covering의 크기에 대한 귀납으로 $\Phi_B$가 isomorphism임을 얻는다.
 
-이제 일반적인 $B$를 생각하자. 여기에서는 뒤의 [§CW 복체](/ko/math/algebraic_topology/cw_complexes)에서 다루는 CW complex의 성질들을 사용한다. 서로소인 trivializing open들의 합집합은 다시 trivializing open이다. $n$차원 CW complex의 covering dimension은 $n$이므로, 그 임의의 open covering은 각각이 서로소인 열린집합들로 이루어진 $n+1$개의 모임으로 나누어지는 open refinement를 갖는다. 우리는 이 사실을 증명 없이 사용한다. 따라서 유한차원 CW complex는 언제나 유한 trivializing covering을 갖고 이 경우 $\Phi_B$는 isomorphism이다.
+이제 일반적인 $B$를 생각하자. 여기에서는 뒤의 [§CW 복체](/ko/math/algebraic_topology/cw_complexes){: data-lid="smpzm" }에서 다루는 CW complex의 성질들을 사용한다. 서로소인 trivializing open들의 합집합은 다시 trivializing open이다. $n$차원 CW complex의 covering dimension은 $n$이므로, 그 임의의 open covering은 각각이 서로소인 열린집합들로 이루어진 $n+1$개의 모임으로 나누어지는 open refinement를 갖는다. 우리는 이 사실을 증명 없이 사용한다. 따라서 유한차원 CW complex는 언제나 유한 trivializing covering을 갖고 이 경우 $\Phi_B$는 isomorphism이다.
 
-$B$가 임의의 CW complex라 하고, 그 $n$-skeleton $B_n$과 $E_n=\pi^{-1}(B_n)$을 생각하자. Pair $(B,B_n)$은 $n$-connected이다. 즉 $i\leq n$일 때 임의의 연속함수 $(D^i,\partial D^i)\rightarrow(B,B_n)$은 $\partial D^i$를 고정하는 homotopy에 의하여 $B_n$ 안으로의 함수로 변형된다. ([§CW 복체, ⁋보조정리 17](/ko/math/algebraic_topology/cw_complexes#lem17)) $\pi$가 Serre fibration이므로 연속함수 $(D^i,\partial D^i)\rightarrow(E,E_n)$이 주어지면 이를 $\pi$와 합성한 것의 이러한 homotopy를 $\partial D^i$를 고정한 채 $E$로 들어올릴 수 있고, 따라서 $(E,E_n)$도 $n$-connected이다. $n$-connected인 pair의 relative homology는 degree $n$ 이하에서 $0$이므로 ([§CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22)의 증명), restriction $H^k(B)\rightarrow H^k(B_n)$과 $H^k(E)\rightarrow H^k(E_n)$은 $k<n$일 때 isomorphism이다. 이들은 $\Phi_B$, $\Phi_{B_n}$과 commute하므로, 각각의 degree $k$에서 $n>k$인 $\Phi_{B_n}$이 isomorphism이라는 것으로부터 $\Phi_B$가 isomorphism임을 얻는다.
+$B$가 임의의 CW complex라 하고, 그 $n$-skeleton $B_n$과 $E_n=\pi^{-1}(B_n)$을 생각하자. Pair $(B,B_n)$은 $n$-connected이다. 즉 $i\leq n$일 때 임의의 연속함수 $(D^i,\partial D^i)\rightarrow(B,B_n)$은 $\partial D^i$를 고정하는 homotopy에 의하여 $B_n$ 안으로의 함수로 변형된다. ([§CW 복체, ⁋보조정리 17](/ko/math/algebraic_topology/cw_complexes#lem17){: data-lid="pdjoa" }) $\pi$가 Serre fibration이므로 연속함수 $(D^i,\partial D^i)\rightarrow(E,E_n)$이 주어지면 이를 $\pi$와 합성한 것의 이러한 homotopy를 $\partial D^i$를 고정한 채 $E$로 들어올릴 수 있고, 따라서 $(E,E_n)$도 $n$-connected이다. $n$-connected인 pair의 relative homology는 degree $n$ 이하에서 $0$이므로 ([§CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22){: data-lid="mb624" }의 증명), restriction $H^k(B)\rightarrow H^k(B_n)$과 $H^k(E)\rightarrow H^k(E_n)$은 $k<n$일 때 isomorphism이다. 이들은 $\Phi_B$, $\Phi_{B_n}$과 commute하므로, 각각의 degree $k$에서 $n>k$인 $\Phi_{B_n}$이 isomorphism이라는 것으로부터 $\Phi_B$가 isomorphism임을 얻는다.
 
-마지막으로 임의의 $B$에 대해서는, CW complex $B'$과 모든 homotopy group의 isomorphism을 유도하는 연속함수 $B'\rightarrow B$가 존재한다. ([§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20)) $E$를 $B'$으로 pullback한 것을 $E'$이라 하면, [§호모토피의 계산, ⁋정리 10](/ko/math/algebraic_topology/fibrations#thm10)의 long exact sequence를 비교하여 $E'\rightarrow E$ 또한 그러함을 안다. 이러한 함수는 cohomology의 isomorphism을 유도하므로 ([§CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22)), $B$에 대한 주장은 $B'$에 대한 주장으로부터 따라나온다.
+마지막으로 임의의 $B$에 대해서는, CW complex $B'$과 모든 homotopy group의 isomorphism을 유도하는 연속함수 $B'\rightarrow B$가 존재한다. ([§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20){: data-lid="2hlpj" }) $E$를 $B'$으로 pullback한 것을 $E'$이라 하면, [§호모토피의 계산, ⁋정리 10](/ko/math/algebraic_topology/fibrations#thm10){: data-lid="qz2zc" }의 long exact sequence를 비교하여 $E'\rightarrow E$ 또한 그러함을 안다. 이러한 함수는 cohomology의 isomorphism을 유도하므로 ([§CW 복체, ⁋명제 22](/ko/math/algebraic_topology/cw_complexes#prop22){: data-lid="y5h2e" }), $B$에 대한 주장은 $B'$에 대한 주장으로부터 따라나온다.
 :::
 
 계수를 $\mathbb{Z}$로 두었지만, 위의 증명은 fiber의 cohomology가 free module이 되는 임의의 PID 계수에 대하여 그대로 성립한다. 조건의 핵심은 fiber의 cohomology가 전역적인 class로 <em-ko>펼쳐진다</em-ko>는 것으로, 이 때 전공간의 cohomology는 밑공간의 cohomology를 coefficient ring으로 삼아 fiber의 cohomology를 그대로 복제한 모양이 된다. 아래에서 이 정리는 밑공간이 무한차원인 경우 ($\CP^\infty$ 등)에도 쓰이므로 일반 판본이 실제로 필요하다.
@@ -93,7 +93,7 @@ Paracompact 밑공간 $B$ 위의 complex rank $n$ vector bundle $E\rightarrow B$
 :::
 
 ::: 증명
-각 fiber $\mathbb{P}(E_x)$는 $\CP^{n-1}$이고, 그 위로 $\gamma_E$를 제한하면 정확히 $\CP^{n-1}$의 tautological line bundle이 되므로, $a$를 이 fiber로 제한하면 그 first Chern class $c_1(\gamma)$가 된다. [§벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8){: data-lid="o8j1c" }에서 $H^\bullet(\CP^\infty;\mathbb{Z})=\mathbb{Z}[c_1(\gamma)]$이고 $c_1(\gamma)$가 $H^2$의 generator였다. $\CP^\infty$는 $\CP^{n-1}$에 차원이 $2n$ 이상인 cell들을 붙인 것이므로 restriction $H^k(\CP^\infty)\rightarrow H^k(\CP^{n-1})$은 $k\leq 2n-2$일 때 isomorphism이고, $\CP^{n-1}$의 차원이 $2n-2$이므로 $k>2n-2$이면 $H^k(\CP^{n-1})=0$이다. 따라서 [§벡터다발의 특성류, ⁋예시 11](/ko/math/algebraic_topology/characteristic_classes#ex11)에서와 같이
+각 fiber $\mathbb{P}(E_x)$는 $\CP^{n-1}$이고, 그 위로 $\gamma_E$를 제한하면 정확히 $\CP^{n-1}$의 tautological line bundle이 되므로, $a$를 이 fiber로 제한하면 그 first Chern class $c_1(\gamma)$가 된다. [§벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8){: data-lid="o8j1c" }에서 $H^\bullet(\CP^\infty;\mathbb{Z})=\mathbb{Z}[c_1(\gamma)]$이고 $c_1(\gamma)$가 $H^2$의 generator였다. $\CP^\infty$는 $\CP^{n-1}$에 차원이 $2n$ 이상인 cell들을 붙인 것이므로 restriction $H^k(\CP^\infty)\rightarrow H^k(\CP^{n-1})$은 $k\leq 2n-2$일 때 isomorphism이고, $\CP^{n-1}$의 차원이 $2n-2$이므로 $k>2n-2$이면 $H^k(\CP^{n-1})=0$이다. 따라서 [§벡터다발의 특성류, ⁋예시 11](/ko/math/algebraic_topology/characteristic_classes#ex11){: data-lid="s1w0p" }에서와 같이
 
 $$H^\bullet(\CP^{n-1};\mathbb{Z})=\mathbb{Z}[c_1(\gamma)]/(c_1(\gamma)^n)$$
 
@@ -111,7 +111,7 @@ $$\xi^n+\pi^\ast c_1(E)\smile \xi^{n-1}+\cdots+\pi^\ast c_n(E)=0$$
 
 $$c(\gamma_E^\perp)=\pi^\ast c(E)(1-\xi)^{-1}=\pi^\ast c(E)(1+\xi+\xi^2+\cdots)$$
 
-이고, $\gamma_E^\perp$의 rank가 $n-1$이므로 그 degree $2n$ 성분 $\sum_{i=0}^n\pi^\ast c_i(E)\xi^{n-i}$은 $0$이다. 또 이 관계식을 이용하면 $\xi$에 대한 임의의 polynomial을 $1,\xi,\ldots,\xi^{n-1}$의 $H^\bullet(B)$-linear combination으로 적을 수 있고, [정리 3](#thm3)에 의하여 이들이 basis를 이루므로 다른 관계식은 없다. 거꾸로 이 관계식의 계수로 [§벡터다발의 특성류, ⁋정의 6](/ko/math/algebraic_topology/characteristic_classes#def6){: data-lid="osap4" }의 Chern class를 정의할 수도 있으며, 이것이 Grothendieck을 따른 Chern class의 또 다른 정의이다. ([MS] §14)
+이고, $\gamma_E^\perp$의 rank가 $n-1$이므로 그 degree $2n$ 성분 $\sum_{i=0}^n\pi^\ast c_i(E)\xi^{n-i}$은 $0$이다. 또 이 관계식을 이용하면 $\xi$에 대한 임의의 polynomial을 $1,\xi,\ldots,\xi^{n-1}$의 $H^\bullet(B)$-linear combination으로 적을 수 있고, [정리 3](#thm3){: data-lid="4xq2j" }에 의하여 이들이 basis를 이루므로 다른 관계식은 없다. 거꾸로 이 관계식의 계수로 [§벡터다발의 특성류, ⁋정의 6](/ko/math/algebraic_topology/characteristic_classes#def6){: data-lid="osap4" }의 Chern class를 정의할 수도 있으며, 이것이 Grothendieck을 따른 Chern class의 또 다른 정의이다. ([MS] §14)
 :::
 
 ## Splitting principle

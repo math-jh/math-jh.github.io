@@ -143,7 +143,7 @@ $$G'(x_n) = -\frac{2}{x_n} = -2\sqrt{2\pi n}$$
 이 되어 $n \rightarrow \infty$일 때 $-\infty$로 발산한다. bounded가 아닌 함수는 [§Riemann 적분, ⁋정의 4](/ko/math/analysis/riemann_integral#def4){: data-lid="w7e7a" }에 의하여 Riemann integrable하지 않으므로 $\int_0^1 G'$ 자체가 정의되지 않고, [정리 5](#thm5){: data-lid="in8va" }의 등식은 의미를 잃는다. 이 경우 적분을 정의하는 쪽을 넓혀야 비로소 $G(1) - G(0)$을 복원할 수 있다.
 :::
 
-$G'$가 bounded이기만 하면 충분한 것도 아니다. 모든 점에서 미분가능하고 $G'$가 bounded이지만 Riemann integrable하지 않은 함수가 존재한다. Volterra의 예는 interior가 공집합이고 측도 $0$이 아닌 닫힌집합 $C \subseteq [0,1]$을 잡아, $C$ 위에서는 $G = 0$으로 두고 여집합의 각 구간에서는 양 끝점 근방에서 $x^2\sin(1/x)$와 같은 모양인 함수를 이어 붙인 것이다. 이때 $G'$는 $C$의 모든 점에서 불연속이므로 [§Riemann 적분, ⁋정리 11](/ko/math/analysis/riemann_integral#thm11)에 의하여 Riemann integrable하지 않다. 따라서 [정리 5](#thm5){: data-lid="i79jg" }의 가정은 $G'$의 적분가능성 자체여야 한다.
+$G'$가 bounded이기만 하면 충분한 것도 아니다. 모든 점에서 미분가능하고 $G'$가 bounded이지만 Riemann integrable하지 않은 함수가 존재한다. Volterra의 예는 interior가 공집합이고 측도 $0$이 아닌 닫힌집합 $C \subseteq [0,1]$을 잡아, $C$ 위에서는 $G = 0$으로 두고 여집합의 각 구간에서는 양 끝점 근방에서 $x^2\sin(1/x)$와 같은 모양인 함수를 이어 붙인 것이다. 이때 $G'$는 $C$의 모든 점에서 불연속이므로 [§Riemann 적분, ⁋정리 11](/ko/math/analysis/riemann_integral#thm11){: data-lid="0mnua" }에 의하여 Riemann integrable하지 않다. 따라서 [정리 5](#thm5){: data-lid="i79jg" }의 가정은 $G'$의 적분가능성 자체여야 한다.
 
 ## 부분적분과 치환적분
 

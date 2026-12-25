@@ -16,7 +16,7 @@ published: false
 
 Marked point를 적어도 하나 갖는 곡선은, 각각의 marked point에 양수를 하나씩 지정하면 표준적인 방법으로 다각형들의 변을 붙인 것이 된다. 변들이 이루는 graph와 각 변의 길이는 이 곡선을 결정하므로, 양수들까지 함께 생각한 moduli space는 graph의 모양마다 변의 길이를 좌표로 갖는 cell 하나씩으로 나누어진다. 이번 글에서는 이 분해를 증명하고, 이를 사용하여 moduli space의 orbifold Euler characteristic을 계산한다. 
 
-[§Teichmüller 공간](/ko/math/moduli_of_curves/teichmuller_spaces)과 [§Mapping class group](/ko/math/moduli_of_curves/mapping_class_groups)의 기호를 그대로 사용한다. 곡선은 모두 $\mathbb{C}$ 위의 것이고, $\overline{S}$는 genus $g$의 closed connected oriented surface, $P=\{s_1,\ldots,s_n\}$, $S=\overline{S}\setminus P$이다. 이 글에서는 항상 $n\geq1$이고 $2g-2+n>0$이라 가정하며, $n=0$인 경우를 다룰 때에는 이를 따로 밝힌다. 
+[§Teichmüller 공간](/ko/math/moduli_of_curves/teichmuller_spaces){: data-lid="p3h81" }과 [§Mapping class group](/ko/math/moduli_of_curves/mapping_class_groups){: data-lid="j0fhw" }의 기호를 그대로 사용한다. 곡선은 모두 $\mathbb{C}$ 위의 것이고, $\overline{S}$는 genus $g$의 closed connected oriented surface, $P=\{s_1,\ldots,s_n\}$, $S=\overline{S}\setminus P$이다. 이 글에서는 항상 $n\geq1$이고 $2g-2+n>0$이라 가정하며, $n=0$인 경우를 다룰 때에는 이를 따로 밝힌다. 
 
 ## Ribbon graph와 곡면
 
@@ -106,7 +106,7 @@ $q$의 zero의 order의 합에서 pole의 order의 합을 뺀 것은 $2\lvert E(
 
 ## Strebel differential
 
-Quadratic differential $q$에 대하여, zero와 pole을 지나지 않으며 $q>0$인 방향으로 나아가는 maximal인 곡선을 *horizontal trajectory*라 한다. $q=\dd{z}^2$인 좌표에서 이는 수평선이다. [명제 6](#prop6)의 $q$의 horizontal trajectory는 $G$의 edge들과 닫힌 곡선 $\lvert w_i\rvert=\text{상수}$들이다. 임의의 곡선이 이러한 $q$를 갖는다는 것이 다음 정리의 내용이고, 우리는 이를 증명하지 않고 사용한다. 
+Quadratic differential $q$에 대하여, zero와 pole을 지나지 않으며 $q>0$인 방향으로 나아가는 maximal인 곡선을 *horizontal trajectory*라 한다. $q=\dd{z}^2$인 좌표에서 이는 수평선이다. [명제 6](#prop6){: data-lid="y21ff" }의 $q$의 horizontal trajectory는 $G$의 edge들과 닫힌 곡선 $\lvert w_i\rvert=\text{상수}$들이다. 임의의 곡선이 이러한 $q$를 갖는다는 것이 다음 정리의 내용이고, 우리는 이를 증명하지 않고 사용한다. 
 
 ::: 정리 7 (Strebel)
 $2g-2+n>0$, $n\geq1$이라 하고, genus $g$의 곡선 $C$, 그 위의 서로 다른 점 $p_1,\ldots,p_n$, 그리고 $L=(L_1,\ldots,L_n)\in\mathbb{R}_{>0}^n$이 주어졌다 하자. 그럼 다음을 만족하는 $q\in H^0(C,\omega_C^{\otimes2}(2D))$가 유일하게 존재한다: 서로소인 open subset $D_i\ni p_i$들과 $w_i(p_i)=0$인 biholomorphism $w_i:D_i\rightarrow\{\lvert w\rvert<1\}$들이 존재하여
@@ -128,18 +128,18 @@ $q$를 $(C,p_1,\ldots,p_n;L)$의 Strebel differential이라 하고 $K=C\setminus
 
 $x\in K$가 order $k-2\geq1$인 zero라 하자. $q=(k/2)^2\zeta^{k-2}\dd{\zeta}^2$인 좌표에서 $x$의 근방은 $z=\zeta^{k/2}$에 의하여 반원판 $\{\operatorname{Im}z>0\}$으로 옮겨지는 $k$개의 sector로 나누어진다. 한 sector에 같은 논증을 적용하면 $K$는 그 안의 수평 선분 많아야 하나와 만나고, 근방을 줄이면 sector의 interior와 만나지 않는다. 그 위에서 $\eta=\pm\operatorname{Im}z+c$이고 $x$에서 $\eta=0$이므로 $\eta=\operatorname{Im}z$이다. 따라서 sector들의 boundary인 $k$개의 ray에서 $\eta=0$이고, $x$의 근방에서 $K$는 이 ray들의 union이다. 
 
-$K$는 compact이므로 $K$에 속하는 zero들의 집합 $V$는 유한하고, $K\setminus V$는 $1$차원 manifold이다. 그 component가 원이라면 양쪽의 근방은 어떤 $D_i,D_j$에 포함되고, $D_i,D_j$와 이 원의 union은 $C$에서 open이고 closed이므로 $C$는 $n\leq2$인 sphere가 되어 $2g-2+n>0$에 모순이다. 따라서 component는 모두 open arc이다. 각 arc의 끝이 $K\setminus V$의 점에 쌓인다면 그 점의 근방에서 $K$가 하나의 선분이라는 것에 모순이므로, arc의 양 끝은 $V$의 점으로 수렴한다. 그럼 $V$의 각 점의 근방에서 $K$가 유한 개의 ray이므로 arc는 유한 개이다. 즉 $K$는 모든 vertex의 valence가 $3$ 이상인 유한한 graph이고 그 complement는 disk $D_i$들이므로, [명제 2](#prop2)에 의하여 type $(g,n)$의 ribbon graph $G$를 정의한다. $q$로 잰 edge의 길이를 $\ell$이라 하면 $D_i$의 boundary의 길이는 $L_i$이고, $D_i$를 $w_i=e^{2\pi iz/L_i}$에 의하여 half-strip들로 자르면 $C=C(G,\ell)$이다. 
+$K$는 compact이므로 $K$에 속하는 zero들의 집합 $V$는 유한하고, $K\setminus V$는 $1$차원 manifold이다. 그 component가 원이라면 양쪽의 근방은 어떤 $D_i,D_j$에 포함되고, $D_i,D_j$와 이 원의 union은 $C$에서 open이고 closed이므로 $C$는 $n\leq2$인 sphere가 되어 $2g-2+n>0$에 모순이다. 따라서 component는 모두 open arc이다. 각 arc의 끝이 $K\setminus V$의 점에 쌓인다면 그 점의 근방에서 $K$가 하나의 선분이라는 것에 모순이므로, arc의 양 끝은 $V$의 점으로 수렴한다. 그럼 $V$의 각 점의 근방에서 $K$가 유한 개의 ray이므로 arc는 유한 개이다. 즉 $K$는 모든 vertex의 valence가 $3$ 이상인 유한한 graph이고 그 complement는 disk $D_i$들이므로, [명제 2](#prop2){: data-lid="kw8jt" }에 의하여 type $(g,n)$의 ribbon graph $G$를 정의한다. $q$로 잰 edge의 길이를 $\ell$이라 하면 $D_i$의 boundary의 길이는 $L_i$이고, $D_i$를 $w_i=e^{2\pi iz/L_i}$에 의하여 half-strip들로 자르면 $C=C(G,\ell)$이다. 
 
-거꾸로 [명제 6](#prop6)의 $q$는 [정리 7](#thm7)의 조건을 만족하므로 유일성에 의하여 $C(G,\ell)$의 Strebel differential이고, 여기에서 다시 얻는 graph는 $\{\eta=0\}$, 즉 $(G,\ell)$이다. 또 isomorphism $\psi:(C,p_1,\ldots,p_n)\rightarrow(C',p_1',\ldots,p_n')$과 같은 $L$에 대하여, 유일성에 의하여 $\psi^\ast q'=q$이므로 $\psi$는 metric ribbon graph의 isomorphism을 유도한다. 이것이 half-edge를 모두 고정한다면 $\psi$는 각 half-strip에서 $\dd{z}^2$을 보존하며 왼쪽 아래 모서리를 고정하므로 identity이다. 이로부터 두 주장을 모두 얻는다. 
+거꾸로 [명제 6](#prop6){: data-lid="lq54l" }의 $q$는 [정리 7](#thm7){: data-lid="ohggc" }의 조건을 만족하므로 유일성에 의하여 $C(G,\ell)$의 Strebel differential이고, 여기에서 다시 얻는 graph는 $\{\eta=0\}$, 즉 $(G,\ell)$이다. 또 isomorphism $\psi:(C,p_1,\ldots,p_n)\rightarrow(C',p_1',\ldots,p_n')$과 같은 $L$에 대하여, 유일성에 의하여 $\psi^\ast q'=q$이므로 $\psi$는 metric ribbon graph의 isomorphism을 유도한다. 이것이 half-edge를 모두 고정한다면 $\psi$는 각 half-strip에서 $\dd{z}^2$을 보존하며 왼쪽 아래 모서리를 고정하므로 identity이다. 이로부터 두 주장을 모두 얻는다. 
 :::
 
 ## Cell 분해
 
-[명제 8](#prop8)은 집합 사이의 전단사이므로, 이제 위상을 비교해야 한다. 이를 위해 marking을 함께 생각하자. $N=6g-6+3n$으로 두고
+[명제 8](#prop8){: data-lid="htvin" }은 집합 사이의 전단사이므로, 이제 위상을 비교해야 한다. 이를 위해 marking을 함께 생각하자. $N=6g-6+3n$으로 두고
 
 $$\mathcal{X}_{g,n}=\operatorname{Teich}_{g,n}\times\mathbb{R}_{>0}^n$$
 
-이라 하자. 이는 [§Teichmüller 공간, ⁋정리 15](/ko/math/moduli_of_curves/teichmuller_spaces#thm15)에 의하여 $N$차원 manifold이다. Type $(g,n)$의 ribbon graph $G$와 orientation-preserving homeomorphism $m:\overline{S}\rightarrow\overline{S}(G)$, $m(s_i)=p_i$의 쌍들을, $\alpha\circ m$과 $m'$이 $P$를 고정하면서 isotopic한 isomorphism $\alpha:G\rightarrow G'$이 존재할 때 $(G,m)$과 $(G',m')$을 동일시하여 *marked ribbon graph*라 부르자. Surface의 homeomorphism은 $P$를 고정하는 isotopy로 diffeomorphism으로 바꿀 수 있고 그 isotopy class는 유일하므로, $m$은 $C(G,\ell)$의 marking을 정의한다. 만일 $\alpha\in\Aut(G)$가 $\alpha\circ m\simeq m$을 만족하면, 모든 edge의 길이가 $1$인 $\ell$에 대하여 $\alpha$는 identity와 isotopic한 $C(G,\ell)$의 automorphism이므로 [§Mapping class group, ⁋명제 10](/ko/math/moduli_of_curves/mapping_class_groups#prop10)에 의하여 $\alpha=\id$이다. 따라서 위의 $\alpha$는 존재한다면 유일하고, marked ribbon graph의 edge의 집합 $E(G)$는 representative의 선택과 무관하다. 또 [명제 8](#prop8)에 의하여
+이라 하자. 이는 [§Teichmüller 공간, ⁋정리 15](/ko/math/moduli_of_curves/teichmuller_spaces#thm15){: data-lid="dehbb" }에 의하여 $N$차원 manifold이다. Type $(g,n)$의 ribbon graph $G$와 orientation-preserving homeomorphism $m:\overline{S}\rightarrow\overline{S}(G)$, $m(s_i)=p_i$의 쌍들을, $\alpha\circ m$과 $m'$이 $P$를 고정하면서 isotopic한 isomorphism $\alpha:G\rightarrow G'$이 존재할 때 $(G,m)$과 $(G',m')$을 동일시하여 *marked ribbon graph*라 부르자. Surface의 homeomorphism은 $P$를 고정하는 isotopy로 diffeomorphism으로 바꿀 수 있고 그 isotopy class는 유일하므로, $m$은 $C(G,\ell)$의 marking을 정의한다. 만일 $\alpha\in\Aut(G)$가 $\alpha\circ m\simeq m$을 만족하면, 모든 edge의 길이가 $1$인 $\ell$에 대하여 $\alpha$는 identity와 isotopic한 $C(G,\ell)$의 automorphism이므로 [§Mapping class group, ⁋명제 10](/ko/math/moduli_of_curves/mapping_class_groups#prop10){: data-lid="ooi2u" }에 의하여 $\alpha=\id$이다. 따라서 위의 $\alpha$는 존재한다면 유일하고, marked ribbon graph의 edge의 집합 $E(G)$는 representative의 선택과 무관하다. 또 [명제 8](#prop8){: data-lid="ku65c" }에 의하여
 
 $$\Phi:\bigsqcup_{[G,m]}\mathbb{R}_{>0}^{E(G)}\rightarrow\mathcal{X}_{g,n};\qquad\ell\mapsto\bigl([C(G,\ell),m],L\bigr)\tag{3}$$
 
@@ -164,7 +164,7 @@ Marked ribbon graph $[G,m]$에 대하여, vertex $v$의 valence를 $k_v$라 하�
 
 $$U(G)=\Bigl\{(\ell,(\tau_v)_v)\in\mathbb{R}_{>0}^{E(G)}\times\prod_{v\in V(G)}\mathbb{T}_{k_v}:\text{모든 $\tau_v$의 interior edge의 길이가 }\min_{e\in E(G)}\ell(e)\text{보다 작다}\Bigr\}$$
 
-라 하자. 식 (1)에 의하여 $\lvert E(G)\rvert+\sum_v(k_v-3)=3\lvert E(G)\rvert-3\lvert V(G)\rvert=N$이므로, [보조정리 9](#lem9)에 의하여 $U(G)$는 $N$차원 manifold이다. $(\ell,\tau)\in U(G)$에 대하여 $G$의 각 vertex $v$를 $\tau_v$로 바꾸면 metric ribbon graph $(G',\ell')$과 interior edge들로 이루어진 forest $F$를 얻고, $G'/F=G$이다. $\overline{S}(G')\rightarrow\overline{S}(G)$는 $F$의 component를 한 점으로 줄이는 map이므로 $m$은 $G'$의 marking $m'$을 정하고, 이로부터 map
+라 하자. 식 (1)에 의하여 $\lvert E(G)\rvert+\sum_v(k_v-3)=3\lvert E(G)\rvert-3\lvert V(G)\rvert=N$이므로, [보조정리 9](#lem9){: data-lid="txzk0" }에 의하여 $U(G)$는 $N$차원 manifold이다. $(\ell,\tau)\in U(G)$에 대하여 $G$의 각 vertex $v$를 $\tau_v$로 바꾸면 metric ribbon graph $(G',\ell')$과 interior edge들로 이루어진 forest $F$를 얻고, $G'/F=G$이다. $\overline{S}(G')\rightarrow\overline{S}(G)$는 $F$의 component를 한 점으로 줄이는 map이므로 $m$은 $G'$의 marking $m'$을 정하고, 이로부터 map
 
 $$j_G:U(G)\rightarrow\mathcal{X}^\mathrm{comb}_{g,n}:=\bigsqcup_{[G,m]}\mathbb{R}_{>0}^{E(G)}$$
 
@@ -178,7 +178,7 @@ $$M_{g,n}\times\mathbb{R}_{>0}^n=\bigsqcup_G\mathbb{R}_{>0}^{E(G)}/\Aut(G)$$
 이다. 합은 모든 vertex의 valence가 $3$ 이상인 type $(g,n)$의 ribbon graph의 isomorphism class 전체에 대한 것이다. 
 :::
 ::: 증명
-$\Phi^{-1}$이 연속임을 보이면 충분하다. 그럼 $\Phi^{-1}$은 locally $\mathbb{R}^N$과 homeomorphic한 두 공간 사이의 연속인 전단사이고, invariance of domain에 의하여 open map이기 때문이다. $\mathcal{X}_{g,n}$의 점 $x_k$들이 $x_0$으로 수렴한다 하고, $x_0=\Phi(\ell_0)$이 $[G,m]$의 cell에 속한다 하자. Universal family는 section들과 함께 local하게 smooth하게 자명하므로, $x_k$에 해당하는 곡선은 $\overline{S}$ 위의 복소구조 $J_k$이고 $J_k\rightarrow J_0$이라 할 수 있다. $x_k$의 둘째 성분을 $L^k$, Strebel differential을 $q_k$라 하자. [정리 7](#thm7)에 의하여 $q_k\rightarrow q_0$이고, 이 수렴은 $S$의 compact subset 위에서 균등하며 $s_i$의 근방에서는 $J_k$에 대한 좌표 $t_k$를 $t_0$으로 수렴하도록 택했을 때 $t_k^2q_k/\dd{t_k}^2$이 균등하게 수렴한다. $q_k$에 대하여 [명제 8](#prop8)의 증명에서 정의한 $D_i,\eta,K$를 $D_i^k,\eta_k,K_k$로 적자. 
+$\Phi^{-1}$이 연속임을 보이면 충분하다. 그럼 $\Phi^{-1}$은 locally $\mathbb{R}^N$과 homeomorphic한 두 공간 사이의 연속인 전단사이고, invariance of domain에 의하여 open map이기 때문이다. $\mathcal{X}_{g,n}$의 점 $x_k$들이 $x_0$으로 수렴한다 하고, $x_0=\Phi(\ell_0)$이 $[G,m]$의 cell에 속한다 하자. Universal family는 section들과 함께 local하게 smooth하게 자명하므로, $x_k$에 해당하는 곡선은 $\overline{S}$ 위의 복소구조 $J_k$이고 $J_k\rightarrow J_0$이라 할 수 있다. $x_k$의 둘째 성분을 $L^k$, Strebel differential을 $q_k$라 하자. [정리 7](#thm7){: data-lid="b6ukb" }에 의하여 $q_k\rightarrow q_0$이고, 이 수렴은 $S$의 compact subset 위에서 균등하며 $s_i$의 근방에서는 $J_k$에 대한 좌표 $t_k$를 $t_0$으로 수렴하도록 택했을 때 $t_k^2q_k/\dd{t_k}^2$이 균등하게 수렴한다. $q_k$에 대하여 [명제 8](#prop8){: data-lid="r1tze" }의 증명에서 정의한 $D_i,\eta,K$를 $D_i^k,\eta_k,K_k$로 적자. 
 
 첫째로, 임의의 $\delta>0$에 대하여 $k$가 충분히 크면 $K_k\subseteq\{\eta_0<\delta\}$이고 $\{\eta_0\geq\delta\}\setminus P$의 임의의 compact subset에서 $\eta_k\rightarrow\eta_0$이 균등함을 보이자. $D_i^0$에서 $\eta_0\geq\delta/2$인 점들과 $s_i$로 이루어진 closed disk $A$ 위에서 $q_0$은 $s_i$의 double pole 외에는 zero나 pole을 갖지 않으므로, $k$가 크면 $q_k$도 그러하다. 따라서 $A\setminus\{s_i\}$ 위에서 $\sqrt{q_k}$를 하나 고를 수 있고, 이는 $s_i$에서 residue가 $\pm L_i^k/2\pi i$인 simple pole을 갖는다. 부호를 맞추면 $z_k=\int\sqrt{q_k}$의 주기는 $L_i^k\in\mathbb{R}$이므로 $\operatorname{Im}z_k$는 단일한 값을 갖고, $w_k=e^{2\pi iz_k/L_i^k}$은 $s_i$에서 simple zero를 갖는 $A$ 위의 holomorphic function이며 적분상수를 맞추면 $w_0$으로 균등하게 수렴한다. 그럼 argument principle에 의하여, $w_k$는 $D_i^0$에서 $\eta_0\geq\delta$인 점들과 $s_i$를 포함하는 $A$의 어떤 열린집합 $B_i$를 $0$을 중심으로 하는 원판으로 biholomorphic하게 보내고, $B_i\setminus\{s_i\}$는 $q_k$의 닫힌 horizontal trajectory들로 채워져 있다. $K_k$는 zero들과 그 사이를 잇는 trajectory들의 union이므로 $B_i\cap K_k=\emptyset$이고, $B_i$는 connected이므로 $B_i\subseteq D_i^k$이다. 이것이 $K_k\subseteq\{\eta_0<\delta\}$를 보인다. 
 
@@ -197,7 +197,7 @@ $K_k$의 edge 가운데 $R_e$를 지나는 것의 길이를 $\ell_k(e)$라 하�
 $\varphi\in\operatorname{Mod}_{g,n}$은 $[C(G,\ell),m]$을 $[C(G,\ell),m\circ\varphi^{-1}]$로 보내므로 cell $[G,m]$을 cell $[G,m\circ\varphi^{-1}]$로 보낸다. $\varphi$가 $[G,m]$을 보존하는 것은 $\alpha\circ m\simeq m\circ\varphi^{-1}$인 $\alpha\in\Aut(G)$가 존재하는 것이고, 앞에서 본 것과 같이 $\alpha$는 유일하며 임의의 $\alpha$는 이러한 $\varphi$를 정한다. 두 marking은 $\operatorname{Mod}_{g,n}$의 원소만큼 다르므로 cell들의 orbit은 $G$의 isomorphism class와 같고, 마지막 식을 얻는다. 
 :::
 
-[정리 10](#thm10)의 분해는 hyperbolic metric을 사용하여 얻을 수도 있으며, 이는 Penner와 Bowditch–Epstein에 의한 것이다. $\mathcal{X}_{g,n}$을 $\operatorname{Mod}_{g,n}$으로 나눈 orbifold로서의 cell 분해라는 것은, cell마다 $\mathbb{R}_{>0}^{E(G)}$와 그 위의 $\Aut(G)$의 action을 함께 기억한다는 뜻이다. 이를 잊고 quotient의 조각들만을 세면 두 가지가 달라진다. 우선 $\Aut(G)$는 $\mathbb{R}_{>0}^{E(G)}$ 위에 effective하게 작용하지 않을 수 있다. 또 $\Aut(G)$의 원소가 cell의 orientation을 뒤집을 수도 있다. 가령 [예시 4](#ex4)의 $G_8$의 automorphism은 두 edge를 바꾸므로 $\mathbb{R}_{>0}^2/\Aut(G_8)$은 $\{\ell_1\leq\ell_2\}$이고, 이는 open cell이 아니다. $N$차원의 cell에서는 orientation이 뒤집히지 않는다. $\mathcal{X}_{g,n}$은 $\operatorname{Teich}_{g,n}$의 복소구조가 정하는 orientation을 갖고 $\operatorname{Mod}_{g,n}$은 이를 보존하므로, trivalent인 $G$의 automorphism은 edge들의 짝수 permutation이다. 
+[정리 10](#thm10){: data-lid="iitu7" }의 분해는 hyperbolic metric을 사용하여 얻을 수도 있으며, 이는 Penner와 Bowditch–Epstein에 의한 것이다. $\mathcal{X}_{g,n}$을 $\operatorname{Mod}_{g,n}$으로 나눈 orbifold로서의 cell 분해라는 것은, cell마다 $\mathbb{R}_{>0}^{E(G)}$와 그 위의 $\Aut(G)$의 action을 함께 기억한다는 뜻이다. 이를 잊고 quotient의 조각들만을 세면 두 가지가 달라진다. 우선 $\Aut(G)$는 $\mathbb{R}_{>0}^{E(G)}$ 위에 effective하게 작용하지 않을 수 있다. 또 $\Aut(G)$의 원소가 cell의 orientation을 뒤집을 수도 있다. 가령 [예시 4](#ex4){: data-lid="b6shw" }의 $G_8$의 automorphism은 두 edge를 바꾸므로 $\mathbb{R}_{>0}^2/\Aut(G_8)$은 $\{\ell_1\leq\ell_2\}$이고, 이는 open cell이 아니다. $N$차원의 cell에서는 orientation이 뒤집히지 않는다. $\mathcal{X}_{g,n}$은 $\operatorname{Teich}_{g,n}$의 복소구조가 정하는 orientation을 갖고 $\operatorname{Mod}_{g,n}$은 이를 보존하므로, trivalent인 $G$의 automorphism은 edge들의 짝수 permutation이다. 
 
 각 cell 위에서 곡선의 좌표는 edge의 길이 $\ell(e)$이고, $M_{g,n}\times\mathbb{R}_{>0}^n\rightarrow\mathbb{R}_{>0}^n$은 식 (2)의 linear map $\ell\mapsto(L_1,\ldots,L_n)$이다. 따라서 $L$을 고정하면 $M_{g,n}$ 자체가
 
@@ -215,9 +215,9 @@ $\sum_ic_iL_i=0$이라는 관계가 $\ell$에 대하여 항등적으로 성립�
 $i$번째 face를 따라 놓인 edge들을 반시계방향의 순서로 $e_1,\ldots,e_k$라 하면 $D_i$의 boundary는 길이가 $\ell(e_1),\ldots,\ell(e_k)$인 변들로 이루어진 둘레 $L_i$의 원이다. Boundary의 점 $x$에서 출발하여 $q<0$인 방향을 따라가면 $p_i$에 도착하고, 이 때의 $p_i$에서 $x$를 향하는 tangent direction을 생각하면 $\partial D_i$는 $p_i$에서의 tangent direction들의 원과 orientation까지 동일시된다. 즉 $T_{p_i}C$의 $0$이 아닌 벡터들을 양수배로 나눈 circle bundle은 각 cell 위에서 이 다각형들의 family이다. 이는 $M_{g,n}$ 위의 cotangent line bundle을 $\ell(e)$들로 나타낼 수 있게 한다. 
 
 ::: 예시 12
-$(g,n)=(1,1)$이라 하고 $L_1=L$을 고정하자. [§Teichmüller 공간, ⁋예시 18](/ko/math/moduli_of_curves/teichmuller_spaces#ex18)에 의하여 $\operatorname{Teich}_{1,1}=\mathbb{H}$이고, [예시 4](#ex4)에 의하여 이는 $G_8$에 해당하는 open interval $\{\ell_1+\ell_2=L/2\}$들과 $G_\theta$에 해당하는 open triangle $\{\ell_1+\ell_2+\ell_3=L/2\}$들로 나누어진다. $G_8$의 두 edge를 homology class $1,\tau\in\mathbb{Z}+\mathbb{Z}\tau$를 나타내는 두 loop로 보내는 marking의 cell $I$를 생각하자. $z\mapsto\bar{z}$는 $\mathbb{C}/(\mathbb{Z}+\mathbb{Z}\tau)$에서 $\mathbb{C}/(\mathbb{Z}+\mathbb{Z}(-\bar{\tau}))$로의 antiholomorphic map이고 Strebel differential의 유일성에 의하여 metric graph를 보존하므로, $\mathbb{H}$의 reflection $\tau\mapsto-\bar{\tau}$는 cell들을 cell들로 옮긴다. $\{\pm1,\pm\tau\}$는 이 reflection에 의하여 보존되므로 $I$는 자기 자신으로 옮겨지고, 두 edge는 바뀌지 않으므로 $I$의 각 점은 고정된다. 따라서 $I\subseteq i\mathbb{R}_{>0}$이다. $I$보다 차원이 낮은 cell은 없으므로 $I$는 $\mathbb{H}$에서 closed이고, 이는 $1$차원 manifold이므로 $I=i\mathbb{R}_{>0}$이다. 
+$(g,n)=(1,1)$이라 하고 $L_1=L$을 고정하자. [§Teichmüller 공간, ⁋예시 18](/ko/math/moduli_of_curves/teichmuller_spaces#ex18){: data-lid="asvnk" }에 의하여 $\operatorname{Teich}_{1,1}=\mathbb{H}$이고, [예시 4](#ex4){: data-lid="v2v9o" }에 의하여 이는 $G_8$에 해당하는 open interval $\{\ell_1+\ell_2=L/2\}$들과 $G_\theta$에 해당하는 open triangle $\{\ell_1+\ell_2+\ell_3=L/2\}$들로 나누어진다. $G_8$의 두 edge를 homology class $1,\tau\in\mathbb{Z}+\mathbb{Z}\tau$를 나타내는 두 loop로 보내는 marking의 cell $I$를 생각하자. $z\mapsto\bar{z}$는 $\mathbb{C}/(\mathbb{Z}+\mathbb{Z}\tau)$에서 $\mathbb{C}/(\mathbb{Z}+\mathbb{Z}(-\bar{\tau}))$로의 antiholomorphic map이고 Strebel differential의 유일성에 의하여 metric graph를 보존하므로, $\mathbb{H}$의 reflection $\tau\mapsto-\bar{\tau}$는 cell들을 cell들로 옮긴다. $\{\pm1,\pm\tau\}$는 이 reflection에 의하여 보존되므로 $I$는 자기 자신으로 옮겨지고, 두 edge는 바뀌지 않으므로 $I$의 각 점은 고정된다. 따라서 $I\subseteq i\mathbb{R}_{>0}$이다. $I$보다 차원이 낮은 cell은 없으므로 $I$는 $\mathbb{H}$에서 closed이고, 이는 $1$차원 manifold이므로 $I=i\mathbb{R}_{>0}$이다. 
 
-[정리 10](#thm10)에 의하여 $G_8$에 해당하는 cell은 모두 $I$를 $\SL_2(\mathbb{Z})$의 원소로 옮긴 것, 즉 $ad-bc=1$인 정수들에 대하여 $b/d$와 $a/c$를 잇는 측지선들이다. 이들은 $\mathbb{H}$를 ideal triangle들로 나누고, 이 triangle들이 $G_\theta$에 해당하는 cell이다. 
+[정리 10](#thm10){: data-lid="wrsqw" }에 의하여 $G_8$에 해당하는 cell은 모두 $I$를 $\SL_2(\mathbb{Z})$의 원소로 옮긴 것, 즉 $ad-bc=1$인 정수들에 대하여 $b/d$와 $a/c$를 잇는 측지선들이다. 이들은 $\mathbb{H}$를 ideal triangle들로 나누고, 이 triangle들이 $G_\theta$에 해당하는 cell이다. 
 
 {% diagram Math/Moduli_of_Curves/Ribbon_Graphs-3.svg width="28.53em" alt="Teich_{1,1}=H의 cell 분해. 측지선들이 G_8의 cell이고 이들이 나누는 ideal triangle들이 G_θ의 cell이다" %}
 
@@ -226,7 +226,7 @@ $I$의 가운데 점 $\ell_1=\ell_2$는 $\Aut(G_8)=\mathbb{Z}/4$가 모두 작�
 
 ## Orbifold Euler characteristic
 
-$\Gamma'\subseteq\operatorname{Mod}_{g,n}$을 $\operatorname{Teich}_{g,n}$ 위에 자유롭게 작용하는 finite index subgroup이라 하자. 이러한 $\Gamma'$은 존재하며, 가령 $H_1(\overline{S};\mathbb{Z}/3)$ 위에 자명하게 작용하는 원소들의 subgroup을 택할 수 있다. ([§Mapping class group, ⁋정리 16](/ko/math/moduli_of_curves/mapping_class_groups#thm16)의 증명) 이 때 $\operatorname{Teich}_{g,n}/\Gamma'$은 complex manifold이다. 
+$\Gamma'\subseteq\operatorname{Mod}_{g,n}$을 $\operatorname{Teich}_{g,n}$ 위에 자유롭게 작용하는 finite index subgroup이라 하자. 이러한 $\Gamma'$은 존재하며, 가령 $H_1(\overline{S};\mathbb{Z}/3)$ 위에 자명하게 작용하는 원소들의 subgroup을 택할 수 있다. ([§Mapping class group, ⁋정리 16](/ko/math/moduli_of_curves/mapping_class_groups#thm16){: data-lid="i222g" }의 증명) 이 때 $\operatorname{Teich}_{g,n}/\Gamma'$은 complex manifold이다. 
 
 ::: 정의 13
 유리수
@@ -246,7 +246,7 @@ Cell들로부터 이 값을 계산할 때에는 compactly supported cohomology�
 
 $$\cdots\rightarrow H_c^p(Y\setminus Z)\rightarrow H_c^p(Y)\rightarrow H_c^p(Z)\rightarrow H_c^{p+1}(Y\setminus Z)\rightarrow\cdots$$
 
-에 의하여 ([\[층론\] §고유 받음과 여섯 함자, ⁋정리 10](/ko/math/sheaf_theory/six_functors#thm10)) $\rchi_c(Y)=\rchi_c(Z)+\rchi_c(Y\setminus Z)$이고, $\rchi_c(\mathbb{R}^p)=(-1)^p$이다. $Y$가 oriented $p$-manifold이면 Poincaré duality에 의하여 $\rchi_c(Y)=(-1)^p\rchi(Y)$이다. ([\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋보조정리 13](/ko/math/algebraic_topology/Poincare_duality#lem13))
+에 의하여 ([\[층론\] §고유 받음과 여섯 함자, ⁋정리 10](/ko/math/sheaf_theory/six_functors#thm10){: data-lid="k4213" }) $\rchi_c(Y)=\rchi_c(Z)+\rchi_c(Y\setminus Z)$이고, $\rchi_c(\mathbb{R}^p)=(-1)^p$이다. $Y$가 oriented $p$-manifold이면 Poincaré duality에 의하여 $\rchi_c(Y)=(-1)^p\rchi(Y)$이다. ([\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋보조정리 13](/ko/math/algebraic_topology/Poincare_duality#lem13){: data-lid="ppvsu" })
 
 ::: 정리 14
 $n\geq1$이고 $2g-2+n>0$이면
@@ -256,25 +256,25 @@ $$\rchi_\mathrm{orb}(\mathcal{M}_{g,n})=\sum_G\frac{(-1)^{\lvert V(G)\rvert}}{\l
 이다. 합은 모든 vertex의 valence가 $3$ 이상인 type $(g,n)$의 ribbon graph의 isomorphism class 전체에 대한 것이다. 
 :::
 ::: 증명
-$Y=(\operatorname{Teich}_{g,n}/\Gamma')\times\mathbb{R}_{>0}^n$은 oriented $N$-manifold이다. $\Gamma'$의 원소가 cell $[G,m]$을 보존하면 모든 edge의 길이가 $1$인 점을 고정하므로 identity이다. 따라서 $Y$는 $\mathcal{X}_{g,n}$의 cell들의 $\Gamma'$-orbit으로 나누어지고, 각각은 $\mathbb{R}^{\lvert E(G)\rvert}$과 homeomorphic하다. [정리 10](#thm10)에 의하여 $G$에 해당하는 것은 $[\operatorname{Mod}_{g,n}:\Gamma']/\lvert\Aut(G)\rvert$개이다. $U(G)$의 정의에 의하여 한 cell의 근방에 있는 다른 cell들은 차원이 더 크므로, 차원이 $p$ 이하인 cell들의 union $Y_p$는 $Y$에서 closed이고 $Y_p\setminus Y_{p-1}$은 $p$차원 cell들의 disjoint union이다. 이제 $\rchi_c$의 additivity에 의하여
+$Y=(\operatorname{Teich}_{g,n}/\Gamma')\times\mathbb{R}_{>0}^n$은 oriented $N$-manifold이다. $\Gamma'$의 원소가 cell $[G,m]$을 보존하면 모든 edge의 길이가 $1$인 점을 고정하므로 identity이다. 따라서 $Y$는 $\mathcal{X}_{g,n}$의 cell들의 $\Gamma'$-orbit으로 나누어지고, 각각은 $\mathbb{R}^{\lvert E(G)\rvert}$과 homeomorphic하다. [정리 10](#thm10){: data-lid="77v2f" }에 의하여 $G$에 해당하는 것은 $[\operatorname{Mod}_{g,n}:\Gamma']/\lvert\Aut(G)\rvert$개이다. $U(G)$의 정의에 의하여 한 cell의 근방에 있는 다른 cell들은 차원이 더 크므로, 차원이 $p$ 이하인 cell들의 union $Y_p$는 $Y$에서 closed이고 $Y_p\setminus Y_{p-1}$은 $p$차원 cell들의 disjoint union이다. 이제 $\rchi_c$의 additivity에 의하여
 
 $$\frac{\rchi_c(Y)}{[\operatorname{Mod}_{g,n}:\Gamma']}=\sum_G\frac{(-1)^{\lvert E(G)\rvert}}{\lvert\Aut(G)\rvert}$$
 
 이고, 특히 $H_c^\ast(Y;\mathbb{Q})$는 유한차원이다. $N\equiv n\pmod2$이고 $Y$는 $\operatorname{Teich}_{g,n}/\Gamma'$과 homotopy equivalent하므로 $\rchi_c(Y)=(-1)^n\rchi(\operatorname{Teich}_{g,n}/\Gamma')$이다. 식 (1)에 의하여 $(-1)^{n+\lvert E(G)\rvert}=(-1)^{\lvert V(G)\rvert}$이므로 원하는 식을 얻는다. 우변은 $\Gamma'$과 무관하다. 
 :::
 
-[예시 4](#ex4)의 두 graph는 vertex의 개수가 각각 $1$과 $2$이므로 $\rchi_\mathrm{orb}(\mathcal{M}_{1,1})=-\frac{1}{4}+\frac{1}{6}=-\frac{1}{12}$이고, 이는 식 (4)와 일치한다. Automorphism을 무시하고 두 cell을 부호를 붙여 세면 $0$이 되는데, 이는 식 (4)도 아니고 $\rchi(M_{1,1})=1$도 아니다. Cell 분해는 cohomology의 차원에 대한 제한도 준다. 
+[예시 4](#ex4){: data-lid="22hg3" }의 두 graph는 vertex의 개수가 각각 $1$과 $2$이므로 $\rchi_\mathrm{orb}(\mathcal{M}_{1,1})=-\frac{1}{4}+\frac{1}{6}=-\frac{1}{12}$이고, 이는 식 (4)와 일치한다. Automorphism을 무시하고 두 cell을 부호를 붙여 세면 $0$이 되는데, 이는 식 (4)도 아니고 $\rchi(M_{1,1})=1$도 아니다. Cell 분해는 cohomology의 차원에 대한 제한도 준다. 
 
 ::: 따름정리 15
 $g\geq1$이면 $k>4g-3$에 대하여 $H^k(M_{g,1};\mathbb{Q})=0$이고, $g\geq2$이면 $k>4g-5$에 대하여 $H^k(M_g;\mathbb{Q})=0$이다. 
 :::
 ::: 증명
-$n=1$이라 하고, $\Gamma'$을 $H_1(\overline{S};\mathbb{Z}/3)$ 위에 자명하게 작용하는 원소들의 normal subgroup으로 택하여 위의 $Y$를 생각하자. [보조정리 3](#lem3)에 의하여 모든 cell의 차원은 $2g$ 이상이므로 $p<2g$이면 $H_c^p(Y;\mathbb{Q})=0$이고, Poincaré duality에 의하여 $H_k(Y;\mathbb{Q})=0$이 $k>6g-3-2g=4g-3$에 대하여 성립한다. $H^k(M_{g,1};\mathbb{Q})$는 $H^k(\operatorname{Teich}_{g,1}/\Gamma';\mathbb{Q})$의 invariant subspace이므로 첫째 주장을 얻는다. ([§Mapping class group, ⁋보조정리 14](/ko/math/moduli_of_curves/mapping_class_groups#lem14)) 
+$n=1$이라 하고, $\Gamma'$을 $H_1(\overline{S};\mathbb{Z}/3)$ 위에 자명하게 작용하는 원소들의 normal subgroup으로 택하여 위의 $Y$를 생각하자. [보조정리 3](#lem3){: data-lid="0xk8q" }에 의하여 모든 cell의 차원은 $2g$ 이상이므로 $p<2g$이면 $H_c^p(Y;\mathbb{Q})=0$이고, Poincaré duality에 의하여 $H_k(Y;\mathbb{Q})=0$이 $k>6g-3-2g=4g-3$에 대하여 성립한다. $H^k(M_{g,1};\mathbb{Q})$는 $H^k(\operatorname{Teich}_{g,1}/\Gamma';\mathbb{Q})$의 invariant subspace이므로 첫째 주장을 얻는다. ([§Mapping class group, ⁋보조정리 14](/ko/math/moduli_of_curves/mapping_class_groups#lem14){: data-lid="b97dh" }) 
 
 $g\geq2$라 하고, $\Gamma'\subseteq\operatorname{Mod}_g$를 $H_1(\overline{S};\mathbb{Z}/3)$ 위에 자명하게 작용하는 원소들의 subgroup, $B=\operatorname{Teich}_g/\Gamma'$, $\pi:\mathcal{C}\rightarrow B$를 universal family를 $\Gamma'$으로 나눈 것이라 하자. $\pi$의 fiber를 따르는 tangent bundle의 first Chern class를 $u\in H^2(\mathcal{C};\mathbb{Q})$라 하면, fiber를 따르는 적분 $\pi_\ast$에 대하여 $\pi_\ast(u\cup\pi^\ast x)=(2-2g)x$이다. 따라서 $x\mapsto u\cup\pi^\ast x$는 단사 $H^k(B;\mathbb{Q})\rightarrow H^{k+2}(\mathcal{C};\mathbb{Q})$이다. $H^\ast(\mathcal{C};\mathbb{Q})$의 $\operatorname{Mod}_g/\Gamma'$-invariant subspace는 $M_{g,1}$의 cohomology이고 $u$는 invariant이므로, 이는 단사 $H^k(M_g;\mathbb{Q})\rightarrow H^{k+2}(M_{g,1};\mathbb{Q})$를 유도한다. $k+2>4g-3$이면 우변은 $0$이다. 
 :::
 
-증명의 뒷부분에서 $\mathcal{C}$를 $\operatorname{Mod}_g/\Gamma'$으로 나눈 것이 $M_{g,1}$이라는 것을 사용하였다. 이는 $\mathcal{C}$의 점이 곡선과 그 위의 점, 그리고 marking의 $\Gamma'$-orbit으로 이루어져 있기 때문이다. 같은 관찰을 사용하면 marked point의 개수를 바꿀 때 orbifold Euler characteristic이 어떻게 바뀌는지 알 수 있다. $n=0$인 경우에는 [정리 10](#thm10)을 쓸 수 없으므로, $\operatorname{Mod}_g$의 finite index subgroup $\Gamma'$이 $\operatorname{Teich}_g$ 위에 자유롭게 작용하면 $\operatorname{Teich}_g/\Gamma'$은 어떤 compact smooth manifold with boundary의 interior와 diffeomorphic하다는 Harvey의 정리를 증명 없이 받아들인다. 
+증명의 뒷부분에서 $\mathcal{C}$를 $\operatorname{Mod}_g/\Gamma'$으로 나눈 것이 $M_{g,1}$이라는 것을 사용하였다. 이는 $\mathcal{C}$의 점이 곡선과 그 위의 점, 그리고 marking의 $\Gamma'$-orbit으로 이루어져 있기 때문이다. 같은 관찰을 사용하면 marked point의 개수를 바꿀 때 orbifold Euler characteristic이 어떻게 바뀌는지 알 수 있다. $n=0$인 경우에는 [정리 10](#thm10){: data-lid="c5y44" }을 쓸 수 없으므로, $\operatorname{Mod}_g$의 finite index subgroup $\Gamma'$이 $\operatorname{Teich}_g$ 위에 자유롭게 작용하면 $\operatorname{Teich}_g/\Gamma'$은 어떤 compact smooth manifold with boundary의 interior와 diffeomorphic하다는 Harvey의 정리를 증명 없이 받아들인다. 
 
 ::: 명제 16
 $2g-2+n>0$이라 하고, $n=0$인 경우도 허용하자. 그럼
@@ -284,11 +284,11 @@ $$\rchi_\mathrm{orb}(\mathcal{M}_{g,n+1})=(2-2g-n)\rchi_\mathrm{orb}(\mathcal{M}
 이다. 
 :::
 ::: 증명
-$\Gamma'\subseteq\operatorname{Mod}_{g,n}$을 위와 같이 택하고, 마지막 점을 잊는 homomorphism $\operatorname{Mod}_{g,n+1}\rightarrow\operatorname{Mod}_{g,n}$에 의한 $\Gamma'$의 preimage를 $\Gamma''$이라 하자. 이 homomorphism은 전사이므로 ([§Mapping class group, ⁋보조정리 7](/ko/math/moduli_of_curves/mapping_class_groups#lem7)) 두 index는 같다. $\Gamma''$의 원소가 $\operatorname{Teich}_{g,n+1}$의 점을 고정하면 이는 $(C,p_1,\ldots,p_{n+1})$의 automorphism $\psi$에 해당하고, $\psi$는 $(C,p_1,\ldots,p_n)$의 automorphism으로서 $\Gamma'$의 원소에 해당하므로 identity이다. 즉 $\Gamma''$도 자유롭게 작용한다. 
+$\Gamma'\subseteq\operatorname{Mod}_{g,n}$을 위와 같이 택하고, 마지막 점을 잊는 homomorphism $\operatorname{Mod}_{g,n+1}\rightarrow\operatorname{Mod}_{g,n}$에 의한 $\Gamma'$의 preimage를 $\Gamma''$이라 하자. 이 homomorphism은 전사이므로 ([§Mapping class group, ⁋보조정리 7](/ko/math/moduli_of_curves/mapping_class_groups#lem7){: data-lid="8g51c" }) 두 index는 같다. $\Gamma''$의 원소가 $\operatorname{Teich}_{g,n+1}$의 점을 고정하면 이는 $(C,p_1,\ldots,p_{n+1})$의 automorphism $\psi$에 해당하고, $\psi$는 $(C,p_1,\ldots,p_n)$의 automorphism으로서 $\Gamma'$의 원소에 해당하므로 identity이다. 즉 $\Gamma''$도 자유롭게 작용한다. 
 
 $B=\operatorname{Teich}_{g,n}/\Gamma'$이라 하고, universal family에서 section들을 제외한 것을 $\Gamma'$으로 나눈 것을 $\mathcal{C}^\circ\rightarrow B$라 하자. 이는 fiber가 $S$인 fiber bundle이다. $\operatorname{Teich}_{g,n+1}$ 위의 universal family에서 마지막 section을 잊으면 $\operatorname{Teich}_{g,n}$ 위의 universal family를 당긴 것이 되고, 마지막 section은 holomorphic map $\operatorname{Teich}_{g,n+1}/\Gamma''\rightarrow\mathcal{C}^\circ$를 정의한다. 임의의 $[C,f]$와 $p\in C\setminus\{p_1,\ldots,p_n\}$에 대하여 $f$를 $P$를 고정하는 isotopy로 움직여 $s_{n+1}$을 $p$로 보내도록 할 수 있으므로 이는 전사이다. $[C,f]$와 $[C',f']$이 같은 점으로 옮겨지면 isomorphism $\psi:(C,p_1,\ldots,p_{n+1})\rightarrow(C',p_1',\ldots,p_{n+1}')$이 존재하여 $f'^{-1}\circ\psi\circ f$의 $\operatorname{Mod}_{g,n}$에서의 class가 $\Gamma'$에 속하고, 따라서 그 $\operatorname{Mod}_{g,n+1}$에서의 class는 $\Gamma''$에 속하므로 이는 단사이다. 같은 차원의 complex manifold 사이의 holomorphic 전단사이므로 이는 biholomorphism이다. 이제 $\rchi(\mathcal{C}^\circ)=\rchi(S)\rchi(B)$를 보이면 된다. 
 
-$n\geq1$이면 $B\times\mathbb{R}_{>0}^n$은 [정리 14](#thm14)의 증명에서와 같이 유한 개의 cell로 나누어지고, 각 cell은 contractible이므로 그 위에서 $\mathcal{C}^\circ\times\mathbb{R}_{>0}^n$은 cell과 $S$의 곱이다. $\rchi_c$의 additivity에 의하여 $\rchi_c(\mathcal{C}^\circ\times\mathbb{R}_{>0}^n)=\rchi_c(B\times\mathbb{R}_{>0}^n)\rchi_c(S)$이고, 양변의 $(-1)^n$을 약분하면 짝수차원 manifold들에 대한 Poincaré duality에서 원하는 식을 얻는다. $n=0$이면 위에서 받아들인 정리에 의하여 $B$는 compact manifold with boundary와 homotopy equivalent하고, 이는 finite simplicial complex이므로 그 simplex들에 대하여 같은 논증을 적용한다. 
+$n\geq1$이면 $B\times\mathbb{R}_{>0}^n$은 [정리 14](#thm14){: data-lid="lo2ca" }의 증명에서와 같이 유한 개의 cell로 나누어지고, 각 cell은 contractible이므로 그 위에서 $\mathcal{C}^\circ\times\mathbb{R}_{>0}^n$은 cell과 $S$의 곱이다. $\rchi_c$의 additivity에 의하여 $\rchi_c(\mathcal{C}^\circ\times\mathbb{R}_{>0}^n)=\rchi_c(B\times\mathbb{R}_{>0}^n)\rchi_c(S)$이고, 양변의 $(-1)^n$을 약분하면 짝수차원 manifold들에 대한 Poincaré duality에서 원하는 식을 얻는다. $n=0$이면 위에서 받아들인 정리에 의하여 $B$는 compact manifold with boundary와 homotopy equivalent하고, 이는 finite simplicial complex이므로 그 simplex들에 대하여 같은 논증을 적용한다. 
 :::
 
 $\rchi_\mathrm{orb}(\mathcal{M}_{0,3})=1$과 식 (4)에서 시작하면
@@ -298,7 +298,7 @@ $$\rchi_\mathrm{orb}(\mathcal{M}_{0,n})=(-1)^{n-3}(n-3)!,\qquad\rchi_\mathrm{orb
 을 얻는다. 
 
 ::: 예시 17
-[정리 14](#thm14)의 합을 $(H,\sigma_0,\sigma_1)$을 모두 나열하여 직접 계산할 수 있다. Edge가 $k$개인 graph들에 대한 $\sum1/\lvert\Aut(G)\rvert$를 $\nu_k$로 적자. Type $(0,3)$에서 $\nu_2=3$, $\nu_3=4$이고 각각 $\lvert V\rvert=1,2$이므로 합은 $1$이다. Type $(0,4)$에서는 $\nu_3,\nu_4,\nu_5,\nu_6$이 $20,99,144,64$이고
+[정리 14](#thm14){: data-lid="hzvd3" }의 합을 $(H,\sigma_0,\sigma_1)$을 모두 나열하여 직접 계산할 수 있다. Edge가 $k$개인 graph들에 대한 $\sum1/\lvert\Aut(G)\rvert$를 $\nu_k$로 적자. Type $(0,3)$에서 $\nu_2=3$, $\nu_3=4$이고 각각 $\lvert V\rvert=1,2$이므로 합은 $1$이다. Type $(0,4)$에서는 $\nu_3,\nu_4,\nu_5,\nu_6$이 $20,99,144,64$이고
 
 $$-20+99-144+64=-1$$
 
@@ -329,13 +329,13 @@ $$1+2\sum_{m\geq0}\frac{C(m,k)}{(2m-1)!!}X^{m+1}=\left(\frac{1+X}{1-X}\right)^k$
 이다. 여기에서 $(-1)!!=1$이다. 
 :::
 ::: 증명
-$m\geq1$이라 하고 $c=\sigma_\infty^{-1}\in S_{2m}$을 $2m$-cycle, $\mathcal{I}\subseteq S_{2m}$을 fixed point가 없는 involution들의 conjugacy class라 하자. $\sigma_0=\sigma_1\circ c$이므로 $C(m,k)=\sum_{\sigma\in\mathcal{I}}k^{\kappa(\sigma c)}$이고, $\kappa$는 cycle의 개수이다. $S_{2m}$의 irreducible representation $S^\lambda$의 character를 $\rchi^\lambda$, 차원을 $f^\lambda$라 하면, 변수 $k$개에 $1$을 대입한 $p_\mu=\sum_\lambda\rchi^\lambda(\mu)s_\lambda$에서 $k^{\kappa(\sigma)}=\sum_\lambda\rchi^\lambda(\sigma)s_\lambda(1^k)$이다. ([\[대수적 조합론\] §대칭군의 표현, ⁋정리 10](/ko/math/algebraic_combinatorics/representations_of_symmetric_groups#thm10)) $\sum_{\sigma\in\mathcal{I}}\sigma$는 group algebra의 center에 속하므로 $S^\lambda$ 위에서 scalar $\lvert\mathcal{I}\rvert\rchi^\lambda(\mathcal{I})/f^\lambda$로 작용하고, $\lvert\mathcal{I}\rvert=(2m-1)!!$이므로
+$m\geq1$이라 하고 $c=\sigma_\infty^{-1}\in S_{2m}$을 $2m$-cycle, $\mathcal{I}\subseteq S_{2m}$을 fixed point가 없는 involution들의 conjugacy class라 하자. $\sigma_0=\sigma_1\circ c$이므로 $C(m,k)=\sum_{\sigma\in\mathcal{I}}k^{\kappa(\sigma c)}$이고, $\kappa$는 cycle의 개수이다. $S_{2m}$의 irreducible representation $S^\lambda$의 character를 $\rchi^\lambda$, 차원을 $f^\lambda$라 하면, 변수 $k$개에 $1$을 대입한 $p_\mu=\sum_\lambda\rchi^\lambda(\mu)s_\lambda$에서 $k^{\kappa(\sigma)}=\sum_\lambda\rchi^\lambda(\sigma)s_\lambda(1^k)$이다. ([\[대수적 조합론\] §대칭군의 표현, ⁋정리 10](/ko/math/algebraic_combinatorics/representations_of_symmetric_groups#thm10){: data-lid="9tn4g" }) $\sum_{\sigma\in\mathcal{I}}\sigma$는 group algebra의 center에 속하므로 $S^\lambda$ 위에서 scalar $\lvert\mathcal{I}\rvert\rchi^\lambda(\mathcal{I})/f^\lambda$로 작용하고, $\lvert\mathcal{I}\rvert=(2m-1)!!$이므로
 
 $$\frac{C(m,k)}{(2m-1)!!}=\sum_{\lambda\vdash2m}\frac{\rchi^\lambda(\mathcal{I})\rchi^\lambda(c)}{f^\lambda}s_\lambda(1^k)$$
 
 이다. 
 
-이제 hook $\lambda_j=(2m-j,1^j)$, $0\leq j\leq2m-1$에 대하여 필요한 값들을 구하자. Pieri 공식에 의하여 $0\leq r\leq2m$에 대하여 $h_{2m-r}e_r=s_{\lambda_r}+s_{\lambda_{r-1}}$이고, 여기에서 $s_{\lambda_{-1}}=s_{\lambda_{2m}}=0$이다. ([\[대수적 조합론\] §Littlewood–Richardson 규칙, ⁋정리 3](/ko/math/algebraic_combinatorics/littlewood_richardson_rule#thm3)) 따라서
+이제 hook $\lambda_j=(2m-j,1^j)$, $0\leq j\leq2m-1$에 대하여 필요한 값들을 구하자. Pieri 공식에 의하여 $0\leq r\leq2m$에 대하여 $h_{2m-r}e_r=s_{\lambda_r}+s_{\lambda_{r-1}}$이고, 여기에서 $s_{\lambda_{-1}}=s_{\lambda_{2m}}=0$이다. ([\[대수적 조합론\] §Littlewood–Richardson 규칙, ⁋정리 3](/ko/math/algebraic_combinatorics/littlewood_richardson_rule#thm3){: data-lid="868lp" }) 따라서
 
 $$(1+y)\sum_{j=0}^{2m-1}y^js_{\lambda_j}=\sum_{r=0}^{2m}y^rh_{2m-r}e_r$$
 
@@ -381,18 +381,18 @@ $$\mathcal{A}(x,u)=x+\sum_{j\geq1}\frac{x^{2j+1}}{2j+1}u^j$$
 를 생각하자. 그럼 $H_g(x)$는 $\frac{1}{2x}e^{2\mathcal{A}(x,u)}$에서 $u^g$의 계수이다. 특히 $H_g(x)=e^{2x}\sum_{i=2g}^{3g-1}c_ix^i$인 유리수 $c_i$들이 존재한다. 
 :::
 ::: 증명
-[정리 18](#thm18)에 $X=x/k$를 대입하면, $H_0$도 같은 식으로 정의할 때 좌변은 $1+2x\sum_{g\geq0}k^{-2g}H_g(x)$이고, 우변은 $\log\frac{1+X}{1-X}=2\sum_{j\geq0}\frac{X^{2j+1}}{2j+1}$에 의하여 $u=k^{-2}$을 대입한 $e^{2\mathcal{A}(x,u)}$이다. $x$의 각 거듭제곱의 계수는 양변에서 $k^{-2}$의 polynomial이고 이들이 모든 자연수 $k$에 대하여 같으므로, 이는 $u$에 대한 formal power series의 등식이다. $e^{2\mathcal{A}}$에서 $u^g$의 계수는 $e^{2x}$에 $x^{2j_1+1}\cdots x^{2j_l+1}$, $j_1+\cdots+j_l=g$ 꼴의 항들의 일차결합을 곱한 것이고, 이 항의 degree는 $2g+l$이며 $1\leq l\leq g$이다. 
+[정리 18](#thm18){: data-lid="e2x5x" }에 $X=x/k$를 대입하면, $H_0$도 같은 식으로 정의할 때 좌변은 $1+2x\sum_{g\geq0}k^{-2g}H_g(x)$이고, 우변은 $\log\frac{1+X}{1-X}=2\sum_{j\geq0}\frac{X^{2j+1}}{2j+1}$에 의하여 $u=k^{-2}$을 대입한 $e^{2\mathcal{A}(x,u)}$이다. $x$의 각 거듭제곱의 계수는 양변에서 $k^{-2}$의 polynomial이고 이들이 모든 자연수 $k$에 대하여 같으므로, 이는 $u$에 대한 formal power series의 등식이다. $e^{2\mathcal{A}}$에서 $u^g$의 계수는 $e^{2x}$에 $x^{2j_1+1}\cdots x^{2j_l+1}$, $j_1+\cdots+j_l=g$ 꼴의 항들의 일차결합을 곱한 것이고, 이 항의 degree는 $2g+l$이며 $1\leq l\leq g$이다. 
 :::
 
 $g=1$이면 $H_1(x)=\frac{1}{3}x^2e^{2x}$이고, 여기에서 $\varepsilon_1(m)$은 $m=2,3,4$일 때 $1,10,70$이다. 
 
 ## Harer–Zagier 공식
 
-[정리 14](#thm14)의 합은 valence가 $3$ 이상인 graph에 대한 것이고 식 (7)은 모든 graph에 대한 것이므로, 둘을 비교해야 한다. $g\geq1$에 대하여
+[정리 14](#thm14){: data-lid="4vq72" }의 합은 valence가 $3$ 이상인 graph에 대한 것이고 식 (7)은 모든 graph에 대한 것이므로, 둘을 비교해야 한다. $g\geq1$에 대하여
 
 $$F_g(t)=\sum_{m\geq1}\frac{\varepsilon_g(m)}{2m}t^m,\qquad Q_g(u)=\sum_G\frac{u^{\lvert E(G)\rvert}}{\lvert\Aut(G)\rvert}$$
 
-라 하자. 둘째 합은 모든 vertex의 valence가 $3$ 이상인 type $(g,1)$의 ribbon graph의 isomorphism class에 대한 것이므로 $Q_g$는 polynomial이다. $(-1)^{\lvert V(G)\rvert}=-(-1)^{\lvert E(G)\rvert}$이므로 [정리 14](#thm14)는 $\rchi_\mathrm{orb}(\mathcal{M}_{g,1})=-Q_g(-1)$이라는 것이다. 
+라 하자. 둘째 합은 모든 vertex의 valence가 $3$ 이상인 type $(g,1)$의 ribbon graph의 isomorphism class에 대한 것이므로 $Q_g$는 polynomial이다. $(-1)^{\lvert V(G)\rvert}=-(-1)^{\lvert E(G)\rvert}$이므로 [정리 14](#thm14){: data-lid="tdjfe" }는 $\rchi_\mathrm{orb}(\mathcal{M}_{g,1})=-Q_g(-1)$이라는 것이다. 
 
 ::: 보조정리 20
 $s=(1-4t)^{-1/2}$이라 하면 $F_g(t)=Q_g\bigl(\frac{s-1}{2}\bigr)$이다. 
@@ -419,11 +419,11 @@ $$\rchi_\mathrm{orb}(\mathcal{M}_g)=\frac{\zeta(1-2g)}{2-2g}=\frac{B_{2g}}{2g(2g
 이다. 
 :::
 ::: 증명
-[따름정리 19](#cor19)의 $c_i$에 대하여 $\varepsilon_g(m)$은 $e^{2x}\sum_ic_ix^i$에서 $x^m$의 계수의 $(2m-1)!!$배이다. $x^ie^{2x}$에서 $x^m$을 $(2m-1)!!t^m$으로 바꾸면
+[따름정리 19](#cor19){: data-lid="qsmzd" }의 $c_i$에 대하여 $\varepsilon_g(m)$은 $e^{2x}\sum_ic_ix^i$에서 $x^m$의 계수의 $(2m-1)!!$배이다. $x^ie^{2x}$에서 $x^m$을 $(2m-1)!!t^m$으로 바꾸면
 
 $$\sum_{r\geq0}\frac{2^r}{r!}(2i+2r-1)!!t^{i+r}=(2i-1)!!t^i(1-4t)^{-i-1/2}$$
 
-이다. $s$를 [보조정리 20](#lem20)과 같이 두면 $t=\frac{s^2-1}{4s^2}$, $\dd{t}=\frac{\dd{s}}{2s^3}$이므로
+이다. $s$를 [보조정리 20](#lem20){: data-lid="rtmri" }과 같이 두면 $t=\frac{s^2-1}{4s^2}$, $\dd{t}=\frac{\dd{s}}{2s^3}$이므로
 
 $$F_g'(t)\dd{t}=\frac{1}{2t}\sum_i c_i(2i-1)!!t^i(1-4t)^{-i-1/2}\dd{t}=\sum_ic_i\frac{(2i-1)!!}{4^i}(s^2-1)^{i-1}\dd{s}$$
 
@@ -438,7 +438,7 @@ $$\begin{aligned}
 &=-\sum_i(-1)^ic_i\int_0^\infty x^{i-1}e^{-2x}\dd{x}=-\int_0^\infty H_g(-x)\frac{\dd{x}}{x}
 \end{aligned}$$
 
-이다. Formal power series $f$에서 $u^g$의 계수를 $[u^g]f$로 적으면, $\mathcal{A}(-x,u)=-\mathcal{A}(x,u)$이므로 [따름정리 19](#cor19)에 의하여 이 값은
+이다. Formal power series $f$에서 $u^g$의 계수를 $[u^g]f$로 적으면, $\mathcal{A}(-x,u)=-\mathcal{A}(x,u)$이므로 [따름정리 19](#cor19){: data-lid="xlzne" }에 의하여 이 값은
 
 $$\frac{1}{2}\int_0^\infty[u^g]e^{-2\mathcal{A}(x,u)}\frac{\dd{x}}{x^2}\tag{9}$$
 
@@ -456,17 +456,17 @@ $$\frac{1}{x}=\frac{1}{\mathcal{A}}+\sum_{j\geq1}\frac{2^{2j}B_{2j}}{(2j)!}u^j\m
 
 $$-\frac{2^{2g}B_{2g}}{(2g)!}\int_0^\infty e^{-2x}x^{2g-1}\dd{x}=-\frac{2^{2g}B_{2g}}{(2g)!}\cdot\frac{(2g-1)!}{2^{2g}}=-\frac{B_{2g}}{2g}$$
 
-이다. 이것이 $\zeta(1-2g)$라는 것은 잘 알려진 zeta function의 값이고, $\mathcal{M}_g$에 대한 식은 [명제 16](#prop16)에서 $n=0$으로 두어 얻는다. 
+이다. 이것이 $\zeta(1-2g)$라는 것은 잘 알려진 zeta function의 값이고, $\mathcal{M}_g$에 대한 식은 [명제 16](#prop16){: data-lid="kkc38" }에서 $n=0$으로 두어 얻는다. 
 :::
 
-$B_2=\frac{1}{6}$, $B_4=-\frac{1}{30}$, $B_6=\frac{1}{42}$이고 $B_{2g}$의 부호는 $(-1)^{g+1}$이므로, $\rchi_\mathrm{orb}(\mathcal{M}_g)$의 부호는 $(-1)^{g+1}$이다. $g=2,3,4$에서 그 값은 $-\frac{1}{240}$, $\frac{1}{1008}$, $-\frac{1}{1440}$이고, $\lvert B_{2g}\rvert=\frac{2(2g)!}{(2\pi)^{2g}}\zeta(2g)$이므로 그 절댓값은 $g\geq4$에서 증가하며 $g\rightarrow\infty$일 때 지수함수보다 빠르게 커진다. $g=2$에서 $\rchi_\mathrm{orb}(\mathcal{M}_{2,1})=\frac{1}{120}$은 식 (6)의 값과 같다. [명제 16](#prop16)을 반복하면 $g\geq2$와 $n\geq0$에 대하여
+$B_2=\frac{1}{6}$, $B_4=-\frac{1}{30}$, $B_6=\frac{1}{42}$이고 $B_{2g}$의 부호는 $(-1)^{g+1}$이므로, $\rchi_\mathrm{orb}(\mathcal{M}_g)$의 부호는 $(-1)^{g+1}$이다. $g=2,3,4$에서 그 값은 $-\frac{1}{240}$, $\frac{1}{1008}$, $-\frac{1}{1440}$이고, $\lvert B_{2g}\rvert=\frac{2(2g)!}{(2\pi)^{2g}}\zeta(2g)$이므로 그 절댓값은 $g\geq4$에서 증가하며 $g\rightarrow\infty$일 때 지수함수보다 빠르게 커진다. $g=2$에서 $\rchi_\mathrm{orb}(\mathcal{M}_{2,1})=\frac{1}{120}$은 식 (6)의 값과 같다. [명제 16](#prop16){: data-lid="mzjf3" }을 반복하면 $g\geq2$와 $n\geq0$에 대하여
 
 $$\rchi_\mathrm{orb}(\mathcal{M}_{g,n})=(-1)^n\frac{(2g-3+n)!}{2g(2g-2)!}B_{2g}$$
 
 이다. 
 
 ::: 예시 22
-$\rchi_\mathrm{orb}(\mathcal{M}_2)=-\frac{1}{240}$을 ribbon graph를 거치지 않고 확인하자. Genus $2$의 곡선은 모두 hyperelliptic이고, 이는 $\mathbb{P}^1$ 위의 서로 다른 $6$개의 점의 집합 $B$를 $\PGL(2;\mathbb{C})$의 작용을 제외하고 정하는 것과 같다. ([\[리만 곡면\] §Canonical map, ⁋따름정리 3](/ko/math/riemann_surfaces/canonical_maps#cor3)) 따라서 $M_2=M_{0,6}/S_6$이고, $B$를 보존하는 $\mathbb{P}^1$의 automorphism들의 group의 order가 $a$이면 $\lvert\Aut(C)\rvert=2a$이다. $M_2$에서 이 order가 $a$인 점들의 집합을 $Z_a$라 하면, $M_{0,6}\rightarrow M_2$의 $Z_a$ 위의 fiber는 $6!/a$개의 점이고 $\operatorname{Teich}_2/\Gamma'\rightarrow M_2$의 $Z_a$ 위의 fiber는 $[\operatorname{Mod}_2:\Gamma']/2a$개의 점이다. $\rchi_c$의 additivity에 의하여
+$\rchi_\mathrm{orb}(\mathcal{M}_2)=-\frac{1}{240}$을 ribbon graph를 거치지 않고 확인하자. Genus $2$의 곡선은 모두 hyperelliptic이고, 이는 $\mathbb{P}^1$ 위의 서로 다른 $6$개의 점의 집합 $B$를 $\PGL(2;\mathbb{C})$의 작용을 제외하고 정하는 것과 같다. ([\[리만 곡면\] §Canonical map, ⁋따름정리 3](/ko/math/riemann_surfaces/canonical_maps#cor3){: data-lid="4q4cr" }) 따라서 $M_2=M_{0,6}/S_6$이고, $B$를 보존하는 $\mathbb{P}^1$의 automorphism들의 group의 order가 $a$이면 $\lvert\Aut(C)\rvert=2a$이다. $M_2$에서 이 order가 $a$인 점들의 집합을 $Z_a$라 하면, $M_{0,6}\rightarrow M_2$의 $Z_a$ 위의 fiber는 $6!/a$개의 점이고 $\operatorname{Teich}_2/\Gamma'\rightarrow M_2$의 $Z_a$ 위의 fiber는 $[\operatorname{Mod}_2:\Gamma']/2a$개의 점이다. $\rchi_c$의 additivity에 의하여
 
 $$\rchi_\mathrm{orb}(\mathcal{M}_2)=\sum_a\frac{\rchi_c(Z_a)}{2a}=\frac{1}{2}\cdot\frac{\rchi(M_{0,6})}{6!}=\frac{1}{2}\cdot\frac{-3!}{720}=-\frac{1}{240}$$
 

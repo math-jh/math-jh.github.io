@@ -14,13 +14,13 @@ weight: 35
 published: false
 ---
 
-$\mathbb{P}^1$과 그 위의 서로 다른 $n$개의 점은 $n-3$차원의 smooth variety로 매개화된다. 이 공간의 compactification $\overline{M}_{0,n}$은 projective space나 Grassmannian과 달리 group action의 orbit으로 기술되지 않지만, 그 Chow ring은 완전히 알려져 있다. $\overline{M}_{0,n}$은 익숙한 variety에서 시작하여 blowup을 반복하면 얻어지고, [§Blowup의 Chow ring, ⁋정리 5](/ko/math/intersection_theory/chow_rings_of_blowups#thm5)가 각 단계에서 적용되기 때문이다. 
+$\mathbb{P}^1$과 그 위의 서로 다른 $n$개의 점은 $n-3$차원의 smooth variety로 매개화된다. 이 공간의 compactification $\overline{M}_{0,n}$은 projective space나 Grassmannian과 달리 group action의 orbit으로 기술되지 않지만, 그 Chow ring은 완전히 알려져 있다. $\overline{M}_{0,n}$은 익숙한 variety에서 시작하여 blowup을 반복하면 얻어지고, [§Blowup의 Chow ring, ⁋정리 5](/ko/math/intersection_theory/chow_rings_of_blowups#thm5){: data-lid="0yx94" }가 각 단계에서 적용되기 때문이다. 
 
 이러한 blowup 구성에는 여러 가지가 있다. Kapranov는 $\mathbb{P}^{n-3}$에서 시작하여 일반적인 $n-1$개의 점과 이들이 생성하는 linear subspace들을 차원이 작은 것부터 차례로 blowup하였고, Keel은 $\overline{M}_{0,n}\times\mathbb{P}^1$에서 시작하여 $\overline{M}_{0,n+1}$을 얻었다. 우리는 $n$에 대한 귀납법에 맞는 Keel의 구성을 택한다. Moduli space의 존재와 boundary의 기본 성질은 증명 없이 사용하고, 그 밖의 결과는 모두 임의의 표수에서 증명한다. 
 
 ## Stable curve와 boundary divisor
 
-$n\geq3$이라 하자. *Stable $n$-pointed rational curve*는 arithmetic genus가 $0$인 connected nodal projective curve $C$와 그 smooth locus의 서로 다른 점 $p_1,\ldots,p_n$으로 이루어지고, $C$의 각 component가 node와 $p_i$를 합하여 $3$개 이상 포함하는 것이다. $C$의 component들은 $\mathbb{P}^1$이고 이들은 tree의 모양으로 만난다. 조건에 의하여 $(C,p_1,\ldots,p_n)$은 자명하지 않은 automorphism을 갖지 않는다. 이는 [\[그로모프-위튼 이론\] §안정사상들의 모듈라이 공간, ⁋정의 1](/ko/math/gromov-witten_theory/moduli_of_stable_maps#def1)에서 target이 한 점이고 genus가 $0$인 경우이다. 
+$n\geq3$이라 하자. *Stable $n$-pointed rational curve*는 arithmetic genus가 $0$인 connected nodal projective curve $C$와 그 smooth locus의 서로 다른 점 $p_1,\ldots,p_n$으로 이루어지고, $C$의 각 component가 node와 $p_i$를 합하여 $3$개 이상 포함하는 것이다. $C$의 component들은 $\mathbb{P}^1$이고 이들은 tree의 모양으로 만난다. 조건에 의하여 $(C,p_1,\ldots,p_n)$은 자명하지 않은 automorphism을 갖지 않는다. 이는 [\[그로모프-위튼 이론\] §안정사상들의 모듈라이 공간, ⁋정의 1](/ko/math/gromov-witten_theory/moduli_of_stable_maps#def1){: data-lid="4rq1l" }에서 target이 한 점이고 genus가 $0$인 경우이다. 
 
 $[n]=\{1,\ldots,n\}$이라 하고, $S\subseteq[n]$의 complement를 $S^c$로 적자. $\lvert S\rvert,\lvert S^c\rvert\geq2$인 $S$, $T$에 대하여 $S\cap T$, $S\setminus T$, $T\setminus S$, $[n]\setminus(S\cup T)$가 모두 공집합이 아니면 $S$와 $T$가 *cross*한다고 하자. 이 조건은 $S$나 $T$를 그 complement로 바꾸어도 변하지 않는다. 다음은 Knudsen의 결과이다. 
 
@@ -39,7 +39,7 @@ $n\geq3$에 대하여 다음이 성립한다.
 
 넷째 결과의 우변에서 $D_S$는 $p_{n+1}$이 node의 $S^c$ 쪽에 있는 curve들의 divisor이다. 같은 기호를 $\overline{M}_{0,n}$과 $\overline{M}_{0,n+1}$에서 함께 사용하지만, $S\subseteq[n]$으로 적으면 어느 쪽인지는 문맥에서 결정된다. 
 
-[\[그로모프-위튼 이론\] §안정사상들의 모듈라이 공간](/ko/math/gromov-witten_theory/moduli_of_stable_maps)의 $\overline{\mathcal{M}}_{0,n}(X,\beta)$는 일반적으로 stack이지만, target이 한 점인 경우에는 automorphism이 없으므로 위의 scheme $\overline{M}_{0,n}$이다. 
+[\[그로모프-위튼 이론\] §안정사상들의 모듈라이 공간](/ko/math/gromov-witten_theory/moduli_of_stable_maps){: data-lid="qh1lf" }의 $\overline{\mathcal{M}}_{0,n}(X,\beta)$는 일반적으로 stack이지만, target이 한 점인 경우에는 automorphism이 없으므로 위의 scheme $\overline{M}_{0,n}$이다. 
 
 넷째 결과를 반복하여 적용하면 임의의 서로 다른 $i,j,k,l\in[n]$에 대하여 나머지 점을 잊는 morphism $\overline{M}_{0,n}\rightarrow\overline{M}_{0,\{i,j,k,l\}}\cong\mathbb{P}^1$에 의한 $D_{\{i,j\}}$의 pullback은 
 
@@ -72,7 +72,7 @@ $j\in[n]$에 대하여 다음이 성립한다. 아래의 합에서 $S$는 tail�
 2. $i\neq j$이면 $\gamma_i^\ast\Gamma_j=\sum_{S\ni i,j}D_S$이다. 
 :::
 ::: 증명
-1. $C$의 점 $y$에 대하여 $\lambda(y)=\lambda_j(C)$인 것은 $y=p_j$이거나, $y$와 $p_j$를 함께 central component로부터 분리하는 node가 존재하는 것과 동치이다. 즉 $f^\ast\Gamma_j$의 support는 우변의 support와 같다. $M_{0,n}$ 위에서 $f$는 isomorphism이므로 $D_{\{j,n+1\}}$의 계수는 $1$이다. $S\ni j$를 tail이라 하고 $D_{S^+}$의 계수를 $m_S$라 하자. $D_S$의 일반적인 점 위의 fiber $C$는 두 component로 이루어지고, 그 가운데 $S$의 점들을 포함하는 것을 $F$라 하면 $F\subseteq D_{S^+}$이다. $f(F)$는 한 점이므로 $\deg(f^\ast\Gamma_j\vert_F)=0$이다. $p_j\in F$이므로 $\deg(D_{\{j,n+1\}}\vert_F)=1$이고, $S'\neq S$이면 $F\cap D_{S'^+}=\emptyset$이다. 또 [명제 1](#prop1)의 넷째 결과에 의하여 $F$와 $D_S$는 node 한 점에서 transverse하게 만나고 $\deg((D_S+D_{S^+})\vert_F)=\deg(\pi^\ast D_S\vert_F)=0$이므로 $\deg(D_{S^+}\vert_F)=-1$이다. 따라서 $0=1-m_S$이다. 
+1. $C$의 점 $y$에 대하여 $\lambda(y)=\lambda_j(C)$인 것은 $y=p_j$이거나, $y$와 $p_j$를 함께 central component로부터 분리하는 node가 존재하는 것과 동치이다. 즉 $f^\ast\Gamma_j$의 support는 우변의 support와 같다. $M_{0,n}$ 위에서 $f$는 isomorphism이므로 $D_{\{j,n+1\}}$의 계수는 $1$이다. $S\ni j$를 tail이라 하고 $D_{S^+}$의 계수를 $m_S$라 하자. $D_S$의 일반적인 점 위의 fiber $C$는 두 component로 이루어지고, 그 가운데 $S$의 점들을 포함하는 것을 $F$라 하면 $F\subseteq D_{S^+}$이다. $f(F)$는 한 점이므로 $\deg(f^\ast\Gamma_j\vert_F)=0$이다. $p_j\in F$이므로 $\deg(D_{\{j,n+1\}}\vert_F)=1$이고, $S'\neq S$이면 $F\cap D_{S'^+}=\emptyset$이다. 또 [명제 1](#prop1){: data-lid="d8wbj" }의 넷째 결과에 의하여 $F$와 $D_S$는 node 한 점에서 transverse하게 만나고 $\deg((D_S+D_{S^+})\vert_F)=\deg(\pi^\ast D_S\vert_F)=0$이므로 $\deg(D_{S^+}\vert_F)=-1$이다. 따라서 $0=1-m_S$이다. 
 2. $\gamma_i^\ast\Gamma_j=\sigma_i^\ast f^\ast\Gamma_j$이다. $\sigma_i$와 $\sigma_j$의 image는 만나지 않는다. $i\notin S$이면 $\{i,n+1\}$과 $S^+$는 cross하므로 $\sigma_i^\ast D_{S^+}=0$이다. $i\in S$이면 $\{i,n+1\}$과 $S$가 cross하므로 $\sigma_i^\ast D_S=0$이고, 따라서 $\sigma_i^\ast D_{S^+}=\sigma_i^\ast\pi^\ast D_S=D_S$이다. 
 :::
 
@@ -91,7 +91,7 @@ $k$에 대한 귀납법으로 다음을 보인다.
 - (a) $B_k$는 smooth이고, $\gamma_j$는 $B_k\rightarrow M$의 section $\gamma_j^{(k)}$로 lift된다. 그 image $\Gamma_j^{(k)}$는 $M$과 isomorphic한 divisor이고, $i\neq j$이면 $(\gamma_i^{(k)})^\ast\Gamma_j^{(k)}=\sum_{l>k,S_l\ni i,j}D_{S_l}$이다. 
 - (b) $f$는 $f_k:\overline{M}_{0,n+1}\rightarrow B_k$로 lift되고 $f_k^\ast\Gamma_j^{(k)}=D_{\{j,n+1\}}+\sum_{l>k,S_l\ni j}D_{S_l^+}$이다. 
 
-$k=0$인 경우는 [보조정리 2](#lem2)이다. $k-1$에서 (a)와 (b)가 성립한다고 하고 $S=S_k$라 하자. 
+$k=0$인 경우는 [보조정리 2](#lem2){: data-lid="kqe0j" }이다. $k-1$에서 (a)와 (b)가 성립한다고 하고 $S=S_k$라 하자. 
 
 $i,j\in S$이면 (a)에 의하여 $D_S$ 위에서 $\gamma_i^{(k-1)}$의 값은 $\Gamma_j^{(k-1)}$에 속하고, $\gamma_j^{(k-1)}$은 section이므로 두 section의 값은 같다. 따라서 $Z_k=\gamma_i^{(k-1)}(D_S)$는 $i\in S$의 선택에 의존하지 않는다. $Z_k$는 smooth divisor $\Gamma_i^{(k-1)}\cong M$의 smooth divisor이므로 smooth이고 codimension이 $2$이며, 그 ideal은 $\Gamma_i^{(k-1)}$의 식 $w_i$와 $D_S\subseteq M$의 식 $t_S$로 생성된다. 
 
@@ -111,14 +111,14 @@ $$f_{k-1}^\ast\Gamma_i^{(k-1)}=D_{S^+}+\Bigl(D_{\{i,n+1\}}+\sum_{l>k,S_l\ni i}D_
 크기가 큰 tail을 먼저 blowup하는 것이 중요하다. $S'\subsetneq S$이면 $B$에서 $\gamma_j(D_S)$와 $\gamma_j(D_{S'})$은 만나고, 큰 $S$에 대한 것을 먼저 blowup해야 $S\setminus S'$에 속하는 점의 section이 $S'$에 대한 blowup의 center와 만나지 않는다. 
 
 ::: 예시 4
-$n=4$이면 $M=\overline{M}_{0,4}=\mathbb{P}^1$이고 tail은 $\{1,4\},\{2,4\},\{3,4\}$이다. $\lambda_4$는 identity이므로 $\Gamma_4$는 $\mathbb{P}^1\times\mathbb{P}^1$의 diagonal이고, $\Gamma_1,\Gamma_2,\Gamma_3$은 $\mathbb{P}^1\times\{c_i\}$이다. 따라서 [정리 3](#thm3)에 의하여 $\overline{M}_{0,5}$는 $\mathbb{P}^1\times\mathbb{P}^1$의 diagonal 위의 세 점 $(c_i,c_i)$의 blowup이다. 
+$n=4$이면 $M=\overline{M}_{0,4}=\mathbb{P}^1$이고 tail은 $\{1,4\},\{2,4\},\{3,4\}$이다. $\lambda_4$는 identity이므로 $\Gamma_4$는 $\mathbb{P}^1\times\mathbb{P}^1$의 diagonal이고, $\Gamma_1,\Gamma_2,\Gamma_3$은 $\mathbb{P}^1\times\{c_i\}$이다. 따라서 [정리 3](#thm3){: data-lid="n6ghi" }에 의하여 $\overline{M}_{0,5}$는 $\mathbb{P}^1\times\mathbb{P}^1$의 diagonal 위의 세 점 $(c_i,c_i)$의 blowup이다. 
 
 {% diagram Math/Intersection_Theory/Pointed_Rational_Curves-1.svg width="16.64em" alt="다섯 점의 moduli의 blowup 구성: 세 점에서 만나는 일곱 곡선" %}
 
 위의 그림에서 세로선은 $D_{\{i,4\}}\subseteq\overline{M}_{0,4}$ 위의 fiber이고, 그 strict transform은 $D_{i4}=D_{\{i,4\}}\subseteq\overline{M}_{0,5}$이다. 가로선과 대각선의 strict transform은 $D_{i5}$들이며, 세 점 위의 exceptional curve는 $D_{\{i,4,5\}}$, 즉 $D_{23},D_{13},D_{12}$이다. 이 열 개의 curve의 self-intersection은 모두 $-1$이다. 가로선과 세로선은 blowup하는 점을 하나씩 지나므로 $0-1=-1$이고, 대각선은 세 점을 모두 지나므로 $2-3=-1$이다. 
 :::
 
-[정리 3](#thm3)으로부터 Chow group의 additive structure를 얻는다. 
+[정리 3](#thm3){: data-lid="pbzb7" }으로부터 Chow group의 additive structure를 얻는다. 
 
 ::: 따름정리 5
 $n\geq3$에 대하여 $A^\ast(\overline{M}_{0,n})$은 유한 rank의 free abelian group이고, 임의의 smooth quasi-projective variety $Y$에 대하여 exterior product 
@@ -132,7 +132,7 @@ $$P_{n+1}=(1+q)P_n+\frac{q}{2}\sum_{l=2}^{n-2}\binom{n}{l}P_{l+1}P_{n-l+1}$$
 이다. 
 :::
 ::: 증명
-$n$에 대한 귀납법을 사용한다. $n=3$이면 자명하다. $n$ 이하에서 성립한다고 하자. $\mathbb{P}^1$에 대한 둘째 주장은 알려져 있으므로 ([§Smooth variety의 Chow ring, ⁋명제 9](/ko/math/intersection_theory/chow_rings#prop9)) $B_0=\overline{M}_{0,n}\times\mathbb{P}^1$에 대하여 두 주장이 성립하고, 귀납적 가정에 의하여 $Z_k\cong\overline{M}_{0,\lvert S_k\rvert+1}\times\overline{M}_{0,n-\lvert S_k\rvert+1}$에 대해서도 그러하다. $B_k\times Y$는 $Z_k\times Y$를 따른 $B_{k-1}\times Y$의 blowup이고, [§Blowup의 Chow group, ⁋따름정리 5](/ko/math/intersection_theory/blowups#cor5)의 isomorphism 
+$n$에 대한 귀납법을 사용한다. $n=3$이면 자명하다. $n$ 이하에서 성립한다고 하자. $\mathbb{P}^1$에 대한 둘째 주장은 알려져 있으므로 ([§Smooth variety의 Chow ring, ⁋명제 9](/ko/math/intersection_theory/chow_rings#prop9){: data-lid="150v2" }) $B_0=\overline{M}_{0,n}\times\mathbb{P}^1$에 대하여 두 주장이 성립하고, 귀납적 가정에 의하여 $Z_k\cong\overline{M}_{0,\lvert S_k\rvert+1}\times\overline{M}_{0,n-\lvert S_k\rvert+1}$에 대해서도 그러하다. $B_k\times Y$는 $Z_k\times Y$를 따른 $B_{k-1}\times Y$의 blowup이고, [§Blowup의 Chow group, ⁋따름정리 5](/ko/math/intersection_theory/blowups#cor5){: data-lid="lvyfe" }의 isomorphism 
 
 $$A^l(B_{k-1})\oplus A^{l-1}(Z_k)\cong A^l(B_k)$$
 
@@ -153,13 +153,13 @@ $\lvert S\rvert,\lvert S^c\rvert\geq2$인 $S\subseteq[n]$마다 변수를 하나
 2. 서로 다른 $i,j,k,l\in[n]$과 식 (1)의 $D(ij\mid kl)$에 대하여 $D(ij\mid kl)=D(ik\mid jl)=D(il\mid jk)$
 3. $S$와 $T$가 cross하면 $D_SD_T=0$
 
-식 (2)와 [명제 1](#prop1)에 의하여 $D_S\mapsto[D_S]$는 ring homomorphism $\rho_n:R_n\rightarrow A^\ast(\overline{M}_{0,n})$을 정의한다. 우리의 목표는 이것이 isomorphism임을 보이는 것이다. 이를 위해서는 $\overline{M}_{0,n}$에서 $D_S$로의 restriction을 먼저 알아야 한다. 
+식 (2)와 [명제 1](#prop1){: data-lid="4cfco" }에 의하여 $D_S\mapsto[D_S]$는 ring homomorphism $\rho_n:R_n\rightarrow A^\ast(\overline{M}_{0,n})$을 정의한다. 우리의 목표는 이것이 isomorphism임을 보이는 것이다. 이를 위해서는 $\overline{M}_{0,n}$에서 $D_S$로의 restriction을 먼저 알아야 한다. 
 
 ::: 보조정리 6
 $n\geq4$이고 $3\leq m<n$인 모든 $m$에 대하여 $\rho_m$이 isomorphism이라 하자. 그럼 $\lvert S\rvert,\lvert S^c\rvert\geq2$인 $S\subseteq[n]$에 대하여, $\rho_n$과 restriction의 합성 $R_n\rightarrow A^\ast(\overline{M}_{0,n})\rightarrow A^\ast(D_S)$는 전사이고 그 kernel은 $S$와 cross하는 $V$들에 대한 $D_V$로 생성되는 ideal $J_S$이다. 
 :::
 ::: 증명
-[명제 1](#prop1)과 [따름정리 5](#cor5), 가정에 의하여 $A^\ast(D_S)\cong R_{S\cup\{\bullet\}}\otimes R_{S^c\cup\{\bullet\}}$이다. 여기서 $R_{S\cup\{\bullet\}}$은 $[n]$ 대신 $S\cup\{\bullet\}$을 사용한 것이다. $V$가 $S$와 cross하면 $D_V\cap D_S=\emptyset$이므로 $D_V$는 $0$으로 옮겨진다. $V$가 $S$와 cross하지 않고 $V\neq S,S^c$이면, $V$나 $V^c$ 가운데 하나는 $S$ 또는 $S^c$의 proper subset이다. $V\subsetneq S$일 때 $D_V$의 restriction은 $D_V\otimes1$이고, $V\subsetneq S^c$일 때는 $1\otimes D_V$이다. 
+[명제 1](#prop1){: data-lid="p5n3f" }과 [따름정리 5](#cor5){: data-lid="ai1cn" }, 가정에 의하여 $A^\ast(D_S)\cong R_{S\cup\{\bullet\}}\otimes R_{S^c\cup\{\bullet\}}$이다. 여기서 $R_{S\cup\{\bullet\}}$은 $[n]$ 대신 $S\cup\{\bullet\}$을 사용한 것이다. $V$가 $S$와 cross하면 $D_V\cap D_S=\emptyset$이므로 $D_V$는 $0$으로 옮겨진다. $V$가 $S$와 cross하지 않고 $V\neq S,S^c$이면, $V$나 $V^c$ 가운데 하나는 $S$ 또는 $S^c$의 proper subset이다. $V\subsetneq S$일 때 $D_V$의 restriction은 $D_V\otimes1$이고, $V\subsetneq S^c$일 때는 $1\otimes D_V$이다. 
 
 역방향의 homomorphism 
 
@@ -178,7 +178,7 @@ $$D_S=-\sum_{\substack{V\neq S\\i,j\in V,k,l\notin V}}D_V\tag{3}$$
 임의의 $n\geq3$에 대하여 $\rho_n:R_n\rightarrow A^\ast(\overline{M}_{0,n})$은 isomorphism이다. 
 :::
 ::: 증명
-$n=3$이면 양변은 $\mathbb{Z}$이다. $n$ 이하에서 성립한다고 하고 $n+1$에 대하여 보이자. [정리 3](#thm3)의 기호를 사용하고, $k=0,1,\ldots,N$에 대하여 ring homomorphism $\Psi_k:A^\ast(B_k)\rightarrow R_{n+1}$을 
+$n=3$이면 양변은 $\mathbb{Z}$이다. $n$ 이하에서 성립한다고 하고 $n+1$에 대하여 보이자. [정리 3](#thm3){: data-lid="f18u2" }의 기호를 사용하고, $k=0,1,\ldots,N$에 대하여 ring homomorphism $\Psi_k:A^\ast(B_k)\rightarrow R_{n+1}$을 
 
 $$\Psi_k(D_S)=D_S+D_{S^+},\qquad\Psi_k(h)=D(1,n+1\mid2,3),\qquad\Psi_k([E_l])=D_{S_l^+}\tag{4}$$
 
@@ -196,13 +196,13 @@ $$\Psi_0([\Gamma_j])=(e_{1m}+e_{23})+(e_{1j}+e_{23}),\qquad G_j^{(0)}=e_{jm}+e_{
 
 이다. 둘째 관계식에 의하여 $e_{1m}+e_{23}=e_{13}+e_{2m}$이고 $e_{1j}+e_{2m}=e_{12}+e_{jm}$이므로 두 식은 같다. 
 
-다음으로 $\Psi_{k-1}$이 주어졌고 $\Psi_{k-1}([\Gamma_j^{(k-1)}])=G_j^{(k-1)}$이라 하자. $S=S_k$라 하고 $i\in S$를 고정하자. 합성 $A^\ast(M)\rightarrow A^\ast(B_{k-1})\rightarrow A^\ast(Z_k)\cong A^\ast(D_S)$는 restriction이므로 [보조정리 6](#lem6)에 의하여 전사이고, 그 kernel은 $S$와 cross하는 $V$에 대한 $D_V$로 생성된다. $Z_k$는 $\Gamma_i^{(k-1)}$과 $D_S$의 pullback의 complete intersection이므로 $[Z_k]=[\Gamma_i^{(k-1)}]\cdot D_S$이고 $c_1(N)$은 $[\Gamma_i^{(k-1)}]+D_S$의 restriction이다. 따라서 [§Blowup의 Chow ring, ⁋정리 5](/ko/math/intersection_theory/chow_rings_of_blowups#thm5)에 의하여 $A^\ast(B_k)$는 $A^\ast(B_{k-1})$ 위에서 $\epsilon=[E_k]$로 생성되고, 그 관계식은 
+다음으로 $\Psi_{k-1}$이 주어졌고 $\Psi_{k-1}([\Gamma_j^{(k-1)}])=G_j^{(k-1)}$이라 하자. $S=S_k$라 하고 $i\in S$를 고정하자. 합성 $A^\ast(M)\rightarrow A^\ast(B_{k-1})\rightarrow A^\ast(Z_k)\cong A^\ast(D_S)$는 restriction이므로 [보조정리 6](#lem6){: data-lid="tpy5m" }에 의하여 전사이고, 그 kernel은 $S$와 cross하는 $V$에 대한 $D_V$로 생성된다. $Z_k$는 $\Gamma_i^{(k-1)}$과 $D_S$의 pullback의 complete intersection이므로 $[Z_k]=[\Gamma_i^{(k-1)}]\cdot D_S$이고 $c_1(N)$은 $[\Gamma_i^{(k-1)}]+D_S$의 restriction이다. 따라서 [§Blowup의 Chow ring, ⁋정리 5](/ko/math/intersection_theory/chow_rings_of_blowups#thm5){: data-lid="sq0qm" }에 의하여 $A^\ast(B_k)$는 $A^\ast(B_{k-1})$ 위에서 $\epsilon=[E_k]$로 생성되고, 그 관계식은 
 
 $$\epsilon\cdot K=0,\qquad([\Gamma_i^{(k-1)}]-\epsilon)(D_S-\epsilon)=0$$
 
 이다. 여기서 $K$는 $A^\ast(B_{k-1})\rightarrow A^\ast(Z_k)$의 kernel이다. $\epsilon\mapsto D_{S^+}$로 $\Psi_{k-1}$을 확장하려면 $R_{n+1}$에서 이 관계식들을 확인하면 된다. 
 
-둘째 관계식의 image는 $(G_i^{(k-1)}-D_{S^+})D_S=G_i^{(k)}D_S$이다. [정리 3](#thm3)의 증명에서 보았듯 $G_i^{(k)}$에 나타나는 $\{i,n+1\}$과 $S_l^+$는 모두 $S$와 cross하므로 이는 $0$이다. 
+둘째 관계식의 image는 $(G_i^{(k-1)}-D_{S^+})D_S=G_i^{(k)}D_S$이다. [정리 3](#thm3){: data-lid="yrw5y" }의 증명에서 보았듯 $G_i^{(k)}$에 나타나는 $\{i,n+1\}$과 $S_l^+$는 모두 $S$와 cross하므로 이는 $0$이다. 
 
 첫째 관계식을 보자. $A^\ast(B_{k-1})$은 $A^\ast(M)$ 위에서 $h$와 $l<k$인 $[E_l]$들로 생성된다. $A^\ast(M)\rightarrow A^\ast(Z_k)$가 전사이므로, $K$는 $S$와 cross하는 $D_V$들과, $h$와 $[E_l]$에서 $Z_k$로의 restriction이 같은 $A^\ast(M)$의 원소를 뺀 것들로 생성된다. $Z_k$는 $\gamma_i^{(k-1)}$의 image에 포함되므로 $h$의 restriction은 $\lambda_i^\ast c_1$의 것과 같고, $[E_l]$의 restriction은 $i\in S_l$이면 $D_{S_l}$의 것, $i\notin S_l$이면 $0$이다. 각각의 generator의 $\Psi_{k-1}$에 의한 image에 $D_{S^+}$를 곱하자. 
 
@@ -215,7 +215,7 @@ $$\epsilon\cdot K=0,\qquad([\Gamma_i^{(k-1)}]-\epsilon)(D_S-\epsilon)=0$$
 마지막으로 $\Psi_N$이 전사임을 보이자. 그 image는 모든 tail $S$에 대한 $D_{S^+}$와 $D_S$, 그리고 $G_j^{(N)}=D_{\{j,n+1\}}$을 포함한다. $[n+1]$의 임의의 subset은 필요하면 complement로 바꾸어 이 가운데 하나로 적을 수 있다. 한편 $f_N$은 isomorphism이므로 $\rho_{n+1}\circ\Psi_N=f_N^!$도 isomorphism이다. 따라서 $\Psi_N$은 단사이고, 전사이므로 isomorphism이며, $\rho_{n+1}$ 또한 isomorphism이다. 
 :::
 
-특히 $A^\ast(\overline{M}_{0,n})$은 divisor class들로 생성되고, $A^1(\overline{M}_{0,n})$의 모든 관계식은 $\overline{M}_{0,4}=\mathbb{P}^1$의 세 점이 rationally equivalent라는 것에서 온다. $A^1(\overline{M}_{0,5})$는 열 개의 $D_{ij}$로 생성되지만 [따름정리 5](#cor5)에 의하여 그 rank는 $5$이다. 
+특히 $A^\ast(\overline{M}_{0,n})$은 divisor class들로 생성되고, $A^1(\overline{M}_{0,n})$의 모든 관계식은 $\overline{M}_{0,4}=\mathbb{P}^1$의 세 점이 rationally equivalent라는 것에서 온다. $A^1(\overline{M}_{0,5})$는 열 개의 $D_{ij}$로 생성되지만 [따름정리 5](#cor5){: data-lid="cqrxc" }에 의하여 그 rank는 $5$이다. 
 
 ## $\psi$ class
 
@@ -227,7 +227,7 @@ $$\psi_i=c_1(\sigma_i^\ast\omega_\pi)\in A^1(\overline{M}_{0,n})$$
 
 $$\sigma_i^![D_{\{i,n+1\}}]=-\psi_i\tag{5}$$
 
-이다. $\overline{M}_{0,3}$에서는 $\psi_i=0$이다. 다음 명제의 처음 두 결과는 [\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 9](/ko/math/gromov-witten_theory/descendant_invariants#lem9)와 [\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 2](/ko/math/gromov-witten_theory/descendant_invariants#lem2)에서 stable map에 대하여 얻은 것이고, 여기서는 blowup 구성으로부터 바로 얻어진다. 
+이다. $\overline{M}_{0,3}$에서는 $\psi_i=0$이다. 다음 명제의 처음 두 결과는 [\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 9](/ko/math/gromov-witten_theory/descendant_invariants#lem9){: data-lid="q09gp" }와 [\[그로모프-위튼 이론\] §Descendant 불변량, ⁋보조정리 2](/ko/math/gromov-witten_theory/descendant_invariants#lem2){: data-lid="v7468" }에서 stable map에 대하여 얻은 것이고, 여기서는 blowup 구성으로부터 바로 얻어진다. 
 
 ::: 명제 8
 다음이 성립한다. 
@@ -237,7 +237,7 @@ $$\sigma_i^![D_{\{i,n+1\}}]=-\psi_i\tag{5}$$
 3. $D_S\cong\overline{M}_{0,S\cup\{\bullet\}}\times\overline{M}_{0,S^c\cup\{\bullet\}}$의 normal bundle의 first Chern class는 $-\psi_\bullet\otimes1-1\otimes\psi_\bullet$이다. 
 :::
 ::: 증명
-1. 점들의 번호를 바꾸어 $\{i,b,c\}=\{1,2,3\}$이라 하자. $\Gamma_i=M\times\{c_i\}$이므로 $\gamma_i^![\Gamma_i]=0$이다. 한편 [보조정리 2](#lem2)의 첫째 결과를 $\sigma_i$로 당기고, 그 둘째 결과의 증명에서와 같이 $\sigma_i^\ast D_{S^+}=D_S$를 사용하면 식 (5)에 의하여 
+1. 점들의 번호를 바꾸어 $\{i,b,c\}=\{1,2,3\}$이라 하자. $\Gamma_i=M\times\{c_i\}$이므로 $\gamma_i^![\Gamma_i]=0$이다. 한편 [보조정리 2](#lem2){: data-lid="nnoqb" }의 첫째 결과를 $\sigma_i$로 당기고, 그 둘째 결과의 증명에서와 같이 $\sigma_i^\ast D_{S^+}=D_S$를 사용하면 식 (5)에 의하여 
 
     $$0=\gamma_i^![\Gamma_i]=-\psi_i+\sum_{S\ni i}[D_S]$$
 
@@ -262,7 +262,7 @@ $$\deg\bigl(\psi_1^{a_1}\cdots\psi_n^{a_n}\bigr)=\binom{n-3}{a_1,\ldots,a_n}=\fr
 ::: 증명
 $n$에 대한 귀납법을 사용한다. $n=3$이면 양변은 $1$이다. $n$에서 성립한다고 하고, $a_1+\cdots+a_{n+1}=n-2$라 하자. $n-2<n+1$이므로 어떤 $a_i$는 $0$이고, 점들의 번호를 바꾸어 $a_{n+1}=0$이라 해도 된다. 
 
-$D_i=[D_{\{i,n+1\}}]$이라 하자. [명제 8](#prop8)의 둘째 결과에 의하여 $a\geq2$이면 $\psi_i^a=\psi_i^{a-1}(\pi^!\psi_i+D_i)=\psi_i^{a-1}\cdot\pi^!\psi_i$이므로, 귀납적으로 $a\geq1$에 대하여 
+$D_i=[D_{\{i,n+1\}}]$이라 하자. [명제 8](#prop8){: data-lid="yjmes" }의 둘째 결과에 의하여 $a\geq2$이면 $\psi_i^a=\psi_i^{a-1}(\pi^!\psi_i+D_i)=\psi_i^{a-1}\cdot\pi^!\psi_i$이므로, 귀납적으로 $a\geq1$에 대하여 
 
 $$\psi_i^a=\pi^!\psi_i^a+D_i\cdot\pi^!\psi_i^{a-1}$$
 
@@ -277,16 +277,16 @@ $$\deg\Bigl(\prod_{i=1}^n\psi_i^{a_i}\Bigr)=\sum_{a_i\geq1}\deg\Bigl(\psi_i^{a_i
 이다. 
 :::
 
-위의 증명에 나타난 점화식은 [\[그로모프-위튼 이론\] §Descendant 불변량, ⁋명제 6](/ko/math/gromov-witten_theory/descendant_invariants#prop6)에서 target이 한 점인 경우이다. 특히 $\deg\psi_i^{n-3}=1$이다. 이는 Kapranov의 구성과 맞는다. $\psi_i$가 정의하는 morphism $\overline{M}_{0,n}\rightarrow\mathbb{P}^{n-3}$은 birational이고 $\psi_i$는 이에 의한 hyperplane class의 pullback이기 때문이다. 
+위의 증명에 나타난 점화식은 [\[그로모프-위튼 이론\] §Descendant 불변량, ⁋명제 6](/ko/math/gromov-witten_theory/descendant_invariants#prop6){: data-lid="qpewn" }에서 target이 한 점인 경우이다. 특히 $\deg\psi_i^{n-3}=1$이다. 이는 Kapranov의 구성과 맞는다. $\psi_i$가 정의하는 morphism $\overline{M}_{0,n}\rightarrow\mathbb{P}^{n-3}$은 birational이고 $\psi_i$는 이에 의한 hyperplane class의 pullback이기 때문이다. 
 
 ::: 예시 10
-$\overline{M}_{0,5}$에서 $b=2,c=3$을 택하면 $\psi_1=D_{14}+D_{15}+D_{23}$이다. [예시 4](#ex4)에 의하여 이 세 curve의 self-intersection은 $-1$이고, $D_{ij}$와 $D_{kl}$은 $\{i,j\}\cap\{k,l\}=\emptyset$일 때 한 점에서 만나며 $\lvert\{i,j\}\cap\{k,l\}\rvert=1$일 때 만나지 않는다. 따라서 
+$\overline{M}_{0,5}$에서 $b=2,c=3$을 택하면 $\psi_1=D_{14}+D_{15}+D_{23}$이다. [예시 4](#ex4){: data-lid="dnq6x" }에 의하여 이 세 curve의 self-intersection은 $-1$이고, $D_{ij}$와 $D_{kl}$은 $\{i,j\}\cap\{k,l\}=\emptyset$일 때 한 점에서 만나며 $\lvert\{i,j\}\cap\{k,l\}\rvert=1$일 때 만나지 않는다. 따라서 
 
 $$\deg\psi_1^2=-3+2(0+1+1)=1$$
 
-이다. $\psi_2=D_{24}+D_{25}+D_{13}$과의 곱에서 $0$이 아닌 것은 $D_{14}D_{25}$와 $D_{15}D_{24}$뿐이므로 $\deg\psi_1\psi_2=2$이다. 이는 [정리 9](#thm9)의 $\binom{2}{2}=1$, $\binom{2}{1,1}=2$와 같다. 
+이다. $\psi_2=D_{24}+D_{25}+D_{13}$과의 곱에서 $0$이 아닌 것은 $D_{14}D_{25}$와 $D_{15}D_{24}$뿐이므로 $\deg\psi_1\psi_2=2$이다. 이는 [정리 9](#thm9){: data-lid="cydq6" }의 $\binom{2}{2}=1$, $\binom{2}{1,1}=2$와 같다. 
 
-더 일반적으로 [명제 8](#prop8)의 셋째 결과와 [정리 9](#thm9)로부터 boundary divisor의 self-intersection을 계산할 수 있다. $s=\lvert S\rvert$라 하면 $D_S$의 두 factor의 차원은 $s-2$와 $n-s-2$이고 각각에서 $\deg\psi_\bullet^{s-2}=\deg\psi_\bullet^{n-s-2}=1$이므로 
+더 일반적으로 [명제 8](#prop8){: data-lid="d4ij9" }의 셋째 결과와 [정리 9](#thm9){: data-lid="63wvo" }로부터 boundary divisor의 self-intersection을 계산할 수 있다. $s=\lvert S\rvert$라 하면 $D_S$의 두 factor의 차원은 $s-2$와 $n-s-2$이고 각각에서 $\deg\psi_\bullet^{s-2}=\deg\psi_\bullet^{n-s-2}=1$이므로 
 
 $$\deg D_S^{n-3}=\deg\bigl(-\psi_\bullet\otimes1-1\otimes\psi_\bullet\bigr)^{n-4}=(-1)^{n-4}\binom{n-4}{s-2}$$
 

@@ -95,7 +95,7 @@ Altogether, we have (3)$\implies$(2)$\implies$(1)$\implies$(2)$\implies$(3), so 
 :::
 
 ::: Example 3
-Any Lie group is orientable. Indeed, choose any basis $\omega_1,\ldots,\omega_n$ of the space $\Omega_\text{l.inv}^1(G)$ of [\[Lie Theory\] §Lie Groups, ⁋Definition 13](/en/math/lie_theory/Lie_groups#def13){: data-lid="xfh4p" }. Then the wedge product $\omega_1\wedge\cdots\wedge\omega_n$ is a non-vanishing $n$-form on $G$, so [Proposition 2](#prop2) applies to each component of $G$.
+Any Lie group is orientable. Indeed, choose any basis $\omega_1,\ldots,\omega_n$ of the space $\Omega_\text{l.inv}^1(G)$ of [\[Lie Theory\] §Lie Groups, ⁋Definition 13](/en/math/lie_theory/Lie_groups#def13){: data-lid="xfh4p" }. Then the wedge product $\omega_1\wedge\cdots\wedge\omega_n$ is a non-vanishing $n$-form on $G$, so [Proposition 2](#prop2){: data-lid="uz7rl" } applies to each component of $G$.
 :::
 
 ---

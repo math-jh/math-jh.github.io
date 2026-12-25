@@ -96,7 +96,7 @@ Euler characteristic의 정의에 의해
 
 $$\rchi(\mathcal{O}_S)=h^0(\mathcal{O}_S)-h^1(\mathcal{O}_S)+h^2(\mathcal{O}_S)$$
 
-이다. $S$가 connected projective variety이므로 $h^0(\mathcal{O}_S)=1$이다. [§세르 쌍대성](/ko/math/algebraic_varieties/serre_duality)에서 본 $S$ 위의 Serre duality에 의해
+이다. $S$가 connected projective variety이므로 $h^0(\mathcal{O}_S)=1$이다. [§세르 쌍대성](/ko/math/algebraic_varieties/serre_duality){: data-lid="e31jc" }에서 본 $S$ 위의 Serre duality에 의해
 
 $$h^2(\mathcal{O}_S)=h^0(K_S)=p_g$$
 
@@ -182,7 +182,7 @@ $$c_1=(4-d)h,\qquad c_2=(d^2-4d+6)h^2$$
 
 $$\int_S c_2=d(d^2-4d+6)$$
 
-이다. 이제 $\rchi(\mathcal{O}_S)$를 계산한다. Short exact sequence $0\rightarrow\mathcal{O}_{\mathbb{P}^3}(-d)\rightarrow\mathcal{O}_{\mathbb{P}^3}\rightarrow\mathcal{O}_S\rightarrow0$과 [§사영공간의 코호몰로지, ⁋명제 1](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop1)의 $H^1(\mathbb{P}^3,\mathcal{O})=H^2(\mathbb{P}^3,\mathcal{O}(-d))=0$에 의하여 $q=h^1(\mathcal{O}_S)=0$이고, Serre duality에 의해 $h^2(\mathcal{O}_S)=h^0(K_S)=h^0(\mathcal{O}_S(d-4))$이다. $d<4$이면 $p_g=0$이므로 $\rchi(\mathcal{O}_S)=1$이고, $d=4$이면 $K_S=0$이므로 $p_g=1$이어서 $\rchi(\mathcal{O}_S)=2$이다. 일반적으로
+이다. 이제 $\rchi(\mathcal{O}_S)$를 계산한다. Short exact sequence $0\rightarrow\mathcal{O}_{\mathbb{P}^3}(-d)\rightarrow\mathcal{O}_{\mathbb{P}^3}\rightarrow\mathcal{O}_S\rightarrow0$과 [§사영공간의 코호몰로지, ⁋명제 1](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop1){: data-lid="5u3jj" }의 $H^1(\mathbb{P}^3,\mathcal{O})=H^2(\mathbb{P}^3,\mathcal{O}(-d))=0$에 의하여 $q=h^1(\mathcal{O}_S)=0$이고, Serre duality에 의해 $h^2(\mathcal{O}_S)=h^0(K_S)=h^0(\mathcal{O}_S(d-4))$이다. $d<4$이면 $p_g=0$이므로 $\rchi(\mathcal{O}_S)=1$이고, $d=4$이면 $K_S=0$이므로 $p_g=1$이어서 $\rchi(\mathcal{O}_S)=2$이다. 일반적으로
 
 $$p_g=h^0(\mathcal{O}_S(d-4))=\binom{d-1}{3}=\frac{(d-1)(d-2)(d-3)}{6}$$
 

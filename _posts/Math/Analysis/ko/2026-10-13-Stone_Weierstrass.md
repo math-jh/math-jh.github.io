@@ -128,7 +128,7 @@ $x \in X$를 고정한다. 각 $y \neq x$에 대해 [보조정리 6](#lem6){: da
 
 이제 $x$를 움직인다. 열린집합 $V_x = \{t \in X : h_x(t) < f(t) + \varepsilon\}$는 $h_x(x) = f(x)$이므로 $x$를 포함하고, 따라서 $\{V_x\}_{x \in X}$는 $X$의 열린 덮개이다. 다시 compactness로 유한개의 $x_1, \dots, x_n$이 $X$를 덮고, $g = \min(h_{x_1}, \dots, h_{x_n}) \in B$로 두자. 모든 $t$에 대해 $g(t) > f(t) - \varepsilon$이고, $t \in V_{x_j}$인 $j$에서 $g(t) \leq h_{x_j}(t) < f(t) + \varepsilon$이다. 따라서 $\lVert f - g\rVert \leq \varepsilon$이다.
 
-이 증명에서 compactness는 열린 덮개에서 유한 부분덮개를 뽑는 데 두 번 쓰였다. 이 유한성이 있어야 $\max$와 $\min$이 유한개의 함수에 대한 연산이 되어 $B$ 안에 머문다. 또 [보조정리 5](#lem5)의 증명에서 $\lVert f\rVert$가 유한하다는 것도 $X$의 compactness에서 나온다.
+이 증명에서 compactness는 열린 덮개에서 유한 부분덮개를 뽑는 데 두 번 쓰였다. 이 유한성이 있어야 $\max$와 $\min$이 유한개의 함수에 대한 연산이 되어 $B$ 안에 머문다. 또 [보조정리 5](#lem5){: data-lid="ynhsw" }의 증명에서 $\lVert f\rVert$가 유한하다는 것도 $X$의 compactness에서 나온다.
 
 ::: 따름정리 7
 $A \subseteq C(X,\mathbb{R})$이 상수함수를 포함하고 점을 분리하는 subalgebra이면 $A$는 조밀하다. 특히 $K \subseteq \mathbb{R}^n$이 컴팩트이면, $n$변수 polynomial의 $K$ 위로의 제한 전체는 $C(K,\mathbb{R})$에서 조밀하다.
@@ -172,7 +172,7 @@ $$2\pi = \left\lvert\int_0^{2\pi}\left(\overline{e^{i\theta}} - p(e^{i\theta})\r
 
 ## 삼각다항식
 
-연속이고 $2\pi$-주기적인 $f : \mathbb{R} \to \mathbb{C}$에 대해, $F(e^{i\theta}) = f(\theta)$로 단위원 $\mathbb{T} = \{\lvert z\rvert = 1\}$ 위의 함수 $F$를 정의한다. 주기성 때문에 $F$는 잘 정의된다. 또 $0 < r < \pi$에 대하여 $\theta \mapsto e^{i\theta}$는 $[\theta_0 - r, \theta_0 + r]$에서 단사이므로, [§연속함수의 성질, ⁋명제 11](/ko/math/analysis/continuous_functions#prop11)에 의하여 이 구간의 image 위에서 연속인 역함수를 갖는다. 이 image는 $\mathbb{T}$에서 $e^{i\theta_0}$의 근방을 포함하므로 $F$는 $e^{i\theta_0}$에서 연속이다. 이 대응은 상한노름을 보존하는 일대일 대응 $C(\mathbb{T},\mathbb{C}) \cong \{$연속 $2\pi$-주기함수$\}$를 준다. $\mathbb{T}$가 컴팩트이므로 [정리 8](#thm8){: data-lid="cswvk" }을 쓸 수 있다.
+연속이고 $2\pi$-주기적인 $f : \mathbb{R} \to \mathbb{C}$에 대해, $F(e^{i\theta}) = f(\theta)$로 단위원 $\mathbb{T} = \{\lvert z\rvert = 1\}$ 위의 함수 $F$를 정의한다. 주기성 때문에 $F$는 잘 정의된다. 또 $0 < r < \pi$에 대하여 $\theta \mapsto e^{i\theta}$는 $[\theta_0 - r, \theta_0 + r]$에서 단사이므로, [§연속함수의 성질, ⁋명제 11](/ko/math/analysis/continuous_functions#prop11){: data-lid="7vif2" }에 의하여 이 구간의 image 위에서 연속인 역함수를 갖는다. 이 image는 $\mathbb{T}$에서 $e^{i\theta_0}$의 근방을 포함하므로 $F$는 $e^{i\theta_0}$에서 연속이다. 이 대응은 상한노름을 보존하는 일대일 대응 $C(\mathbb{T},\mathbb{C}) \cong \{$연속 $2\pi$-주기함수$\}$를 준다. $\mathbb{T}$가 컴팩트이므로 [정리 8](#thm8){: data-lid="cswvk" }을 쓸 수 있다.
 
 *trigonometric polynomial<sub>삼각다항식</sub>*은 $T(\theta) = \sum_{k=-N}^N c_ke^{ik\theta}$ 꼴의 함수이다. $e^{ik\theta} = \cos k\theta + i\sin k\theta$이므로 이는 $\cos k\theta$, $\sin k\theta$의 일차결합과 같다.
 
@@ -200,7 +200,7 @@ $X = \mathbb{R}$에서 $f(x) = \sin x$를 polynomial로 상한노름 $1/2$ 이�
 $X = (0,1)$에서 bounded인 연속함수 $f(x) = \sin(1/x)$를 생각하자. 어떤 polynomial $p$가 $\lvert f - p\rvert < 1/2$을 모든 $x \in (0,1)$에서 만족한다고 하자. $p$는 $[0,1]$ 위의 연속함수이므로 $x \to 0$일 때 $p(x) \to p(0)$이다. 한편 $x_n = 1/(\pi/2 + 2n\pi)$에서 $f(x_n) = 1$이고 $y_n = 1/(3\pi/2 + 2n\pi)$에서 $f(y_n) = -1$이며 두 수열 모두 $0$으로 수렴한다. 따라서 $\lvert 1 - p(0)\rvert \leq 1/2$이고 $\lvert -1 - p(0)\rvert \leq 1/2$이어서 $2 \leq 1$이 되어 모순이다.
 :::
 
-[예시 12](#ex12)에서 [정리 4](#thm4){: data-lid="30e5y" }의 증명이 깨지는 곳은 열린 덮개에서 유한 부분덮개를 뽑는 단계이다. $(0,1)$에서는 $J_y$의 유한 부분족이 $X$ 전체를 덮는다고 보장할 수 없고, 무한개의 $g_y$에 대한 상한은 $A$의 폐포에 속한다는 보장도, 연속이라는 보장도 없다. [예시 11](#ex11)에서는 그보다 앞서 [보조정리 5](#lem5)가 성립하지 않는다. $\mathbb{R}$ 위에서 polynomial의 열 $p_n$이 균등수렴하면 충분히 큰 $n,m$에 대하여 $p_n - p_m$은 bounded인 polynomial이어서 상수이고, 따라서 극한도 polynomial이다. 그러므로 $x$는 폐포에 속하지만 $\lvert x\rvert$는 속하지 않는다.
+[예시 12](#ex12){: data-lid="cr221" }에서 [정리 4](#thm4){: data-lid="30e5y" }의 증명이 깨지는 곳은 열린 덮개에서 유한 부분덮개를 뽑는 단계이다. $(0,1)$에서는 $J_y$의 유한 부분족이 $X$ 전체를 덮는다고 보장할 수 없고, 무한개의 $g_y$에 대한 상한은 $A$의 폐포에 속한다는 보장도, 연속이라는 보장도 없다. [예시 11](#ex11){: data-lid="q1mtp" }에서는 그보다 앞서 [보조정리 5](#lem5){: data-lid="22vm6" }가 성립하지 않는다. $\mathbb{R}$ 위에서 polynomial의 열 $p_n$이 균등수렴하면 충분히 큰 $n,m$에 대하여 $p_n - p_m$은 bounded인 polynomial이어서 상수이고, 따라서 극한도 polynomial이다. 그러므로 $x$는 폐포에 속하지만 $\lvert x\rvert$는 속하지 않는다.
 
 ---
 

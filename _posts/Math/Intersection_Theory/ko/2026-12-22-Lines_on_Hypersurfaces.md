@@ -50,14 +50,14 @@ $L\subseteq X$에 대하여 다음이 성립한다.
 3. $X$가 $L$의 모든 점에서 smooth이면 $\ker\delta_L=H^0(L,N_{L/X})$이고 $\coker\delta_L=H^1(L,N_{L/X})$이다. 
 :::
 ::: 증명
-$[L]$의 근방에서 $G$는 $u_i,v_i$ ($2\leq i\leq n$)를 coordinate으로 갖는 $\mathbb{A}^{2(n-1)}$이고, $(u_i,v_i)$는 $\x_0e_0+\x_1e_1+\sum_i(u_i\x_0+v_i\x_1)e_i$들로 이루어진 직선에 대응된다. ([\[대수다양체\] §그라스만 다양체, ⁋명제 4](/ko/math/algebraic_varieties/grassmannians#prop4)) 이 점에서 $s_f$의 값은 $f(\x_0,\x_1,u_2\x_0+v_2\x_1,\ldots,u_n\x_0+v_n\x_1)$이고, 식 (1)에 의하여 이는 
+$[L]$의 근방에서 $G$는 $u_i,v_i$ ($2\leq i\leq n$)를 coordinate으로 갖는 $\mathbb{A}^{2(n-1)}$이고, $(u_i,v_i)$는 $\x_0e_0+\x_1e_1+\sum_i(u_i\x_0+v_i\x_1)e_i$들로 이루어진 직선에 대응된다. ([\[대수다양체\] §그라스만 다양체, ⁋명제 4](/ko/math/algebraic_varieties/grassmannians#prop4){: data-lid="8m377" }) 이 점에서 $s_f$의 값은 $f(\x_0,\x_1,u_2\x_0+v_2\x_1,\ldots,u_n\x_0+v_n\x_1)$이고, 식 (1)에 의하여 이는 
 
 $$\sum_{i=2}^n(u_i\x_0+v_i\x_1)q_i(\x_0,\x_1)\pmod{(u_2,\ldots,u_n,v_2,\ldots,v_n)^2}$$
 
 이다. 
 
 1. $F(X)$는 위의 polynomial에서 $\x_0^{a-l}\x_1^l$의 계수인 $a+1$개의 식으로 정의되고, 그 미분은 $\alpha_i=u_i\x_0+v_i\x_1$로 두었을 때의 $\delta_L$이다. 
-2. $\delta_L$이 전사이면 이 $a+1$개의 식의 Jacobian matrix의 rank가 $a+1$이므로 주장은 Jacobian criterion이다. ([\[스킴\] §매끄러운 사상과 에탈 사상, ⁋정리 4](/ko/math/scheme_theory/smooth_and_etale_morphisms#thm4)) 
+2. $\delta_L$이 전사이면 이 $a+1$개의 식의 Jacobian matrix의 rank가 $a+1$이므로 주장은 Jacobian criterion이다. ([\[스킴\] §매끄러운 사상과 에탈 사상, ⁋정리 4](/ko/math/scheme_theory/smooth_and_etale_morphisms#thm4){: data-lid="5kynx" }) 
 3. $X$가 $L$을 따라 smooth이므로 $q_i$들은 $L$ 위에서 공통의 zero를 갖지 않고, $N_{L/\mathbb{P}^n}=\mathcal{O}_L(1)^{\oplus(n-1)}$에서 $N_{X/\mathbb{P}^n}\vert_L=\mathcal{O}_L(a)$로의 전사인 homomorphism은 $q_i$들로 주어진다. 그 kernel은 $N_{L/X}$이므로 exact sequence 
 
     $$0\rightarrow N_{L/X}\rightarrow\mathcal{O}_L(1)^{\oplus(n-1)}\overset{(q_i)}{\rightarrow}\mathcal{O}_L(a)\rightarrow0\tag{2}$$
@@ -89,7 +89,7 @@ $$I=\{(X,L)\mid L\subseteq X\}\subseteq P\times G$$
 를 생각하자. $f\mapsto s_f$가 정의하는 $\Sym^aV^\vee\otimes\mathcal{O}_G\rightarrow\Sym^a\mathcal{S}^\vee$는 전사이므로 $I$는 그 kernel의 projective bundle이다. 따라서 $I$는 smooth이고 irreducible이며, 그 차원은 $\dim P-(a+1)+2(n-1)=\dim P+(2n-3-a)$이다. Projection $\varphi:I\rightarrow P$의 $X$ 위의 fiber는 $F(X)$이다. 
 
 1. $\dim I<\dim P$이므로 $\varphi(I)$는 $P$가 아닌 closed subset이다. 
-2. [보조정리 3](#lem3)의 쌍 $(X,L)$을 택하면 [명제 2](#prop2)에 의하여 $\varphi$의 fiber의 $(X,L)$에서의 tangent space의 차원은 $2n-3-a=\dim I-\dim P$이다. 이는 $\varphi$의 미분의 kernel이므로 $\varphi$의 미분은 $(X,L)$에서 전사이고, $I$와 $P$가 smooth이므로 $\varphi$는 $(X,L)$에서 smooth이다. 따라서 $\varphi$는 dominant이고, proper이므로 전사이다. Irreducible variety 사이의 전사인 morphism의 일반적인 fiber는 pure dimension $\dim I-\dim P$이다. 
+2. [보조정리 3](#lem3){: data-lid="g1fyy" }의 쌍 $(X,L)$을 택하면 [명제 2](#prop2){: data-lid="jdu6r" }에 의하여 $\varphi$의 fiber의 $(X,L)$에서의 tangent space의 차원은 $2n-3-a=\dim I-\dim P$이다. 이는 $\varphi$의 미분의 kernel이므로 $\varphi$의 미분은 $(X,L)$에서 전사이고, $I$와 $P$가 smooth이므로 $\varphi$는 $(X,L)$에서 smooth이다. 따라서 $\varphi$는 dominant이고, proper이므로 전사이다. Irreducible variety 사이의 전사인 morphism의 일반적인 fiber는 pure dimension $\dim I-\dim P$이다. 
 3. $\varphi$가 étale이 아닌 점들의 집합 $R\subseteq I$는 closed subset이고, 둘째 결과의 증명에 의하여 $R\neq I$이다. $\dim I=\dim P$이므로 $\dim R<\dim P$이고 $\varphi(R)$은 $P$가 아닌 closed subset이다. $X\not\in\varphi(R)$이면 $F(X)$의 모든 점에서 $\varphi$는 étale이므로 $F(X)$는 reduced이고 $0$차원이다. 
 :::
 
@@ -111,12 +111,12 @@ $$(x-y)\prod_{i=0}^a(ix+(a-i)y)$$
 에서의 $x^ny^{n-1}$의 계수이다. 
 :::
 ::: 증명
-$G$는 smooth variety이므로 그 local ring은 Cohen–Macaulay이고, $F(X)$의 codimension이 $\Sym^a\mathcal{S}^\vee$의 rank와 같으므로 $s_f$는 regular section이다. 따라서 첫째 식은 [§Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11)이고, Chern root에 대한 식은 [§Segre class와 Chern class, ⁋명제 10](/ko/math/intersection_theory/chern_classes#prop10)이다. 
+$G$는 smooth variety이므로 그 local ring은 Cohen–Macaulay이고, $F(X)$의 codimension이 $\Sym^a\mathcal{S}^\vee$의 rank와 같으므로 $s_f$는 regular section이다. 따라서 첫째 식은 [§Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11){: data-lid="jnad9" }이고, Chern root에 대한 식은 [§Segre class와 Chern class, ⁋명제 10](/ko/math/intersection_theory/chern_classes#prop10){: data-lid="bquox" }이다. 
 
-이제 degree $2n-2$인 symmetric polynomial $g(x,y)$에 대하여 $\deg(g(x,y)\cap[G])$가 $(x-y)g(x,y)$에서의 $x^ny^{n-1}$의 계수임을 보이면 된다. 양변은 $g$에 대하여 선형이므로 $g$가 $\lambda_1+\lambda_2=2n-2$인 partition의 Schur polynomial $s_\lambda$라 해도 된다. $s_\lambda(x,y)=\Delta_\lambda(s(\mathcal{S}))$이고, 이를 [§Grassmann bundle과 flag bundle, ⁋정리 8](/ko/math/intersection_theory/grassmann_bundles#thm8)에 적용하면 $\deg(s_\lambda(x,y)\cap[G])$는 trivial bundle의 Segre class들의 Schur determinant $\Delta_\mu$이고, 여기서 $\mu=(\lambda_1-(n-1),\lambda_2-(n-1))$이다. Trivial bundle의 $i\neq0$차 Segre class는 $0$이고 $\mu_1=-\mu_2\geq0$이므로 이 값은 $\lambda=(n-1,n-1)$일 때 $1$, 그렇지 않으면 $0$이다. 한편 $(x-y)s_\lambda(x,y)=x^{\lambda_1+1}y^{\lambda_2}-x^{\lambda_2}y^{\lambda_1+1}$이고 $\lambda_1\geq\lambda_2$이므로, 여기에서 $x^ny^{n-1}$의 계수 또한 $\lambda=(n-1,n-1)$일 때 $1$이고 그렇지 않으면 $0$이다. 
+이제 degree $2n-2$인 symmetric polynomial $g(x,y)$에 대하여 $\deg(g(x,y)\cap[G])$가 $(x-y)g(x,y)$에서의 $x^ny^{n-1}$의 계수임을 보이면 된다. 양변은 $g$에 대하여 선형이므로 $g$가 $\lambda_1+\lambda_2=2n-2$인 partition의 Schur polynomial $s_\lambda$라 해도 된다. $s_\lambda(x,y)=\Delta_\lambda(s(\mathcal{S}))$이고, 이를 [§Grassmann bundle과 flag bundle, ⁋정리 8](/ko/math/intersection_theory/grassmann_bundles#thm8){: data-lid="bvy3d" }에 적용하면 $\deg(s_\lambda(x,y)\cap[G])$는 trivial bundle의 Segre class들의 Schur determinant $\Delta_\mu$이고, 여기서 $\mu=(\lambda_1-(n-1),\lambda_2-(n-1))$이다. Trivial bundle의 $i\neq0$차 Segre class는 $0$이고 $\mu_1=-\mu_2\geq0$이므로 이 값은 $\lambda=(n-1,n-1)$일 때 $1$, 그렇지 않으면 $0$이다. 한편 $(x-y)s_\lambda(x,y)=x^{\lambda_1+1}y^{\lambda_2}-x^{\lambda_2}y^{\lambda_1+1}$이고 $\lambda_1\geq\lambda_2$이므로, 여기에서 $x^ny^{n-1}$의 계수 또한 $\lambda=(n-1,n-1)$일 때 $1$이고 그렇지 않으면 $0$이다. 
 :::
 
-[정리 4](#thm4)와 [명제 5](#prop5)에 의하여, $\mathbb{P}^n$의 degree $2n-3$인 일반적인 hypersurface에 포함되는 직선의 개수는 $n=3,4,5,6$일 때 차례로 
+[정리 4](#thm4){: data-lid="808jw" }와 [명제 5](#prop5){: data-lid="htgfh" }에 의하여, $\mathbb{P}^n$의 degree $2n-3$인 일반적인 hypersurface에 포함되는 직선의 개수는 $n=3,4,5,6$일 때 차례로 
 
 $$27,\qquad2875,\qquad698005,\qquad305093061$$
 
@@ -124,17 +124,17 @@ $$27,\qquad2875,\qquad698005,\qquad305093061$$
 
 ## Cubic hypersurface
 
-[정리 4](#thm4)는 일반적인 hypersurface에 대한 것이지만, cubic의 경우에는 smooth라는 가정만으로 충분하다. 
+[정리 4](#thm4){: data-lid="ojbbr" }는 일반적인 hypersurface에 대한 것이지만, cubic의 경우에는 smooth라는 가정만으로 충분하다. 
 
 ::: 정리 6
 $n\geq3$이고 $X\subseteq\mathbb{P}^n$이 smooth cubic hypersurface이면, $F(X)$는 공집합이 아니고 pure dimension $2n-6$인 smooth scheme이다. 특히 임의의 characteristic에서 smooth cubic surface는 정확히 $27$개의 직선을 포함한다. 
 :::
 ::: 증명
-$3\leq2n-3$이므로 [정리 4](#thm4)에 의하여 $F(X)\neq\emptyset$이다. $L\subseteq X$라 하면 $N_{L/X}$는 rank가 $n-2$이고, 식 (2)에 의하여 degree가 $(n-1)-3=n-4$이다. $L\cong\mathbb{P}^1$ 위의 vector bundle은 line bundle들의 direct sum이므로 $N_{L/X}=\bigoplus_{i=1}^{n-2}\mathcal{O}_L(b_i)$로 적을 수 있다. 이는 $\mathcal{O}_L(1)^{\oplus(n-1)}$의 subbundle이므로 $b_i\leq1$이고, 따라서 임의의 $i$에 대하여 
+$3\leq2n-3$이므로 [정리 4](#thm4){: data-lid="flu7b" }에 의하여 $F(X)\neq\emptyset$이다. $L\subseteq X$라 하면 $N_{L/X}$는 rank가 $n-2$이고, 식 (2)에 의하여 degree가 $(n-1)-3=n-4$이다. $L\cong\mathbb{P}^1$ 위의 vector bundle은 line bundle들의 direct sum이므로 $N_{L/X}=\bigoplus_{i=1}^{n-2}\mathcal{O}_L(b_i)$로 적을 수 있다. 이는 $\mathcal{O}_L(1)^{\oplus(n-1)}$의 subbundle이므로 $b_i\leq1$이고, 따라서 임의의 $i$에 대하여 
 
 $$b_i=(n-4)-\sum_{l\neq i}b_l\geq(n-4)-(n-3)=-1$$
 
-이다. 그러므로 $H^1(L,N_{L/X})=0$이고, [명제 2](#prop2)에 의하여 $\delta_L$은 전사이며 $F(X)$는 $[L]$에서 $2n-6$차원 smooth scheme이다. 
+이다. 그러므로 $H^1(L,N_{L/X})=0$이고, [명제 2](#prop2){: data-lid="gdnqc" }에 의하여 $\delta_L$은 전사이며 $F(X)$는 $[L]$에서 $2n-6$차원 smooth scheme이다. 
 
 $n=3$이면 $F(X)$는 유한하고 reduced이므로 직선의 개수는 그 length이다. $\sigma_1=x+y$, $\sigma_{11}=xy$라 하면 
 
@@ -143,7 +143,7 @@ $$c_4(\Sym^3\mathcal{S}^\vee)=3x\cdot3y\cdot(2x+y)(x+2y)=9\sigma_{11}(2\sigma_1^
 이다. $\sigma_1^2\sigma_{11}=s_{(3,1)}+s_{(2,2)}$이고 $\sigma_{11}^2=s_{(2,2)}$이므로 $\deg(\sigma_1^2\sigma_{11}\cap[G])=\deg(\sigma_{11}^2\cap[G])=1$이고, 구하는 개수는 $9(2+1)=27$이다. 
 :::
 
-$\mathbb{K}=\mathbb{C}$일 때 $27$이라는 결과는 [\[대수적 조합론\] §Schubert calculus, ⁋정리 11](/ko/math/algebraic_combinatorics/schubert_calculus#thm11)에서 Euler class를 사용하여 얻은 것이고, 위의 증명은 같은 계산이 임의의 characteristic에서 성립함을 보인다. Cubic surface의 경우 $N_{L/X}=\mathcal{O}_L(-1)$이므로 $L$은 $X$에서 움직이지 않는다. 
+$\mathbb{K}=\mathbb{C}$일 때 $27$이라는 결과는 [\[대수적 조합론\] §Schubert calculus, ⁋정리 11](/ko/math/algebraic_combinatorics/schubert_calculus#thm11){: data-lid="dzc8d" }에서 Euler class를 사용하여 얻은 것이고, 위의 증명은 같은 계산이 임의의 characteristic에서 성립함을 보인다. Cubic surface의 경우 $N_{L/X}=\mathcal{O}_L(-1)$이므로 $L$은 $X$에서 움직이지 않는다. 
 
 $n=4$이면 $F(X)$는 surface이고, 그 불변량도 같은 방법으로 계산할 수 있다. 
 
@@ -166,7 +166,7 @@ $$c_1(T_F)=-\sigma_1\vert_F,\qquad c_2(T_F)=(6\sigma_1^2-9\sigma_{11})\vert_F$$
 
 $$\deg(\sigma_{11}\cap[F])=\deg\bigl(9\sigma_{11}^2(2\sigma_1^2+\sigma_{11})\cap[G]\bigr)=9(2+1)=27$$
 
-이므로 $\deg c_2(T_F)=6\cdot45-9\cdot27=27$이다. 여기서 $\sigma_{11}$은 $\mathbb{P}^4$의 hyperplane에 포함되는 직선들의 class이므로, $\deg(\sigma_{11}\cap[F])$는 일반적인 hyperplane section인 smooth cubic surface에 포함되는 $27$개의 직선을 센 것이다. Noether formula로부터 $\chi(\mathcal{O}_F)=(45+27)/12=6$을 얻는다. ([\[대수다양체\] §Hirzebruch-Riemann-Roch, ⁋명제 4](/ko/math/algebraic_varieties/hirzebruch_riemann_roch#prop4)) 
+이므로 $\deg c_2(T_F)=6\cdot45-9\cdot27=27$이다. 여기서 $\sigma_{11}$은 $\mathbb{P}^4$의 hyperplane에 포함되는 직선들의 class이므로, $\deg(\sigma_{11}\cap[F])$는 일반적인 hyperplane section인 smooth cubic surface에 포함되는 $27$개의 직선을 센 것이다. Noether formula로부터 $\chi(\mathcal{O}_F)=(45+27)/12=6$을 얻는다. ([\[대수다양체\] §Hirzebruch-Riemann-Roch, ⁋명제 4](/ko/math/algebraic_varieties/hirzebruch_riemann_roch#prop4){: data-lid="wko81" }) 
 :::
 
 $X$가 singular이면 $F(X)$가 유한하더라도 reduced가 아닐 수 있고, 이 때 $27$은 직선들을 중복도까지 고려하여 센 수이다. 
@@ -180,7 +180,7 @@ $$f=\x_0q(\x_1,\x_2,\x_3)+c(\x_1,\x_2,\x_3)$$
 
 $P$를 지나고 $X$에 포함되는 직선은 $P$와 $[0:p_i]$를 잇는 여섯 직선 $L_1,\ldots,L_6$이다. $P$를 지나지 않는 직선 $L\subseteq X$에 대하여 $P$와 $L$이 생성하는 평면을 $\Pi$라 하면, $X\cap\Pi$는 $L$과 conic의 합이고 이 conic은 $P$에서 singular이므로 $P$를 지나는 두 직선의 합이다. $\Pi$는 $\mathbb{P}^2$의 직선 $\ell$에 대응되고, $q\vert_\ell$과 $c\vert_\ell$은 이 conic을 정의하는 두 일차식의 곱으로 나누어진다. 이 두 일차식이 $\ell$ 위의 같은 점 $p_i$에서 $0$이 되면 두 곡선은 $p_i$에서 모두 $\ell$에 접하므로 transversality에 모순이고, 따라서 $\Pi$는 서로 다른 $L_i$, $L_j$를 포함한다. 거꾸로 $i<j$에 대하여 $p_i$와 $p_j$를 잇는 직선을 $\ell$이라 하고, $p_i$와 $p_j$에서 $0$이 되는 $\ell$ 위의 일차식을 $m_i$, $m_j$라 하자. $q$가 정의하는 conic은 smooth이므로 $q\vert_\ell=bm_im_j$인 $b\neq0$이 존재하고, $c\vert_\ell=gm_im_j$인 일차식 $g$가 존재한다. 따라서 $X\cap\Pi$는 $L_i$, $L_j$와 $P$를 지나지 않는 직선 $L_{ij}=\{b\x_0+g=0\}$으로 이루어진다. 이상에서 $X$에 포함되는 직선은 $6$개의 $L_i$와 $\binom{6}{2}=15$개의 $L_{ij}$이고, $F(X)$는 유한하다. 
 
-$X$는 $L_{ij}$의 모든 점에서 smooth이므로 [정리 6](#thm6)의 증명에 의하여 $[L_{ij}]$는 $F(X)$의 reduced인 점이다. $L_i$에 대해서는 $p_i=[1:0:0]$이고 $q$와 $c$의 $p_i$에서의 접선이 각각 $\x_2=0$, $\x_3=0$이도록 coordinate을 택하면 식 (1)의 $q_2,q_3$은 $0$이 아닌 상수배를 무시하고 $\x_0\x_1$, $\x_1^2$이다. 따라서 $\ker\delta_{L_i}$는 $(\x_1,-\x_0)$으로 생성되는 $1$차원 부분공간이고, $F(X)$의 $[L_i]$에서의 length는 $2$ 이상이다. 한편 [명제 5](#prop5)에 의하여 $F(X)$의 length는 $27$이므로 여섯 점 $[L_i]$에서의 length의 합은 $27-15=12$이고, 각각의 length는 정확히 $2$이다. 
+$X$는 $L_{ij}$의 모든 점에서 smooth이므로 [정리 6](#thm6){: data-lid="6e8v6" }의 증명에 의하여 $[L_{ij}]$는 $F(X)$의 reduced인 점이다. $L_i$에 대해서는 $p_i=[1:0:0]$이고 $q$와 $c$의 $p_i$에서의 접선이 각각 $\x_2=0$, $\x_3=0$이도록 coordinate을 택하면 식 (1)의 $q_2,q_3$은 $0$이 아닌 상수배를 무시하고 $\x_0\x_1$, $\x_1^2$이다. 따라서 $\ker\delta_{L_i}$는 $(\x_1,-\x_0)$으로 생성되는 $1$차원 부분공간이고, $F(X)$의 $[L_i]$에서의 length는 $2$ 이상이다. 한편 [명제 5](#prop5){: data-lid="uv31f" }에 의하여 $F(X)$의 length는 $27$이므로 여섯 점 $[L_i]$에서의 length의 합은 $27-15=12$이고, 각각의 length는 정확히 $2$이다. 
 :::
 
 ## Quintic threefold
@@ -189,16 +189,16 @@ $X$는 $L_{ij}$의 모든 점에서 smooth이므로 [정리 6](#thm6)의 증명�
 $\mathbb{P}^4$의 일반적인 quintic hypersurface $X$는 정확히 $2875$개의 직선을 포함하고, 각각의 직선 $L$에 대하여 $N_{L/X}\cong\mathcal{O}_L(-1)\oplus\mathcal{O}_L(-1)$이다. 
 :::
 ::: 증명
-$n=4$, $a=5=2n-3$이므로 [정리 4](#thm4)에 의하여 $F(X)$는 유한하고 reduced이며, 직선의 개수는 $c_6(\Sym^5\mathcal{S}^\vee)\cap[G]$의 degree이다. 
+$n=4$, $a=5=2n-3$이므로 [정리 4](#thm4){: data-lid="1mntc" }에 의하여 $F(X)$는 유한하고 reduced이며, 직선의 개수는 $c_6(\Sym^5\mathcal{S}^\vee)\cap[G]$의 degree이다. 
 
 $$\begin{aligned}c_6(\Sym^5\mathcal{S}^\vee)&=5x\cdot5y\cdot(4x+y)(x+4y)\cdot(3x+2y)(2x+3y)\\&=25\sigma_{11}(4\sigma_1^2+9\sigma_{11})(6\sigma_1^2+\sigma_{11})\\&=25(24\sigma_1^4\sigma_{11}+58\sigma_1^2\sigma_{11}^2+9\sigma_{11}^3)\end{aligned}$$
 
 이고 $\sigma_1^4\sigma_{11}$, $\sigma_1^2\sigma_{11}^2$, $\sigma_{11}^3$의 degree는 각각 $2$, $1$, $1$이므로 이 수는 $25(48+58+9)=2875$이다. 
 
-일반적인 $X$는 smooth이고, $F(X)$가 $[L]$에서 reduced인 isolated point이므로 $\ker\delta_L=0$이다. $\delta_L$의 양변의 차원은 모두 $6$이므로 $\delta_L$은 isomorphism이고, [명제 2](#prop2)에 의하여 $H^0(L,N_{L/X})=H^1(L,N_{L/X})=0$이다. $\mathbb{P}^1$ 위의 line bundle 가운데 두 cohomology가 모두 $0$인 것은 $\mathcal{O}(-1)$뿐이고 $N_{L/X}$는 rank $2$ bundle이므로 마지막 주장을 얻는다. 
+일반적인 $X$는 smooth이고, $F(X)$가 $[L]$에서 reduced인 isolated point이므로 $\ker\delta_L=0$이다. $\delta_L$의 양변의 차원은 모두 $6$이므로 $\delta_L$은 isomorphism이고, [명제 2](#prop2){: data-lid="iwqfl" }에 의하여 $H^0(L,N_{L/X})=H^1(L,N_{L/X})=0$이다. $\mathbb{P}^1$ 위의 line bundle 가운데 두 cohomology가 모두 $0$인 것은 $\mathcal{O}(-1)$뿐이고 $N_{L/X}$는 rank $2$ bundle이므로 마지막 주장을 얻는다. 
 :::
 
-같은 수 $2875$는 [\[그로모프-위튼 이론\] §Perfect obstruction theory, ⁋예시 16](/ko/math/gromov-witten_theory/perfect_obstruction_theory#ex16)에서 임의의 smooth quintic threefold로의 degree $1$ stable map들의 virtual class의 degree로 얻어졌다. 이 수가 실제 직선의 개수라는 것은 일반적인 $X$에 대해서만 성립한다. 
+같은 수 $2875$는 [\[그로모프-위튼 이론\] §Perfect obstruction theory, ⁋예시 16](/ko/math/gromov-witten_theory/perfect_obstruction_theory#ex16){: data-lid="94eq2" }에서 임의의 smooth quintic threefold로의 degree $1$ stable map들의 virtual class의 degree로 얻어졌다. 이 수가 실제 직선의 개수라는 것은 일반적인 $X$에 대해서만 성립한다. 
 
 ::: 예시 10
 $\operatorname{char}\mathbb{K}\neq5$라 하고 smooth quintic threefold 
@@ -207,7 +207,7 @@ $$X=\{\x_0^5+\x_1^5+\x_2^5+\x_3^5+\x_4^5=0\}$$
 
 을 생각하자. $\varepsilon^5=1$이고 $a_2^5+a_3^5+a_4^5=0$이면 두 점 $[1:-\varepsilon:0:0:0]$과 $[0:0:a_2:a_3:a_4]$를 잇는 직선은 $X$에 포함된다. 즉 $X$는 plane quintic curve 위의 cone을 포함하고, coordinate의 쌍과 $\varepsilon$을 택하는 방법에 따라 이러한 cone은 $10\cdot5=50$개이다. 따라서 기대되는 차원이 $0$인 것과 달리 $F(X)$의 차원은 $1$ 이상이다. 
 
-이 경우에도 [§Refined Gysin homomorphism의 성질, ⁋명제 3](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop3)의 class $0_E^![G]\in A_0(F(X))$는 정의되고 그 degree는 $2875$이다. 여기서 $E$는 $\Sym^5\mathcal{S}^\vee$의 total space이다. $\mathbb{K}=\mathbb{C}$일 때 Albano와 Katz는 이 수가 $F(X)$ 위에 분포하는 방식을 계산하였다. $X$를 포함하는 일반적인 $1$-parameter family에서 $2875$개의 직선이 $X$의 직선으로 수렴할 때, 각각의 cone의 직선들의 family에는 $20$개가 수렴하고, 두 cone에 공통으로 포함되는 직선마다 $5$개가 수렴한다. 이러한 직선은 다섯 coordinate에서 서로소인 두 쌍을 택하는 $15$가지 방법과 각각의 쌍에 대한 $\varepsilon$의 선택에 대응되므로 $15\cdot25=375$개이고, 실제로 $50\cdot20+375\cdot5=2875$이다. 
+이 경우에도 [§Refined Gysin homomorphism의 성질, ⁋명제 3](/ko/math/intersection_theory/refined_gysin_homomorphisms#prop3){: data-lid="20wjn" }의 class $0_E^![G]\in A_0(F(X))$는 정의되고 그 degree는 $2875$이다. 여기서 $E$는 $\Sym^5\mathcal{S}^\vee$의 total space이다. $\mathbb{K}=\mathbb{C}$일 때 Albano와 Katz는 이 수가 $F(X)$ 위에 분포하는 방식을 계산하였다. $X$를 포함하는 일반적인 $1$-parameter family에서 $2875$개의 직선이 $X$의 직선으로 수렴할 때, 각각의 cone의 직선들의 family에는 $20$개가 수렴하고, 두 cone에 공통으로 포함되는 직선마다 $5$개가 수렴한다. 이러한 직선은 다섯 coordinate에서 서로소인 두 쌍을 택하는 $15$가지 방법과 각각의 쌍에 대한 $\varepsilon$의 선택에 대응되므로 $15\cdot25=375$개이고, 실제로 $50\cdot20+375\cdot5=2875$이다. 
 :::
 
 ---

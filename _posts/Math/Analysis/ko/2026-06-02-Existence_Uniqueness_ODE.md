@@ -219,7 +219,7 @@ $\varphi$가 해임을 보이자. $f$는 $R$에서 균등연속이고, $s$가 $t
 
 $$\left\lvert \varphi_k(t) - y_0 - \int_{t_0}^t f(s, \varphi_k(s))\dd{s}\right\rvert \leq \varepsilon_kh$$
 
-이다. 균등수렴하는 부분수열을 따라 $f(s, \varphi_k(s))$는 $f(s, \varphi(s))$로 균등수렴하므로, 극한을 취하면 $\varphi$는 (INT)를 만족하고 [명제 2](#prop2)에 의하여 해이다.
+이다. 균등수렴하는 부분수열을 따라 $f(s, \varphi_k(s))$는 $f(s, \varphi(s))$로 균등수렴하므로, 극한을 취하면 $\varphi$는 (INT)를 만족하고 [명제 2](#prop2){: data-lid="4rao8" }에 의하여 해이다.
 
 이 정리는 해의 존재만 말하고 유일성은 말하지 않는다. [예시 5](#ex5){: data-lid="uz9gn" }의 $f(t, y) = 3y^{2/3}$은 연속이므로 [정리 10](#thm10){: data-lid="0agcc" }이 적용되어 해의 존재가 보장되지만, 립시츠 조건이 없으므로 [정리 4](#thm4){: data-lid="jhgo5" }와 [명제 7](#prop7){: data-lid="j5dr7" }이 적용되지 않고 유일성이 깨진다. [정리 4](#thm4){: data-lid="v76f7" }가 요구하는 조건이 존재가 아니라 유일성에 필요한 조건임이 여기서 드러난다.
 

@@ -18,7 +18,7 @@ published: false
 
 ## 평행 운반의 path-dependence
 
-먼저 path-dependence가 실제로 일어나는 가장 표준적인 예시를 살펴보자. $\mathbb{R}^3$에 embedding된 곡면에서는 [§레비-치비타 접속, ⁋명제 11](/ko/math/riemannian_geometry/Levi-Civita_connection#prop11)에 의해 곡선 $\gamma$ 위의 벡터장 $V$의 covariant derivative $D_t V$가 $\dot{V}$를 접평면 위로 정사영한 것이다. 따라서 $V$가 parallel인 것은 모든 $t$에서 $\dot{V}(t)$가 $T_{\gamma(t)} M$에 수직인 것과 동치이다.
+먼저 path-dependence가 실제로 일어나는 가장 표준적인 예시를 살펴보자. $\mathbb{R}^3$에 embedding된 곡면에서는 [§레비-치비타 접속, ⁋명제 11](/ko/math/riemannian_geometry/Levi-Civita_connection#prop11){: data-lid="ge6h4" }에 의해 곡선 $\gamma$ 위의 벡터장 $V$의 covariant derivative $D_t V$가 $\dot{V}$를 접평면 위로 정사영한 것이다. 따라서 $V$가 parallel인 것은 모든 $t$에서 $\dot{V}(t)$가 $T_{\gamma(t)} M$에 수직인 것과 동치이다.
 
 ::: 예시 1
 표준 round metric을 갖춘 2차원 구면 $S^2 \subseteq \mathbb{R}^3$를 생각하고, 다음의 세 곡선으로 이루어진 닫힌 곡선 $\gamma$를 보자. 매개변수 $t$는 모두 $[0, \pi/2]$에서 움직인다.
@@ -38,7 +38,7 @@ published: false
 이를 다른 식으로 해석하면, $p_0$에서 $p_1$로 가는 *두 가지 path*, 곧 $\gamma_1 \cdot \gamma_2$로 가는 길과 $\gamma_3$의 역으로 가는 길의 parallel transport가 일치하지 않는다는 것이다. 
 :::
 
-일반적으로 $p$에서 출발하여 $p$로 돌아오는 곡선 $\gamma$를 따른 parallel transport $P_\gamma : T_p M \rightarrow T_p M$을 $\gamma$의 *holonomy*라 부른다. 위 예시에서 닫힌 곡선이 둘러싸는 면적은 $S^2$ 전체 면적 $4\pi$의 $1/8$인 $\pi/2$이며, 정확히 이만큼이 holonomy의 회전 각도 (radian)와 일치한다. 이는 $2$차원에서 holonomy의 회전 각도가 다음에 정의할 곡률 텐서를 곡선이 둘러싸는 영역 위에서 적분한 값이라는 사실의 예이며, 이 사실은 [명제 4](#prop4) 뒤에서 보인다.
+일반적으로 $p$에서 출발하여 $p$로 돌아오는 곡선 $\gamma$를 따른 parallel transport $P_\gamma : T_p M \rightarrow T_p M$을 $\gamma$의 *holonomy*라 부른다. 위 예시에서 닫힌 곡선이 둘러싸는 면적은 $S^2$ 전체 면적 $4\pi$의 $1/8$인 $\pi/2$이며, 정확히 이만큼이 holonomy의 회전 각도 (radian)와 일치한다. 이는 $2$차원에서 holonomy의 회전 각도가 다음에 정의할 곡률 텐서를 곡선이 둘러싸는 영역 위에서 적분한 값이라는 사실의 예이며, 이 사실은 [명제 4](#prop4){: data-lid="s9913" } 뒤에서 보인다.
 
 ## 리만 곡률 텐서
 
@@ -131,7 +131,7 @@ $$P_{\partial D} \approx \exp\left(-\int_D R\right) \in \GL(T_p M)$$
 
 이라는 근사식이 성립한다. 일반적으로는 서로 다른 점에서의 곡률이 교환하지 않으므로, 정확한 등식을 얻으려면 적분의 순서까지 고려한 *non-abelian Stokes* 정리가 필요하다. $R$이 처음 두 인수에 대해 antisymmetric이므로 $\End(TM)$-값을 갖는 $2$-form으로 다루어진다는 사실이 이러한 표현의 배경이다.
 
-한편 $\dim M = 2$이고 $\nabla$가 Levi-Civita connection이면 위의 식은 $D$의 크기에 관계없이 정확한 등식이다. $D$ 위의 orthonormal frame $(E_1, E_2)$를 잡으면 metric compatibility에 의해 $\nabla_X E_1 = \omega(X) E_2$, $\nabla_X E_2 = -\omega(X) E_1$을 만족하는 $1$-form $\omega$가 존재한다. $J$를 $J E_1 = E_2$, $J E_2 = -E_1$인 endomorphism이라 하면, [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4)의 6번에 의해
+한편 $\dim M = 2$이고 $\nabla$가 Levi-Civita connection이면 위의 식은 $D$의 크기에 관계없이 정확한 등식이다. $D$ 위의 orthonormal frame $(E_1, E_2)$를 잡으면 metric compatibility에 의해 $\nabla_X E_1 = \omega(X) E_2$, $\nabla_X E_2 = -\omega(X) E_1$을 만족하는 $1$-form $\omega$가 존재한다. $J$를 $J E_1 = E_2$, $J E_2 = -E_1$인 endomorphism이라 하면, [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="10tnk" }의 6번에 의해
 
 $$R(X, Y) E_1 = \bigl(X\omega(Y) - Y\omega(X) - \omega([X, Y])\bigr) E_2 = \dd{\omega}(X, Y) J E_1$$
 
@@ -139,7 +139,7 @@ $$R(X, Y) E_1 = \bigl(X\omega(Y) - Y\omega(X) - \omega([X, Y])\bigr) E_2 = \dd{\
 
 $$D_t V = \bigl(\dot{\theta} + \omega(\dot{\gamma})\bigr) J V$$
 
-이므로, $V$가 parallel인 것은 $\dot{\theta} = -\omega(\dot{\gamma})$인 것과 동치이다. 따라서 [\[미분다양체\] §스토크스 정리, ⁋정리 1](/ko/math/manifolds/stokes_theorem#thm1)에 의해 $P_{\partial D}$는 각도 $-\int_{\partial D} \omega = -\int_D \dd{\omega}$만큼의 회전, 즉 $\exp\left(-\int_D R\right)$이다.
+이므로, $V$가 parallel인 것은 $\dot{\theta} = -\omega(\dot{\gamma})$인 것과 동치이다. 따라서 [\[미분다양체\] §스토크스 정리, ⁋정리 1](/ko/math/manifolds/stokes_theorem#thm1){: data-lid="5q37a" }에 의해 $P_{\partial D}$는 각도 $-\int_{\partial D} \omega = -\int_D \dd{\omega}$만큼의 회전, 즉 $\exp\left(-\int_D R\right)$이다.
 
 ## 곡률 텐서의 대칭성
 
@@ -155,7 +155,7 @@ $(M, g)$의 Levi-Civita connection의 곡률 텐서 $R$은 다음 대칭성들�
 :::
 
 ::: 증명
-첫째 식은 정의에서 바로 나온다. [명제 3](#prop3)에 의해 나머지 식들의 양변은 각 점에서의 벡터들의 값에만 의존하므로, $X, Y, Z, W$가 coordinate vector field들의 상수계수 일차결합이라 가정해도 된다. 그럼 이들의 Lie bracket은 모두 $0$이다.
+첫째 식은 정의에서 바로 나온다. [명제 3](#prop3){: data-lid="shrsx" }에 의해 나머지 식들의 양변은 각 점에서의 벡터들의 값에만 의존하므로, $X, Y, Z, W$가 coordinate vector field들의 상수계수 일차결합이라 가정해도 된다. 그럼 이들의 Lie bracket은 모두 $0$이다.
 
 둘째 식을 보이자. Metric compatibility를 두 번 적용하면
 
@@ -197,7 +197,7 @@ $$D_t D_s V = D_s D_t V = 0$$
 
 이다. 즉 $D_s V$는 $t$ 방향으로 parallel이고, $V(s, 0) = Z_p$이므로 $t = 0$에서 $D_s V = 0$이다. 따라서 $D_s V \equiv 0$이고, 특히 $t = 1$에서 $T_q M$의 벡터 $V(s, 1)$은 $s$에 무관하다. 즉 $P_{\gamma_1} = P_{\gamma_2}$이다. $\Gamma$가 $t$에 대하여 조각마다 smooth이면 각 조각에 같은 논증을 차례로 적용하면 된다. Homotopy가 연속이기만 한 경우에도, $[0, 1]^2$를 각 조각의 image가 local coordinate의 공 하나에 들어가도록 잘게 나누고, 공 안에서 끝점이 같은 두 곡선은 좌표의 일차결합으로 주어지는 homotopy로 이어진다는 것을 조각마다 사용하면 같은 결론을 얻는다.
 
-따라서 flat connection 하에서는 끝점을 고정하여 homotopic한 두 곡선의 parallel transport가 같고, 특히 simply connected domain 안에서 parallel transport는 *path-independent*이다. 이는 simply connected domain 위의 모든 $T_p M$이 canonical하게 한 fixed 벡터공간과 동일시되도록 하며, 한 점에서의 basis를 parallel transport하면 parallel frame $(E_1, \ldots, E_n)$을 얻는다. 여기에 $\nabla$의 torsion-freeness를 더하면 $[E_i, E_j] = \nabla_{E_i} E_j - \nabla_{E_j} E_i = 0$이다. $(\theta^1, \ldots, \theta^n)$을 이 frame의 dual frame이라 하면 [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4)의 6번에 의해 $\dd{\theta^i}(E_j, E_k) = -\theta^i([E_j, E_k]) = 0$이다. Local coordinate의 공 위에서 closed $1$-form $\sum_j a_j \dd{x^j}$는 함수 $x \mapsto \int_0^1 \sum_j a_j(ux) x^j \dd{u}$의 미분이므로, 국소적으로 $\theta^i = \dd{t^i}$인 함수 $t^1, \ldots, t^n$이 존재한다. 이들의 미분이 각 점에서 일차독립이므로 $(t^1, \ldots, t^n)$은 local coordinate이고 $\partial/\partial t^i = E_i$이다. 이 coordinate에서 $\nabla$는 단순 partial derivative로 환원되며, 이를 *flat coordinate*라 부른다.
+따라서 flat connection 하에서는 끝점을 고정하여 homotopic한 두 곡선의 parallel transport가 같고, 특히 simply connected domain 안에서 parallel transport는 *path-independent*이다. 이는 simply connected domain 위의 모든 $T_p M$이 canonical하게 한 fixed 벡터공간과 동일시되도록 하며, 한 점에서의 basis를 parallel transport하면 parallel frame $(E_1, \ldots, E_n)$을 얻는다. 여기에 $\nabla$의 torsion-freeness를 더하면 $[E_i, E_j] = \nabla_{E_i} E_j - \nabla_{E_j} E_i = 0$이다. $(\theta^1, \ldots, \theta^n)$을 이 frame의 dual frame이라 하면 [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="2mnr4" }의 6번에 의해 $\dd{\theta^i}(E_j, E_k) = -\theta^i([E_j, E_k]) = 0$이다. Local coordinate의 공 위에서 closed $1$-form $\sum_j a_j \dd{x^j}$는 함수 $x \mapsto \int_0^1 \sum_j a_j(ux) x^j \dd{u}$의 미분이므로, 국소적으로 $\theta^i = \dd{t^i}$인 함수 $t^1, \ldots, t^n$이 존재한다. 이들의 미분이 각 점에서 일차독립이므로 $(t^1, \ldots, t^n)$은 local coordinate이고 $\partial/\partial t^i = E_i$이다. 이 coordinate에서 $\nabla$는 단순 partial derivative로 환원되며, 이를 *flat coordinate*라 부른다.
 
 ---
 

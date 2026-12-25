@@ -183,7 +183,7 @@ Complex manifold의 표준 거의 복소구조 $J$에 대해서는 $T^{1,0} M$�
 거의 complex manifold $(M, J)$의 거의 복소구조 $J$가 *integrable<sub>적분가능</sub>*하다는 것은, $M$ 위에 complex manifold 구조가 존재하여 그 표준 거의 복소구조 ([명제 3](#prop3){: data-lid="jaq2k" }) 가 $J$와 일치하는 것이다.
 :::
 
-적분가능성은 정의상 복소구조의 존재라는 대역적 조건이지만, 놀랍게도 순전히 국소적인 미분 조건으로 판정된다. 그 판정량이 Nijenhuis tensor이다. (1,0)-벡터장들의 Lie bracket이 다시 (1,0)이 되는가, 곧 분포 $T^{1,0} M$이 *involutive<sub>대합적</sub>* 한가를 재기 위해, 실 벡터장 $X, Y$에서 얻는 (1,0)-벡터장 $X-iJX$와 $Y-iJY$의 Lie bracket을 생각하자. 이 bracket의 (0,1)-성분의 두 배는 어떤 실 벡터장 $N$에 대하여 $N+iJN$ 꼴로 쓰이고, 이 (0,1)-성분은 $N=0$일 때, 그리고 그때에만 소멸한다. 이 $N$을 $X$와 $Y$로 적은 것이 Nijenhuis tensor이며, 그 계산은 [명제 11](#prop11)의 증명에서 한다.
+적분가능성은 정의상 복소구조의 존재라는 대역적 조건이지만, 놀랍게도 순전히 국소적인 미분 조건으로 판정된다. 그 판정량이 Nijenhuis tensor이다. (1,0)-벡터장들의 Lie bracket이 다시 (1,0)이 되는가, 곧 분포 $T^{1,0} M$이 *involutive<sub>대합적</sub>* 한가를 재기 위해, 실 벡터장 $X, Y$에서 얻는 (1,0)-벡터장 $X-iJX$와 $Y-iJY$의 Lie bracket을 생각하자. 이 bracket의 (0,1)-성분의 두 배는 어떤 실 벡터장 $N$에 대하여 $N+iJN$ 꼴로 쓰이고, 이 (0,1)-성분은 $N=0$일 때, 그리고 그때에만 소멸한다. 이 $N$을 $X$와 $Y$로 적은 것이 Nijenhuis tensor이며, 그 계산은 [명제 11](#prop11){: data-lid="gw0vj" }의 증명에서 한다.
 
 ::: 정의 9
 거의 complex manifold $(M, J)$의 *Nijenhuis tensor<sub>네이엔하위스 텐서</sub>* $N_J$는 두 벡터장 $X, Y \in \mathfrak{X}(M)$에 대하여
@@ -277,7 +277,7 @@ $\dd{\alpha}$의 (0,2)-성분이 $0$이라는 것은 모든 (1,0)-형식 $\alpha
 
 충분성이 정리의 본체이다. $N_J = 0$이라 가정하면 [명제 11](#prop11){: data-lid="unsxd" }에 의해 복소 분포 $T^{1,0} M$이 involutive하다. 보이고자 하는 바는 각 점 $p$의 근방에서 정의된 복소함수 $z_1, \ldots, z_n$이 존재하여, 모든 (0,1)-벡터장 $\bar{Z}$에 대하여 $\bar{Z}z_j=0$이고 $\dd{z_1},\ldots,\dd{z_n}$이 $p$에서 일차독립인 것이다. 이것이 성립하면 $\dd{z_j}$들은 $p$의 근방에서 $\Lambda^{1,0}$의 기저이고, $\dd{z_j}$와 $\dd{\bar{z}_j}$들이 복소화 cotangent space의 기저가 되므로 inverse function theorem에 의해 $z_j$들의 실수부와 허수부는 $p$ 근방의 좌표이다. 이렇게 얻은 두 coordinate system $z_j$와 $w_k$에 대하여 $\bar{Z}w_k=0$은 $\partial w_k/\partial\bar{z}_j=0$을 뜻하므로 transition function은 holomorphic이고, 이들이 $M$ 위에 complex manifold 구조를 정의한다. $\dd{z_j}$들이 $\Lambda^{1,0}$을 생성하므로 그 표준 거의 복소구조는 $J$이다.
 
-$M$과 $J$가 실해석적($C^\omega$)인 경우에는 이러한 $z_j$를 Frobenius 정리로 얻는다. $T^{0,1}M$도 involutive하므로, $p$의 근방의 실해석적 좌표 $x\in\mathbb{R}^{2n}$에서 $T^{0,1}M$의 실해석적 frame $\bar{Z}_1,\ldots,\bar{Z}_n$을 잡으면 실해석적 함수 $c_{jk}^l$에 대하여 $[\bar{Z}_j,\bar{Z}_k]=\sum_l c_{jk}^l\bar{Z}_l$이다. 여기에 나타나는 함수들은 모두 $x$에 대한 수렴 멱급수이므로, 실변수 $x$를 복소변수로 바꾸면 $\bar{Z}_j$들은 $\mathbb{C}^{2n}$의 열린집합 $\Omega$ 위의 holomorphic vector field로 확장되고 같은 식이 $\Omega$에서 성립한다. 즉 이들은 $\Omega$ 위의 rank $n$인 holomorphic involutive distribution을 생성한다. [\[미분다양체\] §Distribution, ⁋정리 3](/ko/math/manifolds/distribution#thm3)은 증명의 미분방정식과 inverse function theorem을 holomorphic한 것으로 바꾸면 holomorphic distribution에 대해서도 성립하므로, $p$의 근방에서 integral manifold가 $f_1,\ldots,f_n=\text{constant}$로 주어지는 일차독립인 holomorphic function $f_1,\ldots,f_n$이 존재한다. $f_j$는 integral manifold 위에서 상수이므로 $\bar{Z}_kf_j=0$이고, $f_j$를 실변수로 제한한 것을 $z_j$라 하면 $\bar{Z}_kz_j=0$이다. 또 $p$에서 $z_j$의 미분을 $T_p^{\mathbb{C}}M=\mathbb{C}^{2n}$으로 확장한 것이 $f_j$의 미분이므로 $\dd{z_j}$들은 $p$에서 일차독립이다.
+$M$과 $J$가 실해석적($C^\omega$)인 경우에는 이러한 $z_j$를 Frobenius 정리로 얻는다. $T^{0,1}M$도 involutive하므로, $p$의 근방의 실해석적 좌표 $x\in\mathbb{R}^{2n}$에서 $T^{0,1}M$의 실해석적 frame $\bar{Z}_1,\ldots,\bar{Z}_n$을 잡으면 실해석적 함수 $c_{jk}^l$에 대하여 $[\bar{Z}_j,\bar{Z}_k]=\sum_l c_{jk}^l\bar{Z}_l$이다. 여기에 나타나는 함수들은 모두 $x$에 대한 수렴 멱급수이므로, 실변수 $x$를 복소변수로 바꾸면 $\bar{Z}_j$들은 $\mathbb{C}^{2n}$의 열린집합 $\Omega$ 위의 holomorphic vector field로 확장되고 같은 식이 $\Omega$에서 성립한다. 즉 이들은 $\Omega$ 위의 rank $n$인 holomorphic involutive distribution을 생성한다. [\[미분다양체\] §Distribution, ⁋정리 3](/ko/math/manifolds/distribution#thm3){: data-lid="9byzj" }은 증명의 미분방정식과 inverse function theorem을 holomorphic한 것으로 바꾸면 holomorphic distribution에 대해서도 성립하므로, $p$의 근방에서 integral manifold가 $f_1,\ldots,f_n=\text{constant}$로 주어지는 일차독립인 holomorphic function $f_1,\ldots,f_n$이 존재한다. $f_j$는 integral manifold 위에서 상수이므로 $\bar{Z}_kf_j=0$이고, $f_j$를 실변수로 제한한 것을 $z_j$라 하면 $\bar{Z}_kz_j=0$이다. 또 $p$에서 $z_j$의 미분을 $T_p^{\mathbb{C}}M=\mathbb{C}^{2n}$으로 확장한 것이 $f_j$의 미분이므로 $\dd{z_j}$들은 $p$에서 일차독립이다.
 
 Smooth($C^\infty$) 경우에는 $J$의 성분을 복소변수로 확장할 수 없으므로 위 논법이 작동하지 않고, $z_j$에 대한 방정식 $\bar{Z}_1z_j=\cdots=\bar{Z}_nz_j=0$을 해석적인 방법으로 직접 풀어야 한다. 이 방정식계가 일차독립인 해 $n$개를 갖는다는 것이 Newlander와 Nirenberg의 결과이며, 우리는 이를 증명하지 않고 받아들인다.
 
@@ -316,7 +316,7 @@ $$
 (a,b)\cdot(r,s)=(ar-\bar{s}b,sa+b\bar{r})
 $$
 
-을 준 것이다. 이 곱은 $(1,0)$을 항등원으로 갖고 결합법칙을 만족하지 않지만 $\lvert p\cdot v\rvert=\lvert p\rvert\lvert v\rvert$를 만족한다. ([\[K-이론\] §Adams operation과 Hopf invariant, ⁋정리 10](/ko/math/k-theory/adams_operations#thm10)) $(a,b)$의 실수부를 $a$의 실수부로 정의하면, 실수부가 $0$인 원소들의 공간 $\Img \mathbb{O} \cong \mathbb{R}^7$ 안의 단위구면이 $S^6$이고, 점 $p \in S^6$에서의 tangent space $T_p S^6$은 $p$에 직교하는 $\Img \mathbb{O}$의 부분공간이다. 여기서 $J_p(v) = p \cdot v$로 정의하자.
+을 준 것이다. 이 곱은 $(1,0)$을 항등원으로 갖고 결합법칙을 만족하지 않지만 $\lvert p\cdot v\rvert=\lvert p\rvert\lvert v\rvert$를 만족한다. ([\[K-이론\] §Adams operation과 Hopf invariant, ⁋정리 10](/ko/math/k-theory/adams_operations#thm10){: data-lid="x4xlo" }) $(a,b)$의 실수부를 $a$의 실수부로 정의하면, 실수부가 $0$인 원소들의 공간 $\Img \mathbb{O} \cong \mathbb{R}^7$ 안의 단위구면이 $S^6$이고, 점 $p \in S^6$에서의 tangent space $T_p S^6$은 $p$에 직교하는 $\Img \mathbb{O}$의 부분공간이다. 여기서 $J_p(v) = p \cdot v$로 정의하자.
 
 우선 $p\cdot v$가 다시 $T_pS^6$에 속한다. $p=(a,b)$, $v=(r,s)$라 하면 $\bar{a}=-a$이므로 $p\cdot v$의 실수부는 $\Real(ar-\bar{s}b)=-\Real(\bar{a}r+\bar{b}s)=-\langle p,v\rangle=0$이다. 또 $p$를 왼쪽에 곱하는 선형사상은 $\lvert p\rvert=1$이므로 내적을 보존하고, 따라서 $\langle p,p\cdot v\rangle=\langle p\cdot 1,p\cdot v\rangle=\langle 1,v\rangle=0$이다. 다음으로 $\bar{a}=-a$와 $a^2=-\lvert a\rvert^2$을 쓰면
 
@@ -333,7 +333,7 @@ $$
 마지막으로 거의 복소구조의 존재 자체가 위상적 제약을 받는다는 사실을 짚는다. 짝수차원은 명제 2에 따라 필요조건이지만 충분하지 않다.
 
 ::: 예시 16 ($S^4$에는 거의 복소구조가 없다)
-$4$차원 구면 $S^4$는 짝수차원이지만 거의 복소구조를 전혀 갖지 못한다. $S^4$에 거의 복소구조 $J$가 있다고 하자. 그럼 $TS^4$은 $J$를 통해 rank $2$의 complex vector bundle이 되어 Chern class $c_1,c_2$를 갖고, $S^4$에 $J$가 정하는 방향을 주면 $c_2$는 $TS^4$의 Euler class이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 6](/ko/math/algebraic_topology/characteristic_classes#def6)) $\int_{S^4}c_2=\rchi(S^4)=2$이다. 한편 $S^4$의 cohomology ([\[대수적 위상수학\] §코호몰로지](/ko/math/algebraic_topology/cohomology){: data-lid="xg44v" }) 는 degree $0$과 $4$에서만 $0$이 아니므로 $c_1\in H^2(S^4;\mathbb{Z})$은 $0$이다. 따라서 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋명제 13](/ko/math/algebraic_topology/characteristic_classes#prop13)의 셋째 결과에 의하여
+$4$차원 구면 $S^4$는 짝수차원이지만 거의 복소구조를 전혀 갖지 못한다. $S^4$에 거의 복소구조 $J$가 있다고 하자. 그럼 $TS^4$은 $J$를 통해 rank $2$의 complex vector bundle이 되어 Chern class $c_1,c_2$를 갖고, $S^4$에 $J$가 정하는 방향을 주면 $c_2$는 $TS^4$의 Euler class이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 6](/ko/math/algebraic_topology/characteristic_classes#def6){: data-lid="tyckk" }) $\int_{S^4}c_2=\rchi(S^4)=2$이다. 한편 $S^4$의 cohomology ([\[대수적 위상수학\] §코호몰로지](/ko/math/algebraic_topology/cohomology){: data-lid="xg44v" }) 는 degree $0$과 $4$에서만 $0$이 아니므로 $c_1\in H^2(S^4;\mathbb{Z})$은 $0$이다. 따라서 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋명제 13](/ko/math/algebraic_topology/characteristic_classes#prop13){: data-lid="tw5zo" }의 셋째 결과에 의하여
 
 $$
 \int_{S^4}p_1(TS^4)=\int_{S^4}(c_1^2-2c_2)=-4
@@ -348,9 +348,9 @@ $$
 \int_Mc_1^2=2\rchi(M)+3\sigma(M)
 $$
 
-을 얻는다. $S^4$에서는 $H^2$가 $0$이므로 좌변과 $\sigma(S^4)$가 모두 $0$인데 $2\rchi(S^4)=4$이므로 이 식이 성립할 수 없고, 이것이 [예시 16](#ex16)을 다르게 본 것이다.
+을 얻는다. $S^4$에서는 $H^2$가 $0$이므로 좌변과 $\sigma(S^4)$가 모두 $0$인데 $2\rchi(S^4)=4$이므로 이 식이 성립할 수 없고, 이것이 [예시 16](#ex16){: data-lid="d4rew" }을 다르게 본 것이다.
 
-[예시 15](#ex15)와 [예시 16](#ex16)은 거의 복소구조의 위계를 보여준다. $S^4$는 거의 복소구조조차 갖지 못하고, $S^6$는 거의 복소구조는 갖지만 그 표준적인 것이 적분가능하지 않으며 (복소구조의 존재 여부는 미결), $S^2$는 거의 복소구조가 언제나 적분가능하다. 거의 복소구조에서 복소구조로 가는 다리가 Newlander–Nirenberg 정리이고, 그 다리를 건널 수 있는지를 가르는 척도가 Nijenhuis tensor이다. 적분가능한 거의 복소구조 위에서 exterior derivative가 (p,q)-분해와 맞물려 $\partial$와 $\bar{\partial}$로 갈라지는 정밀한 구조는 Dolbeault cohomology에서 본격적으로 다룬다.
+[예시 15](#ex15){: data-lid="p8udz" }와 [예시 16](#ex16){: data-lid="9fxc9" }은 거의 복소구조의 위계를 보여준다. $S^4$는 거의 복소구조조차 갖지 못하고, $S^6$는 거의 복소구조는 갖지만 그 표준적인 것이 적분가능하지 않으며 (복소구조의 존재 여부는 미결), $S^2$는 거의 복소구조가 언제나 적분가능하다. 거의 복소구조에서 복소구조로 가는 다리가 Newlander–Nirenberg 정리이고, 그 다리를 건널 수 있는지를 가르는 척도가 Nijenhuis tensor이다. 적분가능한 거의 복소구조 위에서 exterior derivative가 (p,q)-분해와 맞물려 $\partial$와 $\bar{\partial}$로 갈라지는 정밀한 구조는 Dolbeault cohomology에서 본격적으로 다룬다.
 
 ---
 

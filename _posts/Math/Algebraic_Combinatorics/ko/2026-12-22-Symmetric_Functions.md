@@ -15,7 +15,7 @@ published: false
 
 ---
 
-Polynomial ring $A[\x_1,\ldots,\x_n]$에서 변수의 permutation에 대해 invariant인 원소들은 subring $A[\x_1,\ldots,\x_n]^{S_n}$을 이룬다. ([\[다중선형대수학\] §대칭텐서, §§대칭함수](/ko/math/multilinear_algebra/symmetric_tensors#대칭함수)) 이 ring에서 성립하는 항등식들은 대부분 변수의 개수와 관계가 없으며, 변수의 개수가 작을 때 추가로 생기는 관계식들은 오히려 계산을 복잡하게 만든다. 이 글에서는 변수의 개수를 무한히 늘려 이러한 관계식들이 없는 ring을 정의하고, 이 ring의 표준적인 basis들을 살펴본다. 이들 basis는 모두 partition으로 index되므로 partition에 대한 언어를 먼저 정리한다.
+Polynomial ring $A[\x_1,\ldots,\x_n]$에서 변수의 permutation에 대해 invariant인 원소들은 subring $A[\x_1,\ldots,\x_n]^{S_n}$을 이룬다. ([\[다중선형대수학\] §대칭텐서, §§대칭함수](/ko/math/multilinear_algebra/symmetric_tensors#대칭함수){: data-lid="d22vu" }) 이 ring에서 성립하는 항등식들은 대부분 변수의 개수와 관계가 없으며, 변수의 개수가 작을 때 추가로 생기는 관계식들은 오히려 계산을 복잡하게 만든다. 이 글에서는 변수의 개수를 무한히 늘려 이러한 관계식들이 없는 ring을 정의하고, 이 ring의 표준적인 basis들을 살펴본다. 이들 basis는 모두 partition으로 index되므로 partition에 대한 언어를 먼저 정리한다.
 
 ## 분할과 Young diagram
 
@@ -23,7 +23,7 @@ Polynomial ring $A[\x_1,\ldots,\x_n]$에서 변수의 permutation에 대해 inva
 음이 아닌 정수들의 수열 $\lambda=(\lambda_1,\lambda_2,\ldots)$이 $\lambda_1\geq\lambda_2\geq\cdots$를 만족하고 유한 개를 제외한 모든 $\lambda_i$가 $0$일 때 이를 *partition<sub>분할</sub>*이라 부른다. $\lambda$의 *크기*는 $\lvert\lambda\rvert=\sum_i\lambda_i$, *길이*는 $0$이 아닌 $\lambda_i$의 개수 $\ell(\lambda)$이며, $\lvert\lambda\rvert=k$인 것을 $\lambda\vdash k$로 적는다.
 :::
 
-[\[다중선형대수학\] §대칭텐서, ⁋정의 16](/ko/math/multilinear_algebra/symmetric_tensors#def16)과 [\[대수다양체\] §그라스만 다양체, ⁋정의 12](/ko/math/algebraic_varieties/grassmannians#def12)에서는 성분의 개수를 고정한 partition만을 다루었는데, 여기에서는 이러한 제한을 두지 않는다. 대신 끝에 붙은 $0$들은 적지 않으므로 $(4,2,1)$과 $(4,2,1,0,0)$은 같은 partition이고, 모든 성분이 $0$인 partition은 $\varnothing$으로 적는다. $i$와 같은 성분의 개수를 $m_i(\lambda)$라 하고 $\lambda=(1^{m_1(\lambda)}2^{m_2(\lambda)}\cdots)$으로 적기도 한다. 가령 $(1^k)$은 $1$이 $k$개 있는 partition이다.
+[\[다중선형대수학\] §대칭텐서, ⁋정의 16](/ko/math/multilinear_algebra/symmetric_tensors#def16){: data-lid="3df5d" }과 [\[대수다양체\] §그라스만 다양체, ⁋정의 12](/ko/math/algebraic_varieties/grassmannians#def12){: data-lid="yv0fo" }에서는 성분의 개수를 고정한 partition만을 다루었는데, 여기에서는 이러한 제한을 두지 않는다. 대신 끝에 붙은 $0$들은 적지 않으므로 $(4,2,1)$과 $(4,2,1,0,0)$은 같은 partition이고, 모든 성분이 $0$인 partition은 $\varnothing$으로 적는다. $i$와 같은 성분의 개수를 $m_i(\lambda)$라 하고 $\lambda=(1^{m_1(\lambda)}2^{m_2(\lambda)}\cdots)$으로 적기도 한다. 가령 $(1^k)$은 $1$이 $k$개 있는 partition이다.
 
 Partition $\lambda$의 *Young diagram*은 집합
 
@@ -68,7 +68,7 @@ Formal power series $f=\sum_\alpha c_\alpha\x^\alpha$가 다음 두 조건을 �
 Symmetric function들의 모임을 $\Lambda_A$로 적고, degree가 $k$인 항들만 갖는 symmetric function들의 모임을 $\Lambda_A^k$로 적는다. $A=\mathbb{Z}$인 경우 $\Lambda=\Lambda_\mathbb{Z}$, $\Lambda^k=\Lambda_\mathbb{Z}^k$, $\Lambda_n=\Lambda_{\mathbb{Z},n}$으로 적는다.
 :::
 
-둘째 조건은 $f$가 변수의 임의의 재배열에 대해 invariant라는 것이고, 변수의 재배열은 곱을 보존하므로 $\Lambda_A$는 ring이다. 첫째 조건에 의하여 $\Lambda_A=\bigoplus_{k\geq 0}\Lambda_A^k$이고, $\Lambda_A$는 graded ring이다. ([\[대수적 구조\] §등급환, ⁋정의 1](/ko/math/algebraic_structures/graded_rings#def1)) 이름과는 달리 symmetric function은 함수가 아니다.
+둘째 조건은 $f$가 변수의 임의의 재배열에 대해 invariant라는 것이고, 변수의 재배열은 곱을 보존하므로 $\Lambda_A$는 ring이다. 첫째 조건에 의하여 $\Lambda_A=\bigoplus_{k\geq 0}\Lambda_A^k$이고, $\Lambda_A$는 graded ring이다. ([\[대수적 구조\] §등급환, ⁋정의 1](/ko/math/algebraic_structures/graded_rings#def1){: data-lid="x3fef" }) 이름과는 달리 symmetric function은 함수가 아니다.
 
 자연수 $n$에 대하여 $\x_{n+1}=\x_{n+2}=\cdots=0$을 대입하는 것은 ring homomorphism
 
@@ -109,7 +109,7 @@ $$e_k=\sum_{i_1<\cdots<i_k}\x_{i_1}\cdots\x_{i_k},\qquad h_k=\sum_{i_1\leq\cdots
 를 각각 *elementary symmetric function*, *complete homogeneous symmetric function*, *power sum symmetric function*이라 부른다. 또 $e_0=h_0=1$로 두고, $k<0$이면 $e_k=h_k=0$으로 둔다. Partition $\lambda$에 대하여 $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots e_{\lambda_{\ell(\lambda)}}$로 정의하고, $h_\lambda$와 $p_\lambda$도 같은 방식으로 정의한다.
 :::
 
-정의에 의하여 $e_k=m_{(1^k)}$, $h_k=\sum_{\lambda\vdash k}m_\lambda$, $p_k=m_{(k)}$이다. $\rho_n(h_k)$는 [\[다중선형대수학\] §대칭텐서, ⁋정의 15](/ko/math/multilinear_algebra/symmetric_tensors#def15)의 $h_k$이고, $\rho_n(e_k)$는 같은 글의 elementary symmetric polynomial이며 $k>n$이면 $0$이다.
+정의에 의하여 $e_k=m_{(1^k)}$, $h_k=\sum_{\lambda\vdash k}m_\lambda$, $p_k=m_{(k)}$이다. $\rho_n(h_k)$는 [\[다중선형대수학\] §대칭텐서, ⁋정의 15](/ko/math/multilinear_algebra/symmetric_tensors#def15){: data-lid="0mps9" }의 $h_k$이고, $\rho_n(e_k)$는 같은 글의 elementary symmetric polynomial이며 $k>n$이면 $0$이다.
 
 ::: 정리 5
 $\lambda\vdash k$에 대하여, 음이 아닌 정수 $a_{\lambda\mu}$들이 존재하여
@@ -125,9 +125,9 @@ $$\mu_1+\cdots+\mu_r\leq\sum_j\min(r,\lambda'_j)=\lambda_1+\cdots+\lambda_r$$
 
 이므로, $\x^\mu$의 계수가 $0$이 아닌 partition $\mu$는 $\mu\trianglelefteq\lambda$를 만족한다. 만일 $\mu=\lambda$라면 모든 $r$에 대해 등호가 성립하므로 각 열에서 $r$ 이하의 숫자는 정확히 처음 $r$개의 행에 놓이고, 따라서 $i$번째 행의 칸에는 모두 $i$가 적혀야 한다. 즉 $\x^\lambda$의 계수는 $1$이다.
 
-크기가 $k$인 partition들을 dominance order를 확장한 total order로 나열하면, 위의 식은 $e_{\lambda'}$들을 $m_\mu$들로 나타내는 정수행렬이 대각성분이 $1$인 삼각행렬임을 뜻한다. 이러한 행렬은 정수 위에서 가역이므로 [명제 3](#prop3)에 의하여 $e_{\lambda'}$들은 $\Lambda_A^k$의 basis이고, $\lambda$가 크기 $k$의 partition 전체를 움직이면 $\lambda'$도 그러하다. $e_\lambda$들은 $e_1,e_2,\ldots$의 서로 다른 monomial 전체이므로 이는 $e_i$들이 $\Lambda_A$를 생성하고 algebraically independent라는 것과 같다.
+크기가 $k$인 partition들을 dominance order를 확장한 total order로 나열하면, 위의 식은 $e_{\lambda'}$들을 $m_\mu$들로 나타내는 정수행렬이 대각성분이 $1$인 삼각행렬임을 뜻한다. 이러한 행렬은 정수 위에서 가역이므로 [명제 3](#prop3){: data-lid="z8zkl" }에 의하여 $e_{\lambda'}$들은 $\Lambda_A^k$의 basis이고, $\lambda$가 크기 $k$의 partition 전체를 움직이면 $\lambda'$도 그러하다. $e_\lambda$들은 $e_1,e_2,\ldots$의 서로 다른 monomial 전체이므로 이는 $e_i$들이 $\Lambda_A$를 생성하고 algebraically independent라는 것과 같다.
 
-이제 $\rho_n$은 surjective이고 $k>n$이면 $\rho_n(e_k)=0$이므로, $\lambda_1\leq n$이고 $\lambda\vdash k$인 $\rho_n(e_\lambda)$들은 $\Lambda_{A,n}^k$을 생성한다. 한편 $\lambda_1\leq n$은 $\ell(\lambda')\leq n$과 같고, 위의 식에 $\rho_n$을 취하면 $\ell(\lambda)\leq n$인 $\lambda$들에 대하여 $\rho_n(e_{\lambda'})$들을 $\rho_n(m_\mu)$들로 나타내는 행렬 또한 대각성분이 $1$인 삼각행렬이므로, [명제 3](#prop3)에 의하여 이들은 $\Lambda_{A,n}^k$의 basis이다.
+이제 $\rho_n$은 surjective이고 $k>n$이면 $\rho_n(e_k)=0$이므로, $\lambda_1\leq n$이고 $\lambda\vdash k$인 $\rho_n(e_\lambda)$들은 $\Lambda_{A,n}^k$을 생성한다. 한편 $\lambda_1\leq n$은 $\ell(\lambda')\leq n$과 같고, 위의 식에 $\rho_n$을 취하면 $\ell(\lambda)\leq n$인 $\lambda$들에 대하여 $\rho_n(e_{\lambda'})$들을 $\rho_n(m_\mu)$들로 나타내는 행렬 또한 대각성분이 $1$인 삼각행렬이므로, [명제 3](#prop3){: data-lid="8l4c1" }에 의하여 이들은 $\Lambda_{A,n}^k$의 basis이다.
 :::
 
 특히 $\Lambda_A$에서는 $e_k$들 사이에 아무런 관계식이 없으므로, $\Lambda_A$에서 정의되는 $A$-algebra homomorphism은 $e_k$들의 image를 임의로 정하는 것으로 주어진다.
@@ -142,7 +142,7 @@ $$E(\t)=\sum_{k\geq 0}e_k\t^k=\prod_{i\geq 1}(1+\x_i\t),\qquad H(\t)=\sum_{k\geq
 
 $$\sum_{r=0}^k(-1)^re_rh_{k-r}=0\tag{1}$$
 
-을 얻는다. 이 식은 부호를 무시하면 $e$와 $h$를 서로 바꾸어도 변하지 않는다. [정리 5](#thm5)에 의하여 $\omega(e_k)=h_k$를 만족하는 $A$-algebra homomorphism $\omega:\Lambda_A\rightarrow\Lambda_A$가 유일하게 존재하며, 이 대칭성은 다음의 결과로 나타난다.
+을 얻는다. 이 식은 부호를 무시하면 $e$와 $h$를 서로 바꾸어도 변하지 않는다. [정리 5](#thm5){: data-lid="2t43m" }에 의하여 $\omega(e_k)=h_k$를 만족하는 $A$-algebra homomorphism $\omega:\Lambda_A\rightarrow\Lambda_A$가 유일하게 존재하며, 이 대칭성은 다음의 결과로 나타난다.
 
 ::: 명제 6
 $\omega\circ\omega=\id$이다. 따라서 $\omega(h_k)=e_k$이고, $\lambda\vdash k$인 $h_\lambda$들은 $\Lambda_A^k$의 $A$-basis이며, $\Lambda_A=A[h_1,h_2,\ldots]$이고 $h_1,h_2,\ldots$는 $A$ 위에서 algebraically independent이다. 또 $\Lambda_{A,n}=A[\rho_n(h_1),\ldots,\rho_n(h_n)]$이고 $\rho_n(h_1),\ldots,\rho_n(h_n)$은 $A$ 위에서 algebraically independent이다.
@@ -152,7 +152,7 @@ $\omega(h_k)=e_k$임을 $k$에 대한 귀납법으로 보이자. $k=0$인 경우
 
 $$0=\sum_{r=0}^k(-1)^rh_r\omega(h_{k-r})=\omega(h_k)+\sum_{r=1}^k(-1)^rh_re_{k-r}$$
 
-이다. 한편 식 (1)에서 $r$을 $k-r$로 바꾸고 $(-1)^k$를 곱하면 $\sum_{r=0}^k(-1)^rh_re_{k-r}=0$이므로 $\omega(h_k)=e_k$를 얻는다. 따라서 $\omega\circ\omega$는 모든 $e_k$를 고정하고 $\omega\circ\omega=\id$이다. $\omega$는 $e_\lambda$를 $h_\lambda$로 옮기는 graded automorphism이므로 $h_\lambda$들에 대한 주장은 [정리 5](#thm5)에서 얻어진다.
+이다. 한편 식 (1)에서 $r$을 $k-r$로 바꾸고 $(-1)^k$를 곱하면 $\sum_{r=0}^k(-1)^rh_re_{k-r}=0$이므로 $\omega(h_k)=e_k$를 얻는다. 따라서 $\omega\circ\omega$는 모든 $e_k$를 고정하고 $\omega\circ\omega=\id$이다. $\omega$는 $e_\lambda$를 $h_\lambda$로 옮기는 graded automorphism이므로 $h_\lambda$들에 대한 주장은 [정리 5](#thm5){: data-lid="7jqmt" }에서 얻어진다.
 
 $\Lambda_{A,n}$의 경우, 식 (1)에 의하여 $\rho_n(e_1),\ldots,\rho_n(e_n)$은 $\rho_n(h_1),\ldots,\rho_n(h_n)$의 정수계수 polynomial이므로 후자는 $\Lambda_{A,n}$을 생성한다. 즉 $\rho_n(e_i)\mapsto\rho_n(h_i)$로 주어지는 $A$-algebra homomorphism $\theta:\Lambda_{A,n}\rightarrow\Lambda_{A,n}$은 surjective이다. $A=\mathbb{Z}$일 때, 각각의 $\Lambda_n^k$은 finite rank의 free abelian group이므로 $\theta$의 surjectivity로부터 $\Lambda_n^k$에서 $\theta$의 행렬식은 $\pm 1$이다. 일반적인 $A$에 대한 $\theta$의 행렬은 이 정수행렬의 image이므로 $\theta$는 isomorphism이고, 따라서 $\rho_n(h_1),\ldots,\rho_n(h_n)$은 algebraically independent이다.
 :::
@@ -204,7 +204,7 @@ $$h_k=\sum_{\lambda\vdash k}z_\lambda^{-1}p_\lambda,\qquad e_k=\sum_{\lambda\vda
 3. $A$는 $\mathbb{Q}$-algebra이다.
 :::
 ::: 증명
-[명제 7](#prop7)에 의하여 $\omega(p_\lambda)=\prod_i(-1)^{\lambda_i-1}p_{\lambda_i}=\varepsilon_\lambda p_\lambda$이다. 또 formal power series로서
+[명제 7](#prop7){: data-lid="nxhoy" }에 의하여 $\omega(p_\lambda)=\prod_i(-1)^{\lambda_i-1}p_{\lambda_i}=\varepsilon_\lambda p_\lambda$이다. 또 formal power series로서
 
 $$H(\t)=\prod_{i\geq 1}\exp\left(\sum_{r\geq 1}\frac{\x_i^r\t^r}{r}\right)=\exp\left(\sum_{r\geq 1}\frac{p_r\t^r}{r}\right)=\prod_{r\geq 1}\sum_{m\geq 0}\frac{p_r^m\t^{rm}}{r^mm!}$$
 
@@ -212,19 +212,19 @@ $$H(\t)=\prod_{i\geq 1}\exp\left(\sum_{r\geq 1}\frac{\x_i^r\t^r}{r}\right)=\exp\
 
 셋째 조건을 가정하면 방금 보인 식에 의하여 $h_k$들이 $p_i$들의 polynomial이므로 첫째 조건이 성립한다. 즉 $p_\lambda$들은 $\Lambda_A^k$을 생성한다. $A=\mathbb{Q}$일 때 그 개수는 크기가 $k$인 partition의 개수, 즉 $\dim\Lambda_\mathbb{Q}^k$과 같으므로 이들은 basis이다. 일반적인 $\mathbb{Q}$-algebra $A$에 대해서는 $\Lambda_A\cong A\otimes_\mathbb{Q}\Lambda_\mathbb{Q}$이므로 둘째 조건이 성립한다. 둘째 조건이 첫째 조건을 함의하는 것은 자명하다.
 
-이제 첫째 조건을 가정하고, 모든 정수 $k\geq 1$이 $A$에서 가역임을 보이자. $I=\bigoplus_{k\geq 1}\Lambda_A^k$라 하면 [정리 5](#thm5)에 의하여 $\Lambda_A$는 $e_i$들을 변수로 갖는 polynomial ring이므로 $I/I^2$의 degree $k$ 성분은 $e_k$의 class로 생성되는 rank $1$의 free $A$-module이다. [명제 7](#prop7)의 둘째 식에서 $1\leq r\leq k-1$인 항은 $I^2$에 속하므로
+이제 첫째 조건을 가정하고, 모든 정수 $k\geq 1$이 $A$에서 가역임을 보이자. $I=\bigoplus_{k\geq 1}\Lambda_A^k$라 하면 [정리 5](#thm5){: data-lid="whjpp" }에 의하여 $\Lambda_A$는 $e_i$들을 변수로 갖는 polynomial ring이므로 $I/I^2$의 degree $k$ 성분은 $e_k$의 class로 생성되는 rank $1$의 free $A$-module이다. [명제 7](#prop7){: data-lid="642fp" }의 둘째 식에서 $1\leq r\leq k-1$인 항은 $I^2$에 속하므로
 
 $$p_k\equiv(-1)^{k-1}ke_k\pmod{I^2}$$
 
 이다. 첫째 조건에 의하여 $e_k$는 $p_\lambda$들의 $A$-계수 일차결합인데, $\ell(\lambda)\geq 2$인 $p_\lambda$는 $I^2$에 속하므로 어떤 $a\in A$에 대하여 $e_k\equiv ap_k\equiv(-1)^{k-1}ake_k\pmod{I^2}$이다. 따라서 $(-1)^{k-1}ak=1$이고 $k$는 $A$에서 가역이다.
 :::
 
-같은 논증으로 $\rho_n(p_1),\ldots,\rho_n(p_n)$은 $\Lambda_{\mathbb{Q},n}$을 생성하고 $\mathbb{Q}$ 위에서 algebraically independent이다. [명제 7](#prop7)에 의하여 $\rho_n(e_1),\ldots,\rho_n(e_n)$이 이들의 유리수 계수 polynomial이고, degree $k$에서 이들의 monomial의 개수가 $\dim\Lambda_{\mathbb{Q},n}^k$과 같기 때문이다.
+같은 논증으로 $\rho_n(p_1),\ldots,\rho_n(p_n)$은 $\Lambda_{\mathbb{Q},n}$을 생성하고 $\mathbb{Q}$ 위에서 algebraically independent이다. [명제 7](#prop7){: data-lid="aqo70" }에 의하여 $\rho_n(e_1),\ldots,\rho_n(e_n)$이 이들의 유리수 계수 polynomial이고, degree $k$에서 이들의 monomial의 개수가 $\dim\Lambda_{\mathbb{Q},n}^k$과 같기 때문이다.
 
 ::: 예시 9
 $\Lambda^2$에서 $p_{(1,1)}=e_1^2$이고 $p_{(2)}=e_1^2-2e_2$이다. $e_{(1,1)}=e_1^2$과 $e_{(2)}=e_2$가 $\Lambda^2$의 basis이므로, $p_{(1,1)}$과 $p_{(2)}$가 생성하는 subgroup은 $\Lambda^2$에서 index가 $2$이다. 이들은 $\mathbb{Z}$ 위에서 일차독립이지만, $A=\mathbb{F}_2$에서는 $p_{(1,1)}=p_{(2)}$가 되어 일차독립조차 아니다.
 
-Degree $3$에서 $z_{(3)}=3$, $z_{(2,1)}=2$, $z_{(1,1,1)}=6$이므로 [정리 8](#thm8)의 식은
+Degree $3$에서 $z_{(3)}=3$, $z_{(2,1)}=2$, $z_{(1,1,1)}=6$이므로 [정리 8](#thm8){: data-lid="2abuj" }의 식은
 
 $$h_3=\frac{1}{3}p_3+\frac{1}{2}p_2p_1+\frac{1}{6}p_1^3,\qquad e_3=\frac{1}{3}p_3-\frac{1}{2}p_2p_1+\frac{1}{6}p_1^3$$
 

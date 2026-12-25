@@ -110,7 +110,7 @@ $$\sum_{j=1}^s (p\iota_j)(\pi_jq)=p\Bigl(\sum_{j=1}^s\iota_j\pi_j\Bigr)q=pq=\id_
 끝으로 $N_j$가 indecomposable이라 하자. $N_j=f(M)\oplus\ker e$인데 $f(M)\cong M\neq 0$이므로 indecomposable의 정의에 의하여 $\ker e=0$, 곧 $f(M)=N_j$이다. 따라서 $f$는 isomorphism이고, $h=\theta f^{-1}$ 또한 isomorphism이다.
 :::
 
-위 보조정리에서 $N$은 indecomposable일 필요가 없다. 한 module의 두 indecomposable decomposition이 주어지면, 첫째 분해의 각 인자는 이 module의 indecomposable direct summand이므로 [보조정리 5](#lem5)를 둘째 분해에 적용하여 이와 isomorphic한 인자를 둘째 분해에서 찾을 수 있다. 분해의 유일성은 이렇게 찾은 인자를 하나씩 떼어내는 귀납으로 증명한다.
+위 보조정리에서 $N$은 indecomposable일 필요가 없다. 한 module의 두 indecomposable decomposition이 주어지면, 첫째 분해의 각 인자는 이 module의 indecomposable direct summand이므로 [보조정리 5](#lem5){: data-lid="mt9ng" }를 둘째 분해에 적용하여 이와 isomorphic한 인자를 둘째 분해에서 찾을 수 있다. 분해의 유일성은 이렇게 찾은 인자를 하나씩 떼어내는 귀납으로 증명한다.
 
 ::: 정리 6
 (Krull–Schmidt) $M$이 nonzero 유한 길이 $A$-module이면, $M$은 유한개의 indecomposable submodule들의 direct sum
@@ -148,7 +148,7 @@ $$M_2\oplus\cdots\oplus M_r\cong N_2\oplus\cdots\oplus N_s$$
 이 정리가 보장하는 유일성 덕분에, 유한차원 representation $V$에 대하여 그 분해에 나타나는 indecomposable들의 isomorphism class와 각각의 중복도가 $V$의 불변량으로 잘 정의된다. 따라서 $\Rep(Q)$의 유한차원 대상을 이해하는 문제는 indecomposable representation들을 isomorphism을 무시하고 분류하는 문제로 환원된다. 예시 2에서 본 $V$까지 포함하여 선형 $A_2$ quiver의 indecomposable은 두 simple representation과 한 개의 비simple indecomposable로 이루어지며, 이러한 분류가 모든 quiver에 대하여 가능한지, 가능하다면 그 목록이 무엇인지가 다음 논의의 주제이다.
 
 ::: 참고 7
-Krull–Schmidt 정리는 indecomposable들의 isomorphism class를 유한차원 representation 이론의 기본 단위로 확정한다. 이 단위 위에서 indecomposable들 사이의 morphism을 체계적으로 기술하는 것이 *Auslander–Reiten theory*이다. 또한 어떤 connected quiver $Q$가 유한개의 indecomposable representation만을 가지는지, 곧 *representation-finite*인지를 묻는 문제의 답이 *Gabriel의 정리*로, $Q$에서 arrow의 방향을 잊은 그래프, 곧 $Q$의 *underlying graph*가 type $A$, $D$, $E$의 Dynkin diagram일 때에 한정된다 ([\[리 이론\] §Borel subgroup, ⁋정의 1](/ko/math/lie_theory/borel_subgroup#def1)). 두 이론 모두 분해의 존재성과 유일성을 전제로 indecomposable의 세계를 분석하므로, 이 글의 결과가 그 출발점에 놓인다.
+Krull–Schmidt 정리는 indecomposable들의 isomorphism class를 유한차원 representation 이론의 기본 단위로 확정한다. 이 단위 위에서 indecomposable들 사이의 morphism을 체계적으로 기술하는 것이 *Auslander–Reiten theory*이다. 또한 어떤 connected quiver $Q$가 유한개의 indecomposable representation만을 가지는지, 곧 *representation-finite*인지를 묻는 문제의 답이 *Gabriel의 정리*로, $Q$에서 arrow의 방향을 잊은 그래프, 곧 $Q$의 *underlying graph*가 type $A$, $D$, $E$의 Dynkin diagram일 때에 한정된다 ([\[리 이론\] §Borel subgroup, ⁋정의 1](/ko/math/lie_theory/borel_subgroup#def1){: data-lid="uf7pr" }). 두 이론 모두 분해의 존재성과 유일성을 전제로 indecomposable의 세계를 분석하므로, 이 글의 결과가 그 출발점에 놓인다.
 :::
 
 ---

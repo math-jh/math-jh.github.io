@@ -194,7 +194,7 @@ $$\Omega^1_{\mathbb{P}^1 \times \mathbb{P}^1}(\log D) = \pr_1^\ast \Omega^1_{\ma
 :::
 
 ::: 참고 12
-[명제 8](#prop8){: data-lid="ggna0" }은 smooth toric variety를 가정하였다. 일반적인 toric variety $X_\Sigma$에 대해서는 smooth locus의 inclusion $j:U\hookrightarrow X_\Sigma$를 사용하여 $\widehat{\Omega}^1_{X_\Sigma}(\log D)=j_\ast\Omega^1_U(\log D\vert_U)$로 정의한다. $U$는 $\Sigma$의 smooth cone들이 이루는 fan의 toric variety이므로 [명제 8](#prop8)에 의해 $\Omega^1_U(\log D\vert_U)\cong M\otimes_\mathbb{Z}\mathcal{O}_U$이다. $X_\Sigma$는 normal이고 $X_\Sigma\setminus U$의 codimension은 $2$ 이상이므로 $j_\ast\mathcal{O}_U=\mathcal{O}_{X_\Sigma}$이고, 따라서 $\widehat{\Omega}^1_{X_\Sigma}(\log D)\cong M\otimes_\mathbb{Z}\mathcal{O}_{X_\Sigma}$이다. 자세한 논의는 Cox-Little-Schenck의 §8.1–8.2 참고.
+[명제 8](#prop8){: data-lid="ggna0" }은 smooth toric variety를 가정하였다. 일반적인 toric variety $X_\Sigma$에 대해서는 smooth locus의 inclusion $j:U\hookrightarrow X_\Sigma$를 사용하여 $\widehat{\Omega}^1_{X_\Sigma}(\log D)=j_\ast\Omega^1_U(\log D\vert_U)$로 정의한다. $U$는 $\Sigma$의 smooth cone들이 이루는 fan의 toric variety이므로 [명제 8](#prop8){: data-lid="n3tp3" }에 의해 $\Omega^1_U(\log D\vert_U)\cong M\otimes_\mathbb{Z}\mathcal{O}_U$이다. $X_\Sigma$는 normal이고 $X_\Sigma\setminus U$의 codimension은 $2$ 이상이므로 $j_\ast\mathcal{O}_U=\mathcal{O}_{X_\Sigma}$이고, 따라서 $\widehat{\Omega}^1_{X_\Sigma}(\log D)\cong M\otimes_\mathbb{Z}\mathcal{O}_{X_\Sigma}$이다. 자세한 논의는 Cox-Little-Schenck의 §8.1–8.2 참고.
 :::
 
 ## 표준 인자의 fan-이론적 공식

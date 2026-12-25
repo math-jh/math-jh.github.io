@@ -22,11 +22,11 @@ Smooth projective curve들 사이의 birational map은 언제나 isomorphism이�
 
 ## 곡선의 교차수와 arithmetic genus
 
-두 divisor의 intersection number $C\cdot D$는 [\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋정의 1](/ko/math/algebraic_varieties/riemann_roch_surfaces#def1)에서 Euler characteristic으로 정의하였고, 이는 symmetric이고 bilinear하며 linear equivalence에 의해서만 결정된다 ([\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋명제 2](/ko/math/algebraic_varieties/riemann_roch_surfaces#prop2)). 또 $C$와 $D$가 공통의 component를 갖지 않는 curve이면
+두 divisor의 intersection number $C\cdot D$는 [\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋정의 1](/ko/math/algebraic_varieties/riemann_roch_surfaces#def1){: data-lid="ej1oa" }에서 Euler characteristic으로 정의하였고, 이는 symmetric이고 bilinear하며 linear equivalence에 의해서만 결정된다 ([\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋명제 2](/ko/math/algebraic_varieties/riemann_roch_surfaces#prop2){: data-lid="lsaj5" }). 또 $C$와 $D$가 공통의 component를 갖지 않는 curve이면
 
 $$C\cdot D=\rchi(\mathcal{O}_{C\cap D})=\sum_{p\in C\cap D}(C\cdot D)_p,\qquad (C\cdot D)_p=\dim_\mathbb{K}\mathcal{O}_{X,p}/(f,g)\tag{1}$$
 
-이다. 여기서 $f$와 $g$는 각각 $C$와 $D$의 $p$에서의 local equation이다. 우리는 singular curve를 다루어야 하므로, smooth curve에 대하여 알려진 성질들을 먼저 임의의 curve로 옮겨 둔다. Curve $C$의 *arithmetic genus<sub>산술종수</sub>*는 $p_a(C)=1-\rchi(\mathcal{O}_C)$이다 ([\[스킴\] §스킴의 층 코호몰로지, ⁋정의 18](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#def18)).
+이다. 여기서 $f$와 $g$는 각각 $C$와 $D$의 $p$에서의 local equation이다. 우리는 singular curve를 다루어야 하므로, smooth curve에 대하여 알려진 성질들을 먼저 임의의 curve로 옮겨 둔다. Curve $C$의 *arithmetic genus<sub>산술종수</sub>*는 $p_a(C)=1-\rchi(\mathcal{O}_C)$이다 ([\[스킴\] §스킴의 층 코호몰로지, ⁋정의 18](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#def18){: data-lid="yjx1u" }).
 
 ::: 명제 1
 Surface $X$ 위의 curve $C$와 divisor $D$에 대하여 다음이 성립한다. 
@@ -43,13 +43,13 @@ Surface $X$ 위의 curve $C$와 divisor $D$에 대하여 다음이 성립한다.
 
     이다. Exact sequence $0\rightarrow\mathcal{O}_X(-C)\rightarrow\mathcal{O}_X\rightarrow\mathcal{O}_C\rightarrow0$과 여기에 $\mathcal{O}_X(-D)$를 tensor한 것으로부터 첫 번째 괄호는 $\rchi(\mathcal{O}_C)$, 두 번째 괄호는 $\rchi(\mathcal{O}_X(-D)\vert_C)$이다. 
 
-    이제 $C$가 irreducible이라 하고 $\mathcal{L}=\mathcal{O}_X(D)\vert_C$라 하자. $\mathcal{S}=\nu_\ast\mathcal{O}_{C^\nu}/\mathcal{O}_C$는 유한개의 점에서만 nonzero이므로 line bundle을 tensor해도 그 length $\delta$가 변하지 않는다. $\nu$는 finite이므로 [\[스킴\] §스킴의 층 코호몰로지, ⁋따름정리 4](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#cor4)와 projection formula로부터
+    이제 $C$가 irreducible이라 하고 $\mathcal{L}=\mathcal{O}_X(D)\vert_C$라 하자. $\mathcal{S}=\nu_\ast\mathcal{O}_{C^\nu}/\mathcal{O}_C$는 유한개의 점에서만 nonzero이므로 line bundle을 tensor해도 그 length $\delta$가 변하지 않는다. $\nu$는 finite이므로 [\[스킴\] §스킴의 층 코호몰로지, ⁋따름정리 4](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#cor4){: data-lid="95fjz" }와 projection formula로부터
 
     $$\rchi(\mathcal{O}_C)=\rchi(\mathcal{O}_{C^\nu})-\delta,\qquad \rchi(\mathcal{L}^{-1})=\rchi(\nu^\ast\mathcal{L}^{-1})-\delta$$
 
-    이다. 두 식을 빼고 [\[대수다양체\] §곡선에서의 리만-로흐 정리, ⁋명제 3](/ko/math/algebraic_varieties/riemann_roch_theorem#prop3)을 $C^\nu$에 적용하면 $D\cdot C=\rchi(\mathcal{O}_{C^\nu})-\rchi(\nu^\ast\mathcal{L}^{-1})=\deg\nu^\ast\mathcal{L}$을 얻는다. 
+    이다. 두 식을 빼고 [\[대수다양체\] §곡선에서의 리만-로흐 정리, ⁋명제 3](/ko/math/algebraic_varieties/riemann_roch_theorem#prop3){: data-lid="fvtnr" }을 $C^\nu$에 적용하면 $D\cdot C=\rchi(\mathcal{O}_{C^\nu})-\rchi(\nu^\ast\mathcal{L}^{-1})=\deg\nu^\ast\mathcal{L}$을 얻는다. 
 
-2. [\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋명제 4](/ko/math/algebraic_varieties/riemann_roch_surfaces#prop4)를 divisor $-C$에 적용하면
+2. [\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋명제 4](/ko/math/algebraic_varieties/riemann_roch_surfaces#prop4){: data-lid="c3eyl" }를 divisor $-C$에 적용하면
 
     $$\rchi(\mathcal{O}_C)=\rchi(\mathcal{O}_X)-\rchi(\mathcal{O}_X(-C))=-\frac{1}{2}(-C)\cdot(-C-K_X)=-\frac{1}{2}(C^2+K_X\cdot C)$$
 
@@ -60,7 +60,7 @@ Surface $X$ 위의 curve $C$와 divisor $D$에 대하여 다음이 성립한다.
 4. $C$를 component로 갖지 않는 effective divisor $D'$와 $a\geq0$에 대하여 $D=aC+D'$이라 적자. $D'\neq0$이면 식 (1)에 의하여 $C\cdot D'\geq0$이므로 $C\cdot D=aC^2+C\cdot D'\geq0$이다. 
 :::
 
-둘째 결과는 smooth irreducible curve에 대한 [\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋보조정리 3](/ko/math/algebraic_varieties/riemann_roch_surfaces#lem3)에서 genus를 arithmetic genus로 바꾼 것이다. 좌변이 짝수이므로 모든 curve에 대하여 $C^2+K_X\cdot C$는 짝수이다. 
+둘째 결과는 smooth irreducible curve에 대한 [\[대수다양체\] §곡면에서의 리만-로흐 정리, ⁋보조정리 3](/ko/math/algebraic_varieties/riemann_roch_surfaces#lem3){: data-lid="8o66a" }에서 genus를 arithmetic genus로 바꾼 것이다. 좌변이 짝수이므로 모든 curve에 대하여 $C^2+K_X\cdot C$는 짝수이다. 
 
 ## 점의 blowup
 
@@ -68,11 +68,11 @@ Surface $X$의 점 $p$를 고정하자. $p$의 충분히 작은 affine open neig
 
 $$\pi:\widetilde{X}=\Bl_pX=\rProj_X\Bigl(\bigoplus_{n\geq0}\mathcal{I}_p^n\Bigr)\rightarrow X$$
 
-이다 ([\[스킴\] §준연접층, ⁋정의 23](/ko/math/scheme_theory/quasicoherent_sheaves#def23)). $X\setminus\{p\}$에서는 $\mathcal{I}_p=\mathcal{O}_X$이므로 $\pi$는 그 위에서 isomorphism이다. $U$ 위에서는 degree $1$의 원소 $x,y$에 해당하는 두 affine open subset
+이다 ([\[스킴\] §준연접층, ⁋정의 23](/ko/math/scheme_theory/quasicoherent_sheaves#def23){: data-lid="wahqr" }). $X\setminus\{p\}$에서는 $\mathcal{I}_p=\mathcal{O}_X$이므로 $\pi$는 그 위에서 isomorphism이다. $U$ 위에서는 degree $1$의 원소 $x,y$에 해당하는 두 affine open subset
 
 $$U_x=\Spec A\Bigl[\frac{y}{x}\Bigr],\qquad U_y=\Spec A\Bigl[\frac{x}{y}\Bigr]$$
 
-이 $\pi^{-1}(U)$를 덮는다. 여기서 $A[y/x]$와 $A[x/y]$는 $A$의 fraction field의 subring이다. $X=\mathbb{A}^2$인 경우 이는 [\[대수다양체\] §유리사상, ⁋예시 12](/ko/math/algebraic_varieties/rational_maps#ex12)의 blowup이다. 
+이 $\pi^{-1}(U)$를 덮는다. 여기서 $A[y/x]$와 $A[x/y]$는 $A$의 fraction field의 subring이다. $X=\mathbb{A}^2$인 경우 이는 [\[대수다양체\] §유리사상, ⁋예시 12](/ko/math/algebraic_varieties/rational_maps#ex12){: data-lid="vyycl" }의 blowup이다. 
 
 ::: 보조정리 2
 점의 blowup $\pi:\widetilde{X}\rightarrow X$에 대하여 다음이 성립한다. 
@@ -92,19 +92,19 @@ $$U_x=\Spec A\Bigl[\frac{y}{x}\Bigr],\qquad U_y=\Spec A\Bigl[\frac{x}{y}\Bigr]$$
 
     $q$가 $p$ 위에 있지 않을 때에는 $\pi$가 local isomorphism이므로 $\widetilde{X}$는 모든 점에서 smooth이고 $2$차원이다. 두 chart는 integral이고 서로 만나므로 $\widetilde{X}$는 connected이다. $X$ 위의 very ample line bundle $\mathcal{O}_X(1)$에 대하여 충분히 큰 $d$를 택하면 $\mathcal{I}_p(d)$가 유한개의 global section으로 생성되고, 이는 전사 $\mathcal{O}_X(-d)^{N+1}\rightarrow\mathcal{I}_p$를 준다. 이것이 유도하는 graded algebra의 전사 $\operatorname{Sym}(\mathcal{O}_X(-d)^{N+1})\rightarrow\bigoplus\mathcal{I}_p^n$으로부터 closed embedding $\widetilde{X}\hookrightarrow X\times\mathbb{P}^N$을 얻으므로 $\widetilde{X}$는 projective이다. 
 
-2. $U_x$에서 $y=x\cdot(y/x)$이므로 $\mathcal{I}_p\cdot\mathcal{O}_{\widetilde{X}}$는 $x$로 생성되고, 비슷하게 $U_y$에서는 $y$로 생성된다. 따라서 이는 invertible이고, 대응되는 effective divisor $E$는 $U_x$에서 $\Spec B/xB=\Spec\mathbb{K}[t]$, $U_y$에서 $\Spec\mathbb{K}[t^{-1}]$이다. 이들을 붙이면 $E\cong\mathbb{P}^1$을 얻는다. $\mathcal{O}_{\widetilde{X}}(-E)\vert_E$는 $U_x\cap E$에서 $x$로, $U_y\cap E$에서 $y$로 생성되고 $y=tx$이므로, 그 global section $x$는 $t^{-1}=0$인 점에서만 order $1$로 소멸한다. 따라서 이 line bundle은 $\mathcal{O}(1)$이고, 서로 다른 점에서 소멸하는 section $x,y$는 $2$차원 공간 $H^0(\mathbb{P}^1,\mathcal{O}(1))$의 basis이다. [명제 1](#prop1)에 의하여 $E^2=\deg\mathcal{O}_{\widetilde{X}}(E)\vert_E=-1$이다. 
+2. $U_x$에서 $y=x\cdot(y/x)$이므로 $\mathcal{I}_p\cdot\mathcal{O}_{\widetilde{X}}$는 $x$로 생성되고, 비슷하게 $U_y$에서는 $y$로 생성된다. 따라서 이는 invertible이고, 대응되는 effective divisor $E$는 $U_x$에서 $\Spec B/xB=\Spec\mathbb{K}[t]$, $U_y$에서 $\Spec\mathbb{K}[t^{-1}]$이다. 이들을 붙이면 $E\cong\mathbb{P}^1$을 얻는다. $\mathcal{O}_{\widetilde{X}}(-E)\vert_E$는 $U_x\cap E$에서 $x$로, $U_y\cap E$에서 $y$로 생성되고 $y=tx$이므로, 그 global section $x$는 $t^{-1}=0$인 점에서만 order $1$로 소멸한다. 따라서 이 line bundle은 $\mathcal{O}(1)$이고, 서로 다른 점에서 소멸하는 section $x,y$는 $2$차원 공간 $H^0(\mathbb{P}^1,\mathcal{O}(1))$의 basis이다. [명제 1](#prop1){: data-lid="nv1fa" }에 의하여 $E^2=\deg\mathcal{O}_{\widetilde{X}}(E)\vert_E=-1$이다. 
 
-3. $A_\mathfrak{m}$이 regular이고 $A/\mathfrak{m}^j\cong A_\mathfrak{m}/\mathfrak{m}^jA_\mathfrak{m}$이므로, $\bigoplus\mathfrak{m}^j/\mathfrak{m}^{j+1}$은 $x$와 $y$의 class를 변수로 하는 polynomial ring이다 ([\[가환대수학\] §힐베르트-사무엘 함수, ⁋명제 17](/ko/math/commutative_algebra/hilbert-samuel_function#prop17)). 따라서 $0$이 아닌 $k$차 homogeneous polynomial $f_k\in\mathbb{K}[\x,\y]$와 $f'\in\mathfrak{m}^{k+1}$이 존재하여 $f=f_k(x,y)+f'$이다. $\mathfrak{m}^{k+1}\subset x^{k+1}A[t]$이므로, $U_x$에서 적당한 $h\in A[t]$에 대하여
+3. $A_\mathfrak{m}$이 regular이고 $A/\mathfrak{m}^j\cong A_\mathfrak{m}/\mathfrak{m}^jA_\mathfrak{m}$이므로, $\bigoplus\mathfrak{m}^j/\mathfrak{m}^{j+1}$은 $x$와 $y$의 class를 변수로 하는 polynomial ring이다 ([\[가환대수학\] §힐베르트-사무엘 함수, ⁋명제 17](/ko/math/commutative_algebra/hilbert-samuel_function#prop17){: data-lid="4wzin" }). 따라서 $0$이 아닌 $k$차 homogeneous polynomial $f_k\in\mathbb{K}[\x,\y]$와 $f'\in\mathfrak{m}^{k+1}$이 존재하여 $f=f_k(x,y)+f'$이다. $\mathfrak{m}^{k+1}\subset x^{k+1}A[t]$이므로, $U_x$에서 적당한 $h\in A[t]$에 대하여
 
     $$\pi^\ast f=x^k\bigl(f_k(1,t)+xh\bigr)\tag{2}$$
 
     이다. $E$ 위에서, 곧 $B/xB=\mathbb{K}[t]$에서 $f_k(1,t)\neq0$이므로 괄호 안의 함수는 $E$에서 항등적으로 소멸하지 않는다. 
 
-4. $V\subseteq X$를 open subset이라 하자. $\mathcal{O}_{\widetilde{X}}(mE)$의 $\pi^{-1}(V)$ 위의 section은 $V\setminus\{p\}$에서 regular인 유리함수이다. $X$는 normal이므로 nonzero principal ideal의 associated prime은 모두 codimension $1$이고 ([\[가환대수학\] §정칙국소환, ⁋정리 10](/ko/math/commutative_algebra/regular_local_rings#thm10)), 따라서 [\[가환대수학\] §정칙국소환, ⁋명제 7](/ko/math/commutative_algebra/regular_local_rings#prop7)에 의하여 이 함수는 $V$ 전체에서 regular이다. 거꾸로 $V$에서 regular인 함수의 pullback은 $\mathcal{O}_{\widetilde{X}}(mE)$의 section이므로 첫째 식을 얻는다. $\mathcal{O}_{\widetilde{X}}(-mE)$의 section은 이들 가운데 $E$를 따른 order가 $m$ 이상인 것이므로 3에 의하여 둘째 식이 성립한다. 
+4. $V\subseteq X$를 open subset이라 하자. $\mathcal{O}_{\widetilde{X}}(mE)$의 $\pi^{-1}(V)$ 위의 section은 $V\setminus\{p\}$에서 regular인 유리함수이다. $X$는 normal이므로 nonzero principal ideal의 associated prime은 모두 codimension $1$이고 ([\[가환대수학\] §정칙국소환, ⁋정리 10](/ko/math/commutative_algebra/regular_local_rings#thm10){: data-lid="yrvdw" }), 따라서 [\[가환대수학\] §정칙국소환, ⁋명제 7](/ko/math/commutative_algebra/regular_local_rings#prop7){: data-lid="ezczm" }에 의하여 이 함수는 $V$ 전체에서 regular이다. 거꾸로 $V$에서 regular인 함수의 pullback은 $\mathcal{O}_{\widetilde{X}}(mE)$의 section이므로 첫째 식을 얻는다. $\mathcal{O}_{\widetilde{X}}(-mE)$의 section은 이들 가운데 $E$를 따른 order가 $m$ 이상인 것이므로 3에 의하여 둘째 식이 성립한다. 
 
-    셋째 주장은 $U$ 위에서만 확인하면 된다. $\pi^{-1}(U)$는 두 affine open subset $U_x,U_y$로 덮이므로 [\[스킴\] §스킴의 층 코호몰로지, ⁋따름정리 5](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#cor5)에 의하여 $i\geq2$이면 $H^i(\pi^{-1}(U),\mathcal{O})=0$이고, $H^1$은 $A[t,t^{-1}]$을 $A[t]+A[t^{-1}]$로 나눈 것이다. 여기서 $t=y/x$이고 모든 ring은 fraction field의 subring이다. $A[t,t^{-1}]$의 원소는 $\sum a_it^i$ 꼴이므로 이 quotient는 $0$이다. 
+    셋째 주장은 $U$ 위에서만 확인하면 된다. $\pi^{-1}(U)$는 두 affine open subset $U_x,U_y$로 덮이므로 [\[스킴\] §스킴의 층 코호몰로지, ⁋따름정리 5](/ko/math/scheme_theory/sheaf_cohomology_of_schemes#cor5){: data-lid="378mi" }에 의하여 $i\geq2$이면 $H^i(\pi^{-1}(U),\mathcal{O})=0$이고, $H^1$은 $A[t,t^{-1}]$을 $A[t]+A[t^{-1}]$로 나눈 것이다. 여기서 $t=y/x$이고 모든 ring은 fraction field의 subring이다. $A[t,t^{-1}]$의 원소는 $\sum a_it^i$ 꼴이므로 이 quotient는 $0$이다. 
 
-5. Projection formula와 4에 의하여 $\pi_\ast\pi^\ast\mathcal{L}=\mathcal{L}$이고 $i>0$이면 $R^i\pi_\ast\pi^\ast\mathcal{L}=0$이다. 이제 Leray spectral sequence를 적용하면 된다 ([\[대수다양체\] §층 코호몰로지, ⁋명제 19](/ko/math/algebraic_varieties/sheaf_cohomology#prop19)). 
+5. Projection formula와 4에 의하여 $\pi_\ast\pi^\ast\mathcal{L}=\mathcal{L}$이고 $i>0$이면 $R^i\pi_\ast\pi^\ast\mathcal{L}=0$이다. 이제 Leray spectral sequence를 적용하면 된다 ([\[대수다양체\] §층 코호몰로지, ⁋명제 19](/ko/math/algebraic_varieties/sheaf_cohomology#prop19){: data-lid="cjcat" }). 
 :::
 
 $E$를 $\pi$의 *exceptional curve*라 부른다. $E^2<0$이라는 것은 $E$가 $\widetilde{X}$ 안에서 움직이지 않는다는 것을 뜻한다. $E$와 linearly equivalent한 curve $D\neq E$가 있다고 하자. $E$가 $D$의 component가 아니면 식 (1)에 의하여 $E^2=E\cdot D\geq0$이 되어 모순이고, $E$가 $D$의 component이면 $D-E$는 $0$과 linearly equivalent한 nonzero effective divisor가 되는데 projective surface에는 이러한 divisor가 없다. 
@@ -115,13 +115,13 @@ $E$를 $\pi$의 *exceptional curve*라 부른다. $E^2<0$이라는 것은 $E$가
 Surface $X$ 위의 curve $C$와 점 $p$에 대하여, $C$의 $p$에서의 local equation을 $f\in\mathcal{O}_{X,p}$라 하자. $f\in\mathfrak{m}_p^m$인 가장 큰 정수 $m$을 $C$의 $p$에서의 *multiplicity<sub>중복도</sub>*라 하고 $\mult_p(C)$로 적는다. $\pi:\widetilde{X}\rightarrow X$를 $p$의 blowup이라 하자. Irreducible curve $C$의 *proper transform* $\widetilde{C}$는 $\pi^{-1}(C\setminus\{p\})$의 $\widetilde{X}$에서의 closure이며, 일반적인 curve $C=\sum n_iC_i$에 대해서는 $\widetilde{C}=\sum n_i\widetilde{C}_i$로 정의한다. 
 :::
 
-$p\in C$인 것은 $\mult_p(C)\geq1$인 것과 같고, $C$가 $p$에서 smooth한 것은 $f\not\in\mathfrak{m}_p^2$, 곧 $\mult_p(C)=1$인 것과 같다. $\mult_p(C)=m$일 때 $f$의 $\mathfrak{m}_p^m/\mathfrak{m}_p^{m+1}$에서의 image $f_m(x,y)$를 $f$의 *leading form*이라 부르자. 이것은 [\[대수다양체\] §접공간과 매끄러움, ⁋정의 13](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#def13)의 tangent cone을 정의하는 식이다. $\mathbb{K}$가 algebraically closed이므로 $f_m$은 $m$개의 일차식의 곱이며, 그 각각을 $C$의 $p$에서의 접선으로 생각할 수 있다. $E$의 점들은 $p$를 지나는 방향들에 대응하므로, 다음 명제는 proper transform이 정확히 이 접선 방향들에서 $E$와 만난다는 것을 말해 준다. 
+$p\in C$인 것은 $\mult_p(C)\geq1$인 것과 같고, $C$가 $p$에서 smooth한 것은 $f\not\in\mathfrak{m}_p^2$, 곧 $\mult_p(C)=1$인 것과 같다. $\mult_p(C)=m$일 때 $f$의 $\mathfrak{m}_p^m/\mathfrak{m}_p^{m+1}$에서의 image $f_m(x,y)$를 $f$의 *leading form*이라 부르자. 이것은 [\[대수다양체\] §접공간과 매끄러움, ⁋정의 13](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#def13){: data-lid="hlauj" }의 tangent cone을 정의하는 식이다. $\mathbb{K}$가 algebraically closed이므로 $f_m$은 $m$개의 일차식의 곱이며, 그 각각을 $C$의 $p$에서의 접선으로 생각할 수 있다. $E$의 점들은 $p$를 지나는 방향들에 대응하므로, 다음 명제는 proper transform이 정확히 이 접선 방향들에서 $E$와 만난다는 것을 말해 준다. 
 
 ::: 명제 4
 $m=\mult_p(C)$라 하자. 그럼 $\pi^\ast C=\widetilde{C}+mE$이고, $\widetilde{C}$와 $E\cong\mathbb{P}^1$의 scheme-theoretic intersection은 leading form $f_m$의 zero scheme이다. 특히 $\widetilde{C}\cdot E=m$이다. 또 $\pi$의 restriction $\widetilde{C}\rightarrow C$는 finite morphism이다. 
 :::
 ::: 증명
-[보조정리 2](#lem2)의 3에 의하여 $E$는 $\pi^\ast C$에 정확히 coefficient $m$으로 나타난다. $\pi$는 $E$의 바깥에서 isomorphism이므로 $\pi^\ast C-mE$는 $\widetilde{C}$와 $E$의 바깥에서 일치하고, 두 divisor 모두 $E$를 component로 갖지 않으므로 서로 같다. 식 (2)에 의하여 $\widetilde{C}$의 $U_x$에서의 방정식은 $f_m(1,t)+xh=0$이므로 $E\cap U_x$로의 restriction은 $f_m(1,t)=0$이고, 비슷하게 $U_y$에서는 $f_m(t^{-1},1)=0$이다. 이들은 $\mathbb{P}^1$에서 $m$차 form $f_m$의 zero scheme을 정의하고, 그 length는 $m$이다. 
+[보조정리 2](#lem2){: data-lid="s8lom" }의 3에 의하여 $E$는 $\pi^\ast C$에 정확히 coefficient $m$으로 나타난다. $\pi$는 $E$의 바깥에서 isomorphism이므로 $\pi^\ast C-mE$는 $\widetilde{C}$와 $E$의 바깥에서 일치하고, 두 divisor 모두 $E$를 component로 갖지 않으므로 서로 같다. 식 (2)에 의하여 $\widetilde{C}$의 $U_x$에서의 방정식은 $f_m(1,t)+xh=0$이므로 $E\cap U_x$로의 restriction은 $f_m(1,t)=0$이고, 비슷하게 $U_y$에서는 $f_m(t^{-1},1)=0$이다. 이들은 $\mathbb{P}^1$에서 $m$차 form $f_m$의 zero scheme을 정의하고, 그 length는 $m$이다. 
 
 마지막 주장은 $p$의 근방에서만 확인하면 된다. $m=0$이면 자명하므로 $m\geq1$이라 하자. $f\in\mathfrak{m}^m$이므로 $c_j\in A$가 존재하여 $f=\sum_{j=0}^mc_jx^{m-j}y^j$이고, $f_m(x,y)=\sum c_j(p)x^{m-j}y^j$이다. $\mathbb{K}$는 무한하므로 $x,y$를 linear하게 바꾸어 $c_m(p)=f_m(0,1)\neq0$이라 할 수 있고, $U$를 줄여 $c_m$이 $A$에서 가역이라 할 수 있다. 그럼 $U_y$에서 $s=t^{-1}$로 적을 때 $\widetilde{C}$의 방정식은 $\sum c_js^{m-j}=0$이므로 $\widetilde{C}$는 $s=0$과 만나지 않고, 따라서 $U$ 위에서 $U_x$에 포함된다. $U_x$에서 $\widetilde{C}$의 방정식은 $\sum c_jt^j=0$이고 최고차항의 계수 $c_m$이 가역이므로 $t$는 $A$ 위에서 integral이다. 즉 $\widetilde{C}$의 coordinate ring은 $A$-module로서 $1,t,\ldots,t^{m-1}$로 생성된다. 
 :::
@@ -156,30 +156,30 @@ $\pi:\widetilde{X}\rightarrow X$를 점 $p$의 blowup이라 하고 $E$를 그 ex
     이다. 
 :::
 ::: 증명
-1. $\widetilde{X}\setminus E\cong X\setminus\{p\}$이고 한 점은 codimension $2$이므로, [\[대수다양체\] §인자, ⁋명제 14](/ko/math/algebraic_varieties/divisors#prop14)에 의하여 restriction map $\Pic(X)\rightarrow\Pic(X\setminus\{p\})$는 isomorphism이다. 그럼 restriction map
+1. $\widetilde{X}\setminus E\cong X\setminus\{p\}$이고 한 점은 codimension $2$이므로, [\[대수다양체\] §인자, ⁋명제 14](/ko/math/algebraic_varieties/divisors#prop14){: data-lid="kvyw1" }에 의하여 restriction map $\Pic(X)\rightarrow\Pic(X\setminus\{p\})$는 isomorphism이다. 그럼 restriction map
 
     $$r:\Pic(\widetilde{X})\rightarrow\Pic(\widetilde{X}\setminus E)\cong\Pic(X)$$
 
     은 $r\circ\pi^\ast=\id$를 만족하므로 $\pi^\ast$는 단사이고 $\Pic(\widetilde{X})=\pi^\ast\Pic(X)\oplus\ker r$이다. $\ker r$은 $\widetilde{X}\setminus E$에서 principal인 divisor의 class들로 이루어지므로 $E$로 생성되고, $nE\sim0$이면 $0=nE\cdot E=-n$이므로 $\ker r=\mathbb{Z}E$이다. 
 
-2. 첫째 식은 intersection number의 정의에 [보조정리 2](#lem2)의 5를 적용한 것이다. $\mathcal{O}_X(C)$는 $p$의 근방에서 trivial이므로 $\pi^\ast\mathcal{O}_X(C)\vert_E\cong\mathcal{O}_E$이고, [명제 1](#prop1)에 의하여 $\pi^\ast C\cdot E=0$이다. 
+2. 첫째 식은 intersection number의 정의에 [보조정리 2](#lem2){: data-lid="bww4u" }의 5를 적용한 것이다. $\mathcal{O}_X(C)$는 $p$의 근방에서 trivial이므로 $\pi^\ast\mathcal{O}_X(C)\vert_E\cong\mathcal{O}_E$이고, [명제 1](#prop1){: data-lid="97x4c" }에 의하여 $\pi^\ast C\cdot E=0$이다. 
 
 3. 1과 2에 의하여 $\widetilde{X}$의 divisor $\pi^\ast D+aE$가 $0$과 numerically equivalent한 것은 $D\equiv0$이고 $a=0$인 것과 같다. 
 
-4. $K_{\widetilde{X}}$와 $\pi^\ast K_X$는 $E$의 바깥에서 일치하므로 1에 의하여 적당한 $a\in\mathbb{Z}$에 대하여 $K_{\widetilde{X}}\sim\pi^\ast K_X+aE$이다. $E\cong\mathbb{P}^1$에 [명제 1](#prop1)의 2를 적용하면 $-2=E^2+K_{\widetilde{X}}\cdot E=-1-a$이므로 $a=1$이고, $K_{\widetilde{X}}^2=K_X^2+E^2=K_X^2-1$이다. 
+4. $K_{\widetilde{X}}$와 $\pi^\ast K_X$는 $E$의 바깥에서 일치하므로 1에 의하여 적당한 $a\in\mathbb{Z}$에 대하여 $K_{\widetilde{X}}\sim\pi^\ast K_X+aE$이다. $E\cong\mathbb{P}^1$에 [명제 1](#prop1){: data-lid="ha8et" }의 2를 적용하면 $-2=E^2+K_{\widetilde{X}}\cdot E=-1-a$이므로 $a=1$이고, $K_{\widetilde{X}}^2=K_X^2+E^2=K_X^2-1$이다. 
 
-5. [명제 4](#prop4)에 의하여 $\widetilde{C}\sim\pi^\ast C-mE$, $\widetilde{D}\sim\pi^\ast D-m'E$이므로 앞의 두 식은 2와 4에서 바로 나온다. 이로부터
+5. [명제 4](#prop4){: data-lid="r8s1q" }에 의하여 $\widetilde{C}\sim\pi^\ast C-mE$, $\widetilde{D}\sim\pi^\ast D-m'E$이므로 앞의 두 식은 2와 4에서 바로 나온다. 이로부터
 
     $$2p_a(\widetilde{C})-2=\widetilde{C}^2+K_{\widetilde{X}}\cdot\widetilde{C}=C^2+K_X\cdot C-m^2+m=2p_a(C)-2-m(m-1)$$
 
     이므로 마지막 식을 얻는다. 
 :::
 
-4는 chart에서도 직접 확인할 수 있다. $\dd{x}\wedge\dd{y}=\dd{x}\wedge\dd{(xt)}=x\dd{x}\wedge\dd{t}$이므로 $X$의 nowhere vanishing $2$-form의 pullback은 $E$를 따라 order $1$로 소멸한다. 이는 [\[대수다양체\] §표준선다발, ⁋명제 12](/ko/math/algebraic_varieties/canonical_bundle#prop12)에서 codimension이 $2$인 경우이다. 
+4는 chart에서도 직접 확인할 수 있다. $\dd{x}\wedge\dd{y}=\dd{x}\wedge\dd{(xt)}=x\dd{x}\wedge\dd{t}$이므로 $X$의 nowhere vanishing $2$-form의 pullback은 $E$를 따라 order $1$로 소멸한다. 이는 [\[대수다양체\] §표준선다발, ⁋명제 12](/ko/math/algebraic_varieties/canonical_bundle#prop12){: data-lid="v2d64" }에서 codimension이 $2$인 경우이다. 
 
 ## 곡선의 특이점의 해소
 
-[정리 6](#thm6)의 마지막 식에서 $m\geq2$이면 arithmetic genus가 줄어든다. Irreducible curve의 arithmetic genus는 음수가 될 수 없으므로 singular point에서 blowup하는 것을 무한히 반복할 수 없다. 이를 component가 여럿인 경우까지 정리하면 다음을 얻는다. 
+[정리 6](#thm6){: data-lid="awpxr" }의 마지막 식에서 $m\geq2$이면 arithmetic genus가 줄어든다. Irreducible curve의 arithmetic genus는 음수가 될 수 없으므로 singular point에서 blowup하는 것을 무한히 반복할 수 없다. 이를 component가 여럿인 경우까지 정리하면 다음을 얻는다. 
 
 ::: 정리 7
 $C$를 surface $X$ 위의 reduced curve라 하고 $\nu:C^\nu\rightarrow C$를 그 normalization이라 하자. $X_0=X$, $C_0=C$에서 시작하여, $C_{i-1}$이 singular point $p_i$를 가지면 $\pi_i:X_i\rightarrow X_{i-1}$을 $p_i$의 blowup, $C_i$를 $C_{i-1}$의 proper transform이라 하자. 그럼 이 과정은 유한 번 만에 끝난다. 마지막 $C_n$은 smooth이고, $C_n\rightarrow C$는 normalization이며, $m_i=\mult_{p_i}(C_{i-1})$이라 하면
@@ -189,11 +189,11 @@ $$\sum_{p\in C}\delta_p=\sum_{i=1}^n\frac{m_i(m_i-1)}{2}$$
 이다. 특히 $C$가 irreducible이면 $p_a(C)=g(C^\nu)+\sum_i m_i(m_i-1)/2$이다. 
 :::
 ::: 증명
-[명제 4](#prop4)에 의하여 $\pi_i$의 restriction $\psi_i:C_i\rightarrow C_{i-1}$은 finite morphism이고, $p_i$의 바깥에서는 isomorphism이다. $C_{i-1}$이 reduced이므로 $\mathcal{O}_{C_{i-1}}\rightarrow(\psi_i)_\ast\mathcal{O}_{C_i}$는 단사이며, 그 cokernel의 length는 [정리 6](#thm6)에 의하여
+[명제 4](#prop4){: data-lid="fkmrg" }에 의하여 $\pi_i$의 restriction $\psi_i:C_i\rightarrow C_{i-1}$은 finite morphism이고, $p_i$의 바깥에서는 isomorphism이다. $C_{i-1}$이 reduced이므로 $\mathcal{O}_{C_{i-1}}\rightarrow(\psi_i)_\ast\mathcal{O}_{C_i}$는 단사이며, 그 cokernel의 length는 [정리 6](#thm6){: data-lid="gd5h8" }에 의하여
 
 $$\rchi(\mathcal{O}_{C_i})-\rchi(\mathcal{O}_{C_{i-1}})=p_a(C_{i-1})-p_a(C_i)=\frac{m_i(m_i-1)}{2}\geq1$$
 
-이다. 합성 $C_i\rightarrow C$는 finite이고 유한개의 점 밖에서 isomorphism이므로 $C_i$의 normalization은 $C^\nu$이고, $\mathcal{O}_C\subseteq\mathcal{O}_{C_i}\subseteq\mathcal{O}_{C^\nu}$를 $C$ 위의 sheaf들로 볼 수 있다. $\mathcal{O}_{C^\nu}/\mathcal{O}_C$의 length는 유한하고, 한 번의 blowup마다 $\mathcal{O}_{C_i}$가 진짜로 커지므로 이 과정은 유한 번 만에 끝난다. 끝났을 때 $C_n$은 singular point가 없으므로 $C_n=C^\nu$이고, 각 단계의 length를 모두 더하면 원하는 식을 얻는다. 마지막 주장은 [명제 1](#prop1)의 3이다. 
+이다. 합성 $C_i\rightarrow C$는 finite이고 유한개의 점 밖에서 isomorphism이므로 $C_i$의 normalization은 $C^\nu$이고, $\mathcal{O}_C\subseteq\mathcal{O}_{C_i}\subseteq\mathcal{O}_{C^\nu}$를 $C$ 위의 sheaf들로 볼 수 있다. $\mathcal{O}_{C^\nu}/\mathcal{O}_C$의 length는 유한하고, 한 번의 blowup마다 $\mathcal{O}_{C_i}$가 진짜로 커지므로 이 과정은 유한 번 만에 끝난다. 끝났을 때 $C_n$은 singular point가 없으므로 $C_n=C^\nu$이고, 각 단계의 length를 모두 더하면 원하는 식을 얻는다. 마지막 주장은 [명제 1](#prop1){: data-lid="mfk9a" }의 3이다. 
 :::
 
 이 과정에서 $p$ 위에 차례로 나타나는 점들을 이름 붙여 두면 여러 local 불변량을 한꺼번에 적을 수 있다. $p$ 자신을 $0$번째 근방의 점이라 하고, $k$번째 근방의 점 $q$에 대하여 $q$를 blowup했을 때의 exceptional curve 위의 점들을 $k+1$번째 근방의 점이라 하자. 이렇게 얻어지는 점들을 모두 $p$에 *infinitely near*한 점이라 부른다. 이러한 점 $q$는 그에 이르는 유한 번의 blowup으로 얻은 surface 위의 점이며, 그 surface에서의 $C$의 proper transform의 $q$에서의 multiplicity를 $m_q(C)$로 적는다. $m_p(C)=\mult_p(C)$이다. 
@@ -212,22 +212,22 @@ $$(C\cdot D)_p=m_p(C)m_p(D)+\sum_{q\in E}(\widetilde{C}\cdot\widetilde{D})_q\tag
 
 을 얻는다. 우변의 각 항에 같은 식을 다시 적용한다. $q$가 $C$와 $D$의 proper transform에 모두 속하면 $m_q(C)m_q(D)\geq1$이므로, 남아 있는 local intersection multiplicity의 합은 매번 진짜로 줄어들고 유한 번 만에 $0$이 된다. 이 때 얻는 식이 원하는 것이다. 
 
-둘째 식은 $p$ 위의 점들만 blowup하면서 [정리 7](#thm7)의 증명을 반복한 것이다. $C$의 proper transform이 smooth한 점 $q$에서는 $m_q(C)=1$이므로 해당하는 항이 $0$이고, 그 위의 점들에서도 그러하다. 
+둘째 식은 $p$ 위의 점들만 blowup하면서 [정리 7](#thm7){: data-lid="9anbq" }의 증명을 반복한 것이다. $C$의 proper transform이 smooth한 점 $q$에서는 $m_q(C)=1$이므로 해당하는 항이 $0$이고, 그 위의 점들에서도 그러하다. 
 :::
 
 ::: 예시 9
-$\mathbb{A}^2$의 두 curve $C=\{\y^2=\x^3\}$, $D=\{\y^2=\x^5\}$의 원점에서의 intersection multiplicity를 계산하자. $C$와 $D$의 multiplicity는 모두 $2$이고 leading form은 모두 $\y^2$이다. $\y=\x t$로 blowup하면 proper transform은 각각 $t^2=\x$와 $t^2=\x^3$이므로, 이들은 $E$ 위의 점 $t=0$에서만 만나고 그 점에서의 multiplicity는 $1$과 $2$이다. 여기에서 leading form은 $\x$와 $t^2$으로 공통인자를 갖지 않으므로, 한 번 더 blowup하면 두 curve는 더 이상 만나지 않는다. 따라서 [명제 8](#prop8)에 의하여 구하는 값은 $2\cdot2+1\cdot2=6$이다. 이는 $C$에서 $\y^2-\x^5$를 제한한 것과 맞는다. $C$의 normalization $s\mapsto(s^2,s^3)$에서 $\y^2-\x^5=s^6-s^{10}$의 order가 $6$이기 때문이다. 
+$\mathbb{A}^2$의 두 curve $C=\{\y^2=\x^3\}$, $D=\{\y^2=\x^5\}$의 원점에서의 intersection multiplicity를 계산하자. $C$와 $D$의 multiplicity는 모두 $2$이고 leading form은 모두 $\y^2$이다. $\y=\x t$로 blowup하면 proper transform은 각각 $t^2=\x$와 $t^2=\x^3$이므로, 이들은 $E$ 위의 점 $t=0$에서만 만나고 그 점에서의 multiplicity는 $1$과 $2$이다. 여기에서 leading form은 $\x$와 $t^2$으로 공통인자를 갖지 않으므로, 한 번 더 blowup하면 두 curve는 더 이상 만나지 않는다. 따라서 [명제 8](#prop8){: data-lid="2fkia" }에 의하여 구하는 값은 $2\cdot2+1\cdot2=6$이다. 이는 $C$에서 $\y^2-\x^5$를 제한한 것과 맞는다. $C$의 normalization $s\mapsto(s^2,s^3)$에서 $\y^2-\x^5=s^6-s^{10}$의 order가 $6$이기 때문이다. 
 
 또 $k\geq1$에 대하여 $\y^2=\x^{2k+1}$의 proper transform은 $t^2=\x^{2k-1}$이므로, 이 curve의 multiplicity는 원점과 그 위의 점들에서 $2$가 $k$번 나타난 뒤 $1$이 된다. 따라서 $\delta_0=k$이고, 이는 $\mathbb{K}[s^2,s^{2k+1}]\subset\mathbb{K}[s]$에서 빠진 홀수 차수의 monomial $s,s^3,\ldots,s^{2k-1}$의 개수와 같다. 
 :::
 
-[정리 7](#thm7)은 curve만을 smooth하게 만든다. 그러나 [예시 5](#ex5)의 cusp에서처럼 proper transform이 $E$와 접하면 total transform $\pi^\ast C$의 모양은 여전히 복잡하다. Surface $X$ 위의 reduced curve $B$가 *simple normal crossing*을 갖는다는 것은, $B$의 모든 component가 smooth이고, 어떤 세 component도 한 점을 공유하지 않으며, 두 component가 만나는 점에서는 언제나 transversal하게 만나는 것이다. 
+[정리 7](#thm7){: data-lid="hhqrj" }은 curve만을 smooth하게 만든다. 그러나 [예시 5](#ex5){: data-lid="rwjt3" }의 cusp에서처럼 proper transform이 $E$와 접하면 total transform $\pi^\ast C$의 모양은 여전히 복잡하다. Surface $X$ 위의 reduced curve $B$가 *simple normal crossing*을 갖는다는 것은, $B$의 모든 component가 smooth이고, 어떤 세 component도 한 점을 공유하지 않으며, 두 component가 만나는 점에서는 언제나 transversal하게 만나는 것이다. 
 
 ::: 정리 10 (Embedded resolution)
 $C$를 surface $X$ 위의 curve라 하자. 그럼 유한 번의 점의 blowup의 합성 $\varepsilon:X'\rightarrow X$가 존재하여, $\varepsilon^\ast C$의 support가 simple normal crossing을 갖는다. 
 :::
 ::: 증명
-$C$를 reduced라 가정해도 좋다. [정리 7](#thm7)에 의하여 유한 번의 blowup 후에 $C$의 proper transform은 smooth해진다. Exceptional curve들은 $\mathbb{P}^1$이고, smooth curve의 proper transform은 [정리 6](#thm6)의 식에서 $m\leq1$인 경우이므로 원래의 curve와 isomorphic하다. 따라서 이 때 $C$의 total transform의 support $B$는 모든 component가 smooth이며, 이 성질은 $B$의 점을 더 blowup하더라도 유지된다. 
+$C$를 reduced라 가정해도 좋다. [정리 7](#thm7){: data-lid="b2qtz" }에 의하여 유한 번의 blowup 후에 $C$의 proper transform은 smooth해진다. Exceptional curve들은 $\mathbb{P}^1$이고, smooth curve의 proper transform은 [정리 6](#thm6){: data-lid="c4jxi" }의 식에서 $m\leq1$인 경우이므로 원래의 curve와 isomorphic하다. 따라서 이 때 $C$의 total transform의 support $B$는 모든 component가 smooth이며, 이 성질은 $B$의 점을 더 blowup하더라도 유지된다. 
 
 이제 $B$의 점 $q$에서 simple normal crossing 조건이 성립하지 않으면 $q$를 나쁜 점이라 부르고
 
@@ -243,7 +243,7 @@ $$\sum_{r\in E}(\widetilde{B}_i\cdot\widetilde{B}_j)_r=(B_i\cdot B_j)_q-1$$
 :::
 
 ::: 예시 11
-Cusp $C=\{\y^2=\x^3\}$에 [정리 10](#thm10)의 과정을 적용하자. 첫 번째 blowup 후 $C$는 $t^2=\x$가 되어 $E_1=\{\x=0\}$에 접한다. 이 접점을 blowup하면 $C$, $E_1$과 새로운 exceptional curve $E_2$가 한 점에서 만나고, 그 점에서 셋은 둘씩 transversal하다. 마지막으로 이 점을 blowup하면 $E_3$이 나머지 세 curve와 서로 다른 점에서 만난다. 각 단계에서 $C$의 proper transform의 multiplicity는 $2,1,1$이다. 
+Cusp $C=\{\y^2=\x^3\}$에 [정리 10](#thm10){: data-lid="no04x" }의 과정을 적용하자. 첫 번째 blowup 후 $C$는 $t^2=\x$가 되어 $E_1=\{\x=0\}$에 접한다. 이 접점을 blowup하면 $C$, $E_1$과 새로운 exceptional curve $E_2$가 한 점에서 만나고, 그 점에서 셋은 둘씩 transversal하다. 마지막으로 이 점을 blowup하면 $E_3$이 나머지 세 curve와 서로 다른 점에서 만난다. 각 단계에서 $C$의 proper transform의 multiplicity는 $2,1,1$이다. 
 
 {% diagram Math/Algebraic_Surfaces/Blowups_and_Intersection_Numbers-1.svg width="32.06em" alt="원점의 cusp를 세 번 blowup하여 얻는 embedded resolution" %}
 
@@ -255,16 +255,16 @@ $$E_1^2=-1-1-1=-3,\qquad E_2^2=-1-1=-2,\qquad E_3^2=-1$$
 
 $$\varepsilon^\ast C=\widetilde{C}+2E_1+3E_2+6E_3$$
 
-이다. [정리 6](#thm6)에 의하여 이 divisor와 각 $E_i$의 intersection number는 $0$이어야 하고, 실제로 $2\cdot(-3)+6=0$, $3\cdot(-2)+6=0$, $1+2+3-6=0$이다. 
+이다. [정리 6](#thm6){: data-lid="n5eac" }에 의하여 이 divisor와 각 $E_i$의 intersection number는 $0$이어야 하고, 실제로 $2\cdot(-3)+6=0$, $3\cdot(-2)+6=0$, $1+2+3-6=0$이다. 
 :::
 
 ## Birational 불변량
 
-[정리 6](#thm6)에서 $K_X^2$과 $\rho(X)=\rank\Num(X)$은 blowup에 의해 변한다. 반면 $K_X$의 배수들의 section의 개수는 임의의 birational map에 대하여 변하지 않는다. Surface $X$에 대하여
+[정리 6](#thm6){: data-lid="4ajo8" }에서 $K_X^2$과 $\rho(X)=\rank\Num(X)$은 blowup에 의해 변한다. 반면 $K_X$의 배수들의 section의 개수는 임의의 birational map에 대하여 변하지 않는다. Surface $X$에 대하여
 
 $$q(X)=h^1(X,\mathcal{O}_X),\qquad p_g(X)=h^2(X,\mathcal{O}_X),\qquad P_n(X)=h^0(X,nK_X)\quad(n\geq1)$$
 
-이라 하고, 이들을 각각 $X$의 *irregularity*, *geometric genus*, *plurigenera*라 부른다. Serre duality에 의하여 $p_g(X)=P_1(X)$이고, $\rchi(\mathcal{O}_X)=1-q(X)+p_g(X)$이다. $\mathbb{K}=\mathbb{C}$일 때 $X$의 topological Euler number는 $e(X)$로, $i$번째 Betti number는 $b_i(X)$로 적는다. $\Num(X)$가 finitely generated라는 것은 표준적인 사실로 받아들인다. $\mathbb{K}=\mathbb{C}$인 경우 이는 [\[교차이론\] §Cycle의 동치관계, ⁋정리 8](/ko/math/intersection_theory/equivalence_relations_on_cycles#thm8)에서 나온다. 
+이라 하고, 이들을 각각 $X$의 *irregularity*, *geometric genus*, *plurigenera*라 부른다. Serre duality에 의하여 $p_g(X)=P_1(X)$이고, $\rchi(\mathcal{O}_X)=1-q(X)+p_g(X)$이다. $\mathbb{K}=\mathbb{C}$일 때 $X$의 topological Euler number는 $e(X)$로, $i$번째 Betti number는 $b_i(X)$로 적는다. $\Num(X)$가 finitely generated라는 것은 표준적인 사실로 받아들인다. $\mathbb{K}=\mathbb{C}$인 경우 이는 [\[교차이론\] §Cycle의 동치관계, ⁋정리 8](/ko/math/intersection_theory/equivalence_relations_on_cycles#thm8){: data-lid="7f1as" }에서 나온다. 
 
 ::: 정리 12
 다음이 성립한다. 
@@ -277,22 +277,22 @@ $$q(X)=h^1(X,\mathcal{O}_X),\qquad p_g(X)=h^2(X,\mathcal{O}_X),\qquad P_n(X)=h^0
     이다. $\mathbb{K}=\mathbb{C}$이면 $b_2(\widetilde{X})=b_2(X)+1$이고 $i\neq2$일 때 $b_i(\widetilde{X})=b_i(X)$이며, 따라서 $e(\widetilde{X})=e(X)+1$이다. 
 :::
 ::: 증명
-1. $\varphi:X\dashrightarrow X'$을 birational map이라 하고 $V\subseteq X$를 $\varphi$가 정의되는 가장 큰 open subset이라 하자. $X$의 irreducible curve $\Gamma$의 generic point에서 local ring $\mathcal{O}_{X,\Gamma}$는 discrete valuation ring이고 $X'$은 proper이므로, valuative criterion에 의하여 ([\[스킴\] §값매김환, ⁋정리 11](/ko/math/scheme_theory/valuative_criteria#thm11)) $\varphi$는 $\Gamma$의 generic point의 근방으로 확장된다. 따라서 $X\setminus V$는 curve를 포함하지 않고, 유한집합이다. 
+1. $\varphi:X\dashrightarrow X'$을 birational map이라 하고 $V\subseteq X$를 $\varphi$가 정의되는 가장 큰 open subset이라 하자. $X$의 irreducible curve $\Gamma$의 generic point에서 local ring $\mathcal{O}_{X,\Gamma}$는 discrete valuation ring이고 $X'$은 proper이므로, valuative criterion에 의하여 ([\[스킴\] §값매김환, ⁋정리 11](/ko/math/scheme_theory/valuative_criteria#thm11){: data-lid="vzpxg" }) $\varphi$는 $\Gamma$의 generic point의 근방으로 확장된다. 따라서 $X\setminus V$는 curve를 포함하지 않고, 유한집합이다. 
 
     $n$-fold $2$-form의 pullback은 linear map
 
     $$\varphi^\ast:H^0(X',nK_{X'})\rightarrow H^0(V,nK_X)=H^0(X,nK_X)$$
 
-    을 준다. 뒤의 등식은 normal surface에서 line bundle의 section이 유한개의 점 위로 확장되기 때문이다. $\varphi$는 $X$와 $X'$의 적당한 nonempty open subset 사이의 isomorphism이므로 ([\[대수다양체\] §유리사상, ⁋명제 10](/ko/math/algebraic_varieties/rational_maps#prop10)), $\varphi^\ast s=0$이면 $s$는 nonempty open subset에서 $0$이고 $s=0$이다. 즉 $\varphi^\ast$는 단사이고 $P_n(X')\leq P_n(X)$이다. $\varphi^{-1}$에 같은 논증을 적용하면 반대 부등식을 얻는다. 
+    을 준다. 뒤의 등식은 normal surface에서 line bundle의 section이 유한개의 점 위로 확장되기 때문이다. $\varphi$는 $X$와 $X'$의 적당한 nonempty open subset 사이의 isomorphism이므로 ([\[대수다양체\] §유리사상, ⁋명제 10](/ko/math/algebraic_varieties/rational_maps#prop10){: data-lid="804sr" }), $\varphi^\ast s=0$이면 $s$는 nonempty open subset에서 $0$이고 $s=0$이다. 즉 $\varphi^\ast$는 단사이고 $P_n(X')\leq P_n(X)$이다. $\varphi^{-1}$에 같은 논증을 적용하면 반대 부등식을 얻는다. 
 
-2. $\mathcal{O}_X$에 [보조정리 2](#lem2)의 5를 적용하면 앞의 두 식을 얻고, 뒤의 두 식은 [정리 6](#thm6)이다. $\mathbb{K}=\mathbb{C}$라 하자. $\widetilde{X}$에서 $E$를 한 점으로 모은 quotient space는 $X$와 homeomorphic하다. $\pi$가 유도하는 연속인 bijection이 compact space에서 Hausdorff space로 가기 때문이다. $E$는 closed submanifold이므로 적당한 열린근방의 deformation retract이고, 따라서 $H^i(\widetilde{X},E;\mathbb{Z})\cong H^i(X,\{p\};\mathbb{Z})$이다. 이를 pair $(\widetilde{X},E)$의 long exact sequence에 대입하면 $E\cong S^2$이므로 $b_1(\widetilde{X})=b_1(X)$이고
+2. $\mathcal{O}_X$에 [보조정리 2](#lem2){: data-lid="af0ia" }의 5를 적용하면 앞의 두 식을 얻고, 뒤의 두 식은 [정리 6](#thm6){: data-lid="s4wxf" }이다. $\mathbb{K}=\mathbb{C}$라 하자. $\widetilde{X}$에서 $E$를 한 점으로 모은 quotient space는 $X$와 homeomorphic하다. $\pi$가 유도하는 연속인 bijection이 compact space에서 Hausdorff space로 가기 때문이다. $E$는 closed submanifold이므로 적당한 열린근방의 deformation retract이고, 따라서 $H^i(\widetilde{X},E;\mathbb{Z})\cong H^i(X,\{p\};\mathbb{Z})$이다. 이를 pair $(\widetilde{X},E)$의 long exact sequence에 대입하면 $E\cong S^2$이므로 $b_1(\widetilde{X})=b_1(X)$이고
 
     $$0\rightarrow H^2(X;\mathbb{Z})\rightarrow H^2(\widetilde{X};\mathbb{Z})\rightarrow H^2(E;\mathbb{Z})\rightarrow H^3(X;\mathbb{Z})\rightarrow H^3(\widetilde{X};\mathbb{Z})\rightarrow0$$
 
     이 exact이다. $\mathcal{O}_{\widetilde{X}}(-E)$의 first Chern class는 $E$에서 degree $1$이므로 가운데 map $H^2(\widetilde{X};\mathbb{Z})\rightarrow H^2(E;\mathbb{Z})\cong\mathbb{Z}$는 전사이다. 따라서 $b_2$는 $1$만큼 커지고 $b_3$은 변하지 않는다. 
 :::
 
-$\mathbb{C}$ 위에서 $K_X^2+e(X)$가 blowup에 의해 변하지 않는다는 것은 Noether formula $12\rchi(\mathcal{O}_X)=K_X^2+e(X)$와 맞는다 ([\[대수다양체\] §Noether Formula, ⁋따름정리 4](/ko/math/algebraic_varieties/noether_formula#cor4)). 또 1과 2의 차이에 주의해야 한다. 1은 임의의 birational map에 대한 것이지만 2는 점의 blowup에 대한 것이므로, 이것만으로는 $q$가 birational 불변량이라고 할 수 없다. 
+$\mathbb{C}$ 위에서 $K_X^2+e(X)$가 blowup에 의해 변하지 않는다는 것은 Noether formula $12\rchi(\mathcal{O}_X)=K_X^2+e(X)$와 맞는다 ([\[대수다양체\] §Noether Formula, ⁋따름정리 4](/ko/math/algebraic_varieties/noether_formula#cor4){: data-lid="0tzzf" }). 또 1과 2의 차이에 주의해야 한다. 1은 임의의 birational map에 대한 것이지만 2는 점의 blowup에 대한 것이므로, 이것만으로는 $q$가 birational 불변량이라고 할 수 없다. 
 
 ---
 

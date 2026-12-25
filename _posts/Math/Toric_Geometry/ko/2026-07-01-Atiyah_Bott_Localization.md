@@ -30,7 +30,7 @@ $$N_{\mathrm{loc}}:=N\otimes_R\mathrm{Frac}(R)$$
 
 ## 고정점 성분과 그 normal bundle
 
-Localization 정리의 무대는 fixed locus $M^T=\{x\in M\mid g\cdot x=x\text{ for all }g\in T\}$이다. Torus 작용의 fixed locus는 부분다양체이며, 각 성분 주위에서 작용이 normal 방향으로 어떻게 보이는지가 정리의 핵심 데이터가 된다. 이를 적기 위해 $T$의 real representation $V$의 weight란 complex representation $V\otimes_{\mathbb{R}}\mathbb{C}$의 weight를 뜻하는 것으로 한다. ([\[리 이론\] §원환면의 작용, ⁋정의 4](/ko/math/lie_theory/torus_action#def4)) 이들은 $\lambda$와 $-\lambda$의 쌍으로 나타나고, $V$가 $T$-불변 complex structure를 가지면 $V\otimes_{\mathbb{R}}\mathbb{C}\cong V\oplus\overline{V}$이므로 각 쌍 중 하나가 complex representation $V$의 weight이다. 특히 weight $0$이 나타나지 않는 것은 $V^T=0$인 것과 동치이다.
+Localization 정리의 무대는 fixed locus $M^T=\{x\in M\mid g\cdot x=x\text{ for all }g\in T\}$이다. Torus 작용의 fixed locus는 부분다양체이며, 각 성분 주위에서 작용이 normal 방향으로 어떻게 보이는지가 정리의 핵심 데이터가 된다. 이를 적기 위해 $T$의 real representation $V$의 weight란 complex representation $V\otimes_{\mathbb{R}}\mathbb{C}$의 weight를 뜻하는 것으로 한다. ([\[리 이론\] §원환면의 작용, ⁋정의 4](/ko/math/lie_theory/torus_action#def4){: data-lid="gzbcs" }) 이들은 $\lambda$와 $-\lambda$의 쌍으로 나타나고, $V$가 $T$-불변 complex structure를 가지면 $V\otimes_{\mathbb{R}}\mathbb{C}\cong V\oplus\overline{V}$이므로 각 쌍 중 하나가 complex representation $V$의 weight이다. 특히 weight $0$이 나타나지 않는 것은 $V^T=0$인 것과 동치이다.
 
 ::: 명제 1
 $T$가 compact smooth manifold $M$ 위에 매끄럽게 작용할 때, fixed locus $M^T$은 closed smooth 부분다양체이며 유한히 많은 connected component $F$의 disjoint union이다. 각 성분 $F$는 $T$-불변이고 그 위에서 $T$가 자명하게 작용한다. 더 나아가 $F$의 normal bundle $N_F=TM\vert_F/TF$은 fiber마다 $T$-작용을 가지며, 이 작용의 weight들은 모두 $0$이 아니다.
@@ -71,7 +71,7 @@ $$\pr_1^\ast L_\chi\otimes\pr_2^\ast(N_F)_\chi$$
 
 이고, $c_1(L_\chi)=\chi$이다.
 
-이들의 Chern class를 계산하기 위해 [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 5](/ko/math/algebraic_topology/projective_bundles#thm5)를 각각의 $(N_F)_\chi$에 차례로 적용하면, $\rho^\ast:H^\bullet(F)\rightarrow H^\bullet(F')$이 단사이고 각 $\rho^\ast(N_F)_\chi$가 line bundle들의 합인 연속함수 $\rho:F'\rightarrow F$를 얻는다. 이 line bundle들의 first Chern class $x_{\chi,j}\in H^2(F')$을 $(N_F)_\chi$의 *Chern root*라 부른다. 이들은 일반적으로 $H^\bullet(F)$이 아닌 $H^\bullet(F')$의 원소이지만, 이들에 대한 $l$번째 elementary symmetric polynomial은 $c_l\big((N_F)_\chi\big)$의 image이므로 $H^\bullet(F)$에서 온다. Line bundle의 tensor product의 $c_1$은 $c_1$들의 합이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8)) $F'$ 위로 당긴 $(N_F)_\chi$의 Borel construction의 Chern root는 $x_{\chi,j}+\chi$이고, 따라서 $R\otimes_{\mathbb{Q}}H^\bullet(F')$에서
+이들의 Chern class를 계산하기 위해 [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 5](/ko/math/algebraic_topology/projective_bundles#thm5){: data-lid="47ch3" }를 각각의 $(N_F)_\chi$에 차례로 적용하면, $\rho^\ast:H^\bullet(F)\rightarrow H^\bullet(F')$이 단사이고 각 $\rho^\ast(N_F)_\chi$가 line bundle들의 합인 연속함수 $\rho:F'\rightarrow F$를 얻는다. 이 line bundle들의 first Chern class $x_{\chi,j}\in H^2(F')$을 $(N_F)_\chi$의 *Chern root*라 부른다. 이들은 일반적으로 $H^\bullet(F)$이 아닌 $H^\bullet(F')$의 원소이지만, 이들에 대한 $l$번째 elementary symmetric polynomial은 $c_l\big((N_F)_\chi\big)$의 image이므로 $H^\bullet(F)$에서 온다. Line bundle의 tensor product의 $c_1$은 $c_1$들의 합이므로 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8){: data-lid="l6lwc" }) $F'$ 위로 당긴 $(N_F)_\chi$의 Borel construction의 Chern root는 $x_{\chi,j}+\chi$이고, 따라서 $R\otimes_{\mathbb{Q}}H^\bullet(F')$에서
 
 $$e_T(N_F)=\prod_{\chi}\prod_{j}\big(x_{\chi,j}+\chi\big)$$
 
@@ -101,7 +101,7 @@ Isolated fixed point에서는 $e_T(N_p)=\prod_j w_j$이 $R$의 $0$이 아닌 원
 Compact oriented manifold 위에서는 cohomology class를 fundamental class 위에서 평가하는 적분이 있다. ([\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋정의 10](/ko/math/algebraic_topology/Poincare_duality#def10){: data-lid="d07qp" }) 동변 판본에서는 이것이 $R$에 값을 갖는 $R$-선형 사상이 되며, fiber를 따라 적분하는 Gysin morphism으로 실현된다.
 
 ::: 정의 4
-$M$이 $\dim_{\mathbb{R}}M=d$인 compact oriented $T$-manifold라 하자. Borel construction $M_T=ET\times_TM\rightarrow BT$은 fiber $M$을 갖는 fiber bundle이고 ([§동변 코호몰로지, ⁋명제 2](/ko/math/toric_geometry/equivariant_cohomology#prop2){: data-lid="yt1nh" }) $BT=(\mathbb{CP}^\infty)^n$은 simply connected이므로, [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 15](/ko/math/algebraic_topology/fibrations#thm15)의 spectral sequence
+$M$이 $\dim_{\mathbb{R}}M=d$인 compact oriented $T$-manifold라 하자. Borel construction $M_T=ET\times_TM\rightarrow BT$은 fiber $M$을 갖는 fiber bundle이고 ([§동변 코호몰로지, ⁋명제 2](/ko/math/toric_geometry/equivariant_cohomology#prop2){: data-lid="yt1nh" }) $BT=(\mathbb{CP}^\infty)^n$은 simply connected이므로, [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 15](/ko/math/algebraic_topology/fibrations#thm15){: data-lid="u38z5" }의 spectral sequence
 
 $$E_2^{p,q}=H^p\big(BT;H^q(M)\big)\Rightarrow H^{p+q}(M_T)$$
 
@@ -132,7 +132,7 @@ $j_F:F\hookrightarrow M$을 fixed component의 포함, $\pi_M:M\rightarrow\mathr
 3. (함자성) $\pi_{M\ast}\circ j_{F\ast}=\pi_{F\ast}$, 곧 $\int_M j_{F\ast}\beta=\int_F\beta$이다.
 :::
 ::: 증명
-(1) $j_F^\ast j_{F\ast}\beta$는 $p^\ast\beta\smile u$의 $H_T^\bullet(N_F)$에서의 image를 zero section으로 제한한 것이다. $p^\ast\beta$의 제한은 $\beta$이고, Thom class $u$의 제한은 정의에 의하여 $(N_F)_T$의 Euler class $e_T(N_F)$이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 2](/ko/math/algebraic_topology/characteristic_classes#thm2){: data-lid="6x921" }, [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3)) $u$의 degree가 짝수이므로 곱의 순서는 상관이 없고, $j_F^\ast j_{F\ast}\beta=e_T(N_F)\smile\beta$를 얻는다.
+(1) $j_F^\ast j_{F\ast}\beta$는 $p^\ast\beta\smile u$의 $H_T^\bullet(N_F)$에서의 image를 zero section으로 제한한 것이다. $p^\ast\beta$의 제한은 $\beta$이고, Thom class $u$의 제한은 정의에 의하여 $(N_F)_T$의 Euler class $e_T(N_F)$이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 2](/ko/math/algebraic_topology/characteristic_classes#thm2){: data-lid="6x921" }, [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3){: data-lid="mglhl" }) $u$의 degree가 짝수이므로 곱의 순서는 상관이 없고, $j_F^\ast j_{F\ast}\beta=e_T(N_F)\smile\beta$를 얻는다.
 
 (2) $j_{G\ast}\beta$는 $H_T^\bullet(M,M\setminus G)$의 원소의 image이므로 $M\setminus G$로 제한하면 $0$이다. $F\subseteq M\setminus G$이므로 $j_F^\ast j_{G\ast}\beta=0$이다.
 
@@ -210,7 +210,7 @@ $$\alpha=\sum_F j_{F\ast}\left(\frac{i_F^\ast\alpha}{e_T(N_F)}\right)\quad\text{
 Localization 정리에 equivariant integration을 결합하면, $M$ 전체에서의 적분이 fixed component 각각에서의 국소 적분의 합으로 분해된다.
 
 ::: 정리 8 (ABBV integration formula)
-각 fixed component $F$에 대하여 $N_F$에 $T$-불변 complex structure를, $F$에 [명제 5](#prop5)의 방향을 주자. 그럼 $\alpha\in H_T^\bullet(M)$에 대하여
+각 fixed component $F$에 대하여 $N_F$에 $T$-불변 complex structure를, $F$에 [명제 5](#prop5){: data-lid="5o8qs" }의 방향을 주자. 그럼 $\alpha\in H_T^\bullet(M)$에 대하여
 
 $$\int_M\alpha=\sum_F\int_F\frac{i_F^\ast\alpha}{e_T(N_F)}$$
 
@@ -304,7 +304,7 @@ $$\int_{\mathbb{P}^n}\zeta^n=\sum_{i=0}^n\frac{(-t_i)^n}{\prod_{j\neq i}(t_j-t_i
 다음으로 Grassmannian $\mathrm{Gr}(k,n)$, 곧 $\mathbb{C}^n$의 $k$차원 부분공간들의 공간을 보자. $T=(S^1)^n$이 $\mathbb{C}^n$의 좌표에 작용하면 $\mathrm{Gr}(k,n)$ 위에 작용이 유도되고, 그 fixed point는 좌표 부분공간들이다. 이는 Schubert calculus의 동변 판본으로 가는 입구가 된다.
 
 ::: 예시 11
-$T=(S^1)^n$이 좌표별로 작용하는 $\mathrm{Gr}(k,n)$에서, $k$-원소 부분집합 $I\subseteq\{1,\ldots,n\}$마다 좌표 부분공간 $E_I=\mathrm{span}(e_i\mid i\in I)$이 fixed point이고, fixed point는 정확히 이들 $\binom{n}{k}$개이다. [예시 10](#ex10)에서와 같이 $E_I$ 근방의 부분공간은 linear map $E_I\rightarrow\bigoplus_{j\notin I}\mathbb{C}_{t_j}$의 그래프로 유일하게 적히고 이 대응은 $T$-동변이므로, $E_I$에서 tangent space는
+$T=(S^1)^n$이 좌표별로 작용하는 $\mathrm{Gr}(k,n)$에서, $k$-원소 부분집합 $I\subseteq\{1,\ldots,n\}$마다 좌표 부분공간 $E_I=\mathrm{span}(e_i\mid i\in I)$이 fixed point이고, fixed point는 정확히 이들 $\binom{n}{k}$개이다. [예시 10](#ex10){: data-lid="qm67w" }에서와 같이 $E_I$ 근방의 부분공간은 linear map $E_I\rightarrow\bigoplus_{j\notin I}\mathbb{C}_{t_j}$의 그래프로 유일하게 적히고 이 대응은 $T$-동변이므로, $E_I$에서 tangent space는
 
 $$T_{E_I}\mathrm{Gr}(k,n)=\mathrm{Hom}\big(E_I,\mathbb{C}^n/E_I\big)=\bigoplus_{i\in I,\ j\notin I}\mathbb{C}_{t_j-t_i}$$
 
@@ -333,7 +333,7 @@ $$\frac{27}{4}-\frac{256}{3}+\frac{625}{4}+\frac{625}{4}-432+\frac{2401}{12}=2$$
 이다. 이는 $\mathrm{Gr}(2,4)\subseteq\mathbb{P}^5$의 degree가 $2$, 곧 $\mathbb{P}^3$ 안에서 일반 위치의 네 직선과 모두 만나는 직선의 개수가 $2$라는 고전적 Schubert 계산과 일치한다.
 :::
 
-이 예시가 보여 주듯, equivariant class의 fixed point restriction만 알면 그 intersection number가 좌표 부분공간 위의 유한합으로 환원된다. 가령 좌표 flag에 대한 Schubert variety는 $T$-불변이므로 [\[대수적 조합론\] §Schubert calculus, ⁋정의 1](/ko/math/algebraic_combinatorics/schubert_calculus#def1)의 Schubert class는 equivariant class로 들어올려지고, equivariant Schubert calculus는 이들의 restriction을 다루는 이론이다.
+이 예시가 보여 주듯, equivariant class의 fixed point restriction만 알면 그 intersection number가 좌표 부분공간 위의 유한합으로 환원된다. 가령 좌표 flag에 대한 Schubert variety는 $T$-불변이므로 [\[대수적 조합론\] §Schubert calculus, ⁋정의 1](/ko/math/algebraic_combinatorics/schubert_calculus#def1){: data-lid="b1tw1" }의 Schubert class는 equivariant class로 들어올려지고, equivariant Schubert calculus는 이들의 restriction을 다루는 이론이다.
 
 ## 매끄러운 toric variety로의 적용
 
@@ -359,9 +359,9 @@ $$\mathbb{Q}[\x_\rho\mid\rho\in\Sigma(1)]/\mathcal{I}_{SR}\rightarrow H_T^\bulle
 
 을 정의한다. 이는 isomorphism이다.
 
-이를 보이기 위해 우선 fixed point $x_\sigma$로의 restriction을 계산하자. $\rho$가 $\sigma$의 ray가 아니면 $x_\sigma\notin D_\rho$이므로 $[D_\rho]_T$의 restriction은 $0$이다. $\rho$가 $\sigma$의 ray이면, $\sigma$의 dual basis 중 $\rho$에 대응하는 것을 $u_\rho^\sigma$라 할 때 $D_\rho\cap U_\sigma$는 좌표 $\rchi^{u_\rho^\sigma}$의 zero set이므로 그 normal bundle의 $x_\sigma$에서의 weight는 $u_\rho^\sigma$이고, [명제 5](#prop5)의 (1)과 같은 계산으로 $[D_\rho]_T$의 restriction은 $u_\rho^\sigma$이다. $\sigma$의 ray들에 대한 $u_\rho^\sigma$들은 $R$의 polynomial ring으로서의 generator들이므로, polynomial $f$의 $x_\sigma$로의 restriction이 $0$인 것은 $f$에 $\sigma$의 ray들의 변수만으로 이루어진 monomial이 나타나지 않는 것과 동치이다. $\Sigma$가 complete이므로 $\mathcal{I}_{SR}$에 속하지 않는 모든 monomial은 어떤 maximal cone의 ray들의 변수로 이루어지고, 따라서 모든 $x_\sigma$로의 restriction이 $0$인 $f$는 $\mathcal{I}_{SR}$에 속한다. 즉 위의 homomorphism은 단사이다.
+이를 보이기 위해 우선 fixed point $x_\sigma$로의 restriction을 계산하자. $\rho$가 $\sigma$의 ray가 아니면 $x_\sigma\notin D_\rho$이므로 $[D_\rho]_T$의 restriction은 $0$이다. $\rho$가 $\sigma$의 ray이면, $\sigma$의 dual basis 중 $\rho$에 대응하는 것을 $u_\rho^\sigma$라 할 때 $D_\rho\cap U_\sigma$는 좌표 $\rchi^{u_\rho^\sigma}$의 zero set이므로 그 normal bundle의 $x_\sigma$에서의 weight는 $u_\rho^\sigma$이고, [명제 5](#prop5){: data-lid="4z9w2" }의 (1)과 같은 계산으로 $[D_\rho]_T$의 restriction은 $u_\rho^\sigma$이다. $\sigma$의 ray들에 대한 $u_\rho^\sigma$들은 $R$의 polynomial ring으로서의 generator들이므로, polynomial $f$의 $x_\sigma$로의 restriction이 $0$인 것은 $f$에 $\sigma$의 ray들의 변수만으로 이루어진 monomial이 나타나지 않는 것과 동치이다. $\Sigma$가 complete이므로 $\mathcal{I}_{SR}$에 속하지 않는 모든 monomial은 어떤 maximal cone의 ray들의 변수로 이루어지고, 따라서 모든 $x_\sigma$로의 restriction이 $0$인 $f$는 $\mathcal{I}_{SR}$에 속한다. 즉 위의 homomorphism은 단사이다.
 
-한편 [§토릭 다양체의 교차 이론, ⁋참고 6](/ko/math/toric_geometry/toric_intersection_theory#rmk6)과 [§토릭 다양체의 교차 이론, ⁋정리 5](/ko/math/toric_geometry/toric_intersection_theory#thm5)의 증명에 의하여 $H^\bullet(X_\Sigma;\mathbb{Z})$는 $[D_\rho]$들로 생성되고 짝수 degree에만 있는 free abelian group이므로, $X_\Sigma$는 equivariantly formal이다. 특히 $H_T^\bullet(X_\Sigma)$은 free $R$-module이므로 fixed point들로의 restriction은 단사이다. 그런데 $m\in\mathrm{Hom}(T,S^1)$에 대하여 $m$과 $\sum_\rho\langle m,v_\rho\rangle[D_\rho]_T$의 $x_\sigma$로의 restriction은 모두 $m$이므로, $H_T^2(X_\Sigma)$에서
+한편 [§토릭 다양체의 교차 이론, ⁋참고 6](/ko/math/toric_geometry/toric_intersection_theory#rmk6){: data-lid="4cedo" }과 [§토릭 다양체의 교차 이론, ⁋정리 5](/ko/math/toric_geometry/toric_intersection_theory#thm5){: data-lid="2a0am" }의 증명에 의하여 $H^\bullet(X_\Sigma;\mathbb{Z})$는 $[D_\rho]$들로 생성되고 짝수 degree에만 있는 free abelian group이므로, $X_\Sigma$는 equivariantly formal이다. 특히 $H_T^\bullet(X_\Sigma)$은 free $R$-module이므로 fixed point들로의 restriction은 단사이다. 그런데 $m\in\mathrm{Hom}(T,S^1)$에 대하여 $m$과 $\sum_\rho\langle m,v_\rho\rangle[D_\rho]_T$의 $x_\sigma$로의 restriction은 모두 $m$이므로, $H_T^2(X_\Sigma)$에서
 
 $$m=\sum_{\rho\in\Sigma(1)}\langle m,v_\rho\rangle[D_\rho]_T$$
 

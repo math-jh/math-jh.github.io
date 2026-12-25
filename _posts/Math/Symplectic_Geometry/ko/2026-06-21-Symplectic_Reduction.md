@@ -149,7 +149,7 @@ $$\dim\mu^{-1}(\xi)/G_\xi=(\dim M-\dim G)-\dim G_\xi$$
 
 이다.
 
-이제 $\mu^{-1}(\xi)/G_\xi\cong\mu^{-1}(\mathcal{O}_\xi)/G$을 보이자. Equivariance에 의해 $G$이 $\mu^{-1}(\mathcal{O}_\xi)$을 보존하고, $\xi$이 regular value이므로 $\mathcal{O}_\xi$의 각 점도 regular value이다. 따라서 $\mu$의 미분이 surjective인 점들의 열린집합 $W\subseteq M$은 $\mu^{-1}(\mathcal{O}_\xi)$을 포함한다. 한편 $gG_\xi\mapsto\Ad_g^\ast\xi$로 정의된 $j:G/G_\xi\rightarrow\mathfrak{g}^\ast$은 image가 $\mathcal{O}_\xi$인 injective immersion이고, 이를 통해 $\mathcal{O}_\xi$에 $G/G_\xi$의 smooth 구조를 준다. $W$ 위에서 $\mu$가 submersion이므로 $(p,x)\mapsto\mu(p)-j(x)$ 또한 $W\times G/G_\xi$ 위에서 submersion이고, [\[미분다양체\] §음함수 정리, ⁋따름정리 4](/ko/math/manifolds/implicit_function_theorem#cor4)에 의해
+이제 $\mu^{-1}(\xi)/G_\xi\cong\mu^{-1}(\mathcal{O}_\xi)/G$을 보이자. Equivariance에 의해 $G$이 $\mu^{-1}(\mathcal{O}_\xi)$을 보존하고, $\xi$이 regular value이므로 $\mathcal{O}_\xi$의 각 점도 regular value이다. 따라서 $\mu$의 미분이 surjective인 점들의 열린집합 $W\subseteq M$은 $\mu^{-1}(\mathcal{O}_\xi)$을 포함한다. 한편 $gG_\xi\mapsto\Ad_g^\ast\xi$로 정의된 $j:G/G_\xi\rightarrow\mathfrak{g}^\ast$은 image가 $\mathcal{O}_\xi$인 injective immersion이고, 이를 통해 $\mathcal{O}_\xi$에 $G/G_\xi$의 smooth 구조를 준다. $W$ 위에서 $\mu$가 submersion이므로 $(p,x)\mapsto\mu(p)-j(x)$ 또한 $W\times G/G_\xi$ 위에서 submersion이고, [\[미분다양체\] §음함수 정리, ⁋따름정리 4](/ko/math/manifolds/implicit_function_theorem#cor4){: data-lid="o2cla" }에 의해
 
 $$P=\{(p,x)\in W\times G/G_\xi\mid\mu(p)=j(x)\}$$
 
@@ -178,7 +178,7 @@ $$\iota_{X_{\mathfrak{g}^\ast}}\dd{\omega^{\mathcal{O}}}=\mathcal{L}_{X_{\mathfr
 
 이고 $X_{\mathfrak{g}^\ast}$들이 각 점에서 tangent space를 생성하므로 $\dd{\omega^{\mathcal{O}}}=0$이다. 따라서 $\omega^{\mathcal{O}}$는 symplectic form이고, inclusion $\nu$는 그 운동량 사상이다.
 
-이제 $\mathcal{O}_\xi^{-}$을 symplectic form $-\omega^{\mathcal{O}}$를 준 orbit이라 하면, 위의 계산에 의해 그 운동량 사상은 $\eta\mapsto-\eta$이다. [§운동량 사상, ⁋명제 6](/ko/math/symplectic_geometry/moment_map#prop6){: data-lid="p4cp2" }의 $G\times G$-작용을 대각 $G$로 제한하면 운동량 사상은 두 성분의 합이 되므로, $M\times\mathcal{O}_\xi^{-}$ 위의 대각 $G$-작용의 운동량 사상은 $(p,\eta)\mapsto\mu(p)-\eta$이다. 그 영점집합은 [명제 5](#prop5)의 증명에서 본 $P$와 같으므로 $p\mapsto(p,\mu(p))$를 통해 $\mu^{-1}(\mathcal{O}_\xi)$과 같고, 이를 $G$로 나눈 것이 $\mu^{-1}(\mathcal{O}_\xi)/G$이다. 즉 $\xi$에서의 축약은 $M\times\mathcal{O}_\xi^{-}$을 $0$에서 축약한 것과 같으며, 이를 *shifting trick*이라 부른다. 두 축약공간의 symplectic form도 같다. $i:\mu^{-1}(\xi)\rightarrow M\times\mathcal{O}_\xi^{-}$을 $p\mapsto(p,\xi)$라 하면 $i$가 quotient에 유도하는 diffeomorphism이 [명제 5](#prop5)의 동형이고, $i$의 둘째 성분은 상수이므로 $M\times\mathcal{O}_\xi^{-}$의 symplectic form의 $i$에 의한 pullback은 $\omega$를 $\mu^{-1}(\xi)$로 제한한 것이다. 그런데 $\mu^{-1}(\xi)/G_\xi$의 symplectic form은 $\mu^{-1}(\xi)$로의 pullback이 $\omega$의 제한과 같다는 것으로 결정되므로, 두 form은 이 diffeomorphism에 의해 서로 옮겨진다. 이로써 임의 값에서의 축약이 [정리 2](#thm2){: data-lid="bjnuo" }의 영점 축약으로 환원된다.
+이제 $\mathcal{O}_\xi^{-}$을 symplectic form $-\omega^{\mathcal{O}}$를 준 orbit이라 하면, 위의 계산에 의해 그 운동량 사상은 $\eta\mapsto-\eta$이다. [§운동량 사상, ⁋명제 6](/ko/math/symplectic_geometry/moment_map#prop6){: data-lid="p4cp2" }의 $G\times G$-작용을 대각 $G$로 제한하면 운동량 사상은 두 성분의 합이 되므로, $M\times\mathcal{O}_\xi^{-}$ 위의 대각 $G$-작용의 운동량 사상은 $(p,\eta)\mapsto\mu(p)-\eta$이다. 그 영점집합은 [명제 5](#prop5){: data-lid="7j81b" }의 증명에서 본 $P$와 같으므로 $p\mapsto(p,\mu(p))$를 통해 $\mu^{-1}(\mathcal{O}_\xi)$과 같고, 이를 $G$로 나눈 것이 $\mu^{-1}(\mathcal{O}_\xi)/G$이다. 즉 $\xi$에서의 축약은 $M\times\mathcal{O}_\xi^{-}$을 $0$에서 축약한 것과 같으며, 이를 *shifting trick*이라 부른다. 두 축약공간의 symplectic form도 같다. $i:\mu^{-1}(\xi)\rightarrow M\times\mathcal{O}_\xi^{-}$을 $p\mapsto(p,\xi)$라 하면 $i$가 quotient에 유도하는 diffeomorphism이 [명제 5](#prop5){: data-lid="jxy9w" }의 동형이고, $i$의 둘째 성분은 상수이므로 $M\times\mathcal{O}_\xi^{-}$의 symplectic form의 $i$에 의한 pullback은 $\omega$를 $\mu^{-1}(\xi)$로 제한한 것이다. 그런데 $\mu^{-1}(\xi)/G_\xi$의 symplectic form은 $\mu^{-1}(\xi)$로의 pullback이 $\omega$의 제한과 같다는 것으로 결정되므로, 두 form은 이 diffeomorphism에 의해 서로 옮겨진다. 이로써 임의 값에서의 축약이 [정리 2](#thm2){: data-lid="bjnuo" }의 영점 축약으로 환원된다.
 
 ## 복소 사영공간
 
@@ -207,7 +207,7 @@ $$\mu^{-1}(0)=\Bigl\{z\in\mathbb{C}^{n+1}:\sum_{j=0}^n\lvert z_j\rvert^2=1\Bigr\
 
 $$\mathbb{C}^{n+1} /\!\!/ S^1=S^{2n+1}/S^1=\mathbb{CP}^n$$
 
-으로, 대각 $S^1$로 나눈 구면은 정의에 의해 complex projective space이다. 차원은 $\dim\mathbb{C}^{n+1}-2\dim S^1=2(n+1)-2=2n$으로 $\mathbb{CP}^n$의 실차원과 일치한다. 정리가 주는 symplectic form은 $\omega_{\mathrm{red}}=\frac{i}{2}\partial\bar{\partial}\log\lVert z\rVert^2$으로, [\[복소기하학\] §Kähler manifold, ⁋예시 8](/ko/math/complex_geometry/kahler_manifolds#ex8)의 *Fubini-Study form* $\omega_{\mathrm{FS}}=\frac{i}{2\pi}\partial\bar{\partial}\log\lVert z\rVert^2$의 상수배이다. $\int_{\mathbb{CP}^1}\omega_{\mathrm{FS}}=1$인 반면 $\int_{\mathbb{CP}^1}\omega_{\mathrm{red}}$의 값은 원주율이다. 등식 $\pi^\ast\omega_{\mathrm{red}}=\iota^\ast\omega$은 구면 위로 당겨 온 표준형식이 Hopf projection $\pi:S^{2n+1}\rightarrow\mathbb{CP}^n$을 통해 이 form으로 내려옴을 말한다.
+으로, 대각 $S^1$로 나눈 구면은 정의에 의해 complex projective space이다. 차원은 $\dim\mathbb{C}^{n+1}-2\dim S^1=2(n+1)-2=2n$으로 $\mathbb{CP}^n$의 실차원과 일치한다. 정리가 주는 symplectic form은 $\omega_{\mathrm{red}}=\frac{i}{2}\partial\bar{\partial}\log\lVert z\rVert^2$으로, [\[복소기하학\] §Kähler manifold, ⁋예시 8](/ko/math/complex_geometry/kahler_manifolds#ex8){: data-lid="due0a" }의 *Fubini-Study form* $\omega_{\mathrm{FS}}=\frac{i}{2\pi}\partial\bar{\partial}\log\lVert z\rVert^2$의 상수배이다. $\int_{\mathbb{CP}^1}\omega_{\mathrm{FS}}=1$인 반면 $\int_{\mathbb{CP}^1}\omega_{\mathrm{red}}$의 값은 원주율이다. 등식 $\pi^\ast\omega_{\mathrm{red}}=\iota^\ast\omega$은 구면 위로 당겨 온 표준형식이 Hopf projection $\pi:S^{2n+1}\rightarrow\mathbb{CP}^n$을 통해 이 form으로 내려옴을 말한다.
 
 이를 확인하기 위해 $\rho=\lVert z\rVert^2=\sum_jz_j\bar{z}_j$라 하자. $z_i\neq0$인 곳에서 $\partial\bar{\partial}\log\lvert z_i\rvert^2=0$이므로, $\mathbb{CP}^n$ 위의 form $\frac{i}{2}\partial\bar{\partial}\log\lVert z\rVert^2$을 $\mathbb{C}^{n+1}\setminus\{0\}$으로 pullback한 것은 다음의 식
 
@@ -217,7 +217,7 @@ $$\frac{i}{2}\partial\bar{\partial}\log\rho=\frac{i}{2}\left(\frac{\partial\bar{
 
 $$\iota^\ast\Bigl(\frac{i}{2}\sum_{j=0}^n\dd{z_j}\wedge\dd{\bar{z}_j}\Bigr)=\iota^\ast\Bigl(\sum_{j=0}^n\dd{x_j}\wedge\dd{y_j}\Bigr)=\iota^\ast\omega$$
 
-이고, [정리 2](#thm2)의 유일성에 의해 이 form이 $\omega_{\mathrm{red}}$이다.
+이고, [정리 2](#thm2){: data-lid="29qfj" }의 유일성에 의해 이 form이 $\omega_{\mathrm{red}}$이다.
 :::
 
 이 예시는 [§운동량 사상, ⁋예시 8](/ko/math/symplectic_geometry/moment_map#ex8){: data-lid="yoe6c" } 뒤에서 윤곽만 그렸던 절차를 사교 축약의 언어로 완성한다. 거기서는 $T^{n+1}$ 작용에서 대각 $S^1$을 나눈 뒤 남은 $T^n=T^{n+1}/S^1$의 운동량 다면체가 단체가 된다고 하였다. 이를 증명하자. $T^{n+1}$의 작용은 대각 $S^1$의 작용과 commute하고 $S^{2n+1}$을 보존하므로 $\mathbb{CP}^n$ 위의 작용으로 내려가고, 대각 $S^1$은 자명하게 작용한다. $T^{n+1}/S^1$의 각 원소는 첫 좌표가 $0$인 representative를 유일하게 가지므로, 이는 $T^n$의 작용

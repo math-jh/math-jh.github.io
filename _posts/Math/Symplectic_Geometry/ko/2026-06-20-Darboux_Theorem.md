@@ -35,7 +35,7 @@ $$(h\beta)_x(v_1,\ldots,v_{k-1})=\int_0^1 t^{k-1}\beta_{tx}(x,v_1,\ldots,v_{k-1}
 
 $$\dd{(h\beta)}+h(\dd{\beta})=\psi_1^\ast\beta-\psi_0^\ast\beta$$
 
-를 만족함을 보이자. 벡터장 $V=\sum_i x_i\partial/\partial x_i$의 flow는 $\phi^s=\psi_{e^s}$이고 $\phi^{s+r}=\phi^r\circ\phi^s$이므로, [\[미분다양체\] §리 미분, ⁋정의 3](/ko/math/manifolds/Lie_derivative#def3)에 의해 $(\phi^s)^\ast\beta$를 $s$에 대해 미분한 것은 $(\phi^s)^\ast\mathcal{L}_V\beta$이다. 따라서 $t=e^s$로 두고 [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="rxfj8" }의 Cartan 공식 $\mathcal{L}_V=\dd{\iota_V}+\iota_V d$를 적용하면, $0<t\leq 1$에서
+를 만족함을 보이자. 벡터장 $V=\sum_i x_i\partial/\partial x_i$의 flow는 $\phi^s=\psi_{e^s}$이고 $\phi^{s+r}=\phi^r\circ\phi^s$이므로, [\[미분다양체\] §리 미분, ⁋정의 3](/ko/math/manifolds/Lie_derivative#def3){: data-lid="g8x6o" }에 의해 $(\phi^s)^\ast\beta$를 $s$에 대해 미분한 것은 $(\phi^s)^\ast\mathcal{L}_V\beta$이다. 따라서 $t=e^s$로 두고 [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="rxfj8" }의 Cartan 공식 $\mathcal{L}_V=\dd{\iota_V}+\iota_V d$를 적용하면, $0<t\leq 1$에서
 
 $$\frac{d}{\dd{t}}\psi_t^\ast\beta=\frac{1}{t}\psi_t^\ast\mathcal{L}_V\beta=\dd{\left(\frac{1}{t}\psi_t^\ast\iota_V\beta\right)}+\frac{1}{t}\psi_t^\ast\iota_V(\dd{\beta})$$
 
@@ -112,7 +112,7 @@ $$\frac{d}{\dd{t}}(\phi_t^\ast\eta)=\phi_t^\ast(\mathcal{L}_{X_t}\eta)$$
 
 $$D(\eta\wedge\zeta)=D\eta\wedge\phi_t^\ast\zeta+\phi_t^\ast\eta\wedge D\zeta$$
 
-를 만족한다. 우변의 경우 이는 [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4)의 3번이고, 좌변의 경우 곱의 미분법과 $\phi_t^\ast$가 $d$와 commute한다는 사실이다. 함수 $f$에 대해서는 $\phi_t$의 정의와 chain rule에 의해
+를 만족한다. 우변의 경우 이는 [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="q2hca" }의 3번이고, 좌변의 경우 곱의 미분법과 $\phi_t^\ast$가 $d$와 commute한다는 사실이다. 함수 $f$에 대해서는 $\phi_t$의 정의와 chain rule에 의해
 
 $$\frac{d}{\dd{t}}f(\phi_t(x))=\dd{f}\bigl(X_t(\phi_t(x))\bigr)=(X_tf)(\phi_t(x))$$
 
@@ -161,7 +161,7 @@ $[\omega_t]$가 $t$에 무관하게 일정하므로, 그 시간미분의 cohomol
 
 $$\frac{\dd{\omega_t}}{\dd{t}}=\dd{\alpha_t}$$
 
-가 성립하도록 하자. $M$은 symplectic form을 가지므로 orientable이고, 따라서 Riemannian metric을 하나 고정하면 [\[복소기하학\] §Hodge 이론, ⁋정리 6](/ko/math/complex_geometry/hodge_theory#thm6)을 적용할 수 있다. $d$의 formal adjoint를 $d^\ast$, Laplacian을 $\Delta=dd^\ast+d^\ast d$라 하자. 이 정리의 증명에서 $\Omega^k(M)$은 harmonic form들의 공간 $\mathcal{H}^k(M)=\ker\Delta$와 $\im\Delta$의 직교합이다. 따라서 $\Delta$를 $\mathcal{H}^k(M)$의 orthogonal complement $\im\Delta$로 제한하면, 이는 kernel이 $0$이고 $\Delta(\im\Delta)=\Delta(\Omega^k(M))=\im\Delta$이므로 $\im\Delta$에서 자기 자신으로의 전단사이다. $\mathcal{H}^k(M)$ 위에서 $0$이고 $\im\Delta$ 위에서 이 전단사의 역인 linear operator를 $G$라 하자. $d\Delta=dd^\ast d=\Delta d$이고 $d$는 $\mathcal{H}^k(M)$ 위에서 $0$이므로 $G$는 $d$와 commute한다. Exact form은 harmonic form들과 직교하므로, exact $2$-form $\beta$에 대하여
+가 성립하도록 하자. $M$은 symplectic form을 가지므로 orientable이고, 따라서 Riemannian metric을 하나 고정하면 [\[복소기하학\] §Hodge 이론, ⁋정리 6](/ko/math/complex_geometry/hodge_theory#thm6){: data-lid="h2g6g" }을 적용할 수 있다. $d$의 formal adjoint를 $d^\ast$, Laplacian을 $\Delta=dd^\ast+d^\ast d$라 하자. 이 정리의 증명에서 $\Omega^k(M)$은 harmonic form들의 공간 $\mathcal{H}^k(M)=\ker\Delta$와 $\im\Delta$의 직교합이다. 따라서 $\Delta$를 $\mathcal{H}^k(M)$의 orthogonal complement $\im\Delta$로 제한하면, 이는 kernel이 $0$이고 $\Delta(\im\Delta)=\Delta(\Omega^k(M))=\im\Delta$이므로 $\im\Delta$에서 자기 자신으로의 전단사이다. $\mathcal{H}^k(M)$ 위에서 $0$이고 $\im\Delta$ 위에서 이 전단사의 역인 linear operator를 $G$라 하자. $d\Delta=dd^\ast d=\Delta d$이고 $d$는 $\mathcal{H}^k(M)$ 위에서 $0$이므로 $G$는 $d$와 commute한다. Exact form은 harmonic form들과 직교하므로, exact $2$-form $\beta$에 대하여
 
 $$\dd{(d^\ast G\beta)}=\Delta G\beta-d^\ast \dd{(G\beta)}=\beta-d^\ast G(\dd{\beta})=\beta$$
 
@@ -169,7 +169,7 @@ $$\dd{(d^\ast G\beta)}=\Delta G\beta-d^\ast \dd{(G\beta)}=\beta-d^\ast G(\dd{\be
 
 $$\iota_{X_t}\omega_t=-\alpha_t$$
 
-로 유일하게 정의한다. $X_t$를 $[0,1]$을 포함하는 열린구간 $I$까지 $C^\infty$로 확장하고, [정리 2](#thm2)의 4단계와 같이 $M\times I$ 위의 벡터장 $X_t+\partial_t$를 생각하자. $M\times[0,1]$이 compact이므로 [\[미분다양체\] §벡터장, ⁋정리 6](/ko/math/manifolds/vector_fields#thm6)의 4번의 $\epsilon$을 $M\times[0,1]$의 모든 점에 대하여 공통으로 택할 수 있고, 따라서 $(x,0)$에서 출발하는 integral curve는 모두 $t=1$까지 연장된다. 즉 $X_t$의 흐름 $\phi_t$는 모든 $t\in[0,1]$에 대해 $M$ 전체에서 정의된다. 이제 [정리 2](#thm2){: data-lid="j17z6" }의 5단계와 동일한 계산을 수행하면, [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="rrprq" }의 Cartan 공식과 $\dd{\omega_t}=0$에 의하여
+로 유일하게 정의한다. $X_t$를 $[0,1]$을 포함하는 열린구간 $I$까지 $C^\infty$로 확장하고, [정리 2](#thm2){: data-lid="v3hh5" }의 4단계와 같이 $M\times I$ 위의 벡터장 $X_t+\partial_t$를 생각하자. $M\times[0,1]$이 compact이므로 [\[미분다양체\] §벡터장, ⁋정리 6](/ko/math/manifolds/vector_fields#thm6){: data-lid="9bw2p" }의 4번의 $\epsilon$을 $M\times[0,1]$의 모든 점에 대하여 공통으로 택할 수 있고, 따라서 $(x,0)$에서 출발하는 integral curve는 모두 $t=1$까지 연장된다. 즉 $X_t$의 흐름 $\phi_t$는 모든 $t\in[0,1]$에 대해 $M$ 전체에서 정의된다. 이제 [정리 2](#thm2){: data-lid="j17z6" }의 5단계와 동일한 계산을 수행하면, [\[미분다양체\] §리 미분, ⁋명제 4](/ko/math/manifolds/Lie_derivative#prop4){: data-lid="rrprq" }의 Cartan 공식과 $\dd{\omega_t}=0$에 의하여
 
 $$\frac{d}{\dd{t}}(\phi_t^\ast\omega_t)=\phi_t^\ast\left(\mathcal{L}_{X_t}\omega_t+\frac{\dd{\omega_t}}{\dd{t}}\right)=\phi_t^\ast\dd{(\iota_{X_t}\omega_t+\alpha_t)}=\phi_t^\ast\dd{(0)}=0$$
 
