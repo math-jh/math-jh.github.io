@@ -78,7 +78,7 @@ A $\delta$-functor $T$ is called a *universal $\delta$-functor* if, for any $\de
 
 ## Derived Functors
 
-Consider a right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$ between two abelian categories $\mathcal{A},\mathcal{B}$. Then $F$ does not preserve left exactness. For example, if $F$ is covariant, then for a short exact sequence
+Consider a right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$ between two abelian categories $\mathcal{A},\mathcal{B}$. Then $F$ does not in general preserve left exactness. For example, if $F$ is covariant, then for a short exact sequence
 
 $$0 \rightarrow A_1 \rightarrow A_2 \rightarrow A_3 \rightarrow 0$$
 
@@ -86,7 +86,7 @@ only the exactness of
 
 $$F(A_1) \rightarrow F(A_2) \rightarrow F(A_3)\rightarrow 0$$
 
-is preserved. Likewise, a left exact functor does not preserve right exactness.
+is preserved. Likewise, a left exact functor does not in general preserve right exactness.
 
 The philosophy of derived functors is to use infinitely many terms to make up for the information lost in this way on the left or on the right. That is, for a right exact functor $F$, our goal is to find homological $\delta$-functors with $T_0=F$, and similarly for a left exact functor, our goal is to find cohomological $\delta$-functors.
 

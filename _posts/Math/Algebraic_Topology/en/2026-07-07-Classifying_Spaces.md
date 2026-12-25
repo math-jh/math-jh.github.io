@@ -31,7 +31,7 @@ The goal of this post is to connect these two perspectives. Working more general
 
 ## Definition of Principal Bundle
 
-The fibers of a vector bundle are vector spaces, and its transition functions are linear automorphisms preserving this structure, namely elements of $\GL(k;\mathbb{R})$. For a general structure group $G$, it is natural to take the fiber to be $G$ itself, with transitions given by left translations of $G$. One difference is that the fiber then has no distinguished point, since an element that is the identity in one chart corresponds, via left translation, to a different element in another chart. In other words, these elements should be thought of as *$G$-torsors*, and to describe this without reference to coordinates we use a $G$-action on the total space.
+The fibers of a vector bundle are vector spaces, and its transition functions are linear automorphisms preserving this structure, namely elements of $\GL(k;\mathbb{R})$. For a general structure group $G$, it is natural to take the fiber to be $G$ itself, with transitions given by left translations of $G$. One difference is that the fiber then has no distinguished point, since an element that is the identity in one chart corresponds, via left translation, to a different element in another chart. In other words, these fibers should be thought of as *$G$-torsors*, and to describe this without reference to coordinates we use a $G$-action on the total space.
 
 ::: Definition 1
 Let $G$ be a topological group, and suppose we are given a fiber bundle $p:P\rightarrow X$ with a continuous right action $P\times G\rightarrow P$. This data is called a *principal $G$-bundle* if the following three conditions hold.

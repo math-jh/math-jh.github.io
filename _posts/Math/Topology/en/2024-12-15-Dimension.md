@@ -128,7 +128,7 @@ For a nonempty topological space $X$, the following are equivalent.
 The equivalence of the first and second conditions is clear by considering complements, and the equivalence of the second and third conditions is clear by considering $X\setminus \cl U$ and $U$. Finally, the second and fourth conditions are equivalent by definition.
 :::
 
-In particular, an irreducible space is not Hausdorff. Because of the last equivalence in the proposition above, an irreducible space is also called a *hyperconnected space*. In a similar vein, the following holds. (cf. [§Connected Spaces, ⁋Proposition 3](/en/math/topology/connected_spaces#prop3){: data-lid="q6ps1" })
+In particular, an irreducible space with at least two points is not Hausdorff. Because of the last equivalence in the proposition above, an irreducible space is also called a *hyperconnected space*. In a similar vein, the following holds. (cf. [§Connected Spaces, ⁋Proposition 3](/en/math/topology/connected_spaces#prop3){: data-lid="q6ps1" })
 
 ::: Proposition 8
 Suppose that a nonempty $X$ is a union of irreducible open subsets

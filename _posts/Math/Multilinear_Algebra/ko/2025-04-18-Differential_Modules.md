@@ -238,7 +238,7 @@ $$M\rightarrow M\otimes_A\S(M);\qquad x\mapsto x\otimes1$$
 
 를 확장하여 얻어지는 $A$-derivation $D_0$과, 적당한 $h\in \Hom_{\S(M)}(M\otimes_A\S(M),L)$에 대하여 $D=h\circ D_0$의 꼴로 적을 수 있다는 것을 안다. 
 
-간단한 계산으로 첫째 계산에서 $N=M\otimes_A\S(M)$일 때 얻어지는 $\S(M)$-linear map $\Omega_{\S(M)/A}\rightarrow M\otimes_A\S(M)$과, 둘째 계산에서 $L=\Omega_A(\S(M))$일 때 얻어지는 $h$는 서로의 역함수이며 따라서 isomorphism
+간단한 계산으로 첫째 계산에서 $N=M\otimes_A\S(M)$일 때 얻어지는 $\S(M)$-linear map $\Omega_{\S(M)/A}\rightarrow M\otimes_A\S(M)$과, 둘째 계산에서 $L=\Omega_{\S(M)/A}$일 때 얻어지는 $h$는 서로의 역함수이며 따라서 isomorphism
 
 $$\Omega_{\S(M)/A}\cong M\otimes_A\S(M)$$
 
@@ -258,7 +258,7 @@ $$\Omega_{\S(M)/A}\cong M\otimes_A\S(M)$$
 
 {% diagram Math/Multilinear_Algebra/Differential_Modules-2.svg width="11.65em" alt="change_of_base_ring-2" %}
 
-을 commute하게 하는 유일한 $A$-linear mapping
+을 commute하게 하는 유일한 $E$-linear mapping
 
 $$\nu: \Omega_{E/A} \rightarrow \Omega_{E'/A'}$$
 
@@ -268,17 +268,17 @@ $$\nu: \Omega_{E/A} \rightarrow \Omega_{E'/A'}$$
 이에 대한 증명은 [명제 8](#prop8){: data-lid="5h9gb" }을 증명할 때 쓰였던 다른 universal property들을 적절히 이용한 것에 불과하다.
 :::
 
-이로부터 $\Omega$를 $A$-algebra $A \rightarrow E$를 받아 그 differential들의 module $\Omega_A(E)$를 내놓는 대응으로 본다면, $\Omega$는 functoriality 또한 갖는다는 것을 안다. 
+이로부터 $\Omega$를 $A$-algebra $A \rightarrow E$를 받아 그 differential들의 module $\Omega_{E/A}$를 내놓는 대응으로 본다면, $\Omega$는 functoriality 또한 갖는다는 것을 안다. 
 
-한편 $\Omega_{A'}(E')$는 $A'$-module이므로, [\[대수적 구조\] §스칼라의 변환, ⁋명제 6](/ko/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="fznhe" }에 의하여 우리는 [명제 11](#prop11){: data-lid="0d3dl" }로부터 다음의 $A'$-linear map
+한편 $\Omega_{E'/A'}$는 $E'$-module이므로, [\[대수적 구조\] §스칼라의 변환, ⁋명제 6](/ko/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="fznhe" }에 의하여 우리는 [명제 11](#prop11){: data-lid="0d3dl" }로부터 다음의 $E'$-linear map
 
-$$\Omega_0(u):\Omega_A(E)\otimes_E E'\rightarrow\Omega_{A'}(E')$$
+$$\Omega_0(u):\Omega_{E/A}\otimes_E E'\rightarrow\Omega_{E'/A'}$$
 
-를 얻으며, $i_E$를 canonical morphism $\Omega_A(E)\rightarrow \Omega_A(E)\otimes_EE'$라 하면 $\Omega(u)=\Omega_0(u)\circ i_E$임을 안다. 
+를 얻으며, $i_E$를 canonical morphism $\Omega_{E/A}\rightarrow \Omega_{E/A}\otimes_EE'$라 하면 $\Omega(u)=\Omega_0(u)\circ i_E$임을 안다. 
 
 한편 [명제 8](#prop8){: data-lid="w5u4e" }의 universal property가 주는 다음의 isomorphism
 
-$$\Hom_E(\Omega_A(E), M)\cong\Der_A(E, M)$$
+$$\Hom_E(\Omega_{E/A}, M)\cong\Der_A(E, M)$$
 
 을 생각하면, 우리는 다음의 commutative diagram
 
@@ -286,7 +286,7 @@ $$\Hom_E(\Omega_A(E), M)\cong\Der_A(E, M)$$
 
 을 얻는다. 여기서 오른쪽의 수직방향 함수는 위의 isomorphism과 [\[대수적 구조\] §스칼라의 변환, ⁋명제 6](/ko/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="mrxt7" }의 isomorphism을 합친
 
-$$\Hom_{E'}(\Omega_A(E)\otimes_EE', N) \rightarrow \Hom_E(\Omega_A(E), N)\rightarrow\Der_A(E, N)$$
+$$\Hom_{E'}(\Omega_{E/A}\otimes_EE', N) \rightarrow \Hom_E(\Omega_{E/A}, N)\rightarrow\Der_A(E, N)$$
 
 이고 아래쪽 수평방향의 함수는 $\Der$의 functoriality로부터 얻어지는
 
@@ -295,7 +295,7 @@ $$\Der_{A'}(E', N) \rightarrow \Der_A(E, N);\qquad D\mapsto D\circ u$$
 이며, 이를 $C(u)$로 적는다. 
 
 ::: 명제 12
-$E' = E \otimes_AA'$라고 하고, $\eta' : A' \rightarrow E'$, $u : E \rightarrow E'$를 canonical morphism들이라 하면, $A'$-linear map
+$E' = E \otimes_AA'$라고 하고, $\eta' : A' \rightarrow E'$, $u : E \rightarrow E'$를 canonical morphism들이라 하면, $E'$-linear map
 
 $$\Omega_0(u) : \Omega_{E/A}\otimes_EE'\rightarrow\Omega_{E'/A'}$$
 
@@ -342,7 +342,7 @@ $$E'\overset{d_{E'/A}}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\
 ::: 명제 13
 $E'$-module들의 sequence
 
-$$\Omega_A(E)\otimes_EE'\overset{\Omega_0(u)}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\Omega_{E'/E}\rightarrow0$$
+$$\Omega_{E/A}\otimes_EE'\overset{\Omega_0(u)}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\Omega_{E'/E}\rightarrow0$$
 
 가 exact이다. 
 :::

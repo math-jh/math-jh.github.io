@@ -182,9 +182,9 @@ $$W=V\times_Y Z$$
 
 라 하자. 이때 $i':W\hookrightarrow V$와 $g':W\rightarrow Z$를 fiber product에서 유도되는 morphism이라 하면
 
-$$i^!g_\ast=g'_\ast{i'}^!$$
+$$i^!g_\ast=g'_\ast i^!$$
 
-가 성립한다.
+가 성립한다. 여기서 우변의 $i^!$은 위에서 정의한 refined Gysin pullback $A_k(V)_\mathbb{Q}\rightarrow A_{k-c}(W)_\mathbb{Q}$이다. 특히 $i'$ 또한 codimension $c$인 regular embedding이라면, 이는 $i'$의 Gysin pullback ${i'}^!$과 같다.
 
 이를 proper family $f:\mathcal{C}\rightarrow\mathcal{M}$와 base의 한 점 $y\rightarrow\mathcal{M}$에 적용하면, $f_\ast$한 class를 $y$에서 제한하는 것은 먼저 fiber $\mathcal{C}_y$로 제한한 뒤 $f_y:\mathcal{C}_y\rightarrow y$를 따라 pushforward하는 것과 같아진다. 따라서 proper pushforward를 실제 fiber 위의 적분과 비교하는 다음의 fiber integration 공식을 얻는다.
 

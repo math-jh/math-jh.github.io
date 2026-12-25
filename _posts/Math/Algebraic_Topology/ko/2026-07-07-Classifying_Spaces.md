@@ -29,7 +29,7 @@ $$g_{ij}: U_i\cap U_j\rightarrow \GL(k;\mathbb{R})$$
 
 ## Principal bundle의 정의
 
-Vector bundle의 fiber에는 벡터공간 구조가 있었고, 그 transition function은 이 구조를 보존하는 linear automorphism, 곧 $\GL(k;\mathbb{R})$의 원소들이었다. 일반적인 구조군 $G$를 다룰 때는 fiber 자체를 $G$로 두고, transition을 $G$의 left translation으로 주는 것이 자연스럽다. 약간의 차이는 이러한 관점에서 특별한 점이 존재하지 않는다는 것으로, 하나의 chart 상에서 항등원인 fiber의 원소도 left translation을 통해 다른 chart에서는 fiber의 다른 원소로 이해된다. 즉, 이들 원소는 *$G$-torsor*들로 생각해야 하며, 이를 좌표에 의존하지 않고 기술하기 위해 우리는 total space 위의 $G$-action을 사용한다.
+Vector bundle의 fiber에는 벡터공간 구조가 있었고, 그 transition function은 이 구조를 보존하는 linear automorphism, 곧 $\GL(k;\mathbb{R})$의 원소들이었다. 일반적인 구조군 $G$를 다룰 때는 fiber 자체를 $G$로 두고, transition을 $G$의 left translation으로 주는 것이 자연스럽다. 약간의 차이는 이러한 관점에서 특별한 점이 존재하지 않는다는 것으로, 하나의 chart 상에서 항등원인 fiber의 원소도 left translation을 통해 다른 chart에서는 fiber의 다른 원소로 이해된다. 즉, 이들 fiber는 *$G$-torsor*들로 생각해야 하며, 이를 좌표에 의존하지 않고 기술하기 위해 우리는 total space 위의 $G$-action을 사용한다.
 
 ::: 정의 1
 Topological group $G$에 대하여, fiber bundle $p:P\rightarrow X$와 그 위의 연속적인 right action $P\times G\rightarrow P$가 주어졌다 하자. 이 데이터가 *principal $G$-bundle<sub>주다발</sub>*이라는 것은 다음 세 조건이 성립하는 것이다.

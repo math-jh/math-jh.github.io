@@ -171,7 +171,9 @@ $$W=V\times_Y Z$$
 
 If $i':W\hookrightarrow V$ and $g':W\rightarrow Z$ are the morphisms induced by the fiber product, then
 
-$$i^!g_\ast=g'_\ast{i'}^!$$
+$$i^!g_\ast=g'_\ast i^!$$
+
+Here the $i^!$ on the right-hand side is the refined Gysin pullback $A_k(V)_\mathbb{Q}\rightarrow A_{k-c}(W)_\mathbb{Q}$ defined above. In particular, if $i'$ is also a regular embedding of codimension $c$, then it agrees with the Gysin pullback ${i'}^!$ of $i'$.
 
 Apply this to a proper family $f:\mathcal{C}\rightarrow\mathcal{M}$ and a point $y\rightarrow\mathcal{M}$ of the base. Pushing a class forward by $f_\ast$ and then restricting to $y$ is the same as first restricting to the fiber $\mathcal{C}_y$ and then pushing forward along $f_y:\mathcal{C}_y\rightarrow y$. This gives the following fiber integration formula, which compares proper pushforward with actual integration over the fiber.
 

@@ -230,7 +230,7 @@ $$M\rightarrow M\otimes_A\S(M);\qquad x\mapsto x\otimes1$$
 
 Then any $A$-derivation $D:\S(M)\rightarrow L$ can be written as $D=h\circ D_0$ for a suitable $h\in \Hom_{\S(M)}(M\otimes_A\S(M),L)$. 
 
-A simple calculation shows that the $\S(M)$-linear map $\Omega_{\S(M)/A}\rightarrow M\otimes_A\S(M)$ obtained from the first construction with $N=M\otimes_A\S(M)$ and the map $h$ obtained from the second with $L=\Omega_A(\S(M))$ are inverses of each other. Hence we have an isomorphism
+A simple calculation shows that the $\S(M)$-linear map $\Omega_{\S(M)/A}\rightarrow M\otimes_A\S(M)$ obtained from the first construction with $N=M\otimes_A\S(M)$ and the map $h$ obtained from the second with $L=\Omega_{\S(M)/A}$ are inverses of each other. Hence we have an isomorphism
 
 $$\Omega_{\S(M)/A}\cong M\otimes_A\S(M)$$
 
@@ -246,7 +246,7 @@ Suppose that we are given the commutative diagram
 
 {% diagram Math/Multilinear_Algebra/Differential_Modules-1.svg width="6.46em" alt="change_of_base_ring-1" %}
 
-and regard $E,E'$ as $A,A'$-algebras, respectively, via the vertical maps. Then there exists a unique $A$-linear map
+and regard $E,E'$ as $A,A'$-algebras, respectively, via the vertical maps. Then there exists a unique $E$-linear map
 
 $$\nu: \Omega_{E/A} \rightarrow \Omega_{E'/A'}$$
 
@@ -258,17 +258,17 @@ making the following diagram commute.
 This is merely an appropriate use of the other universal properties that appeared in the proof of [Proposition 8](#prop8){: data-lid="5h9gb" }.
 :::
 
-It follows that $\Omega$, regarded as the correspondence taking an $A$-algebra $A \rightarrow E$ to its module of differentials $\Omega_A(E)$, is also functorial.
+It follows that $\Omega$, regarded as the correspondence taking an $A$-algebra $A \rightarrow E$ to its module of differentials $\Omega_{E/A}$, is also functorial.
 
-Since $\Omega_{A'}(E')$ is an $A'$-module, by [\[Algebraic Structures\] §Change of Scalars, ⁋Proposition 6](/en/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="fznhe" } we obtain from [Proposition 11](#prop11){: data-lid="0d3dl" } the $A'$-linear map
+Since $\Omega_{E'/A'}$ is an $E'$-module, by [\[Algebraic Structures\] §Change of Scalars, ⁋Proposition 6](/en/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="fznhe" } we obtain from [Proposition 11](#prop11){: data-lid="0d3dl" } the $E'$-linear map
 
-$$\Omega_0(u):\Omega_A(E)\otimes_E E'\rightarrow\Omega_{A'}(E')$$
+$$\Omega_0(u):\Omega_{E/A}\otimes_E E'\rightarrow\Omega_{E'/A'}$$
 
-and $\Omega(u)=\Omega_0(u)\circ i_E$, where $i_E$ is the canonical morphism $\Omega_A(E)\rightarrow \Omega_A(E)\otimes_EE'$.
+and $\Omega(u)=\Omega_0(u)\circ i_E$, where $i_E$ is the canonical morphism $\Omega_{E/A}\rightarrow \Omega_{E/A}\otimes_EE'$.
 
 Using the isomorphism
 
-$$\Hom_E(\Omega_A(E), M)\cong\Der_A(E, M)$$
+$$\Hom_E(\Omega_{E/A}, M)\cong\Der_A(E, M)$$
 
 given by the universal property of [Proposition 8](#prop8){: data-lid="w5u4e" }, we obtain the following commutative diagram.
 
@@ -276,7 +276,7 @@ given by the universal property of [Proposition 8](#prop8){: data-lid="w5u4e" },
 
 Here the vertical map on the right is the composite of the isomorphism of [\[Algebraic Structures\] §Change of Scalars, ⁋Proposition 6](/en/math/algebraic_structures/change_of_base_ring#prop6){: data-lid="mrxt7" } and the above isomorphism,
 
-$$\Hom_{E'}(\Omega_A(E)\otimes_EE', N) \rightarrow \Hom_E(\Omega_A(E), N)\rightarrow\Der_A(E, N)$$
+$$\Hom_{E'}(\Omega_{E/A}\otimes_EE', N) \rightarrow \Hom_E(\Omega_{E/A}, N)\rightarrow\Der_A(E, N)$$
 
 and the horizontal map at the bottom is the map obtained from the functoriality of $\Der$:
 
@@ -285,7 +285,7 @@ $$\Der_{A'}(E', N) \rightarrow \Der_A(E, N);\qquad D\mapsto D\circ u$$
 which we write as $C(u)$.
 
 ::: Proposition 12
-Let $E' = E \otimes_AA'$, and let $\eta' : A' \rightarrow E'$ and $u : E \rightarrow E'$ be the canonical morphisms. Then the $A'$-linear map
+Let $E' = E \otimes_AA'$, and let $\eta' : A' \rightarrow E'$ and $u : E \rightarrow E'$ be the canonical morphisms. Then the $E'$-linear map
 
 $$\Omega_0(u) : \Omega_{E/A}\otimes_EE'\rightarrow\Omega_{E'/A'}$$
 
@@ -330,7 +330,7 @@ We now introduce two frequently used exact sequences.
 ::: Proposition 13
 The sequence of $E'$-modules
 
-$$\Omega_A(E)\otimes_EE'\overset{\Omega_0(u)}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\Omega_{E'/E}\rightarrow0$$
+$$\Omega_{E/A}\otimes_EE'\overset{\Omega_0(u)}{\rightarrow}\Omega_{E'/A}\overset{\Omega_u}{\rightarrow}\Omega_{E'/E}\rightarrow0$$
 
 is exact.
 :::

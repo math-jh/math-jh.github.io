@@ -77,7 +77,7 @@ $$0\rightarrow A\rightarrow B\rightarrow C\rightarrow 0$$
 
 ## 유도함자
 
-두 abelian category $\mathcal{A},\mathcal{B}$ 사이의 right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$를 생각하자. 그럼 $F$는 left exactness를 보존하지 않는다. 가령 $F$가 covariant functor였다 하면, 다음의 short exact sequence
+두 abelian category $\mathcal{A},\mathcal{B}$ 사이의 right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$를 생각하자. 그럼 $F$는 일반적으로 left exactness를 보존하지 않는다. 가령 $F$가 covariant functor였다 하면, 다음의 short exact sequence
 
 $$0 \rightarrow A_1 \rightarrow A_2 \rightarrow A_3 \rightarrow 0$$
 
@@ -85,7 +85,7 @@ $$0 \rightarrow A_1 \rightarrow A_2 \rightarrow A_3 \rightarrow 0$$
 
 $$F(A_1) \rightarrow F(A_2) \rightarrow F(A_3)\rightarrow 0$$
 
-의 exactness만이 보존된다. 마찬가지로 left exact functor는 right exactness를 보존하지 않는다.
+의 exactness만이 보존된다. 마찬가지로 left exact functor는 일반적으로 right exactness를 보존하지 않는다.
 
 Derived functor의 철학은 이와 같이 왼쪽 혹은 오른쪽에서 손실되는 정보를 무한히 많은 항들을 이용해 보충하는 것이다. 즉 right exact functor $F$에 대하여, 우리는 $T_0=F$를 만족하는 homological $\delta$-functor들을 찾는 것이 목표이며, 비슷하게 left exact functor에 대해서는 cohomological $\delta$-functor들을 찾는 것이 목표이다. 
 

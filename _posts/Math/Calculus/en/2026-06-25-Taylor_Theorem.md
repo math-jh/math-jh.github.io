@@ -23,7 +23,7 @@ From another point of view, this approximates the function by a linear polynomia
 
 ## Taylor Polynomials
 
-If a function $f$ is $n$ times differentiable at a point $a$, we can construct a polynomial of degree $n$ whose value and first $n$ derivatives at $a$ agree with those of $f$.
+If a function $f$ is $n$ times differentiable at a point $a$, we can construct a polynomial of degree at most $n$ whose value and first $n$ derivatives at $a$ agree with those of $f$.
 
 ::: Definition 1
 Let $f$ be $n$ times differentiable at a point $a$. The *$n$-th Taylor polynomial* of $f$ at $a$ is

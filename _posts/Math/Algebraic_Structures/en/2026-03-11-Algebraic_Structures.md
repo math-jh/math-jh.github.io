@@ -41,7 +41,7 @@ hold for all $A,B,C\in\mathcal{P}(X)$. By contrast,
 
 $$4-(1-2)=5\neq 1=(4-1)-2$$
 
-so this property does not hold in $(\mathbb{N},-)$.
+so this property does not hold in $(\mathbb{Z},-)$.
 
 ::: Definition 3
 Let $(A,\star)$ be a magma. If the equation
