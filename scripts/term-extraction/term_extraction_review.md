@@ -5554,3 +5554,9 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-25 11:15
 
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Littlewood_Richardson_Rule.md: 병기 필요 'Littlewood–Richardson 수' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-25 13:15
+
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-RSK_Correspondence.md: 병기 필요 'row insertion' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-RSK_Correspondence.md: 병기 필요 'elementary Knuth transformation' — 위키 ko 문서 '플랙틱 모노이드' — 병기형 도출 필요
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-RSK_Correspondence.md: 병기 필요 'Knuth equivalent' — 위키 ko 문서 '플랙틱 모노이드' — 병기형 도출 필요
