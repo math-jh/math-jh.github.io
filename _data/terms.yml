@@ -6177,6 +6177,13 @@ E:
   - label: 행사다리꼴
     lang: ko
     id: row_echelon_form
+- id: elementary_symmetric_function
+  en: elementary symmetric function
+  ko: 기본대칭함수
+  primary: en
+  defs:
+  - label: '[대수적 조합론] §대칭함수'
+    url: /ko/math/algebraic_combinatorics/symmetric_functions#def4
 - id: elementary_symmetric_polynomial
   en: elementary symmetric polynomial
   ko: 기본대칭다항식
@@ -15561,6 +15568,8 @@ P:
     url: /ko/math/multilinear_algebra/symmetric_tensors
   - label: '[대수다양체] §그라스만 다양체'
     url: /ko/math/algebraic_varieties/grassmannians
+  - label: '[대수적 조합론] §대칭함수'
+    url: /ko/math/algebraic_combinatorics/symmetric_functions
   see:
   - label: Equivalence relation
     id: equivalence_relation
@@ -20716,6 +20725,13 @@ S:
   defs:
   - label: '[표현론] §반사 함자'
     url: /ko/math/representation_theory/reflection_functors
+- id: symmetric_function
+  en: symmetric function
+  ko: 대칭함수
+  primary: en
+  defs:
+  - label: '[대수적 조합론] §대칭함수'
+    url: /ko/math/algebraic_combinatorics/symmetric_functions#def2
 - id: symmetric_group
   en: symmetric group
   ko: 대칭군

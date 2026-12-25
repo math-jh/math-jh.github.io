@@ -60,7 +60,7 @@ $$f=\sum_\alpha c_\alpha\x^\alpha,\qquad c_\alpha\in A$$
 을 $A$ 위의 formal power series라 부른다. 주어진 $\alpha$에 대하여 $\alpha=\beta+\gamma$인 쌍 $(\beta,\gamma)$는 유한 개뿐이므로 이들 사이의 곱은 잘 정의된다.
 
 ::: 정의 2
-Formal power series $f=\sum_\alpha c_\alpha\x^\alpha$가 다음 두 조건을 만족할 때 이를 $A$ 위의 *symmetric function*이라 부른다.
+Formal power series $f=\sum_\alpha c_\alpha\x^\alpha$가 다음 두 조건을 만족할 때 이를 $A$ 위의 *symmetric function<sub>대칭함수</sub>*이라 부른다.
 
 1. 어떤 $d$가 존재하여, $\lvert\alpha\rvert>d$이면 $c_\alpha=0$이다.
 2. $\beta$가 $\alpha$의 성분들을 재배열한 것이면 $c_\alpha=c_\beta$이다.
@@ -106,7 +106,7 @@ $k\geq 1$에 대하여
 
 $$e_k=\sum_{i_1<\cdots<i_k}\x_{i_1}\cdots\x_{i_k},\qquad h_k=\sum_{i_1\leq\cdots\leq i_k}\x_{i_1}\cdots\x_{i_k},\qquad p_k=\sum_{i\geq 1}\x_i^k$$
 
-를 각각 *elementary symmetric function*, *complete homogeneous symmetric function*, *power sum symmetric function*이라 부른다. 또 $e_0=h_0=1$로 두고, $k<0$이면 $e_k=h_k=0$으로 둔다. Partition $\lambda$에 대하여 $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots e_{\lambda_{\ell(\lambda)}}$로 정의하고, $h_\lambda$와 $p_\lambda$도 같은 방식으로 정의한다.
+를 각각 *elementary symmetric function<sub>기본대칭함수</sub>*, *complete homogeneous symmetric function*, *power sum symmetric function*이라 부른다. 또 $e_0=h_0=1$로 두고, $k<0$이면 $e_k=h_k=0$으로 둔다. Partition $\lambda$에 대하여 $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots e_{\lambda_{\ell(\lambda)}}$로 정의하고, $h_\lambda$와 $p_\lambda$도 같은 방식으로 정의한다.
 :::
 
 정의에 의하여 $e_k=m_{(1^k)}$, $h_k=\sum_{\lambda\vdash k}m_\lambda$, $p_k=m_{(k)}$이다. $\rho_n(h_k)$는 [\[다중선형대수학\] §대칭텐서, ⁋정의 15](/ko/math/multilinear_algebra/symmetric_tensors#def15){: data-lid="0mps9" }의 $h_k$이고, $\rho_n(e_k)$는 같은 글의 elementary symmetric polynomial이며 $k>n$이면 $0$이다.

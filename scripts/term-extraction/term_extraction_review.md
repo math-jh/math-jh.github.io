@@ -5582,3 +5582,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schur_Functions.md: 병기 필요 'semistandard tableau' — 위키 ko 문서 '영 타블로' — 병기형 도출 필요
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schur_Functions.md: 병기 필요 'standard tableau' — 위키 ko 문서 '영 타블로' — 병기형 도출 필요
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schur_Functions.md: 병기 필요 'Hall inner product' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-26 01:16
+
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Symmetric_Functions.md: 병기 필요 'complete homogeneous symmetric function' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Symmetric_Functions.md: 병기 필요 'power sum symmetric function' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
