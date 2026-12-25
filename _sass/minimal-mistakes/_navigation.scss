@@ -445,11 +445,15 @@
   }
 }
 
+// 사이드바의 과목명·섹션·묶음 제목 색 (_recents-sidebar, _post-groups 도 쓴다). 라이트에서
+// 흰색을 섞으면 대비가 2:1 까지 떨어지므로 글 목록과 같은 색을 쓴다.
+$nav-heading-color: if(lightness($background-color) < 50%, mix($primary-color, #fff, 40%), $muted-text-color);
+
 .nav__list .nav__items {
   margin: 0;
   font-size: $type-size-aside;
   line-height: 1.2em;
-  color: mix($primary-color, #fff, 40%);
+  color: $nav-heading-color;
 
   // .sidebar li 의 em 축소가 중첩 목록에서 곱해지지 않게 한다.
   li {
@@ -560,6 +564,54 @@
   // Scrollspy marks toc items as .active when they are in focus
   .active > a {
     color: $highlight-color;            // brass current-section (matches mockup)
+  }
+}
+
+// 목차 제목 안의 접기 버튼. 넓은 화면에서는 글자로만 보이고, 목차가 본문 위에 놓이는
+// 좁은 화면에서만 눌러서 편다(.is-open). JS 가 없으면 늘 펴져 있다.
+.toc__toggle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  pointer-events: none;
+
+  // 테두리는 키보드로 옮겨 온 초점에만 보인다.
+  &:focus:not(:focus-visible) { outline: 0; }
+
+  @include breakpoint(max-width $large - 1px) {
+    .js & {
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+      width: 100%;
+      min-height: 2.4em;
+      cursor: pointer;
+      pointer-events: auto;
+
+      &::after {
+        content: "";
+        width: 0.45em;
+        height: 0.45em;
+        margin: 0 0.3em 0 auto;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-25%) rotate(45deg);
+      }
+    }
+
+    .js .toc.is-open &::after {
+      transform: translateY(25%) rotate(-135deg);
+    }
+  }
+}
+
+@include breakpoint(max-width $large - 1px) {
+  .js .toc:not(.is-open) .toc__menu {
+    display: none;
   }
 }
 

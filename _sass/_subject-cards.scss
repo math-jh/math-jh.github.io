@@ -41,7 +41,8 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: hsl(var(--hero-hue, 220), calc(var(--hero-sat, 42%) + 30%), 78%);
+  // 채도를 30%p 올리되 무채색 과목(기타, 0%)은 무채색으로 남긴다.
+  background: hsl(var(--hero-hue, 220), #{"min(var(--hero-sat, 42%) * 100, var(--hero-sat, 42%) + 30%)"}, 78%);
   -webkit-mask-image: var(--splash), linear-gradient(90deg, transparent 15%, #000 50%);
   -webkit-mask-size: cover, 100% 100%;
   -webkit-mask-position: right center, 0 0;
@@ -96,7 +97,7 @@
     hsl(var(--hero-hue, 220), var(--hero-sat, 42%), calc((var(--card-l) - 13) * 1%)));
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 8px;
-  color: #fff !important;              // override link colour (card is an <a>)
+  color: #fff !important;            // override link colour (card is an <a>)
   text-decoration: none !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 
@@ -172,7 +173,7 @@
   }
 }
 
-/* /xx/categories/ — jump-index of square, undecorated chips (faint fill only;
+/* /xx/categories/ — jump-index of undecorated chips (faint fill only;
    the colour lives in a diamond next to the category name), section headers
    with a colour diamond to the LEFT + a colour underline bar, and clean
    title/date/excerpt rows.
@@ -185,14 +186,14 @@
 
 $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) * 1%));
 
-// jump-index → square chips, no left bar
+// jump-index → plain chips, no left bar
 .taxonomy__index {
   a {
     -webkit-box-align: center;
     align-items: center;
     padding: 0.45em 0.7em;
     border: 0;
-    border-radius: 0; // 각진 모서리
+    border-radius: $border-radius;
     background: rgba(#808080, 0.06);
     transition: background 0.14s ease, transform 0.14s ease;
 
@@ -201,6 +202,8 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
       -webkit-transform: translateX(2px);
       transform: translateX(2px);
     }
+
+    &[aria-current] { background: rgba(#808080, 0.24); }
 
     // 테두리는 키보드로 옮겨 온 초점에만 보인다 (_reset.scss 의 a:focus 는 눌러도 남는다).
     &:focus:not(:focus-visible) { outline: 0; }
@@ -225,15 +228,42 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
   }
 }
 
+// 고른 과목이 없을 때 표 아래에 나오는 안내
+.taxonomy__hint {
+  margin: 2.5em 0;
+  color: $muted-text-color;
+  font-family: $sans-serif;
+  font-size: 0.85em;
+  text-align: center;
+}
+
 // section header: colour diamond LEFT + colour underline bar
-.taxonomy__section > .archive__subtitle {
+.taxonomy__section > summary > .archive__subtitle {
   display: -webkit-box;
   display: flex;
   -webkit-box-align: center;
   align-items: center;
-  margin-bottom: 0.2em;
+  margin: 0;
   padding-bottom: 0.4em;
   border-bottom: 2px solid $cat-color;
+
+  small {
+    margin-left: 0.6em;
+    font-size: 0.7em;
+    font-weight: 400;
+  }
+
+  // 닫기 표시: + 를 그려 두고, 펼친 과목에서 45° 돌려 × 로 쓴다 (+ 는 JS 없이 접힌 과목에만 보인다).
+  &::after {
+    content: "";
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 0.2em 0 auto;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  }
 
   &::before {
     content: "";
@@ -249,8 +279,33 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
   }
 }
 
+.taxonomy__section[open] > summary > .archive__subtitle::after {
+  transform: rotate(45deg);
+}
+
 // clean post rows
 .taxonomy__section {
+  margin: 0;
+  padding: 0;
+
+  + .taxonomy__section { margin-top: 1.1em; }
+  &[open] { padding-bottom: 1.2em; }
+
+  // 표에서 고른 과목만 보인다 (_layouts/categories.html 의 스크립트).
+  .js &:not([open]) { display: none; }
+
+  > summary {
+    list-style: none;
+    cursor: pointer;
+
+    font-style: normal;
+
+    // 표시는 제목 오른쪽 × 가 한다 (전역 summary 의 삼각형을 끈다).
+    &::before { content: none; }
+    &::-webkit-details-marker { display: none; }
+    &:hover > .archive__subtitle { color: $text-color; }
+  }
+
   .archive__item {
     padding: 0.85em 0;
     border-bottom: 1px solid $border-color;
@@ -340,7 +395,7 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
   gap: 16px;
 
   @media (max-width: 800px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 520px) { grid-template-columns: 1fr; }
+  @media (max-width: 520px) { gap: 10px; }
 }
 
 .subj-grid .subj-card {
@@ -420,6 +475,14 @@ $cat-color: hsl(var(--cat-hue, 220), var(--cat-sat, 26%), calc(var(--cat-l, 50) 
   }
 
   &:hover .subj-card__go .material-icons { transform: translateX(3px); }
+
+  // 폰에서도 두 열이라 카드가 170px 남짓이다. 긴 영문 제목이 낱말 중간에서 잘리지 않을 크기.
+  @media (max-width: 520px) {
+    min-height: 124px;
+    padding: 13px 12px 11px;
+
+    .subj-card__en { font-size: 1.1em; }
+  }
 }
 
 /* Overlay hero with header.loop_video (home): the video fills the band under
@@ -510,6 +573,7 @@ $translation-notice-red: #d32f2f;
   margin: 1.2em 0 1.6em;
   padding: 0.75em 0.9em;
   border: 1px solid mix($translation-notice-red, $background-color, 32%);
+  border-radius: $border-radius;
   background-color: mix($translation-notice-red, $background-color, 3%);
   color: mix($text-color, $background-color, 82%);
   text-align: left;
@@ -567,7 +631,7 @@ $related-notice-blue: #216ba5;
   border: 1px solid mix($related-notice-blue, $background-color, 32%) !important;
   background-color: mix($related-notice-blue, $background-color, 3%) !important;
   color: mix($text-color, $background-color, 82%) !important;
-  border-radius: 0 !important;
+  border-radius: $border-radius !important;
   box-shadow: none !important;
   font-family: $sans-serif !important;
   font-size: 0.88em !important;

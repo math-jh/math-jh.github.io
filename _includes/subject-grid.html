@@ -11,6 +11,7 @@
   그래서 죽은 링크가 생기지 않고, 발행 여부에 따라 목록을 손볼 필요도 없다.
 {%- endcomment -%}
 {%- assign subject_urls = site.data.subject_pages[include.lang] -%}
+{%- assign post_counts = site.data.subject_post_counts[include.lang] -%}
 {%- assign _ui = site.data.ui-text[include.lang] -%}
 {%- assign counter = 0 -%}
 
@@ -39,7 +40,8 @@
       <a class="subj-card" href="{{ subj_url }}" style="background-image: url('/assets/images/Pages/Thumbnails/Files/{{ file }}.jpeg');">
         <span class="subj-card__en">{{ en }}</span>
         <span class="subj-card__ko">{{ ko }}</span>
-        <span class="subj-card__go">{{ _ui.subject_card_more }} <i class="material-icons" aria-hidden="true">arrow_forward</i></span>
+        {%- assign post_count = post_counts[subj] %}
+        <span class="subj-card__go">{% if post_count == 1 %}{{ _ui.subject_posts_one }}{% else %}{{ _ui.subject_posts_other | replace: "__N__", post_count }}{% endif %} <i class="material-icons" aria-hidden="true">arrow_forward</i></span>
       </a>
       {%- endif -%}
     {%- endfor -%}

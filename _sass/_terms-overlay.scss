@@ -69,6 +69,7 @@
     flex: none;
     padding: 0.45em 0.7em;
     border: 1px solid $border-color;
+    border-radius: $border-radius;
     color: $muted-text-color; // 돋보기가 currentColor 로 받는다
 
     &:focus-within {

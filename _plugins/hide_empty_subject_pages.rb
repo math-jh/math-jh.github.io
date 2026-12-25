@@ -27,6 +27,8 @@
 #     만들어졌으면(빈 카테고리이거나 애초에 페이지 파일이 없거나) 항목도 안 나온다.
 #     슬러그로 URL 을 조립하면 커스텀 permalink와 어긋날 수 있다. 그래서 page.url 을
 #     그대로 쓴다.
+# site.data["subject_post_counts"] = { "ko" => { "Math / Calculus" => 20, … }, "en" => {…} }
+#   → 그 언어 글 수. 홈 카드가 보여 준다.
 #
 # 살아남은 과목홈에는 두 값을 되돌려 심는다 (frontmatter 에 적어 둘 필요가 없다):
 #   page.category — permalink 슬러그에서 푼 카테고리명. _layouts/archive_custom.html
@@ -217,6 +219,9 @@ Jekyll::Hooks.register :site, :post_read do |site|
     built[lang][category] = page.url
   end
   site.data["subject_pages"] = built
+  site.data["subject_post_counts"] = HideEmptySubjectPages::LANGS.to_h do |lang|
+    [lang, built[lang].keys.to_h { |category| [category, counts[[category, lang]]] }]
+  end
 
   # 반대 방향의 구멍: 글은 있는데 과목홈 .md 가 없는 카테고리. 조용히 홈 카드와
   # 사이드바에서 빠지고 /{lang}/{slug}/ 가 404 가 된다 (복소해석학·복소기하학이

@@ -152,7 +152,7 @@
 
 .nav__list .nav__items a.nav__section-link,
 .nav__list .nav__items a.sidebar_title {
-  color: mix($primary-color, #fff, 40%);
+  color: $nav-heading-color;
   text-decoration: none;
 
   &:hover,
@@ -173,7 +173,7 @@
 }
 
 .nav__list .nav__items .nav__sub-title--no-link {
-  color: mix($primary-color, #fff, 40%);
+  color: $nav-heading-color;
   transition: color 0.2s ease-in-out;
 }
 
@@ -262,6 +262,7 @@
       grid-template-columns: minmax(0, 1fr) $right-sidebar-width-narrow;
       column-gap: 1.5em;
       align-items: start;
+      min-height: calc(100vh - 9em); // 9em: 머리띠와 페이지 제목 높이에서 아래 여백을 뺀 값
     }
     @include breakpoint($x-large) {
       grid-template-columns: minmax(0, 1fr) $right-sidebar-width;
@@ -275,17 +276,12 @@
     margin-top: 1em;
 
     @include breakpoint($large) {
-      // 짧은 최근 글 블록을 컬럼(= 좌측 taxonomy 높이) 바닥에 맞춘다. align-self:end 면
-      // 위에 남는 공간이 vfill 처럼 블록을 바닥으로 밀고, 목록이 길어지면 그 공간이 0 으로
-      // 접히며 위로 자란다 (absolute 가 아니라 grid 정렬이라 overflow 없이 행이 늘어난다).
-      // sticky 도 top 이 아니라 bottom 기준으로 둬, 바닥 정렬과 어긋나지 않게 한다.
+      // 화면 바닥에 붙인다. 본문이 짧아도 열이 화면 바닥까지 닿도록 .cat-layout 에
+      // min-height 를 주어, 어느 과목을 고르든 블록이 같은 자리에 있다.
       align-self: end;
       position: sticky;
       bottom: 2em;
       margin-top: 0;
-      // 화살표와 겹치지 않을 만큼만 바닥에서 들어 올린다. margin-bottom 은 슬랙을
-      // 넘으면 grid 행 높이를 키우므로, 행 높이와 무관한 transform 을 사용한다.
-      transform: translateY(-5em);
     }
 
     .nav__list { margin-bottom: 0; }

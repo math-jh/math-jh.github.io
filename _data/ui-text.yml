@@ -56,8 +56,11 @@ en: &DEFAULT_EN
   recent_posts               : "Recent posts"
   recent_comments            : "Recent comments"
   recents_label              : "Recents"
-  # 홈 과목 카드. __N__ 은 그 섹션의 과목 수.
-  subject_card_more          : "Read more"
+  # 홈 과목 카드. __N__ 은 그 과목의 글 수(posts), 그 섹션의 과목 수(count).
+  subject_posts_one          : "1 post"
+  subject_posts_other        : "__N__ posts"
+  # 카테고리 페이지: 과목을 고르기 전에 표 아래에 나오는 안내 (_layouts/categories.html).
+  taxonomy_hint              : "Select a subject above to see its posts."
   subject_count_one          : "1 subject"
   subject_count_other        : "__N__ subjects"
   # Notice shown at the top of posts carrying a current or legacy machine-translation tag.
@@ -687,7 +690,7 @@ ko: &DEFAULT_KO
   pagination_next            : "다음"
   breadcrumb_home_label      : "홈"
   breadcrumb_separator       : "/"
-  menu_label                 : "Navigation"
+  menu_label                 : "목록"
   nav_main_label             : "주 메뉴"
   nav_posts_label            : "글 목록"
   nav_pagination_label       : "이전·다음 글"
@@ -726,7 +729,9 @@ ko: &DEFAULT_KO
   recent_posts               : "최근 글"
   recent_comments            : "최근 댓글"
   recents_label              : "최근 글/댓글"
-  subject_card_more          : "더 보기"
+  subject_posts_one          : "글 1편"
+  subject_posts_other        : "글 __N__편"
+  taxonomy_hint              : "위에서 과목을 선택하면 글 목록이 나옵니다."
   subject_count_one          : "과목 1개"
   subject_count_other        : "과목 __N__개"
   # 프론트매터에 현재 또는 레거시 기계 번역 source tag가 있는 글 상단에 표시할 경고문.

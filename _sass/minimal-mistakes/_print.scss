@@ -52,6 +52,7 @@ $print-sans: "MyPrintSansFont", $sans-serif;
   .sidebar,
   .sidebar__top,
   .sidebar__right-slot,          // 목차 + 의존성 그래프
+  .localgraph-side,              // 좁은 화면에서는 슬롯 밖(글 끝)에 있다
   .page__subtitle,               // 설명 문구
   .revising-notice,              // 수정 중 배너 (사이트 상태라 종이엔 무의미)
   .semantic-reading,             // 읽어야 할 글 · 읽을만한 글

@@ -18,7 +18,8 @@
   {% assign author_home = "/" | append: about_lang | append: "/about" %}
 {% endif %}
 
-<div itemscope itemtype="https://schema.org/Person" class="h-card">
+{% comment %} 소개 페이지만 위치·이메일까지 펼친다. 나머지는 간소한 꼴 (_sidebar.scss .h-card--compact). {% endcomment %}
+<div itemscope itemtype="https://schema.org/Person" class="h-card{% if page.url != author_home %} h-card--compact{% endif %}">
 
   {% if author.avatar %}
     <div class="author__avatar">

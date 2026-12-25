@@ -47,7 +47,7 @@
   margin: 0.8rem 0 0.15rem;
   font-size: 0.55rem; // 사이트의 rem 은 약 19px. 제목·링크(11.4px)보다 한 단계 작은 10.5px
   font-weight: 500;
-  color: mix($primary-color, #fff, 40%); // 사이드바 제목(a.sidebar_title)과 같은 옅은 색
+  color: $nav-heading-color; // 사이드바 제목(a.sidebar_title)과 같은 색
   list-style: none;
 
   small { color: inherit; }

@@ -37,3 +37,9 @@ bash scripts/hero/encode.sh DIR    # → assets/images/Pages/Home/Hyperboloid{.m
 - About(`_pages/*/About.md`): `header.image` = 포스터, `header.loop_video` = `_wind` 영상,
   `header.scroll_wind: true` 면 스크롤하는 만큼 영상이 감긴다(`_includes/hero-scroll-wind.html`).
 - 처리는 `_includes/page__hero.html`, 꾸밈은 `_sass/_subject-cards.scss`.
+
+# 기타 과목홈 배너
+
+LLM 작업실·블로그 개발·주변기기 과목홈의 선 그림은 `misc_splash.py`가 그린다
+(`python3 scripts/hero/misc_splash.py` → `assets/images/Misc/splash/*.svg`, 산출물도 커밋한다).
+각 과목홈의 frontmatter `splash:`가 가리킨다. 수학 과목홈 배너는 `_plugins/subject_splash.rb`가 빌드 때 만든다.

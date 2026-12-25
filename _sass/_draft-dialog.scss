@@ -8,7 +8,7 @@
   max-width: min(24rem, calc(100vw - 2rem));
   padding: 0;
   border: 1px solid $border-color;
-  border-radius: 0;
+  border-radius: 8px;
   background: $background-color;
   color: $text-color;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
@@ -54,7 +54,7 @@
 .draft-dialog__close {
   padding: 0.4em 1em;
   border: 1px solid $border-color;
-  border-radius: 0;
+  border-radius: $border-radius;
   background: transparent;
   color: $muted-text-color;
   font-family: $sans-serif;

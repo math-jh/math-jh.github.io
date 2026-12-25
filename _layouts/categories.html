@@ -56,6 +56,7 @@ layout: archive
   {%- endif -%}
 {% endfor %}
 </ul>
+<p class="taxonomy__hint" hidden>{{ site.data.ui-text[lang].taxonomy_hint }}</p>
 
 {% assign entries_layout = page.entries_layout | default: 'list'%}
 {% for pair in site.data.categories.subjects %}
@@ -70,8 +71,8 @@ layout: archive
    {% assign hue_data = pair[1] %}
    {% assign cat_label = hue_data.ko | default: ordered_cat %}
    {% if lang == "en" %}{% assign cat_label = ordered_cat | split: " / " | last %}{% endif %}
-   <section id="{{ ordered_cat | slugify }}" class="taxonomy__section">
-     <h2 class="archive__subtitle" style="--cat-hue: {{ hue_data.hue | default: 220 }}; --cat-sat: {{ hue_data.sat | default: '26%' }}; --cat-l: {{ hue_data.l | default: 50 }};">{{ cat_label }}</h2>
+   <details id="{{ ordered_cat | slugify }}" class="taxonomy__section">
+     <summary><h2 class="archive__subtitle" style="--cat-hue: {{ hue_data.hue | default: 220 }}; --cat-sat: {{ hue_data.sat | default: '26%' }}; --cat-l: {{ hue_data.l | default: 50 }};">{{ cat_label }} <small>{{ posts.size }}</small></h2></summary>
      {%- comment -%}
        _data/post_groups.yml 에 이 카테고리가 있으면 글을 묶음별로 나눠 소제목을 단다.
        group 이 없는 글은 맨 위에 제목 없이 놓인다. 묶음 안은 weight 순.
@@ -106,9 +107,45 @@ layout: archive
      </div>
      {%- endif -%}
      <a href="#page-title" class="back-to-top">{{ site.data.ui-text[lang].back_to_top | default: 'Back to Top' }} &uarr;</a>
-   </section>
+   </details>
   {%- endif -%}
 {% endfor %}
+<script>
+  // 표에서 고른 과목(주소의 #과목) 하나만 보인다. 접힌 과목은 _subject-cards.scss 가 숨긴다.
+  // JS 가 없으면 접힌 과목이 모두 보이고 제목을 눌러 편다.
+  (function () {
+    var chips = [].slice.call(document.querySelectorAll('.taxonomy__index a'));
+    var sections = [].slice.call(document.querySelectorAll('.taxonomy__section'));
+    var hint = document.querySelector('.taxonomy__hint');
+
+    function mark() {
+      chips.forEach(function (a) {
+        if (document.getElementById(decodeURIComponent(a.hash.slice(1))).open) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      hint.hidden = sections.some(function (s) { return s.open; });
+    }
+
+    function show(hash) {
+      var el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      if (hash && sections.indexOf(el) < 0) return; // #page-title 등은 그대로 둔다
+      sections.forEach(function (s) { s.open = s === el; });
+      mark();
+    }
+
+    // 고른 과목은 표 바로 아래에 나오므로 화면을 움직이지 않는다 (주소만 바꾼다).
+    document.querySelector('.taxonomy__index').addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (a.hash !== location.hash) history.pushState(null, '', a.hash);
+      show(a.hash);
+    });
+    window.addEventListener('hashchange', function () { show(location.hash); });
+    sections.forEach(function (s) { s.addEventListener('toggle', mark); });
+    show(location.hash);
+  })();
+</script>
 {%- endcapture -%}
 
 {%- if page.recents_right -%}

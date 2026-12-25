@@ -5,6 +5,7 @@ regenerate: true
 permalink: /ko/peripherals/
 header:
   overlay_color: "transparent"
+splash: /assets/images/Misc/splash/peripherals.svg
 cards: false
 ---
 {% assign lang = site.locale %}

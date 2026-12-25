@@ -72,7 +72,7 @@
         {% for subj in sec.subjects %}{% if subject_urls[subj] %}{% assign sec_shown = sec_shown | plus: 1 %}{% endif %}{% endfor %}
         {% if sec_shown > 0 %}
         <li>
-          <span class="nav__sub-title">{{ sec.en }}</span>
+          <span class="nav__sub-title">{% if lang == "en" %}{{ sec.en }}{% else %}{{ sec.ko }}{% endif %}</span>
           <ul>
             {% for subj in sec.subjects %}
               {% assign subj_url = subject_urls[subj] %}

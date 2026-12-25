@@ -1,4 +1,5 @@
 /* Local_graph.js — 수학 글 우측 사이드바, 목차 아래의 로컬 의존성 그래프(항상 표시).
+ * 사이드바가 없는 좁은 화면에서는 글 끝에 놓는다.
  *
  * 현재 글의 선수 글(required 를 두 단계 거슬러)과 후속 글(두 단계 따라 내려가)을 의존성
  * 페이지 선형 보기와 같은 레인 문법(Linear_layout.js)으로 그린다. 왼쪽이 선수 글, 오른쪽이
@@ -56,6 +57,19 @@
     var ovCanvas = overlay.querySelector('.lg-overlay__canvas');
 
     var model = null;
+
+    // 좁은 화면에서는 사이드바가 본문 위로 올라오므로, 그래프는 글 끝(다음 글 목록 뒤)으로 옮긴다.
+    var rail = box.parentNode, article = box.closest('.page__inner-wrap');
+    var wideScreen = window.matchMedia('(min-width: 1024px)');
+    function dockBox() {
+      var home = wideScreen.matches || !article ? rail : article;
+      if (box.parentNode !== home) home.appendChild(box);
+    }
+    dockBox();
+    wideScreen.addEventListener('change', function () {
+      dockBox();
+      if (model) render(canvas, false);
+    });
 
     function openOverlay() {
       if (!model) return;

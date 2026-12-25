@@ -64,7 +64,7 @@ layout: default
         <header class="page__header--lead">
           {% assign hero_cat = page.categories[0] %}
           {% if hero_cat %}
-            <p class="page__eyebrow"><span class="hue-dot"></span>{{ site.data.categories.subjects[hero_cat].ko | default: hero_cat }}</p>
+            <p class="page__eyebrow"><span class="hue-dot"></span>{% if lang == "en" %}{{ hero_cat | split: " / " | last }}{% else %}{{ site.data.categories.subjects[hero_cat].ko | default: hero_cat }}{% endif %}</p>
           {% endif %}
           {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
             {{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}
@@ -85,7 +85,7 @@ layout: default
         <div class="sidebar__right-slot">
           <aside class="sidebar__right{% if page.url contains '/math/' %} sidebar__right--with-graph{% endif %}{% if page.toc_sticky %} sticky{% endif %}">
             <nav class="toc" aria-label="{{ page.toc_label | default: site.data.ui-text[lang].toc_label | default: 'On this page' }}">
-              <header><h4 class="nav__title"><span class="material-icons md-16" style="vertical-align:-.3em">toc</span> {{ page.toc_label | default: site.data.ui-text[lang].toc_label | default: "On this page" }}</h4></header>
+              <header><h4 class="nav__title"><button class="toc__toggle" type="button" aria-expanded="false"><span class="material-icons md-16" style="vertical-align:-.3em">toc</span> {{ page.toc_label | default: site.data.ui-text[lang].toc_label | default: "On this page" }}</button></h4></header>
               {% include toc.html lang=lang sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
             </nav>
             {% if page.url contains '/math/' %}
@@ -95,6 +95,27 @@ layout: default
             {% endif %}
           </aside>
         </div>
+        <script>
+          // 좁은 화면의 목차 접기 (_navigation.scss .toc__toggle). 넓은 화면에서는 늘 펴져 있어
+          // 초점과 눌림을 뺀다. resize 는 진행 표시(_main.js)가 위치를 다시 재게 한다.
+          // aside 의 직계 자식에는 display: block 이 걸려 스크립트가 글자로 보이므로 밖에 둔다.
+          (function () {
+            var toc = document.querySelector('.sidebar__right .toc');
+            var btn = toc.querySelector('.toc__toggle');
+            var wide = window.matchMedia('(min-width: 1024px)');
+            function sync() {
+              btn.disabled = wide.matches;
+              btn.setAttribute('aria-expanded', wide.matches || toc.classList.contains('is-open'));
+            }
+            btn.addEventListener('click', function () {
+              toc.classList.toggle('is-open');
+              sync();
+              window.dispatchEvent(new Event('resize'));
+            });
+            wide.addEventListener('change', sync);
+            sync();
+          })();
+        </script>
       {% endif %}
 
       {% comment %}양끝맞춤은 이어지는 산문이 본체인 수학 글에만 건다. 판정은 permalink 로

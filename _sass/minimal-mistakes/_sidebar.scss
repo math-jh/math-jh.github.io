@@ -319,6 +319,49 @@
   }
 }
 
+// 소개 페이지를 뺀 모든 페이지의 사이드바: 작은 사진 옆에 이름과 소개만 둔다
+// (링크는 이름이 가리키는 소개 페이지에). 좁은 화면의 한 줄 배치는 모든 페이지가 같다.
+.sidebar .h-card--compact {
+  @include breakpoint($large) {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin-top: 2.4em; // 사진이 글 제목(과목 이름 아래 줄)과 나란히 놓이는 높이
+    margin-bottom: 1.5em;
+
+    .author__avatar {
+      flex: none;
+      width: 48px;
+      margin: 0;
+
+      img {
+        display: block;
+        padding: 2px;
+      }
+    }
+
+    .author__content {
+      min-width: 0;
+      margin: 0;
+      border: 0;
+      text-align: left;
+    }
+
+    .author__name { margin: 0; }
+
+    .author__bio {
+      margin: 0.3em 0 0;
+
+      p {
+        margin: 0;
+        line-height: 1.35;
+      }
+    }
+
+    .author__urls-wrapper { display: none; }
+  }
+}
+
 .author__urls {
   display: none;
   position: absolute;

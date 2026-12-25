@@ -10,6 +10,7 @@
 {% if lang_prefix contains "en" or lang_prefix contains "ko" %}
   {% assign lang = lang_prefix | remove_first: "/" %}
 {% endif %}
+{% if lang == "ko" %}{% assign date_format = "%Y-%m-%d" %}{% endif %}
 
 {% comment %} Liquid는 A and B or C를 A and (B or C)로 우측결합 평가한다 {% endcomment %}
 {% if page.show_date != false and page.date or page.last_modified_at %}

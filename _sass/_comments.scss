@@ -1,5 +1,5 @@
 /* ==========================================================================
-   정적 댓글 — 인쇄물 문법. 상자·라운드·틴트를 쓰지 않는다.
+   정적 댓글 — 인쇄물 문법. 상자·틴트를 쓰지 않는다 (입력칸·버튼의 모서리는 사이트 버튼과 같다).
 
    구조는 괘선이 전부다: 글과 댓글 사이는 이중선(section break), 제목 아래와
    댓글 사이는 헤어라인. 댓글 본문은 왼쪽 가장자리에 붙고(아바타가 없으니 안쪽
@@ -82,7 +82,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   height: 1.5em;
   padding: 0;
   border: 1px solid $comment-rule;
-  border-radius: 0;
+  border-radius: $border-radius;
   background: transparent;
   color: $muted-text-color;
   font-family: $serif;
@@ -112,6 +112,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   width: min(26rem, 78vw);
   padding: 0.9rem 1rem;
   border: 1px solid $comment-rule;
+  border-radius: $border-radius;
   background: $background-color;
   color: $muted-text-color;
   font-size: 0.75em;
@@ -258,7 +259,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   margin-top: 0.4rem;
 }
 
-/* 멘션은 알약이 아니라 brass 밑줄 글자. 폼 안의 칩만 지울 수 있어야 해서 직각 태그다. */
+/* 멘션은 알약이 아니라 brass 밑줄 글자. 폼 안의 칩만 지울 수 있어야 해서 테두리 있는 태그다. */
 .comment__mention {
   color: $highlight-color;
   font-size: 0.82em;
@@ -415,7 +416,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   color: $highlight-color;
 }
 
-/* 입력란은 1px 직각 헤어라인 상자. 테마 _forms.scss 의 라운드·inset shadow·
+/* 입력란은 1px 헤어라인 상자. 테마 _forms.scss 의 inset shadow·
    focus 글로우를 여기서 전부 눌러야 한다 (그쪽이 요소 셀렉터라 명시도가 낮다). */
 .comments input[type="text"],
 .comments input[type="password"],
@@ -425,7 +426,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   margin-bottom: 0;
   padding: 0.42em 0.6em;
   border: 1px solid $comment-rule;
-  border-radius: 0;
+  border-radius: $border-radius;
   background: transparent;
   color: $text-color;
   font-family: $global-font-family;
@@ -465,6 +466,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   margin: 0 0.35rem 0.3rem 0;
   padding: 0.1em 0.4em;
   border: 1px solid $comment-rule;
+  border-radius: $border-radius;
   color: $highlight-color;
   font-size: 0.78em;
 }
@@ -522,7 +524,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
 }
 
 /* --------------------------------------------------------------------------
-   버튼 — 직각 헤어라인. 기본 버튼만 채우고, 호버에서 brass 로 넘어간다.
+   버튼 — 헤어라인. 기본 버튼만 채우고, 호버에서 brass 로 넘어간다.
    -------------------------------------------------------------------------- */
 
 .comment-btn {
@@ -530,7 +532,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   margin: 0;
   padding: 0.45em 1.1em;
   border: 1px solid $comment-rule;
-  border-radius: 0;
+  border-radius: $border-radius;
   background: transparent;
   color: $text-color;
   font-family: $sans-serif;
@@ -597,7 +599,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
   max-width: min(26rem, calc(100vw - 2rem));
   padding: 0;
   border: 1px solid $comment-rule;
-  border-radius: 0;
+  border-radius: 8px;
   background: $background-color;
   color: $text-color;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
@@ -633,7 +635,7 @@ $comment-rule: mix($text-color, $background-color, 20%);
 .comment-confirm__submit {
   padding: 0.4em 1em;
   border: 1px solid $comment-rule;
-  border-radius: 0;
+  border-radius: $border-radius;
   background: transparent;
   color: $muted-text-color;
   font-family: $sans-serif;
