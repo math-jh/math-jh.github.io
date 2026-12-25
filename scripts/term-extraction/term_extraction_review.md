@@ -5592,3 +5592,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Conductors.md: 병기 필요 'conductor' — 위키 ko 문서 '컨덕터' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Conductors.md: 병기 필요 'conductor exponent' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-26 07:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Different_and_Ramification.md: 병기 필요 'different' — 위키 ko 문서 '디퍼런트' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Different_and_Ramification.md: 병기 필요 'relative discriminant' — 위키 ko 문서 '수체의 판별식' — 병기형 도출 필요
