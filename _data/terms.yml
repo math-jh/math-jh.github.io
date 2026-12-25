@@ -15566,10 +15566,10 @@ P:
     url: /ko/math/set_theory/sum_of_sets
   - label: '[다중선형대수학] §대칭텐서'
     url: /ko/math/multilinear_algebra/symmetric_tensors
-  - label: '[대수다양체] §그라스만 다양체'
-    url: /ko/math/algebraic_varieties/grassmannians
   - label: '[대수적 조합론] §대칭함수'
     url: /ko/math/algebraic_combinatorics/symmetric_functions
+  - label: '[대수다양체] §그라스만 다양체'
+    url: /ko/math/algebraic_varieties/grassmannians
   see:
   - label: Equivalence relation
     id: equivalence_relation
