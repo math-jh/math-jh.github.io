@@ -5566,3 +5566,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Representations_of_Symmetric_Groups.md: 병기 필요 'polytabloid' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Representations_of_Symmetric_Groups.md: 병기 필요 'Specht module' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Representations_of_Symmetric_Groups.md: 병기 필요 'Frobenius characteristic' — 위키 ko 문서 '프로베니우스 사상' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-25 17:15
+
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schubert_Calculus.md: 병기 필요 'Schubert class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schubert_Calculus.md: 병기 필요 'special Schubert class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
