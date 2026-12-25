@@ -23,7 +23,7 @@ weight: 21
 임의의 집합은 choice function을 갖는다.
 :::
 
-여기에서 choice function이란 공집합이 아닌 집합들의 모임 $\mathcal{S}$ 위에서 정의된 함수로, $f(X)\in X$가 모든 $X\in\mathcal{S}$에 대해 성립한다. 즉, $f$는 각각의 집합 $X$마다 원소를 하나씩 뽑아오는 함수이다. 무한히 많은 집합들에서 원소를 하나씩 한꺼번에 뽑을 때 이 공리가 필요하며, 앞서 [§곱집합의 성질, ⁋명제 2](/ko/math/set_theory/property_of_products#prop2)의 증명에서 각각의 $A_i$마다 $x_i$를 뽑은 것이 그러한 예시이다. 
+여기에서 choice function이란 공집합이 아닌 집합들의 모임 $\mathcal{S}$ 위에서 정의된 함수로, $f(X)\in X$가 모든 $X\in\mathcal{S}$에 대해 성립한다. 즉, $f$는 각각의 집합 $X$마다 원소를 하나씩 뽑아오는 함수이다. 무한히 많은 집합들에서 원소를 하나씩 한꺼번에 뽑을 때 이 공리가 필요하며, 앞서 [§곱집합의 성질, ⁋명제 2](/ko/math/set_theory/property_of_products#prop2){: data-lid="f0vjj" }의 증명에서 각각의 $A_i$마다 $x_i$를 뽑은 것이 그러한 예시이다. 
 
 이 다음에 우리는
 
