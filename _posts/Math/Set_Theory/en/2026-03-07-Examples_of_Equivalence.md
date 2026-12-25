@@ -1,6 +1,6 @@
 ---
 title: "Examples of Equivalence Relations"
-description: "This post covers examples of equivalence relations naturally defined from functions, along with saturation of equivalence relations and isomorphism theorems."
+description: "We look at equivalence relations that arise naturally from functions and define saturation with respect to an equivalence relation. We also treat the canonical decomposition, preimages, quotients, and products of equivalence relations, and the isomorphism theorems."
 excerpt: "Examples of equivalence relations, saturation of equivalence relations, and isomorphism theorems"
 
 categories: [Math / Set Theory]
@@ -19,26 +19,26 @@ In this post, we examine examples of equivalence relations that appear in variou
 
 ## Equivalence relation defined by a function
 
-In the previous post, we saw that from an equivalence relation $(R,A,A)$, the canonical function $p:A\rightarrow A/R$ is well defined; the converse also holds. That is, given any function, we can use it to construct an equivalence relation.
+In the previous post, we saw that an equivalence relation $(R,A,A)$ gives rise to a well-defined canonical function $p:A\rightarrow A/R$. The converse also holds: any function can be used to construct an equivalence relation.
 
 ::: Proposition 1
-Let a set $A$ and a function $f$ having it as its domain be given. Then the relation between $x$ and $y$, ‘$x,y\in A$ and $f(x)=f(y)$’, is an equivalence relation on $A$.
+Let $A$ be a set and let $f$ be a function with domain $A$. Then the relation ‘$x,y\in A$ and $f(x)=f(y)$’ between $x$ and $y$ is an equivalence relation on $A$.
 :::
 
 ::: Proof
-That the given relation is reflexive on $A$ is obvious. On the other hand, if $f(x)=f(y)$ then $f(y)=f(x)$, and if $f(x)=f(y)$ and $f(y)=f(z)$ then $f(x)=f(z)$, so this relation is also symmetric and transitive.
+The given relation is clearly reflexive on $A$. If $f(x)=f(y)$ then $f(y)=f(x)$, and if $f(x)=f(y)$ and $f(y)=f(z)$ then $f(x)=f(z)$, so it is also symmetric and transitive.
 :::
 
 ::: Definition 2
-The equivalence relation defined in the above proposition is called the *equivalence relation defined by $f$*.
+The equivalence relation in the above proposition is called the *equivalence relation defined by $f$*.
 :::
 
-For an equivalence relation $(R,A,A)$ and the induced $p:A\rightarrow A/R$, one can verify that the equivalence relation $R$ is exactly the same as the equivalence relation obtained by applying [Definition 2](#def2){: data-lid="6xbs8" } to $p$.
+Given an equivalence relation $(R,A,A)$ and the induced map $p:A\rightarrow A/R$, one can verify that applying [Definition 2](#def2){: data-lid="6xbs8" } to $p$ recovers exactly the equivalence relation $R$.
 
 ## Equivalence relations compatible with a unary relation
 
 ::: Definition 3
-Let $(R,A,A)$ be an equivalence relation. Then a unary relation $P$ is *compatible* with $R$ if $P(x)\wedge (x\sim_{\tiny R}y)\implies P(y)$.
+Let $(R,A,A)$ be an equivalence relation. A unary relation $P$ is *compatible* with $R$ if $P(x)\wedge (x\sim_{\tiny R}y)\implies P(y)$.
 :::
 
 For example, the unary relation 
@@ -49,20 +49,20 @@ is compatible with the equivalence relation
 
 >$x-y$ is a multiple of 4.
 
-From the viewpoint of equivalence classes, the above definition can be rewritten as follows.
+In terms of equivalence classes, the above definition can be restated as follows.
 
 ::: Proposition 4
-Let $R$ be an equivalence relation on a set $A$, and let $P$ be a unary relation compatible with $R$. Then the condition that $t\in A/R$ and there exists some $x\in t$ such that $P(x)$ is equivalent to the condition that $t\in A/R$ and for all $x\in t$, $P(x)$ holds.
+Let $R$ be an equivalence relation on a set $A$, and let $P$ be a unary relation compatible with $R$. Then the condition that $t\in A/R$ and $P(x)$ holds for some $x\in t$ is equivalent to the condition that $t\in A/R$ and $P(x)$ holds for all $x\in t$.
 :::
 
 ::: Proof
 In other words, 
 
-> When $P$ is compatible with $R$, if a single element of an equivalence class satisfies $P$, then $P$ holds for all elements in the same class as that element.
+> When $P$ is compatible with $R$, if even a single element of an equivalence class satisfies $P$, then so does every element of that class.
 
-And this is exactly the definition of a compatible unary relation. 
+This is exactly the definition of a compatible unary relation. 
 
-The converse direction is obvious. Suppose that for $t\in A/R$, there exists $a\in t$ such that $P(a)$. Then for all $x\in t$, since $a\sim_{\tiny R}x$, $P(x)$ holds.
+The converse is obvious. Suppose that $P(a)$ holds for some $a\in t$, where $t\in A/R$. Every $x\in t$ satisfies $a\sim_{\tiny R}x$, so $P(x)$ holds.
 :::
 
 ## Saturation of an equivalence relation
@@ -73,9 +73,9 @@ Let $R$ be an equivalence relation on $A$ and let $X$ be a subset of $A$. We say
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-1.svg width="28.8em" alt="saturated_set" %}
 
-<cap>A saturated subset (left) and a non-saturated subset (right) in a given quotient set (above)</cap>
+<cap>A saturated subset (left) and a non-saturated subset (right) for a given quotient set (above)</cap>
 
-According to the above definition, for a set $X$ to be $R$-saturated, the condition that if $x\in X$ then $R(x)\subseteq X$ must hold. Therefore, an $R$-saturated subset $X$ is a set that can be expressed as $\bigcup_{x\in B}R(x)$ for some subset $B\subseteq A$. From this, the following two results can be easily verified.
+By the above definition, a set $X$ can be $R$-saturated only if $x\in X$ implies $R(x)\subseteq X$. Therefore, an $R$-saturated subset $X$ is a set that can be written as $\bigcup_{x\in B}R(x)$ for some subset $B\subseteq A$. The following two results are easily verified from this.
 
 1. If $(A_i)_{i\in I}$ is a family of $R$-saturated subsets, then so are $\bigcup_{i\in I} A_i$ and $\bigcap_{i\in I} A_i$.
 2. If $X\subseteq A$ is $R$-saturated, then so is $A\setminus X$.
@@ -84,17 +84,17 @@ Now consider the canonical projection $p:A\rightarrow A/R$ and $X\subseteq A$. B
 
 $$p^{-1}(p(X))\supseteq X$$
 
-In general, the reverse inclusion does not hold, but if $X$ is $R$-saturated, then the reverse inclusion also holds. This is because for each $x\in X$, since $p^{-1}(\left\{p(x)\right\})\subseteq X$,
+The reverse inclusion does not hold in general, but it does when $X$ is $R$-saturated. In that case $p^{-1}(\left\{p(x)\right\})\subseteq X$ for each $x\in X$, so
 
 $$p^{-1}(p(X))=\bigcup_{x\in X}p^{-1}(\left\{p(x)\right\})\subseteq X$$
 
 holds.
 
-On the other hand, even if $X$ is not $R$-saturated, the set $p^{-1}(p(X))$ is $R$-saturated. To see this, choose any $x\in p^{-1}(p(X))$ and suppose any $x'$ satisfying $x\sim_{\tiny R} x'$ is given. Then
+Even if $X$ is not $R$-saturated, the set $p^{-1}(p(X))$ is. To see this, let $x\in p^{-1}(p(X))$ be arbitrary, and let $x'$ be any element satisfying $x\sim_{\tiny R} x'$. Then
 
 $$x\sim_{\tiny R} x'\iff p(x)=p(x')$$
 
-and since $p(x)\in p(X)$ by the given assumption, we obtain $x'\in p^{-1}(p(X))$. Meanwhile, if $X'$ is an $R$-saturated subset containing $X$, then
+and since $p(x)\in p(X)$ by assumption, we obtain $x'\in p^{-1}(p(X))$. Moreover, if $X'$ is an $R$-saturated subset containing $X$, then
 
 $$X'=p^{-1}(p(X'))\supseteq p^{-1}(p(X))$$
 
@@ -106,29 +106,29 @@ so $p^{-1}(p(X))$ is the smallest $R$-saturated subset containing $X$. We call t
 For an equivalence relation $(R,A,A)$ and a function $f$ with domain $A$, we say that $f$ is *compatible* with $R$ if the unary relation $y=f(x)$ in $x$ is compatible with $R$.
 :::
 
-That is, for $f$ to be compatible with $R$, $f$ must be a constant function when restricted to each equivalence class. Now applying [§Retraction and Section, ⁋Proposition 4](/en/math/set_theory/retraction_and_section#prop4){: data-lid="sb26q" }, we obtain the following.
+That is, for $f$ to be compatible with $R$, its restriction to each equivalence class must be constant. Applying [§Retraction and Section, ⁋Proposition 4](/en/math/set_theory/retraction_and_section#prop4){: data-lid="sb26q" }, we obtain the following.
 
 ::: Proposition 7
-Consider an equivalence relation $(R,A,A)$ and the canonical $p:A\rightarrow A/R$. Then $f:A\rightarrow B$ is compatible with $R$ if and only if $f=h\circ p$ for some $h:A/R\rightarrow B$.
+Consider an equivalence relation $(R,A,A)$ and the canonical map $p:A\rightarrow A/R$. Then $f:A\rightarrow B$ is compatible with $R$ if and only if $f=h\circ p$ for some $h:A/R\rightarrow B$.
 :::
 
 That is, the following diagram commutes.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-2.svg width="6.78em" alt="induced_injection" %}
 
-In this case, $h$ is uniquely determined by a section of $p$, $s$, via $h=f\circ s$.
+Here $h$ is uniquely determined by $h=f\circ s$, where $s$ is a section of $p$.
 
-In particular, suppose $R$ is the equivalence relation defined by $f$. ([Definition 2](#def2){: data-lid="mo9f0" }) Then we can consider the following diagram.
+In particular, suppose $R$ is the equivalence relation defined by $f$. ([Definition 2](#def2){: data-lid="mo9f0" }) We can then consider the following diagram.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-3.svg width="12.68em" alt="canonical_decomposition" %}
 
-Here $\tilde{f}$ is the function obtained by restricting the codomain of $f$, $B$, to $f(A)$, and $j$ is the canonical injection. From the commutativity of the above diagram, we obtain the equation
+Here $\tilde{f}$ is the function obtained by restricting the codomain $B$ of $f$ to $f(A)$, and $j$ is the canonical injection. Since the diagram commutes, we obtain the equation
 
 $$f=j\circ\tilde{f}=j\circ h\circ p$$
 
-If for some $t, t'\in A/R$ we have $h(t)=h(t')$, then for $x\in t$, $x'\in t'$ we have $f(x)=f(x')$, so $x\sim_{\tiny R}x'$, and thus $t=t'$, which shows that $h$ is injective. However, since the codomain of $h$ is restricted to the image of $f$, $h$ is also surjective. Therefore $h$ is bijective, and we call the above equation the *canonical decomposition* of $f$.
+If $h(t)=h(t')$ for some $t, t'\in A/R$, then for $x\in t$ and $x'\in t'$ we have $f(x)=f(x')$, so $x\sim_{\tiny R}x'$ and hence $t=t'$. Thus $h$ is injective. Since the codomain of $h$ has been restricted to the image of $f$, $h$ is also surjective. Therefore $h$ is bijective, and we call the above equation the *canonical decomposition* of $f$.
 
-Additionally, suppose that on the codomain $B$, an equivalence relation $S$ is given. Then we first obtain the following diagram.
+Suppose in addition that an equivalence relation $S$ is given on the codomain $B$. Then we first obtain the following diagram.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-4.svg width="8.06em" alt="induced_mapping_of_equivalence" %}
 
@@ -136,11 +136,11 @@ If $q\circ f$ is compatible with $R$, then we say that $f$ is *$(R,S)$-compatibl
 
 ## Preimage of an equivalence relation
 
-Let a function $f:A\rightarrow B$ be given, and consider an equivalence relation $(S,B,B)$ and the canonical $p:B\rightarrow B/S$.
+Let $f:A\rightarrow B$ be a function, and consider an equivalence relation $(S,B,B)$ and the canonical map $p:B\rightarrow B/S$.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-5.svg width="6.67em" alt="inverse_image_of_equivalence" %}
 
-Then the function $p\circ f:A\rightarrow B/S$ is naturally defined, and the equivalence relation defined by this function via [Definition 2](#def2){: data-lid="nzq4s" } is called the *preimage* under $f$ of $S$.
+This naturally defines a function $p\circ f:A\rightarrow B/S$, and the equivalence relation that it defines via [Definition 2](#def2){: data-lid="nzq4s" } is called the *preimage* of $S$ under $f$.
 
 ## Quotient of an equivalence relation
 
@@ -150,46 +150,46 @@ The following definition was already mentioned in [§Equivalence Relations, ⁋E
 For two equivalence relations $R,S$ defined on a set $A$, we say that $S$ is *finer* than $R$ if $x\sim_{\tiny S}y\implies x\sim_{\tiny R}y$ always holds.
 :::
 
-Suppose two equivalence relations $R,S$ defined on a set $A$ are given, and $S$ is finer than $R$.
+Let $R,S$ be two equivalence relations on a set $A$, and suppose that $S$ is finer than $R$.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-6.svg width="8.22em" alt="third_iso_1" %}
 
-Then the function $p_S$ is surjective, and $p_S(x)=p_S(y)\implies p_R(x)=p_R(y)$ always holds. Therefore, there exists a unique $h:A/S \rightarrow A/R$ such that $p_R=h\circ p_S$. ([§Retraction and Section, ⁋Proposition 4](/en/math/set_theory/retraction_and_section#prop4){: data-lid="5ctdq" }) Here, we call the equivalence relation that $h$ defines on $A/S$ the *quotient* of $R$ by $S$, and denote it by $R/S$. Passing through the canonical decomposition, we have
+Then the function $p_S$ is surjective, and $p_S(x)=p_S(y)\implies p_R(x)=p_R(y)$ always holds. Therefore, there exists a unique $h:A/S \rightarrow A/R$ such that $p_R=h\circ p_S$. ([§Retraction and Section, ⁋Proposition 4](/en/math/set_theory/retraction_and_section#prop4){: data-lid="5ctdq" }) We call the equivalence relation that $h$ defines on $A/S$ the *quotient* of $R$ by $S$, and denote it by $R/S$. The canonical decomposition of $h$ gives the diagram
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-7.svg width="18.16em" alt="third_iso_2" %}
 
-and in particular, $k$ is a bijection.
+in which, in particular, $k$ is a bijection.
 
-## Product of Equivalence Relations
+## Product of equivalence relations
 
-Finally, suppose two equivalence relations $(R,A,A)$, $(R',A',A')$ are given, and define the relation $(S, A\times A', A\times A')$ by
+Finally, let $(R,A,A)$ and $(R',A',A')$ be two equivalence relations, and define the relation $(S, A\times A', A\times A')$ as follows.
 
 > $u\sim_{\tiny S}v$ means that there exist $x$, $x'$, $y$, $y'$ such that $u=(x,x')$, $v=(y,y')$ and $x\sim_{\tiny R}y$, $x'\sim_{\tiny R'}y'$.
 
 Let $u=(x,x'),v=(y,y'),w=(z,z')$ be elements of $A\times A'$. Then
 
-- That $u\sim_{\tiny S}u$ always holds is obvious, since $x\sim_{\tiny R}x$ and $x'\sim_{\tiny R'}x'$.
+- Clearly $u\sim_{\tiny S}u$ always holds, since $x\sim_{\tiny R}x$ and $x'\sim_{\tiny R'}x'$.
 - If $u\sim_{\tiny S}v$, then $x\sim_{\tiny R}y$ and $x'\sim_{\tiny R'}y'$, so $y\sim_{\tiny R}x$ and $y'\sim_{\tiny R'}x'$, and therefore $v\sim_{\tiny S}u$.
-- Suppose $u\sim_{\tiny S}v$ and $v\sim_{\tiny S}w$. Then $x\sim_{\tiny R}y,x'\sim_{\tiny R'}y',y\sim_{\tiny R}z,y'\sim_{\tiny R'}z'$ each hold. Now from $x\sim_{\tiny R}y$ and $y\sim_{\tiny R}z$ we get $x\sim_{\tiny R}z$, and from $x'\sim_{\tiny R'}y'$ and $y'\sim_{\tiny R'}z'$ we get $x'\sim_{\tiny R'}z'$. That is, $u\sim_{\tiny S}w$ holds.
+- Suppose $u\sim_{\tiny S}v$ and $v\sim_{\tiny S}w$. Then $x\sim_{\tiny R}y,x'\sim_{\tiny R'}y',y\sim_{\tiny R}z,y'\sim_{\tiny R'}z'$ all hold. From $x\sim_{\tiny R}y$ and $y\sim_{\tiny R}z$ we get $x\sim_{\tiny R}z$, and from $x'\sim_{\tiny R'}y'$ and $y'\sim_{\tiny R'}z'$ we get $x'\sim_{\tiny R'}z'$. That is, $u\sim_{\tiny S}w$ holds.
 
-Therefore $S$ is an equivalence relation. We call this equivalence relation the *product* of $R$ and $R'$, and denote it by $R\times R'$.
+Therefore $S$ is an equivalence relation. We call it the *product* of $R$ and $R'$, and denote it by $R\times R'$.
 
-Suppose two functions $f:A\rightarrow B$, $f':A'\rightarrow B'$ are given, and let $R$ and $R'$ be the equivalence relations induced by $f$ and $f'$, respectively. Then $f\times f':A\times A'\rightarrow B\times B'$ is well-defined, and through this function we can define an equivalence relation on $A\times A'$. Let us denote this equivalence relation temporarily by $S$; then for any $u=(x,x'),v=(y,y')\in A\times A'$,
+Now let $f:A\rightarrow B$ and $f':A'\rightarrow B'$ be functions, and let $R$ and $R'$ be the equivalence relations induced by $f$ and $f'$, respectively. Then $f\times f':A\times A'\rightarrow B\times B'$ is well defined, and this function defines an equivalence relation on $A\times A'$. If we temporarily denote this equivalence relation by $S$, then for any $u=(x,x'),v=(y,y')\in A\times A'$,
 
 $$\begin{aligned}u\sim_{\tiny S}v&\iff (f\times f')(u)=(f\times f')(v)\iff (f(x),f'(x'))=(f(y),f'(y'))\\
 &\iff (f(x)=f(y))\wedge(f'(x')=f'(y'))\iff (x\sim_{\tiny R}y)\wedge(x'\sim_{\tiny R'}y')\\&\iff u\sim_{\tiny R\times R'}v\end{aligned}$$
 
-so $S=R\times R'$. Here, since the image of $A\times A'$ under $f\times f'$ equals $f(A)\times f'(A')$, considering the canonical decomposition of $f\times f'$, there exists a bijection between $(A\times A')/(R\times R')$ and $f(A)\times f'(A')$.
+so $S=R\times R'$. The image of $A\times A'$ under $f\times f'$ equals $f(A)\times f'(A')$, so the canonical decomposition of $f\times f'$ gives a bijection between $(A\times A')/(R\times R')$ and $f(A)\times f'(A')$.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-8.svg width="26.10em" alt="canonical_bijection_between_product" %}
 
-Meanwhile, consider the following diagram:
+Next, consider the following diagram.
 
 {% diagram Math/Set_Theory/Examples_of_Equivalence-9.svg width="20.61em" alt="canonical_bijection_between_product_2" %}
 
 Here, $A/R\rightarrow f(A)$ and $A'/R'\rightarrow f'(A')$ are the bijections obtained from the canonical decompositions of $f$ and $f'$, respectively. Therefore, the function $(A/R)\times (A'/R')\rightarrow f(A)\times f'(A')$ induced by them is also a bijection.
 
-By appropriately composing the two bijections obtained above and their inverses, we can obtain a bijection between $(A\times A')/(R\times R')$ and $(A/R)\times(A'/R')$. These bijections are also called canonical.
+Suitable compositions of the two bijections obtained above and their inverses give bijections between $(A\times A')/(R\times R')$ and $(A/R)\times(A'/R')$. These bijections are also called canonical.
 
 ---
 **References**

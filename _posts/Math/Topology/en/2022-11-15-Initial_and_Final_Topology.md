@@ -1,7 +1,7 @@
 ---
 title: "Initial and Final Topology"
-description: "The initial topology is the weakest topology that makes all given functions continuous, while the final topology is a topological structure defined in the opposite direction. We examine the existence of the initial topology and its concrete structure via a subbase."
-excerpt: "Initial/final topology and their examples"
+description: "The initial topology is the weakest topology that makes all given functions continuous, and the final topology is defined in the opposite direction. We show that the initial topology exists and describe it concretely via a subbase."
+excerpt: "Initial and final topologies and examples of them"
 
 categories: [Math / Topology]
 permalink: /en/math/topology/initial_and_final_topology
@@ -15,93 +15,93 @@ translation_source: kimi-cli
 last_polished_at: 2026-11-08T11:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-In [§Continuous Functions](/en/math/topology/continuous_functions){: data-lid="z7rab" }, for a continuous function $f:X \rightarrow Y$, we defined via the formula 
+In [§Continuous Functions](/en/math/topology/continuous_functions){: data-lid="z7rab" }, for a continuous function $f:X \rightarrow Y$, we used the formula 
 
 $$f^\mathcal{T}(V)=f^{-1}(V)$$
 
-the function $f^\mathcal{T}:\mathcal{T}_Y\rightarrow\mathcal{T}_X$. However, thinking in reverse, for *any* function $f:X\rightarrow Y$, the function which assigns to an arbitrary subset of $Y$ its preimage under $f$,
+to define a function $f^\mathcal{T}:\mathcal{T}_Y\rightarrow\mathcal{T}_X$. Conversely, for *any* function $f:X\rightarrow Y$, the function
 
 $$f^\text{pre}:\mathcal{P}(Y)\rightarrow\mathcal{P}(X); \qquad V\mapsto f^{-1}(V)$$
 
-is always well-defined, and restricting this to a subset of $\mathcal{P}(Y)$, namely $\mathcal{T}_Y$, is precisely equal to $f^\mathcal{T}$. In this case, the condition that the image of the function $f^\text{pre}\vert_{\mathcal{T}_Y}$ is contained in $\mathcal{T}_X\subseteq \mathcal{P}(X)$ is precisely the condition for $f$ to be a continuous function. 
+assigning to each subset of $Y$ its preimage under $f$ is always well-defined, and its restriction to the subset $\mathcal{T}_Y$ of $\mathcal{P}(Y)$ is exactly $f^\mathcal{T}$. The function $f$ is continuous precisely when the image of $f^\text{pre}\vert_{\mathcal{T}_Y}$ is contained in $\mathcal{T}_X\subseteq \mathcal{P}(X)$. 
 
-In particular, if we fix an arbitrary set $X$ and the discrete topology $\mathcal{T}_1$ and trivial topology $\mathcal{T}_2$ defined on it, any function from the topological space $(X, \mathcal{T}_1)$ to an arbitrary topological space $(Y, \mathcal{T})$ is continuous, and any function from an arbitrary topological space $(Y,\mathcal{T})$ to $(X, \mathcal{T}_2)$ is always continuous. 
+In particular, let $\mathcal{T}_1$ and $\mathcal{T}_2$ be the discrete and trivial topologies on a set $X$. Then any function from $(X, \mathcal{T}_1)$ to an arbitrary topological space $(Y, \mathcal{T})$ is continuous, and any function from an arbitrary topological space $(Y,\mathcal{T})$ to $(X, \mathcal{T}_2)$ is continuous. 
 
 ## Initial topology
 
-In this post, we examine topological structures defined by similar properties. 
+In this post, we look at topological structures defined by properties of this kind. 
 
 ::: Definition 1
-Suppose that a set $X$ and a family of topological spaces $(Y_i,\mathcal{T}_i)_{i\in I}$ are given, and that for each $i$, functions $f_i:X\rightarrow Y_i$ are given. Among the topologies making all the functions $f_i$ continuous, the weakest topology on the set $X$ is called the *initial topology defined by the $f_i$*. 
+Let $X$ be a set and $(Y_i,\mathcal{T}_i)_{i\in I}$ a family of topological spaces, and suppose we are given a function $f_i:X\rightarrow Y_i$ for each $i$. The weakest topology on $X$ that makes all the functions $f_i$ continuous is called the *initial topology defined by the $f_i$*. 
 :::
 
-For topologies defined on $X$, $(\mathcal{U}_j)_{j\in J}$, suppose that from the topological space $(X, \mathcal{U}_j)$ to $(Y_i,\mathcal{T}_i)$, the functions $f_i$ are all continuous. Then $\mathcal{T}=\bigcap_{j\in J}\mathcal{U}_j$ defines a topology on $X$, and one can show that from this topological space $(X,\mathcal{T})$ to $(Y_i,\mathcal{T}_i)$, the functions $f_i$ are all continuous. Moreover, since any function taking the discrete topology as its domain is always continuous, a topology satisfying this condition always exists, and therefore, by taking the intersection of all topologies satisfying this condition, it is trivial that the initial topology always exists. As is always the case with this kind of argument, this is an impeccable argument for demonstrating the existence of the initial topology, but it is of little help in examining what the initial topology looks like. Hence, we need to examine the situation somewhat more concretely.
+Let $(\mathcal{U}_j)_{j\in J}$ be topologies on $X$ such that the functions $f_i$ from $(X, \mathcal{U}_j)$ to $(Y_i,\mathcal{T}_i)$ are all continuous. Then $\mathcal{T}=\bigcap_{j\in J}\mathcal{U}_j$ is a topology on $X$, and one can show that the functions $f_i$ from $(X,\mathcal{T})$ to $(Y_i,\mathcal{T}_i)$ are all continuous as well. Moreover, any function whose domain has the discrete topology is continuous, so there is always at least one topology with this property. Taking the intersection of all such topologies, we see at once that the initial topology always exists. As is usual with arguments of this kind, this is a flawless proof of existence, but it says little about what the initial topology looks like. We therefore need a more concrete description.
 
-For the function $f_i$ to be continuous, for any open set of $Y_i$, $U_i$, the preimage $f_i^{-1}(U_i)$ must be an open set in $X$, so the initial topology we define must contain all elements of the form $f_i^{-1}(U_i)$. On the other hand, a topology containing these elements must also contain their finite intersections and arbitrary unions. Therefore, we can prove the following proposition.
+For $f_i$ to be continuous, the preimage $f_i^{-1}(U_i)$ must be open in $X$ for every open set $U_i$ of $Y_i$, so the initial topology must contain all sets of the form $f_i^{-1}(U_i)$. A topology containing these sets must also contain their finite intersections and arbitrary unions. This leads to the following proposition.
 
 ::: Proposition 2
-The initial topology of [Definition 1](#def1){: data-lid="vmp2g" } is precisely the topology generated by taking the following set
+The initial topology of [Definition 1](#def1){: data-lid="vmp2g" } is precisely the topology generated by the set
 
 $$\mathcal{S}=\{f_i^{-1}(U_i)\mid i\in I, \text{$U_i$ open in $Y_i$}\}$$
 
 as a subbase.
 :::
 ::: Proof
-Let us write the initial topology as $\mathcal{T}_\ini$, and write the topology generated by taking $\mathcal{S}$ as a subbase as $\mathcal{T}$. Since by definition $\mathcal{T}$ makes all the $f_i$ continuous, $\mathcal{T}_\ini$ is a weaker topology than $\mathcal{T}$. Therefore, it suffices to show that $\mathcal{T}$ is weaker than $\mathcal{T}_\ini$; since with respect to $\mathcal{T}_\ini$, each $f_i$ is continuous, we have $\mathcal{S}\subseteq\mathcal{T}_\ini$, which is trivial because $\mathcal{T}$ is the weakest topology containing $\mathcal{S}$.
+Let $\mathcal{T}_\ini$ be the initial topology, and let $\mathcal{T}$ be the topology generated by $\mathcal{S}$ as a subbase. By definition, $\mathcal{T}$ makes all the $f_i$ continuous, so $\mathcal{T}_\ini$ is weaker than $\mathcal{T}$. It therefore suffices to show that $\mathcal{T}$ is weaker than $\mathcal{T}_\ini$. Since each $f_i$ is continuous with respect to $\mathcal{T}_\ini$, we have $\mathcal{S}\subseteq\mathcal{T}_\ini$, and the claim follows because $\mathcal{T}$ is the weakest topology containing $\mathcal{S}$.
 :::
 
-Then the initial topology has the following kind of universal property.
+The initial topology has the following universal property.
 
 ::: Proposition 3
-In the situation of [Definition 1](#def1){: data-lid="2oq1d" }, suppose additionally that a topological space $Z$ and a map $g:Z\rightarrow X$ are given. Then $g$ is continuous if and only if each $f_i\circ g$ is continuous.
+In the situation of [Definition 1](#def1){: data-lid="2oq1d" }, let $Z$ be a topological space and $g:Z\rightarrow X$ a function. Then $g$ is continuous if and only if each $f_i\circ g$ is continuous.
 :::
 ::: Proof
-If $g$ is continuous, then $f_i\circ g$ is trivially continuous as a composition of continuous functions. Therefore, let us show only the converse direction.
+If $g$ is continuous, then $f_i\circ g$ is continuous as a composition of continuous functions. We therefore only need to show the converse.
 
-Suppose each function $f_i\circ g$ is continuous. By [Proposition 2](#prop2){: data-lid="jb8nc" }, an open set of $X$ is a union of finite intersections of elements of $\mathcal{S}$
+Suppose each function $f_i\circ g$ is continuous. By [Proposition 2](#prop2){: data-lid="jb8nc" }, every open set of $X$ is a union of finite intersections
 
 $$U=\bigcap_{j=1}^n f_j^{-1}(U_j)$$
 
-and since $g^{-1}$ preserves unions, it suffices to show that $g^{-1}(U)$ is an open set for $U$ of this form. Now,
+of elements of $\mathcal{S}$. Since $g^{-1}$ preserves unions, it suffices to show that $g^{-1}(U)$ is open for $U$ of this form. Now
 
 $$g^{-1}(U)=g^{-1}\left(\bigcap f_j^{-1}(U_j)\right)=\bigcap_{j=1}^n(f_j\circ g)^{-1}(U_j)$$
 
-and since $(f_j\circ g)^{-1}(U_j)$ is an open set by assumption, $g^{-1}(U)$ must also be an open set. That is, $g$ is continuous.
+and each $(f_j\circ g)^{-1}(U_j)$ is open by assumption, so $g^{-1}(U)$ is also open. Hence $g$ is continuous.
 :::
 
 
 ## Final topology
 
 ::: Definition 4
-Let a set $X$ and a family of topological spaces $(Y_i,\mathcal{T}_i)_{i\in I}$ be given, and suppose that for each $i$ a function $f_i:Y_i\rightarrow X$ is given. Making all $f_i$ continuous, the strongest topology on $X$ is called the *final topology* generated by the $f_i$.
+Let $X$ be a set and $(Y_i,\mathcal{T}_i)_{i\in I}$ a family of topological spaces, and suppose we are given a function $f_i:Y_i\rightarrow X$ for each $i$. The strongest topology on $X$ that makes all the $f_i$ continuous is called the *final topology* generated by the $f_i$.
 :::
 
-If the trivial topology is given on $X$, then any function into $X$ is always continuous. But since the union of topologies is not generally a topology, unlike the initial topology, the existence proof depends heavily on the following proposition.
+If $X$ has the trivial topology, then any function into $X$ is continuous. However, a union of topologies is not in general a topology, so unlike in the case of the initial topology, the proof of existence relies heavily on the following proposition.
 
 ::: Proposition 5
-The topology of [Definition 4](#def4){: data-lid="or8n8" } is defined by the following set:
+The topology of [Definition 4](#def4){: data-lid="or8n8" } is given by the set
 
 $$\mathcal{T}_\fin=\{U\subseteq X\mid f^{-1}_i(U)\text{ is open in $Y_i$ for all $i$}\}$$
 :::
 ::: Proof
-That the given topology $\mathcal{T}_\fin$ is actually a topology is easily verified. Thus it suffices to show that $\mathcal{T}_\fin$ satisfies all the conditions of [Definition 4](#def4){: data-lid="tpw0n" }.
+It is easy to verify that $\mathcal{T}_\fin$ is indeed a topology. It therefore suffices to show that $\mathcal{T}_\fin$ satisfies all the conditions of [Definition 4](#def4){: data-lid="tpw0n" }.
 
-First, for arbitrary $U\in\mathcal{T}_\fin$ and arbitrary $i$, that $f_i^{-1}(U)$ is open in $Y_i$ is clear from the definition of $\mathcal{T}_\fin$. On the other hand, suppose that on $X$, another topology $\mathcal{T}$ satisfying the given condition is given. Then for arbitrary $U\in\mathcal{T}$, $f^{-1}_i(U)$ must be open in $Y_i$. Therefore, by the definition of $\mathcal{T}_\fin$, we have $U\in\mathcal{T}_\fin$, and thus $\mathcal{T}_\fin$ is stronger than $\mathcal{T}$.
+First, it is clear from the definition of $\mathcal{T}_\fin$ that $f_i^{-1}(U)$ is open in $Y_i$ for any $U\in\mathcal{T}_\fin$ and any $i$. Now let $\mathcal{T}$ be another topology on $X$ satisfying the given condition. Then for any $U\in\mathcal{T}$, $f^{-1}_i(U)$ must be open in $Y_i$. By the definition of $\mathcal{T}_\fin$, it follows that $U\in\mathcal{T}_\fin$, and thus $\mathcal{T}_\fin$ is stronger than $\mathcal{T}$.
 :::
 
-Likewise, the final topology also satisfies the following universal property, similar to that of the initial topology.
+The final topology satisfies a universal property similar to that of the initial topology.
 
 ::: Proposition 6
-In the situation of [Definition 4](#def4){: data-lid="w03d2" }, suppose additionally that a topological space $Z$ and a map $g:X\rightarrow Z$ are given. Then $g$ is continuous if and only if each $g\circ f_i$ is continuous.
+In the situation of [Definition 4](#def4){: data-lid="w03d2" }, let $Z$ be a topological space and $g:X\rightarrow Z$ a function. Then $g$ is continuous if and only if each $g\circ f_i$ is continuous.
 :::
 ::: Proof
-If $g$ is continuous, then $g\circ f_i$ is trivially continuous as a composition of continuous functions. Therefore, let us show only the converse direction.
+If $g$ is continuous, then $g\circ f_i$ is continuous as a composition of continuous functions. We therefore only need to show the converse.
 
-Suppose each function $g\circ f_i$ is continuous. Then for any open set $U\subseteq Z$, the following sets
+Suppose each function $g\circ f_i$ is continuous. Then for any open set $U\subseteq Z$, the set
 
 $$(g\circ f_i)^{-1}(U)=f_i^{-1}(g^{-1}(U))$$
 
-are each open in $Y_i$. But by [Proposition 5](#prop5){: data-lid="hyckx" }, this is equivalent to saying that $g^{-1}(U)$ is an open set in $X$, and therefore $g$ is continuous.
+is open in $Y_i$ for each $i$. By [Proposition 5](#prop5){: data-lid="hyckx" }, this means exactly that $g^{-1}(U)$ is open in $X$, and therefore $g$ is continuous.
 :::
 
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Natural Transformations"
-description: "We define natural transformations as morphisms between functors, and based on this, introduce functor categories and the notion of equivalence of categories."
-excerpt: "Natural transformations and equivalence between categories"
+description: "We define natural transformations, which are morphisms between functors, and natural isomorphisms. We then use them to define functor categories and introduce the notion of equivalence of categories."
+excerpt: "Natural transformations, functor categories, and equivalence of categories"
 
 categories: [Math / Category Theory]
 permalink: /en/math/category_theory/natural_transformations
@@ -17,57 +17,57 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
 ## Definition of Natural Transformations
 
-We have seen earlier that a category of categories exists. If we likewise hold the belief that everything is a category, we can also believe, to some extent, that given two categories $\mathcal{A},\mathcal{B}$, there exists a category $\Fun(\mathcal{A},\mathcal{B})$ of functors from $\mathcal{A}$ to $\mathcal{B}$. The question we must answer is: given two functors $F,G:\mathcal{A}\rightarrow \mathcal{B}$, what is a morphism from $F$ to $G$? That is precisely the natural transformation we define in this post.
+We have already seen that there is a category of categories. If we keep to the belief that everything is a category, it is also plausible that, for two categories $\mathcal{A},\mathcal{B}$, there is a category $\Fun(\mathcal{A},\mathcal{B})$ of functors from $\mathcal{A}$ to $\mathcal{B}$. What remains is to say what a morphism from $F$ to $G$ should be for two functors $F,G:\mathcal{A}\rightarrow \mathcal{B}$. The answer is the natural transformation, which we define in this post.
 
 ::: Definition 1
-Suppose two categories $\mathcal{A},\mathcal{B}$ are given, and let $F,G$ be two functors from $\mathcal{A}$ to $\mathcal{B}$. If a family of morphisms indexed by $\obj(\mathcal{A})$
+Let $\mathcal{A},\mathcal{B}$ be two categories, and let $F,G$ be two functors from $\mathcal{A}$ to $\mathcal{B}$. If a family of morphisms
 
 $$\bigl(\alpha_A:F(A)\rightarrow G(A)\bigr)_{A\in\obj(\mathcal{A})}$$
 
-makes the following diagram commute for each $A_1,A_2\in\obj(\mathcal{A})$ and every $f\in\Hom_\mathcal{A}(A_1,A_2)$
+indexed by $\obj(\mathcal{A})$ makes the diagram
 
 {% diagram Math/Category_Theory/Natural_Transformations-1.svg width="10.39em" alt="natural_transformation" %}
 
-then we call $\alpha=(\alpha_A)_{A\in\obj(\mathcal{A})}$ a *natural transformation* and denote it by $\alpha:F\Rightarrow G$.
+commute for all $A_1,A_2\in\obj(\mathcal{A})$ and all $f\in\Hom_\mathcal{A}(A_1,A_2)$, then $\alpha=(\alpha_A)_{A\in\obj(\mathcal{A})}$ is called a *natural transformation* and is denoted by $\alpha:F\Rightarrow G$.
 
-If each $\alpha_A$ is an isomorphism, we call this a *natural isomorphism*, and we say that the two functors $F,G$ are *naturally equivalent*. We write this as $F\simeq G$.
+If every $\alpha_A$ is an isomorphism, then $\alpha$ is called a *natural isomorphism*, and the two functors $F,G$ are said to be *naturally equivalent*. We write this as $F\simeq G$.
 :::
 
-Based on this, we can define the *functor category* $\Fun(\mathcal{A},\mathcal{B})$ from category $\mathcal{A}$ to $\mathcal{B}$. This is the category consisting of functors from $\mathcal{A}$ to $\mathcal{B}$, whose morphisms are natural transformations between functors. Composition is given componentwise by $(\beta\circ\alpha)_A=\beta_A\circ\alpha_A$, and the identity morphism of a functor $F$ is given by $(\id_F)_A=\id_{F(A)}$. The isomorphisms in this category are given by natural isomorphisms.
+We can now define the *functor category* $\Fun(\mathcal{A},\mathcal{B})$ from a category $\mathcal{A}$ to a category $\mathcal{B}$. Its objects are the functors from $\mathcal{A}$ to $\mathcal{B}$, and its morphisms are the natural transformations between them. Composition is defined componentwise by $(\beta\circ\alpha)_A=\beta_A\circ\alpha_A$, and the identity morphism of a functor $F$ is given by $(\id_F)_A=\id_{F(A)}$. The isomorphisms in this category are the natural isomorphisms.
 
 ## Equivalent Categories
 
-The notion of being *equivalent*, frequently used between categories, is not given by isomorphism in $\Cat$. ([§Functor, ⁋Definition 9](/en/math/category_theory/functors#def9){: data-lid="234ka" }) This is because isomorphism between categories is too strong a condition, so that even two categories that appear sufficiently similar are treated as different.
+The notion of *equivalence* commonly used for categories is not isomorphism in $\Cat$. ([§Functor, ⁋Definition 9](/en/math/category_theory/functors#def9){: data-lid="234ka" }) Isomorphism of categories is too strong a condition: it treats even categories that look sufficiently similar as different.
 
 ::: Definition 2
-A functor $F$ from a category $\mathcal{A}$ to $\mathcal{B}$ is called an *equivalence of categories* if there exists a functor $G:\mathcal{B}\rightarrow \mathcal{A}$ such that $\id_\mathcal{A}\simeq G\circ F$ and $\id_\mathcal{B}\simeq F\circ G$. If there exists an equivalence from $\mathcal{A}$ to $\mathcal{B}$, we say that these two categories are *equivalent* and write $\mathcal{A}\simeq\mathcal{B}$.
+A functor $F$ from a category $\mathcal{A}$ to a category $\mathcal{B}$ is called an *equivalence of categories* if there exists a functor $G:\mathcal{B}\rightarrow \mathcal{A}$ such that $\id_\mathcal{A}\simeq G\circ F$ and $\id_\mathcal{B}\simeq F\circ G$. If there exists an equivalence from $\mathcal{A}$ to $\mathcal{B}$, we say that the two categories are *equivalent* and write $\mathcal{A}\simeq\mathcal{B}$.
 :::
 
-Let us examine in what sense this notion of equivalence between categories gives a sufficiently good notion of *sameness*. For this, we must first define the following.
+Let us see in what sense equivalence of categories is a good enough notion of *sameness*. We first need the following definition.
 
 ::: Definition 3
-A category $\mathcal{A}$ is a *skeletal category* if, for any $A\in\obj(\mathcal{A})$, the only object isomorphic to $A$ in $\mathcal{A}$ is itself.
+A category $\mathcal{A}$ is a *skeletal category* if, for any $A\in\obj(\mathcal{A})$, the only object of $\mathcal{A}$ isomorphic to $A$ is $A$ itself.
 :::
 
-Let $\mathcal{A}$ be a small category. Then, after viewing mutually isomorphic objects in the set $\obj(\mathcal{A})$ as the same, we can pick out only distinct ones to form a subset of $\obj(\mathcal{A})$, namely $\mathcal{S}$. For any $S_1,S_2\in\mathcal{S}$, set $\Hom_\mathcal{S}(S_1,S_2)=\Hom_\mathcal{A}(S_1,S_2)$. By definition, $\mathcal{S}$ is a subcategory of $\mathcal{A}$, and the trivially defined inclusion functor $\mathcal{S}\hookrightarrow\mathcal{A}$ is a faithful functor. ([§Category, ⁋Definition 5](/en/math/category_theory/categories#def5){: data-lid="iz7hy" }) If this functor is also full, we call $\mathcal{S}$ a *full subcategory*. ([§Functor, ⁋Definition 10](/en/math/category_theory/functors#def10){: data-lid="ark4w" })
+Let $\mathcal{A}$ be a small category. Identifying isomorphic objects in the set $\obj(\mathcal{A})$ and picking one representative from each class, we obtain a subset $\mathcal{S}$ of $\obj(\mathcal{A})$. For any $S_1,S_2\in\mathcal{S}$, set $\Hom_\mathcal{S}(S_1,S_2)=\Hom_\mathcal{A}(S_1,S_2)$. By definition, $\mathcal{S}$ is a subcategory of $\mathcal{A}$, and the obvious inclusion functor $\mathcal{S}\hookrightarrow\mathcal{A}$ is faithful. ([§Category, ⁋Definition 5](/en/math/category_theory/categories#def5){: data-lid="iz7hy" }) If this functor is also full, we call $\mathcal{S}$ a *full subcategory*. ([§Functor, ⁋Definition 10](/en/math/category_theory/functors#def10){: data-lid="ark4w" })
 
-When constructing from a small category $\mathcal{A}$ a subcategory $\mathcal{S}$ as in the preceding argument, it is a natural question whether $\mathcal{S}$ has enough information to describe $\mathcal{A}$. For instance, if in $\mathcal{A}$ a morphism $f:A_1\rightarrow A_2$ exists, but when choosing objects isomorphic to $A_1,A_2$, say $A_1',A_2'$, no morphism $A_1'\rightarrow A_2'$ exists, then one could say that $\mathcal{S}$ has lost the information that $\mathcal{A}$ holds. However, a moment's thought shows that this never happens. This is because whenever a morphism $f:A_1\rightarrow A_2$ is given, we can compose the isomorphisms $A_1'\rightarrow A_1$, $A_2\rightarrow A_2'$ and $f$ to produce $A_1'\rightarrow A_2'$.
+When we construct a subcategory $\mathcal{S}$ from a small category $\mathcal{A}$ in this way, it is natural to ask whether $\mathcal{S}$ retains enough information to describe $\mathcal{A}$. Suppose, for instance, that $\mathcal{A}$ has a morphism $f:A_1\rightarrow A_2$, but that for some objects $A_1',A_2'$ isomorphic to $A_1,A_2$ there is no morphism $A_1'\rightarrow A_2'$. Then $\mathcal{S}$ could be said to have lost information contained in $\mathcal{A}$. A moment's thought shows, however, that this never happens: given a morphism $f:A_1\rightarrow A_2$, we can compose $f$ with the isomorphisms $A_1'\rightarrow A_1$, $A_2\rightarrow A_2'$ to obtain a morphism $A_1'\rightarrow A_2'$.
 
-From this perspective, the category $\mathcal{S}$ constructed above can be thought of as essentially containing all the information of $\mathcal{A}$. Of course, $\mathcal{S}$ itself will vary depending on which of the isomorphic objects we choose, but it is easy to prove that a category obtained from a different choice is also necessarily isomorphic to $\mathcal{S}$.
+From this point of view, the category $\mathcal{S}$ constructed above contains essentially all the information in $\mathcal{A}$. Of course, $\mathcal{S}$ itself depends on which of the isomorphic objects we pick, but it is easy to prove that any other choice yields a category isomorphic to $\mathcal{S}$.
 
 ::: Definition 4
-A *skeleton* of a category $\mathcal{A}$ is a full subcategory of $\mathcal{A}$ that is a skeletal category such that every $A\in\obj(\mathcal{A})$ is isomorphic to some object of that subcategory. We denote this by $\sk(\mathcal{A})$.
+A *skeleton* of a category $\mathcal{A}$ is a full subcategory of $\mathcal{A}$ that is skeletal and has the property that every $A\in\obj(\mathcal{A})$ is isomorphic to some object of the subcategory. We denote it by $\sk(\mathcal{A})$.
 :::
 
-The proof of the following theorem is long and tedious, so we do not write it down separately. However, a moment's thought shows that no special idea is needed for this proof, and it is even quite obvious. In many cases, one takes this itself as the definition of an equivalence.
+The proof of the following theorem is long and tedious, so we do not write it out. A moment's thought shows, however, that it requires no special idea and is in fact fairly obvious. This characterization is often taken as the definition of an equivalence.
 
 ::: Theorem 5
-A functor $F:\mathcal{A}\rightarrow\mathcal{B}$ is an equivalence between categories if and only if $F$ is a fully faithful functor and is *essentially surjective* in the following sense.
+A functor $F:\mathcal{A}\rightarrow\mathcal{B}$ is an equivalence of categories if and only if $F$ is fully faithful and *essentially surjective* in the following sense.
 
 > For every $B\in\obj(\mathcal{B})$, there exists some $A\in\obj(\mathcal{A})$ such that $F(A)\cong B$.
 :::
 
-Considering a skeleton of $\mathcal{A}$, the inclusion functor $\sk(\mathcal{A})\hookrightarrow\mathcal{A}$ is fully faithful because it is the inclusion of a full subcategory, and the last condition of [Definition 4](#def4){: data-lid="a37tm" } is precisely that this functor is essentially surjective. Therefore, by [Theorem 5](#thm5){: data-lid="mrj0j" }, this inclusion is an equivalence, and $\mathcal{A}\simeq\sk(\mathcal{A})$ holds. From this we obtain the following.
+Consider a skeleton of $\mathcal{A}$. The inclusion functor $\sk(\mathcal{A})\hookrightarrow\mathcal{A}$ is fully faithful because it is the inclusion of a full subcategory, and the last condition in [Definition 4](#def4){: data-lid="a37tm" } says precisely that it is essentially surjective. Therefore, by [Theorem 5](#thm5){: data-lid="mrj0j" }, this inclusion is an equivalence, and hence $\mathcal{A}\simeq\sk(\mathcal{A})$. From this we obtain the following.
 
 ::: Corollary 6
 Two small categories $\mathcal{A}$ and $\mathcal{B}$ are equivalent if and only if their skeletal subcategories $\sk(\mathcal{A})$ and $\sk(\mathcal{B})$ are isomorphic.

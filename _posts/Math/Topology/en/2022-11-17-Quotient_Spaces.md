@@ -1,7 +1,7 @@
 ---
 title: "Quotient Spaces"
-description: "This post explains how to introduce the quotient space topology on a set equipped with an equivalence relation, and summarizes the basic structure of quotient spaces along with the locally closed property of subspaces."
-excerpt: "Properties of Subspaces"
+description: "We define quotient spaces by introducing the quotient topology on a set with an equivalence relation, prove equivalent conditions for a subspace to be locally closed, and describe the basic structure of quotient spaces."
+excerpt: "Definition of the quotient topology and properties of locally closed subspaces"
 
 categories: [Math / Topology]
 permalink: /en/math/topology/quotient_spaces
@@ -15,12 +15,12 @@ translation_source: kimi-cli
 last_polished_at: 2026-11-08T19:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-Now we examine how to define a topology on a quotient set. ([\[Set Theory\] §Equivalence Relations, ⁋Definition 4](/en/math/set_theory/equivalence_relations#def4){: data-lid="gqeyf" })
+We now discuss how to define a topology on a quotient set. ([\[Set Theory\] §Equivalence Relations, ⁋Definition 4](/en/math/set_theory/equivalence_relations#def4){: data-lid="gqeyf" })
 
 ## Locally closed subspace
 
 ::: Definition 1
-Let a topological space $X$ be given. A subset $A$ is said to be *locally closed* at $x\in A$ if in $X$, there exists for $x$ a neighborhood $V$ such that $A\cap V$ is closed in $V$. If $A$ is locally closed at every $x\in A$, then we call $A$ itself locally closed.
+Let $X$ be a topological space. A subset $A$ is said to be *locally closed* at $x\in A$ if there is a neighborhood $V$ of $x$ in $X$ such that $A\cap V$ is closed in $V$. If $A$ is locally closed at every $x\in A$, then we call $A$ itself locally closed.
 :::
 
 ::: Proposition 2
@@ -28,89 +28,87 @@ For a topological space $X$ and a subset $A$, the following are all equivalent.
 
 1. $A$ is locally closed in $X$.
 2. $A$ is the intersection of an open set and a closed set in $X$.
-3. $A$ is open relative to its closure in $X$, $\cl A$.
+3. $A$ is open in its closure $\cl A$ (in $X$).
 :::
 ::: Proof
-First, suppose that $A$ is locally closed, and for any $x\in A$, consider in $X$ a neighborhood of $x$, $V$, satisfying the condition of [Definition 1](#def1){: data-lid="ovwee" }. If, with $x\in W\subseteq V$, we choose an open set $W$, then since $A\cap W=(A\cap V)\cap W$, $A\cap W$ is also closed in $W$, and thus there exists an open neighborhood of $x$ satisfying the same condition. Let this be $V_x$. Then $U=\bigcup_{x\in A} V_x$ is an open set. Also, applying [§Subspaces, ⁋Proposition 6](/en/math/topology/subspaces#prop6){: data-lid="q5kvx" }, we know that $A$ is closed in $U$. Therefore, in $X$, for a suitable closed set $C$, we have $A=U\cap C$, so the second condition holds.
+First, suppose that $A$ is locally closed. For any $x\in A$, let $V$ be a neighborhood of $x$ in $X$ satisfying the condition of [Definition 1](#def1){: data-lid="ovwee" }. Choose an open set $W$ with $x\in W\subseteq V$. Since $A\cap W=(A\cap V)\cap W$, the set $A\cap W$ is also closed in $W$. Hence $x$ has an open neighborhood satisfying the same condition, which we denote by $V_x$. Then $U=\bigcup_{x\in A} V_x$ is open, and $A$ is closed in $U$ by [§Subspaces, ⁋Proposition 6](/en/math/topology/subspaces#prop6){: data-lid="q5kvx" }. Therefore $A=U\cap C$ for a suitable closed set $C$ of $X$, so the second condition holds.
 
-Now suppose that in $X$, for an open set $U$ and a closed set $C$, $A=U\cap C$ holds. Then since $\cl A\subseteq C$,
+Now suppose that $A=U\cap C$ for an open set $U$ and a closed set $C$ of $X$. Then $\cl A\subseteq C$, so
 
 $$A\subseteq U\cap\cl A\subseteq U\cap C=A$$
 
-holds, and in particular $A=U\cap\cl A$. From this we see that $A$ is an open set of $\cl A$.
+and in particular $A=U\cap\cl A$. Hence $A$ is open in $\cl A$.
 
-Finally, if, satisfying $A=U\cap\cl A$, there exists in $X$ an open set $U$, then $A$ is closed in the set $U$ and is therefore locally closed.
+Finally, if there is an open set $U$ of $X$ satisfying $A=U\cap\cl A$, then $A$ is closed in $U$ and is therefore locally closed.
 :::
 
-In particular, from condition 2, if a continuous function $f:X\rightarrow Y$ and a locally closed subset of $Y$, $B$, are given, then $f^{-1}(B)$ is also locally closed in $X$.
+In particular, condition 2 shows that if $f:X\rightarrow Y$ is a continuous function and $B$ is a locally closed subset of $Y$, then $f^{-1}(B)$ is also locally closed in $X$.
 
 ## Quotient space
 
 ::: Definition 3
-Let a topological space $X$ be given, and on the set $X$ let an equivalence relation $R$ be given. Then, by $R$, the *quotient space* of $X$ means the space equipped with the final topology defined by the canonical projection $p:X\rightarrow X/R$, namely $X/R$.
+Let $X$ be a topological space and let $R$ be an equivalence relation on the set $X$. The *quotient space* of $X$ by $R$ is the space $X/R$ equipped with the final topology defined by the canonical projection $p:X\rightarrow X/R$.
 :::
 
-By [§Initial and Final Topology, ⁋Proposition 5](/en/math/topology/initial_and_final_topology#prop5){: data-lid="x7lvw" }, an open set in $X/R$ means precisely a set such that $p^{-1}(U)$ is open in $X$.[^1] Rewriting this in the language of [\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 5](/en/math/set_theory/examples_of_equivalence#def5){: data-lid="2ey4z" }, one can verify that the open sets on $X/R$ correspond bijectively to open sets that are *saturated* with respect to $R$ in $X$.
+By [§Initial and Final Topology, ⁋Proposition 5](/en/math/topology/initial_and_final_topology#prop5){: data-lid="x7lvw" }, the open sets of $X/R$ are precisely the sets $U$ such that $p^{-1}(U)$ is open in $X$.[^1] In the language of [\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 5](/en/math/set_theory/examples_of_equivalence#def5){: data-lid="2ey4z" }, the open sets of $X/R$ correspond bijectively to the open sets of $X$ that are *saturated* with respect to $R$.
 
-Meanwhile, by [§Initial and Final Topology, ⁋Proposition 6](/en/math/topology/initial_and_final_topology#prop6){: data-lid="aon9j" }, the following holds.
+By [§Initial and Final Topology, ⁋Proposition 6](/en/math/topology/initial_and_final_topology#prop6){: data-lid="aon9j" }, the following holds.
 
 ::: Proposition 4
-Let a topological space $X$, a quotient space $X/R$, and the canonical projection $p:X\rightarrow X/R$ be given. For any topological space $Y$, a function $f:X/R\rightarrow Y$ is continuous if and only if $f\circ p$ is a continuous function from $X$ to $Y$.
+Let $X$ be a topological space, let $X/R$ be a quotient space, and let $p:X\rightarrow X/R$ be the canonical projection. For any topological space $Y$, a function $f:X/R\rightarrow Y$ is continuous if and only if $f\circ p$ is a continuous function from $X$ to $Y$.
 :::
 
 ::: Proposition 5
-Consider a topological space $X$ and, defined on $X$, two equivalence relations $R,S$. If $S$ is a finer equivalence relation than $R$, then for the equivalence relation on $X/S$ defined by $R/S$, the bijection $(X/S)/(R/S)\rightarrow X/R$ is a homeomorphism.
+Let $R,S$ be two equivalence relations on a topological space $X$. If $S$ is finer than $R$, then for the equivalence relation $R/S$ on $X/S$, the bijection $(X/S)/(R/S)\rightarrow X/R$ is a homeomorphism.
 :::
 ::: Proof
-That $(X/S)/(R/S)\rightarrow X/R$ is a bijection was already shown in [\[Set Theory\] §Examples of Equivalence Relations, §§Quotient of an equivalence relation](/en/math/set_theory/examples_of_equivalence#quotient-of-an-equivalence-relation){: data-lid="l9ose" }. By [Proposition 4](#prop4){: data-lid="47l8f" }, the continuity of this function is equivalent to the continuity of $X/S\rightarrow X/R$, and the continuity of this function in turn follows from the continuity of $X\rightarrow X/R$.
+That $(X/S)/(R/S)\rightarrow X/R$ is a bijection was already shown in [\[Set Theory\] §Examples of Equivalence Relations, §§Quotient of an equivalence relation](/en/math/set_theory/examples_of_equivalence#quotient-of-an-equivalence-relation){: data-lid="l9ose" }. By [Proposition 4](#prop4){: data-lid="47l8f" }, this function is continuous if and only if $X/S\rightarrow X/R$ is continuous, and the continuity of the latter in turn follows from that of $X\rightarrow X/R$.
 
-Similarly, the continuity of $X/R\rightarrow(X/S)/(R/S)$ is obtained from the continuity of $X\rightarrow(X/S)/(R/S)$, and since this function is equal to the composition of two continuous functions
+Similarly, the continuity of $X/R\rightarrow(X/S)/(R/S)$ follows from that of $X\rightarrow(X/S)/(R/S)$, which is continuous because it equals the composition of two continuous functions
 
 $$X\rightarrow X/S\rightarrow (X/S)/(R/S)$$
-
-it is continuous.
 :::
 
-Meanwhile, let topological spaces $X,Y$ and a continuous function $f:X\rightarrow Y$ be given, and consider the equivalence relation $R$ defined by $f$. ([\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 2](/en/math/set_theory/examples_of_equivalence#def2){: data-lid="6g5g9" }) Then we may consider the canonical decomposition of $f$
+Now let $f:X\rightarrow Y$ be a continuous function between topological spaces $X,Y$, and consider the equivalence relation $R$ defined by $f$. ([\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 2](/en/math/set_theory/examples_of_equivalence#def2){: data-lid="6g5g9" }) We then have the canonical decomposition of $f$
 
 $$X\overset{p}{\rightarrow}X/R\overset{\bar{f}}{\rightarrow}f(X)\overset{i}{\rightarrow}Y$$
 
-Now if we give $f(X)$ the subspace topology, it is immediate from [Proposition 4](#prop4){: data-lid="3jxc4" } and [§Initial and Final Topology, ⁋Proposition 3](/en/math/topology/initial_and_final_topology#prop3){: data-lid="ofld1" } that $\bar{f}$ is continuous. Also, by the definition of the canonical decomposition, $\bar{f}$ is a bijection. In general $\bar{f}$ need not be a homeomorphism ([§Continuous Functions, ⁋Example 5](/en/math/topology/continuous_functions#ex5){: data-lid="aad2g" }), but the following holds.
+If we give $f(X)$ the subspace topology, it is immediate from [Proposition 4](#prop4){: data-lid="3jxc4" } and [§Initial and Final Topology, ⁋Proposition 3](/en/math/topology/initial_and_final_topology#prop3){: data-lid="ofld1" } that $\bar{f}$ is continuous. Moreover, $\bar{f}$ is a bijection by the definition of the canonical decomposition. In general $\bar{f}$ need not be a homeomorphism ([§Continuous Functions, ⁋Example 5](/en/math/topology/continuous_functions#ex5){: data-lid="aad2g" }), but the following holds.
 
 ::: Proposition 6
-For the above diagram, the following are equivalent.
+For the diagram above, the following are equivalent.
 
 1. $\bar{f}$ is a homeomorphism from $X/R$ onto $f(X)$.
-2. For an $R$-saturated open set $U\subseteq X$, $f(U)$ is open in $f(X)$.
-3. For an $R$-saturated closed set $C\subseteq X$, $f(C)$ is closed in $f(X)$.
+2. For every $R$-saturated open set $U\subseteq X$, $f(U)$ is open in $f(X)$.
+3. For every $R$-saturated closed set $C\subseteq X$, $f(C)$ is closed in $f(X)$.
 :::
 
-This is obvious because the second or third condition exactly means that $\bar{f}^{-1}$ is also continuous.
+This is clear, since the second and the third conditions each say exactly that $\bar{f}^{-1}$ is also continuous.
 
-Meanwhile, in the same situation as above, suppose that $f$ has a *continuous* section $s:Y\rightarrow X$. Then $f$ is surjective, so $i=\id_Y$. Now both $\bar{f}$ and $p\circ s$ are continuous, and
+In the same situation, suppose that $f$ has a *continuous* section $s:Y\rightarrow X$. Then $f$ is surjective, so $i=\id_Y$. Both $\bar{f}$ and $p\circ s$ are continuous, and
 
 $$\bar{f}\circ(p\circ s)=f\circ s=\id_Y$$
 
-and composing $\bar{f}^{-1}$ on the left and $\bar{f}$ on the right of the above equation, respectively, we obtain
+Composing this equation with $\bar{f}^{-1}$ on the left and $\bar{f}$ on the right, we obtain
 
 $$(p\circ s)\circ\bar{f}=\id_{X/R}$$
 
-Therefore, in this case $\bar{f}$ is a homeomorphism.
+Therefore $\bar{f}$ is a homeomorphism in this case.
 
 ## Quotient Spaces and Subspaces
 
-Now consider a topological space $X$, a subset $A$, and, given on $X$, an equivalence relation $R$. Letting $p:X\rightarrow X/R$ be the canonical projection, the canonical decomposition of $p\vert_A:A\rightarrow X/R$
+Now let $A$ be a subset of a topological space $X$, and let $R$ be an equivalence relation on $X$. If $p:X\rightarrow X/R$ is the canonical projection, then $p\vert_A:A\rightarrow X/R$ has the canonical decomposition
 
 $$A\overset{q}{\rightarrow}A/(R\vert_A)\overset{\overline{(p\vert_A)}}{\rightarrow} p(A)\overset{j}{\rightarrow}X/R$$
 
-is defined, and by the same argument as above $\overline{(p\vert_A)}$ is a continuous bijection. The following proposition is also almost obvious.
+and by the same argument as above, $\overline{(p\vert_A)}$ is a continuous bijection. The following proposition is also nearly obvious.
 
 ::: Proposition 7
-In the above decomposition, the following are all equivalent.
+In the decomposition above, the following are all equivalent.
 
 1. $\overline{(p\vert_A)}$ is a homeomorphism.
-2. An $R\vert_A$-saturated open set $U\subseteq A$ is the intersection of an $R$-saturated open set in $X$ with $A$.
-3. An $R\vert_A$-saturated closed set $C\subseteq A$ is the intersection of an $R$-saturated closed set in $X$ with $A$.
+2. Every $R\vert_A$-saturated open set $U\subseteq A$ is the intersection of $A$ with an $R$-saturated open set of $X$.
+3. Every $R\vert_A$-saturated closed set $C\subseteq A$ is the intersection of $A$ with an $R$-saturated closed set of $X$.
 :::
 
 ---
@@ -121,4 +119,4 @@ In the above decomposition, the following are all equivalent.
 
 ---
 
-[^1]: Just as in [§Subspaces], **[Mun]** takes this as the definition of the quotient topology.
+[^1]: As in [§Subspaces](/en/math/topology/subspaces){: data-lid="98s74" }, **[Mun]** takes this as the definition of the quotient topology.

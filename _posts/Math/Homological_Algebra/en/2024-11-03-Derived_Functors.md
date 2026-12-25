@@ -1,7 +1,7 @@
 ---
 title: "Derived Functors"
-description: "This post covers the basic concepts of derived functors in homological algebra. It explains the definitions of homology and cohomology delta-functors, long exact sequences, and naturality conditions, and examines the properties of morphisms between functors."
-excerpt: "Definition of right/left derived functors via delta-functors"
+description: "We introduce derived functors in homological algebra. We define homological and cohomological δ-functors through their long exact sequence and naturality conditions, and look at the morphisms between them."
+excerpt: "Definition of right and left derived functors via δ-functors"
 
 categories: [Math / Homological Algebra]
 permalink: /en/math/homological_algebra/derived_functors
@@ -17,22 +17,22 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
 ## $\delta$-functor
 
-We previously proved that, given any short exact sequence in $\Ch(\mathcal{A})$
+We proved earlier that any short exact sequence in $\Ch(\mathcal{A})$
 
 $$0\rightarrow A_\bullet\rightarrow B_\bullet\rightarrow C_\bullet\rightarrow 0$$
 
-we can construct the long exact sequence
+gives rise to a long exact sequence
 
 $$\cdots\rightarrow H_n(A)\rightarrow H_n(B)\rightarrow H_n(C)\rightarrow H_{n-1}(A)\rightarrow \cdots$$
 
-The most essential part of this proof was defining the connecting map $\delta$, and we generalize this process to define the following.
+The heart of the proof was the definition of the connecting map $\delta$. Generalizing this construction, we make the following definition.
 
 ::: Definition 1
-Let two abelian categories $\mathcal{A},\mathcal{B}$ be given. Then a *homological $\delta$-functor* from $\mathcal{A}$ to $\mathcal{B}$ refers to additive functors $T_n:\mathcal{A}\rightarrow\mathcal{B}$ ($n\geq 0$), together with morphisms $\delta_n:T_n(C)\rightarrow T_{n-1}(A)$ defined for each short exact sequence
+Let $\mathcal{A},\mathcal{B}$ be abelian categories. A *homological $\delta$-functor* from $\mathcal{A}$ to $\mathcal{B}$ consists of additive functors $T_n:\mathcal{A}\rightarrow\mathcal{B}$ ($n\geq 0$), together with morphisms $\delta_n:T_n(C)\rightarrow T_{n-1}(A)$ defined for each short exact sequence
 
 $$0\rightarrow A\rightarrow B\rightarrow C\rightarrow 0$$
 
-For $n<0$, we regard all $T_n$ as $0$. These satisfy the following conditions.
+satisfying the following conditions. For $n<0$, we set $T_n$ to be $0$.
 
 1. (Long exact sequence) The sequence
     
@@ -50,62 +50,62 @@ For $n<0$, we regard all $T_n$ as $0$. These satisfy the following conditions.
     commutes.
 :::
 
-Rewriting the above definition with $T^n$ and $\delta^n:T^n(C)\rightarrow T^{n+1}(A)$, we obtain the definition of a *cohomological $\delta$-functor*. Since we agreed that for $n<0$, both $T_n$ and $T^n$ are $0$, the first condition for a homological $\delta$-functor means in particular that
+Rewriting this definition with functors $T^n$ and morphisms $\delta^n:T^n(C)\rightarrow T^{n+1}(A)$ gives the definition of a *cohomological $\delta$-functor*. Since we agreed that $T_n$ and $T^n$ are both $0$ for $n<0$, the first condition for a homological $\delta$-functor includes in particular the exactness of
 
 $$\cdots\rightarrow T_0(A)\rightarrow T_0(B)\rightarrow T_0(C)\rightarrow0\rightarrow 0\rightarrow\cdots, $$
 
 that is, $T_0$ is a right exact functor. Similarly, the first condition for a cohomological $\delta$-functor makes $T^0$ a left exact functor.
 
-Also, the second condition of a $\delta$-functor, naturality, means that when we consider the two functors from the collection of short exact sequences $\mathbf{S}(\mathcal{A})$ to $\mathcal{B}$, $T_i(C)$ and $T_{i-1}(A)$, $\delta_i$ is a natural transformation between them.
+As for the second condition, naturality, regard $T_i(C)$ and $T_{i-1}(A)$ as two functors from the collection $\mathbf{S}(\mathcal{A})$ of short exact sequences to $\mathcal{B}$. The condition then says that $\delta_i$ is a natural transformation between them.
 
-As always, since the case of a cohomological $\delta$-functor can be easily derived from a homological $\delta$-functor, we will consider only homological $\delta$-functors from now on.
+As always, the case of cohomological $\delta$-functors follows easily from that of homological $\delta$-functors, so from now on we consider only homological $\delta$-functors.
 
 ::: Definition 2
-Let two $\delta$-functors $S,T$ be given. Then a *morphism* from $S$ to $T$, $S\rightarrow T$, refers to a collection of natural transformations from $S_n$ to $T_n$ that commute with $\delta$.
+Let $S,T$ be $\delta$-functors. A *morphism* $S\rightarrow T$ from $S$ to $T$ is a collection of natural transformations from $S_n$ to $T_n$ that commute with $\delta$.
 :::
 
-That is, for every short exact sequence
+In other words, a morphism is a collection of $\alpha_n:S_n\Rightarrow T_n$ such that, for every short exact sequence
 
 $$0\rightarrow A\rightarrow B\rightarrow C\rightarrow 0$$
 
-it is a collection of $\alpha_n:S_n\Rightarrow T_n$ making the following diagram commute.
+the following diagram commutes.
 
 {% diagram Math/Homological_Algebra/Derived_Functors-3.svg width="41.20em" alt="morphism_of_delta_functor" %}
 
 ::: Definition 3
-A $\delta$-functor $T$ is called a *universal $\delta$-functor* if, whenever a $\delta$-functor $S$ and a natural transformation $\alpha_0:S_0\rightarrow T_0$ are given, there exists a unique morphism of $\delta$-functors $(\alpha_n:S_n\Rightarrow T_n)$ extending it.
+A $\delta$-functor $T$ is called a *universal $\delta$-functor* if, for any $\delta$-functor $S$ and any natural transformation $\alpha_0:S_0\rightarrow T_0$, there exists a unique morphism of $\delta$-functors $(\alpha_n:S_n\Rightarrow T_n)$ extending $\alpha_0$.
 :::
 
 ## Derived Functors
 
-Between two abelian categories $\mathcal{A},\mathcal{B}$, consider a right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$. Then $F$ does not preserve left exactness. For example, if $F$ is a covariant functor, then even when the short exact sequence
+Consider a right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$ between two abelian categories $\mathcal{A},\mathcal{B}$. Then $F$ does not preserve left exactness. For example, if $F$ is covariant, then for a short exact sequence
 
 $$0 \rightarrow A_1 \rightarrow A_2 \rightarrow A_3 \rightarrow 0$$
 
-is given, only the exactness of the sequence
+only the exactness of
 
 $$F(A_1) \rightarrow F(A_2) \rightarrow F(A_3)\rightarrow 0$$
 
 is preserved. Likewise, a left exact functor does not preserve right exactness.
 
-The philosophy of derived functors is to compensate for the information lost on the left or the right in this way by using infinitely many terms. That is, for a right exact functor $F$, our goal is to find, with $T_0=F$, homological $\delta$-functors, and similarly for a left exact functor, our goal is to find cohomological $\delta$-functors.
+The philosophy of derived functors is to use infinitely many terms to make up for the information lost in this way on the left or on the right. That is, for a right exact functor $F$, our goal is to find homological $\delta$-functors with $T_0=F$, and similarly for a left exact functor, our goal is to find cohomological $\delta$-functors.
 
 ::: Definition 4
-Suppose that a right exact functor $F:\mathcal{A}\rightarrow \mathcal{B}$ is given, and that $\mathcal{A}$ has enough projectives. Then, for $F$, the *left derived functors* $L_iF$ are defined by the formula
+Let $F:\mathcal{A}\rightarrow \mathcal{B}$ be a right exact functor, and suppose that $\mathcal{A}$ has enough projectives. The *left derived functors* $L_iF$ of $F$ are defined by
 
 $$(L_iF)(A)=H_i(F(P_\bullet)),\qquad\text{$P_\bullet$ a projective resolution of $A$}$$
 :::
 
-For this definition to make sense, $L_iF(A)$ must not depend on the choice of $P_\bullet$ above.
+For this definition to make sense, $L_iF(A)$ must not depend on the choice of $P_\bullet$.
 
 ::: Lemma 5
-$L_iF(A)$ does not depend on the choice of $P_\bullet$ above.
+$L_iF(A)$ does not depend on the choice of $P_\bullet$.
 :::
 ::: Proof
 Take two projective resolutions and apply [§Resolutions, ⁋Theorem 6](/en/math/homological_algebra/resolutions#thm6){: data-lid="ah953" } to the identity map.
 :::
 
-Now let us examine left derived functors in a little more detail. First, from the fact that $F$ is right exact, we know that the sequence
+Let us now examine left derived functors in a little more detail. First, since $F$ is right exact, the sequence
 
 $$F(P_1) \overset{Fd_1}{\rightarrow} F(P_0) \overset{F\epsilon_0}{\rightarrow} F(A) \rightarrow 0$$
 
@@ -113,53 +113,53 @@ is exact. Therefore, we obtain
 
 $$L_0F(A)=H_0(F(P_\bullet))=\frac{F(P_0)}{\im Fd_1}=\frac{F(P_0)}{\ker F\epsilon_0}\cong F(A)$$
 
-To show that the $L_\bullet F$ form a homological $\delta$-functor, we must first show that they are additive functors, and then construct the connecting maps $\delta$. We divide this into two steps.
+To show that the $L_\bullet F$ form a homological $\delta$-functor, we must first show that they are additive functors, and then construct the connecting maps $\delta$. We do this in two steps.
 
 ::: Lemma 6
 The $L_iF$ are additive functors.
 :::
 ::: Proof
-First, given any $f: A' \rightarrow A$ and projective resolutions of $A'$ and $A$ respectively, we can apply [§Resolutions, ⁋Theorem 6](/en/math/homological_algebra/resolutions#thm6){: data-lid="i37s0" } to obtain $L_nF(f)$. Since two lifts of $f$ are chain homotopic and the additive functor $F$ preserves chain homotopy, $L_nF(f)$ does not depend on the choice of lift and satisfies functoriality, and from the fact that for two morphisms $f,g:A'\rightarrow A$ and their lifts $f_\bullet,g_\bullet$, $f_\bullet+g_\bullet$ is a lift of $f+g$, we obtain additivity.
+Given a morphism $f: A' \rightarrow A$ and projective resolutions of $A'$ and $A$, we obtain $L_nF(f)$ by applying [§Resolutions, ⁋Theorem 6](/en/math/homological_algebra/resolutions#thm6){: data-lid="i37s0" }. Any two lifts of $f$ are chain homotopic and the additive functor $F$ preserves chain homotopies, so $L_nF(f)$ does not depend on the choice of lift and is functorial. Moreover, if $f_\bullet,g_\bullet$ are lifts of two morphisms $f,g:A'\rightarrow A$, then $f_\bullet+g_\bullet$ is a lift of $f+g$, which gives additivity.
 :::
 
 ::: Lemma 7
 The $L_iF$ form a homological $\delta$-functor.
 :::
 ::: Proof
-First, suppose a short exact sequence
+Consider a short exact sequence
 
 $$0 \rightarrow A \rightarrow B \rightarrow C \rightarrow 0$$
 
-is given. If projective resolutions $P_\bullet$ of $A$ and $R_\bullet$ of $C$ are given, then using [§Resolutions, ⁋Lemma 7](/en/math/homological_algebra/resolutions#lem7){: data-lid="s9agy" } we obtain a projective resolution $Q_\bullet \rightarrow B$. On the other hand, since each $R_n$ is projective, the sequence
+and let $P_\bullet$ and $R_\bullet$ be projective resolutions of $A$ and $C$. Then [§Resolutions, ⁋Lemma 7](/en/math/homological_algebra/resolutions#lem7){: data-lid="s9agy" } gives a projective resolution $Q_\bullet \rightarrow B$. Since each $R_n$ is projective, the sequence
 
 $$0 \rightarrow P_n \rightarrow Q_n \rightarrow R_n \rightarrow 0$$
 
-is split exact. From this,
+is split exact. It follows that
 
 $$0 \rightarrow F(P_\bullet) \rightarrow F(Q_\bullet) \rightarrow F(R_\bullet) \rightarrow 0$$
 
-is also a short exact sequence ([\[Multilinear Algebra\] §Hom and the Tensor Product, ⁋Proposition 1](/en/math/multilinear_algebra/hom_and_tensor#prop1){: data-lid="hbaz7" }), and considering the homology sequence here, we obtain the desired connecting maps and the long exact sequence of left derived functors
+is also a short exact sequence ([\[Multilinear Algebra\] §Hom and the Tensor Product, ⁋Proposition 1](/en/math/multilinear_algebra/hom_and_tensor#prop1){: data-lid="hbaz7" }), and its homology sequence gives the desired connecting maps and the long exact sequence of left derived functors
 
 $$\cdots\overset{\delta}{\rightarrow}L_iF(A)\rightarrow L_iF(B)\rightarrow L_iF(C)\overset{\delta}{\rightarrow}L_{i-1}F(A)\rightarrow L_{i-1}F(B)\rightarrow L_{i-1}F(C)\overset{\delta}{\rightarrow}\cdots$$
 
-That the information thus obtained satisfies the second condition of [Definition 1](#def1){: data-lid="7kyzg" } follows from [§Resolutions, ⁋Theorem 6](/en/math/homological_algebra/resolutions#thm6){: data-lid="zwx4w" }.
+That these data satisfy the second condition of [Definition 1](#def1){: data-lid="7kyzg" } follows from [§Resolutions, ⁋Theorem 6](/en/math/homological_algebra/resolutions#thm6){: data-lid="zwx4w" }.
 :::
 
-Moreover, they define a *universal* homological $\delta$-functor in the sense of [Definition 3](#def3){: data-lid="ejbqi" }. We omit the proof of this.
+Moreover, they define a *universal* homological $\delta$-functor in the sense of [Definition 3](#def3){: data-lid="ejbqi" }. We omit the proof.
 
 ::: Proposition 8
-Consider an abelian category $\mathcal{A}$ with enough projectives and any right exact functor $F: \mathcal{A}\rightarrow \mathcal{B}$. Then the derived functors $L_nF$ are universal $\delta$-functors.
+Let $\mathcal{A}$ be an abelian category with enough projectives, and let $F: \mathcal{A}\rightarrow \mathcal{B}$ be a right exact functor. Then the derived functors $L_nF$ form a universal $\delta$-functor.
 :::
 
-Just as in the discussion above, we can also define right derived functors for a left exact functor. Its definition is the "dual" of [Definition 4](#def4){: data-lid="2m78g" }.
+In the same way, we can define right derived functors for a left exact functor. The definition is the *dual* of [Definition 4](#def4){: data-lid="2m78g" }.
 
 ::: Definition 9
-Let a left exact functor $F:\mathcal{A}\rightarrow \mathcal{B}$ be given, and suppose $\mathcal{A}$ has enough injectives. Then the *right derived functors* $R^i F$ of $F$ are defined by the formula
+Let $F:\mathcal{A}\rightarrow \mathcal{B}$ be a left exact functor, and suppose that $\mathcal{A}$ has enough injectives. The *right derived functors* $R^i F$ of $F$ are defined by
 
 $$(R^iF)(A)=H^i(F(I^\bullet)),\qquad\text{$I^\bullet$ an injective resolution of $A$}$$
 :::
 
-Then one can also show that these are universal cohomological $\delta$-functors. The reason we use superscripts, unlike in [Definition 4](#def4){: data-lid="jy33o" }, is that these are literally *cohomological* $\delta$-functors, and they arise mainly when dealing with matters related to cohomology.
+One can also show that these form a universal cohomological $\delta$-functor. We use superscripts, unlike in [Definition 4](#def4){: data-lid="jy33o" }, because the $R^iF$ are, as the name says, a *cohomological* $\delta$-functor, and they arise mainly in connection with cohomology.
 
 ---
 

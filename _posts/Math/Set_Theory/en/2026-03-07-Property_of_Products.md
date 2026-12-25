@@ -1,7 +1,7 @@
 ---
 title: "Properties of Products"
-description: "We define the partial product of a product set and the associative law, and prove the associativity of product sets using composition of component functions. We also cover the existence of a bijection via partitioning and a proof using the universal property."
-excerpt: "Partial products, associativity and associativity"
+description: "We define partial products and prove the associativity of products using compositions of projection functions. We also discuss the bijection given by a partition of the index set, a proof using the universal property, and distributivity between operations."
+excerpt: "Partial products, associativity and distributivity"
 
 categories: [Math / Set Theory]
 permalink: /en/math/set_theory/property_of_products
@@ -26,24 +26,24 @@ To discuss the associativity of products of sets, we must first define partial p
 Let a family $(A_i)_{i\in I}$ and its product $\prod_{i\in I} A_i$ be given. Then for a subset $J\subseteq I$ of the index set, we call $\prod_{j\in J} A_j$ a *partial product*.
 :::
 
-For the product $\prod_{i\in I}A_i$, let a partial product $\prod_{j\in J}A_j$ be given. Then for any $F\in\prod_{i\in I}A_i$,
+Let $\prod_{j\in J}A_j$ be a partial product of $\prod_{i\in I}A_i$. Then for any $F\in\prod_{i\in I}A_i$,
 
 $$\biggl(F\circ\Delta_J, J, \bigcup_{j\in J} A_j\biggr)$$
 
-is a new function, and for each $j$ it satisfies $(F\circ\Delta_J)(j)=F(j)\in A_j$. That is, $F\circ\Delta_J$ is an element of $\prod_{j\in J}A_j$.
+is a new function satisfying $(F\circ\Delta_J)(j)=F(j)\in A_j$ for each $j$. That is, $F\circ\Delta_J$ is an element of $\prod_{j\in J}A_j$.
 
-By the above paragraph, $F\mapsto F\circ\Delta_J$ defines a function from $\prod_{i\in I}A_i$ to $\prod_{j\in J}A_j$. Borrowing the notation for projection functions, we denote this by $\pr_J$. Then for $K\subseteq J\subseteq I$, the composition of the projection from the product set $\prod_{i\in I}A_i$ to the partial product $\prod_{j\in J}A_j$ (the $J$-th projection) and the projection from the product set $\prod_{j\in J}A_j$ to the partial product $\prod_{k\in K}A_k$ of this product set (the $K$-th projection)
+Hence $F\mapsto F\circ\Delta_J$ defines a function from $\prod_{i\in I}A_i$ to $\prod_{j\in J}A_j$. Borrowing the notation for projection functions, we denote it by $\pr_J$. For $K\subseteq J\subseteq I$, consider the composition
 
 $$\prod_{i\in I}A_i\rightarrow \prod_{j\in J}A_j\rightarrow \prod_{k\in K}A_k$$
 
-is simply equal to the projection from the product set $\prod_{i\in I}A_i$ to the partial product $\prod_{k\in K}A_k$ of this product set, namely the $K$-th projection $\pr_K$. This is because $\Delta_K=\Delta_J\circ\Delta_K$.
+of the $J$-th projection from the product $\prod_{i\in I}A_i$ to its partial product $\prod_{j\in J}A_j$ and the $K$-th projection from the product $\prod_{j\in J}A_j$ to its partial product $\prod_{k\in K}A_k$. Since $\Delta_K=\Delta_J\circ\Delta_K$, this composition is simply the $K$-th projection $\pr_K$ from the product $\prod_{i\in I}A_i$ to its partial product $\prod_{k\in K}A_k$.
 
 ::: Proposition 2
-Consider a family $(A_i)_{i\in I}$ whose components are all non-empty, and let $J\subseteq I$. If $g:J\rightarrow\bigcup_{i\in I} A_i$ satisfies $g(j)\in A_j$, then there exists an extension $f:I\rightarrow\bigcup_{i\in I} A_i$ of $g$ such that $f(i)\in A_i$.
+Consider a family $(A_i)_{i\in I}$ whose members are all nonempty, and let $J\subseteq I$. If $g:J\rightarrow\bigcup_{i\in I} A_i$ satisfies $g(j)\in A_j$, then there exists an extension $f:I\rightarrow\bigcup_{i\in I} A_i$ of $g$ such that $f(i)\in A_i$.
 :::
 
 ::: Proof
-Let $g=(G,J,\bigcup A_i)$. For each $i\in I\setminus J$, since $A_i$ is non-empty, we can choose an element $x_i\in A_i$. Now if we define
+Let $g=(G,J,\bigcup A_i)$. For each $i\in I\setminus J$, since $A_i$ is nonempty, we can choose an element $x_i\in A_i$. If we define
 
 $$F=G\cup\biggl(\bigcup_{i\in I\setminus J}\{(i, x_i)\}\biggr)$$
 
@@ -51,17 +51,17 @@ and set $f=(F,I,\bigcup A_i)$, we obtain the desired result.
 :::
 
 ::: Proposition 3
-Let a family $(A_i)_{i\in I}$ with a non-empty index set $I$ be given. If $(J_k)_{k\in K}$ is a partition of $I$, then the function $f\mapsto (\pr_{J_k}(f))_{k\in K}$ from $\prod_{i\in I}A_i$ to $\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ is also a bijection.
+Let $(A_i)_{i\in I}$ be a family with a nonempty index set $I$. If $(J_k)_{k\in K}$ is a partition of $I$, then the function $f\mapsto (\pr_{J_k}(f))_{k\in K}$ from $\prod_{i\in I}A_i$ to $\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ is also a bijection.
 :::
 
 ::: Proof
-Since $(J_k)_{k\in K}$ is a partition, $f_k:J_k\rightarrow \bigcup_{i\in I} A_i$ is a family of functions with pairwise disjoint domains; hence by applying [§Sum of Sets, ⁋Proposition 2](/en/math/set_theory/sum_of_sets#prop2){: data-lid="dcwv6" } we obtain a bijection.
+Since $(J_k)_{k\in K}$ is a partition, the functions $f_k:J_k\rightarrow \bigcup_{i\in I} A_i$ form a family of functions with pairwise disjoint domains, so we obtain a bijection by [§Sum of Sets, ⁋Proposition 2](/en/math/set_theory/sum_of_sets#prop2){: data-lid="dcwv6" }.
 :::
 
-While the proof above is concise, the following proof using the universal property is also beautiful.
+This proof is concise, but the following proof using the universal property is also beautiful.
 
 ::: Proof (Proposition 3)
-For notational cleanliness, let us uniformly denote:
+To keep the notation simple, we uniformly denote
 
 - the $k$-th projection of the product $\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ with respect to the index set $K$
 
@@ -79,38 +79,38 @@ For notational cleanliness, let us uniformly denote:
 
   also by $\pr_i$.
 
-While this may cause some confusion in text, in diagrams both the source and the target are explicitly specified, so there is no room for confusion.
+This may cause some confusion in the text, but in the diagrams the source and target are both shown explicitly, so there is no ambiguity.
 
-Since $(J_k)_{k\in K}$ is a partition of $I$, for each $i\in I$ there exists a unique $k\in K$ such that $i\in J_k$. Now define the function $\pr_{ik}$ as the composition
+Since $(J_k)_{k\in K}$ is a partition of $I$, for each $i\in I$ there exists a unique $k\in K$ such that $i\in J_k$. Define the function $\pr_{ik}$ as the composition
 
 $$\pr_{ik}:\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)\overset{\pr_k}{\rightarrow}\prod_{j\in J_k}A_j\overset{\pr_i}{\rightarrow}A_i$$
 
-Then by the universal property of the product $\prod_{i\in I}A_i$, we know that there exists $\phi:\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)\rightarrow\prod_{i\in I}A_i$ making the following diagram commute:
+Then by the universal property of the product $\prod_{i\in I}A_i$, there exists $\phi:\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)\rightarrow\prod_{i\in I}A_i$ making the following diagram commute.
 
 {% diagram Math/Set_Theory/Property_of_Products-1.svg width="18.64em" alt="partial_product_pf_1" %}
 
-Similarly, by the universal property of the product $\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ with respect to the index set $K$, we know that there exists $\psi:\prod_{i\in I}A_i\rightarrow\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ making the following diagram commute:
+Similarly, by the universal property of the product $\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ with respect to the index set $K$, there exists $\psi:\prod_{i\in I}A_i\rightarrow\prod_{k\in K}\left(\prod_{j\in J_k}A_j\right)$ making the following diagram commute.
 
 {% diagram Math/Set_Theory/Property_of_Products-2.svg width="25.04em" alt="partial_product_pf_2" %}
 
-Then $\phi\circ\psi$ and $\psi\circ\phi$ are each identity functions, and thus they become the desired bijections.
+Then $\phi\circ\psi$ and $\psi\circ\phi$ are both identity functions, so $\phi$ and $\psi$ are the desired bijections.
 
-For example, let us show that $\phi\circ\psi$ is the identity function from $\prod_{i\in I}A_i$ to itself. For this, it suffices to show that for all $i\in I$ the following diagram commutes:
+As an example, let us show that $\phi\circ\psi$ is the identity function on $\prod_{i\in I}A_i$. For this, it suffices to show that the following diagram commutes for all $i\in I$.
 
 {% diagram Math/Set_Theory/Property_of_Products-3.svg width="8.62em" alt="partial_product_pf_3" %}
 
-The universal property of the product means that there exists a *unique* function $\prod_{i\in I}A_i\rightarrow \prod_{i\in I}A_i$ making the above diagram commute; naturally, the identity function from $\prod_{i\in I}A_i$ to itself also makes the above diagram commute, and therefore by uniqueness this function must equal $\phi\circ\psi$.
+Indeed, by the universal property of the product, there exists a *unique* function $\prod_{i\in I}A_i\rightarrow \prod_{i\in I}A_i$ making this diagram commute. The identity function on $\prod_{i\in I}A_i$ clearly makes it commute as well, so by uniqueness it must equal $\phi\circ\psi$.
 
-Now from
+The desired conclusion now follows from
 
 $${\pr_i}\circ(\phi\circ\psi)=({\pr_i}\circ\phi)\circ\psi={\pr_{ik}}\circ\psi={\pr_i}\circ({\pr_k}\circ\psi)={\pr_i}\circ{\pr_{J_k}}=\pr_i$$
 
-we obtain the desired conclusion. (The last equality regards $\pr_i$ as the projection onto $\{i\}\subseteq I$.) Although this equation appears complicated, it is merely writing as a formula that the following diagram commutes:
+where in the last equality we regard $\pr_i$ as the projection for $\{i\}\subseteq I$. This equation looks complicated, but it merely expresses as a formula that the following diagram commutes.
 
 {% diagram Math/Set_Theory/Property_of_Products-4.svg width="17.11em" alt="partial_product_pf_4" %}
 :::
 
-Let $(A_i)_{i\in I}$ and $(B_i)_{i\in I}$ be families with the same index set, and let a family of functions $(g_i:A_i\rightarrow B_i)_{i\in I}$ be given. If we define $u_f:I\rightarrow\bigcup_{i\in I}B_i$ by $i\mapsto g_i(f(i))$, then $u_f(i)\in B_i$, and therefore $u_f\in\prod_{i\in I}B_i$.
+Let $(A_i)_{i\in I}$ and $(B_i)_{i\in I}$ be families with the same index set, and let $(g_i:A_i\rightarrow B_i)_{i\in I}$ be a family of functions. If we define $u_f:I\rightarrow\bigcup_{i\in I}B_i$ by $i\mapsto g_i(f(i))$, then $u_f(i)\in B_i$, and therefore $u_f\in\prod_{i\in I}B_i$.
 
 ::: Definition 4
 The function $f\mapsto u_f$ defined above is called the *product* of the $(g_i)$ and is denoted by $\prod_{i\in I}g_i$.
@@ -124,7 +124,7 @@ $$\prod_{i\in I} (g_i\circ f_i)=\left(\prod_{i\in I} g_i\right)\circ\left(\prod_
 holds.
 :::
 ::: Proof
-There is nothing to explain beyond the following two commutative diagrams:
+There is nothing to explain beyond the following two commutative diagrams,
 
 {% diagram Math/Set_Theory/Property_of_Products-5.svg width="14.42em" alt="composition_of_product_functions" %}
 
@@ -133,35 +133,35 @@ and
 {% diagram Math/Set_Theory/Property_of_Products-6.svg width="16.92em" alt="composition_of_product_fuctions_2" %}
 :::
 
-Since it is obvious that the product of the $\id_{A_i}$ is $\id_{\prod A_i}$, it is also clear by the above proposition that the product of injective functions is injective and the product of surjective functions is surjective.
+The product of the $\id_{A_i}$ is obviously $\id_{\prod A_i}$, so it is also clear from this proposition that a product of injective functions is injective and a product of surjective functions is surjective.
 
 
 ## Distributivity Between Operations
 
-Meanwhile, if two or more operations are defined, whether distributivity holds is an important concern.
+Whenever two or more operations are defined, an important question is whether they satisfy distributivity.
 
 ::: Proposition 6
-Let $((A_{k,i})_{i\in J_k})_{k\in K}$ be a family of families of sets. Suppose further that $K\neq\emptyset$, and that $J_k\neq\emptyset$ holds for all $k\in K$. Then for $I=\prod_{k\in K} J_k\neq\emptyset$,
+Let $((A_{k,i})_{i\in J_k})_{k\in K}$ be a family of families of sets. Suppose further that $K\neq\emptyset$ and that $J_k\neq\emptyset$ for all $k\in K$. Then for $I=\prod_{k\in K} J_k\neq\emptyset$,
 
 $$\bigcup_{k\in K}\left(\bigcap_{i\in J_k}A_{k,i}\right)=\bigcap_{f\in I}\left(\bigcup_{k\in K}A_{k,f(k)}\right),\quad\bigcap_{k\in K}\left(\bigcup_{i\in J_k}A_{k,i}\right)=\bigcup_{f\in I}\left(\bigcap_{k\in K}A_{k,f(k)}\right)$$
 
-holds.
+hold.
 :::
 
 ::: Proof
-First, let $x\in \bigcup_{k\in K}\left(\bigcap_{i\in J_k}A_{k,i}\right)$. We must show that $x\in \bigcap_{f\in I}\left(\bigcup_{k\in K}A_{k,f(k)}\right)$, that is, $x\in \bigcup_{k\in K}A_{k,f(k)}$ for all $f\in I$. Since $x\in \bigcap_{i\in J_k}A_{k,i}$ for some $k\in K$, we have $x\in A_{k,f(k)}$. Therefore, $x\in \bigcup_{k\in K}A_{k,f(k)}$ holds for all $f$, and hence the inclusion holds.  
+First, let $x\in \bigcup_{k\in K}\left(\bigcap_{i\in J_k}A_{k,i}\right)$. We must show that $x\in \bigcap_{f\in I}\left(\bigcup_{k\in K}A_{k,f(k)}\right)$, that is, $x\in \bigcup_{k\in K}A_{k,f(k)}$ for all $f\in I$. Since $x\in \bigcap_{i\in J_k}A_{k,i}$ for some $k\in K$, we have $x\in A_{k,f(k)}$. Therefore $x\in \bigcup_{k\in K}A_{k,f(k)}$ for all $f$, which proves the inclusion.  
 
-To show the reverse inclusion, let us use the contrapositive. That is, let $x\not\in \bigcup_{k\in K}\left(\bigcap_{i\in J_k}A_{k,i}\right)$. Then for all $k\in K$, we have $x\not\in \bigcap_{i\in J_k}A_{k,i}$. Thus for each $k$, there exists $i_k\in J_k$ such that $x\not\in A_{k,i_k}$. Now if we choose $f\in I$ such that $f(k)=i_k$, then $x\not\in\bigcup_{k\in K}A_{k,f(k)}$, and therefore it does not belong to the right-hand side. The second equation can be shown similarly.
+For the reverse inclusion, we use the contrapositive. Let $x\not\in \bigcup_{k\in K}\left(\bigcap_{i\in J_k}A_{k,i}\right)$. Then $x\not\in \bigcap_{i\in J_k}A_{k,i}$ for all $k\in K$, so for each $k$ there exists $i_k\in J_k$ such that $x\not\in A_{k,i_k}$. Choosing $f\in I$ such that $f(k)=i_k$, we have $x\not\in\bigcup_{k\in K}A_{k,f(k)}$, so $x$ does not belong to the right-hand side. The second equality can be shown similarly.
 :::
 
-Distributivity also holds between product and union, and between product and intersection, as follows; the proof is almost identical to the above, so we omit it.
+Distributivity also holds between products and unions, and between products and intersections, as follows. The proof is almost the same as above, so we omit it.
 
 ::: Proposition 7
 Let $((A_{k,i})_{i\in J_k})_{k\in K}$ be a family of families of sets, and define $I$ as in the proposition above. Then 
 
 $$\prod_{k\in K}\left(\bigcup_{i\in J_k}A_{k,i}\right)=\bigcup_{f\in I}\left(\prod_{k\in K}A_{k,f(k)}\right),\quad\prod_{k\in K}\left(\bigcap_{i\in J_k}A_{k,i}\right)=\bigcap_{f\in I}\left(\prod_{k\in K}A_{k,f(k)}\right)$$
 
-holds.
+hold.
 :::
 
 ---

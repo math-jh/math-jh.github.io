@@ -1,7 +1,7 @@
 ---
 title: "Filters, Ideals, and Galois Connections"
-description: "We define the notions of filters and ideals in ordered sets and lattices, and examine the properties of principal filters, principal ideals, and prime ideals."
-excerpt: "Filters and ideals"
+description: "We define filters and ideals in ordered sets and lattices using lower and upper sets, and examine the properties of principal filters, principal ideals, and prime ideals. We then turn to Galois connections and Galois correspondences."
+excerpt: "Filters and ideals defined by lower and upper sets, and Galois connections"
 
 categories: [Math / Set Theory]
 permalink: /en/math/set_theory/filter_and_ideal
@@ -15,14 +15,14 @@ translation_source: kimi-cli
 last_polished_at: 2026-11-03T19:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-This article gathers topics scattered throughout **[Bou]** along with topics not covered there, combining them into a single post.
+This post brings together topics that are scattered throughout **[Bou]** and some that are not covered there.
 
 ## Filter and ideal
 
 First, we define the following two concepts.
 
 ::: Definition 1
-For an ordered set $A$, a subset $X\subseteq A$ is a *lower set* (resp. *upper set*) if whenever $y\in A$ satisfies $y\leq x$ (resp. $x\leq y$) for some $x\in X$, then $y\in X$.
+For an ordered set $A$, a subset $X\subseteq A$ is a *lower set* (resp. *upper set*) if $y\in X$ whenever $y\in A$ satisfies $y\leq x$ (resp. $x\leq y$) for some $x\in X$.
 
 A nonempty right directed lower set is called an *ideal*, and a nonempty left directed upper set is called a *filter*.
 :::
@@ -30,13 +30,13 @@ A nonempty right directed lower set is called an *ideal*, and a nonempty left di
 If $A$ is nonempty, right directed, and left directed, then $A$ itself is both a filter and an ideal. Filters and ideals other than $A$ are called proper.
 
 ::: Example 2
-Let an ordered set $A$ be given. For any $x\in A$, the *downward closure*[^1] of $x$
+Let $A$ be an ordered set. For any $x\in A$, the *downward closure*[^1] of $x$
 
 $$\downarrow x=\{y\in A\mid y\leq x\}$$
 
 is an ideal of $A$. Such an ideal is called a *principal ideal*.
 
-Of course, similarly, the *upward closure* of $x$
+Similarly, of course, the *upward closure* of $x$
 
 $$\uparrow x=\{y\in A\mid y\geq x\}$$
 
@@ -53,46 +53,46 @@ We are mostly interested in the case where $A$ is a lattice. In this case, ([§D
 - A nonempty upper set $F$ is a filter if and only if $x\wedge y\in F$ for all $x,y\in F$.
 
 ::: Example 3
-Let a set $A$ be given. Then endowing $\mathcal{P}(A)$ with the natural order relation $\subseteq$ makes $\mathcal{P}(A)$ a lattice, and in particular, for any $X,Y\in\mathcal{P}(A)$,
+Let $A$ be a set. With the natural order relation $\subseteq$, the power set $\mathcal{P}(A)$ is a lattice, and in particular
 
 $$X\vee Y=X\cup Y,\qquad X\wedge Y=X\cap Y$$
 
-holds. In $\mathcal{P}(A)$, the two operations $\vee$ and $\wedge$ additionally satisfy the following distributive laws:
+for any $X,Y\in\mathcal{P}(A)$. In $\mathcal{P}(A)$, the two operations $\vee$ and $\wedge$ also satisfy the distributive laws
 
 $$X\vee(Y\wedge Z)=(X\vee Y)\wedge(X\vee Z),\qquad X\wedge(Y\vee Z)=(X\wedge Y)\vee(X\wedge Z)$$
 :::
 
 ::: Definition 4
-Let a lattice $A$ be given, and let $I$ and $F$ be a proper ideal and a proper filter of $A$, respectively. $I$ is a *prime ideal* if for any $x,y\in A$, whenever $x\wedge y\in I$, then either $x\in I$ or $y\in I$. Similarly, $F$ is a *prime filter* if for any $x,y\in A$, whenever $x\vee y\in F$, then either $x\in F$ or $y\in F$. ([\[Algebraic Structures\] §Field of Fractions, ⁋Proposition 9](/en/math/algebraic_structures/field_of_fractions#prop9){: data-lid="545p8" })
+Let $A$ be a lattice, and let $I$ and $F$ be a proper ideal and a proper filter of $A$, respectively. We call $I$ a *prime ideal* if for any $x,y\in A$, $x\wedge y\in I$ implies $x\in I$ or $y\in I$. Similarly, we call $F$ a *prime filter* if for any $x,y\in A$, $x\vee y\in F$ implies $x\in F$ or $y\in F$. ([\[Algebraic Structures\] §Field of Fractions, ⁋Proposition 9](/en/math/algebraic_structures/field_of_fractions#prop9){: data-lid="545p8" })
 :::
 
 Equivalently, one may define $I$ to be a prime ideal by requiring that $A\setminus I$ be a filter.
 
 ::: Proposition 5
-Let a lattice $A$ be given in which the distributive law between the two operations $\vee$ and $\wedge$ holds. Then every maximal ideal is a prime ideal, and every maximal filter is a prime filter.
+Let $A$ be a lattice in which the distributive laws between the two operations $\vee$ and $\wedge$ hold. Then every maximal ideal is a prime ideal, and every maximal filter is a prime filter.
 :::
 ::: Proof
-For a maximal ideal $I$, let $x\wedge y\in I$. Assume, for contradiction, that $x,y\not\in I$, and let $J$ be the set of all $z$ such that $x\wedge z\in I$.
+Let $I$ be a maximal ideal, and let $x\wedge y\in I$. Suppose for contradiction that $x,y\not\in I$, and let $J$ be the set of all $z$ such that $x\wedge z\in I$.
 
 1. If $z_1,z_2\in J$, then $x\wedge (z_1\vee z_2)=(x\wedge z_1)\vee(x\wedge z_2)\in I$, so $z_1\vee z_2\in J$.
-2. If $z\in J$ and $z'\leq z$, then $z'\in J$. This is because $(x\wedge z')\vee (x\wedge z)=x\wedge (z'\vee z)=x\wedge z$ implies $x\wedge z'\leq x\wedge z$, and since $x\wedge z\in I$, $x\wedge z'$ must also be an element of $I$.
-3. For any $z\in I$, since $x\wedge z\leq z$ and $I$ is a lower set, $x\wedge z\in I$, that is, $z\in J$. Therefore, $I\subseteq J$. In particular, it is clear that $x\not\in J$ and $y\in J$.
+2. If $z\in J$ and $z'\leq z$, then $z'\in J$. Indeed, $(x\wedge z')\vee (x\wedge z)=x\wedge (z'\vee z)=x\wedge z$ gives $x\wedge z'\leq x\wedge z$, and since $x\wedge z\in I$, $x\wedge z'$ must also belong to $I$.
+3. For any $z\in I$, we have $x\wedge z\leq z$ and $I$ is a lower set, so $x\wedge z\in I$, that is, $z\in J$. Therefore $I\subseteq J$. In particular, it is clear that $x\not\in J$ and $y\in J$.
 
-Therefore, $J$ is a proper ideal strictly containing $I$, which contradicts the maximality of $I$. Similarly, one can show that every maximal filter is prime.
+Therefore $J$ is a proper ideal strictly containing $I$, which contradicts the maximality of $I$. One shows similarly that every maximal filter is prime.
 :::
 
 
-In particular, a maximal filter is also called an *ultrafilter*.
+A maximal filter is also called an *ultrafilter*.
 
 
-For two ordered sets $A,B$, consider an increasing function $f:A\rightarrow B$. Also, let any lower set $Y$ of $B$ be given, and let $X=f^{-1}(Y)$. If for some $y\in A$ there exists $x\in X$ such that $y\leq x$, then $f(y)\leq f(x)$, and since $Y$ is a lower set, $f(y)\in Y$, so $y\in X$. That is, the preimage $X$ of a lower set is also a lower set.
+Let $f:A\rightarrow B$ be an increasing function between two ordered sets $A,B$. Let $Y$ be any lower set of $B$, and let $X=f^{-1}(Y)$. If $y\in A$ satisfies $y\leq x$ for some $x\in X$, then $f(y)\leq f(x)$, and since $Y$ is a lower set, $f(y)\in Y$, so $y\in X$. That is, the preimage $X$ of a lower set is also a lower set.
 
 ## Galois connection
 
-The Galois connection we are about to introduce, as its name suggests, originates from Galois theory for field extensions. However, it can be abstracted as a relation between two ordered sets, and this abstraction proves useful in many areas.
+As the name suggests, the Galois connections we now introduce originate in the Galois theory of field extensions. They can, however, be abstracted as a relation between two ordered sets, and this abstraction is useful in many areas.
 
 ::: Definition 6
-Let two ordered sets $A,B$ be given. 
+Let $A,B$ be two ordered sets. 
 
 1. Suppose two increasing functions $F:A\rightarrow B$ and $G:B\rightarrow A$ satisfy, for any $a\in A$ and $b\in B$, the condition
 
@@ -106,36 +106,36 @@ Let two ordered sets $A,B$ be given.
     Then $F$ and $G$ are each called a *polarity* of the other, and the pair $(F,G)$ is called an *antitone Galois connection* between $A$ and $B$.
 :::
 
-In either case, the function $G\circ F:A\rightarrow A$ always satisfies $a\leq G(F(a))$. First, for a monotone Galois connection,
+In either case, the function $G\circ F:A\rightarrow A$ always satisfies $a\leq G(F(a))$. For a monotone Galois connection,
 
 $$a\leq G(F(a))\iff F(a)\leq F(a)$$
 
-and the latter is always true; the same holds for an antitone Galois connection. On the other hand, $F\circ G$ depends on whether it is monotone or antitone; for a monotone Galois connection,
+and the latter is always true; the antitone case is the same. For $F\circ G$, however, the monotone and antitone cases differ. For a monotone Galois connection,
 
 $$F(G(b))\leq b\iff G(b)\leq G(b)$$
 
-and since the latter is always true, $F(G(b))\leq b$ holds, while for an antitone Galois connection,
+and the latter is always true, so $F(G(b))\leq b$ holds. For an antitone Galois connection,
 
 $$b\leq F(G(b))\iff G(b)\leq G(b)$$
 
 so $b\leq F(G(b))$ always holds. 
 
-Meanwhile, $G\circ F$ and $F\circ G$ are compositions of two increasing functions or of two decreasing functions, so in either case they must be increasing functions.
+In either case, $G\circ F$ and $F\circ G$ are compositions of two increasing functions or of two decreasing functions, so they are increasing.
 
-In the remainder of this post, for convenience, we shall abbreviate $G\circ F$ and $F\circ G$ as $GF$ and $FG$, respectively.
+For the rest of this post, we abbreviate $G\circ F$ and $F\circ G$ as $GF$ and $FG$, respectively.
 
 ::: Proposition 7
-Let two ordered sets $A,B$ and a monotone Galois connection $F:A\rightarrow B$, $G:B\rightarrow A$ between them be given. For any $y\in B$, $GFG(y)=G(y)$ always holds. 
+Let $A,B$ be two ordered sets, and let $F:A\rightarrow B$, $G:B\rightarrow A$ be a monotone Galois connection between them. Then $GFG(y)=G(y)$ for any $y\in B$. 
 
-If they are an antitone Galois connection, then for any $x\in A$ and $y\in B$, both $GFG(y)=G(y)$ and $FGF(x)=F(x)$ hold.
+If instead they form an antitone Galois connection, then both $GFG(y)=G(y)$ and $FGF(x)=F(x)$ hold for any $x\in A$ and $y\in B$.
 :::
 ::: Proof
-First, in $a\leq GF(a)$, substituting $a=G(y)$ yields $G(y)\leq GFG(y)$. Meanwhile, we have shown that $FG$ satisfies, for any $b\in B$, $FG(b)\leq b$, and since $G$ is an increasing function, we also obtain $GFG(y)\leq G(y)$. Therefore, $GFG(y)=G(y)$ holds.
+Substituting $a=G(y)$ into $a\leq GF(a)$ yields $G(y)\leq GFG(y)$. We have also shown that $FG(b)\leq b$ for any $b\in B$, and since $G$ is increasing, $GFG(y)\leq G(y)$. Therefore $GFG(y)=G(y)$.
 
-On the other hand, if the pair $(F,G)$ is an antitone Galois connection, the fact that $G(y)\leq GFG(y)$ can be shown in the same manner as above. Also, for any $b\in B$, $b\leq FG(b)$ always holds, and since $G$ is a decreasing function, $G(y)\geq GFG(y)$ holds again, so $GFG(y)=G(y)$. $FGF(x)=F(x)$ is easily proved by interchanging the roles of $F$ and $G$.
+If the pair $(F,G)$ is an antitone Galois connection, then $G(y)\leq GFG(y)$ is shown in the same way as above. Moreover, $b\leq FG(b)$ for any $b\in B$ and $G$ is decreasing, so again $G(y)\geq GFG(y)$, and hence $GFG(y)=G(y)$. Interchanging the roles of $F$ and $G$ easily gives $FGF(x)=F(x)$.
 :::
 
-The following definition is used just as importantly in lattice theory as in topology.
+The following definition is as important in lattice theory as it is in topology.
 
 ::: Definition 8
 For an ordered set $A$, a function $f:A\rightarrow A$ is a *closure operator* if all three of the following conditions are satisfied:
@@ -147,15 +147,15 @@ For an ordered set $A$, a function $f:A\rightarrow A$ is a *closure operator* if
 In this case, $x$ is *closed* if $f(x)=x$.
 :::
 
-Fix an antitone Galois connection. From the result $GFG(y)=G(y)$ in [Proposition 7](#prop7){: data-lid="fyrn5" }, substituting $y=F(x)$ for any $x\in A$,
+Fix an antitone Galois connection. For any $x\in A$, substituting $y=F(x)$ into the identity $GFG(y)=G(y)$ of [Proposition 7](#prop7){: data-lid="fyrn5" } gives
 
 $$GFGF(x)=GF(x)$$
 
-holds. Thus the function $GF$ satisfies all the conditions above and is therefore a closure operator. Similarly, in an antitone Galois connection, $FG$ is also a closure operator.
+Thus the function $GF$ satisfies all the conditions above and is therefore a closure operator. Similarly, for an antitone Galois connection, $FG$ is also a closure operator.
 
-By definition, that $x,y$ are closed with respect to $GF$ and $FG$, respectively, means that $GF(x)=x$ and $FG(y)=y$ hold, respectively. From [Proposition 7](#prop7){: data-lid="3b7ns" }, we know that all elements in the images of $F$ and $G$ are closed. Conversely, if an arbitrary element $x$ is closed with respect to $GF$, from $GF(x)=x$ we know that $x$ belongs to the image of $G$, and similarly the statement for $FG$ can also be proved.
+By definition, $x$ and $y$ are closed with respect to $GF$ and $FG$, respectively, if $GF(x)=x$ and $FG(y)=y$. By [Proposition 7](#prop7){: data-lid="3b7ns" }, all elements in the images of $F$ and $G$ are closed. Conversely, if an element $x$ is closed with respect to $GF$, then $GF(x)=x$ shows that $x$ belongs to the image of $G$, and the statement for $FG$ is proved similarly.
 
-Through this process, for a Galois connection between ordered sets $A,B$, we can construct the collections $A'\subseteq A$, $B'\subseteq B$ of closed elements, and the restrictions of $F$ and $G$ to these collections are well-defined. Moreover, these $F\vert_{A'}$ and $G\vert_{B'}$ are bijections and are *anti-isomorphisms*. These are specifically called *Galois correspondences*.
+In this way, a Galois connection between ordered sets $A,B$ gives rise to the collections $A'\subseteq A$, $B'\subseteq B$ of closed elements, and the restrictions of $F$ and $G$ to these collections are well defined. Moreover, $F\vert_{A'}$ and $G\vert_{B'}$ are bijections and in fact *anti-isomorphisms*. These are called *Galois correspondences*.
 
 
 ---

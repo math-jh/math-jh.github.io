@@ -1,6 +1,6 @@
 ---
 title: "Borel Subgroups"
-description: "Semisimple Lie algebras are classified by Dynkin diagrams through the structure of root systems, and the geometric properties of flag varieties that naturally arise in this classification are discussed."
+description: "We use the structure of root systems to classify semisimple Lie algebras by Dynkin diagrams, and discuss the geometry of the flag varieties that arise naturally from this classification."
 excerpt: "Dynkin diagrams, ADE classification, and flag varieties"
 
 categories: [Math / Lie Theory]
@@ -15,28 +15,28 @@ translation_source: kimi-cli
 last_polished_at: 2026-10-12T15:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-In [§Root Systems](/en/math/lie_theory/root_systems){: data-lid="xb591" }, for a semisimple Lie algebra $\mathfrak{g}$, we defined the root system $\Phi$ and verified that its symmetries are captured by the Weyl group. In [§Torus Actions](/en/math/lie_theory/torus_action){: data-lid="c6stl" }, we also examined, for a compact Lie group $G$, the relationship between its maximal torus $T$ and the Weyl group $W=N(T)/T$. In this post we classify Lie algebras via the structure of root systems, and introduce the geometric object that arises naturally from this: the flag variety.
+In [§Root Systems](/en/math/lie_theory/root_systems){: data-lid="xb591" }, we defined the root system $\Phi$ of a semisimple Lie algebra $\mathfrak{g}$ and saw that its symmetries are captured by the Weyl group. In [§Torus Actions](/en/math/lie_theory/torus_action){: data-lid="c6stl" }, we also examined how a maximal torus $T$ of a compact Lie group $G$ is related to the Weyl group $W=N(T)/T$. In this post we classify Lie algebras via the structure of their root systems, and introduce the flag variety, a geometric object that arises naturally from this.
 
 ## Dynkin diagram
 
-The structure of a root system $\Phi$ is completely determined by the relations among its simple roots. The Cartan matrix defined in [§Root Systems, ⁋Definition 16](/en/math/lie_theory/root_systems#def16){: data-lid="kpxp1" } encodes these relations in matrix form, but the structure of a root system can be grasped more intuitively through visualization.
+The structure of a root system $\Phi$ is completely determined by the relations among its simple roots. The Cartan matrix defined in [§Root Systems, ⁋Definition 16](/en/math/lie_theory/root_systems#def16){: data-lid="kpxp1" } encodes these relations as a matrix, but a picture gives a more intuitive grasp of the structure.
 
 ::: Definition 1
 For a root system $\Phi$ and a set of simple roots $\Delta=\{\alpha_1,\ldots,\alpha_l\}$, the *Dynkin diagram* of $\Phi$ is the graph defined as follows.
 
 1. Place one vertex for each simple root $\alpha_i$.
 2. Between two vertices $\alpha_i$ and $\alpha_j$ ($i\neq j$), place $\langle\alpha_i,\alpha_j\rangle\langle\alpha_j,\alpha_i\rangle$ edges.
-3. If $\lvert\alpha_i\rvert\neq\lvert\alpha_j\rvert$, add an arrow on the edge pointing toward the shorter root.
+3. If $\lvert\alpha_i\rvert\neq\lvert\alpha_j\rvert$, add to the edge an arrow pointing toward the shorter root.
 :::
 
-In the Cartan matrix $A=(a_{ij})$, since $a_{ij}=\langle\alpha_i,\alpha_j\rangle$, one may regard the Dynkin diagram as representing the information of the Cartan matrix as a graph. As we saw in [§Root Systems](/en/math/lie_theory/root_systems){: data-lid="afsuo" }, $a_{ij}\leq 0$, and $a_{ij}=0$ is equivalent to $a_{ji}=0$; hence the number of edges is determined symmetrically. Moreover, since $a_{ij}\in\{0,-1,-2,-3\}$, there are at most three edges between any two vertices.
+Since the entries of the Cartan matrix $A=(a_{ij})$ are $a_{ij}=\langle\alpha_i,\alpha_j\rangle$, we may think of the Dynkin diagram as the information in the Cartan matrix drawn as a graph. As we saw in [§Root Systems](/en/math/lie_theory/root_systems){: data-lid="afsuo" }, $a_{ij}\leq 0$, and $a_{ij}=0$ if and only if $a_{ji}=0$; hence the number of edges is symmetric in the two vertices. Moreover, since $a_{ij}\in\{0,-1,-2,-3\}$, there are at most three edges between any two vertices.
 
 ::: Example 2
-Consider $\Phi(A_n)$ from [§Root Systems, ⁋Example 13](/en/math/lie_theory/root_systems#ex13){: data-lid="pq5pt" }. The simple roots can be chosen as $\alpha_i=e_i-e_{i+1}$ ($1\leq i\leq n$). Computing their inner products gives
+Consider $\Phi(A_n)$ from [§Root Systems, ⁋Example 13](/en/math/lie_theory/root_systems#ex13){: data-lid="pq5pt" }. We can take the simple roots to be $\alpha_i=e_i-e_{i+1}$ ($1\leq i\leq n$). Their inner products are
 
 $$(\alpha_i,\alpha_j)=\begin{cases}2 & i=j\\ -1 & \lvert i-j\rvert=1\\ 0 & \text{otherwise}\end{cases}$$
 
-Thus $\langle\alpha_i,\alpha_j\rangle$ is, for $i=j$, $2$; for $\lvert i-j\rvert=1$, $-1$; and $0$ otherwise. Hence the Dynkin diagram consists of $n$ vertices connected in a chain, and since all roots have the same length there are no arrows.
+so $\langle\alpha_i,\alpha_j\rangle$ equals $2$ if $i=j$, $-1$ if $\lvert i-j\rvert=1$, and $0$ otherwise. Hence the Dynkin diagram consists of $n$ vertices connected in a chain, with no arrows since all roots have the same length.
 :::
 
 The key properties of Dynkin diagrams are as follows.
@@ -45,26 +45,26 @@ The key properties of Dynkin diagrams are as follows.
 A Dynkin diagram is either connected or a disjoint union of connected components. Each connected component corresponds to an irreducible root system.
 :::
 ::: Proof
-The connected components of a Dynkin diagram define a partition $\Delta=\Delta_1\sqcup\cdots\sqcup\Delta_k$ of the simple roots. If we consider, for each $\Delta_i$, the root subsystem $\Phi_i$ generated by it, then by [Definition 1](#def1){: data-lid="e4jzo" }, roots belonging to distinct $\Delta_i$ are orthogonal. Thus $\Phi=\Phi_1\sqcup\cdots\sqcup\Phi_k$, and each $\Phi_i$ is irreducible.
+The connected components of a Dynkin diagram define a partition $\Delta=\Delta_1\sqcup\cdots\sqcup\Delta_k$ of the simple roots. Let $\Phi_i$ be the root subsystem generated by $\Delta_i$. By [Definition 1](#def1){: data-lid="e4jzo" }, roots belonging to distinct $\Delta_i$ are orthogonal. Thus $\Phi=\Phi_1\sqcup\cdots\sqcup\Phi_k$, and each $\Phi_i$ is irreducible.
 
-Conversely, if the Dynkin diagram of an irreducible root system were not connected, the preceding argument would make it reducible, a contradiction.
+Conversely, if the Dynkin diagram of an irreducible root system were not connected, the root system would be reducible by the argument above, a contradiction.
 :::
 
 ::: Proposition 4
 A Dynkin diagram contains no cycles. That is, a Dynkin diagram is always a tree or a forest.
 :::
 ::: Proof
-Suppose for contradiction that there exists a cycle $\alpha_{i_1},\ldots,\alpha_{i_k}=\alpha_{i_1}$. The number of edges in the cycle is $k-1$, and for each edge, $\langle\alpha_{i_j},\alpha_{i_{j+1}}\rangle\neq 0$, and therefore $\langle\alpha_{i_j},\alpha_{i_{j+1}}\rangle\leq -1$.
+Suppose for contradiction that there exists a cycle $\alpha_{i_1},\ldots,\alpha_{i_k}=\alpha_{i_1}$. The cycle has $k-1$ edges, and for each edge we have $\langle\alpha_{i_j},\alpha_{i_{j+1}}\rangle\neq 0$, hence $\langle\alpha_{i_j},\alpha_{i_{j+1}}\rangle\leq -1$.
 
-Now for each $j$, let $e_j=\alpha_{i_j}/\lvert\alpha_{i_j}\rvert$ and consider $e=\sum_{j=1}^{k-1}e_j$. Then
+Now let $e_j=\alpha_{i_j}/\lvert\alpha_{i_j}\rvert$ for each $j$, and consider $e=\sum_{j=1}^{k-1}e_j$. Then
 
 $$(e,e)=\sum_{j=1}^{k-1}(e_j,e_j)+2\sum_{j<\ell}(e_j,e_\ell)$$
 
-Here $(e_j,e_j)=1$, and for $e_j,e_\ell$ connected by an edge, $(e_j,e_\ell)<0$ and $4(e_j,e_\ell)^2=\langle\alpha_{i_j},\alpha_{i_\ell}\rangle\langle\alpha_{i_\ell},\alpha_{i_j}\rangle\geq 1$, so $2(e_j,e_\ell)\leq -1$. Since it is a cycle, each $\alpha_{i_j}$ is connected to exactly two neighbors, and therefore
+Here $(e_j,e_j)=1$. If $e_j,e_\ell$ are joined by an edge, then $(e_j,e_\ell)<0$ and $4(e_j,e_\ell)^2=\langle\alpha_{i_j},\alpha_{i_\ell}\rangle\langle\alpha_{i_\ell},\alpha_{i_j}\rangle\geq 1$, so $2(e_j,e_\ell)\leq -1$. In a cycle each $\alpha_{i_j}$ is joined to exactly two neighbors, and therefore
 
 $$(e,e)\leq (k-1)-(k-1)=0$$
 
-This contradicts the positive-definiteness of the inner product.
+which contradicts the positive definiteness of the inner product.
 :::
 
 ::: Proposition 5
@@ -73,44 +73,44 @@ In a Dynkin diagram, the total number of edges emanating from a single vertex is
 $$\sum_{\beta\in\Delta,\beta\neq\alpha}\langle\alpha,\beta\rangle\langle\beta,\alpha\rangle<4$$
 :::
 ::: Proof
-Consider the simple roots $\beta_1,\ldots,\beta_m$ adjacent to $\alpha$. If distinct $\beta_i$ and $\beta_j$ were connected by an edge, then $\alpha,\beta_i,\beta_j$ would form a cycle, so by [Proposition 4](#prop4){: data-lid="yziho" }, the $\beta_i$ are mutually orthogonal.
+Consider the simple roots $\beta_1,\ldots,\beta_m$ adjacent to $\alpha$. If distinct $\beta_i$ and $\beta_j$ were connected by an edge, then $\alpha,\beta_i,\beta_j$ would form a cycle. Hence, by [Proposition 4](#prop4){: data-lid="yziho" }, the $\beta_i$ are mutually orthogonal.
 
-Now let $e_0=\alpha/\lvert\alpha\rvert$ and $e_i=\beta_i/\lvert\beta_i\rvert$. Then $e_1,\ldots,e_m$ are orthonormal, and by the linear independence of the simple roots, $e_0$ does not belong to their span, so by Bessel's inequality we have $\sum_{i=1}^m(e_0,e_i)^2<(e_0,e_0)=1$. However, since $\langle\alpha,\beta_i\rangle\langle\beta_i,\alpha\rangle=4(e_0,e_i)^2$, the total sum is strictly less than $4$.
+Now let $e_0=\alpha/\lvert\alpha\rvert$ and $e_i=\beta_i/\lvert\beta_i\rvert$. Then $e_1,\ldots,e_m$ are orthonormal, and $e_0$ does not lie in their span because the simple roots are linearly independent, so Bessel's inequality gives $\sum_{i=1}^m(e_0,e_i)^2<(e_0,e_0)=1$. Since $\langle\alpha,\beta_i\rangle\langle\beta_i,\alpha\rangle=4(e_0,e_i)^2$, the total is less than $4$.
 :::
 
 ## ADE Classification
 
-Let us now examine the classification of irreducible root systems. From the preceding propositions, the possible shapes of Dynkin diagrams are significantly restricted.
+We now turn to the classification of irreducible root systems. The preceding propositions severely restrict the possible shapes of Dynkin diagrams.
 
 ::: Theorem 6
-The Dynkin diagram of an irreducible root system is one of the following types.
+The Dynkin diagram of an irreducible root system is of one of the following types.
 
 1. **Classical types:**
    - $A_n$ ($n\geq 1$): $n$ vertices connected in a chain
-   - $B_n$ ($n\geq 2$): one vertex attached to one end of $A_{n-1}$ with a double edge, and an arrow added
-   - $C_n$ ($n\geq 3$): one vertex attached to one end of $A_{n-1}$ with a double edge, and an arrow added in the opposite direction
+   - $B_n$ ($n\geq 2$): one vertex attached to one end of $A_{n-1}$ by a double edge with an arrow
+   - $C_n$ ($n\geq 3$): one vertex attached to one end of $A_{n-1}$ by a double edge with an arrow in the opposite direction
    - $D_n$ ($n\geq 4$): branching at one end of $A_{n-1}$
 
 2. **Exceptional types:**
-   - $E_6, E_7, E_8$: special forms having 6, 7, and 8 vertices, respectively
+   - $E_6, E_7, E_8$: special shapes with 6, 7, and 8 vertices, respectively
    - $F_4$: 4 vertices, with a double edge in the middle
-   - $G_2$: 2 vertices, triple edge
+   - $G_2$: 2 vertices, with a triple edge
 :::
 
-Among these, the Dynkin diagrams of $B_n,C_n,F_4,G_2$, which have roots of different lengths, are as follows. Since the arrow points toward the shorter root, the vertex attached to one end of $A_{n-1}$ is a short root for $B_n$ and a long root for $C_n$.
+Among these, $B_n,C_n,F_4,G_2$ have roots of different lengths, and their Dynkin diagrams are as follows. Since the arrow points toward the shorter root, the vertex attached to one end of $A_{n-1}$ is a short root for $B_n$ and a long root for $C_n$.
 
 {% diagram Math/Lie_Theory/Borel_Subgroup-1.svg width="32.30em" alt="Dynkin diagrams of B_n, C_n, F_4, G_2" %}
 
-The proof of this classification consists of systematically analyzing the conditions that a Dynkin diagram must satisfy. The key ideas are as follows.
+The classification is proved by a systematic analysis of the conditions that a Dynkin diagram must satisfy. The key ideas are as follows.
 
-1. **Since there are no cycles,** it must be in the form of a tree.
-2. **Since branching is restricted,** the possible forms are limited.
-3. **From constraints on the number of edges,** the positions of double edges and triple edges are determined.
+1. **Since there are no cycles,** the diagram must be a tree.
+2. **Since branching is restricted,** only limited shapes are possible.
+3. **The constraints on the number of edges** determine the positions of double and triple edges.
 
-We omit the detailed proof, but what is important for understanding the content of the theorem is knowing what features each type has.
+We omit the details; to understand what the theorem says, the important thing is to know the features of each type.
 
 ::: Example 7
-The classical Lie algebras corresponding to each type are as follows.
+The classical Lie algebra corresponding to each type is as follows.
 
 | Type | Lie algebra | Dimension |
 |------|-------------|-----------|
@@ -124,31 +124,31 @@ The Lie algebras corresponding to the exceptional types $E_6, E_7, E_8, F_4, G_2
 
 ### Simply-laced root system
 
-A root system in which all roots have the same length is called *simply-laced*. They have special properties.
+A root system in which all roots have the same length is called *simply-laced*. Such root systems have special properties.
 
 ::: Definition 8
-A root system $\Phi$ is *simply-laced* if $\lvert\alpha\rvert=\lvert\beta\rvert$ for all $\alpha,\beta\in\Phi$. When $\Phi$ is irreducible, this is equivalent to the Dynkin diagram having no double edge or triple edge.
+A root system $\Phi$ is *simply-laced* if $\lvert\alpha\rvert=\lvert\beta\rvert$ for all $\alpha,\beta\in\Phi$. When $\Phi$ is irreducible, this is equivalent to the Dynkin diagram having no double or triple edges.
 :::
 
-The simply-laced root systems are precisely types $A_n$, $D_n$, $E_6$, $E_7$, and $E_8$, and these are collectively called *ADE type*. The ADE type appears in various mathematical contexts: for example, ADE patterns appear in the classification of du Val singularities, the symmetry groups of Platonic solids, and two-dimensional conformal field theory.
+The simply-laced root systems are precisely those of types $A_n$, $D_n$, $E_6$, $E_7$, and $E_8$, collectively called *ADE type*. ADE types appear in many mathematical contexts. For example, ADE patterns occur in the classification of du Val singularities, the symmetry groups of Platonic solids, and two-dimensional conformal field theory.
 
-Their Dynkin diagrams are as follows. All of them consist of single edges only, with $A_n$ being a chain, $D_n$ a fork branching at one end, and $E_6,E_7,E_8$ having three branches meeting at a single vertex.
+Their Dynkin diagrams are as follows. All of them have only single edges: $A_n$ is a chain, $D_n$ is a fork branching at one end, and each of $E_6,E_7,E_8$ has three branches meeting at a single vertex.
 
 {% diagram Math/Lie_Theory/Borel_Subgroup-2.svg width="25.17em" alt="ADE type Dynkin diagram" %}
 
 ## Borel Subalgebra
 
-Now let us examine subalgebras of a Lie algebra that are naturally defined from a root system. In [§Root Systems, ⁋Definition 15](/en/math/lie_theory/root_systems#def15){: data-lid="eokne" }, we defined the collection $\Phi^+$ of positive roots. This is equivalent to choosing a Weyl chamber, and from this we can define a special subalgebra of the Lie algebra.
+We now look at subalgebras of a Lie algebra that are defined naturally from its root system. In [§Root Systems, ⁋Definition 15](/en/math/lie_theory/root_systems#def15){: data-lid="eokne" }, we defined the set $\Phi^+$ of positive roots. Choosing $\Phi^+$ amounts to choosing a Weyl chamber, and it determines a special subalgebra of the Lie algebra.
 
 ::: Definition 9
-For a semisimple Lie algebra $\mathfrak{g}$, a Cartan subalgebra $\mathfrak{h}$, and a collection of positive roots $\Phi^+$, the *Borel subalgebra* is the following subalgebra.
+For a semisimple Lie algebra $\mathfrak{g}$, a Cartan subalgebra $\mathfrak{h}$, and a set of positive roots $\Phi^+$, the *Borel subalgebra* is the subalgebra
 
 $$\mathfrak{b}=\mathfrak{h}\oplus\bigoplus_{\alpha\in\Phi^+}\mathfrak{g}_\alpha$$
 
-In this case, $\mathfrak{n}=\bigoplus_{\alpha>0}\mathfrak{g}_\alpha$ is called the *nilradical* of $\mathfrak{b}$.
+We call $\mathfrak{n}=\bigoplus_{\alpha>0}\mathfrak{g}_\alpha$ the *nilradical* of $\mathfrak{b}$.
 :::
 
-A Borel subalgebra contains all root spaces corresponding to positive roots, and can be thought of as the largest "upper triangular" subalgebra containing the Cartan subalgebra.
+A Borel subalgebra contains the root spaces of all positive roots, and can be thought of as the largest *upper triangular* subalgebra containing the Cartan subalgebra.
 
 ::: Proposition 10
 For a Borel subalgebra $\mathfrak{b}$, the following hold.
@@ -158,46 +158,46 @@ For a Borel subalgebra $\mathfrak{b}$, the following hold.
 3. Every conjugate of $\mathfrak{b}$ is a Borel subalgebra. That is, for any $g\in G$, $\Ad(g)\mathfrak{b}$ is a Borel subalgebra for some positive system $\Phi'^+$.
 :::
 ::: Proof
-(1) Consider the derived series of $\mathfrak{b}$. We have $\mathfrak{b}^{(1)}=[\mathfrak{b},\mathfrak{b}]=\mathfrak{n}$, and since $\mathfrak{n}$ is nilpotent, $\mathfrak{b}$ is solvable. Concretely, $\mathfrak{n}$ has a structure analogous to the algebra of strictly upper triangular matrices.
+(1) Consider the derived series of $\mathfrak{b}$. We have $\mathfrak{b}^{(1)}=[\mathfrak{b},\mathfrak{b}]=\mathfrak{n}$, and since $\mathfrak{n}$ is nilpotent, $\mathfrak{b}$ is solvable. Concretely, $\mathfrak{n}$ has a structure similar to that of the algebra of strictly upper triangular matrices.
 
-(2) Suppose $\mathfrak{b}$ is contained in a solvable subalgebra $\mathfrak{s}$. By the root decomposition, it must be of the form $\mathfrak{s}=\mathfrak{h}\oplus\bigoplus_{\alpha\in S}\mathfrak{g}_\alpha$. If $S$ does not contain any negative root, then $\mathfrak{s}\subseteq\mathfrak{b}$, and if $S$ contains a negative root $-\alpha$, then $\mathfrak{g}_\alpha,\mathfrak{g}_{-\alpha},[\mathfrak{g}_\alpha,\mathfrak{g}_{-\alpha}]$ forms, inside $\mathfrak{s}$, a copy of $\mathfrak{sl}_2$, and since $\mathfrak{sl}_2$ is simple, $\mathfrak{s}$ is no longer solvable. Therefore $\mathfrak{s}=\mathfrak{b}$.
+(2) Suppose $\mathfrak{b}$ is contained in a solvable subalgebra $\mathfrak{s}$. By the root decomposition, $\mathfrak{s}$ must be of the form $\mathfrak{s}=\mathfrak{h}\oplus\bigoplus_{\alpha\in S}\mathfrak{g}_\alpha$. If $S$ contains no negative root, then $\mathfrak{s}\subseteq\mathfrak{b}$. If $S$ contains a negative root $-\alpha$, then $\mathfrak{g}_\alpha,\mathfrak{g}_{-\alpha},[\mathfrak{g}_\alpha,\mathfrak{g}_{-\alpha}]$ form a copy of $\mathfrak{sl}_2$ inside $\mathfrak{s}$, and since $\mathfrak{sl}_2$ is simple, $\mathfrak{s}$ is not solvable. Therefore $\mathfrak{s}=\mathfrak{b}$.
 
-(3) Since $\Ad(g)\mathfrak{b}$ is again a maximal solvable subalgebra, by (2) above it is a Borel subalgebra for some positive system.
+(3) Since $\Ad(g)\mathfrak{b}$ is again a maximal solvable subalgebra, it is a Borel subalgebra for some positive system by (2).
 :::
 
 ## Borel Subgroup and Flag Variety
 
-Now let us turn to the Lie group perspective. For a complex semisimple Lie group $G_\mathbb{C}$, we can consider the Lie subgroup corresponding to the Borel subalgebra $\mathfrak{b}$.
+We now turn to Lie groups. In a complex semisimple Lie group $G_\mathbb{C}$, we can consider the Lie subgroup corresponding to a Borel subalgebra $\mathfrak{b}$.
 
 ::: Definition 11
-For a complex semisimple Lie group $G_\mathbb{C}$, the *Borel subgroup* $B$ is the connected Lie subgroup corresponding to the Borel subalgebra $\mathfrak{b}$.
+The *Borel subgroup* $B$ of a complex semisimple Lie group $G_\mathbb{C}$ is the connected Lie subgroup corresponding to the Borel subalgebra $\mathfrak{b}$.
 
 $$\mathfrak{b}=\Lie(B)$$
 :::
 
-A Borel subgroup $B$ is a maximal connected solvable subgroup of $G_\mathbb{C}$. Now let us define the quotient space.
+A Borel subgroup $B$ is a maximal connected solvable subgroup of $G_\mathbb{C}$. We now define the quotient space.
 
 ::: Definition 12
-For a complex semisimple Lie group $G_\mathbb{C}$ and its Borel subgroup $B$, the *flag variety* is the following homogeneous space.
+For a complex semisimple Lie group $G_\mathbb{C}$ and its Borel subgroup $B$, the *flag variety* is the homogeneous space
 
 $$\mathcal{F}=G_\mathbb{C}/B$$
 :::
 
-The name flag variety was given because in the case of $\GL(n;\mathbb{C})$, $\mathcal{F}$ coincides with the space of complete flags in $\mathbb{C}^n$. In general, the flag variety is a projective variety, and this has a deep connection with the representation theory of $G_\mathbb{C}$.
+The flag variety is so named because, for $\GL(n;\mathbb{C})$, $\mathcal{F}$ is the space of complete flags in $\mathbb{C}^n$. In general, the flag variety is a projective variety, and this is closely related to the representation theory of $G_\mathbb{C}$.
 
 ::: Example 13
-Consider the case $G_\mathbb{C}=\GL(n;\mathbb{C})$. The Borel subgroup $B$ is the collection of upper triangular matrices, and the flag variety $\GL(n;\mathbb{C})/B$ is in bijection with the space of complete flags in $\mathbb{C}^n$,
+Consider the case $G_\mathbb{C}=\GL(n;\mathbb{C})$. The Borel subgroup $B$ consists of the upper triangular matrices, and the flag variety $\GL(n;\mathbb{C})/B$ is in bijection with the space of complete flags in $\mathbb{C}^n$,
 
 $$0=V_0\subseteq V_1\subseteq V_2\subseteq\cdots\subseteq V_n=\mathbb{C}^n,\qquad \dim V_i=i$$
 
-Specifically, $gB\in\GL(n;\mathbb{C})/B$ corresponds to the flag $V_i=\span\{ge_1,\ldots,ge_i\}$. This space is realized as a projective variety via the embedding
+Specifically, $gB\in\GL(n;\mathbb{C})/B$ corresponds to the flag $V_i=\span\{ge_1,\ldots,ge_i\}$. The space is realized as a projective variety via the embedding
 
 $$\GL(n;\mathbb{C})/B\hookrightarrow\mathbb{P}(\wedge^1\mathbb{C}^n)\times\mathbb{P}(\wedge^2\mathbb{C}^n)\times\cdots\times\mathbb{P}(\wedge^{n-1}\mathbb{C}^n)$$
 :::
 
 ## Connection with the Compact Form
 
-We now examine the relationship between a compact Lie group $G$ and its complexification $G_\mathbb{C}$. This connection provides a bridge between the two perspectives ($G/T$ for a compact group and $G_\mathbb{C}/B$ for a complex group).
+We now examine the relationship between a compact Lie group $G$ and its complexification $G_\mathbb{C}$. It provides a bridge between two points of view: $G/T$ for a compact group, and $G_\mathbb{C}/B$ for a complex group.
 
 ::: Definition 14
 A *compact form* of a complex Lie group $G_\mathbb{C}$ is a compact Lie group $G$ satisfying the following conditions.
@@ -219,53 +219,53 @@ $$G/T\hookrightarrow G_\mathbb{C}/B$$
 is a homotopy equivalence. In particular, $G/T$ and $G_\mathbb{C}/B$ have the same cohomology.
 :::
 ::: Proof
-Consider the Iwasawa decomposition of $G_\mathbb{C}$, $G_\mathbb{C}=G\cdot A\cdot N$, where
+Consider the Iwasawa decomposition $G_\mathbb{C}=G\cdot A\cdot N$ of $G_\mathbb{C}$, where
 
 - $A=\exp(i\mathfrak{t})$ is the abelian subgroup corresponding to the split real form of $T$.
 - $N=\exp(\mathfrak{n})$ is the unipotent subgroup corresponding to $\mathfrak{n}=\bigoplus_{\alpha>0}\mathfrak{g}_\alpha$.
 
-The Iwasawa decomposition implies $G\cap (A\cdot N)=\{e\}$ (the decomposition of each element is unique). Because the Borel subgroup $B$ contains the complex maximal torus $T_\mathbb{C}=T\cdot A$ and decomposes as $B=T\cdot A\cdot N$, we have $G\cap B = T\cdot(G\cap A\cdot N)=T$. Now consider the following chain:
+The Iwasawa decomposition implies $G\cap (A\cdot N)=\{e\}$, since each element decomposes uniquely. The Borel subgroup $B$ contains the complex maximal torus $T_\mathbb{C}=T\cdot A$ and decomposes as $B=T\cdot A\cdot N$, so $G\cap B = T\cdot(G\cap A\cdot N)=T$. Now consider the chain
 
 $$G/T\hookrightarrow G_\mathbb{C}/B=(G\cdot A\cdot N)/(T\cdot A\cdot N)\cong G/(G\cap T\cdot A\cdot N)=G/T$$
 
-The first inclusion is induced by $G\hookrightarrow G_\mathbb{C}$; since the composition is the identity map on $G/T$, this inclusion is a homotopy equivalence.
+The first inclusion is induced by $G\hookrightarrow G_\mathbb{C}$. Since the composition is the identity map on $G/T$, this inclusion is a homotopy equivalence.
 
-More precisely, since $A\cdot N\cong\mathbb{R}^n$ (contractible as a Euclidean space), $G_\mathbb{C}/B\rightarrow G/T$ induces a deformation retraction.
+More precisely, since $A\cdot N\cong\mathbb{R}^n$ is a Euclidean space and hence contractible, $G_\mathbb{C}/B\rightarrow G/T$ induces a deformation retraction.
 :::
 
-This result means that $G/T$ from the viewpoint of compact Lie groups and the flag variety $G_\mathbb{C}/B$ from the viewpoint of complex Lie groups are essentially the same object. In particular, one can exploit the algebro-geometric properties of the flag variety to study the topological properties of $G/T$ (cohomology, homotopy groups, etc.).
+Thus the space $G/T$ on the compact side and the flag variety $G_\mathbb{C}/B$ on the complex side are essentially the same object. In particular, we can use the algebraic geometry of the flag variety to study the topology of $G/T$, such as its cohomology and homotopy groups.
 
 ## Bruhat Decomposition
 
-Finally, we introduce an important decomposition of $G_\mathbb{C}$. This decomposition is crucial for understanding the cell structure of the flag variety.
+Finally, we introduce an important decomposition of $G_\mathbb{C}$, which is the key to understanding the cell structure of the flag variety.
 
 ::: Proposition 16
-For a complex semisimple Lie group $G_\mathbb{C}$, a Borel subgroup $B$, and the Weyl group $W$, the following decomposition holds:
+For a complex semisimple Lie group $G_\mathbb{C}$, a Borel subgroup $B$, and the Weyl group $W$, we have the decomposition
 
 $$G_\mathbb{C}=\bigsqcup_{w\in W}BwB$$
 
-This is called the *Bruhat decomposition*. A more detailed discussion of this and its generalization to parabolic subgroups are treated in [§Bruhat Decomposition, ⁋Theorem 5](/en/math/lie_theory/bruhat_decomposition#thm5){: data-lid="osavw" }. Each double coset $BwB$ is a locally closed subset of $G_\mathbb{C}$, and its closure is given as follows:
+called the *Bruhat decomposition*. We discuss it in more detail, and generalize it to parabolic subgroups, in [§Bruhat Decomposition, ⁋Theorem 5](/en/math/lie_theory/bruhat_decomposition#thm5){: data-lid="osavw" }. Each double coset $BwB$ is a locally closed subset of $G_\mathbb{C}$, and its closure is
 
 $$\overline{BwB}=\bigcup_{v\leq w}BvB$$
 
-Here $\leq$ is the Bruhat order on the Weyl group.
+where $\leq$ is the Bruhat order on the Weyl group.
 :::
 ::: Proof
-First, let us show that $G_\mathbb{C}=\bigcup_{w\in W}BwB$. For any $g\in G_\mathbb{C}$, the two Borel subgroups $B$ and $gBg^{-1}$ contain a common maximal torus, and conjugating it to $T$ inside $B$, there is some $b\in B$ such that $bgBg^{-1}b^{-1}$ contains $T$. Since a Borel subgroup containing $T$ is of the form $wBw^{-1}$ ($w\in W$), we have $bgBg^{-1}b^{-1}=wBw^{-1}$, and since the normalizer of $B$ is $B$ itself, $w^{-1}bg\in B$, that is, $g\in BwB$.
+We first show that $G_\mathbb{C}=\bigcup_{w\in W}BwB$. For any $g\in G_\mathbb{C}$, the two Borel subgroups $B$ and $gBg^{-1}$ contain a common maximal torus. Conjugating this torus to $T$ inside $B$, we find $b\in B$ such that $bgBg^{-1}b^{-1}$ contains $T$. Every Borel subgroup containing $T$ is of the form $wBw^{-1}$ ($w\in W$), so $bgBg^{-1}b^{-1}=wBw^{-1}$. Since $B$ is its own normalizer, $w^{-1}bg\in B$, that is, $g\in BwB$.
 
-To see disjointness, suppose $BwB=BvB$. Then we can write $v=b_1wb_2$ ($b_1,b_2\in B$), so $vBv^{-1}=b_1(wBw^{-1})b_1^{-1}$. Now $T$ and $b_1^{-1}Tb_1$ are both maximal tori contained in the solvable group $B\cap wBw^{-1}$, so for some $c\in B\cap wBw^{-1}$ we have $cb_1^{-1}Tb_1c^{-1}=T$, and then $b_1c^{-1}\in B\cap N(T)=T$, which implies $b_1\in wBw^{-1}$. Therefore $wBw^{-1}=vBv^{-1}$, from which $w^{-1}v\in N(T)$ and $w^{-1}v$ normalizes $B$. But since $B\cap N(T)=T$, we have $w^{-1}v\in T$, and therefore $w=v$ in $W$.
+For disjointness, suppose $BwB=BvB$. Then $v=b_1wb_2$ for some $b_1,b_2\in B$, so $vBv^{-1}=b_1(wBw^{-1})b_1^{-1}$. Now $T$ and $b_1^{-1}Tb_1$ are both maximal tori contained in the solvable group $B\cap wBw^{-1}$, so $cb_1^{-1}Tb_1c^{-1}=T$ for some $c\in B\cap wBw^{-1}$. Then $b_1c^{-1}\in B\cap N(T)=T$, which implies $b_1\in wBw^{-1}$. Therefore $wBw^{-1}=vBv^{-1}$, so $w^{-1}v\in N(T)$ normalizes $B$. Since $B\cap N(T)=T$, we have $w^{-1}v\in T$, and therefore $w=v$ in $W$.
 
-The statement concerning the closure follows from the definition of the Bruhat order.
+The statement about the closure follows from the definition of the Bruhat order.
 :::
 
-The Bruhat decomposition provides a cell decomposition of the flag variety $G_\mathbb{C}/B$. For each $w\in W$, $X_w^\circ=BwB/B$ is isomorphic to an affine space of dimension $\ell(w)$, and collecting these covers all of $G_\mathbb{C}/B$. Here $\ell(w)$ is the *length* of $w$, that is, the minimum number needed when expressing $w$ as a product of simple reflections.
+The Bruhat decomposition provides a cell decomposition of the flag variety $G_\mathbb{C}/B$. For each $w\in W$, $X_w^\circ=BwB/B$ is isomorphic to an affine space of dimension $\ell(w)$, and together these cells cover all of $G_\mathbb{C}/B$. Here $\ell(w)$ is the *length* of $w$, that is, the minimum number of simple reflections needed to express $w$ as a product.
 
 ::: Example 17
-In the case where $G_\mathbb{C}=\GL(n;\mathbb{C})$, the Weyl group is $W\cong S_n$, and for each permutation $\sigma\in S_n$, $\ell(\sigma)$ is the number of inversions. The concrete form of this decomposition and its relation to Gauss elimination are discussed in [§Bruhat Decomposition, ⁋Example 7](/en/math/lie_theory/bruhat_decomposition#ex7){: data-lid="0qvvl" }.
+When $G_\mathbb{C}=\GL(n;\mathbb{C})$, the Weyl group is $W\cong S_n$, and the length $\ell(\sigma)$ of a permutation $\sigma\in S_n$ is its number of inversions. The concrete form of this decomposition and its relation to Gauss elimination are discussed in [§Bruhat Decomposition, ⁋Example 7](/en/math/lie_theory/bruhat_decomposition#ex7){: data-lid="0qvvl" }.
 
-Specifically, an inversion of $\sigma$ is, with $i<j$ and $\sigma(i)>\sigma(j)$, the number of pairs $(i,j)$. By the Bruhat decomposition, $\GL(n;\mathbb{C})/B$ has a cell decomposition ranging from a $0$-dimensional cell (identity permutation, $0$ inversions) to an $n(n-1)/2$-dimensional cell (reverse permutation, maximum inversions).
+Specifically, the inversions of $\sigma$ are counted by the pairs $(i,j)$ with $i<j$ and $\sigma(i)>\sigma(j)$. The Bruhat decomposition gives a cell decomposition of $\GL(n;\mathbb{C})/B$, with cells ranging from the $0$-dimensional cell (the identity permutation, with $0$ inversions) to the $n(n-1)/2$-dimensional cell (the reverse permutation, with the maximum number of inversions).
 
-From this cell decomposition one can compute the cohomology of $\GL(n;\mathbb{C})/B$, and its Betti numbers are determined by the Bruhat order on the Weyl group.
+From this cell decomposition we can compute the cohomology of $\GL(n;\mathbb{C})/B$, and its Betti numbers are determined by the Bruhat order on the Weyl group.
 :::
 
 ---

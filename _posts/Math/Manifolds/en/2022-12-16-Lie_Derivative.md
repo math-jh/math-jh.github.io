@@ -1,7 +1,7 @@
 ---
 title: "Lie Derivative"
-description: "We define the Lie derivative of functions, vector fields, and differential forms on a manifold, and explain its geometric meaning through its relationship with the directional derivative expression along curves."
-excerpt: "Lie derivative and Lie bracket"
+description: "We define the Lie derivative of functions, vector fields, and differential forms on a manifold, and explain its geometric meaning by relating it to directional derivatives computed along curves."
+excerpt: "The Lie derivative and the Lie bracket"
 
 categories: [Math / Manifolds]
 permalink: /en/math/manifolds/Lie_derivative
@@ -17,51 +17,51 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
 ## Directional Derivative of a Function and the Lie Derivative
 
-Consider a function $f$ defined on a manifold $M$. By definition, the directional derivative of $f$ at a point $p\in M$ in the direction of $v\in T_pM$ is equal to $v(f)$. The chief reason we cannot use the *ordinary* derivative
+Consider a function $f$ defined on a manifold $M$. By definition, the directional derivative of $f$ at a point $p\in M$ in the direction $v\in T_pM$ is $v(f)$. The main reason we cannot use the *ordinary* derivative
 
 $$\lim_{t \rightarrow0}\frac{f(p+tv)-f(p)}{t}$$
 
-on $M$ is that $p+tv$ is not defined. However, if a suitable $C^\infty$ curve $\gamma$ on $M$ is given with $\gamma(0)=p$ and $\gamma'(0)=v$, then through the formula
+on $M$ is that $p+tv$ is not defined. However, given a $C^\infty$ curve $\gamma$ on $M$ with $\gamma(0)=p$ and $\gamma'(0)=v$, we know that the directional derivative can be computed as
 
 $$\lim_{h\rightarrow 0}\frac{f(\gamma(h))-f(p)}{h}\tag{1}$$
 
-we know that we can obtain the value of the directional derivative. ([§Examples of Differentials, ⁋Definition 1](/en/math/manifolds/examples_of_differentials#def1){: data-lid="4gvw6" }) 
+([§Examples of Differentials, ⁋Definition 1](/en/math/manifolds/examples_of_differentials#def1){: data-lid="4gvw6" }) 
 
-Now suppose a vector field $X$ on $M$ is given, and consider the problem of finding the directional derivative $X_pf$ at each point $p$ in the direction of $X_p$. Geometrically, as above, this is equivalent to choosing, for every point $p$, a curve $\gamma_p$ satisfying $\gamma(0)=p$ and $\gamma'(0)=X_p$, and applying formula (1) above. But we know that a curve satisfying this property necessarily exists. ([§Vector Fields, ⁋Theorem 6](/en/math/manifolds/vector_fields#thm6){: data-lid="xfxlz" })
+Now let $X$ be a vector field on $M$, and consider the problem of finding, at each point $p$, the directional derivative $X_pf$ in the direction $X_p$. Geometrically, this amounts to choosing for every point $p$ a curve $\gamma_p$ satisfying $\gamma(0)=p$ and $\gamma'(0)=X_p$, and applying formula (1). We already know that such curves always exist. ([§Vector Fields, ⁋Theorem 6](/en/math/manifolds/vector_fields#thm6){: data-lid="xfxlz" })
 
 ::: Definition 1
-Fix a manifold $M$ and a vector field $X$ defined on it, let $\phi^t$ be the function defined by the integral flows of $X$, and suppose a function $f\in C^\infty(M)$ is given. Then the *Lie derivative* $\mathcal{L}_Xf$ of $f$ is the function defined by the formula
+Fix a manifold $M$ and a vector field $X$ on it, and let $\phi^t$ be the map defined by the integral flows of $X$. The *Lie derivative* $\mathcal{L}_Xf$ of a function $f\in C^\infty(M)$ is the function defined by
 
 $$(\mathcal{L}_Xf)(p)=\lim_{t\rightarrow 0}\frac{f(\phi^t(p))-f(\phi^0(p))}{t}=\lim_{t\rightarrow 0}\frac{f(\phi^t(p))-f(p)}{t}$$
 :::
 
-Of course, by the preceding argument this is no different from the directional derivative $X_pf$. However, $\phi^t$ used here is not simply a function, but provides a way to differentiate everything else defined on $M$.
+By the preceding argument, this is of course nothing other than the directional derivative $X_pf$. However, the $\phi^t$ used here is more than just a function, as it gives us a way to differentiate everything else defined on $M$.
 
 ## Lie Derivative of Vector Fields
 
-The simplest example is the derivative of a vector field. Since a vector field $Y$ is a function from $M$ to $TM$, one might attempt differentiation using a method similar to [Definition 1](#def1){: data-lid="axa3b" } above, but this is no easy task. There is a slightly more fundamental problem here than for the derivative of a function: while $Y(\phi^t(p))$ is an element of $T_{\phi^t(p)}M$, $Y(p)$ is an element of $T_pM$, so there is no way in the first place to compute their difference $Y_{\phi^t(p)}-Y_p$. 
+The simplest example is the derivative of a vector field. Since a vector field $Y$ is a function from $M$ to $TM$, we might try to differentiate it in the same way as in [Definition 1](#def1){: data-lid="axa3b" }, but this is not so easy. The problem here is more fundamental than in the case of functions. Since $Y(\phi^t(p))$ is an element of $T_{\phi^t(p)}M$ while $Y(p)$ is an element of $T_pM$, the difference $Y_{\phi^t(p)}-Y_p$ does not even make sense. 
 
-Nevertheless, in our setting it is possible to differentiate this. Recalling [§Vector Fields, ⁋Theorem 6](/en/math/manifolds/vector_fields#thm6){: data-lid="0es5w" }, since $\phi^t$ is a diffeomorphism, $\dd{\phi}^t$ induces an isomorphism from $T_pM$ to $T_{\phi^t(p)}M$. Furthermore, from the same theorem we know that the inverse of this isomorphism is $\dd{\phi}^{-t}$. Therefore, by bringing $Y_{\phi^t(p)}$ to $T_pM$ via $\dd{\phi}^{-t}$, we can define it as follows.
+Nevertheless, in our setting it is possible to differentiate $Y$. By [§Vector Fields, ⁋Theorem 6](/en/math/manifolds/vector_fields#thm6){: data-lid="0es5w" }, $\phi^t$ is a diffeomorphism, so $\dd{\phi}^t$ induces an isomorphism from $T_pM$ to $T_{\phi^t(p)}M$, and by the same theorem the inverse of this isomorphism is $\dd{\phi}^{-t}$. We can therefore bring $Y_{\phi^t(p)}$ back to $T_pM$ via $\dd{\phi}^{-t}$ and make the following definition.
 
 ::: Definition 2
-Fix a manifold $M$ and a vector field $X$ defined on it, and suppose another vector field $Y:M\rightarrow TM$ is given. Then the *Lie derivative* $\mathcal{L}_XY$ of $Y$ is the vector field defined by the formula
+Fix a manifold $M$ and a vector field $X$ on it. The *Lie derivative* $\mathcal{L}_XY$ of another vector field $Y:M\rightarrow TM$ is the vector field defined by
 
 $$(\mathcal{L}_XY)_p=\lim_{t\rightarrow 0}\frac{(\dd{\phi}^{-t})_{\phi^t(p)}(Y_{\phi^t(p)})-Y_p}{t}$$
 :::
 
 ## Lie Derivative of Differential Forms
 
-Of course, we can continue defining in this manner. For example, the following is the method for differentiating a differential form with respect to a vector field $X$.
+We can of course continue in the same manner. For example, a differential form is differentiated with respect to a vector field $X$ as follows.
 
 ::: Definition 3
-Fix a manifold $M$ and a vector field $X$ defined on it, and suppose a differential form $\omega\in\Omega^\ast(M)$ is given. Then the *Lie derivative* $\mathcal{L}_X\omega$ of $\omega$ is the differential form defined by the formula
+Fix a manifold $M$ and a vector field $X$ on it. The *Lie derivative* $\mathcal{L}_X\omega$ of a differential form $\omega\in\Omega^\ast(M)$ is the differential form defined by
 
 $$(\mathcal{L}_X\omega)_p=\frac{d}{\dd{t}}\bigg\vert_{t=0}(\phi^t)^\ast\omega_{\phi^t(p)}=\lim_{t\rightarrow 0}\frac{(\phi^t)^\ast\omega_{\phi^t(p)}-\omega_p}{t}$$
 :::
 
-Moreover, it is not difficult to extend this definition to arbitrary tensor fields. Since we will not need this immediately, we omit it.
+It is not difficult to extend this definition to arbitrary tensor fields, but we will not need this right away, so we omit it.
 
-Some parts of the following proposition have already been proved, and some are new, but we omit all proofs as they would be too lengthy to write out in full. (For the proof, see **[War]**.)
+Parts of the following proposition have already been proved and others are new, but we omit the proof, as it would take too long to write out in full. (For the proof, see **[War]**.)
 
 ::: Proposition 4
 For any $X\in\mathfrak{X}(M)$, the following hold.
@@ -78,55 +78,55 @@ For any $X\in\mathfrak{X}(M)$, the following hold.
 
     $$\begin{aligned}\dd{\omega}(X_0,\ldots, X_k)&=\sum_{i=0}^k(-1)^iX_i\omega(X_0,\ldots, \hat{X}_i,\ldots, X_k)\\&\phantom{==}+\sum_{i<j}(-1)^{i+j}\omega([X_i, X_j], X_0,\ldots, \hat{X}_i,\ldots, \hat{X}_j,\ldots, X_k)\end{aligned}$$
 
-In 5 and 6, the hat indicates that the given component is omitted.
+In 5 and 6, a hat indicates that the corresponding component is omitted.
 :::
 
-The first result of this proposition is something we have already verified. The $[-,-]$ appearing in the second and sixth results is an operation between vector fields called the *Lie bracket*; we only touch upon it briefly in this post and will treat it in detail in the next post. At any rate, the key point of the second, fifth, and sixth results is that when computing $\mathcal{L}_X$, one can obtain the Lie derivative through relatively simple algebraic computations alone, instead of following the original definition. The fourth result is known as Cartan's formula.
+We have already verified the first item of this proposition. The $[-,-]$ in the second and sixth items is an operation on vector fields called the *Lie bracket*, which we only touch on in this post and treat in detail in the next. In any case, the point of the second, fifth, and sixth items is that $\mathcal{L}_X$ can be computed by relatively simple algebra alone, without going back to the original definition. The fourth item is known as Cartan's formula.
 
 ## Lie Bracket
 
-In a general setting, $\mathfrak{X}(M)$ is not a $C^\infty(M)$-algebra. If we compute $(XY)(fg)$ directly,
+In general, $\mathfrak{X}(M)$ is not a $C^\infty(M)$-algebra. Computing $(XY)(fg)$ directly, we find that
 
 $$(XY)(fg)=X(f(Yg)+g(Yf))=(Xf)(Yg)+f(XY)g+(Xg)(Yf)+g(XY)f\tag{2}$$
 
-we can verify that this holds. In other words, what prevents $XY$ from satisfying the Leibniz rule is the two terms $(Xf)(Yg)$ and $(Xg)(Yf)$, and therefore we define the following.
+In other words, it is the two terms $(Xf)(Yg)$ and $(Xg)(Yf)$ that keep $XY$ from satisfying the Leibniz rule. This leads to the following definition.
 
 ::: Definition 5
-For $X,Y\in\mathfrak{X}(M)$, $[X,Y]\in\mathfrak{X}(M)$ is the element defined by the formula
+For $X,Y\in\mathfrak{X}(M)$, we define $[X,Y]\in\mathfrak{X}(M)$ by
 
 $$[X,Y]f=X(Yf)-Y(Xf)$$
 :::
 
-Of course, for this definition to make sense, one must verify that the expression on the right-hand side actually yields an element of $\mathfrak{X}(M)$, but this can be done by interchanging the roles of $X$ and $Y$ in formula (2) calculated above to obtain $(YX)(fg)$, and then subtracting. Since this definition was designed from the outset to eliminate the two problematic terms, the Leibniz rule will naturally hold. Also, that the $[X,Y]$ obtained in this way is a $C^\infty$ vector field follows by substituting $X(Yf)-Y(Xf)$ into the third condition of [§Vector Fields, ⁋Proposition 2](/en/math/manifolds/vector_fields#prop2){: data-lid="ha3ux" }.
+For this definition to make sense, we must of course verify that the right-hand side actually gives an element of $\mathfrak{X}(M)$. To do so, we interchange $X$ and $Y$ in formula (2) to obtain $(YX)(fg)$, and subtract. The definition was designed from the outset to cancel the two problematic terms, so the Leibniz rule naturally holds. That $[X,Y]$ is a $C^\infty$ vector field follows by substituting $X(Yf)-Y(Xf)$ into the third condition of [§Vector Fields, ⁋Proposition 2](/en/math/manifolds/vector_fields#prop2){: data-lid="ha3ux" }.
 
-The vector field $[X,Y]$ defined in this way is called the *Lie bracket* of $X$ and $Y$. Since this definition will be of great importance later, it seems worthwhile to collect a few results in advance.
+The vector field $[X,Y]$ is called the *Lie bracket* of $X$ and $Y$. Since it will be very important later, we collect a few results about it in advance.
 
-Suppose that between two manifolds $M,N$, a $C^\infty$ map $F:M\rightarrow N$ is given. Then $\dd{F_p}:T_pM\rightarrow T_{F(p)}N$ is the map that sends, on $M$ at a point $p$, a tangent vector $v$ defined there to $N$ at the point $F(p)$ as the tangent vector $\dd{F_p}(v)$. In general, however, this need not be possible for vector fields. That is, even if a vector field on $M$, $X$, is given, one cannot produce through $\dd{F_p}$ or the like a vector field defined on $N$.
+Let $F:M\rightarrow N$ be a $C^\infty$ map between two manifolds $M,N$. Then $\dd{F_p}:T_pM\rightarrow T_{F(p)}N$ sends a tangent vector $v$ at a point $p$ of $M$ to the tangent vector $\dd{F_p}(v)$ at the point $F(p)$ of $N$. In general, however, this need not work for vector fields. That is, given a vector field $X$ on $M$, we cannot in general use the maps $\dd{F_p}$ to produce a vector field on $N$.
 
-For instance, if $F$ is not surjective, there is no natural way, for a point outside the image of $F$, namely $q\in N$, to assign a tangent vector. Even if one resolves this by restricting the codomain or the like, if $F$ is not injective and $F(p_1)=F(p_2)=q\in N$, one must also decide, for the tangent vector at this common point $q$, which of $\dd{F_{p_1}} v_1$ and $\dd{F_{p_2}} v_2$ to choose.
+For instance, if $F$ is not surjective, there is no natural way to assign a tangent vector to a point $q\in N$ outside the image of $F$. Even if we get around this, say by restricting the codomain, $F$ may fail to be injective. If $F(p_1)=F(p_2)=q\in N$, we must then decide which of $\dd{F_{p_1}} v_1$ and $\dd{F_{p_2}} v_2$ to take as the tangent vector at the common point $q$.
 
-Therefore, rather than attempting to move $X\in\mathfrak{X}(M)$ via $F$, it is wiser to examine the case in which an already given $Y\in\mathfrak{X}(N)$ satisfies the desired property.
+Therefore, rather than trying to move $X\in\mathfrak{X}(M)$ along $F$, it is wiser to consider when a given $Y\in\mathfrak{X}(N)$ has the desired property.
 
 ::: Definition 6
-Let $F:M\rightarrow N$ be a $C^\infty$ map. If $X\in\mathfrak{X}(M)$ and $Y\in\mathfrak{X}(N)$ satisfy the equation
+Let $F:M\rightarrow N$ be a $C^\infty$ map. We say that $X\in\mathfrak{X}(M)$ and $Y\in\mathfrak{X}(N)$ are *$F$-related* if
 
 $$\dd{F_p}(X_p)=Y_{F(p)}$$
 
-for all $p\in M$, then $X$ and $Y$ are said to be *$F$-related*.
+for all $p\in M$.
 :::
 
-In other words, $X$ and $Y$ being $F$-related means that the following diagram commutes.
+In other words, $X$ and $Y$ are $F$-related if the following diagram commutes.
 
 {% diagram Math/Manifolds/Lie_Derivative-1.svg width="7.60em" alt="F-related" %}
 
-Just as in [§Vector Fields, ⁋Proposition 2](/en/math/manifolds/vector_fields#prop2){: data-lid="eu3wt" } one can determine that $X$ is $C^\infty$ by applying it to each function $f$, whether $X$ and $Y$ are $F$-related can likewise be determined by applying them to each function.
+Just as [§Vector Fields, ⁋Proposition 2](/en/math/manifolds/vector_fields#prop2){: data-lid="eu3wt" } lets us test whether $X$ is $C^\infty$ by applying it to functions $f$, we can test whether $X$ and $Y$ are $F$-related by applying them to functions.
 
 ::: Proposition 7
-Let $F:M\rightarrow N$ be a $C^\infty$ map, and let $X\in\mathfrak{X}(M)$, $Y\in\mathfrak{X}(N)$. Then $X,Y$ are $F$-related if and only if for any open set $V\subseteq N$ and $f\in C^\infty(V)$, the equation
+Let $F:M\rightarrow N$ be a $C^\infty$ map, and let $X\in\mathfrak{X}(M)$ and $Y\in\mathfrak{X}(N)$. Then $X,Y$ are $F$-related if and only if
 
 $$X(f\circ F)=(Yf)\circ F$$
 
-holds.
+for any open set $V\subseteq N$ and any $f\in C^\infty(V)$.
 :::
 ::: Proof
 For any point $p\in M$,
@@ -137,35 +137,35 @@ and
 
 $$((Yf)\circ F)(p)=(Yf)(F(p))=Y_{F(p)}f$$
 
-Therefore, the two given conditions are equivalent.
+Therefore the two conditions are equivalent.
 :::
 
-Earlier, we pointed out that if $F$ is neither surjective nor injective, finding through $F$, for $X\in\mathfrak{X}(M)$, an $F$-related $Y\in\mathfrak{X}(N)$ is not natural; however, if $F$ is a diffeomorphism, the following natural choice exists.
+We pointed out above that if $F$ is neither surjective nor injective, there is no natural way to use $F$ to find a $Y\in\mathfrak{X}(N)$ that is $F$-related to $X\in\mathfrak{X}(M)$. If $F$ is a diffeomorphism, however, there is a natural choice.
 
 ::: Proposition 8
 If $F:M\rightarrow N$ is a diffeomorphism, then for each $X\in\mathfrak{X}(M)$, there exists a unique $Y\in\mathfrak{X}(N)$ such that $X,Y$ are $F$-related.
 :::
 ::: Proof
-For each $q\in N$, there exists a unique $p\in M$ such that $F(p)=q$. Thus, for each point $q\in N$, we define $Y$ by the formula
+For each $q\in N$, there exists a unique $p\in M$ such that $F(p)=q$. We can therefore define $Y$ at each point $q\in N$ by
 
 $$Y_q=\dd{F_p}(X_p)\qquad (F(p)=q)$$
 
-Since the above formula must hold for $Y$, with respect to $X$, to be $F$-related, the uniqueness of such a $Y$ is obvious. Moreover, $Y:N\rightarrow TN$ is now the composition of the following $C^\infty$ maps
+This formula must hold for $Y$ to be $F$-related to $X$, so such a $Y$ is clearly unique. Moreover, $Y:N\rightarrow TN$ is the composition of the $C^\infty$ maps
 
 $$N\overset{F^{-1}}{\rightarrow}M\overset{X}{\rightarrow}TM\overset{\dd{F}}{\rightarrow}TN$$
 
-and therefore $Y$ is $C^\infty$.
+and is therefore $C^\infty$.
 :::
 
 ::: Proposition 9
-Let $F:M\rightarrow N$ be $C^\infty$. If for $i=1,2$ we have $X_i\in\mathfrak{X}(M)$, $Y_i\in\mathfrak{X}(N)$, and $X_i$ and $Y_i$ are $F$-related, then $[X_1,X_2]$ is $F$-related to $[Y_1,Y_2]$.
+Let $F:M\rightarrow N$ be $C^\infty$. If $X_i\in\mathfrak{X}(M)$ and $Y_i\in\mathfrak{X}(N)$ are $F$-related for $i=1,2$, then $[X_1,X_2]$ is $F$-related to $[Y_1,Y_2]$.
 :::
 ::: Proof
-We must show that the formula
+We must show that
 
 $$\dd{F_p}([X_1,X_2]_p)=[Y_1,Y_2]_{F(p)}$$
 
-holds for all $p$. Now for any function $f$ defined in a neighborhood of $F(p)$,
+for all $p$. For any function $f$ defined in a neighborhood of $F(p)$,
 
 $$\begin{aligned}\dd{F_p}([X_1,X_2]_p)f&=[X_1,X_2]_p(f\circ F)\\
 &=(X_1)_p(X_2(f\circ F))-(X_2)_p(X_1(f\circ F))\\
@@ -174,7 +174,7 @@ $$\begin{aligned}\dd{F_p}([X_1,X_2]_p)f&=[X_1,X_2]_p(f\circ F)\\
 &=(Y_1)_{F(p)}(Y_2f)-(Y_2)_{F(p)}(Y_1f)\\
 &=[Y_1,Y_2]_{F(p)}f\end{aligned}$$
 
-so we obtain the desired conclusion.
+which gives the desired conclusion.
 :::
 
 ---

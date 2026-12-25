@@ -1,7 +1,7 @@
 ---
 title: "Projective Varieties"
-description: "Starting from the definitions of projective space and homogeneous coordinates, projective algebraic sets and projective varieties are defined through the zero sets of homogeneous polynomials."
-excerpt: "Projective varieties and homogeneous coordinates"
+description: "Starting from projective space and homogeneous coordinates, we define projective algebraic sets and projective varieties as zero sets of homogeneous polynomials. We also discuss the projective Nullstellensatz and morphisms between projective varieties."
+excerpt: "Projective space, homogeneous coordinates, and the projective Nullstellensatz"
 
 categories: [Math / Algebraic Varieties]
 permalink: /en/math/algebraic_varieties/projective_varieties
@@ -17,7 +17,7 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
 ## Definition of Projective Space
 
-Now we define projective varieties, another important class of algebraic varieties. We begin with the following. 
+We now define projective varieties, another important class of algebraic varieties. We begin with the following. 
 
 ::: Definition 1
 We define the *projective $n$-space* $\mathbb{P}^n_{\mathbb{K}}$ over a field $\mathbb{K}$ as follows. As a set,
@@ -31,15 +31,15 @@ $$(x_0, \ldots, x_n) \sim (y_0, \ldots, y_n) \iff \text{$x_i = \lambda y_i$ for 
 When there is no risk of confusion, we write $\mathbb{P}^n$.
 :::
 
-The equivalence class $[(x_0, \ldots, x_n)]$ is usually denoted by $[x_0 : \cdots : x_n]$, and these are called *homogeneous coordinates*. We call $x_0, \ldots, x_n$ the *coordinates*, and at least one of them must not be $0$. The key point of homogeneous coordinates is that the coordinates determine only a *ratio*. That is, for all $\lambda\in \mathbb{K}^\times$, $[x_0 : \cdots : x_n] = [\lambda x_0 : \cdots : \lambda x_n]$ holds. 
+The equivalence class $[(x_0, \ldots, x_n)]$ is usually denoted by $[x_0 : \cdots : x_n]$, and this notation is called *homogeneous coordinates*. We call $x_0, \ldots, x_n$ the *coordinates*, and at least one of them must be nonzero. The key point is that the coordinates determine only a *ratio*. That is, $[x_0 : \cdots : x_n] = [\lambda x_0 : \cdots : \lambda x_n]$ for all $\lambda\in \mathbb{K}^\times$. 
 
 ## Homogeneous Polynomials and Projective Space
 
-Now, as in the affine case, we must endow $\mathbb{P}^n$ with a topological structure. In projective space as well, we will similarly define closed sets as zero sets of polynomials, but what must be noted is that since $\mathbb{P}^n$ is defined as a quotient set, in general a polynomial does not define a function on $\mathbb{P}^n$. That is, for an arbitrary $F \in \mathbb{K}[x_0, \ldots, x_n]$, although $[x_0 : \cdots : x_n] = [\lambda x_0 : \cdots : \lambda x_n]$, in general
+As in the affine case, we now need to put a topology on $\mathbb{P}^n$. In projective space, too, we will define closed sets as zero sets of polynomials, but there is one point to be careful about. Since $\mathbb{P}^n$ is defined as a quotient set, a polynomial does not in general define a function on $\mathbb{P}^n$. That is, for an arbitrary $F \in \mathbb{K}[x_0, \ldots, x_n]$, although $[x_0 : \cdots : x_n] = [\lambda x_0 : \cdots : \lambda x_n]$, in general
 
 $$F(x_0, \ldots, x_n)\neq F(\lambda x_0, \ldots, \lambda x_n)$$
 
-and if $\mathbb{K}$ is infinite, the only polynomials for which evaluation at every point of $\mathbb{P}^n$ is well-defined for an arbitrary representative are constant polynomials. However, if we are interested only in the zero set defined by a polynomial, this problem is resolved. For a homogeneous polynomial $F$ of degree $d$, since
+and if $\mathbb{K}$ is infinite, the constant polynomials are the only ones whose value at every point of $\mathbb{P}^n$ is independent of the choice of representative. However, this problem disappears if we are interested only in the zero set of a polynomial. For a homogeneous polynomial $F$ of degree $d$, since
 
 $$F(\lambda x_0, \ldots, \lambda x_n) = \lambda^d F(x_0, \ldots, x_n)$$
 
@@ -47,35 +47,35 @@ we have
 
 $$F(\lambda x_0, \ldots, \lambda x_n) = 0 \iff F(x_0, \ldots, x_n) = 0$$
 
-Therefore, the zero set of a homogeneous polynomial is well-defined on projective space. 
+Therefore, the zero set of a homogeneous polynomial is well-defined in projective space. 
 
 ::: Definition 2
-A polynomial $F \in \mathbb{K}[\x_0, \ldots, \x_n]$ is said to be *homogeneous of degree $d$* if for all $\lambda \in \mathbb{K}$,
+A polynomial $F \in \mathbb{K}[\x_0, \ldots, \x_n]$ is said to be *homogeneous of degree $d$* if
 
 $$F(\lambda \x_0, \ldots, \lambda \x_n) = \lambda^d F(\x_0, \ldots, \x_n)$$
 
-holds.
+for all $\lambda \in \mathbb{K}$.
 :::
 
-Although we have stated the definition in a complicated way, if $\mathbb{K}$ is infinite, this essentially means that when the polynomial is expressed as a sum of monomials, every monomial has degree $d$. Then we can define the following. 
+The definition may look complicated, but if $\mathbb{K}$ is infinite, it essentially says that every monomial appearing in the polynomial has degree $d$. We can now make the following definition. 
 
 ::: Definition 3
 For homogeneous polynomials $F_1, \ldots, F_k \in \mathbb{K}[\x_0, \ldots, \x_n]$, we define the *projective algebraic set* $Z(F_1, \ldots, F_k)$ by
 
 $$Z(F_1, \ldots, F_k) = \{[x_0 : \cdots : x_n] \in \mathbb{P}^n \mid F_1(x) = \cdots = F_k(x) = 0\}$$
 
-Among projective algebraic sets, those that cannot be expressed as a union of finitely many strictly smaller projective algebraic sets are called *projective varieties*.
+A projective algebraic set that cannot be expressed as a union of finitely many strictly smaller projective algebraic sets is called a *projective variety*.
 :::
 
-As explained above, since each $F_i$ is homogeneous, one can verify that this is well-defined. 
+As explained above, this is well-defined because each $F_i$ is homogeneous. 
 
-Meanwhile, we recall that when dealing with affine varieties, it sufficed to consider only ideals instead of arbitrary subsets of $\mathbb{K}[\x_1,\ldots, \x_n]$. In the projective case as well, this philosophy is similar, but by further adding the assumption of homogeneity, we can define the concept of a homogeneous ideal.
+Recall that when dealing with affine varieties, it sufficed to consider ideals instead of arbitrary subsets of $\mathbb{K}[\x_1,\ldots, \x_n]$. The same philosophy applies in the projective case, except that we add a homogeneity assumption, which leads to the notion of a homogeneous ideal.
 
 ::: Definition 4
 An ideal $\mathfrak{a} \subseteq \mathbb{K}[\x_0, \ldots, \x_n]$ is said to be *homogeneous* if $\mathfrak{a}$ is generated by homogeneous polynomials.
 :::
 
-For a homogeneous ideal $\mathfrak{a}$, if we define its zero set $Z(\mathfrak{a})$ as the set of points where all homogeneous polynomials in $\mathfrak{a}$ vanish, then as in the affine case, we can define the Zariski topology. For this, we need the following proposition.
+If we define the zero set $Z(\mathfrak{a})$ of a homogeneous ideal $\mathfrak{a}$ as the set of points where all homogeneous polynomials in $\mathfrak{a}$ vanish, then we can define the Zariski topology as in the affine case. For this, we need the following proposition.
 
 ::: Proposition 5
 For homogeneous ideals $\mathfrak{a}, \mathfrak{b}, \mathfrak{a}_i \subseteq \mathbb{K}[\x_0, \ldots, \x_n]$, the following hold:
@@ -86,19 +86,17 @@ For homogeneous ideals $\mathfrak{a}, \mathfrak{b}, \mathfrak{a}_i \subseteq \ma
 :::
 
 ::: Proof
-The only difference from [§Affine Varieties, ⁋Proposition 4](/en/math/algebraic_varieties/affine_varieties#prop4){: data-lid="31hka" } is that the polynomials considered here are all homogeneous, but the logic of the proof itself is identical, so we omit the proof.
+The only difference from [§Affine Varieties, ⁋Proposition 4](/en/math/algebraic_varieties/affine_varieties#prop4){: data-lid="31hka" } is that the polynomials considered here are all homogeneous. The argument itself is identical, so we omit the proof.
 :::
 
-As in the affine case, this shows that there exists a topology on projective space $\mathbb{P}^n$ whose closed sets are the projective algebraic sets, and using this, we can endow each projective variety with the subspace topology. Similarly, we call this topology the *Zariski topology*. (We first examined the Zariski topology in the affine case in [§Affine Varieties](/en/math/algebraic_varieties/affine_varieties){: data-lid="kry58" }.)
+As in the affine case, this shows that there exists a topology on projective space $\mathbb{P}^n$ whose closed sets are the projective algebraic sets, and we can then give each projective variety the subspace topology. We again call this topology the *Zariski topology*. (We first examined the Zariski topology in the affine case in [§Affine Varieties](/en/math/algebraic_varieties/affine_varieties){: data-lid="kry58" }.)
 
 ## Projective Nullstellensatz
 
 ::: Definition 6
-The *homogeneous ideal* of a subset $X \subseteq \mathbb{P}^n$ is defined to be the ideal generated by
+The *homogeneous ideal* of a subset $X \subseteq \mathbb{P}^n$, denoted by $I(X)$, is the ideal generated by
 
 $$\{F \in \mathbb{K}[\x_0, \ldots, \x_n] \mid F \text{ is homogeneous and } F(x) = 0 \text{ for all } x \in X\}$$
-
-and is denoted by $I(X)$.
 :::
 
 ::: Theorem 7
@@ -127,91 +125,91 @@ Each $U_i$ is homeomorphic to affine space $\mathbb{A}^n$ (under the subspace to
 :::
 
 ::: Proof
-For notational convenience, we prove the case $i=0$. In the case of $U_0$, let us define the map $\varphi_0: U_0 \rightarrow \mathbb{A}^n$ by
+For notational convenience, we prove the case $i=0$. Define the map $\varphi_0: U_0 \rightarrow \mathbb{A}^n$ by
 
 $$\varphi_0([x_0 : x_1 : \cdots : x_n]) = \left(\frac{x_1}{x_0}, \ldots, \frac{x_n}{x_0}\right)$$
 
-The inverse map $\psi_0: \mathbb{A}^n \rightarrow U_0$ is
+Its inverse $\psi_0: \mathbb{A}^n \rightarrow U_0$ is
 
 $$\psi_0(a_1, \ldots, a_n) = [1 : a_1 : \cdots : a_n]$$
 
-That these are mutual inverses is obvious from the definition. We must now show that both $\varphi_0$ and $\psi_0$ are continuous.
+It is obvious from the definitions that these are inverse to each other. It remains to show that both $\varphi_0$ and $\psi_0$ are continuous.
 
-First, to show the continuity of $\varphi_0$, consider a closed set $Z(f)$ in $\mathbb{A}^n$. Then
+To show that $\varphi_0$ is continuous, consider a closed set $Z(f)$ in $\mathbb{A}^n$. Then
 
 $$\varphi_0^{-1}(Z(f)) = \left\{[x_0 : \cdots : x_n] \in U_0 \mid f\left(\frac{x_1}{x_0}, \ldots, \frac{x_n}{x_0}\right) = 0\right\}$$
 
-Now if $f$ is a polynomial of degree $d$, then
+If $f$ is a polynomial of degree $d$, then
 
 $$F(\x_0,\ldots, \x_n)=\x_0^d f(\x_1/\x_0, \ldots, \x_n/\x_0)$$
 
 is a homogeneous polynomial, and $\varphi_0^{-1}(Z(f)) = Z(F) \cap U_0$. This is a closed set in the subspace topology of $U_0$.
 
-Now let us show the continuity of its inverse $\psi_0$. Consider a closed set $Z(F) \cap U_0$ in $U_0$, where $F$ is a homogeneous polynomial of degree $d$. Then
+To show that the inverse $\psi_0$ is continuous, consider a closed set $Z(F) \cap U_0$ in $U_0$, where $F$ is a homogeneous polynomial of degree $d$. Then
 
 $$\psi_0^{-1}(Z(F) \cap U_0) = \{(x_1, \ldots, x_n) \in \mathbb{A}^n \mid F(1, x_1, \ldots, x_n) = 0\}$$
 
 Since $F(1, \x_1, \ldots, \x_n)$ is a polynomial in $\mathbb{K}[\x_1, \ldots, \x_n]$, $\psi_0^{-1}(Z(F) \cap U_0)$ is a closed set in $\mathbb{A}^n$.
 
-Therefore, since $\varphi_0$ and $\psi_0$ are mutual inverses and both are continuous, $\varphi_0$ is a homeomorphism.
+Thus $\varphi_0$ and $\psi_0$ are inverse to each other and both continuous, so $\varphi_0$ is a homeomorphism.
 :::
 
-That is, intuitively, we can think of $U_i$ as the points where the coordinate $x_i$ is not infinity. Also, $\mathbb{P}^n = U_0 \cup \cdots \cup U_n$, and by the proposition above, each $U_i \cong \mathbb{A}^n$. Since the key point in the proof of the proposition above was the following proposition, let us separate it out.
+Intuitively, we can think of $U_i$ as the set of points where the coordinate $x_i$ is not infinite. Also, $\mathbb{P}^n = U_0 \cup \cdots \cup U_n$, and each $U_i \cong \mathbb{A}^n$ by the above proposition. The key ingredient in the proof above was the following, so we state it separately.
 
 ::: Proposition 10
 For a projective variety $X \subseteq \mathbb{P}^n$ and a standard open set $U_i$, if $X \cap U_i$ is nonempty, then it is an affine variety in $U_i \cong \mathbb{A}^n$.
 :::
 
 ::: Proof
-For notational convenience, we prove the case $i=0$. Let $X = Z(F_1, \ldots, F_k)$, and suppose that each $F_j$ is homogeneous of degree $d_j$. Now if we set
+For notational convenience, we prove the case $i=0$. Let $X = Z(F_1, \ldots, F_k)$, and suppose that each $F_j$ is homogeneous of degree $d_j$. If we set
 
 $$f_j(\x_1, \ldots, \x_n) = F_j(1, \x_1, \ldots, \x_n)$$
 
-then by the homogeneity of $F_j$, for any point with $x_0 \ne 0$,
+then by the homogeneity of $F_j$, we have
 
 $$F_j(x_0, x_1, \ldots, x_n) = x_0^{d_j} f_j\left(\frac{x_1}{x_0}, \ldots, \frac{x_n}{x_0}\right)$$
 
-holds. Therefore, that $[x_0 : \cdots : x_n] \in U_0$ belongs to the zero set of all $F_j$ is equivalent to the condition that, under the homeomorphism $\varphi_0$ of [Proposition 9](#prop9){: data-lid="uu9l3" }, the point in $\mathbb{A}^n$ corresponding to this point, $(x_1/x_0, \ldots, x_n/x_0)$, belongs to the zero set of all $f_j$, and from this we obtain $\varphi_0(X \cap U_0) = Z(f_1, \ldots, f_k) \subseteq \mathbb{A}^n$.
+at any point with $x_0 \ne 0$. Therefore, a point $[x_0 : \cdots : x_n] \in U_0$ is a zero of all the $F_j$ if and only if the corresponding point $(x_1/x_0, \ldots, x_n/x_0)$ of $\mathbb{A}^n$ under the homeomorphism $\varphi_0$ of [Proposition 9](#prop9){: data-lid="uu9l3" } is a zero of all the $f_j$. It follows that $\varphi_0(X \cap U_0) = Z(f_1, \ldots, f_k) \subseteq \mathbb{A}^n$.
 
-It remains to show irreducibility. Since $U_0$ is an open set of $\mathbb{P}^n$, $X \cap U_0$ is an open subset of $X$, and it is nonempty by assumption. Since a nonempty open subset of an irreducible space is irreducible, $X \cap U_0$ is irreducible, and since a homeomorphism preserves irreducibility, $Z(f_1, \ldots, f_k)$ is also irreducible. That is, $X \cap U_0$ is an affine variety.
+It remains to show irreducibility. Since $U_0$ is open in $\mathbb{P}^n$, $X \cap U_0$ is an open subset of $X$, and it is nonempty by assumption. A nonempty open subset of an irreducible space is irreducible, so $X \cap U_0$ is irreducible, and since homeomorphisms preserve irreducibility, $Z(f_1, \ldots, f_k)$ is also irreducible. That is, $X \cap U_0$ is an affine variety.
 :::
 
 ::: Example 11
-To interpret the above proposition geometrically, let $\mathbb{K}=\mathbb{R}$, and consider in $\mathbb{P}^2$ the conic $X = Z(\x_0^2 + \x_1^2 - \x_2^2)$.
+To interpret the above proposition geometrically, let $\mathbb{K}=\mathbb{R}$, and consider the conic $X = Z(\x_0^2 + \x_1^2 - \x_2^2)$ in $\mathbb{P}^2$.
 
-This conic is the cone in $\mathbb{A}^3$ given by $\x_0^2 + \x_1^2 = \x_2^2$, expressed in homogeneous coordinates. Then how $X$ looks in the standard open sets can be seen from [Proposition 10](#prop10){: data-lid="hkuap" }. That is, to see in $U_i$ what $X$ looks like, we simply replace $\x_i$ with $1$ and regard the remaining $n$ variables as coordinates on $\mathbb{A}^n$. In particular, we then obtain the following:
+This conic is the cone $\x_0^2 + \x_1^2 = \x_2^2$ in $\mathbb{A}^3$, expressed in homogeneous coordinates. [Proposition 10](#prop10){: data-lid="hkuap" } tells us what $X$ looks like in the standard open sets. To see $X$ in $U_i$, we simply replace $\x_i$ with $1$ and regard the remaining $n$ variables as coordinates on $\mathbb{A}^n$. In particular, we obtain the following.
 
-1. In $U_0, U_1$, $X$ is the hyperbolas $1+y^2-z^2=0$ and $x^2+1-z^2=0$.
+1. In $U_0, U_1$, $X$ is the hyperbola $1+y^2-z^2=0$ and the hyperbola $x^2+1-z^2=0$, respectively.
 2. In $U_2$, $X$ is the circle $x^2+y^2=1$.
 
-This happens because in $\mathbb{A}^3$ the equation $\x_0^2 + \x_1^2 = \x_2^2$ is a cone, and its traces cut by the planes $\x_0=1, \x_1=1, \x_2=1$ become hyperbolas and a circle.
+This is because the equation $\x_0^2 + \x_1^2 = \x_2^2$ defines a cone in $\mathbb{A}^3$, and its sections by the planes $\x_0=1, \x_1=1, \x_2=1$ are hyperbolas and a circle.
 
-On the other hand, we can also interpret this directly in $\mathbb{P}^2$. To this end, let us obtain $\mathbb{P}^2$ as follows. For points with $\x_2\neq 0$, we radially project onto the upper hemisphere satisfying $\x_2>0$, and for points with $\x_2=0$, we identify antipodal points. Through this, $\mathbb{P}^2$ can be thought of as the "line at infinity" $\mathbb{P}^1$ combined with the plane $\mathbb{A}^2$ corresponding to the surface of the upper hemisphere. Then the given cone first becomes a circle contained in the upper hemisphere via the first radial projection, and from this we know that $X$ appears as a circle in $\mathbb{P}^2$.
+We can also interpret this directly in $\mathbb{P}^2$. To this end, we construct $\mathbb{P}^2$ as follows. We radially project the points with $\x_2\neq 0$ onto the upper hemisphere $\x_2>0$, and we identify antipodal points among those with $\x_2=0$. In this way, $\mathbb{P}^2$ can be thought of as the plane $\mathbb{A}^2$, corresponding to the surface of the upper hemisphere, together with the *line at infinity* $\mathbb{P}^1$. Under the radial projection, the given cone becomes a circle contained in the upper hemisphere, and hence $X$ appears as a circle in $\mathbb{P}^2$.
 
-Of course, by radially projecting points satisfying $\x_0\neq 0$ onto the upper hemisphere with $\x_0>0$ and taking points with $\x_0=0$ as $\mathbb{P}^1$, one could initially have constructed $\mathbb{P}^2$ as well. In this process, two semicircles would be drawn on the upper hemisphere, but the boundary points of these two semicircles would be treated as the same in the process of identifying points with $\x_0=0$, so in this picture too $X$ becomes a circle.
+Of course, we could also have constructed $\mathbb{P}^2$ by radially projecting the points with $\x_0\neq 0$ onto the hemisphere $\x_0>0$ and letting the points with $\x_0=0$ form $\mathbb{P}^1$. In this case we would see two semicircles on the hemisphere, but their endpoints become the same when we identify the points with $\x_0=0$, so $X$ is a circle in this picture as well.
 
-Now from this perspective, looking in $U_i$ at $X$ corresponds to removing from $\mathbb{P}^2$ the line at infinity $\x_i=0$. If in $U_2$ we view $X$, then as examined above, $X$ does not meet the line at infinity $\x_2=0$, so removing this line leaves a complete circle. However, if for example we remove the line at infinity $\x_1=0$, then $X$ meets this line at two points, and so it can be understood that removing these two points from the circle $X$ and unfolding it yields a hyperbola.
+From this perspective, looking at $X$ in $U_i$ corresponds to removing the line at infinity $\x_i=0$ from $\mathbb{P}^2$. In the case of $U_2$, as we saw above, $X$ does not meet the line at infinity $\x_2=0$, so it remains a complete circle after this line is removed. If, on the other hand, we remove the line at infinity $\x_1=0$, then $X$ meets this line at two points, and removing these two points from the circle $X$ and unfolding what is left yields a hyperbola.
 
 {% diagram Math/Algebraic_Varieties/Projective_Varieties-1.svg width="39.80em" alt="sketch" %}
 :::
 
 ## Affine Cone
 
-The preceding example shows how to view a curve on projective space in each affine open chart, but one may still find it somewhat unintuitive. Another way to understand a projective variety as a geometric object in affine space is to consider an *affine cone*.
+The preceding example shows how to view a curve in projective space in each affine open chart, but one may still find this somewhat unintuitive. Another way to understand a projective variety as a geometric object in affine space is to consider its *affine cone*.
 
 ::: Definition 12
 For a projective variety $X \subseteq \mathbb{P}^n$, we define its *affine cone* $C(X) \subseteq \mathbb{A}^{n+1}$ as follows:
 
 $$C(X) = \{(x_0, \ldots, x_n) \in \mathbb{A}^{n+1} \setminus \{0\} \mid [x_0 : \cdots : x_n] \in X\} \cup \{0\}$$
 
-That is, $C(X)$ is the union of the points that, when all points of $X$ are expressed in homogeneous coordinates, appear in $\mathbb{A}^{n+1}$, and the origin.
+That is, $C(X)$ consists of the origin and all points of $\mathbb{A}^{n+1}$ that arise as homogeneous coordinates of points of $X$.
 :::
 
 ::: Example 13
-For the conic $X = Z(\x_0^2 + \x_1^2 - \x_2^2) \subseteq \mathbb{P}^2$ from [Example 11](#ex11){: data-lid="i3lvi" }, the affine cone $C(X)$ is the cone in $\mathbb{A}^3$ given by $\x_0^2 + \x_1^2 = \x_2^2$.
+For the conic $X = Z(\x_0^2 + \x_1^2 - \x_2^2) \subseteq \mathbb{P}^2$ from [Example 11](#ex11){: data-lid="i3lvi" }, the affine cone $C(X)$ is the cone $\x_0^2 + \x_1^2 = \x_2^2$ in $\mathbb{A}^3$.
 :::
 
-Then the following holds, and the proofs are not difficult either.
+The following holds, and the proofs are not difficult.
 
 ::: Proposition 14
 For a projective variety $X \subseteq \mathbb{P}^n$, the affine cone $C(X)$ satisfies the following properties:
@@ -223,36 +221,36 @@ For a projective variety $X \subseteq \mathbb{P}^n$, the affine cone $C(X)$ sati
 3. (Correspondence) The correspondence $X \leftrightarrow C(X)$ gives a one-to-one correspondence between projective varieties and irreducible affine algebraic sets other than $\{0\}$ consisting of lines passing through the origin.
 :::
 
-Through this proposition, by studying the properties of the affine cone $C(X)$, we can indirectly understand the properties of $X$.
+This proposition allows us to understand the properties of $X$ indirectly by studying those of the affine cone $C(X)$.
 
 ## Morphisms between Projective Varieties
 
-Finally, we define morphisms of projective varieties. Earlier, when defining projective algebraic sets, we confirmed that the zero sets of polynomials do not well-define subsets of projective space; a similar thing occurs when defining morphisms, and the solution once again is homogeneous polynomials.
+Finally, we define morphisms of projective varieties. When defining projective algebraic sets, we saw that the zero set of a polynomial is not in general a well-defined subset of projective space. A similar problem arises when we define morphisms, and the solution is once again to use homogeneous polynomials.
 
 ::: Definition 15
-A function $\varphi: X \rightarrow Y$ is a *morphism* between projective varieties $X \subseteq \mathbb{P}^n$ and $Y \subseteq \mathbb{P}^m$ if for each point $x \in X$, there exists an open subset containing $x$ in $X$, $U$, and suitable homogeneous polynomials $F_0, \ldots, F_m \in \mathbb{K}[\x_0, \ldots, \x_n]$ of the same degree such that for all $y \in U$,
+A function $\varphi: X \rightarrow Y$ is a *morphism* between projective varieties $X \subseteq \mathbb{P}^n$ and $Y \subseteq \mathbb{P}^m$ if for each point $x \in X$, there exist an open subset $U$ of $X$ containing $x$ and homogeneous polynomials $F_0, \ldots, F_m \in \mathbb{K}[\x_0, \ldots, \x_n]$ of the same degree such that
 
 $$\varphi(y) = [F_0(y) : \cdots : F_m(y)] \in \mathbb{P}^m$$
 
-holds.
+for all $y \in U$.
 :::
 
 If $F_0, \ldots, F_m$ are all homogeneous polynomials of the same degree $d$, then since $F_i(\lambda x) = \lambda^d F_i(x)$,
 
 $$[F_0(\lambda x) : \cdots : F_m(\lambda x)] = [\lambda^d F_0(x) : \cdots : \lambda^d F_m(x)] = [F_0(x) : \cdots : F_m(x)]$$
 
-holds, showing that well-definedness is guaranteed. Meanwhile, as in [§Affine Varieties, ⁋Definition 17](/en/math/algebraic_varieties/affine_varieties#def17){: data-lid="867p1" }, when, for a morphism $\varphi: X \rightarrow Y$, an inverse function $\psi: Y \rightarrow X$ exists and is also a morphism, we call $\varphi$ an *isomorphism*, and two projective varieties for which such a $\varphi$ exists are said to be *isomorphic*. The following examples are representative morphisms.
+so the map is well-defined. As in [§Affine Varieties, ⁋Definition 17](/en/math/algebraic_varieties/affine_varieties#def17){: data-lid="867p1" }, a morphism $\varphi: X \rightarrow Y$ is called an *isomorphism* if it has an inverse function $\psi: Y \rightarrow X$ that is also a morphism, and two projective varieties are said to be *isomorphic* if such a $\varphi$ exists between them. The following are representative examples of morphisms.
 
 ::: Example 16
-First, if we define the *Veronese embedding* (of degree 2) from $\mathbb{P}^1$ to $\mathbb{P}^2$ by
+The *Veronese embedding* (of degree 2) from $\mathbb{P}^1$ to $\mathbb{P}^2$, defined by
 
 $$[x:y]\mapsto [x^2: xy:y^2]$$
 
-this becomes a morphism between projective spaces. As another example, the *Segre embedding* from $\mathbb{P}^1\times \mathbb{P}^1$ to $\mathbb{P}^3$ is given by the formula
+is a morphism between projective spaces. As another example, the *Segre embedding* from $\mathbb{P}^1\times \mathbb{P}^1$ to $\mathbb{P}^3$ is given by the formula
 
 $$([x:y], [u:v])\mapsto [xu: xv: yu: yv]$$
 
-However, since we have not yet defined the product of two projective varieties, we postpone verifying whether this actually defines a morphism until later.
+However, since we have not yet defined the product of two projective varieties, we postpone checking that this actually defines a morphism.
 :::
 
 ::: Example 17
@@ -260,15 +258,15 @@ However, since we have not yet defined the product of two projective varieties, 
 
 $$C = \{[1 : t : t^2 : t^3] \mid t \in \mathbb{K}\} \cup \{[0 : 0 : 0 : 1]\}$$
 
-is the common zero locus of the three quadratic polynomials
+is the common zero set of the three quadratic polynomials
 
 $$\x_0 \x_2 - \x_1^2, \quad \x_0 \x_3 - \x_1 \x_2, \quad \x_1 \x_3 - \x_2^2$$
 
-and is isomorphic to $\mathbb{P}^1$. In fact, if we extend the concept of the Veronese embedding examined in [Example 16](#ex16){: data-lid="0e01t" } above to $d=3$, 
+and is isomorphic to $\mathbb{P}^1$. In fact, extending the Veronese embedding of [Example 16](#ex16){: data-lid="0e01t" } to $d=3$ gives the map 
 
 $$[x:y]\mapsto [x^3: x^2y: xy^2: y^3]$$
 
-becomes an isomorphism from $\mathbb{P}^1$ to $C$.
+which is an isomorphism from $\mathbb{P}^1$ to $C$.
 :::
 
 ---

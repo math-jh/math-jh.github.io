@@ -1,7 +1,7 @@
 ---
 title: "Exact Sequences"
-description: "We define the concepts of exact sequences and splitting exact sequences based on properties of intersections of submodules of a parent module, and examine their properties."
-excerpt: "Exact sequences of modules, and short and long exact sequences"
+description: "Starting from properties of intersections of submodules, we define exact sequences and split exact sequences of modules and examine their properties. We also cover sums and direct sums of modules, supplementary submodules, and the four lemma."
+excerpt: "Exact sequences of modules, supplementary submodules, split exact sequences, and the four lemma"
 
 categories: [Math / Multilinear Algebra]
 permalink: /en/math/multilinear_algebra/exact_sequences
@@ -15,97 +15,93 @@ translation_source: kimi-cli
 last_polished_at: 2026-10-24T03:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-In the [\[Multilinear Algebra\]](/en/multilinear_algebra/) category, we study the properties of modules. Although we examined properties of modules in [\[Algebraic Structures\]](/en/algebraic_structures/), that category focused on what can be defined and proved in common for general algebraic structures, whereas this category focuses more on properties unique to modules.
+In the [\[Multilinear Algebra\]](/en/multilinear_algebra/) category, we study the properties of modules. We already looked at modules in [\[Algebraic Structures\]](/en/algebraic_structures/), but that category focused on what can be defined and proved uniformly for general algebraic structures, whereas this one concentrates on properties specific to modules.
 
-For example, results on modules defined specifically over a field $\mathbb{K}$, that is, $\mathbb{K}$-vector spaces, were examined in [\[Linear Algebra\]](/en/linear_algebra/), where choosing bases for $\mathbb{K}$-vector spaces or using them to represent linear maps as matrices are things one can hardly expect in general algebraic structures.
+For example, we studied modules over a field $\mathbb{K}$, that is, $\mathbb{K}$-vector spaces, in [\[Linear Algebra\]](/en/linear_algebra/). There we chose bases of $\mathbb{K}$-vector spaces and used them to represent linear maps as matrices, which is hardly something one can expect to do for general algebraic structures.
 
-From this perspective, the main goal of the [\[Multilinear Algebra\]](/en/multilinear_algebra/) category may be said to generalize the results in [\[Linear Algebra\]](/en/linear_algebra/) as far as possible by replacing $\mathbb{K}$ with a general ring $A$. On the other hand, the posts in that category were written with non-majors or lower-year undergraduates in mind, and in particular barely used the language of [\[Category Theory\]](/en/category_theory/); likewise, recasting the contents of [\[Linear Algebra\]](/en/linear_algebra/) into modern language is also one of the goals.
+From this perspective, the main goal of the [\[Multilinear Algebra\]](/en/multilinear_algebra/) category is to generalize the results of [\[Linear Algebra\]](/en/linear_algebra/) as far as possible by replacing $\mathbb{K}$ with a general ring $A$. Moreover, the posts in that category were written with non-majors and lower-year undergraduates in mind, and in particular made little use of the language of [\[Category Theory\]](/en/category_theory/). Recasting the contents of [\[Linear Algebra\]](/en/linear_algebra/) in modern language is therefore another of our goals.
 
-In the posts of this category, an $A$-module always means a left $A$-module, and the same argument can be carried out for a right $A$-module in an appropriate way. When a left $A$-module and a right $A$-module must appear simultaneously in the same post, we do not make this omission in order to avoid confusion; even in such cases, however, the same argument can be carried out by interchanging left $A$-modules with right $A$-modules, and right $A$-modules with left $A$-modules.
+In the posts of this category, an $A$-module always means a left $A$-module; the same arguments apply to right $A$-modules after suitable modifications. When left and right $A$-modules must appear in the same post, we specify the side to avoid confusion, but even then the same arguments work with left and right $A$-modules interchanged.
 
 ## Sum of Modules
 
 The goal of this post is to introduce several exact sequences and define the notion of a split exact sequence. We begin with the following simple lemma.
 
 ::: Lemma 1
-For a non-empty index set $I$, let a family of submodules of an $A$-module $M$, $(N_i)_{i\in I}$, be given. Then the intersection $\bigcap_{i\in I} N_i$ is a submodule of $M$.
+Let $(N_i)_{i\in I}$ be a family of submodules of an $A$-module $M$, indexed by a nonempty set $I$. Then the intersection $\bigcap_{i\in I} N_i$ is a submodule of $M$.
 :::
 ::: Proof
-The proof of [\[Linear Algebra\] §Basis of a Vector Space, ⁋Lemma 3](/en/math/linear_algebra/basis#lem3){: data-lid="9prqv" } did not use the fact that $\mathbb{K}$ is a field, so we may use the same proof.
+The proof of [\[Linear Algebra\] §Basis of a Vector Space, ⁋Lemma 3](/en/math/linear_algebra/basis#lem3){: data-lid="9prqv" } did not use the fact that $\mathbb{K}$ is a field, so the same proof works here.
 :::
 
 ::: Definition 2
-For an $A$-module $M$, let a subset $X$ be given. Then the smallest submodule containing $X$ in $M$ is denoted by $\langle X\rangle$, and is called the submodule generated by $X$. In this case, we call $X$ a *generating set* of $\langle X\rangle$.
+Let $X$ be a subset of an $A$-module $M$. The smallest submodule of $M$ containing $X$ is denoted by $\langle X\rangle$ and is called the submodule generated by $X$. In this case, we call $X$ a *generating set* of $\langle X\rangle$.
 
-If, for some submodule of $M$, $N$, one can find, satisfying $N=\langle X\rangle$, a finite set $X$, then we call $N$ *finitely generated*.
+A submodule $N$ of $M$ is called *finitely generated* if there is a finite set $X$ such that $N=\langle X\rangle$.
 :::
 
 Then the following holds.
 
 ::: Proposition 3
-For an $A$-module $M$ and any subset $X$ of it, $\langle X\rangle$ equals the set of all linear combinations of elements of $X$.
+For any subset $X$ of an $A$-module $M$, $\langle X\rangle$ is the set of all linear combinations of elements of $X$.
 :::
 ::: Proof
 The proof is the same as that of [\[Linear Algebra\] §Basis of a Vector Space, ⁋Lemma 4](/en/math/linear_algebra/basis#lem4){: data-lid="740xa" }.
 :::
 
-In particular, for an $A$-module $M$, let a family $(N_i)_{i\in I}$ of submodules be given. Then the submodule of $M$ generated by the subset $\bigcup N_i$ of $M$, $\left\langle \bigcup N_i\right\rangle$, is denoted by $\sum N_i$. Now for each $i$, since $N_i$ is a submodule of $M$, there are inclusions $N_i \hookrightarrow M$. From this, the following canonical morphism
+In particular, let $(N_i)_{i\in I}$ be a family of submodules of an $A$-module $M$. We write $\sum N_i$ for the submodule $\left\langle \bigcup N_i\right\rangle$ of $M$ generated by the subset $\bigcup N_i$. Since each $N_i$ is a submodule of $M$, there are inclusions $N_i \hookrightarrow M$, and these induce a canonical morphism
 
 $$\bigoplus_{i\in I} N_i \rightarrow M$$
 
-exists. On the other hand, $\bigoplus N_i$ is generated by the union of the canonical inclusions $N_i\hookrightarrow\bigoplus_{i\in I}N_i$, and since the image of this union under the above canonical morphism is $\sum N_i$, the following holds.
+Since $\bigoplus N_i$ is generated by the union of the canonical inclusions $N_i\hookrightarrow\bigoplus_{i\in I}N_i$, and the image of this union under the canonical morphism above is $\sum N_i$, the following holds.
 
 ::: Proposition 4
 The image of the canonical morphism $\bigoplus N_i \rightarrow M$ defined above is $\sum N_i$.
 :::
 
-That is, the following exact sequence
+In other words, we have an exact sequence
 
 $$\bigoplus_{i\in I} N_i \rightarrow M \rightarrow M\bigg/\sum_{i\in I} N_i \rightarrow 0\tag{$\ast$}$$
 
-exists.
-
-This time, suppose that for an $A$-module $M$, a family $(N_i)_{i\in I}$ of submodules is given, and canonical surjections $M \twoheadrightarrow M/N_i$ are given. Then from these, the following canonical morphism
+Now consider instead the canonical surjections $M \twoheadrightarrow M/N_i$ for a family $(N_i)_{i\in I}$ of submodules of an $A$-module $M$. These induce a canonical morphism
 
 $$M \rightarrow \prod_{i\in I} M/N_i$$
 
-is given. Since an element $x\in M$ being sent to $0$ by this morphism is equivalent to the condition that for each $i\in I$, $x+N_i=0$, that is, $x\in N_i$, the following holds.
+An element $x\in M$ is sent to $0$ by this morphism if and only if $x+N_i=0$, that is, $x\in N_i$, for each $i\in I$, so the following holds.
 
 ::: Proposition 5
 The kernel of the canonical morphism $M \rightarrow \prod_{i\in I} M/N_i$ defined above is $\bigcap N_i$.
 :::
 
-That is, the following exact sequence
+In other words, we have an exact sequence
 
 $$0 \rightarrow \bigcap_{i\in I} N_i \rightarrow M \rightarrow\prod_{i\in I} M/N_i$$
 
-exists.
-
 ## Direct Sum and Sum of Modules
 
-For a given $A$-module $M$ and a family of submodules of $M$, $(N_i)_{i\in I}$, if the canonical morphism $\bigoplus N_i \rightarrow M$ is an isomorphism, we call $M$ the direct sum of the $N_i$. For this, we first know from $(\ast)$ that $M=\sum N_i$ must hold. That is, every element of $M$ must be expressed as a linear combination of elements of the $N_i$. On the other hand, one can verify that the canonical morphism $\bigoplus N_i \rightarrow M$ being injective is equivalent to the uniqueness of writing such a linear combination. More generally, the following holds.
+Let $(N_i)_{i\in I}$ be a family of submodules of an $A$-module $M$. If the canonical morphism $\bigoplus N_i \rightarrow M$ is an isomorphism, we call $M$ the direct sum of the $N_i$. For this to happen, $(\ast)$ shows that we must have $M=\sum N_i$; that is, every element of $M$ must be a linear combination of elements of the $N_i$. One can also check that the canonical morphism $\bigoplus N_i \rightarrow M$ is injective if and only if each such expression is unique. More generally, the following holds.
 
 ::: Proposition 6
-In the situation above, the following are all equivalent.
+In the situation above, the following are equivalent.
 
 1. $\sum_{i\in I} N_i=\bigoplus_{i\in I} N_i$.
-2. If, for elements satisfying $x_i\in N_i$ with $x_i=0$ except for finitely many $x_i$, $\sum_{i\in I} x_i=0$, then for all $i$, $x_i=0$.
+2. If $\sum_{i\in I} x_i=0$ for elements $x_i\in N_i$ with $x_i=0$ for all but finitely many $i$, then $x_i=0$ for all $i$.
 3. For any $j\in I$, the intersection of $N_j$ and $\sum_{i\neq j} N_i$ is $0$.
 :::
 ::: Proof
-The equivalence of the first two conditions is obvious, and writing $\bigoplus N_i$ coordinate-wise, it is also obvious that the first condition implies the last. Now assume the last condition and prove the second. Let elements satisfying $\sum x_i=0$ with $x_i\in N_i$ be given. Then for any $j\in I$,
+The equivalence of the first two conditions is obvious, and writing $\bigoplus N_i$ in coordinates makes it equally clear that the first condition implies the last. Now assume the last condition; we prove the second. Let $x_i\in N_i$ be elements satisfying $\sum x_i=0$. Then for any $j\in I$,
 
 $$x_j=\sum_{i\neq j}(-x_i)$$
 
-and assuming the last condition, we must have $x_j=0$ from the equation above, which completes the proof.
+and the last condition now forces $x_j=0$, which completes the proof.
 :::
 
 ## Supplementary Submodules
 
-The following proposition, especially when $M$ is the direct sum of two submodules $N_1,N_2$, helps us examine [Proposition 6](#prop6){: data-lid="i2k3r" } a little more intuitively.
+The following proposition gives a somewhat more intuitive view of [Proposition 6](#prop6){: data-lid="i2k3r" } in the case where $M$ is the direct sum of two submodules $N_1,N_2$.
 
 ::: Proposition 7
-For an $A$-module $M$, let two submodules $N_1,N_2$ be given. Then the following two exact sequences
+Let $N_1,N_2$ be two submodules of an $A$-module $M$. Then there are exact sequences
 
 $$0 \rightarrow N_1\cap N_2 \overset{\Delta}{\rightarrow} N_1\oplus N_2 \overset{i_1-i_2}{\rightarrow} N_1+N_2\rightarrow 0$$
 
@@ -113,64 +109,64 @@ and
 
 $$0 \rightarrow M/(N_1\cap N_2)\overset{\Delta'}{\rightarrow}(M/N_1)\oplus(M/N_2)\overset{p_1-p_2}{\rightarrow}M/(N_1+N_2)\rightarrow 0$$
 
-exist. Here $i_k,p_k$ are the canonical morphisms
+Here $i_k,p_k$ are the canonical morphisms
 
 $$i_k: N_k \rightarrow N_1+N_2,\qquad p_k:M/N_k \rightarrow M/(N_1+N_2)$$
 
-respectively, and $\Delta, \Delta'$ are the morphisms defined respectively by the formulas
+and $\Delta, \Delta'$ are the morphisms defined by
 
 $$\Delta(x)=(x,x),\qquad \Delta'(x+(N_1\cap N_2))=(x+N_1,x+N_2)$$
-.
+
 :::
 
-The proof of this is a simple computation, so we omit it. In any case, to explain the first exact sequence, since
+The proof is a simple computation, so we omit it, but let us explain the first exact sequence. Since
 
 $$N_1\oplus N_2=\{(x_1,x_2)\mid x_k\in N_k\}$$
 
-no matter how, inside $M$, $N_1$ and $N_2$ are situated, the elements of $N_1$ and $N_2$ appear inside $N_1\oplus N_2$ as elements of the form $(x_1,0)$ and $(0,x_2)$ respectively, and therefore they are treated as distinct. In particular, even if $x\in N_1\cap N_2$, as long as $x$ is not $0$, $x\in N_1$ and $x\in N_2$ are different elements inside $N_1\oplus N_2$. However, through
+elements of $N_1$ and $N_2$ appear in $N_1\oplus N_2$ in the form $(x_1,0)$ and $(0,x_2)$ respectively, and are therefore treated as distinct no matter how $N_1$ and $N_2$ sit inside $M$. In particular, even if $x\in N_1\cap N_2$, the elements $x\in N_1$ and $x\in N_2$ are different in $N_1\oplus N_2$ unless $x$ is $0$. But once we map to $N_1+N_2$ via
 
 $$i_1-i_2:N_1\oplus N_2 \rightarrow N_1+N_2;\qquad (x_1,x_2)\mapsto x_1-x_2$$
 
-once we send this to $N_1+N_2$, the elements treated as distinct in this way must have image $0$, and therefore the kernel of $i_1-i_2$ is exactly $N_1\cap N_2$.
+the elements distinguished in this way must have image $0$, so the kernel of $i_1-i_2$ is exactly $N_1\cap N_2$.
 
-Meanwhile, we make the following definition.
+We also make the following definition.
 
 ::: Definition 8
-For any $A$-module $M$ and two submodules $N_1, N_2$ of $M$, if $M$ is the direct sum of $N_1$ and $N_2$, we call $N_1,N_2$ *supplementary submodules* of each other. If a submodule $N$ of $M$ has a supplementary submodule, we call $N$ a *direct summand* of $M$.
+Let $N_1, N_2$ be two submodules of an $A$-module $M$. If $M$ is the direct sum of $N_1$ and $N_2$, we call $N_1,N_2$ *supplementary submodules* of each other. If a submodule $N$ of $M$ has a supplementary submodule, we call $N$ a *direct summand* of $M$.
 :::
 
-That is, in such a situation, $N_1+N_2=M$ and $N_1\cap N_2=0$. Then using this, one can check that the restriction of the canonical morphism $M \rightarrow M/N_1$ to $N_2$ is an isomorphism, and similarly that the restriction of $M \rightarrow M/N_2$ to $N_1$ is an isomorphism.
+In this situation we have $N_1+N_2=M$ and $N_1\cap N_2=0$. Using this, one can check that the canonical morphism $M \rightarrow M/N_1$ restricts to an isomorphism on $N_2$, and similarly that $M \rightarrow M/N_2$ restricts to an isomorphism on $N_1$.
 
 ## Split Exact Sequences
 
-Finally, before defining a split exact sequence, we introduce the following lemma. Its proof can be found in [\[Homological Algebra\] §Diagram chasing, ⁋Proposition 1](/en/math/homological_algebra/diagram_chasing#prop1){: data-lid="krlzt" }.
+Before defining split exact sequences, we introduce the following lemma. Its proof can be found in [\[Homological Algebra\] §Diagram chasing, ⁋Proposition 1](/en/math/homological_algebra/diagram_chasing#prop1){: data-lid="krlzt" }.
 
 ::: Lemma 9 (Four lemma)
-Suppose a commutative diagram whose rows are exact
+Consider a commutative diagram with exact rows
 
 {% diagram Math/Multilinear_Algebra/Exact_Sequences-1.svg width="15.65em" alt="Four_lemma" %}
 
-is given, and assume that $\alpha$ is surjective and $\delta$ is injective. Then
+and assume that $\alpha$ is surjective and $\delta$ is injective. Then
 
 1. If $\gamma$ is surjective, then $\beta$ is also surjective.
 2. If $\beta$ is injective, then $\gamma$ is also injective.
 :::
 
-We now define a split exact sequence via the following proposition. A split exact sequence means an exact sequence of the form
+We now define split exact sequences via the following proposition. A split exact sequence is an exact sequence of the form
 
 $$0\rightarrow N_1\hookrightarrow N_1\oplus N_2\twoheadrightarrow N_2 \rightarrow 0$$
 
-and to spell this out precisely, we have the following.
+and the precise meaning of this is as follows.
 
 ::: Proposition 10
 For an exact sequence of $A$-modules
 
 $$0\rightarrow M \overset{u}{\rightarrow}L \overset{v}{\rightarrow}N \rightarrow 0$$
 
-the following conditions are all equivalent.
+the following conditions are equivalent.
 
-1. For $u$, there exists a linear retraction $r:L \rightarrow M$. ([\[Set Theory\] §Retraction and Section, ⁋Definition 2](/en/math/set_theory/retraction_and_section#def2){: data-lid="1ffj4" })
-2. For $v$, there exists a linear section $s:N \rightarrow L$. ([\[Set Theory\] §Retraction and Section, ⁋Definition 2](/en/math/set_theory/retraction_and_section#def2){: data-lid="eq9gr" })
+1. There exists a linear retraction $r:L \rightarrow M$ of $u$. ([\[Set Theory\] §Retraction and Section, ⁋Definition 2](/en/math/set_theory/retraction_and_section#def2){: data-lid="1ffj4" })
+2. There exists a linear section $s:N \rightarrow L$ of $v$. ([\[Set Theory\] §Retraction and Section, ⁋Definition 2](/en/math/set_theory/retraction_and_section#def2){: data-lid="eq9gr" })
 3. There exists an isomorphism $\alpha: L \rightarrow M\oplus N$ making the following diagram commute:
     
     {% diagram Math/Multilinear_Algebra/Exact_Sequences-2.svg width="21.21em" alt="splitting_sequence" %}
@@ -178,7 +174,7 @@ the following conditions are all equivalent.
 ::: Proof
 First assume condition 3. Then setting $r=\pr_M\circ\alpha$ gives condition 1, and similarly, composing the canonical inclusion $i_N: N \rightarrow M\oplus N$ with $\alpha^{-1}$ and setting $s=\alpha^{-1}\circ i_N$ gives condition 2.
 
-For the remaining directions, we assume conditions 1 and 2 respectively and prove condition 3. If condition 1 holds, we define $\alpha:L \rightarrow M\oplus N$ by $z\mapsto (r(z), v(z))$, and if condition 2 holds, we define $\beta: M\oplus N \rightarrow L$ by $(x,y)\mapsto u(x)+s(y)$. Then by [Lemma 9](#lem9){: data-lid="0num7" }, one sees that $\alpha,\beta^{-1}$ define the isomorphism required in condition 3.
+For the remaining directions, we show that each of conditions 1 and 2 implies condition 3. If condition 1 holds, we define $\alpha:L \rightarrow M\oplus N$ by $z\mapsto (r(z), v(z))$, and if condition 2 holds, we define $\beta: M\oplus N \rightarrow L$ by $(x,y)\mapsto u(x)+s(y)$. Then by [Lemma 9](#lem9){: data-lid="0num7" }, $\alpha$ and $\beta^{-1}$ respectively give the isomorphism required in condition 3.
 :::
 
 ---

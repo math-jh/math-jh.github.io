@@ -1,7 +1,7 @@
 ---
 title: "Intersection Product"
 description: "We cover the definition and properties of the intersection product. We define the intersection product on Chow groups and explore concrete computational examples using intersection multiplicities and the Tor formula."
-excerpt: "The intersection product on Chow groups"
+excerpt: "The intersection product on Chow groups and the moving lemma"
 
 categories: [Math / Algebraic Varieties]
 permalink: /en/math/algebraic_varieties/intersection_product

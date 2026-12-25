@@ -1,7 +1,7 @@
 ---
 title: "Limits of Sequences"
-description: "Defines sequence convergence via the epsilon-N criterion and establishes boundedness, limit laws, the squeeze theorem, and the ratio test. Covers standard limits, Euler's number, the monotone convergence theorem, and subsequences."
-excerpt: "Sequence convergence, limit laws, standard limits and e, monotone convergence"
+description: "We give the epsilon-N definition of the limit of a sequence and discuss boundedness, the limit laws, the squeeze theorem, and the ratio test. We then cover standard limits, Euler's number e, the monotone convergence theorem, and subsequences."
+excerpt: "The limit of a sequence, the limit laws, the squeeze theorem, Euler's number e, and the monotone convergence theorem"
 
 categories: [Math / Calculus]
 permalink: /en/math/calculus/sequences
@@ -15,23 +15,23 @@ translation_source: antigravity-gemini-3.8-flash-high
 last_polished_at: 2026-11-22T03:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-Before starting calculus in earnest, we first define the limit of a sequence. Here, a *sequence* $(a_n)$ is a function assigning a real number to each natural number, that is, $a : \mathbb{N} \rightarrow \mathbb{R}$, viewed as the list of its values $a_1, a_2, a_3, \ldots$. In [§Limits of Functions](/en/math/calculus/functions_and_limits){: data-lid="wfvsa" }, we already examined how a function behaves as $x \rightarrow \infty$; the limit of a sequence can be thought of as its discrete version, where the variable takes only natural-number values and we only consider $n \rightarrow \infty$.
+Before starting calculus in earnest, we define the limit of a sequence. A *sequence* $(a_n)$ is a function $a : \mathbb{N} \rightarrow \mathbb{R}$ assigning a real number to each natural number, viewed as the list of its values $a_1, a_2, a_3, \ldots$. In [§Limits of Functions](/en/math/calculus/functions_and_limits){: data-lid="wfvsa" }, we already examined how a function behaves as $x \rightarrow \infty$. The limit of a sequence can be thought of as the discrete version of this, in which the variable takes only natural-number values and we consider only $n \rightarrow \infty$.
 
 ## Convergence of Sequences
 
 ::: Definition 1
-For a real sequence $(a_n)_{n=1}^\infty$ and a real number $L$, if for every $\epsilon>0$ there exists a natural number $N$ such that
+Let $(a_n)_{n=1}^\infty$ be a real sequence and $L$ a real number. If for every $\epsilon>0$ there exists a natural number $N$ such that
 
 $$n>N \implies \lvert a_n-L \rvert<\epsilon$$
 
-holds, then we call $L$ the *limit*, as $n \rightarrow \infty$, of $a_n$, and write $\lim_{n\rightarrow\infty} a_n=L$.
+then we call $L$ the *limit* of $a_n$ as $n \rightarrow \infty$, and write $\lim_{n\rightarrow\infty} a_n=L$.
 :::
 
-This definition is taken almost verbatim from [§Limits of Functions, ⁋Definition 14](/en/math/calculus/functions_and_limits#def14){: data-lid="dcvlc" }. Since the variable of a sequence is a natural number, and the natural numbers are discretely distributed, a limit toward a particular natural number (for instance, $2$) is meaningless, and only this definition in the direction of $+\infty$ makes sense.
+This definition is taken almost verbatim from [§Limits of Functions, ⁋Definition 14](/en/math/calculus/functions_and_limits#def14){: data-lid="dcvlc" }. The variable of a sequence ranges over the natural numbers, which are discrete, so a limit toward a particular natural number (for instance, $2$) has no meaning. Only this definition, in the direction of $+\infty$, makes sense.
 
-By the nature of this definition, proofs of limits can be carried out in much the same way as proofs for limits of functions. For example, we can verify the limit $a_n=1/n \rightarrow 0$ by noting that for any $\epsilon>0$, if we arrange $N>1/\epsilon$ by choosing $N$ accordingly, then whenever $n>N$ for a natural number $n$, the inequality $1/n<1/N<\epsilon$ holds. A minor variant is when a sequence diverges to infinity; for instance, divergence to positive infinity can be expressed using [§Limits of Functions, ⁋Definition 13](/en/math/calculus/functions_and_limits#def13){: data-lid="tk37e" } by requiring that for every $M$, the implication $n>N \implies a_n>M$ holds for some $N$. However, there also exist sequences that neither converge nor diverge to infinity ([Example 11](#ex11){: data-lid="9lhgt" }).
+Because the definition has this form, limits of sequences can be proved in much the same way as limits of functions. For example, to verify that $a_n=1/n \rightarrow 0$, given any $\epsilon>0$ we choose $N$ with $N>1/\epsilon$. Then $1/n<1/N<\epsilon$ for every natural number $n>N$. A slight variant is divergence to infinity. For instance, following [§Limits of Functions, ⁋Definition 13](/en/math/calculus/functions_and_limits#def13){: data-lid="tk37e" }, a sequence diverges to positive infinity if for every $M$ there exists $N$ such that $n>N \implies a_n>M$. However, there are also sequences that neither converge nor diverge to infinity ([Example 11](#ex11){: data-lid="9lhgt" }).
 
-As explained above, the basic properties of convergent sequences are mostly obtained by carrying over the proofs from limits of functions directly. For instance, for the following proposition, it suffices to proceed in the same way as in the proof of [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="b9w9q" }.
+As explained above, most basic properties of convergent sequences are obtained by carrying over the proofs for limits of functions directly. The following proposition, for instance, is proved in the same way as [§Limits of Functions, ⁋Proposition 5](/en/math/calculus/functions_and_limits#prop5){: data-lid="b9w9q" }.
 
 ::: Proposition 2 (Limit laws for sequences)
 Suppose two sequences $a_n$ and $b_n$ converge, and let their limits be
@@ -43,70 +43,70 @@ Then:
 1. $\lim (a_n+b_n)=L+M$,
 2. for any constant $c$, $\lim c a_n=cL$,
 3. $\lim a_n b_n=LM$,
-4. if $M \neq 0$ and for all $n$ we have $b_n \neq 0$, then $\lim a_n/b_n=L/M$.
+4. if $M \neq 0$ and $b_n \neq 0$ for all $n$, then $\lim a_n/b_n=L/M$.
 :::
 
 ## Properties of Limits
 
-For a sequence $(a_n)$, if there exists a real number $M$ such that $a_n \leq M$ for all $n$, we say that $(a_n)$ is *bounded above*, and if there exists a real number $m$ such that $m \leq a_n$ for all $n$, we say that it is *bounded below*. If $(a_n)$ is both bounded above and bounded below, we say that $(a_n)$ is *bounded*. Equivalently, $(a_n)$ is bounded if and only if there exists a positive number $M$ such that $\lvert a_n\rvert \leq M$ for all $n$. Since a convergent sequence always clusters near the point to which it converges except for finitely many initial terms, it is bounded.
+A sequence $(a_n)$ is *bounded above* if there exists a real number $M$ such that $a_n \leq M$ for all $n$, and *bounded below* if there exists a real number $m$ such that $m \leq a_n$ for all $n$. If $(a_n)$ is bounded both above and below, we say that $(a_n)$ is *bounded*. Equivalently, there exists a positive number $M$ such that $\lvert a_n\rvert \leq M$ for all $n$. Apart from finitely many initial terms, a convergent sequence always stays near its limit, so it is bounded.
 
 ::: Proposition 3
 Every convergent sequence is bounded.
 :::
 ::: Proof
-If $a_n \rightarrow L$, then for $\epsilon=1$ we may choose a corresponding $N$ so that for $n>N$, we have $\lvert a_n\rvert \leq \lvert L\rvert+1$. Including the remaining finitely many terms and setting $M=\max\{\lvert a_1\rvert, \ldots, \lvert a_N\rvert, \lvert L\rvert+1\}$, we see that for all $n$, $\lvert a_n\rvert \leq M$.
+If $a_n \rightarrow L$, let $N$ correspond to $\epsilon=1$, so that $\lvert a_n\rvert \leq \lvert L\rvert+1$ for $n>N$. To account for the remaining finitely many terms, set $M=\max\{\lvert a_1\rvert, \ldots, \lvert a_N\rvert, \lvert L\rvert+1\}$. Then $\lvert a_n\rvert \leq M$ for all $n$.
 :::
 
-In the same way, the following is the sequence version of [§Limits of Functions, ⁋Proposition 8](/en/math/calculus/functions_and_limits#prop8){: data-lid="ocpzi" }.
+Similarly, the following is the sequence version of [§Limits of Functions, ⁋Proposition 8](/en/math/calculus/functions_and_limits#prop8){: data-lid="ocpzi" }.
 
 ::: Proposition 4 (Squeeze theorem)
-If for all sufficiently large $n$ we have $a_n \leq c_n \leq b_n$, and $a_n \rightarrow L$ and $b_n \rightarrow L$, then $c_n \rightarrow L$.
+If $a_n \leq c_n \leq b_n$ for all sufficiently large $n$, and $a_n \rightarrow L$ and $b_n \rightarrow L$, then $c_n \rightarrow L$.
 :::
 
 Using this, we obtain the following simple yet useful result.
 
 ::: Proposition 5 (Ratio test)
-If a real sequence $a_n$ is such that for all $n$ we have $a_n>0$, and the sequence $a_{n+1}/a_n$ of ratios of consecutive terms converges to a value less than $1$, say $L$, then $a_n \rightarrow 0$.
+Let $a_n$ be a real sequence with $a_n>0$ for all $n$. If the sequence $a_{n+1}/a_n$ of ratios of consecutive terms converges to a value $L$ less than $1$, then $a_n \rightarrow 0$.
 :::
 ::: Proof
-If we choose $L<r<1$, then for this $r$ and sufficiently large $n\geq N$, we have $a_{n+1}/a_n<r$, and hence $a_{N+k}<r^k a_N$. For $0<r<1$, we can show that $r^k \rightarrow 0$ ([Example 6](#ex6){: data-lid="c775e" }), and applying the squeeze theorem yields $a_n \rightarrow 0$.
+Choose $r$ with $L<r<1$. For sufficiently large $n\geq N$ we have $a_{n+1}/a_n<r$, and hence $a_{N+k}<r^k a_N$. For $0<r<1$ one can show that $r^k \rightarrow 0$ ([Example 6](#ex6){: data-lid="c775e" }), so the squeeze theorem yields $a_n \rightarrow 0$.
 :::
 
-Including the limit $r^k\rightarrow 0$ ($0<r<1$) that we used only as an assertion in the proof above, in the following example we collect results frequently used in actual computations.
+The following example collects results that are frequently used in actual computations, including the limit $r^k\rightarrow 0$ ($0<r<1$), which we merely asserted in the proof above.
 
 ::: Example 6
 The following are basic examples of limits of sequences.
 
-1. For $p>0$, we have $1/n^p \rightarrow 0$. When $p \geq 1$, for $n \geq 1$ we have $n^p \geq n$, so $0<1/n^p \leq 1/n \rightarrow 0$, and the result follows by applying [Proposition 4](#prop4){: data-lid="69e6c" }. When $0<p<1$, for any $\epsilon>0$, if we choose a value satisfying $N>\epsilon^{-1/p}$ for $N$, then for $n>N$ we have $n^p>1/\epsilon$, that is, $1/n^p<\epsilon$, so the result follows directly from [Definition 1](#def1){: data-lid="6m9ua" }.
+1. For $p>0$, we have $1/n^p \rightarrow 0$. If $p \geq 1$, then $n^p \geq n$ for $n \geq 1$, so $0<1/n^p \leq 1/n \rightarrow 0$, and the result follows from [Proposition 4](#prop4){: data-lid="69e6c" }. If $0<p<1$, then for any $\epsilon>0$ we choose $N$ with $N>\epsilon^{-1/p}$. For $n>N$ we have $n^p>1/\epsilon$, that is, $1/n^p<\epsilon$, so the result follows directly from [Definition 1](#def1){: data-lid="6m9ua" }.
 2. More generally, the limit of a ratio of polynomials of the same degree is determined by the ratio of their leading terms. Dividing both the numerator and the denominator of
 
    $$\frac{a_k n^k+\cdots}{b_k n^k+\cdots}$$
 
-   by $n^k$ leaves each consisting of finitely many $1/n^j$ terms and a constant term. Then, since $1/n^j \rightarrow 0$, we see that the numerator and denominator converge to their respective leading coefficients. If the denominator has larger degree than the numerator, then [Proposition 4](#prop4){: data-lid="85hro" } together with item 1 above shows that this ratio converges to $0$; similarly, if the numerator has larger degree than the denominator, we see that this ratio diverges.
-3. If $\lvert r\rvert<1$, then $r^n \rightarrow 0$. The case $r=0$ is trivial since the sequence is identically $0$, so assume $r \neq 0$ and, for a suitable $h>0$, write $\lvert r\rvert=1/(1+h)$. By the binomial theorem, $(1+h)^n \geq 1+nh$, and therefore
+   by $n^k$ leaves a constant term and finitely many $1/n^j$ terms in each. Since $1/n^j \rightarrow 0$, the numerator and the denominator converge to their respective leading coefficients. If the denominator has larger degree than the numerator, then [Proposition 4](#prop4){: data-lid="85hro" } together with item 1 above shows that the ratio converges to $0$. Similarly, if the numerator has larger degree than the denominator, the ratio diverges.
+3. If $\lvert r\rvert<1$, then $r^n \rightarrow 0$. The case $r=0$ is trivial since the sequence is identically $0$, so assume $r \neq 0$ and write $\lvert r\rvert=1/(1+h)$ for a suitable $h>0$. By the binomial theorem, $(1+h)^n \geq 1+nh$, and therefore
 
     $$\lvert r\rvert^n=\frac{1}{(1+h)^n} \leq \frac{1}{1+nh} \rightarrow 0$$
 
-    Here, the final convergence uses the result of item 2 above. If $r=1$, then this sequence is always $1$ and trivially converges to $1$; similarly, if $\lvert r\rvert>1$, writing $\lvert r\rvert=1+h$ gives
+    Here the final convergence uses item 2 above. If $r=1$, the sequence is constantly $1$ and trivially converges to $1$. If $\lvert r\rvert>1$, we similarly write $\lvert r\rvert=1+h$ to get
 
     $$\lvert r\rvert^n =(1+h)^n \geq 1+nh$$
 
-    so for any $M$, taking $n$ sufficiently large makes $\lvert r\rvert^n$ greater than $M$, and hence $\lvert r\rvert^n$ diverges.
+    so for any $M$, we can make $\lvert r\rvert^n$ greater than $M$ by taking $n$ sufficiently large, and hence $\lvert r\rvert^n$ diverges.
 4. We have $n^{1/n} \rightarrow 1$. To verify this, set $n^{1/n}=1+h_n$ ($h_n \geq 0$). By the binomial theorem,
 
    $$n=(1+h_n)^n \geq \binom{n}{2}h_n^2=\frac{n(n-1)}{2}h_n^2$$
 
    so for $n \geq 2$ we have $h_n^2 \leq 2/(n-1) \rightarrow 0$, that is, $h_n \rightarrow 0$.
-5. For $r>1$ and $p>0$, we have $n^p/r^n \rightarrow 0$. By [Proposition 5](#prop5){: data-lid="7cuk8" }, this follows immediately since the ratio of consecutive terms satisfies
+5. For $r>1$ and $p>0$, we have $n^p/r^n \rightarrow 0$. This follows immediately from [Proposition 5](#prop5){: data-lid="7cuk8" }, since the ratio of consecutive terms satisfies
 
     $$\frac{(n+1)^p}{r^{n+1}}\cdot\frac{r^n}{n^p}=\frac{1}{r}\left(1+\frac{1}{n}\right)^p \rightarrow \frac{1}{r}<1$$
 
-6. Similarly, for $r>1$, the ratio of consecutive terms of the sequence $r^n/n!$ is $r/(n+1) \rightarrow 0<1$, so its limit is $0$ for the same reason.
+6. Similarly, for $r>1$, the ratio of consecutive terms of the sequence $r^n/n!$ is $r/(n+1) \rightarrow 0<1$, so the sequence converges to $0$ for the same reason.
 :::
 
 ## Monotone Convergence Theorem
 
-Proving the next proposition requires knowledge of analysis, so we cannot prove it at present; broadly speaking, it essentially shares the same roots as the intermediate value theorem and the extreme value theorem. As with those results, even though we cannot give a rigorous proof right now, the result itself is useful, so we accept it in advance.
+Proving the next proposition requires some analysis, so we cannot prove it at this point. Broadly speaking, it has the same roots as the intermediate value theorem and the extreme value theorem. As with those theorems, we cannot give a rigorous proof now, but the result itself is useful, so we accept it in advance.
 
 ::: Proposition 7 (Monotone convergence)
 Every increasing sequence that is bounded above converges, and every decreasing sequence that is bounded below converges.
@@ -117,7 +117,7 @@ The most useful application of this is the following proof of the existence of *
 ::: Example 8 (Euler's number $e$)
 The sequence $a_n=(1+1/n)^n$ is increasing and bounded above, and therefore converges by [Proposition 7](#prop7){: data-lid="c0wkx" }.
 
-First, let us show that this sequence is increasing. If we apply the arithmetic–geometric mean inequality to $n$ copies of $1+1/n$ and one copy of $1$, the arithmetic mean is
+First, let us show that this sequence is increasing. We apply the inequality of arithmetic and geometric means to $n$ copies of $1+1/n$ and one copy of $1$. The arithmetic mean is
 
 $$\frac{n(1+1/n)+1}{n+1}=\frac{n+2}{n+1}=1+\frac{1}{n+1}$$
 
@@ -125,9 +125,9 @@ and the geometric mean is $((1+1/n)^n\cdot 1)^{1/(n+1)}=a_n^{1/(n+1)}$, so
 
 $$a_n \leq \left(1+\frac{1}{n+1}\right)^{n+1}=a_{n+1}$$
 
-and moreover, by the equality condition, since the $n+1$ numbers are not all equal, we obtain the *strict* inequality $a_n<a_{n+1}$.
+Moreover, since the $n+1$ numbers are not all equal, the equality condition gives the *strict* inequality $a_n<a_{n+1}$.
 
-Now, to show that this sequence is bounded above, we observe from the binomial theorem that
+To show that this sequence is bounded above, observe that by the binomial theorem
 
 $$a_n=\sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^k}$$
 
@@ -150,24 +150,24 @@ When analyzing whether a sequence converges, it is useful to consider a new sequ
 Given a sequence $(a_n)$ and a strictly increasing sequence of natural numbers $n_1<n_2<n_3<\cdots$, we call the new sequence $(a_{n_k})_{k\geq 1}$ a *subsequence* of $(a_n)$.
 :::
 
-In other words, we select terms from the sequence $a_n$ by *skipping* some while preserving the order of the indices. It is intuitively clear that if the original sequence converges to some value, then its subsequences should also converge to the same value.
+In other words, we pick terms of the sequence $a_n$, *skipping* some while preserving the order of the indices. It is intuitively clear that if the original sequence converges to some value, then so do its subsequences.
 
 ::: Proposition 10
 If a sequence $a_n$ converges to $L$, then every subsequence $(a_{n_k})$ also converges to $L$.
 :::
 
 ::: Proof
-For any $\epsilon>0$, we can ensure that $n \geq N$ implies $\lvert a_n-L\rvert<\epsilon$ by choosing a suitable $N$. Then by definition we have $n_k \geq k$, so whenever $k \geq N$ we have $n_k \geq N$, and hence
+Given any $\epsilon>0$, choose $N$ such that $\lvert a_n-L\rvert<\epsilon$ whenever $n \geq N$. By definition $n_k \geq k$, so if $k \geq N$, then $n_k \geq N$, and hence
 
 $$\lvert a_{n_k}-L\rvert<\epsilon$$
 
 That is, $a_{n_k} \rightarrow L$.
 :::
 
-This proposition is more useful for showing that a sequence does *not* converge than for showing that it converges. This is because, by its contrapositive, if there exist two subsequences with different limits, then the original sequence $(a_n)$ does not converge.
+This proposition is more useful for showing that a sequence does *not* converge than for showing that it does. By its contrapositive, if there are two subsequences with different limits, then the original sequence $(a_n)$ does not converge.
 
 ::: Example 11 (A divergent sequence)
-Consider the sequence $a_n=(-1)^n$. Since the even-indexed subsequence $a_{2k}=1 \rightarrow 1$ and the odd-indexed subsequence $a_{2k-1}=-1 \rightarrow -1$ have different limits, by [Proposition 10](#prop10){: data-lid="wjqkt" }, $(a_n)$ diverges.
+Consider the sequence $a_n=(-1)^n$. The even-indexed subsequence $a_{2k}=1 \rightarrow 1$ and the odd-indexed subsequence $a_{2k-1}=-1 \rightarrow -1$ have different limits, so $(a_n)$ diverges by [Proposition 10](#prop10){: data-lid="wjqkt" }.
 :::
 
 ---

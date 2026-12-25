@@ -1,7 +1,7 @@
 ---
 title: "Group Action"
-description: "We examine how monoids and groups act on sets, covering the definitions of left and right actions and explaining the relationship between the two actions via the opposite magma."
-excerpt: "Group action"
+description: "We define left and right actions of monoids and groups on sets and relate the two via the opposite magma. We then cover stabilizers and fixers, inner automorphisms, and the orbit-stabilizer theorem."
+excerpt: "Left and right actions, stabilizers and fixers, and the orbit-stabilizer theorem"
 
 categories: [Math / Algebraic Structures]
 permalink: /en/math/algebraic_structures/group_actions
@@ -15,37 +15,37 @@ translation_source: kimi-cli
 last_polished_at: 2026-09-08T11:15:05+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-One effective strategy when dealing with complex algebraic structures is to study how a given algebraic object acts on other algebraic objects, rather than analyzing the structure directly. We are particularly interested in group actions; as always, we first consider the slightly more general case of a monoid acting on a set.
+An effective strategy for dealing with a complicated algebraic structure is to study how it acts on other algebraic objects instead of analyzing it directly. We are mainly interested in group actions, but as usual we begin with the slightly more general case of a monoid acting on a set.
 
 ## Monoid acting on a set
 
 ::: Definition 1
-Fix a monoidal category $(\mathcal{A},\otimes, I)$ and a monoid object $(A,\cdot, 1)$ in $\mathcal{A}$. A morphism $\rho: A\otimes E\rightarrow E$ is called a *left action* of $A$ defined on an object $E\in\obj(\mathcal{A})$ if the following two diagrams both commute.
+Fix a monoidal category $(\mathcal{A},\otimes, I)$ and a monoid object $(A,\cdot, 1)$ in $\mathcal{A}$. A morphism $\rho: A\otimes E\rightarrow E$ is called a *left action* of $A$ on an object $E\in\obj(\mathcal{A})$ if the following two diagrams commute.
 
 {% diagram Math/Algebraic_Structures/Group_Actions-1.svg width="31.95em" alt="left_module" %}
 
-Here $I\otimes E \rightarrow E$ is the left unitor. We write this situation as $A\circlearrowright E$.
+Here $I\otimes E \rightarrow E$ is the left unitor. We denote this situation by $A\circlearrowright E$.
 
-Similarly, a morphism $\rho: E\otimes A\rightarrow E$ is called a *right action* of $A$ defined on an object $E\in\obj(\mathcal{A})$ if the following two diagrams both commute.
+Similarly, a morphism $\rho: E\otimes A\rightarrow E$ is called a *right action* of $A$ on an object $E\in\obj(\mathcal{A})$ if the following two diagrams commute.
 
 {% diagram Math/Algebraic_Structures/Group_Actions-2.svg width="31.95em" alt="right_module" %}
 
-Likewise $E\otimes I \rightarrow E$ is the right unitor. We write this situation as $E \circlearrowleft A$.
+Likewise, $E\otimes I \rightarrow E$ is the right unitor. We denote this situation by $E \circlearrowleft A$.
 :::
 
-Fix a monoid object $(M,\cdot,1)$ in the monoidal category $(\Set,\times, I)$. Then through this we can consider a left action of $M$ defined on an arbitrary set $E$. Swapping the order of factors as $M\times E\cong E\times M$ and applying [\[Set Theory\] §Product of Sets, ⁋Proposition 4](/en/math/set_theory/product_of_sets#prop4){: data-lid="ed0je" } yields
+Fix a monoid object $(M,\cdot,1)$ in the monoidal category $(\Set,\times, I)$. We can then consider left actions of $M$ on an arbitrary set $E$. Interchanging the factors via $M\times E\cong E\times M$ and applying [\[Set Theory\] §Product of Sets, ⁋Proposition 4](/en/math/set_theory/product_of_sets#prop4){: data-lid="ed0je" } yields
 
 $$\Hom_\Set(M\times E,E)\cong\Hom_\Set(M,\Hom_\Set(E,E))\cong\Hom_\Set(M, \End(E))$$
 
-so any left action defines a function $M \rightarrow \End(E)$. The commutativity of the two diagrams in [Definition 1](#def1){: data-lid="v3htj" } is then equivalent to this function being a monoid homomorphism.
+so every left action determines a function $M \rightarrow \End(E)$. The two diagrams in [Definition 1](#def1){: data-lid="v3htj" } commute precisely when this function is a monoid homomorphism.
 
-In other words, saying that $M$ acts on $E$ from the left means that for arbitrary $\alpha,\beta\in M$ and $x\in E$, the identities
+In other words, $M$ acts on $E$ from the left precisely when the identities
 
 $$(\alpha\beta)\cdot x=\alpha\cdot(\beta\cdot x),\qquad e\cdot x=x$$
 
-hold.
+hold for all $\alpha,\beta\in M$ and $x\in E$.
 
-In general, we consider the case where a given object acts on another from the left as above, but sometimes acting from the right is also natural. By the following definition, these are in fact the same.
+We usually consider objects acting from the left, as above, but sometimes it is more natural to act from the right. The following definition shows that the two notions are in fact the same.
 
 ::: Definition 2
 For an arbitrary magma $(M,\ast)$, the *opposite magma* $(M^\op,\ast^\op)$ of $M$ is the magma defined as follows.
@@ -54,14 +54,14 @@ For an arbitrary magma $(M,\ast)$, the *opposite magma* $(M^\op,\ast^\op)$ of $M
 2. For arbitrary $x,y\in M^\op$, $x\ast^\op y$ is defined to be $y\ast x$.
 :::
 
-Then one verifies that a right $M$-action is the same as a left $M^\op$-action. Rewriting this, we have
+One checks that a right $M$-action is the same thing as a left $M^\op$-action. Written out, this says
 
 $$x\cdot(\beta\alpha)=(x\cdot\beta)\cdot\alpha,\qquad x\cdot e=x$$
 
-In this way, left actions and right actions differ only in notation and essentially have the same meaning. Therefore, when developing the general theory in what follows, we assume that every action is a left action.
+Thus left and right actions differ only in notation, not in substance. When developing the general theory below, we therefore take every action to be a left action.
 
 ::: Example 3
-Suppose a monoid $M$ acts on a set $E$. Then there is a natural $M$-action on $\mathcal{P}(E)$ as well. For arbitrary $\alpha\in M$ and $A\in \mathcal{P}(E)$, define $\alpha\cdot A$ by
+Suppose a monoid $M$ acts on a set $E$. Then $\mathcal{P}(E)$ also carries a natural $M$-action. For $\alpha\in M$ and $A\in \mathcal{P}(E)$, define $\alpha\cdot A$ by
 
 $$\alpha\cdot A=\{\alpha\cdot a\mid a\in A\}$$
 
@@ -72,76 +72,76 @@ $$(\alpha\beta)\cdot A=\{(\alpha\beta)\cdot a\mid a\in A\}=\{\alpha\cdot(\beta\c
 and $e\cdot A=\{e\cdot a\mid a\in A\}=A$, so this defines an $M$-action on $\mathcal{P}(E)$.
 :::
 
-For convenience of discussion, we make the following definition.
+For convenience, we introduce the following terminology.
 
 ::: Definition 4
-When a monoid $M$ defines a left action on a set $E$, we call $E$ together with this action a (left) $M$-set.
+When a monoid $M$ acts on a set $E$ from the left, we call $E$ together with this action a (left) $M$-set.
 :::
 
 ## $M$-set homomorphism
 
 ::: Definition 5
-Suppose a monoid $M$ is fixed, and let $E,E'$ be $M$-sets. A function $f:E\rightarrow E'$ is called an *$M$-set homomorphism* if for all $x\in E$ and $\alpha\in M$,
+Fix a monoid $M$, and let $E,E'$ be $M$-sets. A function $f:E\rightarrow E'$ is called an *$M$-set homomorphism* if
 
 $$f(\alpha\cdot x)=\alpha\cdot f(x)$$
 
-holds.
+for all $x\in E$ and $\alpha\in M$.
 :::
 
-It is easy to verify that the composition of $M$-set homomorphisms is an $M$-set homomorphism, and that the identity function is an $M$-set homomorphism. That is, the collection of (left) $M$-sets forms a category, which we denote by $\lset{M}$.
+It is easy to verify that a composition of $M$-set homomorphisms is again an $M$-set homomorphism, and that the identity function is an $M$-set homomorphism. Hence (left) $M$-sets form a category, which we denote by $\lset{M}$.
 
-Fix an arbitrary monoid homomorphism $\phi:M \rightarrow M'$. Then for any $M'$-set $E$, we can regard $E$ as an $M$-set via the composition
+Fix a monoid homomorphism $\phi:M \rightarrow M'$. For any $M'$-set $E$, we can regard $E$ as an $M$-set via the composition
 
 $$M\overset{\phi}{\rightarrow}M'\overset{\rho}{\rightarrow}\End(E)$$
 
-Let us write the action defined in this way as $\phi^\ast\rho$. Then explicitly, $\phi^\ast\rho$ is the action defined by
+We denote the resulting action by $\phi^\ast\rho$. Explicitly, $\phi^\ast\rho$ is given by
 
 $$(\phi^\ast\rho)(\alpha)(x)=\rho(\phi(\alpha))(x)$$
 
-for arbitrary $\alpha\in M$ and $x\in E$. Now suppose two $M'$-actions $\rho:M' \rightarrow \End(E)$ and $\rho':M' \rightarrow \End(E')$ are given, and an $M'$-set homomorphism $f:E \rightarrow E'$ between them is given. Then for arbitrary $\alpha\in M$ and $x\in E$,
+for $\alpha\in M$ and $x\in E$. Now let $\rho:M' \rightarrow \End(E)$ and $\rho':M' \rightarrow \End(E')$ be two $M'$-actions, and let $f:E \rightarrow E'$ be an $M'$-set homomorphism between them. Then for all $\alpha\in M$ and $x\in E$, we have
 
 $$f((\phi^\ast\rho)(\alpha)(x))=f(\rho(\phi(\alpha))(x))=\rho'(\phi(\alpha))(f(x))=(\phi^\ast\rho')(\alpha)(f(x))$$
 
-holds. That is, any monoid homomorphism $\phi:M \rightarrow M'$ defines a functor from $\lset{M'}$ to $\lset{M}$. In particular, if $\iota$ is the inclusion of a submonoid, this is the restriction of a monoid action.
+Thus every monoid homomorphism $\phi:M \rightarrow M'$ defines a functor from $\lset{M'}$ to $\lset{M}$. In particular, when $\iota$ is the inclusion of a submonoid, this amounts to restricting the monoid action.
 
-On the other hand, if $(E_i)$ is a collection of $M$-sets, then defining an action of $M$ on their product $\prod E_i$ via the formula
+If $(E_i)$ is a collection of $M$-sets, we can define an action of $M$ on their product $\prod E_i$ by
 
 $$\alpha\cdot(x_i)_{i\in I}=(\alpha\cdot x_i)_{i\in I}$$
 
-again yields an $M$-set. Similarly, if a subset $F$ of an $M$-set $E$ satisfies
+and this makes the product an $M$-set. Similarly, if a subset $F$ of an $M$-set $E$ satisfies
 
 $$x\in F\implies \alpha\cdot x\in F\text{ for all $\alpha\in M$}$$
 
-then $F$ is called an $M$-subset. Also, if an equivalence relation $\sim$ defined on an $M$-set is compatible with the action of $M$, that is, if
+then $F$ is called an $M$-subset. Also, if an equivalence relation $\sim$ on an $M$-set $E$ is compatible with the action of $M$, that is, if
 
 $$x\sim y\implies\alpha\cdot x\sim\alpha\cdot y$$
 
-always holds, then $E/\mathnormal{\sim}$ naturally carries the structure of an $M$-set.
+always holds, then $E/\mathnormal{\sim}$ inherits a natural $M$-set structure.
 
 ## Stabilizer, fixer
 
 ::: Definition 6
-Let an $M$-set $E$ and its subset $A$ be given.
-- The *stabilizer* of $A$ means the set satisfying $\alpha A\subseteq A$ of elements $\alpha$, denoted $\stab (A)$.
-- The *strict stabilizer* of $A$ means the set satisfying $\alpha A=A$ of elements $\alpha$, denoted $\Stab(A)$.
-- The *fixer* of $A$ means, for all $a\in A$, the set satisfying $\alpha a=a$ of elements $\alpha$, denoted $\Fix(A)$.
+Let $A$ be a subset of an $M$-set $E$.
+- The *stabilizer* of $A$, denoted by $\stab (A)$, is the set of all $\alpha$ satisfying $\alpha A\subseteq A$.
+- The *strict stabilizer* of $A$, denoted by $\Stab(A)$, is the set of all $\alpha$ satisfying $\alpha A=A$.
+- The *fixer* of $A$, denoted by $\Fix(A)$, is the set of all $\alpha$ satisfying $\alpha a=a$ for every $a\in A$.
 :::
 
-For any subset $A$, $\Fix(A)\subseteq \Stab(A)\subseteq \stab(A)$ holds. Also, it is obvious that $e\in\Fix(A)$.
+For any subset $A$, we have $\Fix(A)\subseteq \Stab(A)\subseteq \stab(A)$. Clearly $e\in\Fix(A)$.
 
 ::: Proposition 7
-For an $M$-set $E$ and its subset $A$, $\stab(A)$, $\Stab (A)$, and $\Fix(A)$ are submonoids of $M$.
+Let $A$ be a subset of an $M$-set $E$. Then $\stab(A)$, $\Stab (A)$, and $\Fix(A)$ are submonoids of $M$.
 :::
 ::: Proof
-It suffices to show that these sets are closed under the operation. If $\alpha,\beta\in\stab(A)$, then from
+It suffices to show that these sets are closed under the operation. If $\alpha,\beta\in\stab(A)$, then
 
 $$(\alpha\beta)A=\alpha(\beta A)\subseteq \alpha A\subseteq A$$
 
-we see that $\alpha\beta\in \stab(A)$. Similarly, if $\alpha,\beta\in\Stab(A)$, then
+so $\alpha\beta\in \stab(A)$. Similarly, if $\alpha,\beta\in\Stab(A)$, then
 
 $$(\alpha\beta)A=\alpha(\beta A)=\alpha A=A$$
 
-so $\alpha\beta\in \Stab(A)$ and the claim holds. Finally, if $\alpha,\beta\in\Fix(A)$, then for any $a\in A$,
+so $\alpha\beta\in \Stab(A)$, as claimed. Finally, if $\alpha,\beta\in\Fix(A)$, then for any $a\in A$,
 
 $$(\alpha\beta)a=\alpha(\beta a)=\alpha a=a$$
 
@@ -149,139 +149,139 @@ so $\alpha\beta\in \Fix(A)$.
 :::
 
 ::: Corollary 8
-Let a group $G$ be given. For a $G$-set $E$ and its subset $A$, $\Stab (A)$ and $\Fix(A)$ are subgroups of $G$, and in particular $\Fix(A)$ is a normal subgroup of $\Stab(A)$.
+Let $G$ be a group, and let $A$ be a subset of a $G$-set $E$. Then $\Stab (A)$ and $\Fix(A)$ are subgroups of $G$, and moreover $\Fix(A)$ is a normal subgroup of $\Stab(A)$.
 :::
 ::: Proof
-For the first claim, it suffices to show that the given sets are closed under inverses, which is clear from the fact that for any $\alpha\in\Stab(A)$, the equation
+For the first claim, it suffices to show that these sets are closed under inverses. This is clear, since for any $\alpha\in\Stab(A)$ we have
 
 $$A=(\alpha^{-1}\alpha)A=\alpha^{-1}(\alpha A)=\alpha^{-1}A$$
 
-holds, and for any $\alpha\in\Fix(A)$ and $a\in A$,
+and for any $\alpha\in\Fix(A)$ and $a\in A$ we have
 
 $$a=(\alpha^{-1}\alpha)a=\alpha^{-1}(\alpha a)=\alpha^{-1}a$$
 
-holds. For the second claim, suppose arbitrary $\alpha\in\Fix(A)$ and $\beta\in\Stab(A)$ are given; if for any $a\in A$ we compute $(\beta\alpha\beta^{-1})a$, then
+For the second claim, let $\alpha\in\Fix(A)$ and $\beta\in\Stab(A)$. For any $a\in A$, computing $(\beta\alpha\beta^{-1})a$ gives
 
 $$(\beta\alpha\beta^{-1})a=\beta(\alpha(\beta^{-1}a))=\beta\beta^{-1}a=a$$
 
-so $\beta\alpha\beta^{-1}\in\Fix(A)$, and the claim holds.
+so $\beta\alpha\beta^{-1}\in\Fix(A)$, which proves the claim.
 :::
 
-When a group $G$ acts on a set $E$, for any $x\in E$, since $g^{-1}\cdot(g\cdot x)=(g^{-1}g)\cdot x=x$, $\rho_{g^{-1}}$ is the inverse function of $\rho_g$. Therefore $\rho_g$ is necessarily bijective, from which $\im\rho\subseteq \Aut(E)$ always holds.
+When a group $G$ acts on a set $E$, we have $g^{-1}\cdot(g\cdot x)=(g^{-1}g)\cdot x=x$ for every $x\in E$, so $\rho_{g^{-1}}$ is the inverse of $\rho_g$. Therefore $\rho_g$ is always bijective, and hence $\im\rho\subseteq \Aut(E)$.
 
 ## Inner automorphisms
 
-We now consider the case where the set $E$ is given additional structure. For instance, suppose $E$ also has a monoid structure and a given monoid $M$ acts on $E$; then the $M$-action is given by a monoid homomorphism $M \rightarrow\End(E)=\End_\Mon(E)$.
+We now suppose that the set $E$ carries additional structure. For instance, if $E$ is also a monoid and a given monoid $M$ acts on $E$, then the $M$-action is given by a monoid homomorphism $M \rightarrow\End(E)=\End_\Mon(E)$.
 
-In particular, consider the case where a group $G$ acts on itself. If a homomorphism $\rho:G\rightarrow\End(G)=\End_\Grp(G)$ is given, then since a bijective group homomorphism is always a group isomorphism ([§Algebraic Structures, ⁋Definition 6](/en/math/algebraic_structures/algebraic_structures#def6){: data-lid="ro98s" }), we know that if $G$ acts on itself, this must necessarily take the form of a group homomorphism $G \rightarrow \Aut(G)$.
+In particular, suppose a group $G$ acts on itself through a homomorphism $\rho:G\rightarrow\End(G)=\End_\Grp(G)$. Since a bijective group homomorphism is always a group isomorphism ([§Algebraic Structures, ⁋Definition 6](/en/math/algebraic_structures/algebraic_structures#def6){: data-lid="ro98s" }), any such action must take the form of a group homomorphism $G \rightarrow \Aut(G)$.
 
-Among group actions defined on a group itself, the following example in particular is worth keeping in mind.
+Among the actions of a group on itself, the following example is particularly worth remembering.
 
 ::: Proposition 9
-For a group $G$ and any element $g$, if we define $\rho_g\in\Aut(G)$ by the equation
+Let $G$ be a group. For each element $g$, define $\rho_g\in\Aut(G)$ by
 
 $$\rho_g(x)=gxg^{-1}$$
 
-then the correspondence $\rho:g\mapsto \rho_g$ is a group homomorphism.
+Then the map $\rho:g\mapsto \rho_g$ is a group homomorphism.
 :::
 ::: Proof
-From the fact that for any $x,y\in G$,
+For any $x,y\in G$, we have
 
 $$\rho_g(xy)=g(xy)g^{-1}=(gxg^{-1})(gyg^{-1})=\rho_g(x)\rho_g(y)$$
 
-holds, we see that $\rho_g$ is a group homomorphism.
+so $\rho_g$ is a group homomorphism.
 
-On the other hand, for any $g,h\in G$ and $x\in G$,
+Moreover, for any $g,h\in G$ and $x\in G$, we have
 
 $$\rho_{gh}(x)=(gh)x(gh)^{-1}=g(hxh^{-1})g^{-1}=(\rho_g\circ\rho_h)(x)$$
 
-so $\rho_{gh}=\rho_g\circ\rho_h$. In particular, substituting $h=g^{-1}$ gives $\rho_g\circ\rho_{g^{-1}}=\rho_e=\id_G$, so each $\rho_g$ is bijective, and therefore $\im\rho\subseteq\Aut(G)$ holds. That is, $\rho:g\mapsto \rho_g$ is a group homomorphism from $G$ to $\Aut(G)$.
+so $\rho_{gh}=\rho_g\circ\rho_h$. In particular, setting $h=g^{-1}$ gives $\rho_g\circ\rho_{g^{-1}}=\rho_e=\id_G$, so each $\rho_g$ is bijective, and therefore $\im\rho\subseteq\Aut(G)$. Thus $\rho:g\mapsto \rho_g$ is a group homomorphism from $G$ to $\Aut(G)$.
 :::
 
 ::: Definition 10
-Let a group $G$ be given. We call the automorphism $\rho_g$ of [Proposition 9](#prop9){: data-lid="wsmg0" } the *inner automorphism* defined by $g$, and denote the collection of these by $\Inn(G)$.
+Let $G$ be a group. The automorphism $\rho_g$ of [Proposition 9](#prop9){: data-lid="wsmg0" } is called the *inner automorphism* defined by $g$, and the set of all inner automorphisms is denoted by $\Inn(G)$.
 :::
 
 ::: Proposition 11
-For a group $G$, the collection $\Inn(G)$ of inner automorphisms is a normal subgroup of $\Aut(G)$.
+For any group $G$, the set $\Inn(G)$ of inner automorphisms is a normal subgroup of $\Aut(G)$.
 :::
 ::: Proof
-Since $\Inn(G)$ is the image of the group homomorphism $\rho:G\rightarrow\Aut(G)$, it is obvious that it is a subgroup of $\Aut(G)$; thus it suffices to show that $\Inn(G)$ is a *normal* subgroup.
+Since $\Inn(G)$ is the image of the group homomorphism $\rho:G\rightarrow\Aut(G)$, it is clearly a subgroup of $\Aut(G)$, so it suffices to show that $\Inn(G)$ is *normal*.
 
-Choose an arbitrary $f\in\Aut(G)$, and fix $g\in G$ arbitrarily. We must show that $f\circ\rho_g\circ f^{-1}\in \Inn(G)$. This is obvious since for any $x\in G$,
+Let $f\in\Aut(G)$ and $g\in G$ be arbitrary. We must show that $f\circ\rho_g\circ f^{-1}\in \Inn(G)$, which is clear since
 
 $$(f\circ\rho_g\circ f^{-1})(x)=f(gf^{-1}(x)g^{-1})=f(g)xf(g^{-1})=\rho_{f(g)}(x)$$
 
-holds.
+for every $x\in G$.
 :::
 
-On the other hand, $\rho:G\rightarrow\Inn(G)$ is surjective, and therefore by [§Group Isomorphisms, ⁋Theorem 2](/en/math/algebraic_structures/isomorphism_theorems#thm2){: data-lid="5j8xp" },
+Moreover, $\rho:G\rightarrow\Inn(G)$ is surjective, so [§Group Isomorphisms, ⁋Theorem 2](/en/math/algebraic_structures/isomorphism_theorems#thm2){: data-lid="5j8xp" } gives
 
 $$G/\ker\rho\cong\Inn(G)$$
 
-holds. $\ker\rho$ also has a special name.
+The kernel $\ker\rho$ also has a special name.
 
 ::: Definition 12
-For a group $G$ and the group homomorphism $\rho:G\rightarrow\Inn(G)$ defined in [Proposition 9](#prop9){: data-lid="6hbsz" }, we call $\ker\rho$ the *center* of $G$ and denote it by $Z(G)$.
+Let $G$ be a group, and let $\rho:G\rightarrow\Inn(G)$ be the group homomorphism defined in [Proposition 9](#prop9){: data-lid="6hbsz" }. We call $\ker\rho$ the *center* of $G$ and denote it by $Z(G)$.
 :::
 
-By definition,
+By definition, we have
 
 $$g\in\ker\rho\iff\rho_g=\id_G\iff gxg^{-1}=x\quad\text{for all $x\in G$}$$
 
-holds, so in the situation where $G$ acts on itself by inner automorphisms, the fixer $\Fix(G)$ is precisely $Z(G)$. More generally, for any subset $A\subseteq G$, we define the fixer of $A$, $\Fix(A)$, to be the *centralizer* of $A$, $C_G(A)$. Similarly, we define the *normalizer* of $A$, $N_G(A)$, to be $\Stab(A)$.
+so when $G$ acts on itself by inner automorphisms, the fixer $\Fix(G)$ is precisely $Z(G)$. More generally, for any subset $A\subseteq G$, we define the *centralizer* $C_G(A)$ of $A$ to be the fixer $\Fix(A)$ of $A$. Similarly, we define the *normalizer* $N_G(A)$ of $A$ to be $\Stab(A)$.
 
 ## Orbit-stabilizer theorem
 
-Now we again consider a group action defined on a general set $E$. First, let us define the following.
+We now return to group actions on a general set $E$, beginning with the following definition.
 
 ::: Definition 13
-Suppose that on a set $E$, an action of a group $G$ is defined. Then the *orbit* of an element $x\in E$ is given by the following set:
+Suppose a group $G$ acts on a set $E$. The *orbit* of an element $x\in E$ is the set
 
 $$G\cdot x=\{g\cdot x\mid g\in G\}$$
 :::
 
-Then the following relation defined on $E$,
+The relation on $E$ defined by
 
 $$x\sim y\iff G\cdot x=G\cdot y\tag{$\ast$}$$
 
-is an equivalence relation, so the quotient set $E/{\sim}$ is defined, and this is the set of orbits.
+is an equivalence relation, so we may form the quotient set $E/{\sim}$, which is the set of orbits.
 
 ::: Theorem 14 (Orbit-stabilizer theorem)
-Suppose that on a set $E$, an action of a group $G$ is given. Then the identity
+Suppose a group $G$ acts on a set $E$. Then the identity
 
 $$\lvert G\cdot x\rvert=[G:\Stab(x)]$$
 
 holds.
 :::
 ::: Proof
-If we define a function $p:G \rightarrow G\cdot x$ by $g\mapsto g\cdot x$, then by the definition of $G\cdot x$, this function is surjective. On the other hand, since $p(g_1)=p(g_2)\iff g_1^{-1}g_2\in \Stab(x)$, we obtain the desired result from the canonical decomposition following [\[Set Theory\] §Examples of Equivalence Relations, ⁋Proposition 7](/en/math/set_theory/examples_of_equivalence#prop7){: data-lid="7mdn8" }.
+Define a function $p:G \rightarrow G\cdot x$ by $g\mapsto g\cdot x$. By the definition of $G\cdot x$, this function is surjective. Since $p(g_1)=p(g_2)\iff g_1^{-1}g_2\in \Stab(x)$, the desired result follows from the canonical decomposition given after [\[Set Theory\] §Examples of Equivalence Relations, ⁋Proposition 7](/en/math/set_theory/examples_of_equivalence#prop7){: data-lid="7mdn8" }.
 :::
 
-Therefore, if $G$ is finite, then by [§Quotient Groups, ⁋Proposition 5](/en/math/algebraic_structures/quotient_groups#prop5){: data-lid="xlv46" } we obtain the identity
+Therefore, if $G$ is finite, [§Quotient Groups, ⁋Proposition 5](/en/math/algebraic_structures/quotient_groups#prop5){: data-lid="xlv46" } gives
 
 $$\lvert G\cdot x\rvert=\frac{\lvert G\rvert}{\lvert\Stab(x)\rvert}\tag{$\ast\ast$}$$
 
-Similarly, suppose $G$ is finite, and $G$ acts on a finite set $E$. If we define $E^g$ as the set of elements fixed by $g$,
+Suppose again that $G$ is finite and that $G$ acts on a finite set $E$. Let $E^g$ be the set of elements fixed by $g$, that is,
 
 $$E^g=\{x\in E\mid g\cdot x=x\}$$
 
-then
+Then we have
 
 $$\sum_{g\in G}\lvert E^g\rvert=\# \{(g, x)\in G\times E\mid g\cdot x=x\}=\sum_{x\in E}\lvert \Stab(x)\rvert$$
 
-holds. Now from ($\ast\ast$), we have
+It follows from ($\ast\ast$) that
 
 $$\sum_{x\in E}\lvert \Stab(x)\rvert=\sum_{x\in E}\frac{\lvert G\rvert}{\lvert G\cdot x\rvert}$$
 
-On the other hand, considering the quotient set defined from ($\ast$), $E/{\sim}$, the above sum can again be written as
+Using the quotient set $E/{\sim}$ defined by ($\ast$), we can rewrite this sum as
 
 $$\sum_{x\in E}\frac{\lvert G\rvert}{\lvert G\cdot x\rvert}=\lvert G\rvert\sum_{O\in E/{\sim}}\sum_{x\in O}\frac{1}{\lvert O\rvert}=\lvert G\rvert\sum_{O\in E/{\sim}} 1=\lvert G\rvert\lvert E/{\sim}\rvert$$
 
-From this we obtain the following lemma.
+This gives the following lemma.
 
 ::: Lemma 15
-Suppose a finite group $G$ acts on a finite set $E$, and let $E/{\sim}$ be the quotient set of $E$ consisting of orbits. Then the identity
+Suppose a finite group $G$ acts on a finite set $E$, and let $E/{\sim}$ be the quotient set of $E$ consisting of the orbits. Then the identity
 
 $$\lvert E/{\sim}\rvert=\frac{1}{\lvert G\rvert}\sum_{g\in G}\lvert E^g\rvert$$
 

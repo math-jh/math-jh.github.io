@@ -1,6 +1,6 @@
 ---
 title: "Semisimple Modules"
-description: "We define semisimple modules that decompose into direct sums of simple modules and prove three equivalent characterizations (sum, direct sum, and every submodule being a direct summand) using Zorn's lemma. The canonical decomposition into isotypic components and the uniqueness of finite direct sum decompositions are derived from Schur's lemma."
+description: "We define semisimple modules, those that decompose into direct sums of simple modules, and prove three equivalent characterizations using Zorn's lemma. We then derive the canonical decomposition into isotypic components and the uniqueness of finite direct sum decompositions from Schur's lemma."
 excerpt: "Equivalent characterizations of semisimple modules, isotypic decomposition, and uniqueness of decomposition"
 
 categories: [Math / Ring Theory]
@@ -16,99 +16,98 @@ translation_source: antigravity-gemini-3.8-flash-high
 last_polished_at: 2026-10-26T23:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-In this article, a ring $A$ is a ring with identity, not assumed to be commutative, and modules are always left modules.
+In this post, a ring $A$ has an identity but is not assumed to be commutative, and modules are always left modules.
 
 ## Definition of Semisimple Modules
 
-We briefly defined simple modules in [§Division Rings, §§Endomorphism Rings of Simple Modules](/en/math/ring_theory/division_rings#endomorphism-rings-of-simple-modules){: data-lid="don6w" }, and the subject of this post is to examine related topics in detail. Therefore, let us first give the following definition (formally).
+We briefly defined simple modules in [§Division Rings, §§Endomorphism Rings of Simple Modules](/en/math/ring_theory/division_rings#endomorphism-rings-of-simple-modules){: data-lid="don6w" }. The aim of this post is to examine related topics in detail, so we begin by stating the definition (formally).
 
 ::: Definition 1
-When a non-$0$ $A$-module $M$ has no submodules other than $0$ and $M$, we call $M$ a *simple module*.
+A nonzero $A$-module $M$ is called a *simple module* if it has no submodules other than $0$ and $M$.
 :::
 
-However, since in general there is not much to say about simple modules, we define the following more generally.
+There is in general not much to say about simple modules themselves, so we make the following more general definition.
 
 ::: Definition 2
-When an $A$-module $M$ can be expressed, for some family $(S_i)_{i\in I}$ of simple submodules, as
+An $A$-module $M$ is called a *semisimple module* if it can be written as
 
 $$M=\bigoplus_{i\in I}S_i$$
 
-$M$ is called a *semisimple module*.
+for some family $(S_i)_{i\in I}$ of simple submodules.
 :::
 
-When the index set $I$ is empty, by convention this is defined to be $0$, and thus by definition $0$ is a semisimple module.
+When the index set $I$ is empty, the direct sum is by convention $0$, so $0$ is by definition a semisimple module.
 
 ::: Example 3
-If we view a division ring $D$ as a left module over itself, by [\[Algebraic Structures\] §Field of Fractions, ⁋Proposition 4](/en/math/algebraic_structures/field_of_fractions#prop4){: data-lid="ge4aq" }, $D$ is a simple $D$-module. In general, over $D$, a vector space $V$ has a basis $B$, so using this to write $V=\bigoplus_{b\in B}Db$, we see that a vector space over a division ring is a semisimple $D$-module.
+View a division ring $D$ as a left module over itself. By [\[Algebraic Structures\] §Field of Fractions, ⁋Proposition 4](/en/math/algebraic_structures/field_of_fractions#prop4){: data-lid="ge4aq" }, $D$ is a simple $D$-module. In general, a vector space $V$ over $D$ has a basis $B$, so we can write $V=\bigoplus_{b\in B}Db$. Thus every vector space over a division ring is a semisimple $D$-module.
 :::
 
-Intuitively, a simple module is the smallest unit into which a module can be decomposed, and this intuition is reflected in the following lemma.
+Intuitively, simple modules are the smallest units into which a module can be decomposed, and the following lemma reflects this intuition.
 
 ::: Lemma 4
 Let $M=\sum_{i\in I}S_i$ be a sum of simple submodules, and let $N$ be a submodule of $M$. Then there exists some $J\subseteq I$ such that
 
 $$M=N\oplus\bigoplus_{j\in J}S_j$$
-.
 :::
 ::: Proof
-First, requiring $N+\sum_{j\in J}S_j$ to be a direct sum, let the collection of such subsets $J\subseteq I$ be $\mathcal{J}$. Then clearly $\emptyset\in \mathcal{J}$, and since the direct sum condition involves only finitely many elements, for any chain in $\mathcal{J}$, its union also belongs to $\mathcal{J}$. Therefore, by [\[Set Theory\] §Axiom of Choice, ⁋Theorem 4](/en/math/set_theory/axiom_of_choice#thm4){: data-lid="5jb59" }, $\mathcal{J}$ has a maximal element $J$. Let $M'=N\oplus\bigoplus_{j\in J}S_j$.
+Let $\mathcal{J}$ be the collection of subsets $J\subseteq I$ for which the sum $N+\sum_{j\in J}S_j$ is direct. Clearly $\emptyset\in \mathcal{J}$, and since directness of a sum involves only finitely many elements at a time, the union of any chain in $\mathcal{J}$ also belongs to $\mathcal{J}$. Therefore, by [\[Set Theory\] §Axiom of Choice, ⁋Theorem 4](/en/math/set_theory/axiom_of_choice#thm4){: data-lid="5jb59" }, $\mathcal{J}$ has a maximal element $J$. Let $M'=N\oplus\bigoplus_{j\in J}S_j$.
 
-Our claim is that for any $i\in I$, we have $S_i\subseteq M'$, and therefore
+We claim that $S_i\subseteq M'$ for every $i\in I$, so that
 
 $$M=N+\sum_{i\in I}S_i\subseteq M'$$
 
-so that $M=M'$. Suppose to the contrary that $S_i\not\subseteq M'$ for some $S_i$. Then by the simplicity of $S_i$, we have $S_i\cap M'=0$, so the sum $N+\sum_{j\in J}S_j+S_i$ is again a direct sum. ([\[Multilinear Algebra\] §Exact Sequences, ⁋Proposition 6](/en/math/multilinear_algebra/exact_sequences#prop6){: data-lid="5ih46" }) Hence $J\cup\{i\}\in\mathcal{J}$, which contradicts the maximality of $J$, so no such $i$ can exist.
+and hence $M=M'$. Suppose to the contrary that $S_i\not\subseteq M'$ for some $S_i$. Then $S_i\cap M'=0$ by the simplicity of $S_i$, so the sum $N+\sum_{j\in J}S_j+S_i$ is again direct. ([\[Multilinear Algebra\] §Exact Sequences, ⁋Proposition 6](/en/math/multilinear_algebra/exact_sequences#prop6){: data-lid="5ih46" }) Hence $J\cup\{i\}\in\mathcal{J}$, which contradicts the maximality of $J$, so no such $i$ can exist.
 :::
 
-From this lemma, we can characterize semisimple modules as follows.
+This lemma gives the following characterization of semisimple modules.
 
 ::: Theorem 5
-For an $A$-module $M$, the following are all equivalent:
+For an $A$-module $M$, the following are equivalent:
 
 1. $M$ is a sum of simple submodules.
 2. $M$ is semisimple; that is, a direct sum of simple submodules.
 3. Every submodule of $M$ is a direct summand.
 :::
 ::: Proof
-That the first assertion implies the second and third assertions is a consequence of [Lemma 4](#lem4){: data-lid="lf4v4" }, and that the second assertion implies the first assertion is trivial. Thus, it suffices to show that the third assertion implies the first assertion. 
+The first assertion implies the second and third by [Lemma 4](#lem4){: data-lid="lf4v4" }, and the second trivially implies the first. It therefore suffices to show that the third assertion implies the first.
 
-First, we verify that the third property descends to any submodule of $M$. To this end, fix a submodule of $M$, say $N$, and let an arbitrary submodule of $N$, say $L$, be given. Then from the hypothesis on $M$, we have $M=L\oplus C$ for some submodule of $M$, say $C$. Now for any $n\in N$, this direct sum decomposition uniquely determines the expression $n=l+c$ with $l\in L$ and $c\in C$. Now since $c=n-l\in N\cap C$, we have $N=L+(N\cap C)$, and furthermore, since
+First, we verify that the third property passes to every submodule of $M$. Fix a submodule $N$ of $M$, and let $L$ be any submodule of $N$. By the hypothesis on $M$, there is a submodule $C$ of $M$ with $M=L\oplus C$. This decomposition expresses each $n\in N$ uniquely as $n=l+c$ with $l\in L$ and $c\in C$. Since $c=n-l\in N\cap C$, we have $N=L+(N\cap C)$, and since
 
 $$L\cap(N\cap C)\subseteq L\cap C=0$$
 
-this sum is a direct sum. 
+this sum is direct.
 
-The next claim is that any nonzero submodule of $M$, say $N$, always contains a simple submodule. To this end, choose a nonzero element of $N$, say $x\in N$, and consider the cyclic submodule $Ax\subseteq N$ generated by it. Then among the submodules of $Ax$, the collection of those that do *not* contain $x$ satisfies the hypothesis of [\[Set Theory\] §Axiom of Choice, ⁋Theorem 4](/en/math/set_theory/axiom_of_choice#thm4){: data-lid="eax1z" }, and hence there exists a maximal element $K$ among them. On the other hand, any submodule strictly containing $K$ in $Ax$ must, by the maximality of $K$, contain $x$, and hence is equal to $Ax$; thus $K$ is a maximal proper submodule of $Ax$. Now, applying the third condition to the submodule of $M$, $Ax$, we have $Ax=K\oplus S$ for some submodule $S$, and then since $S\cong Ax/K$, by the maximality of $K$ again, this is simple. 
+Next, we claim that every nonzero submodule $N$ of $M$ contains a simple submodule. Choose a nonzero element $x\in N$ and consider the cyclic submodule $Ax\subseteq N$ generated by it. The collection of submodules of $Ax$ that do *not* contain $x$ satisfies the hypothesis of [\[Set Theory\] §Axiom of Choice, ⁋Theorem 4](/en/math/set_theory/axiom_of_choice#thm4){: data-lid="eax1z" }, and hence has a maximal element $K$. By the maximality of $K$, any submodule of $Ax$ strictly containing $K$ must contain $x$, and is therefore equal to $Ax$. Thus $K$ is a maximal proper submodule of $Ax$. Applying the third condition to the submodule $Ax$ of $M$, we obtain a submodule $S$ with $Ax=K\oplus S$, and $S\cong Ax/K$ is simple, again by the maximality of $K$.
 
-Finally, letting the sum of all simple submodules of $M$ be $N_0$, by the third condition again we have $M=N_0\oplus C$ for some $C$. If $C\neq 0$, then it contains a simple submodule, which contradicts the definition of $N_0$; hence $C=0$, and $M=N_0$ is a sum of simple submodules. 
+Finally, let $N_0$ be the sum of all simple submodules of $M$. By the third condition again, $M=N_0\oplus C$ for some $C$. If $C\neq 0$, then $C$ contains a simple submodule, contradicting the definition of $N_0$. Hence $C=0$, and $M=N_0$ is a sum of simple submodules.
 :::
 
-Then, in particular, by the third condition, any short exact sequence of $A$-modules having a semisimple module as the middle term is always split-exact. The following corollary is a converse to this, stating that every submodule and quotient of a semisimple module is semisimple. 
+In particular, the third condition shows that any short exact sequence of $A$-modules whose middle term is semisimple is split exact. The following corollary is a converse to this, stating that every submodule and quotient of a semisimple module is semisimple.
 
 ::: Corollary 6
 Every submodule and quotient of a semisimple module $M$ is semisimple.
 :::
 ::: Proof
-For the quotient $M/N$, with respect to the canonical projection $\pr: M\rightarrow M/N$, if we write $M$ as a sum of simple modules $M=\sum S_i$, then $M/N=\sum \pr(S_i)$, and since $\pr(S_i)\cong S_i/(S_i\cap N)$, this follows from the assumption that $S_i$ is simple. 
+For a quotient $M/N$, let $\pr: M\rightarrow M/N$ be the canonical projection and write $M=\sum S_i$ as a sum of simple modules. Then $M/N=\sum \pr(S_i)$ and $\pr(S_i)\cong S_i/(S_i\cap N)$, so the claim follows from the assumption that each $S_i$ is simple.
 
-In the case of a submodule, for any submodule of $M$, say $N$, by [Lemma 4](#lem4){: data-lid="qxdbu" } we have $M=N\oplus\bigoplus_{j\in J}S_j$ for some $J$, so $N\cong M/\bigoplus_{j\in J}S_j$, and the proof is complete by the assertion for quotients.
+For a submodule $N$ of $M$, [Lemma 4](#lem4){: data-lid="qxdbu" } gives some $J$ with $M=N\oplus\bigoplus_{j\in J}S_j$. Then $N\cong M/\bigoplus_{j\in J}S_j$, and the claim follows from the case of quotients.
 :::
 
 ## Isotypic decomposition
 
-By definition, a semisimple module has a direct sum decomposition $M=\bigoplus S_i$, but in general this is not unique. However, if we treat isomorphic summands as the same, this expression is unique; to prove this, we first examine what kinds of simple submodules can live inside a sum of simple submodules.
+By definition, a semisimple module has a direct sum decomposition $M=\bigoplus S_i$, which in general is not unique. It does become unique once isomorphic summands are identified. To prove this, we first determine which simple submodules can occur inside a sum of simple submodules.
 
 ::: Lemma 7
-Fix a semisimple module $M$ and its direct sum decomposition $M=\bigoplus S_i$. In $M$, for any simple submodule $U$, we have $U\cong S_i$ for some $i\in I$. 
+Fix a semisimple module $M$ and a direct sum decomposition $M=\bigoplus S_i$. For any simple submodule $U$ of $M$, there exists $i\in I$ such that $U\cong S_i$.
 :::
 ::: Proof
-For the canonical projection $\pr_i: M\rightarrow S_i$ given by the direct sum decomposition, since $U\neq 0$, we have $\pr_i(U)\neq 0$ for some $i$. Now $\pr_i\vert_U: U\rightarrow S_i$ is a nonzero homomorphism between simple modules, so it is an isomorphism by [§Division Rings, ⁋Lemma 10](/en/math/ring_theory/division_rings#lem10){: data-lid="ckge3" }. 
+Consider the canonical projections $\pr_i: M\rightarrow S_i$ given by the direct sum decomposition. Since $U\neq 0$, we have $\pr_i(U)\neq 0$ for some $i$. Then $\pr_i\vert_U: U\rightarrow S_i$ is a nonzero homomorphism between simple modules, so it is an isomorphism by [§Division Rings, ⁋Lemma 10](/en/math/ring_theory/division_rings#lem10){: data-lid="ckge3" }.
 :::
 
-We give this a name as follows.
+This motivates the following name.
 
 ::: Definition 8
-For a simple $A$-module $S$ and an $A$-module $M$, the *$S$-isotypic component* $M_S$ is defined as the sum of all simple submodules isomorphic to $S$ in $M$.
+For a simple $A$-module $S$, the *$S$-isotypic component* $M_S$ of an $A$-module $M$ is the sum of all simple submodules of $M$ isomorphic to $S$.
 :::
 
 Then the following holds.
@@ -116,32 +115,32 @@ Then the following holds.
 ::: Proposition 9
 For semisimple modules $M$ and $N$, the following hold:
 
-1. Over the isomorphism classes of simple modules, $M=\bigoplus M_S$.
+1. $M=\bigoplus M_S$, where the sum runs over the isomorphism classes of simple modules.
 2. Any $A$-module homomorphism $f:M\rightarrow N$ satisfies $f(M_S)\subseteq N_S$.
 :::
 ::: Proof
-We first show the second result. Let $T$ be a simple submodule isomorphic to $S$ in $M$. Since $f(T)\cong T/(T\cap\ker f)$ and $T$ is simple, it is either $0$ or isomorphic to $S$, and in either case $f(T)\subseteq N_S$. Since $M_S$ is the sum of such $T$, we have $f(M_S)\subseteq N_S$.
+We prove the second statement first. Let $T$ be a simple submodule of $M$ isomorphic to $S$. Since $T$ is simple, $f(T)\cong T/(T\cap\ker f)$ is either $0$ or isomorphic to $S$, and in either case $f(T)\subseteq N_S$. Since $M_S$ is the sum of all such $T$, we have $f(M_S)\subseteq N_S$.
 
-Now we show the first result. For the semisimple module $M$, choose a direct sum decomposition $M=\bigoplus_{i\in I}S_i$ and consider the canonical projection $\pr_i:M\rightarrow S_i$. By the above result, $\pr_i(M_S)\subseteq (S_i)_S$, and since $S_i$ is simple, if $S_i\cong S$ then $(S_i)_S=S_i$, and otherwise $(S_i)_S=0$. Therefore $M_S=\bigoplus_{S_i\cong S}S_i$, and we obtain
+We now prove the first statement. Choose a direct sum decomposition $M=\bigoplus_{i\in I}S_i$ of the semisimple module $M$ and consider the canonical projections $\pr_i:M\rightarrow S_i$. By the second statement, $\pr_i(M_S)\subseteq (S_i)_S$. Since $S_i$ is simple, $(S_i)_S=S_i$ if $S_i\cong S$, and $(S_i)_S=0$ otherwise. Therefore $M_S=\bigoplus_{S_i\cong S}S_i$, and we obtain
 
 $$M=\bigoplus M_S$$
 :::
 
-In this decomposition, the direct summands themselves are not unique, but combining [Proposition 9](#prop9){: data-lid="ynv0t" } and [§Division Rings, ⁋Lemma 10](/en/math/ring_theory/division_rings#lem10){: data-lid="ay08k" }, we see that the number of times each isomorphism class appears is unique. 
+The direct summands in this decomposition are not themselves unique. However, combining [Proposition 9](#prop9){: data-lid="ynv0t" } with [§Division Rings, ⁋Lemma 10](/en/math/ring_theory/division_rings#lem10){: data-lid="ay08k" } shows that the number of times each isomorphism class appears is unique.
 
 ::: Proposition 10
-For simple modules $S_1,\ldots,S_n$ and $T_1,\ldots,T_m$, if $\bigoplus_{a=1}^nS_a\cong\bigoplus_{b=1}^mT_b$, then $n=m$, and for some permutation $\sigma$, for all $a$, $S_a\cong T_{\sigma(a)}$.
+Let $S_1,\ldots,S_n$ and $T_1,\ldots,T_m$ be simple modules. If $\bigoplus_{a=1}^nS_a\cong\bigoplus_{b=1}^mT_b$, then $n=m$, and there is a permutation $\sigma$ such that $S_a\cong T_{\sigma(a)}$ for all $a$.
 :::
 ::: Proof
 Let $M=\bigoplus_{a=1}^nS_a\cong\bigoplus_{b=1}^mT_b$. By [Proposition 9](#prop9){: data-lid="vnadg" }, the isotypic component of each simple module $S$ is
 
 $$M_S=\bigoplus_{S_a\cong S}S_a\cong\bigoplus_{T_b\cong S}T_b$$
 
-so letting the number of summands with $S_a\cong S$ be $n_S$, and the number of summands with $T_b\cong S$ be $m_S$, we have $S^{\oplus n_S}\cong S^{\oplus m_S}$. Now by [§Division Rings, ⁋Lemma 10](/en/math/ring_theory/division_rings#lem10){: data-lid="ud5nx" }, $D=\End_A(S)$ is a division ring, and applying $\Hom_A(S, -)$ yields
+Let $n_S$ be the number of summands with $S_a\cong S$ and $m_S$ the number of summands with $T_b\cong S$. Then $S^{\oplus n_S}\cong S^{\oplus m_S}$. By [§Division Rings, ⁋Lemma 10](/en/math/ring_theory/division_rings#lem10){: data-lid="ud5nx" }, $D=\End_A(S)$ is a division ring, and applying $\Hom_A(S, -)$ yields
 
 $$D^{n_S}\cong\Hom_A(S, S^{\oplus n_S})\cong\Hom_A(S, S^{\oplus m_S})\cong D^{m_S}$$
 
-By the uniqueness of the dimension of a $D$-vector space, $n_S=m_S$, and since this equality holds for all isomorphism classes $S$, we have $n=\sum n_S=\sum m_S=m$, and for some permutation $\sigma$, $S_a\cong T_{\sigma(a)}$.
+Since the dimension of a $D$-vector space is unique, $n_S=m_S$. This holds for every isomorphism class $S$, so $n=\sum n_S=\sum m_S=m$, and $S_a\cong T_{\sigma(a)}$ for some permutation $\sigma$.
 :::
 
 ---

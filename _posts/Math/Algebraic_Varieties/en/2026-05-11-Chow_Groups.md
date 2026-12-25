@@ -1,7 +1,7 @@
 ---
 title: "Chow Groups"
 description: "We define Chow groups as a generalization of the divisor class group on varieties, and explain how to extend intersection numbers to arbitrary varieties via algebraic cycles and rational equivalence."
-excerpt: "Chow groups and the cycle class map"
+excerpt: "Definition of Chow groups and the localization exact sequence"
 
 categories: [Math / Algebraic Varieties]
 permalink: /en/math/algebraic_varieties/chow_groups

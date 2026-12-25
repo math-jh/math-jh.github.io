@@ -1,7 +1,7 @@
 ---
 title: "Flatness and Localization"
-description: "We discuss criteria for deciding whether a finitely generated module over a Noetherian local ring is flat, showing that it suffices to verify flatness at the maximal ideal alone."
-excerpt: "A local criterion for flatness via checking at the maximal ideal"
+description: "We discuss a criterion for a finitely generated module over a Noetherian local ring to be flat, showing that it suffices to check flatness at the maximal ideal."
+excerpt: "The local criterion for flatness, which looks only at the maximal ideal"
 
 categories: [Math / Commutative Algebra]
 permalink: /en/math/commutative_algebra/local_criterion_for_flatness
@@ -17,162 +17,162 @@ translation_source: kimi-cli
 last_polished_at: 2026-10-06T07:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-In the previous post, we looked at several criteria for determining when an $A$-module $M$ is flat; in this post, we specifically examine a criterion for determining this over a Noetherian local ring $(A, \mathfrak{m})$. The following theorem shows that, for a finitely generated module over a local Noetherian $A$-algebra $(E, \mathfrak{n})$ satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$, it suffices to check [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="u4swn" } for the maximal ideal alone.
+In the previous post, we looked at several criteria for an $A$-module $M$ to be flat. In this post, we study such a criterion over a Noetherian local ring $(A, \mathfrak{m})$. The following theorem shows that, for a finitely generated module over a local Noetherian $A$-algebra $(E, \mathfrak{n})$ satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$, it suffices to check [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="u4swn" } for the maximal ideal alone.
 
 ::: Theorem 1
-Fix a Noetherian local ring $(A, \mathfrak{m})$, and suppose that $(E, \mathfrak{n})$, satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$, is a local Noetherian $A$-algebra. Then for a finitely generated $E$-module $M$, $M$ is a flat $A$-module if and only if $\Tor_1^A(A/\mathfrak{m}, M)=0$.
+Fix a Noetherian local ring $(A, \mathfrak{m})$, and let $(E, \mathfrak{n})$ be a local Noetherian $A$-algebra satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$. Then a finitely generated $E$-module $M$ is a flat $A$-module if and only if $\Tor_1^A(A/\mathfrak{m}, M)=0$.
 :::
 ::: Proof
 If $M$ is a flat $A$-module, then $\Tor_1^A(A/\mathfrak{m}, M)=0$ is precisely the content of [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="71ut0" }, so it suffices to show the converse.
 
-To show the converse as well, using [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="dlrn0" }, assuming the given conditions, it suffices to show that for any $A$-ideal $\mathfrak{a}$, the multiplication map $m:\mathfrak{a}\otimes_AM \rightarrow M$ is injective. To this end, assume that $x\in \mathfrak{a}\otimes_AM$ belongs to the kernel $\ker m$ of the multiplication map, and let us show that $x=0$. First, from the structure defined on $M$ as an $E$-module, there is naturally on $\mathfrak{a}\otimes_AM$ an $E$-module structure as well, and from the assumption $\mathfrak{m}E\subseteq \mathfrak{n}$, we know that for every $n$, the relation
+Assume the given condition. By [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="dlrn0" } again, it suffices to show that the multiplication map $m:\mathfrak{a}\otimes_AM \rightarrow M$ is injective for every ideal $\mathfrak{a}$ of $A$. Let $x\in \mathfrak{a}\otimes_AM$ be an element of the kernel $\ker m$; we show that $x=0$. The $E$-module structure on $M$ induces a natural $E$-module structure on $\mathfrak{a}\otimes_AM$, and the assumption $\mathfrak{m}E\subseteq \mathfrak{n}$ implies that
 
 $$\mathfrak{m}^n(\mathfrak{a}\otimes_AM )\subseteq \mathfrak{n}^n(\mathfrak{a}\otimes_AM)$$	 
 
-holds. Meanwhile, since these are finitely generated $E$-modules, part 1 of [§Blowup Algebras, ⁋Corollary 8](/en/math/commutative_algebra/blowup_algebra#cor8){: data-lid="s00rk" } yields $(1-a)(\bigcap \mathfrak{n}^n(\mathfrak{a}\otimes_AM))=0$ for some $a\in \mathfrak{n}$, and since $E$ is a local ring, $1-a$ is a unit, so
+for every $n$. Since these are finitely generated $E$-modules, part 1 of [§Blowup Algebras, ⁋Corollary 8](/en/math/commutative_algebra/blowup_algebra#cor8){: data-lid="s00rk" } gives an element $a\in \mathfrak{n}$ such that $(1-a)(\bigcap \mathfrak{n}^n(\mathfrak{a}\otimes_AM))=0$. Since $E$ is a local ring, $1-a$ is a unit, so
 
 $$\bigcap \mathfrak{m}^n(\mathfrak{a}\otimes_AM)=\bigcap \mathfrak{n}^n(\mathfrak{a}\otimes_AM)=0$$
 
-is satisfied. Therefore, to show that $x=0$, it suffices to show that for every $n$, $x\in \mathfrak{m}^n(\mathfrak{a}\otimes_AM)$ holds. On the other hand, $\mathfrak{m}^n(\mathfrak{a}\otimes_AM)$ can be identified with $(\mathfrak{m}^n \mathfrak{a})\otimes_AM$, and if we apply [§Blowup Algebras, ⁋Lemma 7](/en/math/commutative_algebra/blowup_algebra#lem7){: data-lid="nv2j6" } to the $\mathfrak{m}$-stable filtration
+Therefore, to show that $x=0$, it suffices to show that $x\in \mathfrak{m}^n(\mathfrak{a}\otimes_AM)$ for every $n$. Now $\mathfrak{m}^n(\mathfrak{a}\otimes_AM)$ can be identified with $(\mathfrak{m}^n \mathfrak{a})\otimes_AM$. Applying [§Blowup Algebras, ⁋Lemma 7](/en/math/commutative_algebra/blowup_algebra#lem7){: data-lid="nv2j6" } to the $\mathfrak{m}$-stable filtration
 
 $$\mathfrak{m}\supseteq \mathfrak{m}^2\supseteq\cdots$$
 
-and $M'=\mathfrak{a}$, the filtration
+and $M'=\mathfrak{a}$, we see that the filtration
 
 $$\mathfrak{m}\cap \mathfrak{a}\supseteq \mathfrak{m}^2 \cap\mathfrak{a}\supseteq\cdots$$
 
-is also $\mathfrak{m}$-stable, so there exists an $N$ such that whenever $m>N$, for all $i$
+is also $\mathfrak{m}$-stable. Hence there exists an $N$ such that
 
 $$\mathfrak{m}^{m+i}\cap \mathfrak{a}=\mathfrak{m}^i(\mathfrak{m}^m\cap \mathfrak{a})$$
 
-holds. Thus, whenever an arbitrary $n$ is given, choosing $t>N+n$ gives
+for all $m>N$ and all $i$. Thus, given any $n$, choosing $t>N+n$ gives
 
 $$\mathfrak{m}^t\cap \mathfrak{a}=\mathfrak{m}^n(\mathfrak{m}^{t-n}\cap \mathfrak{a})\subseteq \mathfrak{m}^n \mathfrak{a}$$
 
-and instead of showing that $x\in (\mathfrak{m}^n\mathfrak{a})\otimes_AM$ holds for every $n$, we may show that for every $t$, $x\in (\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM$ holds.
+so instead of showing that $x\in (\mathfrak{m}^n\mathfrak{a})\otimes_AM$ for every $n$, we may show that $x\in (\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM$ for every $t$.
 
-Now, taking the short exact sequence
+Applying $-\otimes_AM$ to the short exact sequence
 
 $$0 \rightarrow \mathfrak{m}^t\cap \mathfrak{a} \rightarrow \mathfrak{a} \rightarrow \frac{\mathfrak{a}}{\mathfrak{m}^t\cap \mathfrak{a}} \rightarrow 0$$
 
-and applying $-\otimes_AM$ to it, we obtain the exact sequence
+we obtain the exact sequence
 
 $$(\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM \rightarrow \mathfrak{a}\otimes_AM \rightarrow \frac{\mathfrak{a}}{\mathfrak{m}^t\cap \mathfrak{a}}\otimes_AM \rightarrow 0$$
 
-and in this situation, it suffices to show that $x$, when mapped to $(\mathfrak{a}/\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM$, becomes $0$. Meanwhile, consider the commutative diagram
+so it suffices to show that the image of $x$ in $(\mathfrak{a}/\mathfrak{m}^t\cap \mathfrak{a})\otimes_AM$ is $0$. Consider the commutative diagram
 
 {% diagram Math/Commutative_Algebra/Local_Criterion_for_Flatness-1.svg width="9.45em" alt="inclusions" %}
 
-and the following commutative diagram obtained by applying $-\otimes_AM$ to it:
+and the commutative diagram obtained by applying $-\otimes_AM$ to it:
 
 {% diagram Math/Commutative_Algebra/Local_Criterion_for_Flatness-2.svg width="16.50em" alt="trick" %}
 
-Then the left map $\mathfrak{a}\otimes_AM \rightarrow M$ is the multiplication map $m$, and therefore $x\in\ker m$ is sent via composition in the $\llcorner$ direction to $0$. Therefore, it suffices to show only that the right map $(\mathfrak{a}/(\mathfrak{m}^t\cap \mathfrak{a}))\otimes_AM \rightarrow (A/\mathfrak{m}^t)\otimes_AM$ is injective. Via the isomorphism
+The left map $\mathfrak{a}\otimes_AM \rightarrow M$ is the multiplication map $m$, so the composition in the $\llcorner$ direction sends $x\in\ker m$ to $0$. Therefore it suffices to show that the right map $(\mathfrak{a}/(\mathfrak{m}^t\cap \mathfrak{a}))\otimes_AM \rightarrow (A/\mathfrak{m}^t)\otimes_AM$ is injective. This map is induced by $\mathfrak{a}/(\mathfrak{m}^t\cap \mathfrak{a}) \rightarrow A/\mathfrak{m}^t$, which under the isomorphism
 
 $$\frac{\mathfrak{a}}{\mathfrak{m}^t\cap \mathfrak{a}}\cong \frac{\mathfrak{a}+\mathfrak{m}^t}{\mathfrak{m}^t}$$
 
-the map $\mathfrak{a}/(\mathfrak{m}^t\cap \mathfrak{a}) \rightarrow A/\mathfrak{m}^t$ giving this homomorphism is precisely the left-hand map in the following short exact sequence:
+is precisely the first map in the short exact sequence
 
 $$0 \rightarrow \frac{\mathfrak{a}+\mathfrak{m}^t}{\mathfrak{m}^t} \rightarrow \frac{A}{\mathfrak{m}^t}\rightarrow \frac{A}{\mathfrak{a}+\mathfrak{m}^t} \rightarrow 0$$
 
-Therefore, from the $\Tor$ long exact sequence
+By the $\Tor$ long exact sequence
 
 $$\cdots \Tor_1^A(A/(\mathfrak{a}+\mathfrak{m}^t), M) \rightarrow \frac{\mathfrak{a}+\mathfrak{m}^t}{\mathfrak{m}^t}\otimes_AM \rightarrow \frac{A}{\mathfrak{m}^t}\otimes_AM \rightarrow$$
 
-what we need to show is $\Tor_1^A(A/(\mathfrak{a}+\mathfrak{m}^t), M)=0$.
+it remains to show that $\Tor_1^A(A/(\mathfrak{a}+\mathfrak{m}^t), M)=0$.
 
-However, $A/(\mathfrak{a}+\mathfrak{m}^t)$ is annihilated by $\mathfrak{m}^t$, and since $\mathfrak{m}^t$ is finitely generated, we know from this that $A/(\mathfrak{a}+\mathfrak{m}^t)$ has finite length. Therefore, we obtain the desired result if we show more generally that whenever an arbitrary $A$-module $N$ of finite length is given, $\Tor_1^A(N, M)=0$ holds.
+Since $A/(\mathfrak{a}+\mathfrak{m}^t)$ is annihilated by $\mathfrak{m}^t$ and $\mathfrak{m}^t$ is finitely generated, $A/(\mathfrak{a}+\mathfrak{m}^t)$ has finite length. It is therefore enough to show, more generally, that $\Tor_1^A(N, M)=0$ for every $A$-module $N$ of finite length.
 
-We proceed by induction. If $N$ has length $1$, then from the argument following [§The Jordan-Hölder Theorem, ⁋Definition 1](/en/math/commutative_algebra/Jordan-Holder_theorem#def1){: data-lid="rlgxq" }, we must have $N=A/\mathfrak{m}$, and so $\Tor_1^A(N, M)=0$ coincides exactly with the hypothesis of the theorem. Choose an $A$-module $N$ of finite length and an arbitrary proper submodule of $N$ other than $0$, denoted $N'$. Then, to the exact sequence
+We proceed by induction on the length. If $N$ has length $1$, then the argument following [§The Jordan-Hölder Theorem, ⁋Definition 1](/en/math/commutative_algebra/Jordan-Holder_theorem#def1){: data-lid="rlgxq" } shows that $N=A/\mathfrak{m}$, so $\Tor_1^A(N, M)=0$ is exactly the hypothesis of the theorem. Now let $N$ be an $A$-module of finite length and let $N'$ be any nonzero proper submodule of $N$. The $\Tor$ long exact sequence associated with the exact sequence
 
 $$0 \rightarrow N' \rightarrow N \rightarrow N/N' \rightarrow 0$$
 
-applying the $\Tor$ long exact sequence yields
+is
 
 $$\cdots \rightarrow\Tor_1^A(N', M) \rightarrow \Tor_1^A(N, M) \rightarrow \Tor_1^A(N/N', M) \rightarrow \cdots$$
 
-Now by the inductive hypothesis, $\Tor_1^A(N', M)=\Tor_1^A(N/N',M)=0$, so we obtain the desired result.
+By the inductive hypothesis, $\Tor_1^A(N', M)=\Tor_1^A(N/N',M)=0$, and the desired result follows.
 :::
 
-Meanwhile, if $M$ is a flat $A$-module, then for any $A/(a)$-module $N$,
+If $M$ is a flat $A$-module, then for any $A/(a)$-module $N$ we have
 
 $$(M/aM)\otimes_{A/(a)}N=(A/(a)\otimes_A M)\otimes_{A/(a)} N\cong M\otimes_AN$$
 
-so $M/aM$ is a flat $A/(a)$-module without any conditions. In [Corollary 3](#cor3){: data-lid="ouck5" }, we assume the conditions of [Theorem 1](#thm1){: data-lid="a42b0" } and show the converse of this claim. For this, we first need the following lemma.
+so $M/aM$ is a flat $A/(a)$-module without any further conditions. In [Corollary 3](#cor3){: data-lid="ouck5" }, we prove the converse of this claim under the assumptions of [Theorem 1](#thm1){: data-lid="a42b0" }. For this, we first need the following lemma.
 
 ::: Lemma 2
-Let an $A$-module $M$ be given, and suppose $a\in A$ is a non-zerodivisor on both $A$ and $M$. Then for any $A/(a)$-module $N$,
+Let $M$ be an $A$-module, and suppose that $a\in A$ is a non-zerodivisor on both $A$ and $M$. Then for any $A/(a)$-module $N$,
 
 $$\Tor_i^{A/(a)}(N, M/aM)=\Tor_i^A(N,M)$$
 
 holds.
 :::
 ::: Proof
-If we consider a free resolution
+Consider a free resolution
 
 $$\cdots \rightarrow F_2 \rightarrow F_1 \rightarrow F_0\tag{1}$$
 
-of the $A$-module $M$, by definition the $i$-th homology of the following chain complex
+of the $A$-module $M$. By definition, the $i$-th homology of the chain complex
 
 $$\cdots \rightarrow N\otimes_A F_2 \rightarrow N\otimes_AF_1 \rightarrow N\otimes_A F_0$$
 
-is $\Tor_i^A(M,N)$. Meanwhile, consider the following complex
+is $\Tor_i^A(M,N)$. Now consider the complex
 
 $$\cdots \rightarrow F_2/aF_2 \rightarrow F_1/aF_1 \rightarrow F_0/aF_0 \rightarrow M/aM \rightarrow 0\tag{2}$$
 
-obtained by applying $A/(a)\otimes_A-$ to (1). Then, since the homology of this complex is given by
+obtained by applying $A/(a)\otimes_A-$ to (1). Since the homology of this complex is given by
 
 $$\Tor_i^A(A/(a), M)=\begin{cases} M/aM&\text{if $i=0$}\\ 0&\text{otherwise}\end{cases}$$
 
-this becomes a free resolution of $M/aM$. Therefore, using (2) to compute $\Tor_i^{A/(a)}(N, M/aM)$, through the following isomorphism
+it is a free resolution of $M/aM$. We may therefore compute $\Tor_i^{A/(a)}(N, M/aM)$ using (2), and the isomorphism
 
 $$N\otimes_{A/(a)} F_i/aF_i=N\otimes_{A/(a)} ((A/(a))\otimes_A F_i)\cong N\otimes_A F_i$$
 
-we obtain the desired result.
+gives the desired result.
 :::
 
-Using this, we can show the following.
+This lemma allows us to prove the following.
 
 ::: Corollary 3
-Fix a Noetherian local ring $(A, \mathfrak{m})$, and suppose that $(E, \mathfrak{n})$ is a local Noetherian $A$-algebra satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$. If $a\in \mathfrak{m}$ is simultaneously a non-zerodivisor on $A$ and a non-zerodivisor on a finitely generated $E$-module $M$, then $M$ is a flat $A$-module if and only if $M/aM$ is a flat $A/(a)$-module.
+Fix a Noetherian local ring $(A, \mathfrak{m})$, and let $(E, \mathfrak{n})$ be a local Noetherian $A$-algebra satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$. If $a\in \mathfrak{m}$ is a non-zerodivisor both on $A$ and on a finitely generated $E$-module $M$, then $M$ is a flat $A$-module if and only if $M/aM$ is a flat $A/(a)$-module.
 :::
 ::: Proof
-Suppose $M/aM$ is a flat $A/(a)$-module. Since the residue field of $A/(a)$ is $A/\mathfrak{m}$, from the assumption
+Suppose $M/aM$ is a flat $A/(a)$-module. The residue field of $A/(a)$ is $A/\mathfrak{m}$, so the assumption gives
 
 $$\Tor_1^{A/(a)}(A/\mathfrak{m}, M/aM)=0$$
 
-holds, and now applying [Lemma 2](#lem2){: data-lid="84lc7" }, we know that $\Tor_1^A(A/\mathfrak{m}, M)=0$ holds. Therefore, by [Theorem 1](#thm1){: data-lid="88cwf" }, $M$ is a flat $A$-module.
+By [Lemma 2](#lem2){: data-lid="84lc7" }, it follows that $\Tor_1^A(A/\mathfrak{m}, M)=0$. Therefore, by [Theorem 1](#thm1){: data-lid="88cwf" }, $M$ is a flat $A$-module.
 :::
 
-While the theorem above was basically [Corollary 3](#cor3){: data-lid="m4ivn" } cutting by an element on the base side, conversely, the following form, which cuts by an element on the fiber side, is used to lift flatness from the fiber toward the base.
+[Corollary 3](#cor3){: data-lid="m4ivn" } essentially cuts by an element of the base. The following version, which instead cuts by an element on the fiber side, is used to lift flatness from the fiber toward the base.
 
 ::: Corollary 4
-Fix a Noetherian local ring $(A, \mathfrak{m})$, and suppose that $(E, \mathfrak{n})$, satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$, is a local Noetherian $A$-algebra. For a flat $A$-module that is a finitely generated $E$-module $M$ and an element $f\in \mathfrak{n}$, if the image of $f$ is a non-zerodivisor on $M/\mathfrak{m}M$, then $f$ is a non-zerodivisor on $M$ and $M/fM$ is a flat $A$-module. In particular, if the images of $f_1,\ldots, f_r\in \mathfrak{n}$ form a regular sequence on $M/\mathfrak{m}M$, then $f_1,\ldots, f_r$ form a regular sequence on $M$ and $M/(f_1,\ldots, f_r)M$ is a flat $A$-module.
+Fix a Noetherian local ring $(A, \mathfrak{m})$, and let $(E, \mathfrak{n})$ be a local Noetherian $A$-algebra satisfying $\mathfrak{m}E\subseteq \mathfrak{n}$. Let $M$ be a finitely generated $E$-module that is flat as an $A$-module, and let $f\in \mathfrak{n}$. If the image of $f$ is a non-zerodivisor on $M/\mathfrak{m}M$, then $f$ is a non-zerodivisor on $M$ and $M/fM$ is a flat $A$-module. In particular, if the images of $f_1,\ldots, f_r\in \mathfrak{n}$ form a regular sequence on $M/\mathfrak{m}M$, then $f_1,\ldots, f_r$ form a regular sequence on $M$ and $M/(f_1,\ldots, f_r)M$ is a flat $A$-module.
 :::
 ::: Proof
-For convenience of the proof, write $\kappa=A/\mathfrak{m}$, and let the kernel of $\times f:M \rightarrow M$ be $K$ and the cokernel $C=M/fM$.
+For convenience, write $\kappa=A/\mathfrak{m}$, and let $K$ be the kernel and $C=M/fM$ the cokernel of $\times f:M \rightarrow M$.
 
-First, for the exact sequence 
+Applying $-\otimes_A\kappa$ to the exact sequence 
 
 $$0 \rightarrow K \rightarrow M \rightarrow fM \rightarrow 0$$
 
-applying $-\otimes_A\kappa$, $M\otimes_A\kappa \rightarrow fM\otimes_A\kappa$ is surjective. If we compose this with the map induced by the inclusion $fM\hookrightarrow M$, $fM\otimes_A\kappa \rightarrow M\otimes_A\kappa$, this is precisely, on $M\otimes_A\kappa=M/\mathfrak{m}M$, multiplication by $f$, and since this is injective by assumption, $M\otimes_A\kappa \rightarrow fM\otimes_A\kappa$ is also injective, giving an isomorphism. In particular, $fM\otimes_A\kappa \rightarrow M\otimes_A\kappa$ is also injective.
+we see that $M\otimes_A\kappa \rightarrow fM\otimes_A\kappa$ is surjective. Composing this with the map $fM\otimes_A\kappa \rightarrow M\otimes_A\kappa$ induced by the inclusion $fM\hookrightarrow M$ gives precisely multiplication by $f$ on $M\otimes_A\kappa=M/\mathfrak{m}M$. This composition is injective by assumption, so $M\otimes_A\kappa \rightarrow fM\otimes_A\kappa$ is also injective, and hence an isomorphism. In particular, $fM\otimes_A\kappa \rightarrow M\otimes_A\kappa$ is injective as well.
 
-Now, to the exact sequence 
+Now apply the long exact sequence of $\Tor^A_\bullet(\kappa, -)$ to the exact sequence 
 
 $$0 \rightarrow fM \rightarrow M \rightarrow C \rightarrow 0$$
 
-we apply the long exact sequence of $\Tor^A_\bullet(\kappa, -)$. Since $M$ is flat, $\Tor_1^A(\kappa, M)=0$ ([§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="qhjtw" }), and therefore
+Since $M$ is flat, $\Tor_1^A(\kappa, M)=0$ ([§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="qhjtw" }), and therefore
 
 $$0 \rightarrow \Tor_1^A(\kappa, C) \rightarrow fM\otimes_A\kappa \rightarrow M\otimes_A\kappa$$
 
-is exact. Since we saw above that the right-hand morphism is injective, $\Tor_1^A(\kappa, C)=0$, and since $C$ is a finitely generated $E$-module, by [Theorem 1](#thm1){: data-lid="qkffy" }, $C=M/fM$ is a flat $A$-module.
+is exact. We saw above that the right-hand morphism is injective, so $\Tor_1^A(\kappa, C)=0$. Since $C$ is a finitely generated $E$-module, $C=M/fM$ is a flat $A$-module by [Theorem 1](#thm1){: data-lid="qkffy" }.
 
-We must now show that $K=0$. Since $C$ is flat, if for any $A$-module $N$ we compute $\Tor_i^A(N, C)$ via a projective resolution of $N$, then since $-\otimes_AC$ is exact, it vanishes for $i\geq 1$; likewise, $\Tor_1^A(N,M)=0$. Then from the long exact sequence of $0 \rightarrow fM \rightarrow M \rightarrow C \rightarrow 0$,
+It remains to show that $K=0$. Let $N$ be any $A$-module, and compute $\Tor_i^A(N, C)$ using a projective resolution of $N$. Since $C$ is flat, $-\otimes_AC$ is exact, so $\Tor_i^A(N, C)$ vanishes for $i\geq 1$. Likewise, $\Tor_1^A(N,M)=0$. The long exact sequence of $0 \rightarrow fM \rightarrow M \rightarrow C \rightarrow 0$ then contains
 
 $$0=\Tor_2^A(N,C) \rightarrow \Tor_1^A(N, fM) \rightarrow \Tor_1^A(N,M)=0$$
 
-we have $\Tor_1^A(N, fM)=0$, and by [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="5azxb" }, $fM$ is also a flat $A$-module. Therefore, the sequence obtained from $0 \rightarrow K \rightarrow M \rightarrow fM \rightarrow 0$ by applying $-\otimes_A\kappa$ is exact on the left as well, so $K\otimes_A\kappa \rightarrow M\otimes_A\kappa$ is injective; but its image is the kernel of $M\otimes_A\kappa \rightarrow fM\otimes_A\kappa$, and since this morphism is an isomorphism, the image is zero. That is, $K\otimes_A\kappa=K/\mathfrak{m}K=0$, and since $K$ is a finitely generated $E$-module and $\mathfrak{m}K\subseteq \mathfrak{n}K$, by Nakayama's lemma ([§Integral Extensions, ⁋Lemma 8](/en/math/commutative_algebra/integral_extension#lem8){: data-lid="a4xpd" }), $K=0$.
+so $\Tor_1^A(N, fM)=0$, and by [§Flatness, ⁋Proposition 1](/en/math/commutative_algebra/flatness#prop1){: data-lid="5azxb" }, $fM$ is also a flat $A$-module. Therefore the sequence obtained by applying $-\otimes_A\kappa$ to $0 \rightarrow K \rightarrow M \rightarrow fM \rightarrow 0$ is exact on the left as well, so $K\otimes_A\kappa \rightarrow M\otimes_A\kappa$ is injective. Its image is the kernel of $M\otimes_A\kappa \rightarrow fM\otimes_A\kappa$, which is zero because this morphism is an isomorphism. Hence $K\otimes_A\kappa=K/\mathfrak{m}K=0$. Since $K$ is a finitely generated $E$-module and $\mathfrak{m}K\subseteq \mathfrak{n}K$, Nakayama's lemma ([§Integral Extensions, ⁋Lemma 8](/en/math/commutative_algebra/integral_extension#lem8){: data-lid="a4xpd" }) gives $K=0$.
 
 The final claim is obtained by induction on $r$. We saw above that $M/f_1M$ is a flat $A$-module, and since
 
@@ -188,17 +188,17 @@ For a ring $A$ and an ideal $\mathfrak{a}$, the *Rees algebra* is
 
 $$A[\mathfrak{a}t]=\bigoplus_{n=0}^\infty \mathfrak{a}^n t^n\subseteq A[t]$$
 
-Also, in the same setting, we define the *extended Rees algebra* by
+In the same setting, the *extended Rees algebra* is defined by
 
 $$A[\mathfrak{a}t, t^{-1}]=\bigoplus_{n=-\infty}^\infty \mathfrak{a}^nt^n\subseteq A[t, t^{-1}]$$
 
-Here, for $n\leq 0$, we adopt the convention that $\mathfrak{a}^n=A$.
+Here we adopt the convention that $\mathfrak{a}^n=A$ for $n\leq 0$.
 :::
 
-If $A$ is an algebra over a field $\mathbb{K}$, then the extended Rees algebra contains $t^{-1}$, so it is a $\mathbb{K}[t^{-1}]$-algebra, and in this case the following holds.
+If $A$ is an algebra over a field $\mathbb{K}$, then the extended Rees algebra contains $t^{-1}$ and is therefore a $\mathbb{K}[t^{-1}]$-algebra. In this case the following holds.
 
 ::: Proposition 6
-Fix a field $\mathbb{K}$, a $\mathbb{K}$-algebra $A$, and, in $A$, an ideal $\mathfrak{a}$, and write $R=A[\mathfrak{a}t, t^{-1}]$. Then the extended Rees algebra $R$ is a flat $\mathbb{K}[t^{-1}]$-module. Moreover, if $\bigcap \mathfrak{a}^i=0$, then all elements of the form $1-t^{-1}s$ ($s\in R$) are non-zerodivisors in $R$.
+Fix a field $\mathbb{K}$, a $\mathbb{K}$-algebra $A$, and an ideal $\mathfrak{a}$ of $A$, and write $R=A[\mathfrak{a}t, t^{-1}]$. Then the extended Rees algebra $R$ is a flat $\mathbb{K}[t^{-1}]$-module. Moreover, if $\bigcap \mathfrak{a}^i=0$, then all elements of the form $1-t^{-1}s$ ($s\in R$) are non-zerodivisors in $R$.
 :::
 
 ---

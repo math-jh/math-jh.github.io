@@ -1,7 +1,7 @@
 ---
 title: "Retraction and Section"
-description: "We discuss the definitions of retractions for injective functions and sections for surjective functions, and show that these are respectively surjective and injective."
-excerpt: "Properties of surjective and injective functions"
+description: "We define retractions of injective functions and sections of surjective functions, and show that they are surjective and injective, respectively. We also prove necessary and sufficient conditions for a function to be injective or surjective."
+excerpt: "The definitions of retractions and sections, properties of surjective and injective functions"
 
 categories: [Math / Set Theory]
 permalink: /en/math/set_theory/retraction_and_section
@@ -18,7 +18,7 @@ translation_source: kimi-cli
 last_polished_at: 2026-11-01T11:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-The end of the previous post enables us to give new definitions of injective and surjective functions. ([§Operations on Functions, ⁋Remark 6](/en/math/set_theory/operation_of_functions#rmk6){: data-lid="fwqv2" })
+The remark near the end of the previous post allows us to give new definitions of injective and surjective functions. ([§Operations on Functions, ⁋Remark 6](/en/math/set_theory/operation_of_functions#rmk6){: data-lid="fwqv2" })
 
 ::: Proposition 1
 Consider a function $f:A\rightarrow B$. If there exists some $r:B\rightarrow A$ such that $r\circ f=\id_A$, then $f$ is injective. Also, if there exists some $s:B\rightarrow A$ such that $f\circ s=\id_B$, then $f$ is surjective.  
@@ -26,7 +26,7 @@ Consider a function $f:A\rightarrow B$. If there exists some $r:B\rightarrow A$ 
 Conversely, if $f$ is surjective, then there exists some $s:B\rightarrow A$ such that $f\circ s=\id_B$, and if $A\neq\emptyset$ and $f$ is injective, then there exists some $r:B\rightarrow A$ such that $r\circ f=\id_A$.
 :::
 ::: Proof
-The second part was already proved in the previous post. Therefore, we only need to show the first part. First, suppose $r\circ f=\id_A$. If $f(x)=f(y)$, then 
+The second part was already proved in the previous post, so we only need to prove the first part. First, suppose $r\circ f=\id_A$. If $f(x)=f(y)$, then 
 
 $$x=\id_{A}(x)=(r\circ f)(x)=r(f(x))=r(f(y))=(r\circ f)(y)=\id_{A}(y)=y$$ 
 
@@ -37,24 +37,24 @@ $$y=\id_{B}(y)=(f\circ s)(y)=f(s(y))$$
 so $y\in f(A)$, and therefore $f$ is surjective.
 :::
 
-Therefore, when $A\neq\emptyset$, that a function $f:A\rightarrow B$ is injective means that there is $r:B\rightarrow A$ making the diagram 
+Therefore, when $A\neq\emptyset$, a function $f:A\rightarrow B$ is injective if and only if there exists $r:B\rightarrow A$ making the diagram 
 
 {% diagram Math/Set_Theory/Retraction_and_Section-1.svg width="5.65em" alt="injection" %}
 
-commute, and that $f:A\rightarrow B$ is surjective means that there is $s:B\rightarrow A$ making the diagram
+commute, and $f:A\rightarrow B$ is surjective if and only if there exists $s:B\rightarrow A$ making the diagram
 
 {% diagram Math/Set_Theory/Retraction_and_Section-2.svg width="5.70em" alt="surjection" %}
 
-commute. There are also names for $r,s$ satisfying these properties.
+commute. Functions $r,s$ with these properties also have names.
 
 ::: Definition 2
-Let $f$ be an injective function from $A$ to $B$. Then, satisfying $r\circ f=\id_A$, a function $r:B\rightarrow A$ is called a *retraction* of $f$.  
-If $f$ is a surjective function from $A$ to $B$, then, satisfying $f\circ s=\id_B$, a function $s:B\rightarrow A$ is called a *section* of $f$.
+Let $f$ be an injective function from $A$ to $B$. A function $r:B\rightarrow A$ satisfying $r\circ f=\id_A$ is called a *retraction* of $f$.  
+If $f$ is a surjective function from $A$ to $B$, a function $s:B\rightarrow A$ satisfying $f\circ s=\id_B$ is called a *section* of $f$.
 :::
 
-If $f$ is an injective function and $r$ is a retraction, then $f$ can be viewed as a section of $r$, and conversely, if $f$ is a surjective function and $s$ is a section, then $f$ can also be viewed as a retraction of $s$. Therefore, a retraction is surjective and a section is injective.
+If $f$ is injective and $r$ is a retraction of $f$, then $f$ can be viewed as a section of $r$. Conversely, if $f$ is surjective and $s$ is a section of $f$, then $f$ can be viewed as a retraction of $s$. Therefore, retractions are surjective and sections are injective.
 
-Meanwhile, for a function $f:A \rightarrow B$ and $X\subseteq A, Y\subseteq B$, the following two expressions
+For any function $f:A \rightarrow B$ and any $X\subseteq A, Y\subseteq B$, the two inclusions
 
 $$X\subseteq f^{-1}(f(X)),\qquad f(f^{-1}(Y))\subseteq Y$$
 
@@ -66,7 +66,7 @@ and if $f$ is surjective, then likewise for $s$ defined as in [§Operations on F
 
 $$Y=\id_B(Y)=f(s(Y))\subseteq f(f^{-1}(Y))$$
 
-so the above expressions become equalities. The proofs of the following proposition are all not difficult, but the results are worth remembering.
+so the inclusions above become equalities. None of the proofs in the following proposition is difficult, but the results are worth remembering.
 
 ::: Proposition 3
 For two functions $f:A\rightarrow B$ and $f':B\rightarrow C$, let $f''=f'\circ f$.
@@ -82,20 +82,20 @@ For two functions $f:A\rightarrow B$ and $f':B\rightarrow C$, let $f''=f'\circ f
 :::
 
 ::: Proof
-1. First, suppose $f''(a_1)=f''(a_2)$. Then $f'(f(a_1))=f'(f(a_2))$, and applying the injectivity of $f'$ and then that of $f$ in order, we obtain $a_1=a_2$. That is, $f''$ is injective.  
+1. First, suppose $f''(a_1)=f''(a_2)$. Then $f'(f(a_1))=f'(f(a_2))$, and the injectivity of $f'$ followed by that of $f$ gives $a_1=a_2$. That is, $f''$ is injective.  
     Now let $r$ and $r'$ be retractions of $f$ and $f'$ respectively, that is, $r\circ f=\id_A$ and $r'\circ f'=\id_B$. Then for any $a\in A$, 
 
       $$((r\circ r')\circ(f'\circ f))(a)=(r\circ\id_{B}\circ f)(a)=(r\circ f)(a)=\id_{A}(a)=a$$  
     
     so $r\circ r'$ is a retraction of $f''$.
 
-2. Let $c\in C$. Then since $f'$ is surjective, there exists $b\in B$ such that $f'(b)=c$. Now since $f$ is again surjective, there exists $a\in A$ such that $f(a)=b$. Therefore $f''(a)=c$, and $f''$ is surjective. Now if $s$ and $s'$ are sections of $f$ and $f'$ respectively, then for any $c\in C$,
+2. Let $c\in C$. Since $f'$ is surjective, there exists $b\in B$ such that $f'(b)=c$, and since $f$ is also surjective, there exists $a\in A$ such that $f(a)=b$. Therefore $f''(a)=c$, and $f''$ is surjective. Now if $s$ and $s'$ are sections of $f$ and $f'$ respectively, then for any $c\in C$,
 
       $$((f'\circ f)\circ(s\circ s'))(c)=(f'\circ\id_{B}\circ s')(c)=(f'\circ s')(c)=\id_{C}(c)=c$$  
     
     so $s\circ s'$ is a section of $f''$.
 
-3. For some $a_1$, $a_2\in A$, suppose $f(a_1)=f(a_2)$. Then $f''(a_1)=f'(f(a_1))=f'(f(a_2))=f''(a_2)$, and since $f''$ is injective, $a_1=a_2$. Therefore $f$ is also injective. Now for any $a\in A$,   
+3. Suppose $f(a_1)=f(a_2)$ for some $a_1$, $a_2\in A$. Then $f''(a_1)=f'(f(a_1))=f'(f(a_2))=f''(a_2)$, and since $f''$ is injective, $a_1=a_2$. Therefore $f$ is also injective. Now for any $a\in A$,   
 
      $$((r''\circ f')\circ f)(a)=(r''\circ f'')(a)=\id_A(a)=a $$ 
 
@@ -109,17 +109,17 @@ For two functions $f:A\rightarrow B$ and $f':B\rightarrow C$, let $f''=f'\circ f
 :::
 
 ::: Proposition 4
-1. Let $A,B,C$ be sets, and consider a surjection $g:A\rightarrow B$ and a function $f:A\rightarrow C$. Then the existence of $h:B\rightarrow C$ satisfying $f=h\circ g$ is equivalent to $(g(x)=g(y))\implies(f(x)=f(y))$ holding.  
-   If these conditions are satisfied, then $h$ satisfying $f=h\circ g$ is uniquely determined by $f$, and if $s$ is a section of $g$, then $h=f\circ s$. 
-2. Let $A,B,C$ be sets, and consider an injection $g:A\rightarrow B$ and a function $f:C\rightarrow B$. Then the existence of a function $h:C\rightarrow A$ such that $f=g\circ h$ is equivalent to $f(C)\subseteq g(A)$.  
-   If these conditions are satisfied, then $h$ is uniquely determined by $f$, and if $r$ is a retraction of $g$, then $h=r\circ f$.
+1. Let $A,B,C$ be sets, and consider a surjection $g:A\rightarrow B$ and a function $f:A\rightarrow C$. Then there exists $h:B\rightarrow C$ satisfying $f=h\circ g$ if and only if $(g(x)=g(y))\implies(f(x)=f(y))$ holds.  
+   If these conditions are satisfied, the function $h$ satisfying $f=h\circ g$ is uniquely determined by $f$, and $h=f\circ s$ for any section $s$ of $g$. 
+2. Let $A,B,C$ be sets, and consider an injection $g:A\rightarrow B$ and a function $f:C\rightarrow B$. Then there exists a function $h:C\rightarrow A$ such that $f=g\circ h$ if and only if $f(C)\subseteq g(A)$.  
+   If these conditions are satisfied, $h$ is uniquely determined by $f$, and $h=r\circ f$ for any retraction $r$ of $g$.
 :::
 
-The result of part 1 is that there exists $h$ making the following diagram
+Part 1 says that there exists $h$ making the diagram
 
 {% diagram Math/Set_Theory/Retraction_and_Section-3.svg width="6.04em" alt="surjection" %}
 
-commute, and the case of part 2 is that there exists $h$ making the following diagram
+commute, and part 2 says that there exists $h$ making the diagram
 
 {% diagram Math/Set_Theory/Retraction_and_Section-4.svg width="6.05em" alt="injection" %}
 
@@ -130,43 +130,43 @@ commute.
 
     $$ f(x)=(h\circ g)(x)=h(g(x))=h(g(y))=(h\circ g)(y)=f(y)$$  
 
-    so $(g(x)=g(y))\implies(f(x)=f(y))$ holds. We must show the converse direction of this proposition to show that these two conditions are equivalent, and also show that when these two equivalent conditions are satisfied, $h$ is uniquely determined as $h=f\circ s$.   
-    First, let us observe that if these conditions are satisfied, $h$ must be unique.  
-    The function $h$ is determined by its values at each element $y$ in $B$, and since $g$ is a surjection, for some section $s$ of $g$ we can have $s(y)=x$. Now  
+    so $(g(x)=g(y))\implies(f(x)=f(y))$ holds. It remains to prove the converse, so that the two conditions are equivalent, and to show that when they are satisfied, $h$ is uniquely determined as $h=f\circ s$.   
+    We first observe that $h$ must be unique if these conditions are satisfied.  
+    The function $h$ is determined by its values at the elements $y$ of $B$, and since $g$ is surjective, we can take a section $s$ of $g$ and write $s(y)=x$. Then  
 
     $$h(y)=h(g(s(y)))=(h\circ g)(s(y))=(f\circ s)(y)=f(x)$$  
 
-    holds. Even if there exists another section $s'$ such that $s'(y)=x'$, since 
+    holds. If $s'$ is another section, with $s'(y)=x'$, then 
 
     $$g(x)=g(s(y))=y=g(s'(y))=g(x')$$  
 
-    it follows from the latter of the equivalent conditions that $f(x)=f(x')$, and therefore the value of $h(y)$ is the same regardless of the choice of $s$. That is, $h$, if it exists, is unique.
+    so $f(x)=f(x')$ by the second of the equivalent conditions, and therefore the value of $h(y)$ does not depend on the choice of $s$. That is, $h$ is unique if it exists.
       
-    Now we must prove the converse direction of the given equivalence. Assume $(g(x)=g(y))\implies(f(x)=f(y))$. Let $s$ be a section of $g$, and taking a hint from the uniqueness proof, define $h=f\circ s$. Then for any $x\in A$,   
+    We now prove the converse. Assume $(g(x)=g(y))\implies(f(x)=f(y))$. Let $s$ be a section of $g$ and, taking a hint from the uniqueness proof, define $h=f\circ s$. Then for any $x\in A$,   
 
     $$(h\circ g)(x)=((f\circ s)\circ g)(x)=f(s(g(x)))$$  
 
-    holds. On the other hand, since  
+    holds. On the other hand,  
 
     $$g(s(g(x)))=\id_B(g(x))=g(x)$$  
 
-    by the given condition we have $f(s(g(x)))=f(x)$. That is, since $h(g(x))=f(x)$, there exists $h$ satisfying the given condition.
+    so by assumption $f(s(g(x)))=f(x)$. That is, $h(g(x))=f(x)$, so there exists $h$ satisfying the required condition.
 
-2. First, suppose $f=g\circ h$. Then, for any $y\in f(C)$, if we let $y=f(x)$, since $y=f(x)=g(h(x))\in g(A)$, it is clear that $f(C)\subseteq g(A)$. As in the proof of 1, let us first show the uniqueness of $h$. Since $h$ is defined as a function satisfying $f=g\circ h$, to show that $h$ has a unique value for any $y\in C$, it suffices to show that the right-hand side of the equation  
+2. First, suppose $f=g\circ h$. For any $y\in f(C)$, writing $y=f(x)$, we have $y=f(x)=g(h(x))\in g(A)$, so clearly $f(C)\subseteq g(A)$. As in the proof of 1, we first show that $h$ is unique. Since $h$ is a function satisfying $f=g\circ h$, to show that it has a unique value at any $y\in C$, it suffices to show that the right-hand side of  
 
     $$h(y)=(\id_A\circ h)(y)=((r\circ g)\circ h)(y)=(r \circ f)(y)$$  
 
-    has the same value regardless of the choice of retraction $r$. However, since $r\circ g=r'\circ g=\id_A$, for any $g(x)\in g(A)$ we have $r(g(x))=x=r'(g(x))$. That is, $r\vert_{g(A)}=r'\vert_{g(A)}$. Now, by the latter of the equivalent conditions, $r$ and $r'$ must have the same value on $f(y)\in f(C)\subseteq g(A)$. Therefore, $h$, if it exists, is unique.  
+    does not depend on the choice of retraction $r$. Since $r\circ g=r'\circ g=\id_A$, for any $g(x)\in g(A)$ we have $r(g(x))=x=r'(g(x))$. That is, $r\vert_{g(A)}=r'\vert_{g(A)}$. By the second of the equivalent conditions, $r$ and $r'$ must then have the same value at $f(y)\in f(C)\subseteq g(A)$. Therefore, $h$ is unique if it exists.  
 
-    Now we must show the converse direction. Taking a hint from the uniqueness proof, define $h=r\circ f$. If $f(C)\subseteq g(A)$, then for any $x\in C$,   
+    We now prove the converse. Taking a hint from the uniqueness proof, define $h=r\circ f$. If $f(C)\subseteq g(A)$, then for any $x\in C$,   
 
     $$(g\circ h)(x)=(g\circ(r\circ f))(x)=(g\circ r)(f(x))$$  
 
-    holds. However, since $f(x)\in f(C)\subseteq g(A)$, if we let $f(x)=g(y)$, then   
+    holds. Since $f(x)\in f(C)\subseteq g(A)$, we can write $f(x)=g(y)$, and then   
 
     $$(g\circ r)(f(x))=(g\circ r)(g(y))=(g\circ(r\circ g))(y)=(g\circ\id_A)(y)=g(y)=f(x)$$  
 
-    so $(g\circ h)(x)=f(x)$ holds for all $x\in C$. That is, there exists $h$ satisfying the given condition.
+    so $(g\circ h)(x)=f(x)$ holds for all $x\in C$. That is, there exists $h$ satisfying the required condition.
 :::
 
 

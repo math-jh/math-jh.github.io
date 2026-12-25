@@ -1,7 +1,7 @@
 ---
 title: "The Topology of Schemes"
-description: "We define closed points, generic points, and specialization in the topological structure of schemes, and examine how the points of an affine scheme relate to ideals and exhibit topological properties."
-excerpt: "Generic points, Zariski topology, and irreducible components"
+description: "We define closed points, generic points, and specialization for the topology of schemes, and examine how the points of an affine scheme relate to ideals and reflect its topological properties."
+excerpt: "The definition of generic points and properties of the Zariski topology"
 
 categories: [Math / Scheme Theory]
 permalink: /en/math/scheme_theory/topology_of_schemes
@@ -20,111 +20,111 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 We now examine the topological structure carried by a scheme. One of its most peculiar features is that a singleton need not be closed.
 
 ::: Definition 1
-In a topological space $X$, a point $x$ is a *closed point* if $\{x\}$ is a closed subset of $X$.
+A point $x$ of a topological space $X$ is a *closed point* if $\{x\}$ is a closed subset of $X$.
 :::
 
-Thus we know that a space $X$ is a $T_1$-space if and only if every point of $X$ is a closed point. ([\[Topology\] §Hausdorff Spaces, ⁋Definition 3](/en/math/topology/Hausdorff_spaces#def3){: data-lid="hyi4p" }) As we saw in [\[Scheme Theory\] §Schemes, ⁋Example 7](/en/math/scheme_theory/schemes#ex7){: data-lid="2gtpa" }, in classical algebraic geometry we only considered maximal ideals; for any such maximal ideal $\mathfrak{m}$ we have $Z(\mathfrak{m})=\{\mathfrak{m}\}$, and hence, applying [\[Scheme Theory\] §The Spectrum, ⁋Proposition 14](/en/math/scheme_theory/spectrums#prop14){: data-lid="1v1xk" } and [\[Set Theory\] §Filters, Ideals, and Galois Connections, ⁋Proposition 7](/en/math/set_theory/filter_and_ideal#prop7){: data-lid="ml811" },
+Thus a space $X$ is a $T_1$-space if and only if every point of $X$ is a closed point. ([\[Topology\] §Hausdorff Spaces, ⁋Definition 3](/en/math/topology/Hausdorff_spaces#def3){: data-lid="hyi4p" }) As we saw in [§Schemes, ⁋Example 7](/en/math/scheme_theory/schemes#ex7){: data-lid="2gtpa" }, in classical algebraic geometry we considered only maximal ideals. For any such maximal ideal $\mathfrak{m}$ we have $Z(\mathfrak{m})=\{\mathfrak{m}\}$, and hence, by [§The Spectrum, ⁋Proposition 14](/en/math/scheme_theory/spectrums#prop14){: data-lid="1v1xk" } and [\[Set Theory\] §Filters, Ideals, and Galois Connections, ⁋Proposition 7](/en/math/set_theory/filter_and_ideal#prop7){: data-lid="ml811" },
 
 $$\cl(\{\mathfrak{m}\})=ZI(\{\mathfrak{m}\})=ZIZ(\mathfrak{m})=Z(\mathfrak{m})=\{\mathfrak{m}\}$$
 
-and thus every point was a closed point. However, if we consider the spectrum of an integral domain that is not a field, it has a maximal ideal $\mathfrak{m}\neq 0$ while at the same time $0$ is a prime ideal by the definition of an integral domain, so such a scheme has a point that is not a closed point.
+so every point was a closed point. An integral domain that is not a field, however, has a maximal ideal $\mathfrak{m}\neq 0$, while $0$ is also a prime ideal by the definition of an integral domain. Hence the spectrum of such a ring has a point that is not a closed point.
 
 Our first goal is to understand such points intuitively.
 
 ::: Definition 2
-In a topological space $X$, let two points $x,y$ satisfy $x\in\cl(\{y\})$. Then we call $x$ a *specialization* of $y$, and $y$ a *generization* of $x$. If, in a topological space $X$, a closed subset $C$ satisfies $C=\cl(\{x\})$, then we call $x$ a *generic point* of $C$.
+Suppose two points $x,y$ of a topological space $X$ satisfy $x\in\cl(\{y\})$. Then we call $x$ a *specialization* of $y$, and $y$ a *generization* of $x$. If a closed subset $C$ of a topological space $X$ satisfies $C=\cl(\{x\})$, then we call $x$ a *generic point* of $C$.
 :::
 
-Then by definition, if $x$ is a generic point of $C$, then for any point $y\in C$ and its open neighborhood $U$, $U$ always contains $x$. Hence, a generic point can be thought of as a point close to every point of $C$.
+By definition, if $x$ is a generic point of $C$, then every open neighborhood $U$ of any point $y\in C$ contains $x$. Hence a generic point can be thought of as a point close to every point of $C$.
 
-A more geometric explanation of this is as follows. For example, consider $\mathbb{A}^n=\Spec\mathbb{K}[\x_1,\ldots, \x_n]$. Then in classical algebraic geometry, we know that for a suitable function $f$, the zero locus $Z(f)$ forms a subscheme of $\mathbb{A}^n_\text{classical}$.
+This can be explained more geometrically as follows. Consider, for example, $\mathbb{A}^n=\Spec\mathbb{K}[\x_1,\ldots, \x_n]$. In classical algebraic geometry, the zero locus $Z(f)$ of a suitable function $f$ forms a subscheme of $\mathbb{A}^n_\text{classical}$.
 
-For convenience in the logical development, suppose $f$ is a prime element, so that the ideal generated by $f$, $\mathfrak{p}_f=(f)$, is a prime ideal. Then, first of all, $\mathfrak{p}_f$ is by definition a point of $\mathbb{A}^n$ (not necessarily closed), and this very point is the generic point of the closed subscheme defined by $f$. This point contains most of the information about $Z(f)$: for instance, to obtain the (classical) points contained in $Z(f)$, it suffices to take the closure of $\mathfrak{p}_f$ to obtain $Z(f)$ and then choose only the maximal ideals; algebraically, it suffices to take all maximal ideals containing $\mathfrak{p}_f$.
+For convenience, suppose $f$ is a prime element, so that the ideal $\mathfrak{p}_f=(f)$ generated by $f$ is a prime ideal. Then $\mathfrak{p}_f$ is by definition a (not necessarily closed) point of $\mathbb{A}^n$, and this very point is the generic point of the closed subscheme defined by $f$. This point contains most of the information about $Z(f)$. For instance, to recover the (classical) points of $Z(f)$, we take the closure of $\mathfrak{p}_f$ to obtain $Z(f)$ and then keep only the maximal ideals; algebraically, we simply take all maximal ideals containing $\mathfrak{p}_f$.
 
-For a general $A$, this argument extends to an ideal $\mathfrak{a}$ as well. Since $Z(\mathfrak{a})$ is homeomorphic as a topological space to $\Spec (A/\mathfrak{a})$ ([\[Scheme Theory\] §The Spectrum, ⁋Proposition 9](/en/math/scheme_theory/spectrums#prop9){: data-lid="g7ddx" }), by [\[Scheme Theory\] §The Spectrum, ⁋Corollary 17](/en/math/scheme_theory/spectrums#cor17){: data-lid="vnfah" } the irreducible components of $Z(\mathfrak{a})$ correspond bijectively to the minimal prime ideals containing $\mathfrak{a}$. Here, each minimal prime ideal corresponds to the generic point of the corresponding component, and thus the general case can also be thought of as carrying over the above intuition component by component.
+This argument extends to an arbitrary ideal $\mathfrak{a}$ of a general ring $A$. Since $Z(\mathfrak{a})$ is homeomorphic as a topological space to $\Spec (A/\mathfrak{a})$ ([§The Spectrum, ⁋Proposition 9](/en/math/scheme_theory/spectrums#prop9){: data-lid="g7ddx" }), by [§The Spectrum, ⁋Corollary 17](/en/math/scheme_theory/spectrums#cor17){: data-lid="vnfah" } the irreducible components of $Z(\mathfrak{a})$ correspond bijectively to the minimal prime ideals containing $\mathfrak{a}$. Each minimal prime ideal corresponds to the generic point of the corresponding component, so in the general case the above intuition carries over component by component.
 
 ## Topological Properties of Schemes
 
-On the other hand, setting aside the structure sheaf, a scheme is simply a topological space, so it can possess properties of a topological space.
+Without its structure sheaf, a scheme is simply a topological space, so it can have the properties that topological spaces have.
 
 ::: Definition 3
 Let $(X,\mathcal{O}_X)$ be a scheme. If $X$ is quasi-compact (resp. irreducible, connected) as a topological space, we call $X$ a quasi-compact (resp. irreducible, connected) scheme.
 :::
 
-The corresponding topological definitions can be found in [\[Topology\] §Compact Spaces, ⁋Definition 1](/en/math/topology/compact_spaces#def1){: data-lid="85wo1" }, [\[Topology\] §Dimension, ⁋Definition 6](/en/math/topology/dimension#def6){: data-lid="vrc7d" }, and [\[Topology\] §Connected Spaces, ⁋Definition 1](/en/math/topology/connected_spaces#def1){: data-lid="f7h29" }, respectively.[^1] The following are examples and counterexamples for this definition.
+The corresponding topological definitions can be found in [\[Topology\] §Compact Spaces, ⁋Definition 1](/en/math/topology/compact_spaces#def1){: data-lid="85wo1" }, [\[Topology\] §Dimension, ⁋Definition 6](/en/math/topology/dimension#def6){: data-lid="vrc7d" }, and [\[Topology\] §Connected Spaces, ⁋Definition 1](/en/math/topology/connected_spaces#def1){: data-lid="f7h29" }, respectively.[^1] Here are some examples and counterexamples.
 
 ::: Example 4
-We know by [§The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="jkdg0" } that any affine scheme is quasi-compact. An example of a scheme that is not quasi-compact is, of course, the disjoint union of infinitely many schemes.
+By [§The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="jkdg0" }, any affine scheme is quasi-compact. An example of a scheme that is not quasi-compact is, of course, the disjoint union of infinitely many schemes.
 :::
 
 For irreducibility, let us look at the following examples.
 
 ::: Example 5
-For any integral domain $A$, $\Spec A$ is always irreducible. This is because if we consider the generic point $(0)$, any closed subset containing $(0)$ must be only $\Spec A$ itself, so it is impossible to express $\Spec A$ as the union of two proper closed subsets. Therefore, setting $A=\mathbb{K}[\x_1,\ldots, \x_n]$, we know that affine $n$-space $\mathbb{A}_\mathbb{K}^n$ is irreducible. Then projective space $\mathbb{P}^n_\mathbb{K}$ is covered by open sets isomorphic to $\mathbb{A}^n_\mathbb{K}$, namely $D_+(\x_i)$, and for any $i,j$, $D_+(\x_i)\cap D_+(\x_j)=D_+(\x_i\x_j)$ is non-empty because, for instance, not containing $\x_i\x_j$, the prime ideal $(0)$ is an element of it; thus by [\[Topology\] §Dimension, ⁋Proposition 8](/en/math/topology/dimension#prop8){: data-lid="tyxbh" }, $\mathbb{P}^n_\mathbb{K}$ is also irreducible.
+For any integral domain $A$, $\Spec A$ is irreducible. Indeed, the only closed subset containing the generic point $(0)$ is $\Spec A$ itself, so $\Spec A$ cannot be expressed as the union of two proper closed subsets. In particular, setting $A=\mathbb{K}[\x_1,\ldots, \x_n]$, we see that affine $n$-space $\mathbb{A}_\mathbb{K}^n$ is irreducible. Now projective space $\mathbb{P}^n_\mathbb{K}$ is covered by the open sets $D_+(\x_i)$, which are isomorphic to $\mathbb{A}^n_\mathbb{K}$. For any $i,j$, the intersection $D_+(\x_i)\cap D_+(\x_j)=D_+(\x_i\x_j)$ is nonempty, since it contains, for instance, the prime ideal $(0)$, which does not contain $\x_i\x_j$. Thus by [\[Topology\] §Dimension, ⁋Proposition 8](/en/math/topology/dimension#prop8){: data-lid="tyxbh" }, $\mathbb{P}^n_\mathbb{K}$ is also irreducible.
 
-Conversely, in an affine scheme $\Spec A$, any irreducible closed set $Z$ always has the generic point $I(Z)$. ([§The Spectrum, ⁋Proposition 16](/en/math/scheme_theory/spectrums#prop16){: data-lid="mb98d" })
+Conversely, any irreducible closed subset $Z$ of an affine scheme $\Spec A$ has the generic point $I(Z)$. ([§The Spectrum, ⁋Proposition 16](/en/math/scheme_theory/spectrums#prop16){: data-lid="mb98d" })
 :::
 
-Since an irreducible space is always connected, the above examples are also examples of connected spaces. The following example is intended to provide examples of schemes that are not connected, and schemes that are connected but not irreducible; certain *closed subschemes* of the affine plane $\mathbb{A}^2_\mathbb{K}$ are given.
+Since an irreducible space is always connected, the above are also examples of connected spaces. The next example uses certain *closed subschemes* of the affine plane $\mathbb{A}^2_\mathbb{K}$ to illustrate schemes that are not connected, and schemes that are connected but not irreducible.
 
-We have not yet defined closed subschemes, but at least in [§The Spectrum, ⁋Proposition 9](/en/math/scheme_theory/spectrums#prop9){: data-lid="gf212" } we have already seen that for an affine scheme $\Spec A$ and any ideal of $A$, $\mathfrak{a}$, via the canonical morphism $A \rightarrow A/\mathfrak{a}$, $\Spec A/\mathfrak{a}$ and $Z(\mathfrak{a})\subseteq \Spec A$ are homeomorphic as topological spaces. Since connectedness and irreducibility are both topological properties, the topological properties of $\Spec A/\mathfrak{a}$ can be confirmed by examining the topological structure of the closed subset of $\Spec A$, $Z(\mathfrak{a})$. When we call these closed subschemes, the only thing missing is what relationship holds between the structure sheaf of $\Spec A/\mathfrak{a}$ and the structure sheaf of $\Spec A$ (restricted to $Z(\mathfrak{a})$), which we will examine again in [§Closed Subschemes](/en/math/scheme_theory/closed_subschemes){: data-lid="dp2ug" }.
+We have not yet defined closed subschemes. However, we have already seen in [§The Spectrum, ⁋Proposition 9](/en/math/scheme_theory/spectrums#prop9){: data-lid="gf212" } that for an affine scheme $\Spec A$ and any ideal $\mathfrak{a}$ of $A$, the canonical morphism $A \rightarrow A/\mathfrak{a}$ makes $\Spec A/\mathfrak{a}$ homeomorphic to $Z(\mathfrak{a})\subseteq \Spec A$ as a topological space. Since connectedness and irreducibility are both topological properties, we can check such properties of $\Spec A/\mathfrak{a}$ by examining the topology of the closed subset $Z(\mathfrak{a})$ of $\Spec A$. All that is missing before we can call these closed subschemes is how the structure sheaf of $\Spec A/\mathfrak{a}$ is related to (the restriction to $Z(\mathfrak{a})$ of) the structure sheaf of $\Spec A$, and we will return to this in [§Closed Subschemes](/en/math/scheme_theory/closed_subschemes){: data-lid="dp2ug" }.
 
 ::: Example 6
-First, an example of a scheme that is not connected is the closed subscheme of $\mathbb{A}^2_\mathbb{K}$
+An example of a scheme that is not connected is the closed subscheme
 
 $$\Spec \frac{\mathbb{K}[\x,\y]}{(\x(\x-1))}$$
 
-To see that this is not connected, it suffices to verify that it can be written as the disjoint union of the two subschemes $\Spec \mathbb{K}[\x,\y]/(\x)$ and $\Spec \mathbb{K}[\x,\y]/(\x-1)$.
+of $\mathbb{A}^2_\mathbb{K}$. To see that it is not connected, it suffices to verify that it can be written as the disjoint union of the two subschemes $\Spec \mathbb{K}[\x,\y]/(\x)$ and $\Spec \mathbb{K}[\x,\y]/(\x-1)$.
 
-On the other hand, an example of a scheme that is connected but not irreducible is
+An example of a scheme that is connected but not irreducible is
 
 $$Z(\x\y)=\Spec \frac{\mathbb{K}[\x,\y]}{(\x\y)}$$
 
-and the irreducible components of this scheme are $\Spec\mathbb{K}[\x,\y]/(\x)$ and $\Spec \mathbb{K}[\x,\y]/(\y)$.
+whose irreducible components are $\Spec\mathbb{K}[\x,\y]/(\x)$ and $\Spec \mathbb{K}[\x,\y]/(\y)$.
 
 {% diagram Math/Scheme_Theory/Topology_of_Schemes-1.svg width="21.98em" alt="counterexamples" %}
 
-These can also be explained from the viewpoint of generic points. Earlier we said that the generic point defined by a function $f$ is the ideal defined by $f$ itself; thus, for example, the ideal $(\x)$ representing the $y$-axis is precisely the generic point of the $y$-axis, and similarly $(\y)$ is the generic point of the $x$-axis. The problem is that there is no prime ideal representing $Z(\x\y)$ seen above as a generic point: the ideal corresponding to the object obtained by taking the union of the two axes should be contained in the intersection of these two ideals, but the intersection of these two ideals is only $(0)$, which is *not* a prime ideal of the entire ring $\mathbb{K}[\x,\y]/(\x\y)$; that is, $\mathbb{K}[\x,\y]/(\x\y)$ is not an integral domain because $\x\y=0$ while $\x,\y\neq 0$. Here, the elements $\x,\y$ that serve as zero-divisors are functions that become $0$ on different components respectively, and even in the case of more complicated schemes, although slightly more calculation is added, the spirit manifests through the same principle.
+These examples can also be explained in terms of generic points. We said earlier that the generic point defined by a function $f$ is the ideal defined by $f$ itself. Thus, for example, the ideal $(\x)$ representing the $y$-axis is precisely the generic point of the $y$-axis, and similarly $(\y)$ is the generic point of the $x$-axis. The problem is that no prime ideal represents the whole of $Z(\x\y)$ as its generic point. The ideal corresponding to the union of the two axes should be contained in the intersection of these two ideals, but this intersection is just $(0)$, which is *not* a prime ideal of the entire ring $\mathbb{K}[\x,\y]/(\x\y)$. That is, $\mathbb{K}[\x,\y]/(\x\y)$ is not an integral domain, because $\x\y=0$ even though $\x,\y\neq 0$. The elements $\x,\y$ acting as zero-divisors here are functions that become $0$ on different components. For more complicated schemes a little more computation is needed, but the same principle is at work.
 :::
 
-We defined the notion of a Noetherian topological space in [\[Topology\] §Dimension, ⁋Definition 11](/en/math/topology/dimension#def11){: data-lid="73z76" }. When translating this into the language of schemes, a little care is needed; first, for affine schemes the following proposition holds.
+We defined the notion of a Noetherian topological space in [\[Topology\] §Dimension, ⁋Definition 11](/en/math/topology/dimension#def11){: data-lid="73z76" }. Carrying this over to the language of schemes requires a little care. For affine schemes, we first have the following proposition.
 
 ::: Proposition 7
-For a Noetherian ring $A$, $\Spec A$ is always a Noetherian topological space.
+For a Noetherian ring $A$, $\Spec A$ is a Noetherian topological space.
 :::
 ::: Proof
-Given a chain of closed subsets of $\Spec A$
+Given a chain
 
 $$Z(\mathfrak{a}_1)\supseteq Z(\mathfrak{a}_2)\supseteq\cdots$$
 
-we obtain a chain of ideals of $A$
+of closed subsets of $\Spec A$, we obtain a chain
 
 $$IZ(\mathfrak{a}_1)\subseteq IZ(\mathfrak{a}_2)\subseteq\cdots$$
 
-which coincides with
+of ideals of $A$, which is the same as
 
 $$\sqrt{\mathfrak{a}_1}\subseteq \sqrt{\mathfrak{a}_2}\subseteq\cdots$$
 
-Now from the assumption that $A$ is a Noetherian ring, there exists a suitable $k$ such that
+Since $A$ is a Noetherian ring, there exists $k$ such that
 
 $$\sqrt{\mathfrak{a}_k}=\sqrt{\mathfrak{a}_{k+1}}=\cdots$$
 
-holds, and therefore
+and therefore
 
 $$Z(\sqrt{\mathfrak{a}_k})=Z(\sqrt{\mathfrak{a}_{k+1}})=\cdots$$
 
-holds. We now obtain the desired result from [\[Scheme Theory\] §The Spectrum, ⁋Proposition 5](/en/math/scheme_theory/spectrums#prop5){: data-lid="ash2y" }.
+The desired result now follows from [§The Spectrum, ⁋Proposition 5](/en/math/scheme_theory/spectrums#prop5){: data-lid="ash2y" }.
 :::
 
-However, the converse does not hold in general. That is, given an affine scheme, even if this scheme is Noetherian as a topological space, the ring defining it may fail to be Noetherian. For example, letting $\mathfrak{m}=(\x_1,\x_2,\ldots)$ and $A=\mathbb{K}[\x_1,\x_2,\ldots]/\mathfrak{m}^2$, any prime ideal of $A$ contains all nilpotent elements and hence contains $\mathfrak{m}/\mathfrak{m}^2$, and the quotient by this ideal is the field $\mathbb{K}$. That is, $\Spec A$ is a Noetherian space consisting of a single point. However, in $A$ the square of $\mathfrak{m}/\mathfrak{m}^2$ is $0$, so generating this ideal is the same as generating it as a $\mathbb{K}$-vector space, and since $\mathfrak{m}/\mathfrak{m}^2$ is infinite-dimensional, this is not a finitely generated ideal. Therefore $A$ is not a Noetherian ring.
+However, the converse does not hold in general. That is, even if an affine scheme is Noetherian as a topological space, the ring defining it need not be Noetherian. For example, let $\mathfrak{m}=(\x_1,\x_2,\ldots)$ and $A=\mathbb{K}[\x_1,\x_2,\ldots]/\mathfrak{m}^2$. Any prime ideal of $A$ contains all nilpotent elements and hence contains $\mathfrak{m}/\mathfrak{m}^2$, and the quotient by this ideal is the field $\mathbb{K}$. Thus $\Spec A$ is a Noetherian space consisting of a single point. On the other hand, the square of $\mathfrak{m}/\mathfrak{m}^2$ is $0$ in $A$, so generating this ideal is the same as generating it as a $\mathbb{K}$-vector space, and since $\mathfrak{m}/\mathfrak{m}^2$ is infinite-dimensional, it is not a finitely generated ideal. Therefore $A$ is not a Noetherian ring.
 
 ## Locality
 
-By definition a scheme is obtained by gluing affine schemes together, so one strategy for investigating its properties is to study certain properties locally. Indeed, just as many of the examples above were affine schemes, the essence of this strategy is to treat properties of a general scheme by gluing affine pieces. Moreover, the advantage of this approach is that our understanding of affine schemes is *not* confined to the topological realm. That is, in addition to the topological data introduced in this post, an affine scheme $\Spec A$ also carries the algebraic properties that $A$ has as a ring, and this locality will help us glue such algebraic properties globally as well.
+By definition, a scheme is obtained by gluing affine schemes together, so one strategy for investigating schemes is to study certain properties locally. Indeed, many of the examples above were affine schemes, and the essence of this strategy is to handle properties of a general scheme by gluing affine pieces. A further advantage of this approach is that our understanding of affine schemes is *not* confined to topology. That is, in addition to the topological data introduced in this post, an affine scheme $\Spec A$ also carries the algebraic properties that $A$ has as a ring, and locality will help us glue these algebraic properties globally as well.
 
-One concept that behaves interestingly in this context is the Noetherian property, because the condition of being Noetherian is defined separately in topology and in algebra, and this is precisely the ambiguity pointed out before introducing [Proposition 7](#prop7){: data-lid="3woa2" }.
+One notion that behaves interestingly in this context is the Noetherian property, because being Noetherian is defined separately in topology and in algebra. This is the ambiguity we pointed out before introducing [Proposition 7](#prop7){: data-lid="3woa2" }.
 
-In this post we define the notion of a local property, apply it to the Noetherian property, and then conclude. First let us examine what it means for a property of rings to be local.
+We end this post by defining the notion of a local property and applying it to the Noetherian property. Let us first examine what it means for a property of rings to be local.
 
 ::: Definition 8
 A property $P_\alg$ of rings is said to be *local* if the following two conditions hold.
@@ -133,86 +133,86 @@ A property $P_\alg$ of rings is said to be *local* if the following two conditio
 2. Let $A$ be any ring and let $f_1,\ldots, f_n\in A$ satisfy $A=(f_1,\ldots, f_n)$. If all $A_{f_i}$ satisfy $P_\alg$, then $A$ also satisfies $P_\alg$.
 :::
 
-Let us rephrase this in the language of affine schemes. For a property $P_\alg$ of rings, when for an affine scheme $X=\Spec A$ the global section ring $\mathcal{O}_X(X)=A$ satisfies $P_\alg$, we say that $X$ has property $P_\geo$. Then $D(f)\cong\Spec A_f$, and if $A=(f_1,\ldots, f_r)$, then from
+Let us rephrase this in the language of affine schemes. Given a property $P_\alg$ of rings, we say that an affine scheme $X=\Spec A$ has property $P_\geo$ if its ring of global sections $\mathcal{O}_X(X)=A$ satisfies $P_\alg$. We have $D(f)\cong\Spec A_f$, and if $A=(f_1,\ldots, f_r)$, then
 
 $$\Spec A=\Spec A\setminus Z(f_1,\ldots, f_r)=\Spec A\setminus\bigcap_{i=1}^r Z(f_i)=\bigcup_{i=1}^r D(f_i)$$
 
-we know that the $D(f_i)$ cover $\Spec A$. Using this, the two conditions of [Definition 8](#def8){: data-lid="vhn15" } translate as follows.
+shows that the $D(f_i)$ cover $\Spec A$. Hence the two conditions of [Definition 8](#def8){: data-lid="vhn15" } translate as follows.
 
 1. If $\Spec A$ satisfies $P_\geo$, then any principal open set $D(f)$ also satisfies $P_\geo$.
-2. If for an open covering of $\Spec A$, the $D(f_1),\ldots, D(f_r)$ each satisfy $P_\geo$, then $\Spec A$ also satisfies $P_\geo$.
+2. If each member of an open covering $D(f_1),\ldots, D(f_r)$ of $\Spec A$ satisfies $P_\geo$, then $\Spec A$ also satisfies $P_\geo$.
 
-On the other hand, a general open set of $\Spec A$ can be expressed as a union of principal open sets ([\[Scheme Theory\] §The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="foxl3" }), so if $\Spec A$ satisfies $P_\geo$, then any *affine* open subset of $\Spec A$ also satisfies $P_\geo$. Indeed, an affine open subset $U=\Spec B$ is quasi-compact ([\[Scheme Theory\] §The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="pi440" }), so among the principal open sets covering $U$ we may retain only finitely many $D_A(f_1),\ldots, D_A(f_r)$, and each $D_A(f_i)$ is, under the restriction $A \rightarrow B$, for $f_i$'s image $g_i$, the principal open set of $B$, $D_B(g_i)$, with $B_{g_i}\cong A_{f_i}$; hence from the fact that the $D_B(g_i)$ cover $\Spec B$ we obtain $(g_1,\ldots, g_r)=B$ and can apply the second condition of [Definition 8](#def8){: data-lid="lsrkl" } to $B$. A property determined by checking on principal open sets in this way is called an *affine-local property*, and the following definition generalizes this to a property of affine subschemes of an arbitrary scheme.
+A general open set of $\Spec A$ can be expressed as a union of principal open sets ([§The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="foxl3" }), so if $\Spec A$ satisfies $P_\geo$, then any *affine* open subset of $\Spec A$ also satisfies $P_\geo$. Indeed, an affine open subset $U=\Spec B$ is quasi-compact ([§The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="pi440" }), so among the principal open sets covering $U$ we may keep only finitely many $D_A(f_1),\ldots, D_A(f_r)$. If $g_i$ is the image of $f_i$ under the restriction $A \rightarrow B$, then each $D_A(f_i)$ is the principal open set $D_B(g_i)$ of $B$, and $B_{g_i}\cong A_{f_i}$. Since the $D_B(g_i)$ cover $\Spec B$, we obtain $(g_1,\ldots, g_r)=B$, and we can apply the second condition of [Definition 8](#def8){: data-lid="lsrkl" } to $B$. A property that is determined by checking on principal open sets in this way is called an *affine-local property*, and the following definition generalizes this to properties of affine subschemes of an arbitrary scheme.
 
 ::: Definition 9
-For a scheme $X$, a property $P$ defined for suitable affine subschemes is called an *affine-local property* if the following two conditions hold.
+A property $P$ defined for suitable affine subschemes of a scheme $X$ is called an *affine-local property* if the following two conditions hold.
 
 1. If $\Spec A\subseteq X$ satisfies $P$, then for any $f\in A$, $\Spec A_f\subseteq X$ also satisfies $P$.
 2. If $A=(f_1,\ldots, f_r)$ and all $\Spec A_{f_i}\subseteq X$ satisfy $P$, then $\Spec A \subseteq X$ also satisfies $P$.
 :::
 
-On the other hand, we have already seen in [\[Scheme Theory\] §Schemes, ⁋Example 8](/en/math/scheme_theory/schemes#ex8){: data-lid="da2zb" } that an open subscheme of an affine scheme need not be affine, so even if $P$ is a local property of rings, a property $P$ defined in this manner is not a local property in the true sense. To examine a truly local property, we define as follows.
+However, we have already seen in [§Schemes, ⁋Example 8](/en/math/scheme_theory/schemes#ex8){: data-lid="da2zb" } that an open subscheme of an affine scheme need not be affine. So even if $P$ is a local property of rings, a property $P$ defined in this way is not local in the true sense. To obtain a genuinely local property, we make the following definition.
 
 ::: Definition 10
-For an affine-local property $P$ of schemes, a scheme $(X, \mathcal{O}_X)$ is said to be *locally $P$* if for every $x\in X$ there exists a suitable open affine neighborhood $U$ such that as an affine open subscheme of $X$, $U$ satisfies $P$.
+For an affine-local property $P$ of schemes, a scheme $(X, \mathcal{O}_X)$ is said to be *locally $P$* if every $x\in X$ has an open affine neighborhood $U$ such that $U$, as an affine open subscheme of $X$, satisfies $P$.
 :::
 
-Then in [Lemma 12](#lem12){: data-lid="scrhy" }, we show that if a scheme $X$ is locally $P$, then any open subscheme of $X$ is locally $P$. First let us prove the following lemma.
+In [Lemma 12](#lem12){: data-lid="scrhy" }, we show that if a scheme $X$ is locally $P$, then any open subscheme of $X$ is locally $P$. We first prove the following lemma.
 
 ::: Lemma 11 (Nike)
-Let $X$ be a scheme and let $U,V$ be arbitrary affine open subsets. Then for any $x\in U\cap V$, there exists $x\in W\subseteq U\cap V$ such that $W$ is a principal open subset in both $U$ and $V$.
+Let $X$ be a scheme and let $U,V$ be arbitrary affine open subsets. Then for any $x\in U\cap V$, there exists $x\in W\subseteq U\cap V$ such that $W$ is a principal open subset of both $U$ and $V$.
 :::
 ::: Proof
-For notation, let $U=\Spec A$, $V=\Spec B$, and suppose $x$ corresponds to prime ideals $\mathfrak{p}\subseteq A$ and $\mathfrak{q}\subseteq B$ in each of these. Then, first viewing $U\cap V$ as an open subset of $U$ and applying [§The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="ury23" }, we can choose in $U$ a principal open set $D(f)$ such that
+Let $U=\Spec A$ and $V=\Spec B$, and suppose $x$ corresponds to the prime ideals $\mathfrak{p}\subseteq A$ and $\mathfrak{q}\subseteq B$, respectively. Viewing $U\cap V$ as an open subset of $U$ and applying [§The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="ury23" }, we can choose a principal open set $D(f)$ of $U$ such that
 
 $$\mathfrak{p}\in D(f)\subseteq U\cap V$$
 
-holds. At this point, since $D(f)\cong \Spec A_f$, the inclusion $D(f)\hookrightarrow V$ is obtained from the ring homomorphism $i:B \rightarrow A_f$.
+Since $D(f)\cong \Spec A_f$, the inclusion $D(f)\hookrightarrow V$ comes from a ring homomorphism $i:B \rightarrow A_f$.
 
-Meanwhile, now viewing $D(f)\cong\Spec A_f$ as an open subset of $V$, there again exists in $V$ a principal open set $D(g)$ such that
+Now viewing $D(f)\cong\Spec A_f$ as an open subset of $V$, we can again find a principal open set $D(g)$ of $V$ such that
 
 $$\mathfrak{q}\in D(g)\subseteq D(f)\cap V$$
 
-holds. It now suffices to verify that $W=D(g)$ is also a principal open subset in $U$. First, since $D(g)\subseteq D(f)$ and the inclusion $D(f)\hookrightarrow V$ is the spectrum of $i$, computing the preimage of a prime ideal shows that, as an open subset of $\Spec A_f$, $D(g)=D(i(g))$. Now, for $a\in A$ and $m\geq 0$, if we write $i(g)=a/f^m$, then since $f$ is a unit in $A_f$, we have $D(i(g))=D(a)$, and the isomorphism $\Spec A_f\cong D(f)$ sends $D(a)$ to $D_A(a)\cap D_A(f)=D_A(af)$. That is, $W=D_A(af)$ is principal in $U$ and at the same time principal in $V$ as $D(g)$.
+It now suffices to verify that $W=D(g)$ is also a principal open subset of $U$. Since $D(g)\subseteq D(f)$ and the inclusion $D(f)\hookrightarrow V$ is the spectrum of $i$, computing preimages of prime ideals shows that $D(g)=D(i(g))$ as open subsets of $\Spec A_f$. Write $i(g)=a/f^m$ for $a\in A$ and $m\geq 0$. Since $f$ is a unit in $A_f$, we have $D(i(g))=D(a)$, and the isomorphism $\Spec A_f\cong D(f)$ sends $D(a)$ to $D_A(a)\cap D_A(f)=D_A(af)$. Thus $W=D_A(af)$ is principal in $U$, and it is also principal in $V$ as $D(g)$.
 :::
 
 ::: Lemma 12
 For a scheme $X$ and an affine-local property $P$ of schemes, the following are all equivalent.
 
 1. $X$ is locally $P$.
-2. For any affine open subset of $X$, $U\subseteq X$, the open subscheme of $X$, $U$, satisfies $P$.
-3. There exists an affine open covering of $X$, $\{U_i\}$, such that the open subschemes of $X$, $U_i$, all satisfy $P$.
-4. There exists an open covering of $X$, $\{U_i\}$, such that each open subscheme $(U_i, \mathcal{O}_X\vert_{U_i})$ is locally $P$.
+2. For any affine open subset $U\subseteq X$ of $X$, the open subscheme $U$ of $X$ satisfies $P$.
+3. There exists an affine open covering $\{U_i\}$ of $X$ such that the open subschemes $U_i$ of $X$ all satisfy $P$.
+4. There exists an open covering $\{U_i\}$ of $X$ such that each open subscheme $(U_i, \mathcal{O}_X\vert_{U_i})$ is locally $P$.
 
 In particular, if $X$ is locally $P$, then any open subscheme of $X$ is locally $P$.
 :::
 ::: Proof
-If the first condition holds, then for each $x$ there exists an open affine neighborhood $U_x$. Hence $\{U_x\}_{x\in X}$ becomes the affine open covering of $X$ required by the third condition. Conversely, given an affine open covering $\{U_i\}$ provided by the third condition, whenever an arbitrary point of $X$, $x$, is given, we can choose a set satisfying $x\in U_i$, $U_i$, and the $U_i$ thus obtained becomes the open affine neighborhood of $x$ required in [Definition 10](#def10){: data-lid="swurw" }. Hence the first and third conditions are equivalent. Also, that the second condition implies the first condition is trivial.
+If the first condition holds, then each $x$ has such an open affine neighborhood $U_x$, and $\{U_x\}_{x\in X}$ is the affine open covering of $X$ required by the third condition. Conversely, given an affine open covering $\{U_i\}$ as in the third condition, for any point $x$ of $X$ we can choose $U_i$ satisfying $x\in U_i$, and this $U_i$ is the open affine neighborhood of $x$ required in [Definition 10](#def10){: data-lid="swurw" }. Hence the first and third conditions are equivalent. It is also clear that the second condition implies the first.
 
-Now assuming the third condition holds, let us show that the second condition holds. Let an affine open covering of $X$, $\{U_i=\Spec A_i\}$, satisfying the third condition be given. Then for any affine open subset of $X$, $V=\Spec A$, since each $V\cap U_i$ is also an open subset of $V$, from [Lemma 11](#lem11){: data-lid="nce5a" } we can find, satisfying
+Now assume the third condition; we show that the second condition holds. Let $\{U_i=\Spec A_i\}$ be an affine open covering of $X$ satisfying the third condition, and let $V=\Spec A$ be any affine open subset of $X$. Since each $V\cap U_i$ is also an open subset of $V$, by [Lemma 11](#lem11){: data-lid="nce5a" } we can find elements $f_{ij}\in A_i$ satisfying
 
 $$V=\bigcup_{i\in I} V\cap U_i=\bigcup_{i\in I} \bigcup_{j\in J_i} \Spec (A_i)_{f_{ij}}$$
 
-elements $f_{ij}\in A_i$, and knowing that each $\Spec (A_i)_{f_{ij}}$ can be set as a suitable localization of $\Spec A$, $\Spec A_{g_{ij}}$, and using [\[Scheme Theory\] §The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="xehpb" }, we may assume that the $g_{ij}$ are given finitely many. Now from the first condition of [Definition 9](#def9){: data-lid="6ei1u" } we know that each $\Spec (A_i)_{f_{ij}}=\Spec A_{g_{ij}}$ satisfies $P$, and from the second condition we know that $\Spec A$ satisfies $P$.
+such that each $\Spec (A_i)_{f_{ij}}$ is also a localization $\Spec A_{g_{ij}}$ of $\Spec A$. By [§The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="xehpb" }, we may assume that there are only finitely many $g_{ij}$. Now the first condition of [Definition 9](#def9){: data-lid="6ei1u" } shows that each $\Spec (A_i)_{f_{ij}}=\Spec A_{g_{ij}}$ satisfies $P$, and the second condition shows that $\Spec A$ satisfies $P$.
 
-From the above, we see that the first through third conditions are all equivalent.
+Thus the first three conditions are all equivalent.
 
-Now let $X$ be locally $P$, and let $U$ be any open subscheme of $X$. Then for any $x\in U$, from [\[Scheme Theory\] §The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="waeba" } we can choose, satisfying $x\in D(f)\subseteq U$, an affine open subset of $X$, $D(f)$, and now from the second condition we know that $D(f)$ is an affine scheme satisfying $P$. Hence the scheme $U$ is also locally $P$, obtaining the last claim. Finally, the equivalence of the fourth condition with the remaining ones is obtained by using this claim and simply dropping the affine assumption from the second and third conditions.
+Now let $X$ be locally $P$, and let $U$ be any open subscheme of $X$. For any $x\in U$, by [§The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="waeba" } we can choose an affine open subset $D(f)$ of $X$ satisfying $x\in D(f)\subseteq U$, and by the second condition $D(f)$ is an affine scheme satisfying $P$. Hence the scheme $U$ is also locally $P$, which proves the last claim. Finally, the equivalence of the fourth condition with the others follows from this claim, simply by dropping the affine assumption from the second and third conditions.
 :::
 
-Meanwhile, we showed in [Proposition 7](#prop7){: data-lid="nd7kf" } that for a Noetherian ring $A$, $\Spec A$ is a Noetherian space. Now, for an arbitrary scheme $X$, let us define what it means for $X$ to be Noetherian.
+We saw in [Proposition 7](#prop7){: data-lid="nd7kf" } that $\Spec A$ is a Noetherian space for a Noetherian ring $A$. Let us now define what it means for an arbitrary scheme $X$ to be Noetherian.
 
 ::: Lemma 13
-That a ring $A$ is Noetherian is a local property, and therefore defines an affine-local property $P$.
+For a ring $A$, being Noetherian is a local property, and therefore defines an affine-local property $P$.
 :::
 ::: Proof
 We must prove the two conditions of [Definition 8](#def8){: data-lid="k4zb9" }.
 
-The first condition is obtained from [\[Commutative Algebra\] §Localization, ⁋Corollary 9](/en/math/commutative_algebra/localization#cor9){: data-lid="rikvx" }.
+The first condition follows from [\[Commutative Algebra\] §Localization, ⁋Corollary 9](/en/math/commutative_algebra/localization#cor9){: data-lid="rikvx" }.
 
-Consider the second condition. Assuming $A=(f_1,\ldots, f_r)$ and that each $A_{f_i}$ is Noetherian, it suffices to show that in $A$, any ideal $\mathfrak{a}$ is finitely generated. Since for each $i$, $A_{f_i}$ is Noetherian, the ideal $\mathfrak{a}A_{f_i}$ is finitely generated, and clearing the denominators of the generators, we can find elements of $\mathfrak{a}$, $a_{i1},\ldots, a_{in_i}$, whose images generate $\mathfrak{a}A_{f_i}$. Now, if we let $\mathfrak{b}\subseteq \mathfrak{a}$ be the ideal generated by all these finitely many elements, by construction, for all $i$, $\mathfrak{b}A_{f_i}=\mathfrak{a}A_{f_i}$.
+For the second condition, assume that $A=(f_1,\ldots, f_r)$ and that each $A_{f_i}$ is Noetherian. It suffices to show that any ideal $\mathfrak{a}$ of $A$ is finitely generated. For each $i$, since $A_{f_i}$ is Noetherian, the ideal $\mathfrak{a}A_{f_i}$ is finitely generated, and by clearing the denominators of the generators we can find elements $a_{i1},\ldots, a_{in_i}$ of $\mathfrak{a}$ whose images generate $\mathfrak{a}A_{f_i}$. Let $\mathfrak{b}\subseteq \mathfrak{a}$ be the ideal generated by all of these finitely many elements. By construction, $\mathfrak{b}A_{f_i}=\mathfrak{a}A_{f_i}$ for all $i$.
 
-Now it suffices to show that $\mathfrak{a}=\mathfrak{b}$. Since localization is an exact function, $M=\mathfrak{a}/\mathfrak{b}$ satisfies, for all $i$, $M_{f_i}=0$. Taking any $m\in M$, for each $i$, $f_i^{n}m=0$ holds for some $n$, and since there are finitely many $i$, we can pick a single sufficiently large $n$ common to all. On the other hand, since $D(f_i)=D(f_i^n)$, the $D(f_i^n)$ also cover $\Spec A$, and therefore $f_1^n,\ldots, f_r^n$ generate the unit ideal, so $1=\sum_{i=1}^r g_if_i^n$ for some $g_i\in A$. Then
+It remains to show that $\mathfrak{a}=\mathfrak{b}$. Since localization is an exact functor, $M=\mathfrak{a}/\mathfrak{b}$ satisfies $M_{f_i}=0$ for all $i$. For any $m\in M$ and each $i$, there exists $n$ such that $f_i^{n}m=0$, and since there are finitely many $i$, we can choose a single sufficiently large $n$ that works for all of them. Since $D(f_i)=D(f_i^n)$, the $D(f_i^n)$ also cover $\Spec A$. Therefore $f_1^n,\ldots, f_r^n$ generate the unit ideal, and there exist $g_i\in A$ such that $1=\sum_{i=1}^r g_if_i^n$. Then
 
 $$m=\sum_{i=1}^r g_if_i^nm=0$$
 
@@ -220,45 +220,45 @@ so $M=0$, that is, $\mathfrak{a}=\mathfrak{b}$ is finitely generated.
 :::
 
 ::: Definition 14
-A scheme $X$ is a *locally Noetherian scheme* if, with all $A_i$ Noetherian, there exists an affine open covering of $X$, $\{U_i=\Spec A_i\}$. If $X$ is a quasi-compact locally Noetherian scheme, we call it a *Noetherian scheme*.
+A scheme $X$ is a *locally Noetherian scheme* if there exists an affine open covering $\{U_i=\Spec A_i\}$ of $X$ such that all $A_i$ are Noetherian. A quasi-compact locally Noetherian scheme $X$ is called a *Noetherian scheme*.
 :::
 
-Then if $A$ is Noetherian, that $\Spec A$ is a Noetherian scheme is immediate from the definition and [\[Scheme Theory\] §The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="oi3l1" }. Also, just as in [Proposition 7](#prop7){: data-lid="ddals" }, any Noetherian scheme is Noetherian as a topological space. However, as pointed out after [Proposition 7](#prop7){: data-lid="yeyaj" }, one must be careful that even if a scheme $X$ is Noetherian as a topological space, the above condition need not hold.
+If $A$ is Noetherian, it is immediate from the definition and [§The Spectrum, ⁋Lemma 12](/en/math/scheme_theory/spectrums#lem12){: data-lid="oi3l1" } that $\Spec A$ is a Noetherian scheme. Also, just as in [Proposition 7](#prop7){: data-lid="ddals" }, any Noetherian scheme is Noetherian as a topological space. Note, however, that as pointed out after [Proposition 7](#prop7){: data-lid="yeyaj" }, a scheme $X$ that is Noetherian as a topological space need not satisfy the above condition.
 
-Finally, we define a notion of locality slightly different from [Definition 9](#def9){: data-lid="hot5g" }, namely the notion of *stalk-local*.
+Finally, we define a notion of locality slightly different from that of [Definition 9](#def9){: data-lid="hot5g" }, namely that of a *stalk-local* property.
 
 ::: Definition 15
-For a scheme $X$, a property $P$ is *stalk-local* if for each $x\in X$ the ring $\mathcal{O}_{X,x}$ satisfies a property $Q$ of rings.
+A property $P$ of a scheme $X$ is *stalk-local* if it is the condition that, for each $x\in X$, the ring $\mathcal{O}_{X,x}$ satisfies a property $Q$ of rings.
 :::
 
 Then the following holds.
 
 ::: Proposition 16
-For a scheme $X$ and a stalk-local property $P$ on it, the following are all equivalent.
+For a stalk-local property $P$ of a scheme $X$, the following are all equivalent.
 
 1. $X$ satisfies $P$.
 2. Any open subscheme of $X$ satisfies $P$.
 3. Any affine open subscheme of $X$ satisfies $P$.
-4. For $X$, we can choose an affine open cover $\{U_i\}$ such that each open subscheme $U_i$ satisfies $P$.
-5. For $X$, we can choose an open cover $\{U_i\}$ such that each open subscheme $U_i$ satisfies $P$.
+4. There is an affine open cover $\{U_i\}$ of $X$ such that each open subscheme $U_i$ satisfies $P$.
+5. There is an open cover $\{U_i\}$ of $X$ such that each open subscheme $U_i$ satisfies $P$.
 :::
 ::: Proof
-First, $2\implies 3\implies 4\implies 5$ is trivial, so it suffices to show $5\implies 1$ and $1\implies 2$, and these are immediate from the following isomorphism
+The implications $2\implies 3\implies 4\implies 5$ are trivial, so it suffices to show $5\implies 1$ and $1\implies 2$, and these are immediate from the isomorphism
 
 $$\mathcal{O}_{X,x}= \varinjlim_{V\ni x} \mathcal{O}_X(V)\cong \varinjlim_{V\ni x, V\subseteq U}\mathcal{O}_X(V)=\mathcal{O}_{U, x}$$
 :::
 
-In particular, any stalk-local property is also an affine-local property. However, this is a proposition that requires some care, because when a stalk-local property on $X$ is given by
+In particular, any stalk-local property is also an affine-local property. However, this statement requires some care. When a stalk-local property on $X$ is given by
 
 $$\text{$X$ is $P$}\iff \text{$\mathcal{O}_{X,x}$ satisfies $Q$ for all $x\in X$}$$
 
-it is *not* that for any affine open subset $U$, $\mathcal{O}_X(U)$ satisfies $Q$, but rather that for any affine open subset $U$ and element $x\in U$, $\mathcal{O}_{U,x}$ satisfies property $Q$ and therefore the affine open subscheme $U$ satisfies property $P$.
+it does *not* say that $\mathcal{O}_X(U)$ satisfies $Q$ for any affine open subset $U$. Rather, it says that for any affine open subset $U$ and element $x\in U$, $\mathcal{O}_{U,x}$ satisfies property $Q$, and therefore the affine open subscheme $U$ satisfies property $P$.
 
-For example, consider the following affine scheme
+For example, consider the affine scheme
 
 $$X=\Spec A=\Spec\left(\prod_{i=1}^\infty \mathbb{Z}/2\mathbb{Z}\right)$$
 
-Then in $A$, any element $x$ satisfies $x^2=x$, and hence so does any element of any localization $A_\mathfrak{p}$. Now, in $A_{\mathfrak{p}}$, from $x(1-x)=0$ we know that either $x\in \mathfrak{p}A_\mathfrak{p}$ or $1-x\in \mathfrak{p}A_\mathfrak{p}$, and we know that an element not belonging to $\mathfrak{p}A_\mathfrak{p}$ is a unit. ([\[Commutative Algebra\] §Localization, ⁋Proposition 2](/en/math/commutative_algebra/localization#prop2){: data-lid="a0fk6" }) Hence $x=0$ or $x=1$, so the only chain of ideals of $A_\mathfrak{p}$ is $(0)\subseteq (1)=A_\mathfrak{p}$. From this each $A_\mathfrak{p}$ is Noetherian, but considering
+Any element $x$ of $A$ satisfies $x^2=x$, and hence so does any element of any localization $A_\mathfrak{p}$. Since $x(1-x)=0$ in $A_{\mathfrak{p}}$, either $x\in \mathfrak{p}A_\mathfrak{p}$ or $1-x\in \mathfrak{p}A_\mathfrak{p}$, and an element not belonging to $\mathfrak{p}A_\mathfrak{p}$ is a unit. ([\[Commutative Algebra\] §Localization, ⁋Proposition 2](/en/math/commutative_algebra/localization#prop2){: data-lid="a0fk6" }) Hence $x=0$ or $x=1$, so the only chain of ideals of $A_\mathfrak{p}$ is $(0)\subseteq (1)=A_\mathfrak{p}$. Thus each $A_\mathfrak{p}$ is Noetherian, but considering
 
 $$\mathbb{Z}/2\mathbb{Z}\times \{0\}\times\{0\}\times\cdots\subseteq \mathbb{Z}/2\mathbb{Z}\times \mathbb{Z}/2\mathbb{Z}\times\{0\}\times\{0\}\times\cdots\subseteq\cdots$$
 
@@ -272,4 +272,4 @@ we see that $A$ is not Noetherian.
 
 ---
 
-[^1]: After [\[Scheme Theory\] §The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="ogl65" }, we agreed to call a compact topological space (which may not be Hausdorff) *quasi-compact*.
+[^1]: After [§The Spectrum, ⁋Lemma 11](/en/math/scheme_theory/spectrums#lem11){: data-lid="ogl65" }, we agreed to call a compact topological space (which may not be Hausdorff) *quasi-compact*.

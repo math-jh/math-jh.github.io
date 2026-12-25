@@ -1,7 +1,7 @@
 ---
 title: "Group Isomorphisms"
-description: "This post covers group isomorphisms and their theorems. We prove the first and second isomorphism theorems, and examine the properties of normal subgroups and quotient groups."
-excerpt: "Isomorphism theorems"
+description: "We discuss the first, second, third, and fourth isomorphism theorems for groups. Using the canonical decomposition, we study properties of normal subgroups and quotient groups, and we also look at coequalizers of homomorphisms."
+excerpt: "The first, second, third, and fourth isomorphism theorems and coequalizers of homomorphisms"
 
 categories: [Math / Algebraic Structures]
 permalink: /en/math/algebraic_structures/isomorphism_theorems
@@ -28,123 +28,123 @@ For any $g\in G$ and $x\in \ker f$,
 $$f(gxg^{-1})=f(g)f(x)f(g^{-1})=f(g)e'f(g)^{-1}=f(g)f(g)^{-1}=e'.$$
 :::
 
-Now, considering the equivalence relation defined by $\ker f$,
+Now consider the equivalence relation defined by $\ker f$:
 
 $$x\sim y\iff xy^{-1}\in\ker f$$
 
-we see from the following equation
+The equation
 
 $$f(y)=e'f(y)=f(xy^{-1})f(y)=f(xy^{-1}y)=f(x)$$
 
-that $x\sim y\iff f(x)=f(y)$. That is, $\sim$ is nothing other than the equivalence relation defined by the function $f$ ([\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 2](/en/math/set_theory/examples_of_equivalence#def2){: data-lid="8z4v8" }), and from the definition of a quotient group, the canonical map $p:G\rightarrow G/\ker f$ is a homomorphism. Now, considering the canonical decomposition of $f$, we obtain a bijection $h:G/\ker f\rightarrow\im f$. Then for any $[x], [x']\in G/\ker f$, since
+shows that $x\sim y\iff f(x)=f(y)$. That is, $\sim$ is nothing other than the equivalence relation defined by the function $f$ ([\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 2](/en/math/set_theory/examples_of_equivalence#def2){: data-lid="8z4v8" }), and by the definition of a quotient group, the canonical map $p:G\rightarrow G/\ker f$ is a homomorphism. The canonical decomposition of $f$ now gives a bijection $h:G/\ker f\rightarrow\im f$. For any $[x], [x']\in G/\ker f$, we have
 
 $$h([x][x'])=h([xx'])=f(xx')=f(x)f(x')=h([x])h([x'])$$
 
-$h$ is a homomorphism, and therefore an isomorphism. 
+so $h$ is a homomorphism, and therefore an isomorphism. 
 
 ::: Theorem 2 (The first isomorphism theorem)
-For any homomorphism $f:G\rightarrow G'$, $G/\ker f\cong \im f$ always holds.
+For any homomorphism $f:G\rightarrow G'$, we have $G/\ker f\cong \im f$.
 :::
 
-On the other hand, using [\[Set Theory\] §Examples of Equivalence Relations, ⁋Proposition 7](/en/math/set_theory/examples_of_equivalence#prop7){: data-lid="jdu4n" }, we obtain the following proposition.
+Using [\[Set Theory\] §Examples of Equivalence Relations, ⁋Proposition 7](/en/math/set_theory/examples_of_equivalence#prop7){: data-lid="jdu4n" }, we also obtain the following proposition.
 
 ::: Proposition 3
-For any homomorphism $f:G\rightarrow G'$ and any normal subgroup of $G$, $N$, there exists, satisfying $f=\bar{f}\circ p$, a map $\bar{f}:G/N\rightarrow G'$ if and only if $N\leq \ker f$. In this case, since $p$ is surjective, $\bar{f}$ is uniquely determined. 
+For any homomorphism $f:G\rightarrow G'$ and any normal subgroup $N$ of $G$, there exists $\bar{f}:G/N\rightarrow G'$ satisfying $f=\bar{f}\circ p$ if and only if $N\leq \ker f$. In this case, since $p$ is surjective, $\bar{f}$ is uniquely determined. 
 :::
 
 ## The second isomorphism theorem
 
-To prove the second isomorphism theorem, we must show the following lemma. In the following proposition, $N\vee K$ denotes the smallest subgroup containing the union $N\cup K$ in $G$, that is, $\langle N\cup K\rangle$, and $NK$ denotes the set
+To prove the second isomorphism theorem, we need the following lemma. Here $N\vee K$ denotes the smallest subgroup of $G$ containing the union $N\cup K$, that is, $\langle N\cup K\rangle$, and $NK$ denotes the set
 
 $$NK=\{nk\mid n\in N,k\in K\}$$
 
 ::: Lemma 4
-Let a group $G$, a subgroup $K$, and a normal subgroup $N$ be given. Then the following hold.
+Let $K$ be a subgroup and $N$ a normal subgroup of a group $G$. Then the following hold.
 
 1. $N\cap K$ is a normal subgroup of $K$.
 2. $N$ is a normal subgroup of $N\vee K$.
-3. $NK=N\vee K=KN$ holds.
+3. $NK=N\vee K=KN$.
 :::
 ::: Proof
-1. For any $n\in N\cap K$ and $k\in K$, since $knk^{-1}$ is a product of elements of $K$, it is an element of $K$, and at the same time, since $N$ is a normal subgroup of $G$, it is an element of $N$. Therefore, $knk^{-1}\in N\cap K$.
+1. Let $n\in N\cap K$ and $k\in K$. Then $knk^{-1}$ lies in $K$ because it is a product of elements of $K$, and it lies in $N$ because $N$ is a normal subgroup of $G$. Therefore, $knk^{-1}\in N\cap K$.
 2. It is clear that $N$ is a subgroup of $N\vee K$. Moreover, for any $g\in N\vee K$ and $n\in N$, we have $gng^{-1}\in N$.
-3. For any $nk\in NK$, since $n,k\in N\vee K$, we have $nk\in N\vee K$. Thus it suffices to show only the reverse direction. Consider, for elements of $N$ and $K$, the subset containing all products $n_1k_1\cdots n_rk_r$ in $G$. One can easily verify that this set is a subgroup, and since this subgroup contains both $N$ and $K$, it also contains $N\vee K$.[^1]  
-Therefore, every element of $N\vee K$ can be written in the form $n_1k_1\cdots n_rk_r$. Now since $N$ is a normal subgroup of $N\vee K$, we have $k_1n_2=n_2'k_1$ for some $n_2'\in N$. By repeating this process, we can rewrite $n_1k_1\cdots n_rk_r$ in the form of an element of $NK$.
+3. For any $nk\in NK$, since $n,k\in N\vee K$, we have $nk\in N\vee K$. Thus it remains to show the reverse inclusion. Consider the subset of $G$ consisting of all products $n_1k_1\cdots n_rk_r$ of elements of $N$ and $K$. One can easily verify that this set is a subgroup, and since this subgroup contains both $N$ and $K$, it also contains $N\vee K$.[^1]  
+Therefore, every element of $N\vee K$ can be written in the form $n_1k_1\cdots n_rk_r$. Now since $N$ is a normal subgroup of $N\vee K$, we have $k_1n_2=n_2'k_1$ for some $n_2'\in N$. Repeating this process, we can rewrite $n_1k_1\cdots n_rk_r$ as an element of $NK$.
 :::
 
 ::: Theorem 5 (The second isomorphism theorem)
-Let a group $G$, a subgroup $K$, and a normal subgroup $N$ be given. Then $K/(N\cap K)\cong NK/N$ holds.
+Let $K$ be a subgroup and $N$ a normal subgroup of a group $G$. Then $K/(N\cap K)\cong NK/N$.
 :::
 ::: Proof
-First, from the preceding lemma, $N$ is a normal subgroup of $NK=N\vee K=KN$. Meanwhile, since $K\subseteq NK$, we can consider the composition of homomorphisms
+By the preceding lemma, $N$ is a normal subgroup of $NK=N\vee K=KN$. Since $K\subseteq NK$, we can consider the composition of homomorphisms
 
 $$K\overset{\iota}{\hookrightarrow}NK\overset{\pi}{\twoheadrightarrow}NK/N$$ 
 
-Then, since
+Then
 
 $$\ker(\pi\iota)=(\pi\iota)^{-1}(e)=\iota^{-1}(\ker\pi)=\iota^{-1}(N)=K\cap N$$
 
-applying the first isomorphism theorem to $\pi\iota$ yields
+so applying the first isomorphism theorem to $\pi\iota$ yields
 
 $$K/\ker(\pi\iota)=K/(K\cap N)\cong\im(\pi\iota)$$
 
-However, every element of $NK/N$ is of the form $nkN$, and since there exists some $n'\in N$ such that $nk=kn'$, any element $nkN$ of $NK/N$ satisfies
+Now every element of $NK/N$ is of the form $nkN$, and since there exists some $n'\in N$ such that $nk=kn'$, any element $nkN$ of $NK/N$ satisfies
 
 $$nkN=kn'N=kN=\pi(k)=\pi(\iota(k))\in\im(\pi\iota)$$
 
-which yields the desired result.
+and the desired result follows.
 :::
 
-Drawing the four subgroups appearing in Theorem 5 from bottom to top according to inclusion gives the following figure,
+The following figure shows the four subgroups appearing in Theorem 5, ordered by inclusion from bottom to top,
 
 {% diagram Math/Algebraic_Structures/Isomorphism_Theorems-1.svg width="13.73em" alt="The four subgroups of the second isomorphism theorem" %}
 
-and Theorem 5 says that the quotients $K/(N\cap K)$ and $NK/N$ corresponding to the two opposite edges are isomorphic.
+and Theorem 5 says that the quotients $K/(N\cap K)$ and $NK/N$, which correspond to two opposite edges, are isomorphic.
 
 ## The third isomorphism theorem
 
 ::: Theorem 6 (The third isomorphism theorem)
-Let $H$ and $K$ be normal subgroups of a group $G$, and let $K\leq H$. Then $H/K$ is a normal subgroup of $G/K$ and $(G/K)/(H/K)\cong G/H$ holds.  
+Let $H$ and $K$ be normal subgroups of a group $G$ with $K\leq H$. Then $H/K$ is a normal subgroup of $G/K$, and $(G/K)/(H/K)\cong G/H$.  
 :::
 ::: Proof
-The decomposition following [\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 8](/en/math/set_theory/examples_of_equivalence#def8){: data-lid="4rulz" }.
+This is the decomposition given after [\[Set Theory\] §Examples of Equivalence Relations, ⁋Definition 8](/en/math/set_theory/examples_of_equivalence#def8){: data-lid="4rulz" }.
 :::
 
 ## The fourth isomorphism theorem
 
-The following theorem is one of the most useful forms: given a group $G$ and a normal subgroup of $G$, $N$, it shows that the function taking a subgroup containing $N$ in $G$, $H$, to the subgroup of $G/N$, $H/N$, and conversely the function taking a subgroup of $G/N$, $\overline{H}$, to $p^{-1}(\overline{H})$, are inverses of each other. The proof itself is a single line, but the point is that this bijection preserves intersections, indices, normality, and so on between subgroups; the proofs of these facts must each be given separately. Since these proofs are purely technical, we omit them.
+The following theorem is one of the most useful of these results. Given a group $G$ and a normal subgroup $N$ of $G$, it shows that the function sending a subgroup $H$ of $G$ containing $N$ to the subgroup $H/N$ of $G/N$ and the function sending a subgroup $\overline{H}$ of $G/N$ to $p^{-1}(\overline{H})$ are inverses of each other. The proof of this takes only one line, but the point is that this bijection preserves intersections, indices, normality, and so on, and each of these facts needs its own proof. Since these proofs are purely technical, we omit them.
 
 ::: Theorem 7 (The fourth isomorphism theorem)
-Let $G$ be a group and let $N$ be a normal subgroup of $G$. Then there exists an inclusion-preserving bijection between *the set of subgroups containing $N$ in $G$* and *the set of subgroups of $G/N$*. Moreover, this bijection preserves all relations such as intersections, indices, and normal subgroups.
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. Then there exists an inclusion-preserving bijection between *the set of subgroups of $G$ containing $N$* and *the set of subgroups of $G/N$*. Moreover, this bijection preserves intersections, indices, normality, and so on.
 :::
 
 ## Coequalizer of homomorphisms
 
-Now let two group homomorphisms $f,g:G \rightarrow H$ be given. Earlier we saw that the equalizer of $f,g$, $\Eq(f,g)$, is always a subgroup of $G$. Their coequalizer is somewhat more complicated.
+Now let $f,g:G \rightarrow H$ be two group homomorphisms. We saw earlier that the equalizer $\Eq(f,g)$ of $f,g$ is always a subgroup of $G$. Their coequalizer is somewhat more complicated.
 
-First, considering the universal property of the coequalizer, $q:H\rightarrow\CoEq(f,g)$ is initial among those satisfying $q\circ f=q\circ g$. If we encountered such a situation in $\Set$, then endowing $H$ with the equivalence relation $\sim$ generated by
+By the universal property of the coequalizer, $q:H\rightarrow\CoEq(f,g)$ is initial among the maps satisfying $q\circ f=q\circ g$. In $\Set$, we would take the equivalence relation $\sim$ on $H$ generated by
 
 $$f(x)\sim g(x)\qquad\text{for all $x\in G$}$$
 
-and considering the projection $H\rightarrow H/{\sim}$, this would be the coequalizer; but in $\Grp$, we do not know whether the $\sim$ defined above is compatible with the group operation of $H$. That is, the following subset
+and the projection $H\rightarrow H/{\sim}$ would then be the coequalizer. In $\Grp$, however, we do not know whether the relation $\sim$ defined above is compatible with the group operation of $H$. That is, the subset
 
 $$S=\{f(x)g(x)^{-1}\mid x\in G\}$$
 
-is not in general a normal subgroup, so $H/S$ is not defined.
+is not a normal subgroup in general, so $H/S$ is not defined.
 
-To resolve this, let $\overline{S}$ be the *normal closure* of $S$, that is, the smallest normal subgroup containing $S$. Then the quotient by $\overline{S}$ of $H$, $H/\overline{S}$, is well-defined.
+To resolve this, let $\overline{S}$ be the *normal closure* of $S$, that is, the smallest normal subgroup containing $S$. Then the quotient $H/\overline{S}$ of $H$ by $\overline{S}$ is well-defined.
 
 ::: Proposition 8
-The quotient $q: H \rightarrow H/\overline{S}$ defined as above is a coequalizer.
+The quotient $q: H \rightarrow H/\overline{S}$ defined above is a coequalizer.
 :::
 ::: Proof
-First, for any $x\in G$, since $f(x)g(x)^{-1}\in S\subseteq\overline{S}=\ker q$, we have $q(f(x))=q(g(x))$, that is, $q\circ f=q\circ g$ holds.
+First, for any $x\in G$, since $f(x)g(x)^{-1}\in S\subseteq\overline{S}=\ker q$, we have $q(f(x))=q(g(x))$, that is, $q\circ f=q\circ g$.
 
-Suppose there exists a group homomorphism $q': H \rightarrow H'$ satisfying $q'\circ f=q'\circ g$. Then by [Lemma 1](#lem1){: data-lid="7p4x3" }, $\ker q'$ is a normal subgroup, and by the condition $q'\circ f=q'\circ g$, since
+Now let $q': H \rightarrow H'$ be any group homomorphism satisfying $q'\circ f=q'\circ g$. Then $\ker q'$ is a normal subgroup by [Lemma 1](#lem1){: data-lid="7p4x3" }, and the condition $q'\circ f=q'\circ g$ together with
 
 $$q'(f(x))=q'(g(x))\iff q'(f(x)g(x)^{-1})=e$$
 
-we have $f(x)g(x)^{-1}\in\ker q'$ for all $x\in G$. Therefore, by the definition of $\overline{S}$, we have $\overline{S}\leq\ker q'$, and applying [Proposition 3](#prop3){: data-lid="7voem" }, we have $q'=\overline{q'}\circ q$ for some $\overline{q'}:H/\overline{S}\rightarrow H'$. Such $\overline{q'}$ is unique because $q$ is surjective.
+shows that $f(x)g(x)^{-1}\in\ker q'$ for all $x\in G$. Therefore $\overline{S}\leq\ker q'$ by the definition of $\overline{S}$, and [Proposition 3](#prop3){: data-lid="7voem" } gives $\overline{q'}:H/\overline{S}\rightarrow H'$ satisfying $q'=\overline{q'}\circ q$. Such a $\overline{q'}$ is unique because $q$ is surjective.
 :::
 
 ---

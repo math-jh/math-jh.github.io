@@ -1,7 +1,7 @@
 ---
 title: "Improper Integrals"
-description: "Defines improper integrals over infinite intervals or with diverging integrands via limits, and determines convergence using p-integrals, the comparison test, limit comparison, and absolute convergence. Defines the gamma function as a convergent improper integral."
-excerpt: "Infinite-interval improper integral definition, singular integrals, comparison test, absolute convergence, gamma function"
+description: "We define improper integrals, where the interval is infinite or the integrand diverges, as limits, and test their convergence using p-integrals, the comparison and limit comparison tests, and absolute convergence. We define the gamma function as a convergent improper integral."
+excerpt: "Improper integrals over infinite intervals, singular integrals, the comparison test, absolute convergence, and the gamma function"
 
 categories: [Math / Calculus]
 permalink: /en/math/calculus/improper_integrals
@@ -15,157 +15,157 @@ translation_source: antigravity-gemini-3.8-flash-high
 last_polished_at: 2026-12-11T19:15:06+00:00
 translation_polish_source: antigravity-gemini-3.8-flash-high
 ---
-The integrals we have considered so far were defined for functions that take finite values on finite intervals. Often, however, we want to discuss the area even when the interval extends infinitely or the integrand grows infinitely large at a point. In this post, we define such integrals through limits of integrals over finite intervals.
+The integrals we have considered so far were defined for functions with finite values on finite intervals. Often, however, we also want to talk about the area when the interval extends to infinity or the integrand becomes infinitely large at a point. In this post, we define such integrals as limits of integrals over finite intervals.
 
 ## Definition of Improper Integrals
 
 We begin with the following definition.
 
 ::: Definition 1
-When $f$ is, for every $t>a$, integrable on $[a, t]$, we define the infinite-interval *improper integral* by
+If $f$ is integrable on $[a, t]$ for every $t>a$, we define the *improper integral* over the infinite interval by
 
 $$\int_a^{\infty} f(x) \dd{x}=\lim_{t \rightarrow \infty}\int_a^t f(x) \dd{x}$$
 
-and say that the improper integral *converges* if this limit exists as a finite value. Similarly, if $f$ is, for every $t<b$, integrable on $[t,b]$, we say that the improper integral converges if the following expression
+and say that it *converges* if this limit exists and is finite. Similarly, if $f$ is integrable on $[t,b]$ for every $t<b$, we say that the improper integral
 
 $$\int_{-\infty}^b f(x)\dd{x}=\lim_{t \rightarrow -\infty}\int_t^b f(x) \dd{x}$$
 
-exists as a finite value. If, for some $c$, the two improper integrals
+converges if this limit exists and is finite. If for some $c$ the two improper integrals
 
 $$\int_{-\infty}^c f(x) \dd{x},\qquad \int_c^{\infty} f(x) \dd{x}$$
 
-each converge, we write their sum
+both converge, we write their sum
 
 $$\int_{-\infty}^c f(x) \dd{x}+\int_c^{\infty} f(x) \dd{x}$$
 
-as
+simply as
 
 $$\int_{-\infty}^{\infty} f(x) \dd{x}$$
-
-for short.
 :::
 
-In the definition above, the definitions of the two improper integrals
+The definitions of the two improper integrals
 
 $$\int_a^\infty f(x)\dd{x},\qquad \int_{-\infty}^b f(x)\dd{x}$$
 
-are relatively clear. What may be somewhat ambiguous is the improper integral with both endpoints at infinity: first, we must verify that if this integral is defined, its value does not depend on the choice of the splitting point $c$. The proof of this follows from the fact that, even if we choose another $c'$,
+are fairly clear. The case that needs some care is the one where both limits of integration are infinite. First, we must check that the value of this integral, if defined, does not depend on the choice of the splitting point $c$. If we choose another point $c'$, then
 
 $$\begin{aligned}\int_{-\infty}^c f(x)\dd{x}+\int_c^\infty f(x)\dd{x}&=\lim_{s\rightarrow-\infty}\int_s^c f(x)\dd{x}+\lim_{t\rightarrow \infty}\int_c^t f(x)\dd{x}\\&=\lim_{s\rightarrow-\infty}\left(\int_s^c f(x)\dd{x}+\int_c^{c'} f(x)\dd{x}\right)+\lim_{t\rightarrow \infty}\left(\int_c^t f(x)\dd{x}-\int_c^{c'} f(x)\dd{x}\right)\\&=\lim_{s\rightarrow-\infty}\int_s^{c'} f(x)\dd{x}+\lim_{t\rightarrow \infty}\int_{c'}^t f(x)\dd{x}\\&=\int_{-\infty}^{c'} f(x)\dd{x}+\int_{c'}^\infty f(x)\dd{x}\end{aligned}$$
 
-holds. A point worth paying attention to here is that these two limits are taken *independently*. For example, if we define the sign function by
+so the value is indeed the same. Note that the two limits are taken *independently*. For example, if we define the sign function by
 
 $$\sgn(x)=\begin{cases}1&\text{if $x>0$}\\0&\text{if $x=0$}\\-1&\text{if $x<0$}\end{cases}$$
 
-then for a fixed $t>0$, integrating this function from $-t$ to $t$ yields $0$, and hence
+then the integral of this function from $-t$ to $t$ is $0$ for every fixed $t>0$, and hence
 
 $$\lim_{t\rightarrow\infty}\int_{-t}^t \sgn(x)\dd{x}=0$$
 
-yet according to the definition above, the improper integral of $\sgn$ is not defined. For instance, had we taken the interval of integration from $-t$ to $2t$ and then taken the limit as $t\rightarrow\infty$, this limit would have diverged, so this restriction is essential.
+Under the definition above, however, the improper integral of $\sgn$ is not defined. This restriction is essential: had we integrated from $-t$ to $2t$ instead and let $t\rightarrow\infty$, the limit would have diverged.
 
-Similarly, we also define the integral of a function that diverges at a point as a limit.
+In a similar way, we define the integral of a function that diverges at a point as a limit.
 
 ::: Definition 2
-When $f$ is unbounded near $c$ but, for every $a \leq t<c$, is integrable on $[a, t]$, we define the *singular integral* by
+If $f$ is unbounded near $c$ but integrable on $[a, t]$ for every $a \leq t<c$, we define the *singular integral* by
 
 $$\int_a^c f(x) \dd{x}=\lim_{t \rightarrow c^-}\int_a^t f(x) \dd{x}$$
 
-and say that it *converges* if this limit exists as a finite value. Similarly, if $f$ is unbounded near $c$ but, for every $c<t \leq b$, is integrable on $[t, b]$, we define its singular integral by
+and say that it *converges* if this limit exists and is finite. Similarly, if $f$ is unbounded near $c$ but integrable on $[t, b]$ for every $c<t \leq b$, we define the singular integral by
 
 $$\int_c^b f(x) \dd{x}=\lim_{t \rightarrow c^+}\int_t^b f(x) \dd{x}$$
 
-and define convergence in the same way. If $[a,b]$ has an interior point $c$ near which $f$ is unbounded, then when both limits on the right-hand side converge individually, we define this singular integral by
+and define convergence in the same way. If $f$ is unbounded near an interior point $c$ of $[a,b]$, we define the singular integral by
 
 $$\int_a^b f(x)\dd{x}=\lim_{t\rightarrow c^-}\int_a^t f(x)\dd{x}+\lim_{s\rightarrow c^+} \int_s^b f(x)\dd{x}$$
+
+when both limits on the right-hand side converge.
 :::
 
-Here too, when $c$ lies in the interior of the interval, the same subtlety as in [Definition 1](#def1){: data-lid="bof2y" } above remains. For instance, in
+When $c$ lies in the interior of the interval, there is the same subtlety as in [Definition 1](#def1){: data-lid="bof2y" }. For instance, neither limit in
 
 $$\lim_{t\rightarrow 0^-}\int_{-1}^t \frac{\dd{x}}{x}+\lim_{s\rightarrow 0^+}\int_s^1\frac{\dd{x}}{x}$$
 
-neither limit is defined individually, whereas if we had combined them as
+exists, but if we had combined them as
 
 $$\lim_{t\rightarrow 0^+}\left(\int_{-1}^{-t} \frac{\dd{x}}{x}+\int_t^1\frac{\dd{x}}{x}\right)$$
 
-we would have run into the problem of this value becoming $0$.
+we would have run into the problem that the value becomes $0$.
 
 ## Convergence Tests for Improper Integrals
 
-For many improper integrals, an antiderivative cannot be found explicitly, making it difficult to compute their values directly. However, if we only wish to determine whether an integral converges, we can test this by comparison with a more tractable function. When the integrand is nonnegative, the value of the integral is monotonically increasing with respect to the interval of integration, so a comparison test analogous to that for series holds.
+Many improper integrals are difficult to compute directly because no antiderivative can be found explicitly. If we only want to know whether the integral converges, however, we can compare the integrand with a function that is easier to handle. When the integrand is nonnegative, the integral increases monotonically with the interval of integration, so a comparison test holds just as for series.
 
 ::: Proposition 3 (Comparison test)
-Let $f, g$ be two functions such that for every $t>a$ they are integrable on the interval $[a,t]$, and for $x \geq a$ we have $0 \leq f(x) \leq g(x)$. If $\int_a^\infty g(x) \dd{x}$ converges, then $\int_a^\infty f(x) \dd{x}$ also converges, and if $\int_a^\infty f(x) \dd{x}$ diverges, then $\int_a^\infty g(x) \dd{x}$ also diverges.
+Let $f, g$ be functions that are integrable on $[a,t]$ for every $t>a$, and suppose that $0 \leq f(x) \leq g(x)$ for $x \geq a$. If $\int_a^\infty g(x) \dd{x}$ converges, then $\int_a^\infty f(x) \dd{x}$ also converges, and if $\int_a^\infty f(x) \dd{x}$ diverges, then $\int_a^\infty g(x) \dd{x}$ also diverges.
 :::
 
 ::: Proof
-For $F(t)=\int_a^t f(x) \dd{x}$, since $f \geq 0$, it is increasing in $t$, and by the third assertion of [§Integration, ⁋Proposition 13](/en/math/calculus/integration#prop13){: data-lid="uz0b9" },
+Since $f \geq 0$, the function $F(t)=\int_a^t f(x) \dd{x}$ is increasing in $t$, and by the third part of [§Integration, ⁋Proposition 13](/en/math/calculus/integration#prop13){: data-lid="uz0b9" },
 
 $$F(t) \leq \int_a^t g(x) \dd{x} \leq \int_a^\infty g(x) \dd{x}$$
 
-holds. Now, just as in [§Limits of Sequences, ⁋Proposition 7](/en/math/calculus/sequences#prop7){: data-lid="502ov" }, an increasing function that is bounded above has a limit as $t \rightarrow \infty$, so $\int_a^\infty f(x) \dd{x}$ converges. The second assertion is the contrapositive.
+Just as in [§Limits of Sequences, ⁋Proposition 7](/en/math/calculus/sequences#prop7){: data-lid="502ov" }, an increasing function that is bounded above has a limit as $t \rightarrow \infty$, so $\int_a^\infty f(x) \dd{x}$ converges. The second claim is the contrapositive.
 :::
 
-When it is difficult to establish the inequality $0 \leq f \leq g$ directly, we can use the limit comparison test just as for series. Namely, if for two functions satisfying $f(x)>0, g(x)>0$ the ratio $f(x)/g(x)$ converges to a finite value other than $0$, then by the same argument as in [§Infinite Series, ⁋Proposition 7](/en/math/calculus/series#prop7){: data-lid="hpcql" } the two integrals either both converge or both diverge; thus, it suffices to know what function the integrand behaves like as $x \rightarrow \infty$.
+When it is hard to establish the inequality $0 \leq f \leq g$ directly, we can use the limit comparison test, just as for series. If $f(x)>0, g(x)>0$ and the ratio $f(x)/g(x)$ converges to a finite nonzero value, then by the same argument as in [§Infinite Series, ⁋Proposition 7](/en/math/calculus/series#prop7){: data-lid="hpcql" }, the two integrals either both converge or both diverge. It is therefore enough to know which function the integrand behaves like as $x \rightarrow \infty$.
 
-Meanwhile, for an integrand that changes sign, we can test it by taking its absolute value and working with a nonnegative integrand.
+If the integrand changes sign, we can take its absolute value and work with a nonnegative integrand instead.
 
 ::: Proposition 4 (Absolute convergence)
-If $f$ is, for every $t>a$, integrable on $[a, t]$, and $\int_a^\infty \lvert f(x)\rvert \dd{x}$ converges, then $\int_a^\infty f(x) \dd{x}$ also converges.
+If $f$ is integrable on $[a, t]$ for every $t>a$, and $\int_a^\infty \lvert f(x)\rvert \dd{x}$ converges, then $\int_a^\infty f(x) \dd{x}$ also converges.
 :::
 ::: Proof
-Since $0 \leq f+\lvert f\rvert \leq 2\lvert f\rvert$, it follows from [Proposition 3](#prop3){: data-lid="xdge1" } that $\int_a^\infty (f(x)+\lvert f(x)\rvert) \dd{x}$ converges, and $\int_a^\infty f(x) \dd{x}=\int_a^\infty (f(x)+\lvert f(x)\rvert) \dd{x}-\int_a^\infty \lvert f(x)\rvert \dd{x}$ also converges.
+Since $0 \leq f+\lvert f\rvert \leq 2\lvert f\rvert$, it follows from [Proposition 3](#prop3){: data-lid="xdge1" } that $\int_a^\infty (f(x)+\lvert f(x)\rvert) \dd{x}$ converges. Hence $\int_a^\infty f(x) \dd{x}=\int_a^\infty (f(x)+\lvert f(x)\rvert) \dd{x}-\int_a^\infty \lvert f(x)\rvert \dd{x}$ also converges.
 :::
 
-However, the converse (naturally) does not hold. The integral $\int_0^\infty (\sin x)/x \dd{x}$ converges while $\int_0^\infty \lvert \sin x/x\rvert \dd{x}$ diverges, so it is *conditionally convergent*, which corresponds to conditional convergence of series.
+The converse (naturally) does not hold. The integral $\int_0^\infty (\sin x)/x \dd{x}$ converges but $\int_0^\infty \lvert \sin x/x\rvert \dd{x}$ diverges, so the former is *conditionally convergent*, in analogy with conditional convergence of series.
 
-Although the two tests above were stated for integrals over infinite intervals, via substitution they also apply directly to singular integrals that diverge at an endpoint. In an integral where $f$ has a singularity at the left endpoint $c$, namely $\int_c^b f(x) \dd{x}$, setting $u=1/(x-c)$ makes $x \rightarrow c^+$ correspond to $u \rightarrow \infty$, and matching the orientation of the integration interval as well gives
+We stated these two tests for integrals over infinite intervals, but after a substitution they apply equally well to singular integrals that diverge at an endpoint. Suppose that $f$ has a singularity at the left endpoint $c$ in $\int_c^b f(x) \dd{x}$. If we set $u=1/(x-c)$, then $x \rightarrow c^+$ corresponds to $u \rightarrow \infty$, and once the orientation of the interval is taken into account, we get
 
 $$\int_c^b f(x) \dd{x}=\int_{1/(b-c)}^\infty \frac{f(c+1/u)}{u^2} \dd{u}$$
 
-turning it into an integral over an infinite interval. Since the factor $u^{-2}>0$ preserves inequalities and absolute values, [Proposition 3](#prop3){: data-lid="2czby" } and [Proposition 4](#prop4){: data-lid="dvtce" } hold just as well for testing the convergence of singular integrals.
+which is an integral over an infinite interval. The factor $u^{-2}>0$ preserves inequalities and absolute values, so [Proposition 3](#prop3){: data-lid="2czby" } and [Proposition 4](#prop4){: data-lid="dvtce" } carry over to singular integrals as they stand.
 
-For these tests to be useful in practice, we need standard functions for comparison, and that role is almost always played by power functions or the exponential function $e^{-x}$. Among these, the integrals of power functions show an (almost) sharp boundary separating convergence from divergence.
+To use these tests in practice, we need standard functions to compare with, and these are almost always power functions or the exponential function $e^{-x}$. Of these, the integrals of power functions exhibit an (almost) sharp boundary between convergence and divergence.
 
 ::: Example 5 (p-integrals)
-Improper integrals of powers exhibit exactly opposite boundaries on infinite intervals and at singularities. On an infinite interval, $\int_1^{\infty} x^{-p} \dd{x}$ converges for $p>1$ and diverges for $p \leq 1$, whereas $\int_0^1 x^{-p} \dd{x}$, which includes a singularity, conversely converges for $p<1$ and diverges for $p \geq 1$. Both calculations come from the same antiderivative: for $p \neq 1$, we have
+For improper integrals of powers, the boundary behaves in exactly opposite ways on an infinite interval and at a singularity. The integral $\int_1^{\infty} x^{-p} \dd{x}$ over an infinite interval converges for $p>1$ and diverges for $p \leq 1$, whereas $\int_0^1 x^{-p} \dd{x}$, which contains a singularity, converges for $p<1$ and diverges for $p \geq 1$. Both follow from the same antiderivative. For $p \neq 1$, we have
 
 $$\int_1^t x^{-p} \dd{x}=\frac{t^{1-p}-1}{1-p}, \qquad \int_t^1 x^{-p} \dd{x}=\frac{1-t^{1-p}}{1-p}$$
 
-and for the improper integral on the left, as $t \rightarrow \infty$ when $p>1$, the term $t^{1-p}$ tends to $0$, while for the singular integral on the right, as $t \rightarrow 0^+$ when $p<1$, the term $t^{1-p}$ converges to $0$, making the integral finite. In these cases, the convergent values are
+For the improper integral on the left, $t^{1-p}$ tends to $0$ as $t \rightarrow \infty$ when $p>1$, and for the singular integral on the right, $t^{1-p}$ tends to $0$ as $t \rightarrow 0^+$ when $p<1$, so the integrals are finite in these cases. Their values are
 
 $$\int_1^\infty x^{-p} \dd{x}=\frac{1}{p-1} \quad (p>1), \qquad \int_0^1 x^{-p} \dd{x}=\frac{1}{1-p} \quad (p<1)$$
 
-respectively. On the other hand, when $p=1$, the antiderivative is $\ln x$, so $\int_1^t x^{-1}\dd{x}=\ln t$ and $\int_t^1 x^{-1}\dd{x}=-\ln t$ diverge as $t\rightarrow\infty$ and $t\rightarrow 0^+$, respectively. Intuitively, on an infinite interval a larger $p$ causes faster decay and aids convergence, whereas near the singularity a larger $p$ causes faster growth and leads to divergence; this can be seen clearly in the following figure, which plots the reference curve $1/x$ together with the $p$-dependent graph of $x^{-p}$.
+When $p=1$, the antiderivative is $\ln x$, so $\int_1^t x^{-1}\dd{x}=\ln t$ and $\int_t^1 x^{-1}\dd{x}=-\ln t$ diverge as $t\rightarrow\infty$ and $t\rightarrow 0^+$, respectively. Intuitively, on an infinite interval a larger $p$ means faster decay, which helps convergence, whereas near the singularity a larger $p$ means faster growth, which leads to divergence. This can be seen clearly in the following figure, which shows the graph of $x^{-p}$ for varying $p$ together with the reference curve $1/x$.
 
 {% interactive Math/Calculus/Improper_Integrals-1 width="24em" alt="Convergence and divergence of the two p-integrals as a function of p" %}
 :::
 
-However, this boundary $p=1$ is somewhat subtle. Since integration by substitution applies to improper integrals as well, setting $u=\ln x$ gives
+The boundary $p=1$ is somewhat subtle, however. Substitution works for improper integrals as well, so setting $u=\ln x$ gives
 
 $$\int_2^\infty \frac{\dd{x}}{x(\ln x)^p}=\int_{\ln 2}^\infty u^{-p} \dd{u}$$
 
-which converges when $p>1$. That is, although the $p=1$ function $1/x$ itself diverges, attaching a logarithm raised to a power greater than one shifts the boundary back toward convergence. In other words, looking only at powers, $p=1$ is the exact boundary, but inserting logarithmic factors divides it more finely; this is why we said earlier that this boundary is *almost* sharp.
+which converges when $p>1$. That is, the integral of $1/x$ itself, the case $p=1$, diverges, but including a logarithm raised to a power greater than one brings us back to the convergent side. In other words, $p=1$ is the exact boundary as far as powers alone are concerned, but logarithmic factors divide it more finely. This is why we said earlier that the boundary is *almost* sharp.
 
 ::: Example 6 (Convergence of the Gaussian integral)
-Whether the improper integral of $e^{-x^2}$ seen in [§Fundamental Theorem of Calculus, ⁋Example 3](/en/math/calculus/fundamental_theorem_of_calculus#ex3){: data-lid="r9b91" },
+Consider the improper integral
 
 $$\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$$
 
-converges can be easily checked by the comparison test. For $x \geq 1$, we have $x^2 \geq x$, and hence $0 < e^{-x^2} \leq e^{-x}$. Since
+of the function $e^{-x^2}$ seen in [§Fundamental Theorem of Calculus, ⁋Example 3](/en/math/calculus/fundamental_theorem_of_calculus#ex3){: data-lid="r9b91" }. The comparison test easily settles whether it converges. For $x \geq 1$, we have $x^2 \geq x$, and hence $0 < e^{-x^2} \leq e^{-x}$. Since
 
 $$\int_1^\infty e^{-x} \dd{x}=\lim_{t\rightarrow\infty}\bigl[-e^{-x}\bigr]_1^t=e^{-1}$$
 
-converges, it follows from [Proposition 3](#prop3){: data-lid="fz5hb" } that $\int_1^\infty e^{-x^2} \dd{x}$ converges. Meanwhile, on the finite interval $[0,1]$, the integral $\int_0^1 e^{-x^2} \dd{x}$ is also finite, so $\int_0^\infty e^{-x^2} \dd{x}$ converges; and since $e^{-x^2}$ takes the same value at $x$ and $-x$, the integral $\int_{-\infty}^0 e^{-x^2} \dd{x}$ also converges. Therefore, by [Definition 1](#def1){: data-lid="trsvw" }, $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$ converges.
+converges, so does $\int_1^\infty e^{-x^2} \dd{x}$ by [Proposition 3](#prop3){: data-lid="fz5hb" }. The integral $\int_0^1 e^{-x^2} \dd{x}$ over the finite interval $[0,1]$ is also finite, so $\int_0^\infty e^{-x^2} \dd{x}$ converges. Since $e^{-x^2}$ takes the same value at $x$ and $-x$, the integral $\int_{-\infty}^0 e^{-x^2} \dd{x}$ converges as well. Therefore, by [Definition 1](#def1){: data-lid="trsvw" }, $\int_{-\infty}^{\infty} e^{-x^2} \dd{x}$ converges.
 :::
 
-Meanwhile, convergent improper integrals can also be used to define new functions.
+Convergent improper integrals can also be used to define new functions.
 
 ::: Example 7 (Gamma function)
-The function defined by the improper integral
+The improper integral defining the function
 
 $$\Gamma(s)=\int_0^\infty x^{s-1}e^{-x} \dd{x}$$
 
-converges for $s>0$. This is because near $0$, we have $\int_0^1 x^{s-1}e^{-x}\dd{x} \leq \int_0^1 x^{s-1}\dd{x}$, which converges for $s>0$ ([Example 5](#ex5){: data-lid="oxlfh" }), while near $\infty$, $e^{-x}$ dominates any power. Integration by parts gives
+converges for $s>0$. Near $0$, we have $\int_0^1 x^{s-1}e^{-x}\dd{x} \leq \int_0^1 x^{s-1}\dd{x}$, and the right-hand side converges for $s>0$ ([Example 5](#ex5){: data-lid="oxlfh" }). Near $\infty$, the factor $e^{-x}$ dominates any power. Integration by parts gives
 
 $$\Gamma(s+1)=\bigl[-x^s e^{-x}\bigr]_0^\infty+s\int_0^\infty x^{s-1}e^{-x} \dd{x}=s \Gamma(s)$$
 

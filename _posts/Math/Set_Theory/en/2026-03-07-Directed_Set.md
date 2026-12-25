@@ -1,7 +1,7 @@
 ---
 title: "Directed Sets"
-description: "This post covers the definition and properties of directed sets. It defines sets directed to the right and left in a partially ordered set, shows that the greatest element of a directed set is the greatest element, and proves that a family of directed sets is also a directed set."
-excerpt: "Directed sets and lattices"
+description: "We define directed sets and study their properties. We define right directed and left directed preordered sets, show that a maximal element of a directed set is a greatest element, and prove that a family of directed sets is also a directed set."
+excerpt: "Directed sets, lattices, and totally ordered sets"
 
 categories: [Math / Set Theory]
 permalink: /en/math/set_theory/directed_set
@@ -19,7 +19,7 @@ For a preordered set $A$, a subset $X\subseteq A$ is *cofinal* (resp. *coinitial
 
 {% diagram Math/Set_Theory/Directed_Set-1.svg width="20.86em" alt="cofinal_sequence" %}
 
-the sets $\left\{a_{2n}\right\}_{n\in\mathbb{N}}$, $\left\{a_{1000+n}\right\}_{n\in\mathbb{N}}$, etc., are all cofinal.
+the sets $\left\{a_{2n}\right\}_{n\in\mathbb{N}}$, $\left\{a_{1000+n}\right\}_{n\in\mathbb{N}}$, and so on are all cofinal.
 
 ## Directed Set
 
@@ -29,7 +29,7 @@ In Hasse diagrams it is conventional to place larger elements toward the top, bu
  A preordered set $A$ is *right directed* if every two-element subset of $A$ is bounded above. Similarly, a preordered set $A$ is *left directed* if every two-element subset of $A$ is bounded below.
 :::
 
-For example, for any set $A$, the ordered set $(\mathcal{P}(A),\subseteq)$ is right directed. This is because for any $X, Y\in\mathcal{P}(A)$, $X\cup Y$ is an element of $\mathcal{P}(A)$ and is an upper bound of $X$ and $Y$. Representing this as a diagram gives the following.
+For example, for any set $A$, the ordered set $(\mathcal{P}(A),\subseteq)$ is right directed, since for any $X, Y\in\mathcal{P}(A)$, the union $X\cup Y$ is an element of $\mathcal{P}(A)$ and an upper bound of $X$ and $Y$. The following diagram illustrates this.
 
 {% diagram Math/Set_Theory/Directed_Set-2.svg width="22.12em" alt="directed_system" %}
 
@@ -38,17 +38,17 @@ For example, for any set $A$, the ordered set $(\mathcal{P}(A),\subseteq)$ is ri
 :::
 
 ::: Proof
-Since $A$ is right directed, for any $x\in A$ and a maximal element $a$, the set $\{x,a\}$ has an upper bound $y$. Now by the maximality of $a$, we must have $a=y$, so $x\leq a$ holds.
+Let $a$ be a maximal element. Since $A$ is right directed, the set $\{x,a\}$ has an upper bound $y$ for any $x\in A$. By the maximality of $a$, we must have $a=y$, so $x\leq a$.
 :::
 
 ::: Proposition 3
 If $(A_i)$ is a family of right directed sets, then $\prod A_i$ is also right directed.
 :::
 ::: Proof
-Let $(x_i),(y_i)\in\prod A_i$. Then for each $i$, since $x_i,y_i\in A_i$ and $A_i$ is right directed, there exists, such that $x_i,y_i\leq z_i$, an element $z_i\in A_i$. Now since $(x_i),(y_i)\leq(z_i)$, $\prod A_i$ is also right directed.
+Let $(x_i),(y_i)\in\prod A_i$. For each $i$, we have $x_i,y_i\in A_i$ and $A_i$ is right directed, so there exists $z_i\in A_i$ such that $x_i,y_i\leq z_i$. Then $(x_i),(y_i)\leq(z_i)$, so $\prod A_i$ is also right directed.
 :::
 
-In general, a subset of a right directed set is of course not right directed. However, one can easily verify that a cofinal subset is right directed.
+A subset of a right directed set is, of course, not right directed in general. However, one can easily verify that a cofinal subset is right directed.
 
 ::: Definition 4
 An ordered set $A$ is a *lattice* if every two-element subset of $A$ has a supremum and an infimum. In this case, the two elements $\sup\{x,y\}$ and $\inf\{x,y\}$ are called the *join* and *meet* of $x,y$, respectively, and are written $x\vee y$ and $x\wedge y$.
@@ -59,34 +59,34 @@ Any *nonempty finite* subset of a lattice $A$ has a supremum and an infimum. If 
 ## Totally Ordered Set
 
 ::: Definition 5
-In a preordered set $A$, two elements $x$ and $y$ are *comparable* if $x\leq y$ or $y\leq x$ holds. If any two elements of an ordered set $A$ are comparable, it is called a *totally ordered set*.
+Two elements $x$ and $y$ of a preordered set $A$ are *comparable* if $x\leq y$ or $y\leq x$ holds. If any two elements of an ordered set $A$ are comparable, it is called a *totally ordered set*.
 :::
 
 If $A$ is a totally ordered set, then trichotomy holds: for any $x, y\in A$, exactly one of
 
 $$x=y,\qquad x < y,\qquad x > y$$
 
-holds. In this case, the negation of $x\leq y$ is $x > y$. However, without the condition of being a totally ordered set, this does not hold in general. ([§Definition of Order Relations, ⁋Remark 11](/en/math/set_theory/order_relations#rmk11){: data-lid="mlqdv" })
+holds. In this case, the negation of $x\leq y$ is $x > y$. This does not hold in general if the set is not totally ordered. ([§Definition of Order Relations, ⁋Remark 11](/en/math/set_theory/order_relations#rmk11){: data-lid="mlqdv" })
 
 ::: Proposition 6
-From a totally ordered set $A$ to an ordered set $B$, every strictly monotone function $f$ is injective. If $f$ is strictly increasing, then $f$ is an isomorphism from $A$ onto $f(A)$.
+Every strictly monotone function $f$ from a totally ordered set $A$ to an ordered set $B$ is injective. If $f$ is strictly increasing, then $f$ is an isomorphism from $A$ onto $f(A)$.
 :::
 ::: Proof
-Let $f$ be a strictly monotone function. Then for any $x\neq y$, we have $x > y$ or $x < y$, so $f(x) > f(y)$ or $f(x) < f(y)$, and thus $f(x)\neq f(y)$, so that $f$ is injective. In particular, if $f$ is strictly increasing, we must show $f(x)\leq f(y)\implies x\leq y$, whose contrapositive is obvious.
+Let $f$ be a strictly monotone function. For any $x\neq y$, we have $x > y$ or $x < y$, so $f(x) > f(y)$ or $f(x) < f(y)$. Thus $f(x)\neq f(y)$, and $f$ is injective. In particular, if $f$ is strictly increasing, we must show that $f(x)\leq f(y)\implies x\leq y$, and the contrapositive of this is obvious.
 :::
 
-The proposition above also did not hold for general ordered sets. ([§Monotone Functions, ⁋Remark](/en/math/set_theory/monotone_functions#rmk-strict){: data-lid="5iy57" })
+This proposition, too, fails for general ordered sets, as we have seen. ([§Monotone Functions, ⁋Remark](/en/math/set_theory/monotone_functions#rmk-strict){: data-lid="5iy57" })
 
 ::: Proposition 7
-Let $A$ be a totally ordered set and let $X$ be a subset of it. Then $b\in A$ is the supremum of $X$ if and only if $b$ is an upper bound of $X$ and, for every $c < b$ with $c\in A$, there exists $x\in X$ such that $c < x\leq b$.
+Let $A$ be a totally ordered set and let $X$ be a subset of $A$. Then $b\in A$ is the supremum of $X$ if and only if $b$ is an upper bound of $X$ and, for every $c\in A$ with $c < b$, there exists $x\in X$ such that $c < x\leq b$.
 :::
 
 ::: Proof
 Obvious.
 :::
 
-Let $A$ be an ordered set, and suppose $a\leq b$. Then, the subset that, satisfying $a\leq x\leq b$, collects all $x$, $X\subseteq A$, is called a *closed interval* and is denoted $[a,b]$. The interval $(a,b)$ is called an *open interval*; this is the set that, satisfying $a < x < b$, collects all $x$.  
-Additionally, the subset that, satisfying $x\leq a$, collects all $x$ is called an *unbounded* closed interval and is denoted $(-\infty, a]$. $[a,\infty)$, $(-\infty, a)$, and $(a, \infty)$ are defined similarly.
+Let $A$ be an ordered set, and suppose $a\leq b$. The subset $X\subseteq A$ consisting of all $x$ with $a\leq x\leq b$ is called a *closed interval* and is denoted by $[a,b]$. The interval $(a,b)$, called an *open interval*, is the set of all $x$ with $a < x < b$.  
+In addition, the subset consisting of all $x$ with $x\leq a$ is called an *unbounded* closed interval and is denoted by $(-\infty, a]$. The intervals $[a,\infty)$, $(-\infty, a)$, and $(a, \infty)$ are defined similarly.
 
 
 ::: Proposition 8

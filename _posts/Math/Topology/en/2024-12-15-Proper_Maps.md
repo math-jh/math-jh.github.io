@@ -1,7 +1,7 @@
 ---
 title: "Proper Maps"
-description: "This post covers the definition and properties of universally closed maps. It proves equivalence conditions between universally closed maps, closed maps, and homeomorphisms for continuous injective functions, and examines properties of universally closed maps with respect to subsets and covers."
-excerpt: "The relationship between proper maps as universally closed maps and compactness"
+description: "We define proper maps and universally closed maps and discuss how they relate to compactness. For continuous injections, we prove the equivalence of being universally closed, being closed, and being a homeomorphism onto a closed image, and we examine how universally closed maps behave with respect to subsets and coverings."
+excerpt: "Proper maps as universally closed maps, and their relation to compactness"
 
 categories: [Math / Topology]
 permalink: /en/math/topology/proper_maps
@@ -20,48 +20,48 @@ translation_polish_source: antigravity-gemini-3.8-flash-high
 In general, even if continuous functions $f_1:X_1 \rightarrow Y_1$ and $f_2: X_2 \rightarrow Y_2$ are closed, their product $f_1\times f_2: X_1\times X_2 \rightarrow Y_1\times Y_2$ need not be closed.
 
 ::: Definition 1
-A continuous function $f:X \rightarrow Y$ is *universally closed* if for any topological space $Z$, $f\times\id_Z: X\times Z \rightarrow Y\times Z$ is closed.
+A continuous function $f:X \rightarrow Y$ is *universally closed* if $f\times\id_Z: X\times Z \rightarrow Y\times Z$ is closed for every topological space $Z$.
 :::
 
-By setting $Z=\{\ast\}$, one can show that any universally closed map is a closed map, but the converse does not hold. However, the following holds.
+Taking $Z=\{\ast\}$ shows that every universally closed map is closed. The converse fails in general, but we do have the following.
 
 ::: Proposition 2
-If $f:X \rightarrow Y$ is a continuous injective map, then the following are all equivalent.
+For a continuous injection $f:X \rightarrow Y$, the following are equivalent.
 
 1. $f$ is universally closed.
 2. $f$ is closed.
 3. $f$ is a homeomorphism between $X$ and $f(X)$, and $f(X)$ is a closed subset of $Y$.
 :::
 ::: Proof
-By the argument above, it is clear that if the first condition holds, the second condition holds. On the other hand, since $f$ is injective, considering the canonical decomposition of $f$, we know that it is a homeomorphism between $X$ and $f(X)$. ([§Open Mappings and Closed Mappings, ⁋Proposition 5](/en/math/topology/open_mappings_and_closed_mappings#prop5){: data-lid="4tdgb" }) Now, assuming that the third condition holds, for any $Z$, since $f\times\id_Z$ is a homeomorphism from $X\times Z$ onto the closed subset of $Y\times Z$, $f(X)\times Z$, we obtain the desired result.
+By the argument above, the first condition clearly implies the second. For the next implication, since $f$ is injective, its canonical decomposition shows that $f$ is a homeomorphism between $X$ and $f(X)$. ([§Open Mappings and Closed Mappings, ⁋Proposition 5](/en/math/topology/open_mappings_and_closed_mappings#prop5){: data-lid="4tdgb" }) Finally, suppose the third condition holds. For any $Z$, the map $f\times\id_Z$ is a homeomorphism from $X\times Z$ onto $f(X)\times Z$, which is closed in $Y\times Z$, and the desired result follows.
 :::
 
-However, in general, whether a function $f$ is universally closed must be checked directly. The second result of the following proposition shows that this can be examined on the target $Y$.
+In general, however, we have to check directly whether a function $f$ is universally closed. The second part of the following proposition shows that this can be done on the target $Y$.
 
 ::: Proposition 3
-Let a continuous function $f:X \rightarrow Y$ be given. Then the following hold.
+Let $f:X \rightarrow Y$ be a continuous function. Then the following hold.
 
-1. If $f$ is universally closed, then for any subset of $Y$, $A$, $f\vert_{f^{-1}(A)}: f^{-1}(A) \rightarrow A$ is also universally closed.
-2. Suppose that a covering of $Y$, $(A_i)_{i\in I}$, is (1) a locally finite closed covering, or (2) such that $(\interior A_i)_{i\in I}$ is an open covering of $Y$. If each $f\vert_{f^{-1}(A_i)}$ is universally closed, then so is $f$.
+1. If $f$ is universally closed, then for any subset $A$ of $Y$, the restriction $f\vert_{f^{-1}(A)}: f^{-1}(A) \rightarrow A$ is also universally closed.
+2. Let $(A_i)_{i\in I}$ be a covering of $Y$ such that either (1) it is a locally finite closed covering, or (2) $(\interior A_i)_{i\in I}$ is an open covering of $Y$. If each $f\vert_{f^{-1}(A_i)}$ is universally closed, then so is $f$.
 :::
 ::: Proof
-First, to show the first result, let an arbitrary topological space $Z$ be given. Then for any subset of $Y$, $A$,
+For the first part, let $Z$ be an arbitrary topological space. Then for any subset $A$ of $Y$, we have
 
 $$(f\vert_{f^{-1}(A)})\times \id_Z=(f\times\id_Z)\vert_{(f\times\id_Z)^{-1}(A\times Z)}$$
 
-holds. Now, from the assumption that $f$ is universally closed, $f\times\id_Z$ is closed, and therefore $(f\times\id_Z)\vert_{(f\times\id_Z)^{-1}(A\times Z)}$ is also closed.
+Since $f$ is universally closed, $f\times\id_Z$ is closed, and therefore $(f\times\id_Z)\vert_{(f\times\id_Z)^{-1}(A\times Z)}$ is also closed.
 
-Now let us show the second result. If $(A_i)$ satisfying the given condition is given, then $(A_i\times Z)$ also satisfies the same condition. Now, if the $f\vert_{f^{-1}(A_i)}$ are universally closed, since the following functions
+We now show the second part. If $(A_i)$ satisfies the given condition, then so does $(A_i\times Z)$. If the $f\vert_{f^{-1}(A_i)}$ are universally closed, then the functions
 
 $$(f\times\id_Z)\vert_{(f\times\id_Z)^{-1}(A_i\times Z)}$$
 
-are closed, so is $f\times\id_Z$. ([§Open Mappings and Closed Mappings, ⁋Proposition 3](/en/math/topology/open_mappings_and_closed_mappings#prop3){: data-lid="zmwt8" })
+are closed, and hence so is $f\times\id_Z$. ([§Open Mappings and Closed Mappings, ⁋Proposition 3](/en/math/topology/open_mappings_and_closed_mappings#prop3){: data-lid="zmwt8" })
 :::
 
-Moreover, the following holds.
+Universally closed maps also behave as follows under composition.
 
 ::: Proposition 4
-For two continuous functions $f:X \rightarrow Y$ and $g:Y \rightarrow Z$, the following hold.
+For continuous functions $f:X \rightarrow Y$ and $g:Y \rightarrow Z$, the following hold.
 
 1. If $f,g$ are both universally closed, then so is $g\circ f$.
 2. If $g\circ f$ is universally closed and $f$ is surjective, then $g$ is universally closed.
@@ -75,41 +75,41 @@ $$(g\circ f)\times\id_Z=(g\times\id_Z)\circ(f\times\id_Z)$$
 
 and the results of [§Open Mappings and Closed Mappings, ⁋Proposition 2](/en/math/topology/open_mappings_and_closed_mappings#prop2){: data-lid="8w1s5" }.
 
-For the last result, define two functions $\Gamma_f: X \rightarrow X\times Y$ and $\Gamma_g: Y \rightarrow Z\times Y$ respectively by
+For the last result, define $\Gamma_f: X \rightarrow X\times Y$ and $\Gamma_g: Y \rightarrow Z\times Y$ by
 
 $$\Gamma_f(x)=(x,f(x)),\qquad \Gamma_g(y)=(g(y), y)$$
 
-Then one easily verifies that the identity
+Then one easily verifies the identity
 
 $$((g\circ f)\times\id_Y)\circ\Gamma_f=\Gamma_g\circ f$$
 
-holds. Here $\Gamma_f$ and $\Gamma_g$ are homeomorphisms from $X, Y$ onto the graphs of $f,g$, respectively. ([§Product Spaces, ⁋Corollary 4](/en/math/topology/product_spaces#cor4){: data-lid="yfq31" }) Moreover, from the assumption that $Y$ is Hausdorff, we know that $\graph(f)\subseteq X\times Y$ is a closed set. ([§Hausdorff Spaces, ⁋Corollary 7](/en/math/topology/Hausdorff_spaces#cor7){: data-lid="arfjs" }) Hence, by [Proposition 2](#prop2){: data-lid="kxh1k" }, we know that $\Gamma_f$ is universally closed. On the other hand, since one can show without difficulty that the product of universally closed maps is universally closed, combining this with [Proposition 4](#prop4){: data-lid="y1x71" }, we know that $(g\circ f)\times\id_Y$ is universally closed. Therefore, the right-hand side $\Gamma_g\circ f$ of the above identity is also universally closed, and since $\Gamma_g$ is injective, $f$ is universally closed.
+Here $\Gamma_f$ and $\Gamma_g$ are homeomorphisms from $X, Y$ onto the graphs of $f,g$, respectively. ([§Product Spaces, ⁋Corollary 4](/en/math/topology/product_spaces#cor4){: data-lid="yfq31" }) Moreover, since $Y$ is Hausdorff, $\graph(f)\subseteq X\times Y$ is closed. ([§Hausdorff Spaces, ⁋Corollary 7](/en/math/topology/Hausdorff_spaces#cor7){: data-lid="arfjs" }) Hence $\Gamma_f$ is universally closed by [Proposition 2](#prop2){: data-lid="kxh1k" }. It is also not hard to show that a product of universally closed maps is universally closed. Combining this with [Proposition 4](#prop4){: data-lid="y1x71" }, we find that $(g\circ f)\times\id_Y$ is universally closed. Therefore the right-hand side $\Gamma_g\circ f$ of the identity above is also universally closed, and since $\Gamma_g$ is injective, $f$ is universally closed.
 :::
 
 ## Compactness and Universally Closed Maps
 
-So far, it is not apparent how this definition is related to compactness; in this section we examine the relationship between them. Before doing so, we need to say a little about filters in order to use [§Compactness and Convergence of Filters, ⁋Lemma 18](/en/math/topology/filter_convergence#lem18){: data-lid="p9ofq" }.
+So far it is not apparent what this definition has to do with compactness, and in this section we examine the relationship. We first need to say a little about filters, in order to use [§Compactness and Convergence of Filters, ⁋Lemma 18](/en/math/topology/filter_convergence#lem18){: data-lid="p9ofq" }.
 
-Let an arbitrary topological space $X$ and an arbitrary filter $\mathcal{F}$ on it be given. Adjoining a point to $X$, consider the set $X'=X\cup \{\ast_X\}$, and consider the filter
+Let $\mathcal{F}$ be an arbitrary filter on an arbitrary topological space $X$. Adjoin a point to $X$ to form the set $X'=X\cup \{\ast_X\}$, and consider the filter
 
 $$\mathcal{F}'=\{F\cup\{\ast_X\}\mid F\in \mathcal{F}\}$$
 
-on it. Now, except for $\ast_X$, for any $x\in X'$, define $\mathcal{N}(x)=\uparrow\{x\}$, and define $\mathcal{N}(\ast_X)=\mathcal{F}'$; then this satisfies all four conditions of [§Open Sets, ⁋Proposition 6](/en/math/topology/open_sets#prop6){: data-lid="vqd5h" }, and thus defines a topology on $X'$. In this topological space $X'$, $\ast_X$ is contained in the closure of $X$, and it is obvious that $\mathcal{F}=\mathcal{F}'\vert_X=\mathcal{N}(\ast_X)\vert_X$.
+on it. Set $\mathcal{N}(x)=\uparrow\{x\}$ for every $x\in X'$ other than $\ast_X$, and set $\mathcal{N}(\ast_X)=\mathcal{F}'$. These satisfy all four conditions of [§Open Sets, ⁋Proposition 6](/en/math/topology/open_sets#prop6){: data-lid="vqd5h" }, and thus define a topology on $X'$. In the resulting space $X'$, the point $\ast_X$ lies in the closure of $X$, and clearly $\mathcal{F}=\mathcal{F}'\vert_X=\mathcal{N}(\ast_X)\vert_X$.
 
-Then we can prove the following lemma.
+We can now prove the following lemma.
 
 ::: Lemma 5
-For a topological space $X$, suppose $f: X \rightarrow \{\ast\}$ is universally closed. Then $X$ is compact.
+Let $X$ be a topological space for which $f: X \rightarrow \{\ast\}$ is universally closed. Then $X$ is compact.
 :::
 ::: Proof
-On $X$, for an arbitrary filter $\mathcal{F}$, consider the space $X'$ obtained from the above argument. Also, in $X\times X'$, define the subset $\Delta$ by
+Given an arbitrary filter $\mathcal{F}$ on $X$, let $X'$ be the space constructed above. Define a subset $\Delta$ of $X\times X'$ by
 
 $$\Delta=\{(x,x)\mid x\in X\}$$
 
-Then we may consider the closure of $\Delta$, $\cl\Delta$, and from the assumption that $f$ is universally closed, we know that the image of $\cl\Delta$ under $f\times\id_{X'}:X\times X'\rightarrow \{\ast\}\times X'\cong X'$ is a closed set. Now, since this image contains $X$, from the assumption that $\ast_X$ is contained in the closure, we know that there exists some $x\in X$ such that $(x,\ast_X)\in \cl\Delta$. Then $x$ is a cluster point of $\mathcal{F}$, and therefore, considering an ultrafilter containing $\mathcal{F}$, we know that $x$ is the limit point of that filter.
+and consider its closure $\cl\Delta$. Since $f$ is universally closed, the image of $\cl\Delta$ under $f\times\id_{X'}:X\times X'\rightarrow \{\ast\}\times X'\cong X'$ is closed. This image contains $X$, and $\ast_X$ lies in the closure of $X$, so there exists some $x\in X$ such that $(x,\ast_X)\in \cl\Delta$. Then $x$ is a cluster point of $\mathcal{F}$, and therefore, if we consider an ultrafilter containing $\mathcal{F}$, then $x$ is a limit point of that ultrafilter.
 :::
 
-The converse of the above lemma also holds. More generally, the following holds.
+The converse of this lemma also holds. More generally, we have the following.
 
 ::: Theorem 6
 For a continuous function $f:X \rightarrow Y$, the following are equivalent.
@@ -118,39 +118,39 @@ For a continuous function $f:X \rightarrow Y$, the following are equivalent.
 2. $f$ is closed, and for each $y\in Y$, $f^{-1}(y)$ is compact.
 :::
 ::: Proof
-If the first condition holds, then for any $y\in Y$, we know that $f\vert_{f^{-1}(y)}$ is universally closed, and from the preceding lemma we know that $f^{-1}(y)$ is compact. To show the converse, let a topological space $Z$, a closed set $C\subseteq X\times Z$, and $(y,z)\not\in(f\times\id_Z)(C)$ be given. Then for each $x\in f^{-1}(y)$, since $(x,z)\not\in C$, there exist an open neighborhood $U_x$ of $x$ and an open neighborhood $V_x$ of $z$ such that $(U_x\times V_x)\cap C=\emptyset$, and since $f^{-1}(y)$ is compact, finitely many of these, $U_{x_1},\ldots,U_{x_n}$, cover $f^{-1}(y)$. Setting $U=\bigcup_k U_{x_k}$ and $V=\bigcap_k V_{x_k}$, we have $f^{-1}(y)\subseteq U$ and $(U\times V)\cap C=\emptyset$. Now, since $f$ is closed, $W=Y\setminus f(X\setminus U)$ is an open neighborhood of $y$, and since $f(x')\in W$ implies $x'\in U$, we have $(W\times V)\cap(f\times\id_Z)(C)=\emptyset$. Therefore, $(f\times\id_Z)(C)$ is a closed set.
+If the first condition holds, then $f\vert_{f^{-1}(y)}$ is universally closed for any $y\in Y$, so $f^{-1}(y)$ is compact by the preceding lemma. To show the converse, let $Z$ be a topological space, let $C\subseteq X\times Z$ be closed, and let $(y,z)\not\in(f\times\id_Z)(C)$. For each $x\in f^{-1}(y)$ we have $(x,z)\not\in C$, so there exist an open neighborhood $U_x$ of $x$ and an open neighborhood $V_x$ of $z$ such that $(U_x\times V_x)\cap C=\emptyset$. Since $f^{-1}(y)$ is compact, finitely many of these, $U_{x_1},\ldots,U_{x_n}$, cover $f^{-1}(y)$. Setting $U=\bigcup_k U_{x_k}$ and $V=\bigcap_k V_{x_k}$, we have $f^{-1}(y)\subseteq U$ and $(U\times V)\cap C=\emptyset$. Since $f$ is closed, $W=Y\setminus f(X\setminus U)$ is an open neighborhood of $y$, and since $f(x')\in W$ implies $x'\in U$, we have $(W\times V)\cap(f\times\id_Z)(C)=\emptyset$. Therefore $(f\times\id_Z)(C)$ is closed.
 :::
 
-Thus, we could also have defined a compact space by requiring that $f:X \rightarrow \{\ast\}$ be universally closed. In particular, the following holds.
+Thus we could also have defined a compact space by requiring that $f:X \rightarrow \{\ast\}$ be universally closed. In particular, we obtain the following.
 
 ::: Corollary 7
-If a continuous function $f:X \rightarrow Y$ is universally closed, then for any compact subset $C\subseteq Y$, $f^{-1}(C)$ is also compact.
+If a continuous function $f:X \rightarrow Y$ is universally closed, then $f^{-1}(C)$ is compact for every compact subset $C\subseteq Y$.
 :::
 ::: Proof
-Since $f$ is universally closed, $f\vert_{f^{-1}(C)}$ is universally closed. On the other hand, $C \rightarrow\{\ast\}$ is universally closed from the assumption that $C$ is compact, and therefore the composition $f^{-1}(C) \rightarrow C \rightarrow \{\ast\}$ is universally closed, so $f^{-1}(C)$ is also compact.
+Since $f$ is universally closed, so is $f\vert_{f^{-1}(C)}$. Since $C$ is compact, $C \rightarrow\{\ast\}$ is also universally closed. Therefore the composition $f^{-1}(C) \rightarrow C \rightarrow \{\ast\}$ is universally closed, and $f^{-1}(C)$ is compact.
 :::
 
 ## Proper Maps
 
-A function $f$ satisfying the result of [Corollary 7](#cor7){: data-lid="6zfsl" } is called a *proper map*. The following proposition shows that the converse of the above corollary also holds in a special case.
+A function $f$ satisfying the conclusion of [Corollary 7](#cor7){: data-lid="6zfsl" } is called a *proper map*. The following proposition shows that the converse of the corollary also holds in a special case.
 
 ::: Proposition 8
-Let a continuous function $f:X \rightarrow Y$ between Hausdorff spaces be given, and additionally assume that $Y$ is locally compact. Then $f$ being universally closed and $f$ being proper are equivalent.
+Let $f:X \rightarrow Y$ be a continuous function between Hausdorff spaces, and assume in addition that $Y$ is locally compact. Then $f$ is universally closed if and only if $f$ is proper.
 :::
 ::: Proof
-As noted earlier, that $f$ being universally closed implies $f$ is proper is the result of [Corollary 7](#cor7){: data-lid="dv3da" }.
+As noted above, a universally closed $f$ is proper by [Corollary 7](#cor7){: data-lid="dv3da" }.
 
-Thus the heart of this proposition is the reverse direction. Since $Y$ is locally compact, $Y$ has an open covering $(U_i)$ consisting of open sets each contained in some compact set. Then the $f^{-1}(\cl U_i)$ are compact in $X$ and each $f\vert_{f^{-1}(\cl U_i)}$ is universally closed. Now by [Proposition 3](#prop3){: data-lid="d16fe" }, we obtain the desired result.
+The heart of the proposition is therefore the converse. Since $Y$ is locally compact, it has an open covering $(U_i)$ by open sets each contained in some compact set. Then the $f^{-1}(\cl U_i)$ are compact in $X$, and each $f\vert_{f^{-1}(\cl U_i)}$ is universally closed. The desired result now follows from [Proposition 3](#prop3){: data-lid="d16fe" }.
 :::
 
-In particular, applying this to the one-point compactification examined earlier yields the following result.
+In particular, applying this to the one-point compactification discussed earlier yields the following result.
 
 ::: Corollary 9
-Let two locally compact Hausdorff spaces $X_1,X_2$ be given, and let their one-point compactifications $\overline{X}_i=X_i\cup \{\ast_i\}$ be given. Then $f:X_1 \rightarrow X_2$ being universally closed is equivalent to the map defined by the formula
+Let $X_1,X_2$ be locally compact Hausdorff spaces with one-point compactifications $\overline{X}_i=X_i\cup \{\ast_i\}$. Then $f:X_1 \rightarrow X_2$ is universally closed if and only if the map $\overline{f}:\overline{X}_1 \rightarrow \overline{X}_2$ defined by
 
 $$\overline{f}(x)=\begin{cases}\ast_2&\text{if $x=\ast_1$}\\f(x)&\text{otherwise}\end{cases}$$
 
-as $\overline{f}:\overline{X}_1 \rightarrow \overline{X}_2$ being continuous.
+is continuous.
 :::
 
 ---
