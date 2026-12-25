@@ -359,29 +359,39 @@ subjects:
       복소기하학은 복소구조를 얹은 다양체를 다루는 분야이다. 거의 복소구조와 Dolbeault cohomology에서 출발해, Kähler 조건이 위상과 Hodge
       이론을 통해 어떻게 복소기하와 맞물리는지를 살핀다.
   # --- 대수기하학 ---
-  # 리만 곡면 27 을 뺀 여섯 과목을 hue 28..38 (step 2), l 36..56 (step 4) 로 등간격 배치한다.
+  # 아홉 과목을 표시 순서대로 hue 27..39 (step 1.5, 정수로 반올림), l 34..58 (step 3) 로 등간격 배치한다.
   # 이웃 섹션이 복소기하학 26 과 거울대칭 40 이라 쓸 수 있는 구간이 (26, 40) 이다.
-  "Math / Riemann Surfaces":
-    ko: 리만 곡면
-    section: algebraic_geometry
-    hue: 27
-    sat: "28%"
-    l: 58
-    excerpt_ko: >-
-      리만 곡면은 복소해석과 대수곡선이 만나는 대상을 공부하는 분야이다. Meromorphic function과 divisor를 통해 compact Riemann surface를 projective curve로
-      실현하고, Riemann–Roch 정리와 Jacobian으로 그 기하를 기술한다.
+  # 과목을 더하면 이 섹션 전체의 간격을 다시 나눈다.
   "Math / Algebraic Varieties":
     ko: 대수다양체
     section: algebraic_geometry
-    hue: 28
+    hue: 27
     sat: "28%"
-    l: 36
+    l: 34
     excerpt_ko: >-
       대수다양체는 다항식의 영점으로 정의되는 기하적 대상을 공부하는 분야이다. 사영다양체와 차원·매끄러움, 인자를 통해 대수와 기하를 잇는 다리가 된다.
     excerpt_en: >-
       The theory of algebraic varieties studies geometric objects defined as the zero sets
       of polynomials. Through projective varieties, dimension, smoothness, and divisors, it
       connects algebra and geometry.
+  "Math / Riemann Surfaces":
+    ko: 리만 곡면
+    section: algebraic_geometry
+    hue: 29
+    sat: "28%"
+    l: 37
+    excerpt_ko: >-
+      리만 곡면은 복소해석과 대수곡선이 만나는 대상을 공부하는 분야이다. Meromorphic function과 divisor를 통해 compact Riemann surface를 projective curve로
+      실현하고, Riemann–Roch 정리와 Jacobian으로 그 기하를 기술한다.
+  "Math / Algebraic Surfaces":
+    ko: 대수곡면
+    section: algebraic_geometry
+    hue: 29
+    sat: "28%"
+    l: 39
+    excerpt_ko: >-
+      대수곡면은 smooth projective surface를 birational equivalence에 따라 분류하는 분야이다. Blowup과 contraction으로 minimal model을 얻고, ruled surface와 rational
+      surface에서 출발하여 Kodaira dimension에 따른 Enriques의 분류에 이른다.
   "Math / Scheme Theory":
     ko: 스킴
     section: algebraic_geometry
@@ -394,12 +404,21 @@ subjects:
       Scheme theory is Grothendieck's language for viewing commutative rings as geometric
       spaces. Through spectra, structure sheaves, and morphisms, it rebuilds algebraic
       geometry on a modern foundation.
-  "Math / Toric Geometry":
-    ko: 토릭 기하학
+  "Math / Intersection Theory":
+    ko: 교차이론
     section: algebraic_geometry
     hue: 32
     sat: "28%"
-    l: 44
+    l: 43
+    excerpt_ko: >-
+      교차이론은 algebraic cycle의 교차를 Chow group 위의 연산으로 다루는 분야이다. Normal cone으로의 deformation으로 refined Gysin homomorphism을 세우고, blowup과
+      degeneracy locus, Riemann–Roch 정리를 거쳐 enumerative geometry의 수를 계산한다.
+  "Math / Toric Geometry":
+    ko: 토릭 기하학
+    section: algebraic_geometry
+    hue: 33
+    sat: "28%"
+    l: 46
     excerpt_ko: >-
       토릭기하학은 부채(fan)와 같은 조합적 자료로 기술되는 토릭다양체를 공부하는 분야이다. 격자와 콘의 조합론을 통해 대수기하의 풍부하고, 계산가능한 예시를
       제공한다.
@@ -410,9 +429,9 @@ subjects:
   "Math / Sheaf Theory":
     ko: 층론
     section: algebraic_geometry
-    hue: 34
+    hue: 35
     sat: "28%"
-    l: 48
+    l: 49
     excerpt_ko: >-
       층론은 공간 위의 국소적 자료를 이어붙이는 언어를 유도범주의 층위로 끌어올린다. 여섯 함자의 형식과 Verdier 쌍대성을 세우고, perverse
       sheaf를 통해 특이공간의 위상을 다룬다.
@@ -426,12 +445,21 @@ subjects:
     excerpt_ko: >-
       스택은 moduli 문제가 자기동형사상 때문에 스킴으로 표현되지 않는 상황을 다루기 위한 대상이다. Grothendieck 위상과 올범주에서 출발해 대수적
       스택을 세우고, moduli 공간을 그 위에서 서술한다.
-  "Math / Derived Algebraic Geometry":
-    ko: 유도대수기하학
+  "Math / Moduli of Curves":
+    ko: 곡선의 모듈라이
     section: algebraic_geometry
     hue: 38
     sat: "28%"
-    l: 56
+    l: 55
+    excerpt_ko: >-
+      Stable curve의 moduli stack을 세우고 그 기하를 다루는 분야이다. Stable reduction으로 compact한 moduli 공간을 얻은 뒤, tautological class와 divisor를 계산하여
+      Kodaira dimension과 ψ class의 교차수에 이른다.
+  "Math / Derived Algebraic Geometry":
+    ko: 유도대수기하학
+    section: algebraic_geometry
+    hue: 39
+    sat: "28%"
+    l: 58
     excerpt_ko: >-
       유도대수기하학은 가환환을 animated ring으로 바꿔 교차의 비횡단성과 변형이론을 구조 안에 담는다. 유도스킴 위에서 접복합체와 shifted
       symplectic 구조를 다루며, 가상류의 기하적 출처를 설명한다.

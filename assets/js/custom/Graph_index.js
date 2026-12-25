@@ -284,7 +284,12 @@
       return row;
     }
 
-    // categories
+    // categories — 표시명과 순서는 _data/categories.yml (graph_data.rb 가 data.categories 로 준다)
+    var catOrder = [], catNames = {};
+    (data.categories || []).forEach(function (c) {
+      catOrder.push(c.key);
+      catNames[c.key] = (lang === 'ko' && c.label_ko) ? c.label_ko : c.label;
+    });
     var cats = {};
     data.nodes.forEach(function (n) {
       (cats[n.category] || (cats[n.category] = { family: n.family, color: n.color, nodes: [] })).nodes.push(n);
@@ -327,7 +332,8 @@
     // families -> categories
     var catEntries = [];
     families.forEach(function (f) {
-      var catsInFam = Object.keys(cats).filter(function (c) { return cats[c].family === f.key; }).sort();
+      var catsInFam = Object.keys(cats).filter(function (c) { return cats[c].family === f.key; })
+        .sort(function (a, b) { return catOrder.indexOf(a) - catOrder.indexOf(b); });
       if (!catsInFam.length) return;
       var divider = document.createElement('div'); divider.className = 'gi-section';
       divider.innerHTML = '<i style="background:hsl(' + f.hue + ',55%,60%)"></i>' + (lang === 'ko' ? f.label_ko : f.label);
@@ -338,7 +344,7 @@
         var wrap = document.createElement('div'); wrap.className = 'gi-cat';
         var chead = document.createElement('div'); chead.className = 'gi-cat-head';
         chead.innerHTML = ICON.caret + '<span class="gi-cat-dot" style="background:' + cat.color + '"></span><span class="gi-cat-name"></span><span class="gi-cat-count">' + cat.nodes.length + '</span>';
-        chead.querySelector('.gi-cat-name').textContent = prettify(c);
+        chead.querySelector('.gi-cat-name').textContent = catNames[c] || prettify(c);
         var body = document.createElement('div'); body.className = 'gi-cat-body';
         var rows = cat.nodes.map(function (n) { var r = rowEl(n); body.appendChild(r); return { el: r, node: n }; });
         chead.addEventListener('click', function () { wrap.classList.toggle('open'); });

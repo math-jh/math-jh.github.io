@@ -90,6 +90,13 @@ module GraphData
     end
   end
 
+  # 색인 패널의 과목 표시명과 순서 (categories.yml 의 subjects 순서 그대로).
+  def categories(site)
+    subjects(site).map do |key, val|
+      { key: slug_of(key), label: key.split(" / ").last, label_ko: val["ko"] }
+    end
+  end
+
   def slug_of(category)
     category.to_s.split(" / ").last.to_s.downcase.gsub(" ", "_")
   end
@@ -416,7 +423,7 @@ module GraphData
         relations: entry[:counts]
       }
     end
-    { nodes: nodes, links: links, families: families(site), classified: true }
+    { nodes: nodes, links: links, families: families(site), categories: categories(site), classified: true }
   end
 end
 
