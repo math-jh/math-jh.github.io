@@ -186,7 +186,7 @@ $$(\alpha+\mathfrak{p})(\beta+\mathfrak{p})=0+\mathfrak{p}$$
 라면, 반드시 $\alpha+\mathfrak{p}=0+\mathfrak{p}$이거나 $\beta+\mathfrak{p}=0+\mathfrak{p}$이다. 이로부터 1번 조건이 성립하면 3번 조건이 성립하는 것을 안다. 이 논증은 반대방향으로도 성립한다.
 :::
 
-위의 동치조건을 만족하는 ideal $\mathfrak{p}$를 *prime ideal<sub>소아이디얼</sub>*이라 부른다. 3번 조건은 정수에서 소수가 만족하는 성질인 [\[정수론\] §소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2)를 일반화한 것이다. 모든 field는 integral domain이므로, 모든 maximal ideal은 prime ideal이다. 그 역은 성립하지 않는데, 가령 $\mathbb{Z}$의 prime ideal은 $(0)$과, 소수 $p$에 대해 $p\mathbb{Z}$ 꼴 뿐이라는 것을 쉽게 확인할 수 있다. 그럼 $(0)$은 prime ideal이지만 maximal ideal은 아니다.
+위의 동치조건을 만족하는 ideal $\mathfrak{p}$를 *prime ideal<sub>소아이디얼</sub>*이라 부른다. 3번 조건은 정수에서 소수가 만족하는 성질인 [\[정수론\] §소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="05su1" }를 일반화한 것이다. 모든 field는 integral domain이므로, 모든 maximal ideal은 prime ideal이다. 그 역은 성립하지 않는데, 가령 $\mathbb{Z}$의 prime ideal은 $(0)$과, 소수 $p$에 대해 $p\mathbb{Z}$ 꼴 뿐이라는 것을 쉽게 확인할 수 있다. 그럼 $(0)$은 prime ideal이지만 maximal ideal은 아니다.
 
 한편 다음이 성립한다.
 
