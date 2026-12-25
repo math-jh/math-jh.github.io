@@ -7,8 +7,8 @@
 
 <!--첫 번째 문단-->
 {% assign current_category = page.categories[0] %}
-{% assign lang_posts = site.posts | where_exp: "post", "post.permalink contains lang_full" %}
-{% assign cat_asc = lang_posts | where: "categories", current_category | sort: "weight" %}
+
+{% assign cat_asc = current_category | category_posts: lang_full %}
 {%- comment -%}
   _data/post_groups.yml 에 이 카테고리가 있으면 읽는 순서는 사이드바와 같다:
   group 이 없는 글, 이어서 묶음 순서대로, 묶음 안은 weight 순. 아래 루프는 내림차순

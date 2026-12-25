@@ -36,7 +36,7 @@
   {%- endfor -%}
   {%- if auto_cat -%}
     {%- assign lang_seg = "/" | append: lang | append: "/" -%}
-    {%- assign auto_posts = site.posts | where_exp: "p", "p.categories contains auto_cat" | where_exp: "p", "p.url contains lang_seg" | sort: "weight" -%}
+    {%- assign auto_posts = auto_cat | category_posts: lang_seg -%}
     {%- assign auto_label = site.data.categories.subjects[auto_cat].ko -%}
     {%- if lang == "en" -%}{%- assign auto_label = auto_cat | split: " / " | last -%}{%- endif -%}
     {%- assign auto_home = "/" | append: lang | append: "/" | append: nav_slug_lc | append: "/" -%}

@@ -7,7 +7,7 @@
 {%- endcomment -%}
 {% assign _lang = include.lang | default: site.locale %}
 {% assign _lang_full = "/" | append: _lang | append: "/" %}
-{% assign _recent_posts = site.posts | where_exp: "post", "post.permalink contains _lang_full" | sort: "date" | reverse %}
+{% assign _recent_posts = _lang_full | recent_posts_in_lang %}
 
 <li class="nav__recents-section nav__recents-section--posts">
   <a href="{{ '/' | append: _lang | append: '/recent/' | relative_url }}" class="nav__section-link">

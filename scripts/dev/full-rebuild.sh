@@ -11,7 +11,12 @@
 #
 # Run this when local output still looks stale. It clears the incremental
 # metadata and cache and restarts the server, forcing one clean full build
-# (~75s, measured 2026-10-31). Production is unaffected — CI always builds clean from scratch.
+# (~35s, measured 2026-12-23; ~60s after a _plugins/ or kramdown change). Production is
+# unaffected — CI always builds clean from scratch.
+#
+# Markdown conversions survive this on purpose: _plugins/markdown_store.rb keeps them in
+# ~/.cache/math-jh-markdown, keyed by input text and converter code, so they cannot go stale.
+# To rule them out anyway, delete that directory first.
 
 set -euo pipefail
 
