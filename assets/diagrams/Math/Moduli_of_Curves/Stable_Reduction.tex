@@ -1,0 +1,58 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 왼쪽의 fiber Y_0에서 rational tail과 special point가 둘인 component들을 contract하여 stable curve를 얻는다. 괄호 안의 수는 d(E)이다 (Stable_Reduction-1.svg)
+\begin{tikzpicture}
+	% F_1, F_2 : components kept
+	\draw[thick] (0,-1.5) .. controls (0.3,-0.5) and (0.3,0.6) .. (0,1.7) node[above] {$F_1$};
+	\draw[thick] (4.1,-1.5) .. controls (3.8,-0.5) and (3.8,0.6) .. (4.1,1.7) node[above] {$F_2$};
+	% chain W : two components
+	\draw[thick, accent2] (-0.15,0.35) -- (2.25,1.05);
+	\draw[thick, accent2] (1.65,1.05) -- (4.2,0.35);
+	\node[accent2] at (1.95,1.35) {$W$};
+	% direct node between F_1 and F_2 is not needed; rational tail
+	\draw[thick, accent1] (3.65,-0.75) -- (5.6,-0.45);
+	\node[accent1, below] at (4.75,-0.68) {$(1)$};
+	\draw[thick, accent1] (5.05,-1.05) -- (5.55,0.55) node[above] {$(2)$};
+	\draw[thick, accent1] (4.65,-0.05) -- (4.35,-0.95) ;
+	\node[accent1, above] at (4.68,-0.08) {$(2)$};
+	\node at (2.0,-1.9) {$Y_0$};
+	% arrow
+	\draw[->] (6.4,0) -- (7.6,0);
+	% stable curve
+	\begin{scope}[xshift=8.6cm]
+		\draw[thick] (-0.35,-1.5) .. controls (0.9,-0.5) and (0.9,0.4) .. (1.75,1.7);
+		\draw[thick] (1.95,-1.5) .. controls (0.75,-0.5) and (0.75,0.4) .. (-0.15,1.7);
+		\node[above] at (-0.15,1.7) {$F_1$}; \node[above] at (1.75,1.7) {$F_2$};
+		\node at (0.8,-1.9) {$\mathcal{C}_0$};
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG quadratic twist의 세 model의 special fiber: 왼쪽부터 X_0, Y_0, 그리고 smooth model의 fiber C (Stable_Reduction-2.svg)
+\begin{tikzpicture}
+	% X_0
+	\draw[thick, accent1] (-0.3,0) -- (3.9,0) node[right] {$2F$};
+	\foreach \i in {0,...,5}{\draw[thick] (0.3+0.6*\i,-0.55) -- (0.3+0.6*\i,0.75);}
+	\node[above] at (0.3,0.75) {$E_1$}; \node[above] at (3.3,0.75) {$E_{2g+2}$}; \node[above] at (1.8,0.78) {$\cdots$};
+	\node at (1.8,-1.1) {$X_0$};
+	\draw[->] (5.75,0) -- (4.95,0);
+	% Y_0
+	\begin{scope}[xshift=6.4cm]
+		\draw[thick, accent1] (-0.3,0) -- (3.9,0) node[right] {$F'$};
+		\foreach \i in {0,...,5}{\draw[thick] (0.3+0.6*\i,-0.55) -- (0.3+0.6*\i,0.75);}
+		\node[above] at (0.3,0.75) {$E_1'$}; \node[above] at (3.3,0.75) {$E_{2g+2}'$}; \node[above] at (1.8,0.78) {$\cdots$};
+		\node at (1.8,-1.1) {$Y_0$};
+	\end{scope}
+	\draw[->] (11.2,0) -- (12.0,0);
+	\begin{scope}[xshift=12.45cm]
+		\draw[thick, accent1] (-0.2,0) -- (1.0,0) node[right] {$C$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

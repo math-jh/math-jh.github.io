@@ -1,0 +1,16 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG projective completion과 그 closed subscheme, 여집합 (Projective_Bundles-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+\mathbb{P}(\mathcal{E}) \ar[r,"i"] \ar[dr,"\pi"'] & \mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X) \ar[d,"q"] & E \ar[l,"j"'] \ar[dl,"p"] \\
+& X &
+\end{tikzcd}
+
+\end{document}

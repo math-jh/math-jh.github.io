@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 다섯 점의 moduli의 blowup 구성: 세 점에서 만나는 일곱 곡선 (Pointed_Rational_Curves-1.svg)
+\begin{tikzpicture}[scale=1.15]
+  \draw[black!50] (0,0) rectangle (4,4);
+  \foreach \a in {1,2,3} {
+    \draw[accent2] (0,\a) -- (4,\a);
+    \draw (\a,0) -- (\a,4);
+    \node[right] at (4,\a) {$D_{\a 5}$};
+    \node[below] at (\a,0) {$D_{\a 4}$};
+  }
+  \draw[accent2] (0,0) -- (4,4);
+  \node[above right] at (4,4) {$D_{45}$};
+  \foreach \a in {1,2,3} { \fill[accent1] (\a,\a) circle (2.2pt); }
+  \node[accent1, above left] at (1,1) {$D_{23}$};
+  \node[accent1, above left] at (2,2) {$D_{13}$};
+  \node[accent1, above left] at (3,3) {$D_{12}$};
+\end{tikzpicture}
+
+\end{document}

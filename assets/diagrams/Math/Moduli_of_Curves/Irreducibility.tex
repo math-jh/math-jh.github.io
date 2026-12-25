@@ -1,0 +1,48 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG b_i와 b_{i+1}을 반시계방향으로 반 바퀴 돌리는 homeomorphism과, 두 점을 도는 loop들의 image (Irreducibility-1.svg)
+\begin{tikzpicture}[ccw/.style={thick, accent2, postaction={decorate}, decoration={markings, mark=at position 0.3 with {\arrow[scale=0.75]{stealth}}}}]
+	% 왼쪽: 돌리기 전. b_i = (1,0), b_{i+1} = (-1,0), q_0 = (0,-3.2)
+	\begin{scope}
+		\draw[black!50, dashed] (0,0) circle[radius=1.9];
+		\draw[thick, accent1, -stealth] (1,0.42) arc[start angle=25, end angle=155, x radius=1.1, y radius=1.05];
+		\draw[thick, accent1, -stealth] (-1,-0.42) arc[start angle=205, end angle=335, x radius=1.1, y radius=1.05];
+		\draw[thick, accent2] (0,-3.2) .. controls (1.15,-2.5) and (1.6,-1.6) .. (1.17,-0.17);
+		\draw[thick, accent2] (0,-3.2) .. controls (-1.15,-2.5) and (-1.6,-1.6) .. (-1.17,-0.17);
+		\draw[ccw] (1.17,-0.17) arc[start angle=-45, end angle=315, radius=0.24];
+		\draw[ccw] (-1.17,-0.17) arc[start angle=225, end angle=585, radius=0.24];
+		\fill (1,0) circle[radius=1.5pt];
+		\fill (-1,0) circle[radius=1.5pt];
+		\node[left=6pt] at (1,0) {$b_i$};
+		\node[right=6pt] at (-1,0) {$b_{i+1}$};
+		\fill (0,-3.2) circle[radius=1.5pt] node[below] {$q_0$};
+		\node[accent2] at (1.35,-2.3) {$\gamma_i$};
+		\node[accent2] at (-1.5,-2.3) {$\gamma_{i+1}$};
+		\node[accent1] at (0,0.72) {$\varphi$};
+	\end{scope}
+	\draw[-stealth] (2.7,-0.9) -- node[above] {$\varphi$} (3.9,-0.9);
+	% 오른쪽: 돌린 뒤
+	\begin{scope}[xshift=6.6cm]
+		\draw[black!50, dashed] (0,0) circle[radius=1.9];
+		\draw[thick, accent2] (0,-3.2) .. controls (0.2,-2.2) and (0.5,-1.2) .. (0.83,-0.17);
+		\draw[thick, accent2] (0,-3.2) .. controls (1.4,-2.7) and (1.65,-1.2) .. (1.6,0) .. controls (1.5,1.75) and (-0.9,1.75) .. (-1,0.24);
+		\draw[ccw] (0.83,-0.17) arc[start angle=225, end angle=585, radius=0.24];
+		\draw[ccw] (-1,0.24) arc[start angle=90, end angle=450, radius=0.24];
+		\fill (1,0) circle[radius=1.5pt];
+		\fill (-1,0) circle[radius=1.5pt];
+		\node[above=6pt] at (1,0) {$b_i$};
+		\node[below=6pt] at (-1,0) {$b_{i+1}$};
+		\fill (0,-3.2) circle[radius=1.5pt] node[below] {$q_0$};
+		\node[accent2] at (1.9,-2.3) {$\varphi(\gamma_i)$};
+		\node[accent2] at (-0.75,-1.95) {$\varphi(\gamma_{i+1})$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

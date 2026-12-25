@@ -1,0 +1,54 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Genus 2인 곡선을 자른 팔각형 Δ. 점선은 변 a_1의 점에서 이에 붙는 a_1^{-1}의 점까지의 path이다 (Torelli_Theorem-1.svg)
+\begin{tikzpicture}[>=stealth]
+	% 꼭짓점은 반지름 2.2, 변은 반시계방향으로 놓인다. a_i 는 accent1, b_i 는 accent2
+	\fill[black!50, opacity=0.12] (-0.842,-2.033) -- (0.842,-2.033) -- (2.033,-0.842) -- (2.033,0.842) -- (0.842,2.033) -- (-0.842,2.033) -- (-2.033,0.842) -- (-2.033,-0.842) -- cycle;
+	\draw[thick, accent1] (-0.842,-2.033) -- (0.842,-2.033); \draw[thick, accent1, ->] (-0.842,-2.033) -- (0.118,-2.033);
+	\node at (0.000,-2.500) {$a_1$};
+	\draw[thick, accent2] (0.842,-2.033) -- (2.033,-0.842); \draw[thick, accent2, ->] (0.842,-2.033) -- (1.521,-1.354);
+	\node at (1.768,-1.768) {$b_1$};
+	\draw[thick, accent1] (2.033,0.842) -- (2.033,-0.842); \draw[thick, accent1, ->] (2.033,0.842) -- (2.033,-0.118);
+	\node at (2.500,0.000) {$a_1^{-1}$};
+	\draw[thick, accent2] (0.842,2.033) -- (2.033,0.842); \draw[thick, accent2, ->] (0.842,2.033) -- (1.521,1.354);
+	\node at (1.768,1.768) {$b_1^{-1}$};
+	\draw[thick, accent1] (0.842,2.033) -- (-0.842,2.033); \draw[thick, accent1, ->] (0.842,2.033) -- (-0.118,2.033);
+	\node at (0.000,2.500) {$a_2$};
+	\draw[thick, accent2] (-0.842,2.033) -- (-2.033,0.842); \draw[thick, accent2, ->] (-0.842,2.033) -- (-1.521,1.354);
+	\node at (-1.768,1.768) {$b_2$};
+	\draw[thick, accent1] (-2.033,-0.842) -- (-2.033,0.842); \draw[thick, accent1, ->] (-2.033,-0.842) -- (-2.033,0.118);
+	\node at (-2.500,0.000) {$a_2^{-1}$};
+	\draw[thick, accent2] (-0.842,-2.033) -- (-2.033,-0.842); \draw[thick, accent2, ->] (-0.842,-2.033) -- (-1.521,-1.354);
+	\node at (-1.768,-1.768) {$b_2^{-1}$};
+	\fill (-0.842,-2.033) circle[radius=2pt];
+	\fill (0.842,-2.033) circle[radius=2pt];
+	\fill (2.033,-0.842) circle[radius=2pt];
+	\fill (2.033,0.842) circle[radius=2pt];
+	\fill (0.842,2.033) circle[radius=2pt];
+	\fill (-0.842,2.033) circle[radius=2pt];
+	\fill (-2.033,0.842) circle[radius=2pt];
+	\fill (-2.033,-0.842) circle[radius=2pt];
+	\draw[thick, dashed, ->] (-0.421,-2.033) .. controls (0,-0.6) and (0.3,0) .. (1.983,0.381);
+	\fill (-0.421,-2.033) circle[radius=1.5pt]; \fill (2.033,0.421) circle[radius=1.5pt];
+	\node at (-0.8,0.4) {$\Delta$};
+\end{tikzpicture}
+
+%%FIG 평면 quartic의 점 p에서의 접선이 곡선과 두 점 q, r에서 더 만난다. D=p+q와 D'=p+r이 p를 공유한다 (Torelli_Theorem-2.svg)
+\begin{tikzpicture}
+	% 곡선은 y = 0.32 x^2 (x^2 - 4) 의 그래프이고 접선은 y = 0 이다
+	\draw[thick, domain=-2.35:2.35, samples=120, smooth] plot (\x, {0.32*\x*\x*(\x*\x-4)});
+	\draw[thick, accent1] (-3.1,0) -- (3.1,0);
+	\foreach \x/\n in {-2/q,2/r} \fill (\x,0) circle[radius=2pt];
+	\fill[accent2] (0,0) circle[radius=2pt];
+	\node[above, accent2] at (0,0.05) {$p$}; \node[above right] at (-2,0) {$q$}; \node[above left] at (2,0) {$r$};
+	\node[accent1, above] at (2.95,0) {$\omega_D=0$}; \node[right] at (2.3,2.2) {$\varphi_K(C)$};
+\end{tikzpicture}
+
+\end{document}

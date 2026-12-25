@@ -1,0 +1,23 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG lci morphism의 factorization과 base change (Local_Complete_Intersection_Morphisms-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X' \ar[r,"i'"] \ar[d,"g"'] & P' \ar[r,"p'"] \ar[d] & Y' \ar[d,"\psi"] \\
+X \ar[r,"i"'] & P \ar[r,"p"'] & Y
+\end{tikzcd}
+
+%%FIG lci morphism의 합성의 factorization (Local_Complete_Intersection_Morphisms-2.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X \ar[r,"i"] \ar[dr,"\varphi"'] & Y\times S \ar[r,"j\times\operatorname{id}_S"] \ar[d,"\operatorname{pr}_1"] & Q\times S \ar[d,"\operatorname{pr}_1"] \\
+& Y \ar[r,"j"] \ar[dr,"\psi"'] & Q \ar[d,"q"] \\
+& & Z
+\end{tikzcd}
+
+\end{document}

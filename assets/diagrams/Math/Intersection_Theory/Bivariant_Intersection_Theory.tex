@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG bivariant class의 정의에 쓰이는 cartesian diagram (Bivariant_Intersection_Theory-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X'' \ar[r,"\varphi''"] \ar[d,"\psi'"'] & Y'' \ar[d,"\psi"] \\
+X' \ar[r,"\varphi'"] \ar[d] & Y' \ar[d] \\
+X \ar[r,"\varphi"'] & Y
+\end{tikzcd}
+
+%%FIG regular embedding과의 교환 (Bivariant_Intersection_Theory-2.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X'_0 \ar[r] \ar[d] & Y'_0 \ar[r] \ar[d] & Z_0 \ar[d,"i"] \\
+X' \ar[r,"\varphi'"'] & Y' \ar[r] & Z
+\end{tikzcd}
+
+%%FIG graph와 diagonal의 cartesian diagram (Bivariant_Intersection_Theory-3.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X \ar[r,"\varphi"] \ar[d,"\gamma"'] & Y \ar[d,"\delta"] & \\
+X\times_ZY \ar[r,"\varphi\times\operatorname{id}"] \ar[d,"\operatorname{pr}_X"'] & Y\times_ZY \ar[r,"\operatorname{pr}_2"] \ar[d,"\operatorname{pr}_1"] & Y \ar[d,"g"] \\
+X \ar[r,"\varphi"'] & Y \ar[r,"g"'] & Z
+\end{tikzcd}
+
+\end{document}

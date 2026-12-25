@@ -1,0 +1,19 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 예시 6의 dual graph. 괄호 안은 self-intersection, 그 앞은 Z의 계수 (Contractions_of_Curves-1.svg)
+\begin{tikzpicture}[dot/.style={circle, draw, fill=black, inner sep=1.7pt}, line width=0.6pt]
+	\node[dot, label={below:$C_0:\;6\;(-1)$}] (c0) at (0,0) {};
+	\node[dot, label={below:$C_1:\;3\;(-2)$}] (c1) at (-2.7,0) {};
+	\node[dot, label={below:$C_3:\;1\;(-7)$}] (c3) at (2.7,0) {};
+	\node[dot, label={right:$C_2:\;2\;(-3)$}] (c2) at (0,1.3) {};
+	\draw (c1)--(c0)--(c3) (c0)--(c2);
+\end{tikzpicture}
+
+\end{document}

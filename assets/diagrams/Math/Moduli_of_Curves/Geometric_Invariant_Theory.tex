@@ -1,0 +1,45 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG plane cubic의 monomial과 weight: 왼쪽은 weight가 0 이상인 monomial, 오른쪽은 weight가 양수인 monomial (Geometric_Invariant_Theory-1.svg)
+\begin{tikzpicture}[x=1.75cm,y=1.5cm]
+\newcommand{\mon}[7]{% shift, i, j, k, label, colour, placement
+  \fill[#6] ({#1+(#4-#3)/2},#2) circle (2pt);
+  \node[#6, #7=3pt, inner sep=1pt] at ({#1+(#4-#3)/2},#2) {$#5$};}
+\foreach \s in {0,4.6}{
+  \draw[black!50, line width=0.5pt] (\s-1.5,0) -- (\s+1.5,0) -- (\s,3) -- cycle;}
+% left: w=(-2,1,1)
+\draw[accent1] (-1.75,1) -- (1.75,1);
+\mon{0}{3}{0}{0}{\x^3}{black!50}{above}
+\mon{0}{2}{1}{0}{\x^2\y}{black!50}{left}
+\mon{0}{2}{0}{1}{\x^2\mathrm{z}}{black!50}{right}
+\mon{0}{1}{2}{0}{\x\y^2}{black}{above left}
+\mon{0}{1}{1}{1}{\x\y\mathrm{z}}{black}{above}
+\mon{0}{1}{0}{2}{\x\mathrm{z}^2}{black}{above right}
+\mon{0}{0}{3}{0}{\y^3}{black}{left}
+\mon{0}{0}{2}{1}{\y^2\mathrm{z}}{black}{above}
+\mon{0}{0}{1}{2}{\y\mathrm{z}^2}{black}{above}
+\mon{0}{0}{0}{3}{\mathrm{z}^3}{black}{right}
+\node[below=6pt] at (0,0) {$w=(-2,1,1)$};
+% right: w=(-5,1,4), zero line through (i,j,k)=(1/2,5/2,0) and (4/3,0,5/3)
+\draw[accent1] ({4.6-1.25-0.75},0.2) -- ({4.6+0.833+0.75},1.633);
+\mon{4.6}{3}{0}{0}{\x^3}{black!50}{above}
+\mon{4.6}{2}{1}{0}{\x^2\y}{black!50}{left}
+\mon{4.6}{2}{0}{1}{\x^2\mathrm{z}}{black!50}{right}
+\mon{4.6}{1}{2}{0}{\x\y^2}{black!50}{above left}
+\mon{4.6}{1}{1}{1}{\x\y\mathrm{z}}{black!50}{above}
+\mon{4.6}{1}{0}{2}{\x\mathrm{z}^2}{black}{above right}
+\mon{4.6}{0}{3}{0}{\y^3}{black}{left}
+\mon{4.6}{0}{2}{1}{\y^2\mathrm{z}}{black}{above}
+\mon{4.6}{0}{1}{2}{\y\mathrm{z}^2}{black}{above}
+\mon{4.6}{0}{0}{3}{\mathrm{z}^3}{black}{right}
+\node[below=6pt] at (4.6,0) {$w=(-5,1,4)$};
+\end{tikzpicture}
+
+\end{document}

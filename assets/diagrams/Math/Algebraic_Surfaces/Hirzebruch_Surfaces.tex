@@ -1,0 +1,52 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG F_n의 음의 section 위의 점에서의 elementary transformation과 curve들의 self-intersection number (Hirzebruch_Surfaces-1.svg)
+\begin{tikzpicture}[scale=1]
+	% F_n
+	\begin{scope}[shift={(0,0)}]
+		\draw[black!50] (-1.3,-1.3) rectangle (1.3,1.3);
+		\draw[thick, accent1] (-0.75,-1.3) -- (-0.75,1.3) node[above] {$F_q\;(0)$};
+		\draw[thick] (-1.3,0.7) -- (1.3,0.7);
+		\node[below] at (0.35,0.7) {$C_\infty\;(n)$};
+		\draw[thick] (-1.3,-0.6) -- (1.3,-0.6);
+		\node[below] at (0.4,-0.6) {$C_0\;(-n)$};
+		\fill (-0.75,-0.6) circle (1.6pt) node[above right] {$p$};
+		\node at (0,-1.7) {$\mathbb{F}_n$};
+	\end{scope}
+	% blowup
+	\begin{scope}[shift={(4.1,0)}]
+		\draw[black!50] (-1.3,-1.3) rectangle (1.45,1.3);
+		\draw[thick, accent1] (-0.5,1.3) -- (-1.05,-0.2);
+		\node[above, accent1] at (-0.5,1.3) {$\widetilde{F}_q\;(-1)$};
+		\draw[thick, accent2] (-1.05,0.25) -- (-0.6,-1.3);
+		\node[right, accent2] at (-0.85,-0.1) {$E\;(-1)$};
+		\draw[thick] (-1.3,0.7) -- (1.45,0.7);
+		\node[below] at (0.5,0.7) {$\widetilde{C}_\infty\;(n)$};
+		\draw[thick] (-1.3,-0.6) -- (1.45,-0.6);
+		\node[below] at (0.42,-0.6) {$\widetilde{C}_0\;(-n-1)$};
+		\node at (0,-1.7) {$\operatorname{Bl}_p\mathbb{F}_n$};
+	\end{scope}
+	% F_{n+1}
+	\begin{scope}[shift={(8.2,0)}]
+		\draw[black!50] (-1.3,-1.3) rectangle (1.3,1.3);
+		\draw[thick, accent2] (-0.75,-1.3) -- (-0.75,1.3);
+		\node[above, accent2] at (-0.75,1.3) {$f(E)\;(0)$};
+		\draw[thick] (-1.3,0.7) -- (1.3,0.7);
+		\node[below] at (0.35,0.7) {$C_\infty'\;(n+1)$};
+		\draw[thick] (-1.3,-0.6) -- (1.3,-0.6);
+		\node[below] at (0.3,-0.6) {$C_0'\;(-n-1)$};
+		\fill (-0.75,0.7) circle (1.6pt) node[above right] {$p'$};
+		\node at (0,-1.7) {$\mathbb{F}_{n+1}$};
+	\end{scope}
+	\draw[-stealth] (2.45,0) -- node[above] {$\pi$} (1.65,0);
+	\draw[-stealth] (5.75,0) -- node[above] {$f$} (6.55,0);
+\end{tikzpicture}
+
+\end{document}

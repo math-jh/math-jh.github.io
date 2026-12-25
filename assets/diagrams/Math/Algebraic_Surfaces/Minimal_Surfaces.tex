@@ -1,0 +1,46 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 한 fiber 위의 점을 blowup하고 원래의 fiber를 contract하는 과정 (Minimal_Surfaces-1.svg)
+\begin{tikzpicture}[scale=1]
+	% X
+	\begin{scope}[shift={(0,0)}]
+		\draw[black!50] (-1.3,-1.3) rectangle (1.3,1.3);
+		\draw[thick, accent1] (-0.75,-1.3) -- (-0.75,1.3) node[above] {$F_p\;(0)$};
+		\draw[thick] (-1.3,-0.6) -- (1.3,-0.6);
+		\node[below] at (0.4,-0.6) {$H_p\;(0)$};
+		\fill (-0.75,-0.6) circle (1.6pt) node[above right] {$p$};
+		\node at (0,-1.7) {$X=B\times\mathbb{P}^1$};
+	\end{scope}
+	% Xtilde
+	\begin{scope}[shift={(3.9,0)}]
+		\draw[black!50] (-1.3,-1.3) rectangle (1.3,1.3);
+		\draw[thick, accent1] (-0.45,1.3) -- (-1.05,0);
+		\node[above, accent1] at (-0.45,1.3) {$\widetilde{F}_p\;(-1)$};
+		\draw[thick, accent2] (-1.05,0.45) -- (-0.55,-1.3);
+		\node[right, accent2] at (-0.8,-0.05) {$E\;(-1)$};
+		\draw[thick] (-1.3,-0.6) -- (1.3,-0.6);
+		\node[below] at (0.42,-0.6) {$\widetilde{H}_p\;(-1)$};
+		\node at (0,-1.7) {$\widetilde{X}$};
+	\end{scope}
+	% X'
+	\begin{scope}[shift={(7.8,0)}]
+		\draw[black!50] (-1.3,-1.3) rectangle (1.3,1.3);
+		\draw[thick, accent2] (-0.75,-1.3) -- (-0.75,1.3);
+		\node[above, accent2] at (-0.75,1.3) {$f(E)\;(0)$};
+		\draw[thick] (-1.3,-0.6) -- (1.3,-0.6);
+		\node[below] at (0.35,-0.6) {$f(\widetilde{H}_p)\;(-1)$};
+		\fill (-0.75,0.5) circle (1.6pt) node[right] {$f(\widetilde{F}_p)$};
+		\node at (0,-1.7) {$X'$};
+	\end{scope}
+	\draw[-stealth] (2.35,0) -- node[above] {$\pi$} (1.55,0);
+	\draw[-stealth] (5.45,0) -- node[above] {$f$} (6.25,0);
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\newcommand{\rchi}{\raisebox{0.35ex}{$\chi$}}
+\begin{document}
+
+%%FIG minimal surface of general type의 불변량이 놓이는 영역과 예들의 위치 (Geography_of_Surfaces-1.svg)
+\begin{tikzpicture}[x=0.68cm, y=0.145cm]
+	% allowed region: max(1,2x-6) <= y <= 9x, x>=1
+	\fill[accent2, fill opacity=0.12] (1,1) -- (1,9) -- (4.4444,40) -- (11.8,40) -- (11.8,17.6) -- (3.5,1) -- cycle;
+	\draw[-stealth] (0,0) -- (12.6,0) node[right] {$\rchi(\mathcal{O}_X)$};
+	\draw[-stealth] (0,0) -- (0,43) node[above] {$K_X^2$};
+	\foreach \i in {1,4,8,11} \draw (\i,0.5) -- (\i,-0.5) node[below] {$\i$};
+	\foreach \j in {8,16,24,32,40} \draw (0.1,\j) -- (-0.1,\j) node[left] {$\j$};
+	\draw[thick, accent1] (0,0) -- (4.4444,40);
+	\node[above, accent1] at (4.2,40.3) {$9\rchi$};
+	\draw[thick, dashed] (0,0) -- (5,40);
+	\node[above] at (5.25,40.3) {$8\rchi$};
+	\draw[thick, accent2] (3,0) -- (11.8,17.6) node[right] {$2\rchi-6$};
+	% ball quotients
+	\foreach \p in {(1,9),(2,18),(3,27),(4,36)} \fill[accent1] \p circle (1.9pt);
+	% products of curves
+	\foreach \p in {(1,8),(2,16),(3,24),(4,32),(5,40)} \fill \p +(-1.7pt,-1.7pt) rectangle +(1.7pt,1.7pt);
+	% double covers
+	\foreach \p in {(4,2),(5,4),(6,6),(7,8),(8,10),(9,12),(10,14),(10,16),(11,16),(11,18)} \draw[draw=accent2, fill=white, thick] \p circle (1.9pt);
+	% complete intersections
+	\foreach \p in {(5,5),(6,8),(6,9),(7,12),(8,16),(11,24)} \fill \p circle (1.9pt);
+	\node[above left] at (5.05,4.8) {$(5)$};
+	\node[above left] at (6.05,8.8) {$(3,3)$};
+	\node[above left] at (7.05,11.8) {$(2,2,3)$};
+	\node[above left] at (8.05,15.8) {$(2,2,2,2)$};
+	\node[above left] at (11.05,23.8) {$(6)$};
+\end{tikzpicture}
+
+\end{document}

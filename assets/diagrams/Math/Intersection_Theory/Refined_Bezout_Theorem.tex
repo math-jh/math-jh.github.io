@@ -1,0 +1,16 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG diagonal과의 교차와 L과의 교차를 비교하는 diagram (Refined_Bezout_Theorem-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+W \ar[r] \ar[d] & J\cap U \ar[r] \ar[d] & V_1\times\cdots\times V_r \ar[d] \\
+L \ar[r] & U \ar[r,"p"'] & (\mathbb{P}^n)^r
+\end{tikzcd}
+
+\end{document}

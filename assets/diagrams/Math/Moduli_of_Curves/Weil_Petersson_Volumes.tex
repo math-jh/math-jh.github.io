@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Tree의 edge {α,β}와 그 양 끝의 vertex. 위와 아래의 영역은 α와 β, 양 끝의 영역은 γ'과 γ에 해당한다 (Weil_Petersson_Volumes-1.svg)
+\begin{tikzpicture}[>=stealth]
+	\draw[thick, accent1] (-1.5,0) -- (1.5,0);
+	\foreach \s in {-1,1} {
+		\draw[thick] (\s*1.5,0) -- (\s*2.7,1.1);
+		\draw[thick] (\s*1.5,0) -- (\s*2.7,-1.1);
+		\draw[thick, black!50] (\s*2.7,1.1) -- (\s*2.6,1.9);
+		\draw[thick, black!50] (\s*2.7,1.1) -- (\s*3.5,1.2);
+		\draw[thick, black!50] (\s*2.7,-1.1) -- (\s*2.6,-1.9);
+		\draw[thick, black!50] (\s*2.7,-1.1) -- (\s*3.5,-1.2);
+		\fill (\s*1.5,0) circle[radius=2pt];
+		\fill[black!50] (\s*2.7,1.1) circle[radius=2pt];
+		\fill[black!50] (\s*2.7,-1.1) circle[radius=2pt];
+	}
+	\node at (0,1.1) {$\alpha$};
+	\node at (0,-1.1) {$\beta$};
+	\node at (2.9,0) {$\gamma$};
+	\node at (-2.9,0) {$\gamma'$};
+\end{tikzpicture}
+
+\end{document}

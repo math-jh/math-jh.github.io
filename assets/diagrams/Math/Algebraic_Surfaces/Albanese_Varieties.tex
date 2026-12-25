@@ -1,0 +1,21 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Albanese map의 image가 curve일 때 Stein factorization과 두 Albanese map 사이의 commutative diagram (Albanese_Varieties-1.svg)
+\begin{tikzcd}[column sep=huge, row sep=large]
+	X & {\operatorname{Alb}(X)} \\
+	B & {\operatorname{Alb}(B)}
+	\arrow["\alpha", from=1-1, to=1-2]
+	\arrow["\varphi"', from=1-1, to=2-1]
+	\arrow["{\varphi_\ast}", from=1-2, to=2-2]
+	\arrow["\mu"{pos=0.45}, from=2-1, to=1-2]
+	\arrow["{\alpha_B}"', from=2-1, to=2-2]
+\end{tikzcd}
+
+\end{document}

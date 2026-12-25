@@ -1,0 +1,17 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG deformation space의 0과 1 위의 fiber에서의 zero section과 closed embedding (Grothendieck_Riemann_Roch-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X \ar[r,"i_0"] \ar[d,"\iota_0"'] & \overline{N} \ar[r,"i\circ q"] \ar[d,hook] & Y \ar[d,"\iota_0"] \\
+X\times\mathbb{A}^1 \ar[r,"F"] & \widetilde{M} \ar[r,"\pi"] & Y\times\mathbb{A}^1 \\
+X \ar[r,"i"'] \ar[u,"\iota_1"] & Y \ar[r,"\mathrm{id}"'] \ar[u,hook] & Y \ar[u,"\iota_1"']
+\end{tikzcd}
+
+\end{document}

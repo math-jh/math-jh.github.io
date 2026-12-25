@@ -1,0 +1,63 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 위와 아래의 변을 붙인 annulus에서 곡선 b와 그 image T_a(b): b는 a에 다가가면서 왼쪽으로 꺾어 a를 따라 한 바퀴 돈다 (Mapping_Class_Groups-1.svg)
+\begin{tikzpicture}[mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{>}}}}]
+	% annulus [0,3] x R/2.6Z, a = {1.5}. b(u) = 0, T_a(b)(u) = 2.6 chi(u/3), chi(s) = 3s^2-2s^3
+	\foreach \s in {0,4.6} {
+		\begin{scope}[xshift=\s cm]
+			\draw[thick, mid=0.5] (0,-1.3) -- (0,1.3);
+			\draw[thick, mid=0.5] (3,-1.3) -- (3,1.3);
+			\draw[black!50, dashed] (0,1.3) -- (3,1.3) (0,-1.3) -- (3,-1.3);
+			\draw[thick, accent1, mid=0.85] (1.5,-1.3) -- (1.5,1.3) node[above] {$a$};
+		\end{scope}
+	}
+	\draw[thick, accent2, mid=0.3] (-0.4,0) -- (3.4,0);
+	\node[accent2, above] at (0.75,0) {$b$};
+	\begin{scope}[xshift=4.6cm]
+		\draw[thick, accent2, mid=0.6] (-0.4,0) -- (0,0) -- plot[domain=0:1.5, samples=40] (\x, {2.6*(3*(\x/3)^2-2*(\x/3)^3)});
+		\draw[thick, accent2, mid=0.5] plot[domain=1.5:3, samples=40] (\x, {2.6*(3*(\x/3)^2-2*(\x/3)^3)-2.6}) -- (3.4,0);
+		\node[accent2] at (0.52,0.95) {$T_a(b)$};
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG 연속한 두 교점 x, y에서 부호가 같은 경우의 c와 부호가 다른 경우의 c_1, c_2 (Mapping_Class_Groups-2.svg)
+\begin{tikzpicture}[mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{>}}}}]
+	% 왼쪽: 위와 아래, 왼쪽과 오른쪽을 각각 붙인다
+	\draw[black!50, dashed] (0,-1.5) rectangle (4.4,1.5);
+	\draw[thick] (0,0) -- (4.4,0);
+	\draw[thick, accent2] (0.8,-0.75) -- (1.2,0);
+	\draw[thick, accent2, mid=0.6] (1.2,0) -- (2.0,1.5);
+	\draw[thick, accent2, mid=0.5] (2.0,-1.5) -- (2.8,0);
+	\draw[thick, accent2] (2.8,0) -- (3.2,0.75);
+	\draw[thick, accent1] (0,-0.28) -- (1.25,-0.28) .. controls (1.42,-0.28) and (1.45,-0.18) .. (1.55,0.04) -- (2.33,1.5);
+	\draw[thick, accent1] (2.33,-1.5) -- (2.88,-0.46) .. controls (2.95,-0.32) and (3.0,-0.28) .. (3.2,-0.28) -- (4.4,-0.28);
+	\fill (1.2,0) circle[radius=1.6pt] node[above left=-1pt] {$x$};
+	\fill (2.8,0) circle[radius=1.6pt] node[above left=-1pt] {$y$};
+	\node at (0.3,0.25) {$a$};
+	\node[accent2] at (1.4,0.98) {$\beta$};
+	\node[accent1] at (3.85,-0.55) {$c$};
+	% 오른쪽
+	\begin{scope}[xshift=5.4cm]
+		\draw[thick] (0,-0.6) -- (4.8,-0.6);
+		\draw[thick, accent2] (1.5,-1.2) -- (1.5,-0.6);
+		\draw[thick, accent2, mid=0.5] (1.5,-0.6) -- (1.5,-0.2) arc[start angle=180, end angle=0, radius=0.9] -- (3.3,-0.6);
+		\draw[thick, accent2] (3.3,-0.6) -- (3.3,-1.2);
+		\draw[thick, accent1] (0,-0.35) -- (1.05,-0.35) arc[start angle=-90, end angle=0, radius=0.2] arc[start angle=180, end angle=0, radius=1.15] arc[start angle=180, end angle=270, radius=0.2] -- (4.8,-0.35);
+		\draw[thick, accent1] (1.95,-0.35) arc[start angle=270, end angle=180, radius=0.2] arc[start angle=180, end angle=0, radius=0.65] arc[start angle=0, end angle=-90, radius=0.2] -- cycle;
+		\fill (1.5,-0.6) circle[radius=1.6pt] node[below left=-1pt] {$x$};
+		\fill (3.3,-0.6) circle[radius=1.6pt] node[below right=-1pt] {$y$};
+		\node at (0.3,-0.85) {$a$};
+		\node[accent1] at (0.75,0) {$c_1$};
+		\node[accent1] at (2.4,0.05) {$c_2$};
+		\node[accent2] at (3.75,-1.0) {$b$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

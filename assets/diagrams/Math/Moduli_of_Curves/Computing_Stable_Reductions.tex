@@ -1,0 +1,68 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG cusp y^2=x^3+t의 normal crossing model, base change의 normalization, stable model의 special fiber (Computing_Stable_Reductions-1.svg)
+\begin{tikzpicture}
+	% X_0 : multiplicities 1,2,3,6
+	\draw[thick, accent1] (-0.3,0) -- (3.0,0) node[right] {$6E_3$};
+	\draw[thick] (0.3,-0.6) -- (0.3,1.0) node[above] {$\widetilde{C}$};
+	\draw[thick] (1.3,-0.6) -- (1.3,1.0) node[above] {$2E_1$};
+	\draw[thick] (2.3,-0.6) -- (2.3,1.0) node[above] {$3E_2$};
+	\node at (1.35,-1.1) {$\mathcal{X}_0$};
+	\draw[->] (5.0,0) -- (4.2,0);
+	% Y_0
+	\begin{scope}[xshift=5.6cm]
+		\draw[thick, accent1] (-0.3,0) -- (4.3,0) node[right] {$D_3$};
+		\draw[thick] (0.3,-0.6) -- (0.3,1.0) node[above] {$\widetilde{C}$};
+		\foreach \x in {1.2,1.7,2.6,3.1,3.6}{\draw[thick] (\x,-0.6) -- (\x,1.0);}
+		\node[above] at (1.45,1.0) {$D_1$}; \node[above] at (3.1,1.0) {$D_2$};
+		\node at (2.0,-1.1) {$Y_0$};
+	\end{scope}
+	\draw[->] (10.9,0) -- (11.7,0);
+	% stable model
+	\begin{scope}[xshift=12.3cm]
+		\draw[thick, accent1] (-0.3,0) -- (1.4,0) node[right] {$E$};
+		\draw[thick] (0.3,-0.6) -- (0.3,1.0) node[above] {$\widetilde{C}$};
+		\node at (0.55,-1.1) {$\mathcal{C}_0$};
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG cusp, tacnode, ordinary triple point를 갖는 곡선 C와, C의 normalization에 genus 1의 tail E가 붙은 stable limit (Computing_Stable_Reductions-2.svg)
+\begin{tikzpicture}
+	% cusp
+	\draw[thick] (1.1,2.6) .. controls (0.75,2.0) and (0.35,1.85) .. (0,1.85) .. controls (0.35,1.85) and (0.75,1.7) .. (1.1,1.1);
+	\draw[->] (0.5,0.75) -- (0.5,0.15);
+	\draw[thick] (0.05,-0.15) .. controls (0.35,-0.6) and (0.35,-1.2) .. (0.05,-1.65);
+	\draw[thick, accent1] (-0.25,-0.9) -- (1.35,-0.9) node[right] {$E$};
+	\node[below] at (0.5,-1.75) {$y^2=x^3$};
+	% tacnode
+	\begin{scope}[xshift=4.4cm]
+		\draw[thick] (-0.1,2.6) .. controls (0.8,2.15) and (0.8,1.55) .. (-0.1,1.1);
+		\draw[thick] (1.25,2.6) .. controls (0.35,2.15) and (0.35,1.55) .. (1.25,1.1);
+		\draw[->] (0.575,0.75) -- (0.575,0.15);
+		\draw[thick] (0.0,-0.15) .. controls (0.3,-0.6) and (0.3,-1.2) .. (0.0,-1.65);
+		\draw[thick] (1.15,-0.15) .. controls (0.85,-0.6) and (0.85,-1.2) .. (1.15,-1.65);
+		\draw[thick, accent1] (-0.3,-0.9) -- (1.6,-0.9) node[right] {$E$};
+		\node[below] at (0.575,-1.75) {$y^2=x^4$};
+	\end{scope}
+	% triple point
+	\begin{scope}[xshift=9cm]
+		\draw[thick] (0.75,2.65) -- (0.75,1.05);
+		\draw[thick] (0,2.45) -- (1.5,1.25);
+		\draw[thick] (0,1.25) -- (1.5,2.45);
+		\draw[->] (0.75,0.75) -- (0.75,0.15);
+		\draw[thick] (0.1,-0.15) -- (0.1,-1.65);
+		\draw[thick] (0.75,-0.15) -- (0.75,-1.65);
+		\draw[thick] (1.4,-0.15) -- (1.4,-1.65);
+		\draw[thick, accent1] (-0.3,-0.9) -- (1.9,-0.9) node[right] {$E$};
+		\node[below] at (0.75,-1.75) {$x^3+y^3=0$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG Rational double point의 dual graph와 fundamental cycle의 계수 (Rational_Double_Points-1.svg)
+\begin{tikzpicture}[dot/.style={circle, draw, fill=black, inner sep=1.7pt}, line width=0.6pt, x=0.95cm]
+	\begin{scope}
+		\node at (-1.1,0) {$A_n$};
+		\foreach \i/\c in {0/1,1/1,3/1,4/1} \node[dot, label={below:$\c$}] (a\i) at (\i,0) {};
+		\node (ad) at (2,0) {$\cdots$};
+		\draw (a0)--(a1)--(ad)--(a3)--(a4);
+	\end{scope}
+	\begin{scope}[shift={(0,-1.9)}]
+		\node at (-1.1,0) {$D_n$};
+		\foreach \i/\c in {0/1,1/2,3/2,4/1} \node[dot, label={below:$\c$}] (d\i) at (\i,0) {};
+		\node (dd) at (2,0) {$\cdots$};
+		\node[dot, label={right:$1$}] (dt) at (3,0.8) {};
+		\draw (d0)--(d1)--(dd)--(d3)--(d4) (d3)--(dt);
+	\end{scope}
+	\begin{scope}[shift={(7.2,0)}]
+		\node at (-1.1,0) {$E_6$};
+		\foreach \i/\c in {0/1,1/2,2/3,3/2,4/1} \node[dot, label={below:$\c$}] (e\i) at (\i,0) {};
+		\node[dot, label={right:$2$}] (et) at (2,0.8) {};
+		\draw (e0)--(e1)--(e2)--(e3)--(e4) (e2)--(et);
+	\end{scope}
+	\begin{scope}[shift={(7.2,-1.9)}]
+		\node at (-1.1,0) {$E_7$};
+		\foreach \i/\c in {0/2,1/3,2/4,3/3,4/2,5/1} \node[dot, label={below:$\c$}] (f\i) at (\i-0,0) {};
+		\node[dot, label={right:$2$}] (ft) at (2,0.8) {};
+		\draw (f0)--(f1)--(f2)--(f3)--(f4)--(f5) (f2)--(ft);
+	\end{scope}
+	\begin{scope}[shift={(7.2,-3.8)}]
+		\node at (-1.1,0) {$E_8$};
+		\foreach \i/\c in {0/2,1/4,2/6,3/5,4/4,5/3,6/2} \node[dot, label={below:$\c$}] (g\i) at (\i,0) {};
+		\node[dot, label={right:$3$}] (gt) at (2,0.8) {};
+		\draw (g0)--(g1)--(g2)--(g3)--(g4)--(g5)--(g6) (g2)--(gt);
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG Type E_8의 rational double point를 해소하여 얻는 curve들의 dual graph (Rational_Double_Points-2.svg)
+\begin{tikzpicture}[dot/.style={circle, draw, fill=black, inner sep=1.7pt}, line width=0.6pt, x=1.1cm]
+	\foreach \i/\c in {0/2,1/6,2/5,3/7,4/3,5/4,6/1} \node[dot, label={below:$C_{\c}$}] (g\i) at (\i,0) {};
+	\node[dot, label={right:$C_8$}] (gt) at (2,0.9) {};
+	\draw (g0)--(g1)--(g2)--(g3)--(g4)--(g5)--(g6) (g2)--(gt);
+\end{tikzpicture}
+
+%%FIG Blowup과 두 번의 몫으로 얻는 resolution (Rational_Double_Points-3.svg)
+\begin{tikzcd}
+	W \arrow[r, "/\{\pm1\}"] \arrow[d] & W' \arrow[r, "/\overline{G}"] \arrow[d] & V \arrow[d] & Y \arrow[l] \arrow[ld, "f"] \\
+	\mathbb{C}^2 \arrow[r] & \mathbb{C}^2/\{\pm1\} \arrow[r] & \mathbb{C}^2/G
+\end{tikzcd}
+
+\end{document}

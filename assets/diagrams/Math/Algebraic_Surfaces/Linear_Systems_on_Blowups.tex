@@ -1,0 +1,59 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 세 점의 blowup의 육각형과 이를 contract하여 얻는 두 평면 (Linear_Systems_on_Blowups-1.svg)
+\begin{tikzpicture}[scale=1]
+	% left plane: points p_i, lines pi(L_i)
+	\begin{scope}[shift={(0,0)}]
+		\coordinate (P1) at (90:1.15);
+		\coordinate (P2) at (210:1.15);
+		\coordinate (P3) at (330:1.15);
+		\draw[thick, accent1, shorten <=-0.35cm, shorten >=-0.35cm] (P2) -- node[below] {$\pi(L_1)$} (P3);
+		\draw[thick, accent1, shorten <=-0.35cm, shorten >=-0.35cm] (P1) -- node[right=2pt] {$\pi(L_2)$} (P3);
+		\draw[thick, accent1, shorten <=-0.35cm, shorten >=-0.35cm] (P1) -- node[left=2pt] {$\pi(L_3)$} (P2);
+		\fill[accent2] (P1) circle (2pt);
+		\fill[accent2] (P2) circle (2pt);
+		\fill[accent2] (P3) circle (2pt);
+		\node[right=5pt] at (P1) {$p_1$};
+		\node[left=6pt] at (P2) {$p_2$};
+		\node[right=6pt] at (P3) {$p_3$};
+		\node at (0,-1.75) {$\mathbb{P}^2$};
+	\end{scope}
+	% hexagon: E_i toward p_i, L_i opposite to p_i
+	\begin{scope}[shift={(4.3,0)}]
+		\foreach \a in {0,60,...,300} { \coordinate (V\a) at (\a:1.15); }
+		\draw[thick, accent2, shorten <=-0.22cm, shorten >=-0.22cm] (V60) -- node[above] {$E_1$} (V120);
+		\draw[thick, accent1, shorten <=-0.22cm, shorten >=-0.22cm] (V120) -- node[above left=-2pt] {$L_3$} (V180);
+		\draw[thick, accent2, shorten <=-0.22cm, shorten >=-0.22cm] (V180) -- node[below left=-2pt] {$E_2$} (V240);
+		\draw[thick, accent1, shorten <=-0.22cm, shorten >=-0.22cm] (V240) -- node[below] {$L_1$} (V300);
+		\draw[thick, accent2, shorten <=-0.22cm, shorten >=-0.22cm] (V300) -- node[below right=-2pt] {$E_3$} (V0);
+		\draw[thick, accent1, shorten <=-0.22cm, shorten >=-0.22cm] (V0) -- node[above right=-2pt] {$L_2$} (V60);
+		\node at (0,0) {$X$};
+	\end{scope}
+	% right plane: points f(L_i), lines f(E_i)
+	\begin{scope}[shift={(8.6,0)}]
+		\coordinate (Q1) at (270:1.15);
+		\coordinate (Q2) at (30:1.15);
+		\coordinate (Q3) at (150:1.15);
+		\draw[thick, accent2, shorten <=-0.35cm, shorten >=-0.35cm] (Q3) -- node[above] {$f(E_1)$} (Q2);
+		\draw[thick, accent2, shorten <=-0.35cm, shorten >=-0.35cm] (Q3) -- node[left=2pt] {$f(E_2)$} (Q1);
+		\draw[thick, accent2, shorten <=-0.35cm, shorten >=-0.35cm] (Q2) -- node[right=2pt] {$f(E_3)$} (Q1);
+		\fill[accent1] (Q1) circle (2pt);
+		\fill[accent1] (Q2) circle (2pt);
+		\fill[accent1] (Q3) circle (2pt);
+		\node[right=5pt] at (Q1) {$p_1$};
+		\node[right=6pt] at (Q2) {$p_2$};
+		\node[left=6pt] at (Q3) {$p_3$};
+		\node at (0,-1.95) {$\mathbb{P}^2$};
+	\end{scope}
+	\draw[-stealth] (2.5,0.25) -- node[above] {$\pi$} (1.75,0.25);
+	\draw[-stealth] (6.1,0.25) -- node[above] {$f$} (6.85,0.25);
+\end{tikzpicture}
+
+\end{document}

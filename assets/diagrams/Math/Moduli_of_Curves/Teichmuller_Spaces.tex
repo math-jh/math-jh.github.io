@@ -1,0 +1,83 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG 단위원판에서의 세 측지선 L_1, L_2, L_3과 그 common perpendicular들이 이루는 right-angled hexagon (Teichmuller_Spaces-1.svg)
+\begin{tikzpicture}
+	% 반지름 3 의 원판. L_i 는 중심각 95, 215, 330 도, 반각 33, 40, 29 도인 측지선이고
+	% common perpendicular 의 극은 두 극 p, q 에 대하여 x.p = x.q = 1 로 계산하였다
+	\fill[black!50, opacity=0.18]
+		(0.209,1.686) arc[start angle=-74.50, end angle=-97.86, radius=1.948]
+		arc[start angle=-7.86, end angle=-42.17, radius=3.767]
+		arc[start angle=47.83, end angle=21.20, radius=2.517]
+		arc[start angle=111.20, end angle=73.52, radius=3.466]
+		arc[start angle=163.52, end angle=139.80, radius=1.663]
+		arc[start angle=-130.20, end angle=-164.50, radius=4.688];
+	\draw[black!50] (0,0) circle[radius=3];
+	\draw[thick, accent2] (1.408,2.649) arc[start angle=-28.00, end angle=-142.00, radius=1.948];
+	\draw[thick, accent2] (-2.989,0.261) arc[start angle=85.00, end angle=-15.00, radius=2.517];
+	\draw[thick, accent2] (1.545,-2.572) arc[start angle=-149.00, end angle=-271.00, radius=1.663];
+	\draw[thick, accent1] (-0.861,-1.336) arc[start angle=111.20, end angle=73.52, radius=3.466];
+	\draw[thick, accent1] (1.700,-0.642) arc[start angle=-130.20, end angle=-164.50, radius=4.688];
+	\draw[thick, accent1] (-0.578,1.634) arc[start angle=-7.86, end angle=-42.17, radius=3.767];
+	\node[accent2] at (-0.15,2.0) {$L_1$};
+	\node[accent2] at (-1.75,-1.05) {$L_2$};
+	\node[accent2] at (1.95,-1.35) {$L_3$};
+	\node[accent1] at (0.25,-1.45) {$d_1$};
+	\node[accent1] at (1.1,0.65) {$d_2$};
+	\node[accent1] at (-1.15,0.75) {$d_3$};
+\end{tikzpicture}
+
+%%FIG Genus 2인 곡면의 pants decomposition: 곡선 c_1, c_2, c_3을 따라 자르면 두 pair of pants Q_1, Q_2를 얻는다 (Teichmuller_Spaces-2.svg)
+\begin{tikzpicture}
+	\draw[thick] (0,0.75)
+		.. controls (0.7,0.75) and (1.0,1.45) .. (2.1,1.45)
+		.. controls (3.2,1.45) and (3.9,0.8) .. (3.9,0)
+		.. controls (3.9,-0.8) and (3.2,-1.45) .. (2.1,-1.45)
+		.. controls (1.0,-1.45) and (0.7,-0.75) .. (0,-0.75)
+		.. controls (-0.7,-0.75) and (-1.0,-1.45) .. (-2.1,-1.45)
+		.. controls (-3.2,-1.45) and (-3.9,-0.8) .. (-3.9,0)
+		.. controls (-3.9,0.8) and (-3.2,1.45) .. (-2.1,1.45)
+		.. controls (-1.0,1.45) and (-0.7,0.75) .. (0,0.75);
+	\foreach \s in {-1,1} {
+		\draw[thick] (\s*2.0-0.75,0.12) .. controls (\s*2.0-0.4,-0.32) and (\s*2.0+0.4,-0.32) .. (\s*2.0+0.75,0.12);
+		\draw[thick] (\s*2.0-0.6,-0.03) .. controls (\s*2.0-0.3,0.3) and (\s*2.0+0.3,0.3) .. (\s*2.0+0.6,-0.03);
+	}
+	% c_1, c_3: hole 의 바깥쪽 끝과 바깥 윤곽을 잇는 원
+	\draw[thick, accent1] (-3.9,0) arc[start angle=180, end angle=360, x radius=0.65, y radius=0.2];
+	\draw[thick, accent1, dashed] (-3.9,0) arc[start angle=180, end angle=0, x radius=0.65, y radius=0.2];
+	\draw[thick, accent1] (3.9,0) arc[start angle=0, end angle=-180, x radius=0.65, y radius=0.2];
+	\draw[thick, accent1, dashed] (3.9,0) arc[start angle=0, end angle=180, x radius=0.65, y radius=0.2];
+	\draw[thick, accent1] (0,0.75) arc[start angle=90, end angle=270, x radius=0.2, y radius=0.75];
+	\draw[thick, accent1, dashed] (0,0.75) arc[start angle=90, end angle=-90, x radius=0.2, y radius=0.75];
+	\node[accent1] at (-3.25,-0.45) {$c_1$};
+	\node[accent1] at (0,1.05) {$c_2$};
+	\node[accent1] at (3.25,-0.45) {$c_3$};
+	\node at (-1.9,0.8) {$Q_1$};
+	\node at (1.9,0.8) {$Q_2$};
+\end{tikzpicture}
+
+%%FIG 상반평면에서 허수축 Ax(ρ(x_i))에 양쪽의 두 측지선으로부터 내린 수선의 발 p_i^+, p_i^-와 그 사이의 signed distance t_i (Teichmuller_Spaces-3.svg)
+\begin{tikzpicture}
+	% 왼쪽: 끝점 -3.2, -1.0 (발의 높이 sqrt 3.2 = 1.789), 오른쪽: 끝점 1.9, 4.4 (발의 높이 sqrt 8.36 = 2.891)
+	\draw[black!50] (-3.9,0) -- (4.9,0);
+	\draw[thick, ->] (0,0) -- (0,4.1);
+	\draw[thick, accent2] (-1.0,0) arc[start angle=0, end angle=180, radius=1.1];
+	\draw[thick, accent2] (4.4,0) arc[start angle=0, end angle=180, radius=1.25];
+	\draw[black!50, dashed, thick] (0,1.789) arc[start angle=90, end angle=148.40, radius=1.789];
+	\draw[black!50, dashed, thick] (0,2.891) arc[start angle=90, end angle=23.37, radius=2.891];
+	\draw[very thick, accent1] (0,1.789) -- (0,2.891);
+	\fill (0,1.789) circle[radius=1.8pt] node[below right] {$p_i^+(\rho)$};
+	\fill (0,2.891) circle[radius=1.8pt] node[above left] {$p_i^-(\rho)$};
+	\node[accent1, left] at (0,2.38) {$t_i(\rho)$};
+	\node[right] at (0,3.95) {$\rho(x_i)$};
+	\node[accent2] at (-2.1,0.6) {$\rho(y_i^+)$};
+	\node[accent2] at (3.15,0.6) {$\rho(y_i^-)$};
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG refined Gysin homomorphism의 base change (Refined_Gysin_Homomorphisms-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X'' \ar[r,"i''"] \ar[d,"\psi'"'] & Y'' \ar[d,"\psi"] \\
+X' \ar[r,"i'"] \ar[d,"g"'] & Y' \ar[d,"\varphi"] \\
+X \ar[r,"i"'] & Y
+\end{tikzcd}
+
+%%FIG 두 regular embedding의 합성 (Refined_Gysin_Homomorphisms-2.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X' \ar[r,"i'"] \ar[d] & Y' \ar[r,"j'"] \ar[d,"h"] & Z' \ar[d] \\
+X \ar[r,"i"'] & Y \ar[r,"j"'] & Z
+\end{tikzcd}
+
+%%FIG deformation space와 그 fiber의 cartesian diagram (Refined_Gysin_Homomorphisms-3.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+X'\times\{t\} \ar[r] \ar[d] & M'_t \ar[r] \ar[d] & \{t\} \ar[d,"\iota_t"] \\
+X'\times\mathbb{A}^1 \ar[r] \ar[d] & M' \ar[r] \ar[d,"F"] & \mathbb{A}^1 \\
+X\times\mathbb{A}^1 \ar[r,"l"'] & M &
+\end{tikzcd}
+
+\end{document}

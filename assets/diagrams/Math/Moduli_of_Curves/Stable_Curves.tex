@@ -1,0 +1,85 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG genus 1인 component와 스스로와 만나는 rational component로 이루어진 pointed curve와 그 dual graph (Stable_Curves-1.svg)
+\begin{tikzpicture}
+	% curve: C_1 (genus 1), C_2 (rational with one node), meeting at q_1, q_2
+	\draw[thick, accent1] (0.35,1.25) .. controls (0.75,0.55) and (0.75,-0.55) .. (0.35,-1.25);
+	\draw[thick, accent2] (-0.1,0.75) .. controls (1.4,1.1) and (3.3,0.75) .. (3.3,0) .. controls (3.3,-0.62) and (2.3,-0.62) .. (2.3,0) .. controls (2.3,0.75) and (4.2,1.1) .. (4.2,0.1) .. controls (4.2,-1.0) and (1.6,-1.15) .. (-0.1,-0.75);
+	\node[accent1, above] at (0.3,1.22) {$C_1$};
+	\node[accent2, below] at (3.6,-0.72) {$C_2$};
+	\fill (1.55,-0.925) circle (1.6pt) node[above=1pt] {$p_1$};
+	% dual graph
+	\begin{scope}[xshift=6.6cm]
+		\draw (0,0) to[bend left=38] (2,0);
+		\draw (0,0) to[bend right=38] (2,0);
+		\draw (2,0) .. controls (2.75,1.25) and (3.35,0.45) .. (2,0);
+		\draw (2,0) -- (2.95,-0.65) node[right] {$1$};
+		\node[circle, draw=accent1, fill=white, inner sep=1.6pt] at (0,0) {$1$};
+		\node[circle, draw=accent2, fill=white, inner sep=1.6pt] at (2,0) {$0$};
+	\end{scope}
+\end{tikzpicture}
+
+%%FIG genus 2인 stable curve의 dual graph 일곱 개와 edge 하나의 contraction (Stable_Curves-2.svg)
+\begin{tikzpicture}[v/.style={circle, draw, fill=white, inner sep=1.4pt, font=\small}, lab/.style={accent2, font=\small}]
+	% columns by the number of edges
+	\begin{scope}[shift={(0,0)}]
+		\node[v] at (0,0) {$2$};
+		\node[lab] at (0,-0.95) {$\Gamma_1$};
+	\end{scope}
+	\begin{scope}[shift={(3,1.35)}]
+		\draw (0,0) .. controls (0.75,0.8) and (0.75,-0.8) .. (0,0);
+		\node[v] at (0,0) {$1$};
+		\node[lab] at (0.1,-0.75) {$\Gamma_2$};
+	\end{scope}
+	\begin{scope}[shift={(2.75,-1.35)}]
+		\draw (0,0) -- (0.9,0);
+		\node[v] at (0,0) {$1$}; \node[v] at (0.9,0) {$1$};
+		\node[lab] at (0.45,-0.75) {$\Gamma_3$};
+	\end{scope}
+	\begin{scope}[shift={(6.75,1.35)}]
+		\draw (0,0) .. controls (0.75,0.8) and (0.75,-0.8) .. (0,0);
+		\draw (0,0) .. controls (-0.75,0.8) and (-0.75,-0.8) .. (0,0);
+		\node[v] at (0,0) {$0$};
+		\node[lab] at (0,-0.75) {$\Gamma_4$};
+	\end{scope}
+	\begin{scope}[shift={(6.2,-1.35)}]
+		\draw (0,0) -- (0.9,0);
+		\draw (0.9,0) .. controls (1.65,0.8) and (1.65,-0.8) .. (0.9,0);
+		\node[v] at (0,0) {$1$}; \node[v] at (0.9,0) {$0$};
+		\node[lab] at (0.6,-0.75) {$\Gamma_5$};
+	\end{scope}
+	\begin{scope}[shift={(10.3,1.35)}]
+		\draw (0,0) -- (0.95,0);
+		\draw (0,0) to[bend left=55] (0.95,0);
+		\draw (0,0) to[bend right=55] (0.95,0);
+		\node[v] at (0,0) {$0$}; \node[v] at (0.95,0) {$0$};
+		\node[lab] at (0.475,-0.85) {$\Gamma_6$};
+	\end{scope}
+	\begin{scope}[shift={(10.3,-1.35)}]
+		\draw (0,0) -- (0.95,0);
+		\draw (0.95,0) .. controls (1.7,0.8) and (1.7,-0.8) .. (0.95,0);
+		\draw (0,0) .. controls (-0.75,0.8) and (-0.75,-0.8) .. (0,0);
+		\node[v] at (0,0) {$0$}; \node[v] at (0.95,0) {$0$};
+		\node[lab] at (0.475,-0.75) {$\Gamma_7$};
+	\end{scope}
+	% contractions
+	\begin{scope}[black!50]
+		\draw[->] (2.45,1.1) -- (0.45,0.2);
+		\draw[->] (2.3,-1.1) -- (0.45,-0.2);
+		\draw[->] (5.95,1.35) -- (3.8,1.35);
+		\draw[->] (5.95,-0.95) -- (3.65,0.95);
+		\draw[->] (5.75,-1.35) -- (4.05,-1.35);
+		\draw[->] (9.9,1.35) -- (7.55,1.35);
+		\draw[->] (9.55,-0.95) -- (7.4,0.95);
+		\draw[->] (9.5,-1.35) -- (7.95,-1.35);
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

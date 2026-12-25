@@ -1,0 +1,20 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG stable curve의 family가 정의하는 torsor와 equivariant morphism (Stack_of_Stable_Curves-1.svg)
+\begin{tikzcd}
+	{P_{\mathcal{C}}} & {\mathcal{K}} \\
+	T & {\overline{\mathcal{M}}_{g,n}}
+	\arrow["{\varphi_{\mathcal{C}}}", from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow[from=1-2, to=2-2]
+	\arrow["{(\mathcal{C},\sigma_\bullet)}"', from=2-1, to=2-2]
+\end{tikzcd}
+
+\end{document}

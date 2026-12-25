@@ -1,0 +1,39 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG D에 속하지 않는 세 stable curve: P^1에 타원곡선 g개를 붙인 곡선, genus 2의 Y와 genus g-2의 Z를 붙인 곡선, nodal curve N과 타원곡선 E와 Z를 차례로 붙인 곡선 (Brill_Noether_Divisors-1.svg)
+\begin{tikzpicture}
+	% 1. rational spine with elliptic tails
+	\draw[thick] (-0.4,0) -- (3.3,0) node[right] {$\mathbb{P}^1$};
+	\foreach \x/\l in {0.3/E_1,1.2/E_2,2.8/E_g}{
+		\draw[thick, accent1] (\x,-0.35) .. controls (\x+0.3,0.4) and (\x-0.3,1.0) .. (\x,1.7) node[above] {$\l$};
+	}
+	\node at (2.0,0.8) {$\cdots$};
+	% 2. Y and Z
+	\begin{scope}[xshift=5.1cm]
+		\draw[thick, accent1] (-0.3,0.2) .. controls (0.5,0.9) and (1.1,1.1) .. (2.0,0.4) node[right] {$Y$};
+		\draw[thick] (0.2,1.7) .. controls (0.4,1.0) and (0.6,0.5) .. (0.3,-0.35) node[right] {$Z$};
+		\fill (0.45,0.72) circle (1.6pt);
+		\node[above right] at (0.42,0.78) {$y$};
+	\end{scope}
+	% 3. N, E, Z
+	\begin{scope}[xshift=9.0cm]
+		\draw[thick, accent1] (-0.4,0.5) .. controls (0.6,0.9) and (1.6,0.1) .. (2.7,0.5) node[right] {$E$};
+		\draw[thick] (2.0,1.7) .. controls (1.8,1.0) and (2.3,0.5) .. (2.0,-0.35) node[right] {$Z$};
+		\draw[thick] (0.3,-0.35) .. controls (0.35,0.5) and (0.4,1.1) .. (0.75,1.4)
+			.. controls (1.15,1.75) and (1.35,1.15) .. (0.85,1.15)
+			.. controls (0.5,1.15) and (0.25,1.35) .. (-0.05,1.7) node[left] {$N$};
+		\fill (0.33,0.61) circle (1.6pt);
+		\node[above left] at (0.36,0.6) {$p$};
+		\fill (2.05,0.38) circle (1.6pt);
+		\node[above right] at (2.02,0.4) {$y$};
+	\end{scope}
+\end{tikzpicture}
+
+\end{document}

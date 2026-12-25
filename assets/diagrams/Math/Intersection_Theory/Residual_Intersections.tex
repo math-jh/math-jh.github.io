@@ -1,0 +1,17 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG diagonal의 blowup과 double point scheme (Residual_Intersections-1.svg)
+\begin{tikzcd}[column sep=large, row sep=large]
+\widetilde{W} \ar[r] \ar[d] & \operatorname{Bl}_{\Delta_X}(X\times X) \ar[d,"b"] \\
+X\times_YX \ar[r] \ar[d] & X\times X \ar[d,"\varphi\times\varphi"] \\
+Y \ar[r,"\Delta_Y"'] & Y\times Y
+\end{tikzcd}
+
+\end{document}

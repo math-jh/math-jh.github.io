@@ -1,0 +1,74 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{tikz-cd, kotex}
+\usepackage{quiver}
+\usepackage{Operators}
+\usepackage{palette}
+\usepackage{diagram-style}
+\begin{document}
+
+%%FIG NS가 U와 -2의 direct sum인 K3 surface의 positive cone의 단면을 reflection hyperplane들이 chamber로 나누는 모양 (K3_Lattices_and_Periods-1.svg)
+\begin{tikzpicture}[scale=2.8]
+	% x=pu+qv+ra, p+q=1 -> (p-q, 2r). x^2=0: unit circle
+	\draw[black!50, very thin] (-1.0000,0.0000) -- (0.6000,-0.8000);
+	\draw[black!50, very thin] (0.6000,0.8000) -- (-1.0000,0.0000);
+	\draw[black!50, very thin] (-1.0000,0.0000) -- (0.0000,-1.0000);
+	\draw[black!50, very thin] (0.0000,1.0000) -- (-1.0000,-0.0000);
+	\draw[black!50, very thin] (-1.0000,-0.0000) -- (-0.3846,-0.9231);
+	\draw[black!50, very thin] (-0.3846,0.9231) -- (-1.0000,0.0000);
+	\draw[black!50, very thin] (-1.0000,0.0000) -- (-0.6000,-0.8000);
+	\draw[black!50, very thin] (-0.6000,0.8000) -- (-1.0000,-0.0000);
+	\draw[black!50, very thin] (-1.0000,-0.0000) -- (-0.7241,-0.6897);
+	\draw[black!50, very thin] (-0.7241,0.6897) -- (-1.0000,0.0000);
+	\draw[black!50, very thin] (-1.0000,0.0000) -- (-0.8000,-0.6000);
+	\draw[black!50, very thin] (-0.8000,0.6000) -- (-1.0000,-0.0000);
+	\draw[black!50, very thin] (-1.0000,-0.0000) -- (-0.8491,-0.5283);
+	\draw[black!50, very thin] (-0.8491,0.5283) -- (-1.0000,0.0000);
+	\draw[black!50, very thin] (-1.0000,0.0000) -- (-0.8824,-0.4706);
+	\draw[black!50, very thin] (-0.8824,0.4706) -- (-1.0000,-0.0000);
+	\draw[black!50, very thin] (-1.0000,-0.0000) -- (-0.9059,-0.4235);
+	\draw[black!50, very thin] (-0.9059,0.4235) -- (-1.0000,0.0000);
+	\draw[black!50, very thin] (1.0000,0.0000) -- (-0.6000,0.8000);
+	\draw[black!50, very thin] (-0.8000,-0.6000) -- (0.0000,-1.0000);
+	\draw[black!50, very thin] (0.0000,1.0000) -- (-0.8000,0.6000);
+	\draw[black!50, very thin] (-0.8824,-0.4706) -- (-0.6000,-0.8000);
+	\draw[black!50, very thin] (-0.6000,0.8000) -- (-0.8824,0.4706);
+	\draw[black!50, very thin] (-0.0000,-1.0000) -- (1.0000,0.0000);
+	\draw[black!50, very thin] (1.0000,-0.0000) -- (-0.0000,1.0000);
+	\draw[black!50, very thin] (-0.6000,-0.8000) -- (0.0000,-1.0000);
+	\draw[black!50, very thin] (0.0000,1.0000) -- (-0.6000,0.8000);
+	\draw[black!50, very thin] (0.3846,-0.9231) -- (1.0000,-0.0000);
+	\draw[black!50, very thin] (1.0000,0.0000) -- (0.3846,0.9231);
+	\draw[black!50, very thin] (-0.0000,-1.0000) -- (0.8000,-0.6000);
+	\draw[black!50, very thin] (0.8000,0.6000) -- (-0.0000,1.0000);
+	\draw[black!50, very thin] (-0.4706,-0.8824) -- (0.0000,-1.0000);
+	\draw[black!50, very thin] (0.0000,1.0000) -- (-0.4706,0.8824);
+	\draw[black!50, very thin] (0.6000,-0.8000) -- (1.0000,0.0000);
+	\draw[black!50, very thin] (1.0000,-0.0000) -- (0.6000,0.8000);
+	\draw[black!50, very thin] (-0.0000,-1.0000) -- (0.6000,-0.8000);
+	\draw[black!50, very thin] (0.6000,0.8000) -- (-0.0000,1.0000);
+	\draw[black!50, very thin] (0.7241,-0.6897) -- (1.0000,-0.0000);
+	\draw[black!50, very thin] (1.0000,0.0000) -- (0.7241,0.6897);
+	\draw[black!50, very thin] (-0.0000,-1.0000) -- (0.4706,-0.8824);
+	\draw[black!50, very thin] (0.4706,0.8824) -- (-0.0000,1.0000);
+	\draw[black!50, very thin] (0.8000,-0.6000) -- (1.0000,0.0000);
+	\draw[black!50, very thin] (1.0000,-0.0000) -- (0.8000,0.6000);
+	\draw[black!50, very thin] (0.8491,-0.5283) -- (1.0000,-0.0000);
+	\draw[black!50, very thin] (1.0000,0.0000) -- (0.8491,0.5283);
+	\draw[black!50, very thin] (0.8824,-0.4706) -- (1.0000,0.0000);
+	\draw[black!50, very thin] (1.0000,-0.0000) -- (0.8824,0.4706);
+	\draw[black!50, very thin] (0.6000,-0.8000) -- (0.8824,-0.4706);
+	\draw[black!50, very thin] (0.8824,0.4706) -- (0.6000,0.8000);
+	\draw[black!50, very thin] (0.9059,-0.4235) -- (1.0000,-0.0000);
+	\draw[black!50, very thin] (1.0000,0.0000) -- (0.9059,0.4235);
+	\fill[accent2, fill opacity=0.25] (0,0) -- (1,0) -- (0,-0.5) -- cycle;
+	\draw[thick, accent2] (0,-1) -- (0,1) node[above] {$C_0^\perp$};
+	\draw[thick, accent2] (-1,0) -- (1,0);
+	\draw[thick, accent2] (1,0) -- (-0.6,-0.8);
+	\node[left, accent2] at (-1,0) {$C_1^\perp$};
+	\node[below left, accent2] at (-0.58,-0.78) {$C_2^\perp$};
+	\draw[thick] (0,0) circle (1);
+	\fill (1,0) circle (0.7pt) node[right] {$F$};
+\end{tikzpicture}
+
+\end{document}
