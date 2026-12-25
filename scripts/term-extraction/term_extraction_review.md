@@ -5560,3 +5560,9 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-RSK_Correspondence.md: 병기 필요 'row insertion' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-RSK_Correspondence.md: 병기 필요 'elementary Knuth transformation' — 위키 ko 문서 '플랙틱 모노이드' — 병기형 도출 필요
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-RSK_Correspondence.md: 병기 필요 'Knuth equivalent' — 위키 ko 문서 '플랙틱 모노이드' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-25 15:15
+
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Representations_of_Symmetric_Groups.md: 병기 필요 'polytabloid' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Representations_of_Symmetric_Groups.md: 병기 필요 'Specht module' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Representations_of_Symmetric_Groups.md: 병기 필요 'Frobenius characteristic' — 위키 ko 문서 '프로베니우스 사상' — 병기형 도출 필요
