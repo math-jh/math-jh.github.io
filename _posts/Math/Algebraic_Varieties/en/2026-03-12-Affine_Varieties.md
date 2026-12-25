@@ -55,7 +55,7 @@ Most of the geometric objects we know are given by polynomials, so they are all 
 1. Consider the affine variety $Z(\x^2+\y^2-1)$ in $\mathbb{A}^2$. By definition, this is the set of points of $\mathbb{A}^2$ satisfying the equation $\x^2+\y^2-1=0$, that is, the unit circle.
 2. In general, for any affine space $\mathbb{A}^n$ and any non-constant polynomial $f\in \mathbb{K}[\x_1,\ldots, \x_n]$, the affine algebraic set $Z(f)$ is called a *hypersurface*.
 3. Another important example is the *twisted cubic* in $\mathbb{A}^3$. This is the curve in $\mathbb{A}^3$ defined by the two polynomials $\y-\x^2$, $\z-\x^3$, and the parametrization $(t,t^2,t^3)$ puts it in one-to-one correspondence with $\mathbb{A}^1$.
-4. The affine space $\mathbb{A}^n$ itself and the empty set are affine varieties. This is obvious from $Z(0)=\mathbb{A}^n$ and $Z(1)=\emptyset$. This fact plays an important role when we define the Zariski topology in [Proposition 4](#prop4){: data-lid="3xwzd" }.
+4. The affine space $\mathbb{A}^n$ itself and the empty set are affine algebraic sets. This is obvious from $Z(0)=\mathbb{A}^n$ and $Z(1)=\emptyset$. This fact plays an important role when we define the Zariski topology in [Proposition 4](#prop4){: data-lid="3xwzd" }.
 :::
 
 In the example above, we saw that familiar geometric objects can all be written, as sets, as affine algebraic sets. To regard them as geometric objects, however, we need a topology on them. Since polynomials are our only tool, we will use them to define one.
@@ -223,7 +223,9 @@ $$\mathbb{K}[X] = \mathbb{K}[\x_1, \ldots, \x_n] / I(X)=\mathbb{K}[\x_1, \ldots,
 We call its elements *regular functions* on $X$.
 :::
 
-We define the coordinate ring in order to realize the central philosophy of algebraic geometry, namely the correspondence between the geometric object $X$ and the algebraic object $\mathbb{K}[X]$. All the geometric information about $X$, such as its points, the relations among its polynomial functions, and the inclusions among its subsets, is encoded in the ring structure of $\mathbb{K}[X]$. This will be the basis for translating morphisms between affine varieties into coordinate ring homomorphisms later on.
+We define the coordinate ring in order to realize the central philosophy of algebraic geometry, namely the correspondence between the geometric object $X$ and the algebraic object $\mathbb{K}[X]$. All the geometric information about $X$, such as its points, the relations among its polynomial functions, and the inclusions among its subsets, is encoded in the ring structure of $\mathbb{K}[X]$. This will be the basis for translating morphisms between affine varieties into $\mathbb{K}$-algebra homomorphisms between coordinate rings later on.
+
+By definition, $\mathbb{K}[X]$ is not merely a ring but a $\mathbb{K}$-algebra. From now on, we always regard coordinate rings as $\mathbb{K}$-algebras, and homomorphisms and isomorphisms between them always mean $\mathbb{K}$-algebra homomorphisms and $\mathbb{K}$-algebra isomorphisms.
 
 If $X$ is defined as the zero set of some polynomials, then $\mathbb{K}[X]$ consists of the polynomial functions that remain after factoring out these polynomial relations. As in the case $X=\mathbb{A}^n$ examined above, the elements of $\mathbb{K}[X]$ can be thought of as functions on $X$. Specifically, for an element $\overline{f}\in \mathbb{K}[X]$, the function
 
@@ -274,10 +276,10 @@ $$\varphi(a_1, \ldots, a_n) = (f_1(a), \ldots, f_m(a))$$
 
 For example, we showed in [Example 3](#ex3){: data-lid="sn7ld" } that the twisted cubic corresponds to $\mathbb{A}^1$ via $t\mapsto (t,t^2,t^3)$, and the above definition shows that this is a morphism between affine varieties.
 
-Intuitively, the elements of $\mathbb{K}[X]$ are functions on $X$, so given a morphism $X\rightarrow Y$, we should be able to carry the regular functions on $Y$ over to $X$ by composing with this morphism. This is one direction, from geometric morphisms to algebraic morphisms. More important is the reverse direction, namely the fact that from a coordinate ring homomorphism $\mathbb{K}[Y]\rightarrow \mathbb{K}[X]$ we can recover a geometric morphism $X\rightarrow Y$.
+Intuitively, the elements of $\mathbb{K}[X]$ are functions on $X$, so given a morphism $X\rightarrow Y$, we should be able to carry the regular functions on $Y$ over to $X$ by composing with this morphism. This is one direction, from geometric morphisms to algebraic morphisms. More important is the reverse direction, namely the fact that from a $\mathbb{K}$-algebra homomorphism $\mathbb{K}[Y]\rightarrow \mathbb{K}[X]$ between coordinate rings we can recover a geometric morphism $X\rightarrow Y$.
 
 ::: Proposition 16
-A morphism $\varphi: X \rightarrow Y$ induces a coordinate ring homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$. Specifically, for $\bar{g} \in \mathbb{K}[Y]$,
+A morphism $\varphi: X \rightarrow Y$ induces a $\mathbb{K}$-algebra homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$ between coordinate rings. Specifically, for $\bar{g} \in \mathbb{K}[Y]$,
 
 $$\varphi^\ast(\bar{g}) = \overline{g \circ \varphi}$$
 :::
@@ -288,10 +290,10 @@ $$(g \circ \varphi)(a) - (h \circ \varphi)(a) = (g - h)(\varphi(a)) = 0$$
 
 That is, $g \circ \varphi - h \circ \varphi \in I(X)$, and therefore $\overline{g \circ \varphi} = \overline{h \circ \varphi}$.
 
-It is now obvious that $\varphi^\ast$ is a ring homomorphism.
+It is now obvious that $\varphi^\ast$ is a $\mathbb{K}$-algebra homomorphism.
 :::
 
-Thus a morphism $\varphi: X \rightarrow Y$ induces a coordinate ring homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$. This means that $X\mapsto \mathbb{K}[X]$ is a contravariant functor from the category of affine varieties to $\Ring$. ([\[Category Theory\] §Functor, ⁋Definition 5](/en/math/category_theory/functors#def5){: data-lid="hogmg" })
+Thus a morphism $\varphi: X \rightarrow Y$ induces a $\mathbb{K}$-algebra homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$ between coordinate rings. This means that $X\mapsto \mathbb{K}[X]$ is a contravariant functor from the category of affine varieties to the category of $\mathbb{K}$-algebras. ([\[Category Theory\] §Functor, ⁋Definition 5](/en/math/category_theory/functors#def5){: data-lid="hogmg" })
 
 Once we have the notion of a morphism, we of course have the notion of an isomorphism.
 
@@ -301,13 +303,13 @@ A morphism $\varphi: X \rightarrow Y$ is an *isomorphism* if it has an inverse f
 
 For example, the morphism $t\mapsto (t, t^2, t^3)$ from $\mathbb{A}^1$ to the twisted cubic $C$ is an isomorphism, since $(x,y,z)\mapsto x$ defines its inverse.
 
-Since, as we saw above, $X\mapsto \mathbb{K}[X]$ defines a contravariant functor from the category of affine varieties to $\Ring$, it is obvious that isomorphic affine varieties have isomorphic coordinate rings. The following proposition shows that the converse also holds.
+Since, as we saw above, $X\mapsto \mathbb{K}[X]$ defines a contravariant functor from the category of affine varieties to the category of $\mathbb{K}$-algebras, it is obvious that isomorphic affine varieties have isomorphic coordinate rings. Conversely, the following proposition shows that $\varphi^\ast$ determines whether $\varphi$ is an isomorphism.
 
 ::: Proposition 18
-A morphism $\varphi: X \rightarrow Y$ is an isomorphism if and only if $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$ is a ring isomorphism.
+A morphism $\varphi: X \rightarrow Y$ is an isomorphism if and only if $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$ is an isomorphism.
 :::
 
-In [Proposition 16](#prop16){: data-lid="k9pnn" }, we saw that a morphism $\varphi: X \rightarrow Y$ induces a coordinate ring homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$. Intuitively, $\varphi^\ast$ sends a function $g$ on $Y$ to the function $g \circ \varphi$ on $X$, and thus pulls back the geometric information of $Y$ to $X$. Therefore, if $\varphi^\ast$ is an isomorphism, the functions in the two coordinate rings correspond perfectly to each other, so it is natural to expect that $X$ and $Y$ also have essentially the same geometric structure. The following proof makes this intuition rigorous.
+In [Proposition 16](#prop16){: data-lid="k9pnn" }, we saw that a morphism $\varphi: X \rightarrow Y$ induces a $\mathbb{K}$-algebra homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$ between coordinate rings. Intuitively, $\varphi^\ast$ sends a function $g$ on $Y$ to the function $g \circ \varphi$ on $X$, and thus pulls back the geometric information of $Y$ to $X$. Therefore, if $\varphi^\ast$ is an isomorphism, the functions in the two coordinate rings correspond perfectly to each other, so it is natural to expect that $X$ and $Y$ also have essentially the same geometric structure. The following proof makes this intuition rigorous.
 
 ::: Proof (Proposition 18)
 It suffices to show the reverse direction. Suppose $\varphi^\ast$ is an isomorphism. Then $\psi^\ast = (\varphi^\ast)^{-1}: \mathbb{K}[X] \rightarrow \mathbb{K}[Y]$ exists.

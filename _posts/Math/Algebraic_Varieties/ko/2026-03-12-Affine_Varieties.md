@@ -53,7 +53,7 @@ $$Z(S)=Z((S))$$
 1. $\mathbb{A}^2$ 안에서 정의된 affine variety $Z(\x^2+\y^2-1)$을 생각하자. 정의에 의해, 이 집합은 식 $\x^2+\y^2-1=0$을 만족하는 $\mathbb{A}^2$의 점들의 모임이므로, 단위원을 나타낸다.
 2. 일반적으로, 임의의 affine space $\mathbb{A}^n$와 상수가 아닌 임의의 다항식 $f\in \mathbb{K}[\x_1,\ldots, \x_n]$에 대하여, affine algebraic set $Z(f)$를 *hypersurface<sub>초곡면</sub>*라 부른다.
 3. 또 다른 중요한 예시로, $\mathbb{A}^3$ 위에 정의된 *twisted cubic*이 있다. 이는 $\mathbb{A}^3$ 위에 정의된 두 다항식 $\y-\x^2$, $\z-\x^3$으로 정의되는 곡선으로, 매개화 $(t,t^2,t^3)$을 통해 $\mathbb{A}^1$과 일대일로 대응된다.
-4. Affine space $\mathbb{A}^n$ 자기자신과 공집합은 affine variety이다. 이는 $Z(0)=\mathbb{A}^n$, $Z(1)=\emptyset$으로부터 자명하다. 이는 [명제 4](#prop4){: data-lid="3xwzd" }에서 Zariski topology를 정의할 때 중요하게 사용된다.
+4. Affine space $\mathbb{A}^n$ 자기자신과 공집합은 affine algebraic set이다. 이는 $Z(0)=\mathbb{A}^n$, $Z(1)=\emptyset$으로부터 자명하다. 이는 [명제 4](#prop4){: data-lid="3xwzd" }에서 Zariski topology를 정의할 때 중요하게 사용된다.
 :::
 
 위의 예시에서 우리는 친숙한 기하학적 대상들이 모두 집합으로서는 affine algebraic set으로 쓰여질 수 있음을 보았다. 그러나 이를 기하학적 대상이라 생각하기 위해서는 그 위에 위상구조가 존재해야 한다. 우리의 유일한 도구는 다항식이므로, 이를 사용하여 위상구조를 정의할 것이다. 
@@ -233,7 +233,9 @@ $$\mathbb{K}[X] = \mathbb{K}[\x_1, \ldots, \x_n] / I(X)=\mathbb{K}[\x_1, \ldots,
 으로 정의한다. 이 원소들을 $X$ 위에 정의된 *regular function<sub>정칙함수</sub>*이라 부른다.
 :::
 
-Coordinate ring을 정의하는 이유는, 대수기하의 핵심 철학, 즉 기하학적 대상 $X$와 대수적 대상 $\mathbb{K}[X]$의 대응을 구현하기 위해서이다. $X$의 모든 기하학적 정보, 가령 점들, 다항식 함수들의 관계, 부분집합들의 포함 관계 등은 모두 $\mathbb{K}[X]$의 ring structure에 인코딩되며, 이는 나중에 affine variety들 사이의 morphism을 coordinate ring homomorphism으로 번역하는 기반이 된다. 
+Coordinate ring을 정의하는 이유는, 대수기하의 핵심 철학, 즉 기하학적 대상 $X$와 대수적 대상 $\mathbb{K}[X]$의 대응을 구현하기 위해서이다. $X$의 모든 기하학적 정보, 가령 점들, 다항식 함수들의 관계, 부분집합들의 포함 관계 등은 모두 $\mathbb{K}[X]$의 ring structure에 인코딩되며, 이는 나중에 affine variety들 사이의 morphism을 coordinate ring 사이의 $\mathbb{K}$-algebra homomorphism으로 번역하는 기반이 된다. 
+
+정의에 의해 $\mathbb{K}[X]$는 단순한 ring이 아니라 $\mathbb{K}$-algebra이다. 앞으로 우리는 coordinate ring을 항상 $\mathbb{K}$-algebra로 취급하며, 이들 사이의 homomorphism과 isomorphism은 모두 $\mathbb{K}$-algebra homomorphism과 $\mathbb{K}$-algebra isomorphism을 의미하는 것으로 한다.
 
 $X$가 어떤 다항식들의 영점으로 정의되었다면, $\mathbb{K}[X]$는 이러한 다항식 관계들을 factor out한 나머지 다항식 함수들의 모임이다. 위에서 살펴본 $X=\mathbb{A}^n$ 경우와 마찬가지로, $\mathbb{K}[X]$의 원소들은 $X$ 위에 정의된 함수로 생각할 수 있다. 구체적으로, $\mathbb{K}[X]$의 한 원소 $\overline{f}\in \mathbb{K}[X]$에 대하여, 다음 함수
 
@@ -286,10 +288,10 @@ $$\varphi(a_1, \ldots, a_n) = (f_1(a), \ldots, f_m(a))$$
 
 예를 들어, 우리는 [예시 3](#ex3){: data-lid="sn7ld" }에서 twisted cubic이 $t\mapsto (t,t^2,t^3)$을 통해 $\mathbb{A}^1$과 대응됨을 보였는데, 위의 정의는 이것이 affine variety들 사이의 morphism이라는 것을 보여준다.
 
-직관적으로 $\mathbb{K}[X]$들은 $X$ 위에 정의된 함수이므로, 만일 morphism $X\rightarrow Y$가 주어졌다면 이 morphism과의 합성을 통해 $Y$의 regular function들을 $X$로 옮겨올 수 있을 것이다. 이는 기하학적 morphism에서 대수적 morphism으로 가는 한 방향이다. 더 중요한 것은 그 역방향, 즉 coordinate ring homomorphism $\mathbb{K}[Y]\rightarrow \mathbb{K}[X]$가 주어졌을 때 이를 기하학적 morphism $X\rightarrow Y$로 복원할 수 있다는 사실이다.
+직관적으로 $\mathbb{K}[X]$들은 $X$ 위에 정의된 함수이므로, 만일 morphism $X\rightarrow Y$가 주어졌다면 이 morphism과의 합성을 통해 $Y$의 regular function들을 $X$로 옮겨올 수 있을 것이다. 이는 기하학적 morphism에서 대수적 morphism으로 가는 한 방향이다. 더 중요한 것은 그 역방향, 즉 coordinate ring 사이의 $\mathbb{K}$-algebra homomorphism $\mathbb{K}[Y]\rightarrow \mathbb{K}[X]$가 주어졌을 때 이를 기하학적 morphism $X\rightarrow Y$로 복원할 수 있다는 사실이다.
 
 ::: 명제 16
-Morphism $\varphi: X \rightarrow Y$는 coordinate ring homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$를 유도한다. 구체적으로, $\bar{g} \in \mathbb{K}[Y]$에 대하여
+Morphism $\varphi: X \rightarrow Y$는 coordinate ring 사이의 $\mathbb{K}$-algebra homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$를 유도한다. 구체적으로, $\bar{g} \in \mathbb{K}[Y]$에 대하여
 
 $$\varphi^\ast(\bar{g}) = \overline{g \circ \varphi}$$
 
@@ -302,10 +304,10 @@ $$(g \circ \varphi)(a) - (h \circ \varphi)(a) = (g - h)(\varphi(a)) = 0$$
 
 이다. 즉 $g \circ \varphi - h \circ \varphi \in I(X)$이고, 따라서 $\overline{g \circ \varphi} = \overline{h \circ \varphi}$이다.
 
-이제 $\varphi^\ast$가 ring homomorphism임은 자명하다.
+이제 $\varphi^\ast$가 $\mathbb{K}$-algebra homomorphism임은 자명하다.
 :::
 
-즉, morphism $\varphi: X \rightarrow Y$는 coordinate ring homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$를 유도한다. 이는 $X\mapsto \mathbb{K}[X]$가 affine variety들의 category에서 $\Ring$으로의 contravariant functor임을 의미한다. ([\[범주론\] §함자, ⁋정의 5](/ko/math/category_theory/functors#def5){: data-lid="hogmg" })
+즉, morphism $\varphi: X \rightarrow Y$는 coordinate ring 사이의 $\mathbb{K}$-algebra homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$를 유도한다. 이는 $X\mapsto \mathbb{K}[X]$가 affine variety들의 category에서 $\mathbb{K}$-algebra들의 category로의 contravariant functor임을 의미한다. ([\[범주론\] §함자, ⁋정의 5](/ko/math/category_theory/functors#def5){: data-lid="hogmg" })
 
 한편 morphism의 개념을 정의했다면, 당연히 isomorphism의 개념이 존재한다.
 
@@ -315,13 +317,13 @@ Morphism $\varphi: X \rightarrow Y$가 *isomorphism<sub>동형사상</sub>*이�
 
 예를 들어, $\mathbb{A}^1$에서 twisted cubic $C$로의 morphism $t\mapsto (t, t^2, t^3)$은 isomorphism이다. 이는 $(x,y,z)\mapsto x$가 inverse를 정의하기 때문이다.
 
-위에서 살펴봤듯, $X\mapsto \mathbb{K}[X]$는 affine variety들의 category에서 $\Ring$으로의 contravariant functor를 정의하므로, isomorphic한 affine variety들은 isomorphic한 coordinate ring을 갖는 것이 자명하다. 다음 명제는 그 역도 성립함을 보여준다.
+위에서 살펴봤듯, $X\mapsto \mathbb{K}[X]$는 affine variety들의 category에서 $\mathbb{K}$-algebra들의 category로의 contravariant functor를 정의하므로, isomorphic한 affine variety들은 isomorphic한 coordinate ring을 갖는 것이 자명하다. 다음 명제는 거꾸로 $\varphi^\ast$로부터 $\varphi$가 isomorphism인지 판정할 수 있음을 보여준다.
 
 ::: 명제 18
-Morphism $\varphi: X \rightarrow Y$가 isomorphism일 필요충분조건은 $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$가 ring isomorphism인 것이다.
+Morphism $\varphi: X \rightarrow Y$가 isomorphism일 필요충분조건은 $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$가 isomorphism인 것이다.
 :::
 
-[명제 16](#prop16){: data-lid="k9pnn" }에서 우리는 morphism $\varphi: X \rightarrow Y$가 coordinate ring homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$를 유도함을 보았다. 직관적으로, $\varphi^\ast$는 $Y$ 위의 함수 $g$를 $X$ 위의 함수 $g \circ \varphi$로 대응시키는데, 이는 $Y$의 기하학적 정보를 $X$로 pullback하는 연산이다. 따라서 $\varphi^\ast$가 isomorphism이라면, 양쪽 coordinate ring의 함수들이 서로 완벽하게 대응하므로, 기하학적으로도 $X$와 $Y$의 구조가 본질적으로 같을 것이라는 기대가 자연스럽다. 다음 증명은 이 직관을 엄밀하게 구현한다.
+[명제 16](#prop16){: data-lid="k9pnn" }에서 우리는 morphism $\varphi: X \rightarrow Y$가 coordinate ring 사이의 $\mathbb{K}$-algebra homomorphism $\varphi^\ast: \mathbb{K}[Y] \rightarrow \mathbb{K}[X]$를 유도함을 보았다. 직관적으로, $\varphi^\ast$는 $Y$ 위의 함수 $g$를 $X$ 위의 함수 $g \circ \varphi$로 대응시키는데, 이는 $Y$의 기하학적 정보를 $X$로 pullback하는 연산이다. 따라서 $\varphi^\ast$가 isomorphism이라면, 양쪽 coordinate ring의 함수들이 서로 완벽하게 대응하므로, 기하학적으로도 $X$와 $Y$의 구조가 본질적으로 같을 것이라는 기대가 자연스럽다. 다음 증명은 이 직관을 엄밀하게 구현한다.
 
 ::: 증명 (명제 18)
 반대방향만 보이면 충분하다. $\varphi^\ast$가 isomorphism이라 하자. 그럼 $\psi^\ast = (\varphi^\ast)^{-1}: \mathbb{K}[X] \rightarrow \mathbb{K}[Y]$가 존재한다.

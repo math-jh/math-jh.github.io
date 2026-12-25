@@ -133,7 +133,7 @@ $$[H,E]=2E,\quad [H,F]=-2F,\quad [E,F]=H$$
 
 을 통해 얻어진다. 
 
-우리는 임의의 $\sl(2;\mathbb{C})$-representation이 irreducible representation들의 direct sum으로 나타난다는 것을 보인다. 이는 compact Lie group에 대해서는 자명한 결과이지만 $\SL(n;\mathbb{C})$와 같은 non-compact group에 대해서는 Haar measure의 존재성이 보장되지 않고 따라서 적분을 통해 내적을 평균내는 등의 아이디어를 사용할 수 없다는 것을 기억하자. 
+우리는 임의의 $\sl(2;\mathbb{C})$-representation이 irreducible representation들의 direct sum으로 나타난다는 것을 보인다. 이는 compact Lie group에 대해서는 자명한 결과이지만 $\SL(n;\mathbb{C})$와 같은 non-compact group에 대해서는 Haar measure가 유한하지 않고 따라서 적분을 통해 내적을 평균내는 등의 아이디어를 사용할 수 없다는 것을 기억하자. 
 
 임의의 finite-dimensional $\sl_2$-representation $V$가 주어졌다 하고, 각각의 $\lambda\in \mathbb{C}$에 대하여 weight space
 
@@ -484,7 +484,7 @@ $$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$$
 마지막으로 $n_\alpha\in N(T)$임을 확인하자. $\Ad(n_\alpha)$가 $\mathfrak{t}$를 보존하므로 $n_\alpha Tn_\alpha^{-1}$과 $T$는 같은 Lie algebra를 갖고, 둘 다 connected이므로 $n_\alpha Tn_\alpha^{-1}=T$이다.
 :::
 
-이로부터 우리는 두 관점에서의 Weyl group이 본질적으로 같은 대상임을 안다. Lie group 관점에서 $W=N(T)/T$는 maximal torus의 conjugation action을 포착하고, Lie algebra 관점에서의 $W$는 root system의 대칭성을 포착한다. 두 정의의 일치는 compact Lie group의 구조가 그 Lie algebra의 root system에 의해 완전히 결정된다는 사실의 구체적인 표현이다.
+이로부터 우리는 두 관점에서의 Weyl group이 본질적으로 같은 대상임을 안다. Lie group 관점에서 $W=N(T)/T$는 maximal torus의 conjugation action을 포착하고, Lie algebra 관점에서의 $W$는 root system의 대칭성을 포착한다. 두 정의의 일치는 simply connected compact Lie group의 구조가 그 Lie algebra의 root system에 의해 완전히 결정된다는 사실의 구체적인 표현이다.
 
 이 두 관점을 통합하여 root system으로부터 자연스럽게 등장하는 기하적 대상인 Borel subgroup과 flag variety는 [§Borel subgroup](/ko/math/lie_theory/borel_subgroup){: data-lid="mro1u" }에서 다룬다.
 

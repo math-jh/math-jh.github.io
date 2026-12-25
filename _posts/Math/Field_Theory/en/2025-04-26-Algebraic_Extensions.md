@@ -83,7 +83,7 @@ This is almost immediate from the minimality in the definition.
 To obtain the field $\mathbb{K}(A)$ of [Definition 4](#def4){: data-lid="7v7xb" }, one can fix an extension $\mathbb{L}$ of $\mathbb{K}$ and take the intersection of all subextensions of $\mathbb{L}$ containing $A$. Moreover, since we have shown that the only morphisms in the category of extensions of $\mathbb{K}$ are extensions, the following holds.
 
 ::: Proposition 6
-Let $\mathcal{F}$ be a set of subfields of a field $E$. Then $\mathcal{F}$ is a directed set under the inclusion relation $\subseteq$. In particular, the union $L$ of the fields belonging to $\mathcal{F}$ is a field.
+Let $\mathcal{F}$ be a set of subfields of a field $E$ that is a directed set under the inclusion relation $\subseteq$. Then the union $L$ of the fields belonging to $\mathcal{F}$ is a field.
 :::
 
 If $\mathbb{L}=\mathbb{K}(A)$ for some finite set $A$, we call the extension $\mathbb{L}/\mathbb{K}$ a *finite extension*. In particular, a finite degree field extension is a finite extension, because a basis of $\mathbb{L}$ as a $\mathbb{K}$-vector space generates $\mathbb{L}$ as a field.

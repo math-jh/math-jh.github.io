@@ -104,7 +104,7 @@ Noetherian local ring $(A,\mathfrak{m})$과 그 ideal $\mathfrak{a}$, 그리고 
     $$0 \rightarrow M' \rightarrow M \rightarrow M'' \rightarrow 0$$
 
     에 대하여, $M/\mathfrak{a}M$이 유한한 길이를 갖는 것과, $M'/\mathfrak{a}M'$과 $M''/\mathfrak{a}M''$이 모두 유한한 길이를 갖는 것이 동치이다.
-3. $\dim M$은, $d$개의 원소로 생성되면서 $M/\mathfrak{b}M$이 유한한 길이를 갖도록 하는 ideal $\mathfrak{b}$가 존재하는 자연수 $d$ 중 가장 작은 것이다. 
+3. $\dim M$은, $d$개의 원소로 생성되면서 $M/\mathfrak{b}M$이 유한한 길이를 갖도록 하는 ideal $\mathfrak{b}\subseteq\mathfrak{m}$이 존재하는 자연수 $d$ 중 가장 작은 것이다. 
 :::
 ::: 증명
 1. 우선 $M/\mathfrak{a}M$이 유한한 길이를 갖는다 가정하자. 그럼 [명제–정의 3](#prop-def3){: data-lid="i2ceh" } 직후에 살펴본 논증에 의하여 $\mathfrak{m}$의 충분히 큰 거듭제곱이 항상 $M/\mathfrak{a}M$을 annihilate하는 것을 알고, 이와 [보조정리 4](#lem4){: data-lid="pq3zi" }을 종합하면

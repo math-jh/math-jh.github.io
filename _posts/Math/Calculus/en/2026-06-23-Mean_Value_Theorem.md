@@ -187,7 +187,7 @@ By [Proposition 7](#prop7){: data-lid="5uvtb" }, $f$ is increasing on an interva
 
 This proposition covers not only differentiable functions but also continuous functions that fail to be differentiable at a single point, such as $y=\lvert x\rvert$.
 
-By [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="erg9y" }, a continuous function on a closed interval $[a, b]$ always attains a maximum and a minimum. Since every maximum and minimum is by definition a local extremum, examining the critical points gives a rough idea of where they occur. The following proposition shows that once the two endpoints are added to these candidates, the maximum and minimum are always among them.
+By [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="erg9y" }, a continuous function on a closed interval $[a, b]$ always attains a maximum and a minimum. Since a maximum or minimum attained in the interior of the interval is by definition a local extremum, examining the critical points gives a rough idea of where they occur. The following proposition shows that once the two endpoints are added to these candidates, the maximum and minimum are always among them.
 
 ::: Proposition 13
 If a function $f$ is continuous on the closed interval $[a, b]$ and differentiable on $(a, b)$, then the maximum and minimum of $f$ each occur at a critical point in $(a, b)$ or at one of the endpoints $a, b$.

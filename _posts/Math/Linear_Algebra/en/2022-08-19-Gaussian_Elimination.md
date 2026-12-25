@@ -267,7 +267,7 @@ $$A=(E_1^{-1}\cdots E_k^{-1})U$$
 
 and setting $L=E_1^{-1}\cdots E_k^{-1}$ gives $A=LU$.
 
-Of course, for Gaussian elimination to proceed in this way, the entry used as the pivot at each step must not be $0$. That is, an LU decomposition exists only when this condition is satisfied. We summarize the result as follows.
+Of course, for Gaussian elimination to proceed in this way, the entry used as the pivot at each step must not be $0$. If this condition is satisfied, we obtain an LU decomposition as above. We summarize the result as follows.
 
 ::: Theorem 9
 For a square matrix $A$, the following hold.

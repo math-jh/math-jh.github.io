@@ -24,7 +24,7 @@ In this post, we finally introduce the Axiom of Choice. After that, we define th
 Every set has a choice function.
 :::
 
-Here, a choice function is a function defined on a collection $\mathcal{S}$ of non-empty sets such that $f(X)\in X$ holds for all $X\in\mathcal{S}$. That is, $f$ is a function that selects one element from each set $X$. In fact, we have been using this axiom all along, often without noticing it: every time we picked an element from an arbitrary set, we used it. 
+Here, a choice function is a function defined on a collection $\mathcal{S}$ of non-empty sets such that $f(X)\in X$ holds for all $X\in\mathcal{S}$. That is, $f$ is a function that selects one element from each set $X$. This axiom is needed when we pick one element from each of infinitely many sets simultaneously; an example is the proof of [§Properties of Products, ⁋Proposition 2](/en/math/set_theory/property_of_products#prop2), where we picked an $x_i$ from each $A_i$. 
 
 Next, we will prove that
 

@@ -130,7 +130,7 @@ The multiplicative structure of $\sl(2;\mathbb{C})$ is therefore given by the co
 
 $$[H,E]=2E,\quad [H,F]=-2F,\quad [E,F]=H$$
 
-We show that any $\sl(2;\mathbb{C})$-representation decomposes as a direct sum of irreducible representations. Recall that while this is a trivial result for compact Lie groups, for non-compact groups such as $\SL(n;\mathbb{C})$ the existence of a Haar measure is not guaranteed, so we cannot use ideas such as averaging an inner product by integration.
+We show that any $\sl(2;\mathbb{C})$-representation decomposes as a direct sum of irreducible representations. Recall that while this is a trivial result for compact Lie groups, for non-compact groups such as $\SL(n;\mathbb{C})$ the Haar measure is not finite, so we cannot use ideas such as averaging an inner product by integration.
 
 Let $V$ be an arbitrary finite-dimensional $\sl_2$-representation, and for each $\lambda\in \mathbb{C}$ define the weight space
 
@@ -479,7 +479,7 @@ which acts on $T_\alpha$ by $t\mapsto t^{-1}$. Therefore $\Ad(n_\alpha)$ sends $
 Finally, we verify that $n_\alpha\in N(T)$. Since $\Ad(n_\alpha)$ preserves $\mathfrak{t}$, $n_\alpha Tn_\alpha^{-1}$ and $T$ have the same Lie algebra, and since both are connected, $n_\alpha Tn_\alpha^{-1}=T$.
 :::
 
-The Weyl groups from the two perspectives are thus essentially the same object. On the Lie group side, $W=N(T)/T$ captures the conjugation action on the maximal torus, while on the Lie algebra side, $W$ captures the symmetry of the root system. The agreement of the two definitions is a concrete expression of the fact that the structure of a compact Lie group is completely determined by the root system of its Lie algebra.
+The Weyl groups from the two perspectives are thus essentially the same object. On the Lie group side, $W=N(T)/T$ captures the conjugation action on the maximal torus, while on the Lie algebra side, $W$ captures the symmetry of the root system. The agreement of the two definitions is a concrete expression of the fact that the structure of a simply connected compact Lie group is completely determined by the root system of its Lie algebra.
 
 Borel subgroups and flag varieties, the geometric objects that arise naturally from a root system when these two perspectives are combined, are treated in [§Borel Subgroups](/en/math/lie_theory/borel_subgroup){: data-lid="mro1u" }.
 

@@ -82,7 +82,7 @@ $$\mathbb{K}(M \cup N) = \mathbb{K}(M)(N) = \mathbb{K}(N)(M)$$
 한편 [정의 4](#def4){: data-lid="7v7xb" }의 field $\mathbb{K}(A)$를 얻기 위해서는 $\mathbb{K}$의 extension $\mathbb{L}$을 하나 고정한 다음, $A$를 포함하는 $\mathbb{L}$의 모든 subextension들을 교집합하면 될 것이다. 한편, 우리는 $\mathbb{K}$의 extension들의 category에서의 morphism은 오직 extension 뿐임을 보였으므로, 다음이 성립한다.
 
 ::: 명제 6
- $\mathcal{F}$를 field $E$의 subfield들의 집합이라고 하고, 여기에 포함관계 $\subseteq$를 사용하면 directed set이 된다. 특히, $\mathcal{F}$에 속한 field들의 합집합 $L$은 field이다.
+ $\mathcal{F}$를 field $E$의 subfield들의 공집합이 아닌 집합 중, 포함관계 $\subseteq$에 대하여 directed set을 이루는 것이라 하자. 그럼 $\mathcal{F}$에 속한 field들의 합집합 $L$은 field이다.
 :::
 
 만일 $\mathbb{L}=\mathbb{K}(A)$이도록 하는 유한집합 $A$가 존재한다면, extension $\mathbb{L}/\mathbb{K}$를 *finite extension*이라 부른다. 그럼 특히 finite degree field extension은 finite extension이다. $\mathbb{L}$의 $\mathbb{K}$-벡터공간으로서의 basis가 $\mathbb{L}$의 field로서의 generator가 될 것이기 때문이다. 
