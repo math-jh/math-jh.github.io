@@ -81,7 +81,7 @@ $$x+y=(\epsilon(\alpha\delta)+\epsilon(\beta\gamma))\epsilon(\gamma\delta)^{-1}=
     $$\frac{-\alpha}{\gamma}+\frac{\alpha}{\gamma}=\frac{(-\alpha)\gamma+\alpha\gamma}{\gamma^2}=0$$
 
     을 만족하기 때문이다.
-6. $+$는 곱셈에 대해 분배법칙을 만족한다. 임의의 $x=\alpha/\gamma,y_1=\beta_1/\delta_1,y_2=\beta_2/\delta_2$에 대하여,
+6. 곱셈은 덧셈에 대한 분배법칙을 만족한다. 임의의 $x=\alpha/\gamma,y_1=\beta_1/\delta_1,y_2=\beta_2/\delta_2$에 대하여,
 
     $$x(y_1+y_2)=\frac{\alpha}{\gamma}\left(\frac{\beta_1}{\delta_1}+\frac{\beta_2}{\delta_2}\right)=\frac{\alpha}{\gamma}\frac{\beta_1\delta_2+\delta_1\beta_2}{\delta_1\delta_2}=\frac{\alpha\beta_1\delta_2+\alpha\delta_1\beta_2}{\gamma\delta_1\delta_2}$$
 
@@ -89,7 +89,7 @@ $$x+y=(\epsilon(\alpha\delta)+\epsilon(\beta\gamma))\epsilon(\gamma\delta)^{-1}=
 
     $$xy_1+xy_2=\frac{\alpha\beta_1}{\gamma\delta_1}+\frac{\alpha\beta_2}{\gamma\delta_2}=\frac{\alpha\beta_1\gamma\delta_2+\alpha\beta_2\gamma\delta_1}{\gamma^2\delta_1\delta_2}$$
 
-    이며, $1,\gamma\in S'$를 사용해 이 두 식이 같은 값임을 확인할 수 있다. 비슷하게 등식$(x_1+x_2)y=x_1y+x_2y$도 보일 수 있다.
+    이며, $1,\gamma\in S'$를 사용해 이 두 식이 같은 값임을 확인할 수 있다. 비슷하게 등식 $(x_1+x_2)y=x_1y+x_2y$도 보일 수 있다.
 
 이상에서 $A_S$가 commutative ring 구조를 갖는다는 것을 안다. 마지막으로 $\epsilon$이 ring homomorphism이라는 것은 $\epsilon$이 덧셈을 보존한다는 것만 보이면 충분하고, 이는
 

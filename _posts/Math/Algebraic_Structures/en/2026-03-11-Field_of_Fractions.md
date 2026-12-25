@@ -80,7 +80,7 @@ Guided by the uniqueness proof, we now define the additive structure on $A_S$ by
 
     $$\frac{-\alpha}{\gamma}+\frac{\alpha}{\gamma}=\frac{(-\alpha)\gamma+\alpha\gamma}{\gamma^2}=0$$
 
-6. $+$ satisfies the distributive law with respect to multiplication. For any $x=\alpha/\gamma,y_1=\beta_1/\delta_1,y_2=\beta_2/\delta_2$,
+6. Multiplication distributes over $+$. For any $x=\alpha/\gamma,y_1=\beta_1/\delta_1,y_2=\beta_2/\delta_2$,
 
     $$x(y_1+y_2)=\frac{\alpha}{\gamma}\left(\frac{\beta_1}{\delta_1}+\frac{\beta_2}{\delta_2}\right)=\frac{\alpha}{\gamma}\frac{\beta_1\delta_2+\delta_1\beta_2}{\delta_1\delta_2}=\frac{\alpha\beta_1\delta_2+\alpha\delta_1\beta_2}{\gamma\delta_1\delta_2}$$
 
