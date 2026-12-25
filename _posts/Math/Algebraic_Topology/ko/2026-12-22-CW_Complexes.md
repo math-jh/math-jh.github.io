@@ -42,7 +42,11 @@ $X^n$을 $X$의 *$n$-skeleton*이라 부른다. $A=\emptyset$일 때 $X$를 *CW 
 
 이 pushout이라는 것이다. Quotient map이 정의하는 함수 $\Phi_\alpha:D^n_\alpha\rightarrow X$를 *characteristic map*이라 부르고, $D^n_\alpha$의 interior의 image를 $e^n_\alpha$로 적어 $X$의 *$n$-cell*이라 부른다. $\Phi_\alpha$는 $D^n_\alpha$의 interior에서 $e^n_\alpha$로의 homeomorphism이고, 집합으로서 $X$는 $A$와 모든 cell의 분리합집합이다. $X=X^n$인 $n$이 존재할 때 그 최솟값을 $X$의 차원이라 한다. 정의로부터, subset $C\subseteq X$가 닫힌집합인 것은 $C\cap A$가 $A$에서 닫혀 있고 모든 $\Phi_\alpha^{-1}(C)$가 $D^n_\alpha$에서 닫혀 있는 것과 동치이다. 같은 이유로 $X$에서의 함수는 $A$와의 합성, 그리고 모든 $\Phi_\alpha$와의 합성이 연속이면 연속이다.
 
-CW complex $X$의 cell들의 합집합 $Z$가, $Z$에 속하는 모든 cell의 closure를 포함할 때 $Z$를 $X$의 *subcomplex*라 부른다. 이 때 $Z$는 $X$의 닫힌집합이고 그 자신이 CW complex이다. CW complex와 그 subcomplex의 pair $(X,A)$를 *CW pair*라 하며, 이는 $n$-skeleton이 $A\cup X^n$인 relative CW complex이다. 또 $X/A$는 $A$에 속하지 않는 cell들과 점 $[A]$를 cell로 갖는 CW complex이다. $I$가 compact Hausdorff이므로 $I$와의 곱은 quotient map을 보존하고, 따라서 $X\times I$는 $X$의 각각의 $n$-cell $e$마다 $n$-cell $e\times\{0\}$, $e\times\{1\}$과 $(n+1)$-cell $e\times(0,1)$을 갖는 CW complex이다.
+CW complex $X$는 Hausdorff space이다. $n$-cell의 점은 그 cell 안의 작은 공을 이용하여 $X^n$의 다른 점과 분리할 수 있고, $X^{n-1}$의 서로소인 두 열린집합은 각각의 $n$-cell에서 boundary 가까이로 조금 늘려 $X^n$의 서로소인 두 열린집합으로 확장할 수 있기 때문이다. 따라서 compact set의 image인 $\Phi_\alpha(D^n_\alpha)$는 닫힌집합이고, $e^n_\alpha$의 closure와 같다.
+
+CW complex $X$의 cell들의 합집합 $Z$가, $Z$에 속하는 모든 cell의 closure를 포함할 때 $Z$를 $X$의 *subcomplex*라 부른다. $Z$의 subset $C$가 $Z$에 속하는 모든 cell에 대하여 $\Phi_\alpha^{-1}(C)$가 닫혀 있도록 하는 것이라 하자. $Z$에 속하지 않는 $n$-cell에 대해서는 $\Phi_\alpha^{-1}(C)=\varphi_\alpha^{-1}(C\cap X^{n-1})$이므로, 귀납적으로 모든 $\Phi_\alpha^{-1}(C)$가 닫혀 있고 $C$는 $X$의 닫힌집합이다. 특히 $Z$는 $X$의 닫힌집합이고 그 자신이 CW complex이다. CW complex와 그 subcomplex의 pair $(X,A)$를 *CW pair*라 하며, 이는 $n$-skeleton이 $A\cup X^n$인 relative CW complex이다. 또 $X/A$는 $A$에 속하지 않는 cell들과 점 $[A]$를 cell로 갖는 CW complex이다. Base point를 갖는 공간들 $X_\alpha$의 분리합집합에서 base point들을 모두 한 점으로 identify한 공간을 이들의 *wedge sum*이라 부르고 $\bigvee_\alpha X_\alpha$로 적는다. 두 공간의 wedge sum은 $X\vee Y$로 적는다.
+
+Compact Hausdorff space $K$와의 곱은 quotient map을 보존한다. 실제로 quotient map $q:P\rightarrow Q$와 $O\subseteq Q\times K$에 대하여 $W=(q\times\id_K)^{-1}(O)$가 열린집합이라 하고, $(q(x),k)\in O$라 하자. $\{x\}\times L\subseteq W$를 만족하는 $k$의 compact neighborhood $L$을 택하면, $V=\{x'\in P\mid\{x'\}\times L\subseteq W\}$는 $L$이 compact이므로 열린집합이고, $q$의 fiber들의 합집합이므로 $q(V)$는 $Q$의 열린집합이다. $q(V)\times L\subseteq O$이므로 $O$는 $(q(x),k)$의 근방이고, 따라서 $O$는 열린집합이다. 이를 $K=I$에 적용하면 $X\times I$는 $X$의 각각의 $n$-cell $e$마다 $n$-cell $e\times\{0\}$, $e\times\{1\}$과 $(n+1)$-cell $e\times(0,1)$을 갖는 CW complex이다.
 
 CW는 closure-finite와 weak topology의 약자로, 뒤의 것은 둘째 조건이고 앞의 것은 다음 명제이다.
 
@@ -111,7 +115,7 @@ CW complex $X$에 대하여 다음이 성립한다.
 
     $$\begin{gathered}0\rightarrow H^n(X^{n+1};G)\rightarrow H^n(X^n;G)\overset{\delta}{\rightarrow}C^{n+1}_{\mathrm{cell}}(X;G)\\H^{n-1}(X^{n-1};G)\overset{\delta}{\rightarrow}C^n_{\mathrm{cell}}(X;G)\rightarrow H^n(X^n;G)\rightarrow 0\end{gathered}$$
 
-    을 얻고, $C^{n-1}_{\mathrm{cell}}(X;G)\rightarrow H^{n-1}(X^{n-1};G)$ 또한 전사이다. Singular cochain의 coboundary는 $\partial$과의 합성이므로, 이들로부터 만들어지는 합성 $C^{n-1}_{\mathrm{cell}}\rightarrow C^n_{\mathrm{cell}}\rightarrow C^{n+1}_{\mathrm{cell}}$은 $d_n$, $d_{n+1}$과의 합성이고, $H^n(X;G)$는 이 complex의 cohomology이다. 모든 구성은 pair들의 long exact sequence에서 왔으므로 cellular map에 대하여 자연스럽다.
+    을 얻고, $C^{n-1}_{\mathrm{cell}}(X;G)\rightarrow H^{n-1}(X^{n-1};G)$ 또한 전사이다. 한편 evaluation $H^k(-;G)\rightarrow\Hom(H_k(-),G)$은 pair의 connecting homomorphism과 commute한다. 부분공간의 cocycle $\varphi$를 전체 공간의 cochain $\widetilde{\varphi}$로 확장하면 $\delta[\varphi]$는 $\widetilde{\varphi}\circ\partial$이 나타내고, 이것이 relative cycle $c$에서 갖는 값은 $\varphi(\partial c)$이기 때문이다. 따라서 이들로부터 만들어지는 합성 $C^{n-1}_{\mathrm{cell}}\rightarrow C^n_{\mathrm{cell}}\rightarrow C^{n+1}_{\mathrm{cell}}$은 $d_n$, $d_{n+1}$과의 합성이고, $H^n(X;G)$는 이 complex의 cohomology이다. 모든 구성은 pair들의 long exact sequence에서 왔으므로 cellular map에 대하여 자연스럽다.
 4. $\Phi_\alpha$는 pair의 morphism $(D^n,S^{n-1})\rightarrow(X^n,X^{n-1})$이므로, $\partial(e_\alpha^n)\in H_{n-1}(X^{n-1})$은 $S^{n-1}$의 generator의 $\varphi_\alpha$에 의한 image이다. 그 $e^{n-1}_\beta$-성분은 첫째 결과에 의하여 $X^{n-1}/(X^{n-1}\setminus e^{n-1}_\beta)$에서 읽을 수 있고, homeomorphism $D^{n-1}/\partial D^{n-1}\cong S^{n-1}$을 generator들이 대응되도록 고르면 이는 정의에 의하여 $d_{\alpha\beta}$이다.
 :::
 
@@ -199,7 +203,7 @@ $f$가 그러한 함수 $g$와 homotopic하다면, $D^n$을 $s_0$으로 수축�
 
 [보조정리 10](#lem10)에 의하여, pair $(Y,B)$가 $n$-connected인 것은 $B$가 $Y$의 모든 path-component와 만나고 모든 $b\in B$와 $1\leq k\leq n$에 대하여 $\pi_k(Y,B,b)=0$인 것과 같다. 이는 다시 [§호모토피의 계산, ⁋명제 8](/ko/math/algebraic_topology/fibrations#prop8)에 의하여 inclusion $B\hookrightarrow Y$가 $n$-connected인 것과 동치이다. 실제로 inclusion이 $n$-connected이면 $\pi_k(Y,B,b)\rightarrow\pi_{k-1}(B,b)$의 image는 $\pi_{k-1}(B,b)\rightarrow\pi_{k-1}(Y,b)$의 kernel이므로 자명하고, 따라서 $\pi_k(Y,B,b)$의 모든 원소는 $\pi_k(Y,b)$에서 오는데 $\pi_k(B,b)\rightarrow\pi_k(Y,b)$가 전사이므로 이들도 자명하다. 반대 방향은 exact sequence에서 바로 읽을 수 있다.
 
-Homotopic한 두 함수가 homotopy group에 유도하는 homomorphism은 base point의 궤적이 정의하는 path를 따라 base point를 바꾸는 isomorphism만큼만 다르므로, homotopy equivalence는 weak homotopy equivalence이다.
+$Y$의 path $\gamma$가 주어졌을 때, $f:(I^n,\partial I^n)\rightarrow(Y,\gamma(0))$에 대하여 $\partial I^n$ 위의 homotopy $(x,t)\mapsto\gamma(t)$를 [명제 7](#prop7)로 $I^n$에 확장하고 시간 $1$에서의 함수를 취하면 $\pi_n(Y,\gamma(0))\rightarrow\pi_n(Y,\gamma(1))$을 얻는다. 이는 isomorphism이고, 그 inverse는 $\gamma$를 거꾸로 따라간 path가 준다. Homotopic한 두 함수가 homotopy group에 유도하는 homomorphism은 base point의 궤적이 정의하는 path에 대한 이 isomorphism만큼만 다르므로, homotopy equivalence는 weak homotopy equivalence이다.
 
 ::: 보조정리 12 (Compression lemma)
 Relative CW complex $(X,A)$와 pair $(Y,B)$에 대하여, $X\setminus A$가 $k$-cell을 갖는 모든 $k$와 모든 연속함수 $(D^k,\partial D^k)\rightarrow(Y,B)$가 $\partial D^k$에 대하여 relative하게 $B$ 안으로의 함수와 homotopic하다 하자. 그럼 임의의 연속함수 $f:(X,A)\rightarrow(Y,B)$는 $A$에 대하여 relative하게 $B$ 안으로의 함수와 homotopic하다.

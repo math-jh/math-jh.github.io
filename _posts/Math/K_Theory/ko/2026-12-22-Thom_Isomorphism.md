@@ -213,7 +213,7 @@ $k=2$이면 $g(\x)=\x+2$이므로 $\widetilde{K}^0(\RP^{2n+1})\cong\mathbb{Z}/2^
 
 $$\widetilde{K}^0(\Lambda_4^2)\cong\mathbb{Z}/2\oplus\mathbb{Z}/8$$
 
-이다. 반면 $\Lambda_k^n$의 짝수 degree의 cohomology는 $1\leq i\leq n$에 대하여 $H^{2i}(\Lambda_k^n;\mathbb{Z})\cong\mathbb{Z}/k$이므로, 이들의 direct sum은 $\widetilde{K}^0(\Lambda_k^n)$과 order가 같지만 $k=4$, $n=2$일 때 $(\mathbb{Z}/4)^2$으로 서로 isomorphic하지 않다.
+이다. 이를 $\Lambda_k^n\cong S(H^{\otimes k})$의 cohomology와 비교하자. $c_1(H^{\otimes k})=kc_1(H)$이므로 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 5](/ko/math/algebraic_topology/characteristic_classes#thm5)에 의하여, $1\leq i\leq n$일 때 $H^{2i}(\Lambda_k^n;\mathbb{Z})$는 $kc_1(H)$를 곱하는 $H^{2i-2}(\CP^n;\mathbb{Z})\rightarrow H^{2i}(\CP^n;\mathbb{Z})$의 cokernel $\mathbb{Z}/k$이다. 이들의 direct sum은 $\widetilde{K}^0(\Lambda_k^n)$과 order가 같지만 $k=4$, $n=2$일 때 $(\mathbb{Z}/4)^2$으로 서로 isomorphic하지 않다.
 :::
 
 ---

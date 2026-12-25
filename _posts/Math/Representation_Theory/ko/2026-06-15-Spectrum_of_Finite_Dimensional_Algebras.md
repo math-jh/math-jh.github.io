@@ -106,9 +106,9 @@ $$\chi:A\xrightarrow{\ \pi\ } A/\mathfrak{m}\xrightarrow{\ \cong\ } k$$
 
 ## 동시 일반화고유공간 분해
 
-이제 우리는 commutative한 경우의 주된 정리로 향한다. $A$가 commutative이면 $\{M_a\}_{a\in A}$는 가환 연산자족이고, $k$가 algebraically closed이면 이 족은 동시에 삼각화될 수 있어 좋은 분해를 가진다. 그 분해의 색인이 정확히 character임을 보이는 것이 목표이다.
+이제 우리는 commutative한 경우의 주된 정리로 향한다. $A$가 commutative이면 $\{M_a\}_{a\in A}$는 가환 연산자족이고, $k$가 algebraically closed이면 $A$를 모든 $M_a$의 generalized eigenspace들로 동시에 분해할 수 있다. 그 분해의 색인이 정확히 character임을 보이는 것이 목표이다.
 
-준비로 한 가지 선형대수학적 사실을 정리한다. 유한차원 벡터공간 위의 가환 연산자족이 algebraically closed field 위에서 *동시 삼각화 가능*, 곧 적당한 basis에 대하여 모든 연산자가 동시에 상삼각행렬로 표현된다는 것은 표준적인 결과이다. 단일 연산자의 경우 algebraically closed field 위에서 고유값이 존재하여 삼각화가 가능하고, 가환족의 경우 공통 고유벡터의 존재로부터 차원에 대한 귀납법으로 동시 삼각화가 따라온다. 동시 삼각화가 주어지면, 각 연산자 $M_a$의 대각성분들은 그 고유값들이며, 가환성으로 인해 같은 대각위치에 놓이는 고유값들의 모임은 $a$에 대한 함수 $\lambda:A\rightarrow k$를 정의한다. 이러한 함수 $\lambda$로 색인되는 부분공간이 다음의 simultaneous generalized eigenspace이다.
+준비로 한 가지 선형대수학적 사실을 정리한다. $k$가 algebraically closed이면 유한차원 벡터공간은 그 위의 단일 연산자 $T$의 generalized eigenspace들의 direct sum이다 ([\[선형대수학\] §조르당 표준형, ⁋정리 6](/ko/math/linear_algebra/Jordan_canonical_form#thm6)). 연산자 $S$가 $T$와 commute하면 $(T-c\id)^nx=0$일 때 $(T-c\id)^nSx=S(T-c\id)^nx=0$이므로, $S$는 $T$의 각 generalized eigenspace를 보존한다. 따라서 가환 연산자족이 주어지면 한 연산자의 generalized eigenspace들로 공간을 나눈 뒤, 각 조각을 다른 연산자의 generalized eigenspace들로 다시 나눌 수 있다. 모든 $M_a$가 고유값을 하나씩만 가지는 조각에 이르면 그 고유값들은 $a$에 대한 함수 $\lambda:A\rightarrow k$를 정의한다. 이러한 함수 $\lambda$로 색인되는 부분공간이 다음의 simultaneous generalized eigenspace이다.
 
 ::: 정의 7
 유한차원 commutative $k$-algebra $A$와 함수 $\lambda:A\rightarrow k$에 대하여,
@@ -128,13 +128,17 @@ $$A=\bigoplus_{\lambda} A_\lambda$$
 이 성립한다. 여기서 합은 $A_\lambda\neq 0$인 함수 $\lambda:A\rightarrow k$들에 대하여 취하며, 이러한 $\lambda$들은 정확히 $A$의 character들이다. 따라서 각 $a\in A$에 대하여 연산자 $M_a$의 고유값들의 집합은 $\{\chi(a)\mid \chi\text{ is a character of }A\}$이다.
 :::
 ::: 증명
-**분해의 존재.** $\{M_a\}_{a\in A}$는 [명제 2](#prop2){: data-lid="0392a" }의 논의에 의하여 서로 commute하는 연산자족이다. $k$가 algebraically closed이므로 이 족은 동시 삼각화 가능하다. 동시 삼각화 basis를 택하여 각 $M_a$를 상삼각행렬로 보면, 그 대각성분들이 $M_a$의 고유값이다. 같은 대각위치 $i$에 대응하는 고유값을 $a$에 대한 함수로 모으면 함수 $\lambda_i:A\rightarrow k$를 얻는다. 서로 다른 $\lambda_i$들을 $\lambda^{(1)},\ldots,\lambda^{(r)}$이라 하자.
+**분해의 존재.** $\{M_a\}_{a\in A}$는 [명제 2](#prop2){: data-lid="0392a" }의 논의에 의하여 서로 commute하는 연산자족이다. 모든 $M_a$에 의하여 보존되는 nonzero 부분공간들로의 direct sum decomposition
 
-각 $\lambda^{(s)}$에 대하여 $A_{\lambda^{(s)}}$가 $A$의 부분공간임은 정의로부터 명백하다. 또한 단일 연산자에 대한 generalized eigenspace 분해를 가환족에 적용하면 (각 $M_a$가 다른 모든 $M_b$와 commute하므로 서로의 generalized eigenspace를 보존한다), 벡터공간 $A$는 simultaneous generalized eigenspace들의 direct sum
+$$A=W_1\oplus\cdots\oplus W_m$$
+
+을 생각하자. $A$ 하나로 이루어진 분해가 그 예이고 항상 $m\leq\dim A$이므로, $m$이 최대인 것을 택할 수 있다. 그럼 각 $W_i$ 위에서 모든 $M_a$는 고유값을 하나만 가진다. $W_i\neq 0$이고 $k$가 algebraically closed이므로 고유값은 적어도 하나 있다. 만일 어떤 $M_a\vert_{W_i}$가 서로 다른 고유값을 둘 이상 가지면 $W_i$는 둘 이상의 nonzero generalized eigenspace들의 direct sum이고, 이들은 $M_a$와 commute하는 모든 $M_b$에 의하여 보존되므로 $m$의 최대성에 모순이다. 이 유일한 고유값을 $\lambda_i(a)$로 적으면 함수 $\lambda_i:A\rightarrow k$를 얻고, $M_a\vert_{W_i}-\lambda_i(a)\id$는 nilpotent이므로 $W_i\subseteq A_{\lambda_i}$이다. 서로 다른 $\lambda_i$들을 $\lambda^{(1)},\ldots,\lambda^{(r)}$이라 하자.
+
+이제 임의의 함수 $\lambda:A\rightarrow k$와 nonzero 원소 $x\in A_\lambda$를 택하고, 위 분해에 따라 $x=\sum_ix_i$로 적자. 각 $W_i$가 $M_a$에 의하여 보존되므로 $(M_a-\lambda(a)\id_A)^{\dim A}x=0$의 $W_i$-성분은 $(M_a-\lambda(a)\id_A)^{\dim A}x_i=0$이다. 따라서 $x_i\neq 0$이면 모든 $a$에 대하여 $\lambda(a)$는 $M_a\vert_{W_i}$의 고유값이고, 곧 $\lambda=\lambda_i$이다. 이로부터 $A_\lambda\neq 0$인 함수 $\lambda$는 $\lambda^{(1)},\ldots,\lambda^{(r)}$뿐이고, $A_{\lambda^{(s)}}$는 $\lambda_i=\lambda^{(s)}$인 $W_i$들의 direct sum임을 안다. 따라서
 
 $$A=\bigoplus_{s=1}^r A_{\lambda^{(s)}}$$
 
-으로 분해되며, 위에 나타나지 않는 다른 함수 $\lambda$에 대해서는 $A_\lambda=0$이다. 실제로 $A_\lambda\neq 0$이려면 어떤 공통 일반화고유벡터가 모든 $a$에 대해 고유값 $\lambda(a)$를 가져야 하는데, 동시 삼각화에서 나타나는 공통 고유값의 묶음은 정확히 $\lambda^{(1)},\ldots,\lambda^{(r)}$뿐이기 때문이다.
+이다.
 
 **각 $\lambda^{(s)}$는 character.** 이제 고정된 $\lambda=\lambda^{(s)}$가 $A_\lambda\neq 0$을 만족한다 하고, $\lambda$가 character임을 보이자. 블록 $A_\lambda$ 위에서 각 $M_a$는 $A_\lambda$를 보존하므로 그 restriction $M_a\vert_{A_\lambda}$를 생각할 수 있고, 정의에 의하여 $M_a\vert_{A_\lambda}-\lambda(a)\id$은 nilpotent이다. 따라서
 
@@ -144,7 +148,7 @@ $$M_a\vert_{A_\lambda}=\lambda(a)\id+N_a,\qquad N_a:=M_a\vert_{A_\lambda}-\lambd
 
 $$M_{\alpha a+b}\vert_{A_\lambda}=\alpha M_a\vert_{A_\lambda}+M_b\vert_{A_\lambda}=(\alpha\lambda(a)+\lambda(b))\id+(\alpha N_a+N_b)$$
 
-이고 우변의 nilpotent part $\alpha N_a+N_b$은 $\lambda(\alpha a+b)\id$을 뺀 나머지여야 하므로, 일반화고유값의 유일성으로부터 $\lambda(\alpha a+b)=\alpha\lambda(a)+\lambda(b)$이다.
+이다. 서로 commute하는 nilpotent 연산자들의 $k$-선형결합과 곱은 다시 nilpotent이므로 $\alpha N_a+N_b$는 nilpotent이고, 정의에 의하여 $M_{\alpha a+b}\vert_{A_\lambda}-\lambda(\alpha a+b)\id$ 또한 nilpotent이다. 두 연산자는 commute하므로 그 차 $\bigl(\lambda(\alpha a+b)-\alpha\lambda(a)-\lambda(b)\bigr)\id$도 nilpotent이고, 따라서 $\lambda(\alpha a+b)=\alpha\lambda(a)+\lambda(b)$이다.
 
 곱셈을 보존함을 보이자. 블록 위에서
 
@@ -153,7 +157,7 @@ M_{ab}\vert_{A_\lambda}&=M_a\vert_{A_\lambda}M_b\vert_{A_\lambda}=(\lambda(a)\id
 &=\lambda(a)\lambda(b)\id+\bigl(\lambda(a)N_b+\lambda(b)N_a+N_aN_b\bigr)
 \end{aligned}$$
 
-이다. 여기서 $N_a,N_b$가 서로 commute하는 nilpotent이므로 $\lambda(a)N_b+\lambda(b)N_a+N_aN_b$ 또한 nilpotent이다. 서로 commute하는 nilpotent 연산자들의 $k$-선형결합과 곱은 다시 nilpotent이기 때문이다. 그런데 정의에 의하여 $M_{ab}\vert_{A_\lambda}-\lambda(ab)\id$ 역시 nilpotent이므로, 두 표현
+이다. 여기서 $N_a,N_b$가 서로 commute하는 nilpotent이므로 $\lambda(a)N_b+\lambda(b)N_a+N_aN_b$ 또한 nilpotent이다. 그런데 정의에 의하여 $M_{ab}\vert_{A_\lambda}-\lambda(ab)\id$ 역시 nilpotent이므로, 두 표현
 
 $$M_{ab}\vert_{A_\lambda}=\lambda(ab)\id+(\text{nilpotent})=\lambda(a)\lambda(b)\id+(\text{nilpotent})$$
 
@@ -161,7 +165,7 @@ $$M_{ab}\vert_{A_\lambda}=\lambda(ab)\id+(\text{nilpotent})=\lambda(a)\lambda(b)
 
 **역으로 모든 character가 나타남.** $\chi$를 $A$의 임의의 character라 하자. $1=\sum_{s=1}^r x_s$를 위 분해에 따라 성분별로 쓰면 $\chi(1)=1$이므로 적당한 $s$에 대하여 $\chi(x_s)\neq 0$이고, 이 $x=x_s\in A_{\lambda^{(s)}}$를 고정한다. $\lambda=\lambda^{(s)}$라 두고 임의의 $a\in A$를 택하면 $M_a-\lambda(a)\id_A=M_{a-\lambda(a)1}$이므로, $A_\lambda$의 정의는 $(a-\lambda(a)1)^{\dim A}x=0$을 뜻한다. 여기에 $\chi$를 적용하면 $\chi$가 곱셈과 $k$-선형성을 보존하므로 $(\chi(a)-\lambda(a))^{\dim A}\chi(x)=0$이고, $\chi(x)\neq 0$이며 $k$가 field이므로 $\chi(a)=\lambda(a)$이다. 이것이 모든 $a$에 대해 성립하므로 $\chi=\lambda^{(s)}$이다. 결국 $A_\lambda\neq 0$인 $\lambda$들의 집합은 character들의 집합과 일치한다.
 
-**고유값에 관한 결론.** 동시 삼각화에서 $M_a$의 대각성분, 곧 고유값들은 정확히 $\lambda^{(1)}(a),\ldots,\lambda^{(r)}(a)$이고, 이들이 character들에서의 값 $\chi(a)$이므로 $M_a$의 고유값 집합은 $\{\chi(a)\mid \chi\text{ character}\}$이다.
+**고유값에 관한 결론.** $M_a$는 각 $A_{\lambda^{(s)}}$를 보존하고 그 위에서 $\lambda^{(s)}(a)$만을 고유값으로 가지므로, $M_a$의 고유값들은 정확히 $\lambda^{(1)}(a),\ldots,\lambda^{(r)}(a)$이다. 이들은 character들의 $a$에서의 값이므로 $M_a$의 고유값 집합은 $\{\chi(a)\mid \chi\text{ is a character of }A\}$이다.
 :::
 
 정리 8은 추상적인 대수의 원소 $a$를 연산자 $M_a$로 실현했을 때, 그 고유값들이 character들의 값으로 완전히 결정됨을 말해 준다. 이는 단일 연산자의 고유값 이론을 대수 전체의 character 이론으로 일반화한 것으로 볼 수 있다. 다음 절에서 우리는 이 분해를 더 정교하게 다듬어, 분해가 대수적으로도 곱대수 구조를 준다는 것을 본다.
@@ -236,10 +240,10 @@ $k$가 algebraically closed이고 $A$가 유한차원 commutative $k$-algebra이
 지금까지의 사전을 기하학적인 언어로 다시 쓰면, character들은 대수의 <em-ko>점</em-ko>을 이루고 대수는 그 점들 위의 function ring처럼 행동한다.
 
 ::: 정의 12
-유한차원 commutative $k$-algebra $A$에 대하여, $A$의 character들의 집합을 $A$의 *maximal spectrum<sub>극대 스펙트럼</sub>* $\MaxSpec A$라 부른다.
+유한차원 commutative $k$-algebra $A$에 대하여, $A$의 maximal ideal들의 집합을 $A$의 *maximal spectrum<sub>극대 스펙트럼</sub>* $\MaxSpec A$라 부른다.
 :::
 
-$k$가 algebraically closed일 때, [명제 6](#prop6){: data-lid="5jhoa" }에 의하여 $\MaxSpec A$는 $A$의 maximal ideal들의 집합과 동일시되며, [따름정리 9](#cor9){: data-lid="wca6e" }에 의하여 유한집합이다. 각 점 $\chi\in\MaxSpec A$에는 $\dim A_\chi$라는 양의 정수가 따라붙는데, 이를 점 $\chi$의 *multiplicity*라 부른다. 그럼 $\dim A=\sum_\chi\dim A_\chi$는 점들의 multiplicity를 모두 합한 것이다. 각 원소 $a\in A$는 character에서의 값들을 통해 $\MaxSpec A$ 위의 함수로 볼 수 있으며, 이를 정식화하면 다음을 얻는다.
+$k$가 algebraically closed일 때, [명제 6](#prop6){: data-lid="5jhoa" }에 의하여 $\MaxSpec A$는 $A$의 character들의 집합과 동일시되며, [따름정리 9](#cor9){: data-lid="wca6e" }에 의하여 유한집합이다. 각 점 $\chi\in\MaxSpec A$에는 $\dim A_\chi$라는 양의 정수가 따라붙는데, 이를 점 $\chi$의 *multiplicity*라 부른다. 그럼 $\dim A=\sum_\chi\dim A_\chi$는 점들의 multiplicity를 모두 합한 것이다. 각 원소 $a\in A$는 character에서의 값들을 통해 $\MaxSpec A$ 위의 함수로 볼 수 있으며, 이를 정식화하면 다음을 얻는다.
 
 ::: 명제 13
 $k$가 algebraically closed이고 $A$가 유한차원 commutative $k$-algebra라 하자. 평가사상
@@ -256,7 +260,7 @@ Kernel을 계산하자. $\ev(a)=0$인 것은 모든 character $\chi$에 대하�
 그러므로 $\ev$이 injective인 것은 $A$에 nonzero nilpotent가 없는 것, 곧 $A$가 reduced인 것과 동치이다. 마지막으로 $A$가 reduced이면 [명제 11](#prop11){: data-lid="kebq3" }에 의하여 character의 개수가 $\dim A$와 같으므로 $\dim k^{\MaxSpec A}=\dim A$이고, injective인 $\ev$은 차원 비교에 의하여 isomorphism이다.
 :::
 
-명제 13은 reduced인 유한차원 가환대수가 정확히 그 유한한 점집합 $\MaxSpec A$ 위의 $k$-값 function ring임을 말해 준다. 이는 commutative Banach algebra에 대한 Gelfand representation의 유한차원 대수적 판본으로, character를 점으로, 대수의 원소를 점 위의 함수로 보는 관점을 정당화한다. Nilpotent가 존재하는 일반적인 경우에는 $\ev$이 nilradical만큼의 정보를 잃으며, 그 손실분이 각 점 위의 nilpotent 두께 $\mathfrak{n}_\chi$로 나타난다.
+명제 13은 reduced인 유한차원 가환대수가 정확히 그 유한한 점집합 $\MaxSpec A$ 위의 $k$-값 function ring임을 말해 준다. 이로써 character를 점으로, 대수의 원소를 점 위의 함수로 볼 수 있다. Nilpotent가 존재하는 일반적인 경우에는 $\ev$이 nilradical만큼의 정보를 잃으며, 그 손실분이 각 점 위의 nilpotent 두께 $\mathfrak{n}_\chi$로 나타난다.
 
 ## 예시
 
@@ -285,7 +289,7 @@ $$M_\sigma=\begin{pmatrix}0&0\\1&0\end{pmatrix}$$
 
 으로 nilpotent이며 대각화 불가능하다. $\sigma$ 자체가 nonzero nilpotent이므로 $A$는 reduced가 아니다. 그러나 [정리 8](#thm8){: data-lid="esv0c" }에 따라 $M_\sigma$의 유일한 고유값은 여전히 $0=\chi(\sigma)$이다. 즉 character가 고유값 정보를 잃지 않으면서도, 대각화 가능성이라는 추가 정보는 nilpotent 두께 $\mathfrak{n}_\chi=k\sigma$에 담겨 있다.
 
-반면 $\operatorname{char}k\neq 2$인 $k$ 위에서 $c\neq 0$에 대해 $A=k[\sigma]/(\sigma^2-c)$를 생각하면, $\sigma^2-c=(\sigma-\sqrt{c})(\sigma+\sqrt{c})$이 서로 다른 두 root를 가지므로
+반면 $\operatorname{char}k\neq 2$인 $k$ 위에서 $\sqrt{c}\in k$인 $c\neq 0$에 대해 $A=k[\sigma]/(\sigma^2-c)$를 생각하면, $\sigma^2-c=(\sigma-\sqrt{c})(\sigma+\sqrt{c})$이 서로 다른 두 root를 가지므로
 
 $$A\cong k\times k$$
 
@@ -310,9 +314,7 @@ $$\mathbb{C}[\mathbb{Z}/n]\cong\mathbb{C}^n$$
 
 ## 비가환 방향과 응용
 
-지금까지 우리는 commutativity를 본질적으로 사용하여, regular representation의 모든 블록이 하나의 character로 색인되는 simultaneous generalized eigenspace로 떨어진다는 것을 보았다. Commutativity를 떼면 그림은 더 풍부해진다. Semisimple algebra의 일반론에 따르면, algebraically closed field 위의 유한차원 semisimple algebra는 matrix algebra들의 곱 $\prod_i\Mat_{n_i}(k)$으로 분해된다. 우리가 다룬 commutative reduced인 경우는 모든 $n_i=1$인, 곧 모든 블록이 $1\times 1$인 가장 단순한 구석에 해당한다. 한편 $\operatorname{char}k\nmid\lvert G\rvert$인 경우 Maschke의 정리에 의해 group algebra $k[G]$가 semisimple이 되고 ([§유한군의 표현론, ⁋따름정리 7](/ko/math/representation_theory/representations_of_finite_groups#cor7){: data-lid="qhaqz" }), 이로부터 유한군의 표현론이 회복된다. $G$가 abelian이면 $k[G]$가 commutative이므로 모든 irreducible representation이 $1$차원이고, 이는 [예시 16](#ex16){: data-lid="kqxg4" }에서 본 것처럼 우리의 commutative 이론으로 완전히 설명된다.
-
-이 사전은 표현론 바깥에서도 같은 모습으로 나타난다. 예컨대 적당히 localize한 유한차원 가환 양자 cohomology ring의 maximal spectrum은 유한개의 점으로 이루어지며, 그 점들은 양자 곱셈 연산자들의 동시 고유값에 해당한다. 이는 regular representation의 simultaneous generalized eigenspace 분해라는 우리의 이야기가 그대로 적용되는 한 사례이다.
+지금까지 우리는 commutativity를 본질적으로 사용하여, regular representation의 모든 블록이 하나의 character로 색인되는 simultaneous generalized eigenspace로 떨어진다는 것을 보았다. Commutativity를 떼면 그림은 더 풍부해진다. Algebraically closed field $k$ 위의 유한차원 semisimple algebra는 matrix algebra들의 곱 $\prod_i\Mat_{n_i}(k)$로 분해된다. [\[환론\] §아틴-웨더번 정리, ⁋정리 11](/ko/math/ring_theory/artin_wedderburn#thm11)에 의하여 이러한 algebra는 division ring $D_i$들에 대한 $\prod_i\Mat_{n_i}(D_i)$ 꼴이고, 각 $D_i$는 $k$ 위에서 유한차원이어서 임의의 $x\in D_i$에 대하여 $k[x]$가 $k$의 finite extension, 곧 $k$ 자신이므로 $D_i=k$이기 때문이다. 우리가 다룬 commutative reduced인 경우는 모든 $n_i=1$인, 곧 모든 블록이 $1\times 1$인 가장 단순한 구석에 해당한다. 한편 $\operatorname{char}k\nmid\lvert G\rvert$이면 group algebra $k[G]$는 semisimple이다. $V$가 유한차원 $k[G]$-module이고 $W$가 그 submodule일 때, $k$-linear projection $\pi:V\rightarrow W$를 평균낸 $\frac{1}{\lvert G\rvert}\sum_{g\in G}g\pi g^{-1}$은 $W$ 위에서 항등사상인 $k[G]$-linear map $V\rightarrow W$이고, 그 kernel이 $W$의 complement가 되기 때문이다. $k=\mathbb{C}$인 경우가 [§유한군의 표현론, ⁋따름정리 7](/ko/math/representation_theory/representations_of_finite_groups#cor7){: data-lid="qhaqz" }이며, 이로부터 유한군의 표현론이 회복된다. $k$가 algebraically closed이고 $G$가 abelian이면 $k[G]$가 commutative이므로 모든 irreducible representation이 $1$차원이고, 이는 [예시 16](#ex16){: data-lid="kqxg4" }에서 본 것처럼 우리의 commutative 이론으로 완전히 설명된다.
 
 ---
 

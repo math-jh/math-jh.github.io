@@ -115,7 +115,7 @@ $$\frac{\partial y^m}{\partial x^j}(x(p))=0\quad(j<m),\qquad \frac{\partial y^m}
 
 $$\frac{\partial y^m}{\partial x^m}(x(p))=\lim_{t\rightarrow0^+}\frac{(y^m\circ x^{-1})(x(p)+te_m)-0}{t}\geq0$$
 
-이다. 그런데 [명제 3](#prop3){: data-lid="stoo3" }의 증명에서 살펴본 것과 같이 $D\tau(x(p))$는 invertible이므로, 마지막 행이 $(0,\ldots,0,\partial y^m/\partial x^m)$인 행렬의 행렬식
+이다. 한편 $\tau$와 그 역함수 $\sigma=x\circ y^{-1}$의 $C^\infty$ 확장 $\tilde{\tau}$, $\tilde{\sigma}$를 각각 $x(p)$와 $y(p)$의 근방에서 택하면, $\tilde{\sigma}\circ\tilde{\tau}$는 $x(p)$의 근방과 $\mathbb{H}^m$의 교집합 위에서 identity와 같다. [정의 1](#def1) 뒤에서 본 것과 같이 $x(p)$에서의 편미분은 $\mathbb{H}^m$ 위의 값으로 결정되므로 $D\tilde{\sigma}(y(p))\circ D\tilde{\tau}(x(p))=\id$이고, 따라서 $D\tau(x(p))$는 invertible이다. 그럼 마지막 행이 $(0,\ldots,0,\partial y^m/\partial x^m)$인 행렬의 행렬식
 
 $$\det D\tau(x(p))=\frac{\partial y^m}{\partial x^m}(x(p))\cdot\det\left(\frac{\partial y^i}{\partial x^j}\right)_{1\leq i,j\leq m-1}(x(p))$$
 
@@ -128,7 +128,7 @@ $$\det D\tau(x(p))=\frac{\partial y^m}{\partial x^m}(x(p))\cdot\det\left(\frac{\
 
 $\interior M$은 boundary가 없는 $m$차원 manifold이므로, 우리는 $M$이 *orientable*이라는 것을 $\interior M$이 orientable인 것으로, $M$의 *orientation*을 $\interior M$의 orientation으로 정의한다. ([§향, ⁋정의 1](/ko/math/manifolds/orientation#def1){: data-lid="ahnlu" }, 그리고 connected 가정에 대해서는 아래의 [참고 10](#rmk10){: data-lid="tweq8" }을 보라.) 또, $M$의 chart $(U,x)$가 *positively oriented*라는 것은 그 restriction $(U\cap\interior M,x)$가 [§향, ⁋명제 2](/ko/math/manifolds/orientation#prop2){: data-lid="m3igm" }의 의미에서 주어진 orientation과 호환되는 것, 즉 $\dd{x}^1\wedge\cdots\wedge \dd{x}^m$이 $U\cap\interior M$ 위에서 선택된 component에 들어가는 것이다.
 
-$m\geq 2$라면 oriented manifold with boundary $M$은 항상 positively oriented chart들로 덮을 수 있다. Chart가 positively oriented가 아니라면 $x^1$의 부호를 바꾼 chart $(U,(-x^1,x^2,\ldots,x^m))$가 여전히 $\mathbb{H}^m$의 열린집합으로 가는 chart이면서 orientation이 뒤집히기 때문이다. 반면 $m=1$인 경우에는 이러한 조작이 불가능한데, 부호를 바꿀 수 있는 좌표가 마지막 좌표 $x^1$ 뿐이고 이것의 부호를 바꾸면 chart가 $\mathbb{H}^1$을 벗어나기 때문이다. 실제로 $[0,1]$의 양 끝점을 모두 $\mathbb{H}^1$-chart로 덮으면 두 chart의 orientation은 반드시 반대가 된다. 이러한 이유로 $m=1$인 경우에는 negatively oriented chart도 함께 사용하되, 적분 등을 정의할 때 부호를 붙여 사용한다.
+$m\geq 2$라면 oriented manifold with boundary $M$은 항상 positively oriented chart들로 덮을 수 있다. 우선 chart의 정의역을 줄여 그 image가 열린 공이거나 열린 공과 $\mathbb{H}^m$의 교집합이도록 하면 $U\cap\interior M$은 connected이고, 따라서 $\dd{x}^1\wedge\cdots\wedge \dd{x}^m$은 $U\cap\interior M$ 전체에서 하나의 component에 들어간다. 이러한 chart가 positively oriented가 아니라면 $x^1$의 부호를 바꾼 chart $(U,(-x^1,x^2,\ldots,x^m))$가 여전히 $\mathbb{H}^m$의 열린집합으로 가는 chart이면서 orientation이 뒤집히기 때문이다. 반면 $m=1$인 경우에는 이러한 조작이 불가능한데, 부호를 바꿀 수 있는 좌표가 마지막 좌표 $x^1$ 뿐이고 이것의 부호를 바꾸면 chart가 $\mathbb{H}^1$을 벗어나기 때문이다. 실제로 $[0,1]$의 양 끝점을 모두 $\mathbb{H}^1$-chart로 덮으면 두 chart의 orientation은 반드시 반대가 된다. 이러한 이유로 $m=1$인 경우에는 negatively oriented chart도 함께 사용하되, 적분 등을 정의할 때 부호를 붙여 사용한다.
 
 ::: 명제 8
 $M$이 oriented manifold with boundary라 하고 $m\geq 2$라 하자. 그럼 $M$의 positively oriented chart들을 [명제 4](#prop4){: data-lid="m7qn7" }에서와 같이 제한하여 얻은 $\partial M$의 chart들
@@ -141,7 +141,7 @@ $$\bigl(U\cap\partial M,\ (x^1,\ldots,x^{m-1})\vert_{\partial M}\bigr)$$
 두 positively oriented chart의 transition $\tau$와 경계점에서의 그 restriction을 생각하자. $\partial M$ 위에서의 transition의 Jacobian matrix는 정확히 $\bigl(\partial y^i/\partial x^j\bigr)_{1\leq i,j\leq m-1}$이고, [보조정리 7](#lem7){: data-lid="xgi61" }에 의하여 이 행렬의 행렬식은 $\det D\tau$와 같은 부호를 갖는다. 한편 두 chart가 positively oriented이므로 $\det D\tau$는 interior에 대응하는 점들에서 양수이고, 연속성에 의해 경계점에서도 음이 아니며, $D\tau$가 invertible이므로 경계점에서 양수이다. 따라서 위의 행렬식도 양수이다.
 :::
 
-다만 Stokes 정리의 부호를 맞추기 위해서는 [명제 8](#prop8){: data-lid="jku1i" }의 orientation을 그대로 쓰는 대신 다음과 같이 수정하는 것이 표준적이다. 점 $p\in\partial M$에서, outward vector $\nu$를 맨 앞에 둔 ordered basis $(\nu,v_1,\ldots,v_{m-1})$ ($v_i\in T_p\partial M$)가 $M$의 orientation에 대해 positively oriented일 때 $(v_1,\ldots,v_{m-1})$이 positively oriented이도록 $\partial M$의 orientation을 잡는 것이다. Positively oriented chart $(U,x)$에서 $\nu=-\partial/\partial x^m$으로 택하고 행렬식을 계산하면
+다만 Stokes 정리의 부호를 맞추기 위해서는 [명제 8](#prop8){: data-lid="jku1i" }의 orientation을 그대로 쓰는 대신 다음과 같이 수정하는 것이 표준적이다. 점 $p\in\partial M$에서, outward vector $\nu$를 맨 앞에 둔 ordered basis $(\nu,v_1,\ldots,v_{m-1})$ ($v_i\in T_p\partial M$)가 $M$의 orientation에 대해 positively oriented일 때 $(v_1,\ldots,v_{m-1})$이 positively oriented이도록 $\partial M$의 orientation을 잡는 것이다. 여기서 $T_pM$의 ordered basis $(w_1,\ldots,w_m)$이 positively oriented라는 것은 positively oriented chart $(U,x)$에 대하여 $(\dd{x}^1\wedge\cdots\wedge \dd{x}^m)_p(w_1,\ldots,w_m)>0$인 것이다. Positively oriented chart $(U,x)$에서 $\nu=-\partial/\partial x^m$으로 택하고 행렬식을 계산하면
 
 $$\det\bigl[-e_m\ e_1\ \cdots\ e_{m-1}\bigr]=(-1)^m$$
 

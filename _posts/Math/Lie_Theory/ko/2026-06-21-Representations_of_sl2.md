@@ -132,7 +132,7 @@ $$ef\cdot v_j=(j+1)e\cdot v_{j+1}=(j+1)(n-j)v_j,\qquad fe\cdot v_j=(n-j+1)f\cdot
 
 ## 완전가약성
 
-Irreducible representation의 분류는 임의의 representation을 irreducible representation들로 분해할 수 있을 때에 비로소 완결된 그림을 준다. $\SL(2;\mathbb{C})$는 compact가 아니므로 invariant inner product를 적분으로 평균내는 unitarian trick을 직접 쓸 수 없고, 따라서 완전가약성은 별도의 논증을 요구한다. 우리는 [§보편 포락 대수, ⁋예시 12](/ko/math/lie_theory/universal_enveloping_algebra#ex12){: data-lid="po162" }에서 정의된 Casimir element를 사용한다.
+Irreducible representation의 분류는 임의의 representation을 irreducible representation들로 분해할 수 있을 때에 비로소 완결된 그림을 준다. $\SL(2;\mathbb{C})$는 compact가 아니므로 이 group 위에서 inner product를 적분으로 평균내어 invariant inner product를 얻을 수는 없다. Compact group $\SU(2)$로 옮겨 평균내는 unitarian trick을 쓸 수도 있지만, 여기서는 대수적인 증명을 택한다. 우리는 [§보편 포락 대수, ⁋예시 12](/ko/math/lie_theory/universal_enveloping_algebra#ex12){: data-lid="po162" }에서 정의된 Casimir element를 사용한다.
 
 ::: 정의 7
 $\sl_2$-representation $V$ 위에서, [§보편 포락 대수, ⁋예시 12](/ko/math/lie_theory/universal_enveloping_algebra#ex12){: data-lid="u77h7" }의 Casimir element $\Omega=ef+fe+h^2/2$가 정의하는 연산자

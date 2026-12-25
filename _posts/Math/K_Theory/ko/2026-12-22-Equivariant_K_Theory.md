@@ -17,7 +17,7 @@ published: false
 
 공간 $X$에 group $G$가 작용할 때, 이 작용과 호환되는 vector bundle만으로 $K$-group을 만들면 $X$의 $K$-theory와 $G$의 representation theory를 함께 담는 invariant를 얻는다. 같은 목적으로 정의된 equivariant cohomology는 homotopy quotient $X_G$의 cohomology였지만 ([\[토릭 기하학\] §동변 코호몰로지, ⁋정의 1](/ko/math/toric_geometry/equivariant_cohomology#def1)), $K$-theory에서는 vector bundle을 직접 다룰 수 있으므로 $X_G$를 거칠 필요가 없다. 이 글의 마지막 절에서 살펴볼 completion theorem은 이 두 접근 사이의 차이를 정확히 말해 준다.
 
-이 글에서 $G$는 compact Lie group이다. 특히 finite group은 discrete topology를 주어 여기에 포함된다. $X$는 $G$가 연속적으로 작용하는 compact Hausdorff space이며, 이를 *compact $G$-space*라 부른다. $G$의 representation은 유한차원 complex representation을 뜻한다. $G$ 위의 Haar measure는 전체 부피가 $1$이도록 정한다.
+이 글에서 $G$는 compact Lie group이다. 특히 finite group은 discrete topology를 주어 여기에 포함된다. $X$는 $G$가 연속적으로 작용하는 compact Hausdorff space이며, 이를 *compact $G$-space*라 부른다. $G$의 representation은 유한차원 complex representation을 뜻한다. $G$ 위에는 왼쪽과 오른쪽 translation에 대하여 모두 invariant이고 전체 부피가 $1$인 regular Borel measure가 유일하게 존재한다. 이를 *Haar measure*라 부르며, $G$ 위의 적분은 모두 이 measure에 대한 것이다.
 
 ## Equivariant vector bundle
 
@@ -47,14 +47,16 @@ Compact $G$-space $X$와 $G$-invariant closed subset $A$, 그리고 $X$ 위의 $
 
     로 두면 $\overline{s}$는 $G$-equivariant continuous section이고, $A$ 위에서는 $g\cdot s(g^{-1}x)=s(x)$이므로 원래의 section과 같다.
 2. Isomorphism $E\vert_A\rightarrow F\vert_A$는 $G$-vector bundle $\Hom(E,F)$의 $A$ 위의 equivariant section이므로, 첫째 결과에 의하여 $X$ 위의 equivariant section으로 확장된다. 그 값이 가역인 점들의 집합은 $A$를 포함하는 $G$-invariant open subset이다.
-3. $G$는 continuous section들의 Banach space $\Gamma(X,E)$에 $(gs)(x)=g\cdot s(g^{-1}x)$로 연속적으로 작용하고, Peter–Weyl 정리에 의하여 유한차원 $G$-invariant subspace에 속하는 section들은 $\Gamma(X,E)$에서 dense이다. 각각의 점 $x$에 대하여 $E_x$에서의 값이 basis를 이루는 유한 개의 section을 잡으면, 이들을 충분히 가까운 section으로 바꾸어도 $x$에서의 값은 basis이므로 이들이 모두 유한차원 $G$-invariant subspace $V_x\subseteq\Gamma(X,E)$에 속하도록 할 수 있다. 그럼 $V_x$의 section들은 $x$의 적당한 근방의 모든 점에서 fiber를 생성한다. $X$가 compact이므로 유한 개의 $V_x$의 합 $V$를 잡아 equivariant morphism
+3. $G$는 continuous section들의 Banach space $\Gamma(X,E)$에 $(gs)(x)=g\cdot s(g^{-1}x)$로 연속적으로 작용한다. 우선 유한차원 $G$-invariant subspace에 속하는 section들이 $\Gamma(X,E)$에서 dense임을 보이자. $G$ 위의 연속함수 $\phi$에 대하여 $s_\phi=\int_G\phi(g)gs\dd{g}$로 두면 $h\in G$에 대하여 $hs_\phi=\int_G\phi(h^{-1}g)gs\dd{g}$이다. $\phi$가 유한차원 representation의 matrix coefficient이면 함수 $g\mapsto\phi(h^{-1}g)$들은 유한차원 공간을 생성하므로, $s_\phi$는 유한차원 $G$-invariant subspace에 속한다. 한편 $\phi\geq 0$이 항등원의 충분히 작은 근방 밖에서 $0$이고 적분이 $1$이면 $s_\phi$는 $s$에 가깝다. Matrix coefficient들이 $G$ 위의 연속함수들의 공간에서 uniform norm에 대하여 dense라는 Peter–Weyl 정리에 의하여 이러한 $\phi$를 matrix coefficient로 근사할 수 있으므로 원하는 주장을 얻는다. 이제 각각의 점 $x$에 대하여 $E_x$에서의 값이 basis를 이루는 유한 개의 section을 잡으면, 이들을 충분히 가까운 section으로 바꾸어도 $x$에서의 값은 basis이므로 이들이 모두 유한차원 $G$-invariant subspace $V_x\subseteq\Gamma(X,E)$에 속하도록 할 수 있다. 그럼 $V_x$의 section들은 $x$의 적당한 근방의 모든 점에서 fiber를 생성한다. $X$가 compact이므로 유한 개의 $V_x$의 합 $V$를 잡아 equivariant morphism
 
     $$X\times V\rightarrow E;\qquad(x,s)\mapsto s(x)$$
 
     가 모든 fiber에서 전사이도록 할 수 있다. [§위상적 K-이론, ⁋명제 2](/ko/math/k-theory/topological_k_theory#prop2)의 오른쪽 역원을 첫째 결과의 증명과 같이 $G$ 위에서 평균 내면 equivariant한 오른쪽 역원을 얻으므로, 이 morphism의 kernel $E'$은 $G$-vector bundle이고 $X\times V\cong E\oplus E'$이다.
 :::
 
-[보조정리 2](#lem2)를 사용하면 [§위상적 K-이론](/ko/math/k-theory/topological_k_theory)과 [§K-이론의 코호몰로지적 구조](/ko/math/k-theory/k_theory_as_cohomology)에서 section의 extension, bundle의 complement, homotopy invariance를 사용한 논증들은 모두 $G$-equivariant한 대상들에 대해 그대로 성립한다. 가령 $K_G^0(X)$의 원소는 적당한 representation $V$에 대하여 $[E]-[V]$의 꼴이고, $[E]=[F]$인 것은 적당한 representation $W$에 대하여 $E\oplus(X\times W)\cong F\oplus(X\times W)$인 것과 동치이다. $G$가 고정하는 base point를 갖는 $X$에 대하여 $\widetilde{K}_G^0(X)=\ker(K_G^0(X)\rightarrow R(G))$로 두고, $G$가 자명하게 작용하는 $S^n$을 사용하여
+[보조정리 2](#lem2)로부터 homotopy invariance를 얻는다. $G$가 $[0,1]$에 자명하게 작용한다 하고, $X\times[0,1]$ 위의 $G$-vector bundle $E$를 $X\times\{t\}$로 제한한 것을 $X$ 위의 $G$-vector bundle로 보아 $E_t$라 하자. $E$와 $\pr_1^\ast E_t$는 $X\times\{t\}$ 위에서 isomorphic하므로, [보조정리 2](#lem2)의 둘째 결과와 $X$의 compactness에 의하여 적당한 $\epsilon>0$에 대하여 $X\times(t-\epsilon,t+\epsilon)$ 위에서도 isomorphic하다. 즉 $E_t$의 isomorphism class는 $t$에 대하여 locally constant이고, 따라서 $E_0\cong E_1$이다. 특히 equivariant하게 homotopic한 두 함수에 의한 pullback은 서로 isomorphic하다.
+
+이제 [§위상적 K-이론](/ko/math/k-theory/topological_k_theory)과 [§K-이론의 코호몰로지적 구조](/ko/math/k-theory/k_theory_as_cohomology)에서 section의 extension, bundle의 complement, homotopy invariance를 사용한 논증들은 모두 $G$-equivariant한 대상들에 대해 그대로 성립한다. 가령 $K_G^0(X)$의 원소는 적당한 representation $V$에 대하여 $[E]-[V]$의 꼴이고, $[E]=[F]$인 것은 적당한 representation $W$에 대하여 $E\oplus(X\times W)\cong F\oplus(X\times W)$인 것과 동치이다. $G$가 고정하는 base point를 갖는 $X$에 대하여 $\widetilde{K}_G^0(X)=\ker(K_G^0(X)\rightarrow R(G))$로 두고, $G$가 자명하게 작용하는 $S^n$을 사용하여
 
 $$\widetilde{K}_G^{-n}(X)=\widetilde{K}_G^0(X\wedge S^n),\qquad K_G^{-n}(X,A)=\widetilde{K}_G^{-n}(X/A)$$
 
@@ -80,6 +82,8 @@ $G$가 abelian이면 irreducible representation은 $1$차원이다. 따라서 to
 $$R(T)=\mathbb{Z}[t_1^{\pm 1},\ldots,t_r^{\pm 1}]$$
 
 이다. 특히 이는 integral domain이다. 비슷하게 $k$-th root of unity들의 group $\mu_k$에 대해서는 $R(\mu_k)=\mathbb{Z}[t]/(t^k-1)$이다.
+
+$G$의 closed subgroup $H$와 compact $H$-space $Y$에 대하여, $G\times Y$를 $H$의 작용 $h\cdot(g,y)=(gh^{-1},hy)$로 나눈 quotient space를 $G\times_HY$로 적는다. $G$는 첫째 성분에 왼쪽에서 곱하여 $G\times_HY$에 작용하고, $y\mapsto[1,y]$에 의하여 $Y$는 $G\times_HY$의 $H$-invariant closed subset이 된다.
 
 ::: 명제 4
 $G$를 compact Lie group이라 하자.
@@ -155,7 +159,7 @@ $\rchi_0,\ldots,\rchi_n$이 서로 다르다면 $\mathbb{P}(V)$의 fixed point�
 
 $$K_T^0(\mathbb{P}(V))\rightarrow\bigoplus_{i=0}^nR(T);\qquad f(y)\mapsto\bigl(f(t_0),\ldots,f(t_n)\bigr)\tag{1}$$
 
-이다. $R(T)$는 integral domain이고 $t_i$들이 서로 다르므로 이는 단사이지만 전사는 아니다. 가령 $n=1$이면 그 image는 $f_0-f_1$이 $t_0-t_1$의 배수인 $(f_0,f_1)$들로 이루어진다. Basis $1,y,\ldots,y^n$에 대한 (1)의 행렬식은 Vandermonde 행렬식 $\prod_{i<j}(t_j-t_i)$이므로, $1-t_it_j^{-1}$들을 가역으로 만들면 (1)은 isomorphism이 된다.
+이다. $R(T)$는 integral domain이고 $t_i$들이 서로 다르므로 이는 단사이지만, $n\geq 1$이면 전사는 아니다. 가령 $n=1$이면 그 image는 $f_0-f_1$이 $t_0-t_1$의 배수인 $(f_0,f_1)$들로 이루어진다. Basis $1,y,\ldots,y^n$에 대한 (1)의 행렬식은 Vandermonde 행렬식 $\prod_{i<j}(t_j-t_i)$이므로, $1-t_it_j^{-1}$들을 가역으로 만들면 (1)은 isomorphism이 된다.
 
 ## Localization 정리
 
@@ -190,7 +194,7 @@ $K_G^{-n}(N)$은 $K_G^0(N\times S^n)\rightarrow K_G^0(N)$의 kernel이고, $S^n$
 
 $$\widetilde{p}=\frac{1}{2\pi i}\int_{\lvert z-1\rvert=1/2}(z-P)^{-1}\dd{z}$$
 
-는 equivariant idempotent endomorphism이고 $A$ 위에서 $p$와 같으므로, $\im\widetilde{p}$는 $E$를 확장하는 $N$ 위의 $G$-vector bundle이다.
+를 생각하자. [§Bott 주기성, ⁋보조정리 10](/ko/math/k-theory/bott_periodicity#lem10)의 증명과 같은 계산에 의하여 $\widetilde{p}$는 각 점에서 $\lvert z-1\rvert<1/2$인 eigenvalue $z$에 대한 $P$의 generalized eigenspace들의 합으로의 projection이고, $P$가 equivariant이므로 $\widetilde{p}$도 equivariant이다. 이는 $A$ 위에서 $p$와 같으므로, $\im\widetilde{p}$는 $E$를 확장하는 $N$ 위의 $G$-vector bundle이다.
 
 단사임을 보이자. $N$ 위의 $G$-vector bundle $E,F$에 대하여 $K_G^0(A)$에서 $[E\vert_A]=[F\vert_A]$라 하면 적당한 representation $W$에 대하여 $E\oplus(N\times W)$와 $F\oplus(N\times W)$는 $A$ 위에서 isomorphic하고, [보조정리 2](#lem2)에 의하여 이 isomorphism은 $A$의 더 작은 neighborhood $N'$으로 확장된다. 즉 $K_G^0(N')$에서 $[E]=[F]$이다.
 :::
@@ -212,7 +216,7 @@ $$\varinjlim_NK_T^\ast(X,N)\cong K_T^\ast(X,X^T)$$
 
 [정리 9](#thm9)는 [\[토릭 기하학\] §Atiyah–Bott localization 정리, ⁋정리 7](/ko/math/toric_geometry/atiyah_bott_localization#thm7)의 $K$-theory 판본이다. Cohomology에서 nontrivial character의 first Chern class를 가역으로 만드는 대신, 여기서는 $1-\rchi$를 가역으로 만든다. 일반적인 compact Lie group $G$에 대해서는 Segal이 $R(G)$의 prime ideal $\mathfrak{p}$마다 $G$의 closed subgroup $C$를 대응시키고, $\mathfrak{p}$에서의 localization에 대하여 $X$를 $C$의 fixed point들이 속하는 orbit들의 합집합으로 바꿀 수 있음을 보였다.
 
-Localization theorem은 $K_T^\ast(X)$ 위의 $R(T)$-linear map을 fixed point에서의 값으로 계산할 수 있게 해 준다. $\mathbb{P}(V)$에서 이를 직접 확인해 보자.
+Localization theorem은 $K_T^\ast(X)$ 위의 $R(T)$-linear map을 fixed point에서의 값으로 계산할 수 있게 해 준다. 가령 $\mathbb{P}(V)$ 위의 holomorphic $T$-vector bundle에 그 cohomology들의 alternating sum을 $T$의 representation으로 본 것을 대응시키는 map을 생각하자. 이는 $\mathbb{P}(V)$에서 한 점으로의 pushforward에 해당한다. 점 $p_i$에서 $\mathbb{P}(V)$로의 pushforward는 [§Chern character, ⁋명제 9](/ko/math/k-theory/chern_character#prop9)의 Thom class $u_E'$을 $E=T_{p_i}\mathbb{P}(V)$에 대하여 곱하는 것이고, $u_E'$을 zero section으로 제한하면 $\lambda_{-1}(E^\vee)$이다. 따라서 $p_i$에서 pushforward한 class를 다시 $p_i$로 제한하는 것은 $\lambda_{-1}(T_{p_i}^\ast\mathbb{P}(V))$를 곱하는 것이고, 이를 가역으로 만들면 $\alpha$는 $\alpha\vert_{p_i}/\lambda_{-1}(T_{p_i}^\ast\mathbb{P}(V))$들을 각각의 $p_i$에서 pushforward하여 더한 것이 된다. 그러므로 $\alpha$를 한 점으로 pushforward한 것은 이 값들의 합이어야 한다. 이 합을 직접 계산해 보자.
 
 ::: 명제 10
 $\rchi_0,\ldots,\rchi_n$이 서로 다르다 하고, $\alpha\in K_T^0(\mathbb{P}(V))$에 대하여
@@ -249,11 +253,11 @@ $$\Phi([L^\vee]^d)=\frac{t^{-d}}{1-t^2}+\frac{t^d}{1-t^{-2}}=t^d+t^{d-2}+\cdots+
 
 ## Completion 정리
 
-이제 $K_G^\ast(X)$를 homotopy quotient $X_G=\E G\times_GX$의 $K$-theory와 비교하자. $G$-vector bundle $E\rightarrow X$는 $X_G$ 위의 vector bundle $\E G\times_GE$를 정의한다. $X_G$는 compact가 아니므로, $\E G$의 compact 근사를 사용하여 이를 다루는 것이 편리하다. $G$의 $n$개의 copy의 join $\E_nG=G\ast\cdots\ast G$는 $G$가 free로 작용하는 compact space이고, 이들의 합집합이 [\[대수적 위상수학\] §분류공간, ⁋정리 7](/ko/math/algebraic_topology/classifying_spaces#thm7)의 $\E G$이다. [명제 4](#prop4)에 의하여
+이제 $K_G^\ast(X)$를 homotopy quotient $X_G=\E G\times_GX$의 $K$-theory와 비교하자. $G$-vector bundle $E\rightarrow X$는 $X_G$ 위의 vector bundle $\E G\times_GE$를 정의한다. $X_G$는 compact가 아니므로, $\E G$의 compact 근사를 사용하여 이를 다루는 것이 편리하다. $G$의 $n$개의 copy의 join $\E_nG=G\ast\cdots\ast G$는 $t_i\geq 0$, $\sum_it_i=1$이고 $g_i\in G$인 $(t_1g_1,\ldots,t_ng_n)$들의 공간이다. 여기서 $t_i=0$이면 $g_i$의 값은 구별하지 않는다. 이는 $G$가 $g\cdot(t_1g_1,\ldots,t_ng_n)=(t_1gg_1,\ldots,t_ngg_n)$에 의하여 free로 작용하는 compact space이고, 이들의 합집합이 [\[대수적 위상수학\] §분류공간, ⁋정리 7](/ko/math/algebraic_topology/classifying_spaces#thm7)의 $\E G$이다. [명제 4](#prop4)에 의하여
 
 $$K_G^\ast(X\times\E_nG)\cong K^\ast\bigl((X\times\E_nG)/G\bigr)$$
 
-이므로, projection $X\times\E_nG\rightarrow X$를 따른 pullback은 homomorphism $K_G^\ast(X)\rightarrow K^\ast((X\times\E_nG)/G)$를 준다. 한편 $I_G=\ker(\dim:R(G)\rightarrow\mathbb{Z})$를 *augmentation ideal*이라 부른다. $\E_nG$는 $G\times C$의 꼴의 $n$개의 invariant closed subset들로 덮인다. 여기서 $C$는 contractible이고 $G$는 첫째 factor에만 작용한다. [명제 4](#prop4)에 의하여 $K_G^0(G\times C)\cong K^0(C)=\mathbb{Z}$이므로 $I_G$는 이들 각각에서 $0$이고, [§K-이론의 코호몰로지적 구조, ⁋명제 12](/ko/math/k-theory/k_theory_as_cohomology#prop12)의 논증에 의하여 $I_G^n$은 $K_G^0(X\times\E_nG)$에서 $0$이다. 따라서 위의 homomorphism은
+이므로, projection $X\times\E_nG\rightarrow X$를 따른 pullback은 homomorphism $K_G^\ast(X)\rightarrow K^\ast((X\times\E_nG)/G)$를 준다. 한편 $I_G=\ker(\dim:R(G)\rightarrow\mathbb{Z})$를 *augmentation ideal*이라 부른다. $\sum_it_i=1$이므로 $\E_nG$는 $t_i\geq 1/n$으로 정의되는 $n$개의 invariant closed subset들로 덮인다. $i$번째 subset에서 $g_i=1$인 점들의 집합을 $C_i$라 하면, 이 subset의 점을 $g_i$와 그 점에 $g_i^{-1}$을 작용한 점의 순서쌍으로 보내는 것은 $G\times C_i$로의 homeomorphism이고, $G$는 $G\times C_i$의 첫째 factor에만 작용한다. $C_i$는 $t_i$를 $1$까지 늘리면서 나머지 $t_j$들을 같은 비율로 줄이는 homotopy에 의하여 contractible이다. [명제 4](#prop4)에 의하여 $K_G^0(G\times C_i)\cong K^0(C_i)=\mathbb{Z}$이므로 $I_G$는 이들 각각에서 $0$이고, [§K-이론의 코호몰로지적 구조, ⁋명제 12](/ko/math/k-theory/k_theory_as_cohomology#prop12)의 논증에 의하여 $I_G^n$은 $K_G^0(X\times\E_nG)$에서 $0$이다. 따라서 위의 homomorphism은
 
 $$K_G^\ast(X)/I_G^nK_G^\ast(X)\rightarrow K^\ast\bigl((X\times\E_nG)/G\bigr)\tag{2}$$
 
@@ -267,7 +271,7 @@ $$\varprojlim_nK_G^\ast(X)/I_G^nK_G^\ast(X)\cong\varprojlim_nK^\ast\bigl((X\time
 를 유도한다.
 :::
 
-Finiteness 가정은 가령 $X$가 $G$가 smooth하게 작용하는 compact manifold이면 만족된다. 좌변은 $K_G^\ast(X)$의 $I_G$-adic completion이다. ([\[가환대수학\] §완비화, ⁋정의 1](/ko/math/commutative_algebra/completion#def1)) $X$가 한 점이면 이 정리는 $\B G$의 $K$-theory가 $R(G)$의 completion이고 홀수 degree의 부분은 $0$이라는 것이다.
+Finiteness 가정은 가령 $X$가 $G$가 smooth하게 작용하는 compact manifold이면 만족된다. 좌변은 $K_G^\ast(X)$의 $I_G$-adic completion이다. ([\[가환대수학\] §완비화, ⁋정의 1](/ko/math/commutative_algebra/completion#def1)) 우변은 $X_G$의 compact 근사들의 $K$-theory의 limit이고, 이 글에서 $X_G$의 $K$-theory라 하는 것은 이 limit이다. $X$가 한 점이면 이 정리는 $\B G$의 $K$-theory가 $R(G)$의 completion이고 홀수 degree의 부분은 $0$이라는 것이다.
 
 ::: 예시 12
 $X$가 한 점이고 $G$가 $S^1$이나 $\mu_k$인 경우에는 [정리 11](#thm11)을 직접 확인할 수 있다.
@@ -277,7 +281,7 @@ $X$가 한 점이고 $G$가 $S^1$이나 $\mu_k$인 경우에는 [정리 11](#thm
     $$R(S^1)/I_G^{n+1}=\mathbb{Z}[x]/(x^{n+1})\cong K^0(\CP^n)$$
 
     이다. 즉 이 경우 (2)는 모든 $n$에 대하여 이미 isomorphism이고, completion은 $\mathbb{Z}[[x]]$이다.
-2. $G=\mu_k$에 대해서는 $\E_nG$ 대신 $\mu_k$가 free로 작용하는 $S^{2n+1}$들을 사용하자. 이들의 합집합 $S^\infty$도 contractible이다. $x=t^{-1}-1$에 대하여
+2. $G=\mu_k$에 대해서는 $\E_nG$ 대신 $\mu_k$가 free로 작용하는 $S^{2n+1}$들을 사용하자. $\E_n\mu_k$와 $S^{2m+1}$은 모두 $\mu_k$가 cell들을 free로 옮기는 finite CW complex이고 각각 $(n-2)$-connected, $2m$-connected이다. 따라서 index를 충분히 크게 하면 양쪽 방향의 equivariant map이 존재하고, 그 합성은 더 큰 index의 공간 안에서 inclusion과 equivariant하게 homotopic하다. 즉 어느 쪽을 사용해도 [정리 11](#thm11)의 우변은 같다. $x=t^{-1}-1$에 대하여
 
     $$R(\mu_k)/I_G^{n+1}=\mathbb{Z}[x]/\bigl(x^{n+1},(1+x)^k-1\bigr)$$
 

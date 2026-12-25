@@ -119,7 +119,7 @@ $$\sum_{i=1}^n\lvert f(\beta_i)-f(\alpha_i)\rvert<\varepsilon$$
 $f:[a,b]\rightarrow\mathbb{C}$가 absolutely continuous하면 $f$는 유계변동함수이고, $V(x)=V_a^x(f)$도 absolutely continuous하다.
 :::
 ::: 증명
-$\varepsilon>0$이라 하고 [정의 4](#def4)의 $\delta$를 택하자. $(\alpha_1,\beta_1),\ldots,(\alpha_n,\beta_n)$이 서로소이고 길이의 합이 $\delta$보다 작다고 하자. 각각의 $[\alpha_i,\beta_i]$를 임의로 분할하면 여기에서 얻어지는 열린구간들도 서로소이고 길이의 합은 같으므로, 이 구간들에서의 $\lvert f\rvert$의 증분의 합, 즉 양 끝점에서의 값의 차의 절댓값의 합은 $\varepsilon$보다 작다. 분할에 대한 supremum을 취하면
+$\varepsilon>0$이라 하고 [정의 4](#def4)의 $\delta$를 택하자. $(\alpha_1,\beta_1),\ldots,(\alpha_n,\beta_n)$이 서로소이고 길이의 합이 $\delta$보다 작다고 하자. 각각의 $[\alpha_i,\beta_i]$를 임의로 분할하면 여기에서 얻어지는 열린구간들도 서로소이고 길이의 합은 같으므로, 이 구간들의 양 끝점에서의 $f$의 값의 차의 절댓값의 합은 $\varepsilon$보다 작다. 분할에 대한 supremum을 취하면
 
 $$\sum_{i=1}^nV_{\alpha_i}^{\beta_i}(f)\leq\varepsilon\tag{4}$$
 

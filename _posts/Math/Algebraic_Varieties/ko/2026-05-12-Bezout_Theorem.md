@@ -31,7 +31,7 @@ $$\deg(H_1 \cap \cdots \cap H_n) = d_1 \cdots d_n$$
 다소 주의할 것은 이들이 공통 성분을 가지면 안된다는 것으로, 가령 서로 같은 두 곡선은 이를 통해 교집합을 계산할 수 없다. 
 
 ::: 예시 2 (두 이차곡선)
-$\mathbb{P}^2$ 안의 두 이차곡선
+$\operatorname{char}\mathbb{K}\neq2$라 하자. $\mathbb{P}^2$ 안의 두 이차곡선
 
 $$C_1 = Z(\x_0^2 + \x_1^2 - \x_2^2),\qquad C_2 = Z(\x_0\x_1)$$
 
@@ -43,7 +43,7 @@ $$C_1 = Z(\x_0^2 + \x_1^2 - \x_2^2),\qquad C_2 = Z(\x_0\x_1)$$
 우리는 일반적인 경우에 증명을 하는 대신, $\mathbb{P}^2$에서의 Bézout theorem만 증명한다. 이를 위해 다음 보조정리를 사용한다.
 
 ::: 명제 3 (Hilbert polynomial)
-Projective variety $X \subseteq \mathbb{P}^n$의 homogeneous coordinate ring $S(X)$에 대하여, 함수 $H(t) = \dim_\mathbb{K} S(X)_t$를 $X$의 **Hilbert function**라 한다. Hilbert-Serre 정리에 의하면 이 함수는 $t \gg 0$에서 다항식 $P_X(t)$와 일치하며, 이 다항식을 $X$의 **Hilbert polynomial**이라 한다.
+Projective variety $X \subseteq \mathbb{P}^n$의 homogeneous coordinate ring $S(X)$에 대하여, 함수 $H(t) = \dim_\mathbb{K} S(X)_t$를 $X$의 **Hilbert function**라 한다. Hilbert-Serre 정리에 의하면 ([\[가환대수학\] §힐베르트-사무엘 함수, ⁋정리 5](/ko/math/commutative_algebra/hilbert-samuel_function#thm5)) 이 함수는 $t \gg 0$에서 다항식 $P_X(t)$와 일치하며, 이 다항식을 $X$의 **Hilbert polynomial**이라 한다.
 
 특히 degree $d$인 곡선 $C = Z(F) \subseteq \mathbb{P}^2$의 경우, $S(C) = \mathbb{K}[\x_0, \x_1, \x_2]/(F)$의 Hilbert polynomial은
 
@@ -124,6 +124,7 @@ $$\varphi_t: R_t \rightarrow \mathbb{K}[\x, \y]/(f, g),\qquad H \mapsto H(\x, \y
 **단계 2.** 이제 $\dim_\mathbb{K} (\mathbb{K}[\x_0, \x_1, \x_2]/(F, G))_t = mn$임을 보인다($t \gg 0$). $S = \mathbb{K}[\x_0, \x_1, \x_2]$라 쓰자. $F, G$가 공통인 irreducible factor를 갖지 않으므로 곱셈 morphism $\cdot F: S(-m) \rightarrow S$과 $\cdot G: S/(F)(-n) \rightarrow S/(F)$은 모두 단사이며, 다음 두 short exact sequence를 얻는다.
 
 $$0 \rightarrow S(-m) \xrightarrow{\cdot F} S \rightarrow S/(F) \rightarrow 0$$
+
 $$0 \rightarrow S/(F)(-n) \xrightarrow{\cdot G} S/(F) \rightarrow S/(F, G) \rightarrow 0$$
 
 [명제 3](#prop3){: data-lid="jx6sd" }에서 degree를 $m$으로 읽으면, $S/(F)$의 Hilbert 다항식은 $P_F(t) = mt + c_1$의 꼴이 된다. 두 번째 exact sequence에 Hilbert 다항식을 적용하면 $S/(F, G)$의 Hilbert 다항식은
@@ -150,14 +151,14 @@ $\mathbb{P}^n$ 안의 두 projective variety $V, W$에 대해
 
 $$\deg(V \cap W) \leq \deg(V) \cdot \deg(W)$$
 
-이 성립한다. 여기서 $\deg(V \cap W)$는 $V \cap W$의 각 irreducible component들의 degree의 합이다. 등호는 $V$와 $W$가 proper intersection을 가지고 (즉 $V \cap W$의 모든 irreducible component $Z$에 대해 $\operatorname{codim}(Z) = \operatorname{codim}(V) + \operatorname{codim}(W)$이고) 각 성분에서의 intersection multiplicity가 모두 $1$일 때 성립하며, 이 경우 각 성분 $Z$에 intersection multiplicity $m_Z$를 부여하면 $\sum_Z m_Z \deg(Z) = \deg(V) \cdot \deg(W)$이다.
+이 성립한다. 여기서 $\deg(V \cap W)$는 $V \cap W$의 각 irreducible component들의 degree의 합이다. 등호는 $\dim V+\dim W\geq n$이고, $V$와 $W$가 proper intersection을 가지고 (즉 $V \cap W$의 모든 irreducible component $Z$에 대해 $\operatorname{codim}(Z) = \operatorname{codim}(V) + \operatorname{codim}(W)$이고) 각 성분에서의 intersection multiplicity가 모두 $1$일 때 성립한다. 더 일반적으로 $\dim V+\dim W\geq n$이고 $V$와 $W$가 proper intersection을 가지면, 각 성분 $Z$의 intersection multiplicity $m_Z$에 대하여 $\sum_Z m_Z \deg(Z) = \deg(V) \cdot \deg(W)$이다.
 :::
 
 ::: 예시 7 ($\mathbb{P}^3$)
-$\mathbb{P}^3$ 안의 두 이차곡면(quadric surface) $Q_1, Q_2$를 생각하자. 각각 degree 2이므로 proper intersection을 가질 때 교차 $Q_1 \cap Q_2$는 차원 1, degree 4인 곡선이다. 구체적으로, $Q_1 = Z(\x_0\x_3 - \x_1\x_2)$와 $Q_2 = Z(\x_0\x_2 - \x_1\x_3)$를 잡으면 교차는 네 개의 직선(line)으로 분해되며, 이들의 degree 합은 여전히 4이다.
+$\operatorname{char}\mathbb{K}\neq2$라 하자. $\mathbb{P}^3$ 안의 두 이차곡면(quadric surface) $Q_1, Q_2$를 생각하자. 각각 degree 2이므로 proper intersection을 가질 때 교차 $Q_1 \cap Q_2$는 차원 1, degree 4인 곡선이다. 구체적으로, $Q_1 = Z(\x_0\x_3 - \x_1\x_2)$와 $Q_2 = Z(\x_0\x_2 - \x_1\x_3)$를 잡으면 교차는 네 개의 직선(line)으로 분해되며, 이들의 degree 합은 여전히 4이다.
 :::
 
-명제 6의 증명은 Chow ring을 통한 intersection theory의 일반론에 의존한다. 자세한 내용은 [§교차곱](/ko/math/algebraic_varieties/intersection_product){: data-lid="d7zsr" }을 참조하라. [§차원, ⁋예시 14](/ko/math/algebraic_varieties/dimension#ex14){: data-lid="dbxwp" }의 부등식이 성분의 codimension에 대한 것으로 다시 나타난다.
+명제 6에서 proper intersection에 대한 등식은 $V$와 $W$의 class의 곱을 $\mathbb{P}^n$의 Chow ring에서 계산하여 얻는다. ([§교차곱](/ko/math/algebraic_varieties/intersection_product){: data-lid="d7zsr" }) Proper가 아닌 경우까지 포함하는 부등식은 [\[교차이론\] §Bézout 정리의 정밀화, ⁋따름정리 3](/ko/math/intersection_theory/refined_bezout_theorem#cor3)이다. [§차원, ⁋예시 14](/ko/math/algebraic_varieties/dimension#ex14){: data-lid="dbxwp" }의 부등식이 성분의 codimension에 대한 것으로 다시 나타난다.
 
 ## 응용
 
@@ -179,7 +180,7 @@ $R$의 다섯 점을 지나는 모든 conic이 $q$도 지난다고 하자. 그�
 각 점의 homogeneous coordinate를 하나씩 고정하면 평가 $F \mapsto F(q)$는 $\mathbb{K}[\x_0, \x_1, \x_2]_3$ 위의 선형함수이고, $\sum_{q \in A} \lambda_q F(q) = 0$이 모든 $F$에 대해 성립한다면 $F = H_q$를 대입하여 $\lambda_q = 0$을 얻으므로 여덟 개의 평가 함수는 일차독립이다. 즉 $\mathbb{K}[\x_0, \x_1, \x_2]_3 \rightarrow \mathbb{K}^8$의 rank가 $8$이므로 $\dim V = 10 - 8 = 2$이고, $F_1, F_2$가 $V$의 기저를 이룬다. 따라서 임의의 $F_3 \in V$에 대해 상수 $\alpha, \beta$가 존재하여 $F_3 = \alpha F_1 + \beta F_2$이다. 양변에 $p_9$를 대입하면 $F_3(p_9) = \alpha F_1(p_9) + \beta F_2(p_9) = 0$이므로 $C_3$는 $p_9$도 지난다.
 :::
 
-이 결과의 직관은 다음과 같다. 두 세차곡선의 교차 9점 중 8점을 지나는 조건은 세차곡선 공간(10차원)에 8개의 선형 제약을 부과하여, 남은 1차원 공간의 원소들이 모두 9번째 점도 지나게 된다. 이는 $3 \times 3 = 9$라는 Bézout 정리의 결과가 우연이 아님을 보여준다.
+이 결과의 직관은 다음과 같다. 두 세차곡선의 교차 9점 중 8점을 지나는 조건은 세차곡선 공간(10차원)에 8개의 선형 제약을 부과하여, 남은 2차원 공간의 원소들이 모두 9번째 점도 지나게 된다. 이는 $3 \times 3 = 9$라는 Bézout 정리의 결과가 우연이 아님을 보여준다.
 
 ### Pascal의 정리
 
@@ -196,20 +197,20 @@ $$P = \overline{AB} \cap \overline{DE},\quad Q = \overline{BC} \cap \overline{EF
 
 $$X = \overline{AB} \cup \overline{CD} \cup \overline{EF},\quad Y = \overline{BC} \cup \overline{DE} \cup \overline{FA}$$
 
-을 정의하자. 각각은 세 직선의 합집합이므로 degree 3 곡선이다. 일반적인 위치 가정 하에 $X$와 $Y$는 공통 성분을 갖지 않는다.
+을 정의하자. 각각은 세 직선의 합집합이므로 degree 3 곡선이다. $\Gamma$가 irreducible이므로 직선은 $\Gamma$와 많아야 두 점에서 만나고 ([명제 4](#prop4)), 따라서 $\overline{AB} \cap \Gamma = \{A, B\}$이며 나머지 다섯 직선도 마찬가지이다. 특히 여섯 직선은 서로 다르므로 $X$와 $Y$는 공통 성분을 갖지 않는다.
 
-$X \cap Y$는 $A, B, C, D, E, F$와 $P, Q, R$을 모두 포함하므로 적어도 9개의 서로 다른 점을 포함한다. Bézout의 정리에 의하여 $\sum_{p \in X \cap Y} i_p(X, Y) = 3 \times 3 = 9$이므로, $X \cap Y$는 정확히 이 9점이며 각 점에서의 intersection multiplicity는 1이다.
+이제 $A, B, C, D, E, F, P, Q, R$이 서로 다른 9점임을 보이자. $\overline{AB} \cap \Gamma = \{A, B\}$와 $\overline{DE} \cap \Gamma = \{D, E\}$가 서로소이므로 $P \notin \Gamma$이고, 같은 이유로 $Q, R \notin \Gamma$이다. 만일 $P = Q$라면 이 점은 $\overline{AB} \cap \overline{BC} = \{B\}$에 속하므로 $P \notin \Gamma$에 모순이다. $P = R$이면 $\overline{AB} \cap \overline{FA} = \{A\}$에서, $Q = R$이면 $\overline{BC} \cap \overline{CD} = \{C\}$에서 같은 모순을 얻는다.
 
-이제 새로운 세차곡선 $Z = \Gamma \cup \overline{PQ}$를 정의하자. 이는 degree 3의 곡선으로, $X \cap Y$의 9점 중 $A, B, C, D, E, F$와 $P, Q$, 즉 8점을 지난다. [명제 8](#prop8){: data-lid="t4nka" }에 의하여 $Z$는 9번째 점 $R$도 지나야 한다. $R \in Z = \Gamma \cup \overline{PQ}$이므로, $R \in \Gamma$이거나 $R \in \overline{PQ}$이다.
+$X \cap Y$는 이 9점을 모두 포함한다. Bézout의 정리에 의하여 $\sum_{p \in X \cap Y} i_p(X, Y) = 3 \times 3 = 9$이므로, $X \cap Y$는 정확히 이 9점이며 각 점에서의 intersection multiplicity는 1이다.
 
-만일 $R \in \Gamma$라면 $R = \overline{CD} \cap \overline{FA} \in \Gamma$이어야 한다. 그러나 $\overline{CD}$와 $\Gamma$는 Bézout의 정리에 의해 최대 2점에서 만나며, 이미 $C, D \in \Gamma$이므로 $\overline{CD} \cap \Gamma = \{C, D\}$이다. 마찬가지로 $\overline{FA} \cap \Gamma = \{F, A\}$이므로 $R \in \Gamma$일 수 없다. 결론적으로 $R \in \overline{PQ}$이며, 즉 $P, Q, R$은 공선형이다.
+이제 새로운 세차곡선 $Z = \Gamma \cup \overline{PQ}$를 정의하자. 이는 degree 3의 곡선으로, $X \cap Y$의 9점 중 $A, B, C, D, E, F$와 $P, Q$, 즉 8점을 지난다. [명제 8](#prop8){: data-lid="t4nka" }에 의하여 $Z$는 9번째 점 $R$도 지나야 한다. $R \in Z = \Gamma \cup \overline{PQ}$이고 $R \notin \Gamma$이므로 $R \in \overline{PQ}$이며, 즉 $P, Q, R$은 공선형이다.
 :::
 
 {% interactive Math/Algebraic_Varieties/Bezout_Theorem-2 width="22em" alt="타원 위 여섯 점이 만드는 Pascal 직선" %}
 
 ### 이중점의 최대 개수
 
-Bézout 정리로 평면곡선의 singular point 개수에 대한 상한을 얻을 수 있다.
+Bézout 정리로 평면곡선의 singular point 개수에 대한 상한을 얻을 수 있다. 평면곡선의 multiplicity $2$인 점 가운데 tangent cone이 서로 다른 두 직선인 것을 *ordinary double point*라 부른다. [§접공간과 매끄러움, ⁋예시 14](/ko/math/algebraic_varieties/tangent_spaces_and_smoothness#ex14)의 node가 그 예이다.
 
 ::: 명제 10
 Degree $d$ irreducible plane curve가 가질 수 있는 최대 ordinary double point의 개수는 $\binom{d-1}{2} = \frac{(d-1)(d-2)}{2}$이다.
@@ -232,7 +233,7 @@ $$d(d-2) = \sum_p i_p(C, D) \geq 2k + (d - 3) = (d-1)^2$$
 
 $$n \leq \frac{(d-1)(d-2)}{2}$$
 
-이다. 이 상한은 달성 가능하다. 예를 들어 $\mathbb{P}^d$ 안의 rational normal curve를 일반적인 사영(projection)으로 $\mathbb{P}^2$에 놓으면, 정확히 $\frac{(d-1)(d-2)}{2}$개의 ordinary double point를 갖는 irreducible 곡선을 얻는다.
+이다. 이 상한은 달성 가능하다. $d\geq3$이라 하고, [§선형계, ⁋예시 8](/ko/math/algebraic_varieties/linear_systems#ex8)의 rational normal curve $C\subseteq\mathbb{P}^d$를 일반적인 linear subspace로부터 $\mathbb{P}^2$로 projection하자. $\mathbb{P}^d$의 smooth curve의 일반적인 projection은 image 위로의 birational morphism이고 image의 singular point는 ordinary double point뿐이다. ([Hart], IV, §3) 따라서 image는 normalization이 $\mathbb{P}^1$인 degree $d$ irreducible curve이다. Degree $d$ plane curve의 arithmetic genus는 $\frac{(d-1)(d-2)}{2}$이고, ordinary double point 하나마다 normalization의 genus가 $1$씩 줄어들므로 image는 정확히 $\frac{(d-1)(d-2)}{2}$개의 ordinary double point를 갖는다.
 :::
 
 ---

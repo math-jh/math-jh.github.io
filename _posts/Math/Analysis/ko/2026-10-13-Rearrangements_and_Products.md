@@ -23,16 +23,19 @@ published: false
 
 ::: 정리 1 (Abel 부분합 공식)
 두 수열 $(a_k)$, $(b_k)$와 $1\le p\le q$에 대하여 다음이 성립한다.
+
 $$\sum_{k=p}^q a_kb_k=A_qb_q-A_{p-1}b_p-\sum_{k=p}^{q-1}A_k(b_{k+1}-b_k).$$
 :::
 
 ::: 증명
 $a_k=A_k-A_{k-1}$을 대입하고 둘째 합의 첨자를 하나 옮기면 된다.
+
 $$\begin{aligned}
 \sum_{k=p}^q a_kb_k&=\sum_{k=p}^q A_kb_k-\sum_{k=p}^q A_{k-1}b_k\\
 &=\sum_{k=p}^q A_kb_k-\sum_{k=p-1}^{q-1}A_kb_{k+1}\\
 &=A_qb_q-A_{p-1}b_p+\sum_{k=p}^{q-1}A_k(b_k-b_{k+1}).
 \end{aligned}$$
+
 마지막 합의 부호를 바꾸면 주어진 식이 된다.
 :::
 
@@ -46,10 +49,12 @@ $$\begin{aligned}
 
 ::: 증명
 $\lvert A_n\rvert\le M$이 모든 $n$에 대해 성립한다고 하자. $b_n$은 $0$으로 감소하므로 모든 $n$에 대해 $b_n\ge0$이고 $b_k-b_{k+1}\ge0$이다. [정리 1](#thm1){: data-lid="ipksq" }에 의하여 $1\le p\le q$에 대해 다음을 얻는다.
+
 $$\begin{aligned}
 \Bigl\lvert\sum_{k=p}^q a_kb_k\Bigr\rvert&\le Mb_q+Mb_p+M\sum_{k=p}^{q-1}(b_k-b_{k+1})\\
 &=Mb_q+Mb_p+M(b_p-b_q)=2Mb_p.
 \end{aligned}$$
+
 $\varepsilon>0$이 주어지면 $b_n\to0$이므로 $2Mb_N<\varepsilon$인 $N$이 있다. $b_n$이 감소하므로 $q\ge p\ge N$이면 $\lvert\sum_{k=p}^q a_kb_k\rvert\le 2Mb_p\le2Mb_N<\varepsilon$이다. 따라서 $\sum a_nb_n$은 [§무한급수와 수렴판정법, ⁋정리 3](/ko/math/analysis/series#thm3){: data-lid="e4j6v" }에 의하여 수렴한다. $\varepsilon$을 $2Mb_N$과 비교할 수 있도록 $N$을 고르는 것이 이 증명의 유일한 선택이며, 위 부등식이 $b_p$만으로 상계되기 때문에 $N$이 $p,q$와 무관하게 정해진다.
 :::
 
@@ -65,13 +70,15 @@ $\varepsilon>0$이 주어지면 $b_n\to0$이므로 $2Mb_N<\varepsilon$인 $N$이
 단조이고 bounded인 $(b_n)$은 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="t0dtf" }에 의하여 수렴한다. 극한을 $b$라 하자. $a_nb_n=a_nb+a_n(b_n-b)$이고 $\sum a_nb=b\sum a_n$은 수렴하므로 $\sum a_n(b_n-b)$가 수렴함을 보이면 충분하다. $(b_n)$이 감소하면 $b_n-b$가 $0$으로 감소하고, 증가하면 $b-b_n$이 $0$으로 감소한다. $\sum a_n$이 수렴하므로 부분합이 [§수열의 수렴, ⁋명제 3](/ko/math/analysis/convergence_of_sequences#prop3){: data-lid="5r2qt" }에 의하여 bounded이다. 따라서 [정리 2](#thm2){: data-lid="r16vy" }가 $\sum a_n(b_n-b)$ 또는 $\sum a_n(b-b_n)$에 적용되고, 어느 쪽이든 $\sum a_n(b_n-b)$는 수렴한다.
 :::
 
-가령 $\sum(-1)^n/n$이 수렴하므로 단조이고 bounded인 $b_n=(1+1/n)^n$ 또는 $b_n=\arctan n$에 대해서도 $\sum(-1)^nb_n/n$이 수렴한다. 이처럼 $b_n$의 단조성만 확인되면 $b_n$의 구체적인 식을 몰라도 수렴이 따라온다.
+가령 $\sum(-1)^n/n$이 수렴하므로 단조이고 bounded인 $b_n=(1+1/n)^n$ 또는 $b_n=\arctan n$에 대해서도 $\sum(-1)^nb_n/n$이 수렴한다. 이처럼 $b_n$이 단조이고 bounded인 것만 확인되면 $b_n$의 구체적인 식을 몰라도 수렴이 따라온다.
 
 ::: 예시 4 ($\sum\sin n/n$)
 급수 $\sum_{n=1}^\infty\sin n/n$은 수렴하지만 절대수렴하지 않는다.
 
 수렴은 [정리 2](#thm2){: data-lid="bbjvi" }로 보인다. $2\sin(1/2)\sin k=\cos(k-1/2)-\cos(k+1/2)$이므로 $a_k=\sin k$의 부분합은 소거되어 다음과 같다.
+
 $$\sum_{k=1}^n\sin k=\frac{\cos(1/2)-\cos(n+1/2)}{2\sin(1/2)}.$$
+
 따라서 $\lvert A_n\rvert\le1/\sin(1/2)$이고, $b_n=1/n$은 $0$으로 감소하므로 $\sum\sin n/n$이 수렴한다.
 
 절대수렴하지 않음은 $\lvert\sin n\rvert\ge\sin^2n=(1-\cos2n)/2$에서 따라온다. 이로부터 $\lvert\sin n\rvert/n\ge1/(2n)-\cos(2n)/(2n)$이다. 같은 방식으로 $2\sin1\cos2k=\sin(2k+1)-\sin(2k-1)$이므로 $\sum_{k=1}^n\cos2k=(\sin(2n+1)-\sin1)/(2\sin1)$이 bounded이고, [정리 2](#thm2){: data-lid="xblzp" }에 의해 $\sum\cos(2n)/n$은 수렴한다. 반면 $\sum1/(2n)$은 [§무한급수와 수렴판정법, ⁋예시 4](/ko/math/analysis/series#ex4){: data-lid="f889c" }에 의하여 발산하므로 $\sum\lvert\sin n\rvert/n$도 발산한다.
@@ -86,20 +93,26 @@ $$\sum_{k=1}^n\sin k=\frac{\cos(1/2)-\cos(n+1/2)}{2\sin(1/2)}.$$
 :::
 
 ::: 증명
-$s_N=\sum_{n=1}^Na_n$, $t_m=\sum_{k=1}^ma_{\sigma(k)}$로 두자. $\varepsilon>0$이 주어지면 $\sum\lvert a_n\rvert$이 수렴하므로 $\sum_{n>N}\lvert a_n\rvert<\varepsilon$인 $N$이 있다. 이 꼬리의 크기가 두 가지 오차를 동시에 통제하도록 $N$을 정한다. $\sigma$가 전사이므로 $\sigma(k)\le N$인 $k$의 최댓값이 존재하고, 이를 $M$이라 하자. 그럼 $m\ge M$일 때 $\{\sigma(1),\dots,\sigma(m)\}\supseteq\{1,\dots,N\}$이다. 따라서 $t_m-s_N$에는 $a_1,\dots,a_N$이 정확히 상쇄되어 남고, 남는 항은 $\sigma(k)>N$인 $a_{\sigma(k)}$들의 합이다. $\sigma$는 단사이므로 이 항들은 서로 다른 $a_n$ ($n>N$)이고,
+$s_N=\sum_{n=1}^Na_n$, $t_m=\sum_{k=1}^ma_{\sigma(k)}$로 두자. $\varepsilon>0$이 주어지면 $\sum\lvert a_n\rvert$이 수렴하므로 $\sum_{n>N}\lvert a_n\rvert<\varepsilon$인 $N$이 있다. 이 꼬리의 크기가 두 가지 오차를 동시에 통제하도록 $N$을 정한다. $\sigma$가 전단사이므로 $\sigma(k)\le N$인 $k$는 정확히 $N$개이고, 그 최댓값을 $M$이라 하자. 그럼 $m\ge M$일 때 $\{\sigma(1),\dots,\sigma(m)\}\supseteq\{1,\dots,N\}$이다. 따라서 $t_m-s_N$에서 $a_1,\dots,a_N$은 상쇄되고, 남는 것은 $k\le m$이고 $\sigma(k)>N$인 $a_{\sigma(k)}$들의 합이다. $\sigma$는 단사이므로 이 항들은 서로 다른 $a_n$ ($n>N$)이고,
+
 $$\lvert t_m-s_N\rvert\le\sum_{n>N}\lvert a_n\rvert<\varepsilon$$
+
 이다. 또한 $\lvert s_N-s\rvert\le\sum_{n>N}\lvert a_n\rvert<\varepsilon$이므로 $m\ge M$이면 $\lvert t_m-s\rvert<2\varepsilon$이다.
 :::
 
-이 정리의 가정은 약해질 수 없다. 다음 예시는 조건수렴하는 교대조화급수의 합이 재배열로 바뀌는 구체적인 경우이다. 여기서는 $\sum_{n=1}^\infty(-1)^{n+1}/n=\ln2$인 알려진 사실을 쓴다.
+이 정리의 가정은 약해질 수 없다. 다음 예시는 조건수렴하는 교대조화급수의 합이 재배열로 바뀌는 구체적인 경우이다. 여기서는 $\sum_{n=1}^\infty(-1)^{n+1}/n=\ln2$를 쓴다. ([\[미적분학\] §테일러 정리, ⁋예시 5](/ko/math/calculus/taylor_theorem#ex5))
 
 ::: 예시 6 (교대조화급수의 재배열)
 $\ln2=1-1/2+1/3-1/4+\cdots$에서 홀수 번째 항 하나 뒤에 짝수 번째 항 둘을 놓는 재배열
+
 $$1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\frac1{12}+\cdots$$
+
 은 $(\ln2)/2$로 수렴한다.
 
 이 급수는 홀수 번째 항 $1/(2k-1)$을 순서대로, 짝수 번째 항 $-1/(2j)$를 순서대로 쓰되 $k$번째 묶음에 $-1/(4k-2)$와 $-1/(4k)$를 넣은 것이므로 실제로 재배열이다. $k$번째 묶음의 합은
+
 $$\frac1{2k-1}-\frac1{4k-2}-\frac1{4k}=\frac1{4k-2}-\frac1{4k}=\frac12\Bigl(\frac1{2k-1}-\frac1{2k}\Bigr)$$
+
 이고, $k$에 대해 더하면 $\frac12\sum_{k\ge1}\Bigl(\frac1{2k-1}-\frac1{2k}\Bigr)=(\ln2)/2$이다. 항이 $0$으로 수렴하므로 묶음 사이의 부분합도 같은 극한을 가진다.
 :::
 
@@ -122,10 +135,10 @@ $a_n\ge0$인 항들을 원래 순서대로 $P_1,P_2,\dots$, $a_n<0$인 항들의
 
 {% interactive Math/Analysis/Rearrangements_and_Products-1 width="26em" alt="목표값 s로 가는 재배열의 부분합" %}
 
-이 급수가 $s$로 수렴함을 보인다. 단계를 $j=1,2,\dots$로 세고, $T_n$을 재배열된 급수의 $n$번째 부분합, $d_j$를 $j$번째 단계의 마지막 항의 크기라 하자. $j\ge2$이면 $j$번째 단계는 합이 $s$보다 작은 상태(또는 $s$보다 큰 상태)에서 시작하고, 마지막 항을 쓰기 직전까지 합이 $s$ 이하(또는 $s$ 이상)에 머문다. 따라서 단계가 끝날 때의 합은 $s$의 반대쪽에 있고 $s$와의 거리가 $d_j$ 이하이다. 한 단계 안에서 부분합은 단조이므로 그 단계의 모든 부분합은 단계의 처음과 끝의 합 사이에 놓이고, $j\ge2$인 단계 $j$ 안의 모든 $n$에 대해 $\lvert T_n-s\rvert\le\max(d_{j-1},d_j)$이다. 한 단계마다 $P$ 또는 $Q$의 번호가 새로 올라가므로 $d_j$는 번호가 $j/2$ 이상인 $P_k$ 또는 $Q_k$이고, $P_k,Q_k\to0$이므로 $d_j\to0$이다. 따라서 $T_n\to s$이다.
+이 급수가 $s$로 수렴함을 보인다. 단계를 $j=1,2,\dots$로 세고, $T_n$을 재배열된 급수의 $n$번째 부분합, $d_j$를 $j$번째 단계의 마지막 항의 크기라 하자. $j\ge2$이면 $j$번째 단계는 합이 $s$보다 작은 상태(또는 $s$보다 큰 상태)에서 시작하고, 마지막 항을 쓰기 직전까지 합이 $s$ 이하(또는 $s$ 이상)에 머문다. 따라서 단계가 끝날 때의 합은 $s$의 반대쪽에 있고 $s$와의 거리가 $d_j$ 이하이다. 한 단계 안에서 부분합은 단조이므로 그 단계의 모든 부분합은 단계의 처음과 끝의 합 사이에 놓이고, $j\ge3$인 단계 $j$ 안의 모든 $n$에 대해 $\lvert T_n-s\rvert\le\max(d_{j-1},d_j)$이다. 한 단계마다 $P$ 또는 $Q$의 번호가 새로 올라가므로 $d_j$는 번호가 $j/2$ 이상인 $P_k$ 또는 $Q_k$이고, $P_k,Q_k\to0$이므로 $d_j\to0$이다. 따라서 $T_n\to s$이다.
 :::
 
-같은 구성에서 목표값을 단계마다 바꾸면, 합이 $+\infty$ 또는 $-\infty$로 발산하는 재배열과 부분합이 주어진 두 값 사이를 오가는 재배열도 얻는다. [정리 5](#thm5){: data-lid="5mf2c" }와 합치면, 실수 급수가 절대수렴한다는 것은 모든 재배열이 수렴한다는 것과 같다. 한 방향은 [정리 5](#thm5){: data-lid="yfc5o" }이고, 다른 방향은 조건수렴이면 [정리 7](#thm7){: data-lid="e269w" }에 의해 서로 다른 합을 갖는 재배열이 있기 때문이다.
+같은 구성에서 목표값을 단계마다 바꾸면, 합이 $+\infty$ 또는 $-\infty$로 발산하는 재배열과 부분합이 주어진 두 값 사이를 오가는 재배열도 얻는다. 가령 $j=1,2,\dots$에 대하여 차례로, 부분합이 $j$를 넘을 때까지 $P$를 하나 이상 더하고 이어서 $Q_j$ 하나를 빼자. 그럼 모든 $P_k$와 $Q_k$가 한 번씩 쓰인다. 또 $Q_j$를 뺀 직후의 부분합은 $j-Q_j$보다 크고 $P$를 더하는 동안 부분합은 줄지 않으므로, $Q_j$를 뺀 뒤의 모든 부분합은 $\inf_{i\ge j}(i-Q_i)$ 이상이다. $Q_i\to0$이므로 부분합은 $+\infty$로 발산한다. [정리 5](#thm5){: data-lid="5mf2c" }와 합치면, 실수 급수가 절대수렴한다는 것은 모든 재배열이 수렴한다는 것과 같다. 한 방향은 [정리 5](#thm5){: data-lid="yfc5o" }이고, 다른 방향은, 급수가 발산하면 그 자신이 수렴하지 않는 재배열이고 조건수렴이면 [정리 7](#thm7){: data-lid="e269w" }의 구성에서 $+\infty$로 발산하는 재배열을 얻기 때문이다.
 
 ## Cauchy 곱과 Mertens 정리
 
@@ -133,7 +146,9 @@ $a_n\ge0$인 항들을 원래 순서대로 $P_1,P_2,\dots$, $a_n<0$인 항들의
 
 ::: 정의 8 (Cauchy 곱)
 첨자가 $0$부터 시작하는 두 급수 $\sum_{n=0}^\infty a_n$, $\sum_{n=0}^\infty b_n$에 대하여
+
 $$c_n=\sum_{k=0}^na_kb_{n-k}$$
+
 로 정의한 급수 $\sum_{n=0}^\infty c_n$을 두 급수의 *Cauchy 곱<sub>Cauchy product</sub>*이라 한다.
 :::
 
@@ -145,13 +160,19 @@ $$c_n=\sum_{k=0}^na_kb_{n-k}$$
 
 ::: 증명
 $A_n=\sum_{k=0}^na_k$, $B_n=\sum_{k=0}^nb_k$, $C_n=\sum_{k=0}^nc_k$, $\beta_n=B_n-B$로 두자. $C_n$은 $a_ib_j$ ($i+j\le n$)의 합이므로 $i$를 고정한 합 $b_0+\cdots+b_{n-i}=B_{n-i}$로 묶으면
+
 $$C_n=a_0B_n+a_1B_{n-1}+\cdots+a_nB_0$$
+
 이다. $B_{n-i}=B+\beta_{n-i}$를 대입하면
+
 $$C_n=A_nB+\gamma_n,\quad\gamma_n=a_0\beta_n+a_1\beta_{n-1}+\cdots+a_n\beta_0$$
+
 이다. [§수열의 수렴, ⁋정리 5](/ko/math/analysis/convergence_of_sequences#thm5){: data-lid="kjduc" }에 의하여 $A_nB\to AB$이므로 $\gamma_n\to0$을 보이면 된다.
 
 $\alpha=\sum\lvert a_n\rvert$이라 하고, $\beta_n\to0$이므로 [§수열의 수렴, ⁋명제 3](/ko/math/analysis/convergence_of_sequences#prop3){: data-lid="ccwih" }에 의하여 $\lvert\beta_n\rvert\le\beta^\ast$인 상수 $\beta^\ast$가 있다. $\varepsilon>0$이 주어지면 $n\ge N$에서 $\lvert\beta_n\rvert<\varepsilon$인 $N$을 잡는다. $n\ge N$에서 $\gamma_n$의 항을 $\beta$의 첨자 $n-k\ge N$인 부분과 $n-k<N$인 부분으로 나누면,
+
 $$\lvert\gamma_n\rvert\le\sum_{k=0}^{n-N}\lvert a_k\rvert\lvert\beta_{n-k}\rvert+\sum_{j=0}^{N-1}\lvert a_{n-j}\rvert\lvert\beta_j\rvert\le\varepsilon\alpha+\beta^\ast\sum_{j=0}^{N-1}\lvert a_{n-j}\rvert$$
+
 이다. 둘째 항은 $N$개의 항이 모두 [§무한급수와 수렴판정법, ⁋명제 2](/ko/math/analysis/series#prop2){: data-lid="jboby" }에 의하여 $a_m\to0$이므로 $n\to\infty$에서 $0$으로 간다. 따라서 $n$이 충분히 크면 $\lvert\gamma_n\rvert<\varepsilon(\alpha+1)$이고, $\varepsilon$이 임의이므로 $\gamma_n\to0$이다.
 :::
 
@@ -165,9 +186,13 @@ $N$을 $n$과 무관하게 고정했기 때문에 둘째 합은 항의 개수가
 $a_n=b_n=(-1)^n/\sqrt{n+1}$ ($n\ge0$)이면 $\sum a_n$, $\sum b_n$은 [§무한급수와 수렴판정법, ⁋정리 16](/ko/math/analysis/series#thm16){: data-lid="03jl3" }에 의하여 수렴하지만 Cauchy 곱은 발산한다.
 
 Cauchy 곱의 항은
+
 $$c_n=\sum_{k=0}^n\frac{(-1)^k(-1)^{n-k}}{\sqrt{k+1}\sqrt{n-k+1}}=(-1)^n\sum_{k=0}^n\frac1{\sqrt{(k+1)(n-k+1)}}$$
+
 이다. 두 수 $k+1$과 $n-k+1$의 합이 $n+2$이므로 산술기하평균 부등식에서 $(k+1)(n-k+1)\le((n+2)/2)^2$이고, 각 항은 $2/(n+2)$ 이상이다. 항이 $n+1$개이므로
+
 $$\lvert c_n\rvert\ge\frac{2(n+1)}{n+2}\ge1$$
+
 이다. $c_n\not\to0$이므로 [§무한급수와 수렴판정법, ⁋명제 2](/ko/math/analysis/series#prop2){: data-lid="ya7om" }에 의하여 $\sum c_n$은 발산한다.
 :::
 

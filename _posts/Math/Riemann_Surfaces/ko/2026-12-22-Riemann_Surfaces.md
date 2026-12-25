@@ -49,7 +49,7 @@ $X$가 connected manifold이므로 path-connected이고, 따라서 $b_0=1$이다
 
 $$u_xv_y-u_yv_x=u_x^2+v_x^2=\lvert T'\rvert^2>0$$
 
-이다. 따라서 [\[미분다양체\] §향, ⁋명제 2](/ko/math/manifolds/orientation#prop2)에 의하여 $X$는 orientable이다. 그럼 $X$의 방향을 하나 택할 때 [\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋정리 9](/ko/math/algebraic_topology/Poincare_duality#thm9)에 의하여 fundamental class $[X]\in H_2(X;\mathbb{Q})$가 정의되고 이것이 $H_2(X;\mathbb{Q})$를 생성하므로 $b_2=1$이다.
+이다. 따라서 [\[미분다양체\] §향, ⁋명제 2](/ko/math/manifolds/orientation#prop2)에 의하여 $X$는 orientable이다. 이러한 transition map은 $H_2(\mathbb{R}^2,\mathbb{R}^2\setminus\{0\};\mathbb{Z})$의 generator를 보존하므로, 각 chart에서 $\mathbb{C}$의 반시계방향이 정하는 generator를 옮겨 온 것은 겹치는 곳에서 일치하고 $X$의 local homology의 generator들을 연속적으로 정한다. 이 방향에 대하여 [\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋정리 9](/ko/math/algebraic_topology/Poincare_duality#thm9)에 의하여 fundamental class $[X]\in H_2(X;\mathbb{Q})$가 정의되고 이것이 $H_2(X;\mathbb{Q})$를 생성하므로 $b_2=1$이다.
 
 마지막으로 $b_1$이 짝수임을 보이기 위하여 bilinear form
 

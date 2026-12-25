@@ -126,7 +126,7 @@ $$(g\circ f)(a+h)-(g\circ f)(a)=Bk(h)+s(k(h))=BAh+\bigl(Br(h)+s(k(h))\bigr)$$
 
 이다. 따라서 $\rho(h)=Br(h)+s(k(h))$가 $o(\lVert h\rVert)$임을 보이면 된다.
 
-첫 항은 $\lVert Br(h)\rVert\le\lVert B\rVert\lVert r(h)\rVert=o(\lVert h\rVert)$이다. 둘째 항에서는 $s(k)/\lVert k\rVert$를 $k=0$에서도 정의되도록 $\sigma(k)=s(k)/\lVert k\rVert$ ($k\neq 0$), $\sigma(0)=0$으로 둔다. $B$의 미분가능성에 의해 $\sigma(k)\to 0$ ($k\to 0$)이고, 모든 $k$에 대해 $\lVert s(k)\rVert=\lVert\sigma(k)\rVert\lVert k\rVert$이다. $k(h)=0$이 되는 $h$가 있어도 이 식이 성립하므로 $\lVert k\rVert$로 나누는 일을 피할 수 있다. 한편 $h$가 충분히 작으면 $\lVert r(h)\rVert\le\lVert h\rVert$이므로 $\lVert k(h)\rVert\le(\lVert A\rVert+1)\lVert h\rVert$이다. 따라서
+첫 항은 $\lVert Br(h)\rVert\le\lVert B\rVert\lVert r(h)\rVert=o(\lVert h\rVert)$이다. 둘째 항에서는 $s(k)/\lVert k\rVert$를 $k=0$에서도 정의되도록 $\sigma(k)=s(k)/\lVert k\rVert$ ($k\neq 0$), $\sigma(0)=0$으로 둔다. $g$가 $b$에서 미분가능하므로 $\sigma(k)\to 0$ ($k\to 0$)이고, 모든 $k$에 대해 $\lVert s(k)\rVert=\lVert\sigma(k)\rVert\lVert k\rVert$이다. $k(h)=0$이 되는 $h$가 있어도 이 식이 성립하므로 $\lVert k\rVert$로 나누는 일을 피할 수 있다. 한편 $h$가 충분히 작으면 $\lVert r(h)\rVert\le\lVert h\rVert$이므로 $\lVert k(h)\rVert\le(\lVert A\rVert+1)\lVert h\rVert$이다. 따라서
 
 $$\frac{\lVert s(k(h))\rVert}{\lVert h\rVert}=\lVert\sigma(k(h))\rVert\frac{\lVert k(h)\rVert}{\lVert h\rVert}\le(\lVert A\rVert+1)\lVert\sigma(k(h))\rVert$$
 

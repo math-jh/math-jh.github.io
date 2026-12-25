@@ -117,7 +117,7 @@ $$\left(\frac{a^2-b^2}{a}\cos^3t,-\frac{a^2-b^2}{b}\sin^3t\right)$$
 
 {% diagram Math/Manifolds/Morse_Functions-1.svg width="17.13em" alt="타원과 그 evolute: evolute 안쪽의 점 q에서는 타원에 내린 normal line의 발이 네 개이고, 바깥쪽의 점 q'에서는 두 개이다" %}
 
-$L_q$의 critical point는 $q$를 지나는 normal line들의 발이다. $q$가 evolute의 안쪽에 있으면 critical point는 네 개이고, 그 중 둘은 index가 $0$, 둘은 index가 $1$이다. $q$가 evolute의 바깥쪽에 있으면 critical point는 index가 $0$인 것과 $1$인 것 하나씩이다. $q$가 안쪽에서 바깥쪽으로 evolute를 네 개의 cusp가 아닌 점에서 가로지르면 index가 $0$과 $1$인 critical point 한 쌍이 만나 사라진다.
+$L_q$의 critical point는 $q$를 지나는 normal line들의 발이다. $q$가 evolute를 지나지 않고 움직이는 동안 모든 critical point는 nondegenerate이므로, 음함수 정리에 의해 critical point들은 $q$를 따라 연속적으로 움직이고 그 개수와 index는 변하지 않는다. 따라서 evolute의 안쪽과 바깥쪽에서 각각 하나의 $q$에 대해서만 이를 세면 된다. $q=0$이면 $L_q$는 $(0,\pm b)$에서 최소, $(\pm a,0)$에서 최대이고 다른 critical point를 갖지 않는다. 즉 $q$가 evolute의 안쪽에 있으면 critical point는 네 개이고, 그 중 둘은 index가 $0$, 둘은 index가 $1$이다. $q$가 매우 멀리 있으면 $(L_q-\lvert q\rvert^2)/\lvert q\rvert$와 그 이계 이하의 도함수들은 $q/\lvert q\rvert$ 방향의 height function에 $-2$를 곱한 것의 도함수들에 가깝다. 타원의 height function은 최댓점과 최솟점 하나씩만을 critical point로 갖고 이들이 nondegenerate이므로, $q$가 evolute의 바깥쪽에 있으면 critical point는 index가 $0$인 것과 $1$인 것 하나씩이다. $q$가 안쪽에서 바깥쪽으로 evolute를 네 개의 cusp가 아닌 점에서 가로지르면 index가 $0$과 $1$인 critical point 한 쌍이 만나 사라진다.
 :::
 
 ## Torus와 complex projective space
@@ -180,7 +180,7 @@ $n=1$이면 $\CP^1$은 구면 $S^2$와 diffeomorphic하고, $f$의 critical poin
 
 ## Critical value의 분리
 
-[예시 6](#ex6)과 [예시 7](#ex7)에서는 서로 다른 critical point에서의 함숫값이 모두 다르다. 일반적인 Morse function에서는 여러 critical point가 하나의 critical value를 공유할 수 있다. 가령 [예시 5](#ex5)의 타원에서 $q$가 중심이면 critical point는 네 개이지만 critical value는 $b^2$과 $a^2$ 둘뿐이다. 다음 명제에 의해 이는 항상 critical point의 위치와 index를 바꾸지 않고 해소할 수 있다.
+[예시 6](#ex6)의 $h$와 [예시 7](#ex7)의 $f$에서는 서로 다른 critical point에서의 함숫값이 모두 다르다. 일반적인 Morse function에서는 여러 critical point가 하나의 critical value를 공유할 수 있다. 가령 [예시 5](#ex5)의 타원에서 $q$가 중심이면 critical point는 네 개이지만 critical value는 $b^2$과 $a^2$ 둘뿐이다. 모든 $\{f\leq c\}$가 compact이면, 다음 명제에 의해 critical point의 위치와 index를 바꾸지 않고 이들의 함숫값을 서로 다르게 할 수 있다.
 
 ::: 명제 8
 Morse function $f:M\rightarrow\mathbb{R}$에 대하여, 모든 $c\in\mathbb{R}$에 대해 $\{f\leq c\}$가 compact라 하자. 그럼 $\Crit(f)$를 포함하는 임의의 열린집합 $O\subseteq M$과 임의의 $\varepsilon>0$에 대하여, 다음을 만족하는 Morse function $g:M\rightarrow\mathbb{R}$이 존재한다.

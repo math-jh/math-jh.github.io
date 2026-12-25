@@ -89,7 +89,7 @@ $$[\mathcal{F}]\cdot[\mathcal{G}]=\sum_{i\geq 0}(-1)^i[\mathcal{T}or_i^{\mathcal
 
 $K_0$와 $G_0$가 근본적으로 다른 점은 이들이 morphism에 대해 어떻게 움직이는지에 있다. Morphism $\varphi:X\rightarrow Y$에 대하여 locally free sheaf의 pullback은 locally free이고 short exact sequence를 보존하므로, ring homomorphism $\varphi^\ast:K_0(Y)\rightarrow K_0(X)$가 항상 정의된다. 반면 coherent sheaf의 pullback은 일반적으로 exact하지 않으므로 $\varphi^\ast:G_0(Y)\rightarrow G_0(X)$는 $\varphi$가 flat일 때에만 이 식으로 정의된다.
 
-Pushforward의 경우에는 역할이 바뀐다. Proper morphism $\varphi:X\rightarrow Y$와 coherent sheaf $\mathcal{F}$에 대하여 higher direct image $R^i\varphi_\ast\mathcal{F}$는 모두 coherent이고, 충분히 큰 $i$에 대해서는 $0$이다. 따라서
+Pushforward의 경우에는 역할이 바뀐다. Proper morphism $\varphi:X\rightarrow Y$와 coherent sheaf $\mathcal{F}$에 대하여 higher direct image $R^i\varphi_\ast\mathcal{F}$는 모두 coherent이고, 충분히 큰 $i$에 대해서는 $0$이다. 여기서는 이 사실을 증명 없이 사용한다. 따라서
 
 $$\varphi_\ast:G_0(X)\rightarrow G_0(Y);\qquad[\mathcal{F}]\mapsto\sum_{i\geq 0}(-1)^i[R^i\varphi_\ast\mathcal{F}]$$
 
@@ -103,7 +103,7 @@ $\varphi:X\rightarrow Y$를 proper morphism이라 하자.
 3. Flat morphism $\psi:Y'\rightarrow Y$에 대하여 $X'=X\times_YY'$이라 하고 $\psi':X'\rightarrow X$와 $\varphi':X'\rightarrow Y'$을 projection이라 하면, $\psi^\ast\circ\varphi_\ast=\varphi_\ast'\circ\psi'^\ast$이다.
 :::
 ::: 증명
-1. Leray spectral sequence $E_2^{p,q}=R^p\psi_\ast(R^q\varphi_\ast\mathcal{F})\Rightarrow R^{p+q}(\psi\circ\varphi)_\ast\mathcal{F}$를 생각하자. 각각의 page는 $0$이 아닌 항이 유한 개인 coherent sheaf들로 이루어지고, complex와 그 cohomology는 $G_0(Z)$에서 같은 alternating sum을 가지므로 $\sum_{p,q}(-1)^{p+q}[E_r^{p,q}]$는 $r$에 의존하지 않는다. $r=2$일 때 이는 $\psi_\ast\varphi_\ast[\mathcal{F}]$이고 $r=\infty$일 때 $(\psi\circ\varphi)_\ast[\mathcal{F}]$이다.
+1. $Z$의 affine open subset마다 그 preimage들에 [\[대수다양체\] §층 코호몰로지, ⁋명제 19](/ko/math/algebraic_varieties/sheaf_cohomology#prop19)를 적용하여 얻는 spectral sequence $E_2^{p,q}=R^p\psi_\ast(R^q\varphi_\ast\mathcal{F})\Rightarrow R^{p+q}(\psi\circ\varphi)_\ast\mathcal{F}$를 생각하자. 각각의 page는 $0$이 아닌 항이 유한 개인 coherent sheaf들로 이루어지고, complex와 그 cohomology는 $G_0(Z)$에서 같은 alternating sum을 가지므로 $\sum_{p,q}(-1)^{p+q}[E_r^{p,q}]$는 $r$에 의존하지 않는다. $r=2$일 때 이는 $\psi_\ast\varphi_\ast[\mathcal{F}]$이고 $r=\infty$일 때 $(\psi\circ\varphi)_\ast[\mathcal{F}]$이다.
 2. Locally free sheaf $\mathcal{E}$에 대하여 $R^i\varphi_\ast(\varphi^\ast\mathcal{E}\otimes\mathcal{F})\cong\mathcal{E}\otimes R^i\varphi_\ast\mathcal{F}$임을 보이면 된다. $i=0$일 때는 [\[스킴\] §준연접층, ⁋명제 17](/ko/math/scheme_theory/quasicoherent_sheaves#prop17)이다. 일반적인 $i$에 대해서도 자연스러운 morphism이 있고, 이것이 isomorphism이라는 것은 $Y$ 위에서 국소적인 문제이므로 $\mathcal{E}$가 free인 자명한 경우로 환원된다.
 3. $\psi^\ast R^i\varphi_\ast\mathcal{F}\cong R^i\varphi_\ast'(\psi'^\ast\mathcal{F})$임을 보이면 된다. $Y=\Spec A$, $Y'=\Spec A'$이라 해도 된다. $X$의 유한한 affine open covering에 대한 $\mathcal{F}$의 Čech complex에 $A'$을 tensor하면 $X'$ 위의 $\psi'^\ast\mathcal{F}$의 Čech complex를 얻고, $A'$은 flat $A$-module이므로 cohomology를 취하는 것은 $A'$을 tensor하는 것과 commute한다.
 :::
@@ -114,7 +114,7 @@ $\varphi:X\rightarrow Y$를 proper morphism이라 하자.
 
 $$\varphi_!=c_Y^{-1}\circ\varphi_\ast\circ c_X:K_0(X)\rightarrow K_0(Y)$$
 
-를 정의할 수 있다. 이 때 $X$가 regular일 필요는 없다. $K$-theory로 enumerative invariant를 정의할 때 이 구분이 실제로 필요하다. 가령 stable map들의 moduli space는 일반적으로 singular이므로 그 위의 structure sheaf의 역할을 하는 class는 $G_0$에 속하고, regular인 target에서 pullback한 class는 $K_0$에 속한다. 이들의 곱은 $G_0$의 $K_0$-module 구조로 주어지는 $G_0$의 원소이고, invariant는 이를 proper pushforward하여 얻는다.
+를 정의할 수 있다. 이 때 $X$가 regular일 필요는 없다. Singular scheme 위에서 $K$-theory의 계산을 할 때에는 $K_0$와 $G_0$의 구분이 실제로 필요하다. 가령 $\mathbb{K}$ 위의 proper scheme $X$와 morphism $f:X\rightarrow Y$가 주어졌다 하고, $\alpha\in K_0(Y)$와 $\beta\in G_0(X)$를 택하자. $f^\ast\alpha$는 $K_0(X)$에 속하고 $X$의 structure sheaf와 같은 coherent sheaf의 class $\beta$는 $G_0(X)$에 속하므로, 이들의 곱 $f^\ast\alpha\cdot\beta$는 $G_0(X)$의 $K_0(X)$-module 구조로 주어지는 $G_0(X)$의 원소이다. 이를 $\Spec\mathbb{K}$로 pushforward하면 정수를 얻는다.
 
 ## Localization sequence
 
@@ -254,13 +254,13 @@ $Y=\Spec\mathbb{K}$이면 이는 Hirzebruch–Riemann–Roch 정리이다. [정�
 2. Projection $\pi:\mathbb{P}(\mathcal{E})\rightarrow X$.
 :::
 ::: 증명
-Splitting principle에 의하여 $\mathcal{E}$의 Chern root들을 $x_1,\ldots,x_n$이라 하고, $\ell=c_1(\mathcal{L})$로 두자.
+[\[교차이론\] §Segre class와 Chern class, ⁋명제 8](/ko/math/intersection_theory/chern_classes#prop8)에 의하여 $\mathcal{E}$가 line bundle들을 quotient로 갖는 filtration을 갖는 경우로 환원할 수 있으므로, $\mathcal{E}$의 Chern root들을 $x_1,\ldots,x_n$이라 하고, $\ell=c_1(\mathcal{L})$로 두자.
 
 1. $P=\mathbb{P}(\mathcal{E}\oplus\mathcal{O}_X)$, $\mathcal{N}=\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$라 하자. $\pi\circ\iota=\id_X$이므로 $\alpha=\iota^\ast\pi^\ast\alpha$이고, [명제 9](#prop9)에 의하여 $\iota_!\alpha=\pi^\ast\alpha\cdot\lambda_{-1}(\mathcal{N}^\vee)$이다. $\mathcal{N}$의 Chern root를 $y_i=x_i-\ell$이라 하면
 
     $$\operatorname{ch}\bigl(\lambda_{-1}(\mathcal{N}^\vee)\bigr)=\prod_{i=1}^n(1-e^{-y_i})=\prod_{i=1}^ny_i\cdot\prod_{i=1}^n\frac{1-e^{-y_i}}{y_i}=c_n(\mathcal{N})\operatorname{td}(\mathcal{N})^{-1}$$
 
-    이다. $\iota(X)$는 $\mathcal{N}$의 regular section의 zero locus이고 이러한 zero locus의 class는 top Chern class이므로 $\iota_\ast[X]=c_n(\mathcal{N})$이다. 또 $\iota$의 normal bundle은 $\iota^\ast\mathcal{N}\cong\mathcal{E}$이므로 $\operatorname{td}(T_X)=\iota^\ast(\operatorname{td}(T_P)\operatorname{td}(\mathcal{N})^{-1})$이다. 따라서 [\[대수다양체\] §교차곱, ⁋명제 14](/ko/math/algebraic_varieties/intersection_product#prop14)에 의하여
+    이다. $\iota(X)$는 $\mathcal{N}$의 regular section의 zero locus이므로 [\[교차이론\] §Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11)에 의하여 $\iota_\ast[X]=c_n(\mathcal{N})$이다. 또 $\iota(X)$의 ideal sheaf를 $\mathcal{I}$라 하면 이 section이 정의하는 $\mathcal{N}^\vee\rightarrow\mathcal{I}$는 isomorphism $\iota^\ast\mathcal{N}^\vee\cong\mathcal{I}/\mathcal{I}^2$를 유도하고 $\iota^\ast\mathcal{L}\cong\mathcal{O}_X$이므로, $\iota$의 normal bundle은 $\iota^\ast\mathcal{N}\cong\mathcal{E}$이다. 그러므로 $\operatorname{td}(T_X)=\iota^\ast(\operatorname{td}(T_P)\operatorname{td}(\mathcal{N})^{-1})$이다. 따라서 [\[대수다양체\] §교차곱, ⁋명제 14](/ko/math/algebraic_varieties/intersection_product#prop14)에 의하여
 
     $$\begin{aligned}\iota_\ast\bigl(\operatorname{ch}(\alpha)\operatorname{td}(T_X)\bigr)&=\operatorname{ch}(\pi^\ast\alpha)\operatorname{td}(T_P)\operatorname{td}(\mathcal{N})^{-1}\cdot\iota_\ast[X]\\&=\operatorname{ch}(\pi^\ast\alpha)\operatorname{ch}\bigl(\lambda_{-1}(\mathcal{N}^\vee)\bigr)\operatorname{td}(T_P)=\operatorname{ch}(\iota_!\alpha)\operatorname{td}(T_P)\end{aligned}$$
 
@@ -271,7 +271,7 @@ Splitting principle에 의하여 $\mathcal{E}$의 Chern root들을 $x_1,\ldots,x
 
     이다.
 
-    $A^\bullet(P)$는 $1,\ell,\ldots,\ell^{n-1}$을 basis로 갖는 free $A^\bullet(X)$-module이고 $\prod_k(x_k-\ell)=0$이다. 또 $0\leq m<n-1$이면 $\pi_\ast(\ell^m)=0$이고, $\pi_\ast((-\ell)^{n-1})=1$이다. 따라서 $x_1,\ldots,x_n$을 서로 독립인 변수로 보면, $\ell$에 대한 멱급수 $g$에 대하여
+    [\[교차이론\] §사영다발과 벡터다발의 Chow group, ⁋정리 2](/ko/math/intersection_theory/projective_bundles#thm2)에 의하여 $A^\bullet(P)$는 $1,\ell,\ldots,\ell^{n-1}$을 basis로 갖는 free $A^\bullet(X)$-module이다. Inclusion $\mathcal{L}\subseteq\pi^\ast\mathcal{E}$는 $\pi^\ast\mathcal{E}\otimes\mathcal{L}^\vee$의 어디에서도 $0$이 되지 않는 section을 정의하므로, [\[교차이론\] §Segre class와 Chern class, ⁋정리 11](/ko/math/intersection_theory/chern_classes#thm11)에 의하여 $\prod_k(x_k-\ell)=0$이다. 또 $0\leq m<n-1$이면 차원에 의하여 $\pi_\ast(\ell^m)=0$이고, $-\ell$의 fiber로의 restriction은 hyperplane의 class이므로 $\pi_\ast((-\ell)^{n-1})=1$이다. $\ell$에 대한 멱급수 $g$에 대하여 $\pi_\ast(g(\ell))$은 이 사실들만으로 결정되므로, $x_1,\ldots,x_n$이 서로 독립인 변수인 경우에 $\mathbb{Q}[[x_1,\ldots,x_n]]$에서 이를 계산한 후 실제의 $x_k$들을 대입해도 된다. 이 때
 
     $$\pi_\ast(g(\ell))=\sum_{j=1}^n\frac{g(x_j)}{\prod_{k\neq j}(x_k-x_j)}$$
 
@@ -279,17 +279,17 @@ Splitting principle에 의하여 $\mathcal{E}$의 Chern root들을 $x_1,\ldots,x
 
     $$\sum_{j=1}^n\frac{e^{ix_j}}{\prod_{k\neq j}(1-e^{x_j-x_k})}$$
 
-    를 얻는다. $t_j=e^{x_j}$로 두면 이는 [§Equivariant K-이론, ⁋명제 10](/ko/math/k-theory/equivariant_k_theory#prop10)에서 계산한 $\sum_jt_j^i/\prod_{k\neq j}(1-t_jt_k^{-1})$이고, 그 값은 $i=0$이면 $1$, $0<i<n$이면 $0$이다.
+    를 얻는다. $t_j=e^{x_j}$로 두면 이는 $\sum_jt_j^i/\prod_{k\neq j}(1-t_jt_k^{-1})$이다. 이는 [§Equivariant K-이론, ⁋명제 10](/ko/math/k-theory/equivariant_k_theory#prop10)에서 character의 개수가 $n$인 경우의 $\Phi([L^\vee]^{-i})$를 나타내는 식과 같으므로, 그 값은 $i=0$이면 $1$, $0<i<n$이면 $0$이다.
 :::
 
-첫째 경우의 계산은 [§Chern character](/ko/math/k-theory/chern_character)의 식 $\operatorname{ch}(\lambda_{-1}(E^\vee))=c_n(E)\operatorname{td}(E)^{-1}$과 같은 것이다. 즉 Todd class는 $K$-theory와 cohomology에서 zero section의 class가 서로 다르다는 데에서 온다. 두 proper morphism에 대하여 [정리 10](#thm10)이 성립하면 [명제 5](#prop5)에 의하여 그 합성에 대해서도 성립한다. Quasi-projective variety 사이의 임의의 proper morphism $\varphi:X\rightarrow Y$는 closed embedding $X\rightarrow\mathbb{P}^m\times Y$와 projection $\mathbb{P}^m\times Y\rightarrow Y$의 합성이고 뒤의 것은 [명제 11](#prop11)의 둘째 경우이므로, 일반적인 증명에서 남는 것은 closed embedding이다. 이 경우는 deformation to the normal cone을 통해 zero section의 경우로 환원된다.
+첫째 경우의 계산은 [§Chern character](/ko/math/k-theory/chern_character)의 식 $\operatorname{ch}(\lambda_{-1}(E^\vee))=c_n(E)\operatorname{td}(E)^{-1}$과 같은 것이다. 즉 Todd class는 $K$-theory와 cohomology에서 zero section의 class가 서로 다르다는 데에서 온다. 두 proper morphism에 대하여 [정리 10](#thm10)이 성립하면 [명제 5](#prop5)에 의하여 그 합성에 대해서도 성립한다. Quasi-projective variety 사이의 임의의 proper morphism $\varphi:X\rightarrow Y$는 closed embedding $X\rightarrow\mathbb{P}^m\times Y$와 projection $\mathbb{P}^m\times Y\rightarrow Y$의 합성이고 뒤의 것은 [명제 11](#prop11)의 둘째 경우이므로, 일반적인 증명에서 남는 것은 closed embedding이다. 이 경우는 [\[교차이론\] §Normal cone으로의 deformation, ⁋정리 1](/ko/math/intersection_theory/deformation_to_the_normal_cone#thm1)을 통해 zero section의 경우로 환원된다.
 
 ::: 예시 12
 $\varphi:C\rightarrow C'$을 smooth projective curve들 사이의 degree $m$인 finite morphism이라 하고, $C$와 $C'$의 genus를 각각 $g$와 $g'$이라 하자. $\varphi$는 finite이므로 $R^i\varphi_\ast=0$ ($i>0$)이고, $\varphi$가 flat이므로 $\varphi_\ast\mathcal{O}_C$는 rank $m$ vector bundle이다. $\operatorname{td}(T_C)=1+\frac{1}{2}c_1(T_C)$의 $A^1(C)_\mathbb{Q}$-성분의 degree는 $1-g$이므로, [정리 10](#thm10)을 $\alpha=1$에 적용하고 $A^1(C')_\mathbb{Q}$-성분의 degree를 비교하면
 
 $$\deg(\varphi_\ast\mathcal{O}_C)+m(1-g')=1-g$$
 
-이다. 가령 $C'=\mathbb{P}^1$이면 $\deg(\varphi_\ast\mathcal{O}_C)=1-g-m$이다. $g=0$이고 $\varphi:\mathbb{P}^1\rightarrow\mathbb{P}^1$의 degree가 $2$이면 이 값은 $-1$이고, 실제로 $H^0(\mathbb{P}^1,\varphi_\ast\mathcal{O})=\mathbb{K}$와 $H^1(\mathbb{P}^1,\varphi_\ast\mathcal{O})=0$으로부터 $\varphi_\ast\mathcal{O}\cong\mathcal{O}\oplus\mathcal{O}(-1)$이다. 반면 $\varphi_\ast(\operatorname{ch}(\mathcal{O}_C))=\varphi_\ast[C]=m$은 $A^1(C')_\mathbb{Q}$-성분을 갖지 않으므로, Todd class 없이 $\operatorname{ch}(\varphi_!\alpha)=\varphi_\ast\operatorname{ch}(\alpha)$라 할 수는 없다.
+이다. 가령 $C'=\mathbb{P}^1$이면 $\deg(\varphi_\ast\mathcal{O}_C)=1-g-m$이다. $g=0$이고 $\varphi:\mathbb{P}^1\rightarrow\mathbb{P}^1$의 degree가 $2$이면 이 값은 $-1$이다. 실제로 $\mathbb{P}^1$ 위의 모든 vector bundle은 line bundle들의 direct sum이므로 $H^0(\mathbb{P}^1,\varphi_\ast\mathcal{O})=\mathbb{K}$와 $H^1(\mathbb{P}^1,\varphi_\ast\mathcal{O})=0$으로부터 $\varphi_\ast\mathcal{O}\cong\mathcal{O}\oplus\mathcal{O}(-1)$이다. 반면 $\varphi_\ast(\operatorname{ch}(\mathcal{O}_C))=\varphi_\ast[C]=m$은 $A^1(C')_\mathbb{Q}$-성분을 갖지 않으므로, Todd class 없이 $\operatorname{ch}(\varphi_!\alpha)=\varphi_\ast\operatorname{ch}(\alpha)$라 할 수는 없다.
 :::
 
 ---

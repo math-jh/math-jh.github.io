@@ -51,7 +51,7 @@ $p\in\Crit(h)$라 하고, $\omega_p$가 $\mathbb{R}^{2n}$의 표준적인 symple
 
 $$\text{모든 $C^\infty$ 함수 $v:S^2\rightarrow M$에 대하여}\quad\int_{S^2}v^\ast\omega=0,\quad\int_{S^2}v^\ast c_1(TM)=0\tag{2}$$
 
-여기서 $c_1(TM)$은 compatible almost complex structure $J$에 대한 complex vector bundle $(TM,J)$의 first Chern class이고, [§J-holomorphic curves, ⁋명제 3](/ko/math/symplectic_geometry/j_holomorphic_curves#prop3)에 의해 $J$의 선택과 무관하다. (2)의 첫째 조건을 만족하는 $(M,\omega)$를 *symplectically aspherical*이라 부르고, 문헌에 따라 둘째 조건도 여기에 포함시킨다. $\pi_2(M)=0$이면 (2)가 성립하므로 $\mathbb{R}^{2n}/\mathbb{Z}^{2n}$과 genus가 $1$ 이상인 closed surface는 이를 만족한다. 반면 $S^2$는 (2)를 만족하지 않는다.
+여기서 $c_1(TM)$은 compatible almost complex structure $J$에 대한 complex vector bundle $(TM,J)$의 first Chern class이고 ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 6](/ko/math/algebraic_topology/characteristic_classes#def6)), [§J-holomorphic curves, ⁋명제 3](/ko/math/symplectic_geometry/j_holomorphic_curves#prop3)에 의해 $J$의 선택과 무관하다. (2)의 첫째 조건을 만족하는 $(M,\omega)$를 *symplectically aspherical*이라 부르고, 문헌에 따라 둘째 조건도 여기에 포함시킨다. $\pi_2(M)=0$이면 (2)가 성립하므로 $\mathbb{R}^{2n}/\mathbb{Z}^{2n}$과 genus가 $1$ 이상인 closed surface는 이를 만족한다. 반면 $S^2$는 (2)를 만족하지 않는다.
 
 ::: 정의 3
 (2)를 가정하자. $x\in\mathcal{L}M$과 그 capping disk $\bar{x}$에 대하여
@@ -110,7 +110,7 @@ $$\frac{\partial u}{\partial s}+J_t(u)\frac{\partial u}{\partial t}=\nabla H_t(u
 
 로도 쓸 수 있다. $H=0$이고 $J$가 $t$와 무관하면 이는 [§J-holomorphic curves, ⁋정의 4](/ko/math/symplectic_geometry/j_holomorphic_curves#def4)의 방정식이다. 반대로 $H$, $J$와 $u$가 모두 $t$와 무관하면 이는 $\partial_su=\nabla H(u)$, 즉 $-H$의 negative gradient flow의 방정식이다.
 
-$\mathcal{L}M$에서 $\mathcal{A}_H$의 negative gradient flow는 존재하지 않는다. $M=\mathbb{C}$, $H=0$일 때 $u(s,t)=e^{2\pi(s+it)}$는 (3)의 해인데, 임의의 초기조건 $\sum_ka_ke^{2\pi ikt}$에 대하여 (3)의 해는 형식적으로 $\sum_ka_ke^{2\pi k(s+it)}$이고 이는 $a_k$들이 충분히 빨리 감소하지 않으면 $s\neq 0$에서 수렴하지 않기 때문이다. Floer의 관점은 flow를 생각하는 대신 두 critical point를 잇는 (3)의 해들의 공간만을 생각하는 것이다. $x,y\in\mathcal{P}(H)$에 대하여
+$\mathcal{L}M$에서 $\mathcal{A}_H$의 negative gradient flow는 존재하지 않는다. $M=\mathbb{C}$, $H=0$일 때 $u(s,t)=e^{2\pi(s+it)}$는 (3)의 해인데, 임의의 초기조건 $\sum_ka_ke^{2\pi ikt}$에 대하여 (3)의 해는 형식적으로 $\sum_ka_ke^{2\pi k(s+it)}$이고 이는 $k\rightarrow\infty$에서 $a_k$들이 충분히 빨리 감소하지 않으면 $s>0$에서, $k\rightarrow-\infty$에서 그러하면 $s<0$에서 수렴하지 않기 때문이다. Floer의 관점은 flow를 생각하는 대신 두 critical point를 잇는 (3)의 해들의 공간만을 생각하는 것이다. $x,y\in\mathcal{P}(H)$에 대하여
 
 $$\lim_{s\rightarrow-\infty}u(s,-)=x,\qquad\lim_{s\rightarrow\infty}u(s,-)=y\tag{4}$$
 
@@ -139,9 +139,11 @@ $H$가 nondegenerate이고 $u$가 (3)의 해로서 각각의 $u(s,-)$가 contrac
 
 ## Conley–Zehnder index
 
-[\[미분다양체\] §Morse homology, ⁋명제 6](/ko/math/manifolds/morse_homology#prop6)에서 두 critical point를 잇는 trajectory들의 공간의 차원은 index의 차이로 주어졌다. $x\in\mathcal{P}(H)$에서 $\mathcal{A}_H$의 Hessian은 무한 개의 양의 고윳값과 무한 개의 음의 고윳값을 가지므로 Morse index를 그대로 정의할 수는 없지만, 두 critical point의 index의 차이에 해당하는 정수는 정의할 수 있다. 이를 위해 orbit을 따라가며 flow를 미분한 것을 symplectic matrix들의 path로 본다.
+[\[미분다양체\] §Morse homology, ⁋명제 6](/ko/math/manifolds/morse_homology#prop6)에서 두 critical point를 잇는 trajectory들의 공간의 차원은 index의 차이로 주어졌다. $x\in\mathcal{P}(H)$에서 $\mathcal{A}_H$의 Hessian은 [명제 4](#prop4)의 gradient를 미분한 $\xi\mapsto J_t(\nabla_t\xi-\nabla_\xi X_{H_t})$이다. $M=\mathbb{C}$이고 $H=0$이면 이는 $\xi\mapsto i\partial_t\xi$이고, $e^{2\pi ikt}$가 고윳값 $-2\pi k$를 갖는 eigenvector이다. 일반적인 경우의 Hessian도 이러한 operator에 bounded operator를 더한 것이어서 무한 개의 양의 고윳값과 무한 개의 음의 고윳값을 갖는다. 따라서 Morse index를 그대로 정의할 수는 없지만, 두 critical point의 index의 차이에 해당하는 정수는 정의할 수 있다. 한 critical point에서의 Hessian을 다른 critical point에서의 Hessian으로 이어지는 operator들의 족으로 변화시킬 때, 고윳값이 음수에서 양수로, 또는 양수에서 음수로 $0$을 지나는 횟수를 부호를 주어 센 것이 그것이다.
 
-$\mathbb{R}^{2n}$에 $\omega_0=\sum\dd{x_i}\wedge\dd{y_i}$와 $J_0(\partial/\partial x_i)=\partial/\partial y_i$를 주자. $\omega_0$을 보존하는 선형사상들의 group을 $\Sp(2n)$이라 하면 $U(n)$은 $\Sp(2n)$의 deformation retract이고, loop $\Phi:S^1\rightarrow\Sp(2n)$에 대하여 이를 $U(n)$의 loop로 바꾼 뒤 $\det:U(n)\rightarrow U(1)$을 취한 것의 degree를 $\deg\Phi$로 적는다. 이는 isomorphism $\pi_1(\Sp(2n))\cong\mathbb{Z}$를 준다. 또
+이 횟수는 유한차원의 대상으로 셀 수 있다. $x$에서 Hessian의 kernel은 $\nabla_t\xi=\nabla_\xi X_{H_t}$를 만족하는 벡터장 $\xi(t)=\dd{\varphi_H^t}(\xi(0))$ 중 $\xi(1)=\xi(0)$인 것들로 이루어지므로, $\ker(\id-\dd{\varphi_H^1})$과 isomorphic하다. 즉 $0$이 고윳값이 되는 것은 flow의 미분 $t\mapsto\dd{\varphi_H^t}$를 시각 $1$까지 따라간 결과가 $1$을 고윳값으로 갖는 것과 같다. 그러므로 $\dd{\varphi_H^t}$를 symplectic matrix들의 path로 보고, 끝점이 $1$을 고윳값으로 갖지 않는 path들에 정수를 대응시킨다.
+
+$\mathbb{R}^{2n}$에 $\omega_0=\sum\dd{x_i}\wedge\dd{y_i}$와 $J_0(\partial/\partial x_i)=\partial/\partial y_i$를 주고, $\omega_0$을 보존하는 선형사상들의 group을 $\Sp(2n)$이라 하자. $J_0$을 통해 $\mathbb{R}^{2n}=\mathbb{C}^n$으로 보면 $U(n)=\Sp(2n)\cap O(2n)$이다. $A\in\Sp(2n)$의 polar decomposition $A=UP$, $P=(A^tA)^{1/2}$에서 $P$와 그 거듭제곱들은 다시 $\Sp(2n)$에 속하므로, $(A,r)\mapsto UP^{1-r}$에 의해 $U(n)$은 $\Sp(2n)$의 deformation retract이다. Loop $\Phi:S^1\rightarrow\Sp(2n)$에 대하여 이를 $U(n)$의 loop로 바꾼 뒤 $\det:U(n)\rightarrow U(1)$을 취한 것의 degree를 $\deg\Phi$로 적는다. 이는 isomorphism $\pi_1(\Sp(2n))\cong\mathbb{Z}$를 준다. 또
 
 $$\mathcal{SP}(n)=\{\Psi:[0,1]\rightarrow\Sp(2n)\mid\Psi(0)=\id,\quad\det(\id-\Psi(1))\neq 0\}$$
 
@@ -155,7 +157,7 @@ $$\mathcal{SP}(n)=\{\Psi:[0,1]\rightarrow\Sp(2n)\mid\Psi(0)=\id,\quad\det(\id-\P
 3. $S$가 $\lVert S\rVert<2\pi$인 invertible symmetric matrix이고 $\Psi(t)=e^{tJ_0S}$이면 $\mu_{\mathrm{CZ}}(\Psi)=\ind^-(S)-n$이다.
 :::
 
-이 정수를 $\Psi$의 *Conley–Zehnder index*라 부른다. 문헌의 정의는 전체의 부호가 반대인 경우도 많다. 정리의 증명은 생략하지만, 유일성은 $\{A\in\Sp(2n)\mid\det(\id-A)\neq 0\}$이 두 개의 component를 갖고 이들 각각의 loop가 $\Sp(2n)$에서 null-homotopic이라는 사실에서 나온다. 이 사실에 의해 $\mathcal{SP}(n)$의 component는 $\Psi(1)$이 속하는 component와 하나의 정수로 정해지고, 조건 3의 path들은 두 component에 모두 끝점을 가지며, 조건 2의 loop들은 이 정수를 바꾼다.
+이 정수를 $\Psi$의 *Conley–Zehnder index*라 부른다. 문헌의 정의는 전체의 부호가 반대인 경우도 많다. 정리의 증명은 생략하지만, 유일성은 $\{A\in\Sp(2n)\mid\det(\id-A)\neq 0\}$이 두 개의 component를 갖고 이들 각각의 loop가 $\Sp(2n)$에서 null-homotopic이라는 사실에서 나온다. $\Psi(1)$과 $\Psi'(1)$이 같은 component에 속하면, $\Psi$를 따라간 뒤 이 component 안에서 $\Psi(1)$을 $\Psi'(1)$로 잇고 $\Psi'$을 거꾸로 따라와 $\Sp(2n)$의 loop를 얻는다. 위의 사실에 의해 이 loop의 degree는 이은 path의 선택과 무관하고, $\Psi$와 $\Psi'$이 $\mathcal{SP}(n)$에서 homotopic한 것은 이 degree가 $0$인 것과 같다. 즉 $\mathcal{SP}(n)$의 component는 $\Psi(1)$이 속하는 component와 하나의 정수로 정해진다. 조건 3의 path들은 두 component에 모두 끝점을 가지며, 조건 2의 loop들은 이 정수를 바꾼다.
 
 ::: 예시 9
 $n=1$이라 하고 $\mathbb{R}^2=\mathbb{C}$에서 $J_0$을 $i$의 곱으로 보자. $c\not\in 2\pi\mathbb{Z}$에 대하여 $\Psi_c(t)=e^{ict}$는 $\mathcal{SP}(1)$의 원소이다. $0<c<2\pi$이면 $S=c\id$에 대한 조건 3에 의해 $\mu_{\mathrm{CZ}}(\Psi_c)=-1$이고, $-2\pi<c<0$이면 $\mu_{\mathrm{CZ}}(\Psi_c)=1$이다. $\Psi_{c+2\pi k}$는 $\Psi_c$에 degree가 $k$인 loop $e^{2\pi ikt}$를 곱한 것이므로, 조건 2에 의해
@@ -169,7 +171,7 @@ $x\in\mathcal{P}(H)$가 nondegenerate라 하고 capping disk $\bar{x}$를 택하
 
 $$\Psi_x(t)=\Phi_t^{-1}\circ\dd{\varphi_H^t}\circ\Phi_0\in\Sp(2n)$$
 
-이라 하면 $\Psi_x\in\mathcal{SP}(n)$이다. 다른 capping disk를 사용하면 $\Phi_t$는 두 disk를 붙인 $v:S^2\rightarrow M$에 대하여 degree가 $\pm\int_{S^2}v^\ast c_1(TM)$인 loop만큼 바뀌는데, (2)의 둘째 조건에 의해 이 degree는 $0$이다. 따라서
+이라 하면 $\Psi_x\in\mathcal{SP}(n)$이다. 다른 capping disk에서 얻은 trivialization을 $\Phi_t'$이라 하면 $\Psi_x$는 loop $g(t)=(\Phi_t')^{-1}\circ\Phi_t$에 의해 $g(t)\Psi_x(t)g(0)^{-1}$로 바뀐다. 두 disk를 붙인 $v:S^2\rightarrow M$에 대하여 $v^\ast TM$은 두 원판 위의 trivial bundle을 $g$로 붙인 것이고, $S^2$ 위의 complex vector bundle의 $c_1$을 적분한 값은 두 trivialization을 비교하는 loop의 degree와 부호를 제외하고 같다. 따라서 $\deg g=\pm\int_{S^2}v^\ast c_1(TM)$이고, 이는 (2)의 둘째 조건에 의해 $0$이다. 따라서
 
 $$\lvert x\rvert=\mu_{\mathrm{CZ}}(\Psi_x)+n$$
 
@@ -204,7 +206,7 @@ $$\mu_{\mathrm{CZ}}(\Psi_p)=\ind^-(-\varepsilon S)-n=(2n-\ind_p(h))-n$$
     이다.
 :::
 
-첫째 결과는 (3)의 해에서의 linearization이 Fredholm operator이고 그 index가 $\mu_{\mathrm{CZ}}(\Psi_x)-\mu_{\mathrm{CZ}}(\Psi_y)$라는 것과, generic $J$에 대하여 이 operator가 전사라는 것으로 이루어진다. 둘째와 셋째 결과에서 compactness가 필요한 부분을 조금 더 설명하자. [명제 6](#prop6)에 의해 $\mathcal{M}(x,y)$의 원소들의 energy는 모두 $\mathcal{A}_H(x)-\mathcal{A}_H(y)$로 같으므로, 이들의 수열의 극한에서 일어나는 일은 두 가지이다. 하나는 Morse homology에서와 같이 trajectory가 끊어지는 것이다.
+첫째 결과가 어떻게 나오는지 보자. $u\in\mathcal{M}(x,y)$를 따라 정의된 벡터장 $\xi$에 (3)의 좌변을 $\xi$ 방향으로 미분한 것을 대응시키는 선형사상 $D_u$를 $u$에서의 (3)의 *linearization*이라 부른다. 적당한 Sobolev space에서 보면 $D_u$의 kernel과 cokernel은 모두 유한차원이다. 이러한 operator를 *Fredholm operator*, $\dim\ker D_u-\dim\coker D_u$를 그 *index*라 부르고, $D_u$의 index는 $\mu_{\mathrm{CZ}}(\Psi_x)-\mu_{\mathrm{CZ}}(\Psi_y)$이다. $D_u$가 전사이면 implicit function theorem에 의해 $u$의 근방에서 $\mathcal{M}(x,y)$는 $\ker D_u$와 같은 차원의 manifold이고, 이 차원은 $D_u$의 index이다. 첫째 결과는 generic $J$에 대하여 모든 $D_u$가 전사라는 것에서 나온다. 둘째와 셋째 결과에서 compactness가 필요한 부분을 조금 더 설명하자. [명제 6](#prop6)에 의해 $\mathcal{M}(x,y)$의 원소들의 energy는 모두 $\mathcal{A}_H(x)-\mathcal{A}_H(y)$로 같으므로, 이들의 수열의 극한에서 일어나는 일은 두 가지이다. 하나는 Morse homology에서와 같이 trajectory가 끊어지는 것이다.
 
 {% diagram Math/Symplectic_Geometry/Hamiltonian_Floer_Homology-1.svg width="41.06em" alt="Floer 방정식의 해: 왼쪽은 periodic orbit x에서 y로 가는 cylinder u이고, 오른쪽은 극한에서 z를 거치는 두 cylinder u_1, u_2로 끊어진 것이다" %}
 
@@ -255,7 +257,7 @@ $\lvert y\rvert=\lvert x\rvert-1$일 때 (6)의 점의 개수는 짝수이고, �
 
 두 선택 $(H^s,J^s)$와 $(\tilde{H}^s,\tilde{J}^s)$에 대한 chain map을 $\Phi$, $\tilde{\Phi}$라 하고, 두 족을 끝점을 고정한 채 잇는 generic한 족 $(H^{s,r},J^{s,r})_{r\in[0,1]}$을 택하자. $\lvert y\rvert=\lvert x\rvert+1$일 때, 각각의 $r$에 대한 (5)의 해들을 모은 공간의 차원은 $\lvert x\rvert-\lvert y\rvert+1=0$이고, 이들의 개수를 세어 $K:CF_\bullet(H^0,J^0)\rightarrow CF_{\bullet+1}(H^1,J^1)$을 정의한다. $\lvert y\rvert=\lvert x\rvert$이면 이 공간의 차원은 $1$이고, 그 끝점은 $r=0$, $r=1$에서의 해와 $\mathcal{L}(x,x')$ 또는 $\mathcal{L}(y',y)$의 원소로 끊어진 것들이므로 $\Phi+\tilde{\Phi}=dK+Kd$이다. 따라서 $\Phi$와 $\tilde{\Phi}$는 homology에서 같은 homomorphism을 유도한다.
 
-$(H^1,J^1)$에서 $(H^2,J^2)$로의 족을 $s$ 방향으로 충분히 멀리 평행이동하여 $(H^0,J^0)$에서 $(H^1,J^1)$로의 족에 이어 붙이면, gluing에 의해 이 족에 대한 chain map은 두 chain map의 합성이다. 그러므로 위에서 보인 것에 의해, 족들이 homology에 유도하는 homomorphism은 합성과 compatible하다. 마지막으로 $s$와 무관한 족 $(H^0,J^0)$에 대해서는 $\mathcal{N}(x,y)=\mathcal{M}(x,y)$이고, [정리 11](#thm11)의 첫째 결과와 [명제 6](#prop6)에 의해 $\lvert x\rvert=\lvert y\rvert$이면 이는 $x=y$일 때 한 점, $x\neq y$일 때 공집합이다. 즉 $\Phi=\id$이다. 이를 $(H^0,J^0)$에서 $(H^1,J^1)$로 갔다가 돌아오는 족에 적용하면 $\Phi$가 isomorphism을 유도함을 안다.
+$(H^1,J^1)$에서 $(H^2,J^2)$로의 족을 $s$ 방향으로 충분히 멀리 평행이동하여 $(H^0,J^0)$에서 $(H^1,J^1)$로의 족에 이어 붙이면, gluing에 의해 이 족에 대한 chain map은 두 chain map의 합성이다. 그러므로 위에서 보인 것에 의해, 족들이 homology에 유도하는 homomorphism은 합성과 compatible하다. 마지막으로 $s$와 무관한 족 $(H^0,J^0)$에 대해서는 $\mathcal{N}(x,y)=\mathcal{M}(x,y)$이고, [정리 11](#thm11)의 첫째 결과와 [명제 6](#prop6)에 의해 $\lvert x\rvert=\lvert y\rvert$이면 이는 $x=y$일 때 한 점, $x\neq y$일 때 공집합이다. $x$가 nondegenerate이므로 상수인 해 $u(s,t)=x(t)$에서의 linearization은 isomorphism이고, 따라서 이 족도 $\Phi$를 정의하는 데 사용할 수 있다. 즉 $\Phi=\id$이다. 이를 $(H^0,J^0)$에서 $(H^1,J^1)$로 갔다가 돌아오는 족에 적용하면 $\Phi$가 isomorphism을 유도함을 안다.
 :::
 
 따라서 $HF_\bullet(H,J)$는 $(M,\omega)$에만 의존한다. 이를 계산하기 위해서는 하나의 $H$에 대해서만 계산하면 충분하고, [명제 2](#prop2)와 [명제 10](#prop10)에 의해 작은 Morse function이 자연스러운 선택이다. 이 때 basis와 차수는 $-h$의 Morse complex의 것과 같고, differential을 비교하는 것이 다음의 결과이다. 이 역시 진술만 한다.
@@ -264,7 +266,7 @@ $(H^1,J^1)$에서 $(H^2,J^2)$로의 족을 $s$ 방향으로 충분히 멀리 평
 (2)를 가정하자. $h$가 Morse function이고 $J$가 $t$와 무관한 compatible almost complex structure로서 $(-h,g_J)$가 Morse–Smale이라 하자. 그럼 충분히 작은 $\varepsilon>0$에 대하여, $\lvert x\rvert-\lvert y\rvert\leq 1$인 $x,y\in\mathcal{P}(\varepsilon h)$ 사이의 (3)의 해는 모두 $t$와 무관하고, 이들에서 (3)의 linearization은 전사이다.
 :::
 
-여기서 Morse–Smale은 [\[미분다양체\] §Morse homology, ⁋정의 5](/ko/math/manifolds/morse_homology#def5)의 뜻이고, 특히 $g_J$는 $-h$에 adapted이다. 이러한 $h$와 $J$는 항상 존재한다. 임의의 Morse function을 critical point들의 근방에서 $M$의 diffeomorphism과 합성하여, 각각의 critical point의 근방의 Darboux coordinate에서 $h$가 상수와 $\sum(\pm x_i^2\pm y_i^2)$의 합이 되도록 할 수 있다. 이 근방에서 $J$를 표준적인 것으로 두면 $g_J$는 adapted이고, 이 근방 밖에서 $J$를 조금 바꾸어 Morse–Smale 조건을 얻는다.
+여기서 Morse–Smale은 [\[미분다양체\] §Morse homology, ⁋정의 5](/ko/math/manifolds/morse_homology#def5)의 뜻이고, 특히 $g_J$는 $-h$에 adapted이다. 이러한 $h$와 $J$는 항상 존재한다. 임의의 Morse function을 critical point들의 근방에서 $M$의 diffeomorphism과 합성하여, 각각의 critical point의 근방의 Darboux coordinate에서 $h$가 상수와 $\sum(\pm x_i^2\pm y_i^2)$의 합이 되도록 할 수 있다. 이 근방에서 $J$를 표준적인 것으로 두면 $g_J$는 adapted이고, 이 근방 밖에서 $J$를 조금 바꾸어 Morse–Smale 조건을 얻는다. Metric을 $g_J$ 꼴인 것들 안에서만 바꾸어도 이 조건을 얻을 수 있다는 것은 진술만 한다.
 
 ::: 정리 16
 (2)를 만족하는 closed symplectic manifold $(M,\omega)$와 [정의 12](#def12)의 조건을 만족하는 $(H,J)$에 대하여
@@ -274,7 +276,9 @@ $$HF_k(H,J)\cong H_k(M;\mathbb{Z}/2)$$
 이다.
 :::
 ::: 증명
-[정리 15](#thm15)의 $h$, $J$와 $\varepsilon$을 택하자. [명제 2](#prop2)와 [명제 10](#prop10)에 의해 $CF_k(\varepsilon h)$의 basis는 $\ind_p(-\varepsilon h)=k$인 $p\in\Crit(h)$들이다. $t$와 무관한 (3)의 해는 $-\varepsilon h$의 negative gradient flow의 integral curve이므로, $\lvert p\rvert-\lvert q\rvert=1$일 때 $\mathcal{L}(p,q)$는 $-\varepsilon h$에 대하여 $p$에서 $q$로 가는 trajectory들의 집합이다. 따라서 $CF_\bullet(\varepsilon h)$는 $(-\varepsilon h,g_J)$의 Morse complex $C_\bullet(-\varepsilon h;\mathbb{Z}/2)$와 같고, [\[미분다양체\] §Morse homology, ⁋정리 20](/ko/math/manifolds/morse_homology#thm20)에 의해 그 homology는 $H_\bullet(M;\mathbb{Z}/2)$이다. $J$는 generic하게 택한 것이 아니지만, 차수의 차이가 $1$ 이하인 해들에서 linearization이 전사이므로 generic $J'$이 $J$에 충분히 가까우면 $J$와 $J'$에 대한 differential은 같다. 이제 [정리 14](#thm14)에 의해 원하는 결과를 얻는다.
+[정리 15](#thm15)의 $h$, $J$와 $\varepsilon$을 택하자. [명제 2](#prop2)와 [명제 10](#prop10)에 의해 $CF_k(\varepsilon h)$의 basis는 $\ind_p(-\varepsilon h)=k$인 $p\in\Crit(h)$들이다. $t$와 무관한 (3)의 해는 $-\varepsilon h$의 negative gradient flow의 integral curve이므로, $\lvert p\rvert-\lvert q\rvert=1$일 때 $\mathcal{L}(p,q)$는 $-\varepsilon h$에 대하여 $p$에서 $q$로 가는 trajectory들의 집합이다. 따라서 $CF_\bullet(\varepsilon h)$는 $(-\varepsilon h,g_J)$의 Morse complex $C_\bullet(-\varepsilon h;\mathbb{Z}/2)$와 같고, [\[미분다양체\] §Morse homology, ⁋정리 20](/ko/math/manifolds/morse_homology#thm20)에 의해 그 homology는 $H_\bullet(M;\mathbb{Z}/2)$이다. 
+
+$J$는 generic하게 택한 것이 아니지만, generic $J'$이 $J$에 충분히 가까우면 $J$와 $J'$에 대한 differential은 같다. 우선 차수의 차이가 $1$인 $J$의 해들에서 linearization이 전사이므로, 이들 각각의 근방에는 평행이동을 제외하고 $J'$의 해가 정확히 하나 있다. 거꾸로 $J'\rightarrow J$일 때 차수의 차이가 $1$인 $J'$의 해들의 극한은 compactness에 의해 $J$의 해이거나 $J$의 해들로 끊어진 것이다. [정리 15](#thm15)에 의해 차수의 차이가 $1$ 이하인 $J$의 해는 $-\varepsilon h$의 trajectory이고, $(-h,g_J)$가 Morse–Smale이므로 그 중 상수가 아닌 것은 차수의 차이가 정확히 $1$이다. 그러므로 끊어진 각각의 조각에서 차수의 차이는 $1$ 이상이고, 그 합이 $1$이므로 조각은 하나뿐이다. 즉 $J'$이 $J$에 충분히 가까우면 차수의 차이가 $1$인 $J'$의 해는 모두 $J$의 해의 근방에 있다. 이제 [정리 14](#thm14)에 의해 원하는 결과를 얻는다.
 :::
 
 ## Arnold conjecture
@@ -290,7 +294,7 @@ $$\#\mathcal{P}(H)\geq\sum_k\dim H_k(M;\mathbb{Z}/2)$$
 $\#\mathcal{P}(H)$는 $CF_\bullet(H)$의 차원이고, 이는 그 homology의 차원 이상이다. 서로 다른 $x\in\mathcal{P}(H)$는 서로 다른 fixed point $x(0)$을 주므로 [정리 16](#thm16)에서 결론을 얻는다.
 :::
 
-더 정확하게는, [\[미분다양체\] §Morse 부등식, ⁋보조정리 1](/ko/math/manifolds/morse_inequalities#lem1)을 $CF_\bullet(H)$에 적용하면 차수가 $k$인 $x\in\mathcal{P}(H)$의 개수가 $H_k(M;\mathbb{Z}/2)$의 차원 이상이라는 것과 이들의 alternating sum에 대한 부등식도 얻는다. $\varphi$가 Hamiltonian diffeomorphism이 아니면 이러한 결과는 성립하지 않는다. 가령 $\mathbb{T}^2=\mathbb{R}^2/\mathbb{Z}^2$에 $\omega=\dd{x}\wedge\dd{y}$를 주면, $0<a<1$에 대한 평행이동 $(x,y)\mapsto(x+a,y)$는 symplectomorphism이고 identity와 symplectomorphism들을 통해 이어지지만 fixed point를 갖지 않는다. 이 평행이동을 생성하는 벡터장 $a\partial_x$에 대하여 $\iota_{a\partial_x}\omega=a\dd{y}$는 closed form이지만 exact form이 아니다.
+더 정확한 결과도 얻는다. $\mathcal{P}(H)$가 유한집합이므로 $CF_\bullet(H)$는 유한 개의 차수에서만 $0$이 아니고, 차수를 평행이동하면 [\[미분다양체\] §Morse 부등식, ⁋보조정리 1](/ko/math/manifolds/morse_inequalities#lem1)을 적용할 수 있다. 이로부터 차수가 $k$인 $x\in\mathcal{P}(H)$의 개수가 $H_k(M;\mathbb{Z}/2)$의 차원 이상이라는 것과, 가장 낮은 차수부터 취한 이들의 alternating sum에 대한 부등식이 나온다. $\varphi$가 Hamiltonian diffeomorphism이 아니면 이러한 결과는 성립하지 않는다. 가령 $\mathbb{T}^2=\mathbb{R}^2/\mathbb{Z}^2$에 $\omega=\dd{x}\wedge\dd{y}$를 주면, $0<a<1$에 대한 평행이동 $(x,y)\mapsto(x+a,y)$는 symplectomorphism이고 identity와 symplectomorphism들을 통해 이어지지만 fixed point를 갖지 않는다. 이 평행이동을 생성하는 벡터장 $a\partial_x$에 대하여 $\iota_{a\partial_x}\omega=a\dd{y}$는 closed form이지만 exact form이 아니다.
 
 ::: 예시 18
 $\mathbb{T}^2=\mathbb{R}^2/\mathbb{Z}^2$, $\omega=\dd{x}\wedge\dd{y}$ 위의 함수
@@ -304,7 +308,7 @@ $$H(x,y)=\varepsilon(\cos 2\pi x+\cos 2\pi y),\qquad\varepsilon>0$$
 
 ## 일반적인 symplectic manifold
 
-(2)를 가정하지 않으면 세 가지가 달라진다. 우선 $\mathcal{A}_H$와 차수는 $x$가 아니라 $x$와 그 capping disk의 쌍 $(x,\bar{x})$에 대하여 정의된다. $\bar{x}$에 sphere $A\in\pi_2(M)$을 붙인 것을 $\bar{x}\#A$로 적으면, 정의와 [정리 8](#thm8)의 조건 2로부터
+(2)를 가정하지 않으면 세 가지가 달라진다. 우선 $\mathcal{A}_H$와 차수는 $x$가 아니라 $x$와 그 capping disk의 쌍 $(x,\bar{x})$에 대하여 정의된다. $\bar{x}$에 sphere $A\in\pi_2(M)$을 붙인 것을 $\bar{x}\#A$로 적자. $\bar{x}$를 $\bar{x}\#A$로 바꾸면 $\Psi_x$에는 degree가 $A$ 위에서 $c_1(TM)$을 적분한 값인 loop가 곱해지므로, 정의와 [정리 8](#thm8)의 조건 2로부터
 
 $$\mathcal{A}_H(x,\bar{x}\#A)=\mathcal{A}_H(x,\bar{x})-\omega(A),\qquad\lvert(x,\bar{x}\#A)\rvert=\lvert(x,\bar{x})\rvert-2c_1(A)\tag{7}$$
 
@@ -322,7 +326,9 @@ $k<c/2\pi<k+1$이라 하고, $N$과 $S$의 capping disk로 상수함수를 택�
 $\pi_2(S^2)$의 generator $A=[S^2]$에 대하여 $\omega(A)=4\pi$이고 $c_1(A)=2$이므로, (7)에 의해 capping disk를 바꾸면 차수는 $4$의 배수만큼 바뀐다. $k$의 값과 무관하게 $-2k$와 $2k+2$는 $4$를 법으로 $0$과 $2$를 하나씩 이룬다. 즉 각각의 orbit의 차수는 $c$에 따라 바뀌지만, 모든 capping disk를 함께 생각하면 차수들의 집합은 바뀌지 않는다. $S^2$에서 $\omega(A)=2\pi c_1(A)$이고, 이와 같이 $\omega$와 $c_1$이 비례하는 경우에는 아래에서 설명하는 것과 같이 (2)가 성립하지 않더라도 Floer complex가 정의된다. 모든 차수가 짝수이므로 $d=0$이고, Floer homology는 $N$과 $S$를 basis로 갖는 rank $2$의 free $\Lambda_\omega$-module이다.
 :::
 
-Compactness의 문제는 $J$-holomorphic sphere들이 이루는 공간의 차원에 달려 있다. $\pi_2(M)$ 위에서 $[\omega]$와 $c_1$이 양의 상수배로 비례하는 *monotone*인 경우는 Floer가 1989년에 다루었고, H. Hofer와 D. Salamon, K. Ono는 1995년에 이를 $\omega(A)>0$이고 $3-n\leq c_1(A)<0$인 $A\in\pi_2(M)$이 없는 경우로 확장하였다. 이들의 가정에서는 generic $J$에 대하여 $c_1(A)<0$인 $J$-holomorphic sphere가 나타나지 않고, 차수의 차이가 $2$ 이하인 해들의 공간에서 sphere가 떨어져 나가는 일을 차원을 세어 배제할 수 있다. 일반적인 경우에는 multiple cover인 sphere 때문에 $J$를 바꾸는 것만으로는 transversality를 얻을 수 없다. K. Fukaya와 K. Ono, G. Liu와 G. Tian, 그리고 Y. Ruan은 [§Stable maps의 moduli space, ⁋명제 6](/ko/math/symplectic_geometry/stable_maps#prop6)의 virtual fundamental class와 같은 종류의 방법으로 이를 해결하였다. 이 방법은 유한한 automorphism group의 크기로 나누는 것을 포함하므로 계수가 $\mathbb{Q}$이다.
+Compactness의 문제는 $J$-holomorphic sphere들이 이루는 공간의 차원에 달려 있다. $\pi_2(M)$ 위에서 $[\omega]$와 $c_1$이 양의 상수배로 비례하는 *monotone*인 경우는 Floer가 1989년에 다루었고, H. Hofer와 D. Salamon, K. Ono는 1995년에 이를 $\omega(A)>0$이고 $3-n\leq c_1(A)<0$인 $A\in\pi_2(M)$이 없는 경우로 확장하였다. 상수가 아닌 $J$-holomorphic sphere는 다른 sphere $w$와 degree가 $2$ 이상인 holomorphic map $\psi:S^2\rightarrow S^2$의 합성 $w\circ\psi$로 쓸 수 있을 때 *multiple cover*라 하고, 그렇지 않을 때 *simple*이라 한다. Generic $J$에 대하여 class가 $A$인 simple sphere들의 공간의 complex dimension은 [§Stable maps의 moduli space, ⁋명제 5](/ko/math/symplectic_geometry/stable_maps#prop5)에서 marked point가 없고 genus가 $0$인 경우의 값인 $c_1(A)+n-3$이다. 따라서 $c_1(A)<3-n$이면 이러한 sphere는 없고, $3-n\leq c_1(A)<0$인 경우는 이들의 가정이 배제한다. Multiple cover는 simple sphere를 거치므로, 이 가정에서는 generic $J$에 대하여 $c_1(A)<0$인 $J$-holomorphic sphere가 나타나지 않고, 차수의 차이가 $2$ 이하인 해들의 공간에서 sphere가 떨어져 나가는 일을 차원을 세어 배제할 수 있다.
+
+일반적인 경우에는 $c_1$의 값이 음수인 simple sphere $w$가 있을 수 있다. 이 때 $J$를 어떻게 바꾸어도 $w$가 있는 한 $w\circ\psi$들이 함께 있고, $\psi$의 degree $k$가 커지면 이들의 class에 대한 위의 값은 음수가 되지만 $w\circ\psi$들이 이루는 공간의 차원은 오히려 커진다. 그러므로 $J$를 바꾸는 것만으로는 transversality를 얻을 수 없다. K. Fukaya와 K. Ono, G. Liu와 G. Tian, 그리고 Y. Ruan은 [§Stable maps의 moduli space, ⁋명제 6](/ko/math/symplectic_geometry/stable_maps#prop6)의 virtual fundamental class와 같은 종류의 방법으로 이를 해결하였다. 이 방법은 유한한 automorphism group의 크기로 나누는 것을 포함하므로 계수가 $\mathbb{Q}$이다.
 
 ::: 정리 20 (Fukaya–Ono, Liu–Tian, Ruan)
 임의의 closed symplectic manifold $(M,\omega)$와 nondegenerate $H:S^1\times M\rightarrow\mathbb{R}$에 대하여

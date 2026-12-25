@@ -14,7 +14,7 @@ published: false
 
 ---
 
-[§Fitting 아이디얼](/ko/math/commutative_algebra/fitting_ideals){: data-lid="syyod" }의 끝에서 우리는 free resolution의 각 행렬에서 뽑은 minor ideal의 depth가 complex의 exactness 자체를 판정한다고 예고하였다. 이 판정이 Buchsbaum과 Eisenbud의 1973년 논문 "What makes a complex exact?"의 주정리이다. 이 글에서 우리는 free module 사이의 map의 rank를 minor ideal로 정의하고, McCoy의 정리와 Peskine--Szpiro의 acyclicity 보조정리를 준비한 뒤 이 판정법을 증명한다. 응용으로는 regular sequence의 Koszul complex의 exactness를 판정법으로 재확인하고, projective dimension이 $2$인 ideal의 free resolution이 한 행렬의 minor들로 완전히 결정된다는 Hilbert--Burch 정리를 다룬다.
+[§Fitting 아이디얼](/ko/math/commutative_algebra/fitting_ideals){: data-lid="syyod" }의 끝에서 우리는 free resolution의 각 행렬에서 뽑은 minor ideal의 depth가 complex의 exactness 자체를 판정한다고 예고하였다. 이 판정이 Buchsbaum과 Eisenbud의 1973년 논문 "What makes a complex exact?"의 주정리이다. 이 글에서 우리는 free module 사이의 map의 rank를 minor ideal로 정의하고, McCoy의 정리와 Peskine--Szpiro의 acyclicity 보조정리를 준비한 뒤 이 판정법을 증명한다. 응용으로는 regular sequence의 Koszul complex의 exactness를 판정법으로 재확인하고, projective dimension이 $2$인 cyclic module의 free resolution이 한 행렬과 하나의 $A$-regular 원소로 완전히 결정된다는 Hilbert--Burch 정리를 다룬다.
 
 ## 자유복합체와 rank
 
@@ -148,7 +148,7 @@ Noetherian ring $A$의 ideal $\mathfrak{a}$에 대하여 다음이 성립한다.
 
 둘째 결과를 보이자. $A_\mathfrak{q}$의 prime ideal은 $\mathfrak{p}\subseteq\mathfrak{q}$인 prime $\mathfrak{p}$에 대한 $\mathfrak{p}A_\mathfrak{q}$들이고 ([§국소화, ⁋명제 8](/ko/math/commutative_algebra/localization#prop8){: data-lid="2l1xr" }), $\mathfrak{p}A_\mathfrak{q}\supseteq\mathfrak{a}A_\mathfrak{q}$인 것은 $\mathfrak{p}\supseteq\mathfrak{a}$인 것과 같다. 이 때 $(A_\mathfrak{q})_{\mathfrak{p}A_\mathfrak{q}}\cong A_\mathfrak{p}$이다. 실제로 canonical map $A \rightarrow(A_\mathfrak{q})_{\mathfrak{p}A_\mathfrak{q}}$는 $s\notin\mathfrak{p}$를 unit으로 보내므로 ($s/1\notin\mathfrak{p}A_\mathfrak{q}$는 [§국소화, ⁋명제 8](/ko/math/commutative_algebra/localization#prop8){: data-lid="m1qo8" }의 contraction 계산) [§국소화, ⁋명제 6](/ko/math/commutative_algebra/localization#prop6){: data-lid="cqj1p" }이 ring homomorphism $A_\mathfrak{p} \rightarrow(A_\mathfrak{q})_{\mathfrak{p}A_\mathfrak{q}}$를 주고, 이는 분모들을 직접 정리하면 surjective이며, $a/1$이 $0$으로 가면 $cba=0$인 $c\notin\mathfrak{q}$, $b\notin\mathfrak{p}$가 있어 $cb\notin\mathfrak{p}$이므로 injective이다. 그럼 [보조정리 7](#lem7){: data-lid="q2his" }을 $A_\mathfrak{q}$에 적용하면
 
-$$\operatorname{grade}(\mathfrak{a}A_\mathfrak{q})=\min\{\operatorname{depth}A_\mathfrak{p}\mid\mathfrak{p}\in V(\mathfrak{a}),\ \mathfrak{p}\subseteq\mathfrak{q}\}\geq\min\{\operatorname{depth}A_\mathfrak{p}\mid\mathfrak{p}\in V(\mathfrak{a})\}=\operatorname{grade}(\mathfrak{a})$$
+$$\operatorname{grade}(\mathfrak{a}A_\mathfrak{q})=\min\{\operatorname{depth}A_\mathfrak{p}\mid\mathfrak{p}\in V(\mathfrak{a}), \mathfrak{p}\subseteq\mathfrak{q}\}\geq\min\{\operatorname{depth}A_\mathfrak{p}\mid\mathfrak{p}\in V(\mathfrak{a})\}=\operatorname{grade}(\mathfrak{a})$$
 
 이다. ($\mathfrak{a}A_\mathfrak{q}=A_\mathfrak{q}$인 경우는 좌변이 $\infty$라 자명하다.)
 
@@ -205,7 +205,7 @@ $$F_\bullet:\quad 0 \rightarrow F_n\overset{\varphi_n}{\rightarrow}F_{n-1}\overs
 ::: 증명
 정수들 $r_i=\sum_{k=i}^n(-1)^{k-i}n_k$ ($1\leq i\leq n+1$, 특히 $r_{n+1}=0$)를 도입하면 $r_i+r_{i+1}=n_i$이다. 조건 (2)의 rank 등식들은 모든 $i$에서 $\rank\varphi_i=r_i$인 것과 동치이다. 실제로 후자가 성립하면 rank 등식들은 $r_i+r_{i+1}=n_i$이고, 거꾸로 rank 등식들이 성립하면 $\rank\varphi_{n+1}=0=r_{n+1}$에서 시작하여 $\rank\varphi_i=n_i-\rank\varphi_{i+1}$로 내려오는 귀납으로 $\rank\varphi_i=r_i$를 얻기 때문이다. 또, 임의의 ring homomorphism $A \rightarrow B$에 대하여 $I_r(\varphi\otimes_AB)=I_r(\varphi)B$임을 기억해 두자. ([§Fitting 아이디얼, ⁋명제 5](/ko/math/commutative_algebra/fitting_ideals#prop5){: data-lid="gvfir" }의 증명) 특히 minor ideal은 localization과 교환한다.
 
-[(1)$\Rightarrow$(2)] 우선 $\mathfrak{p}\in\Ass A$를 고정하고 $B=A_\mathfrak{p}$로 localize한 complex $(F_\bullet)_\mathfrak{p}$를 분석한다. Localization은 exact이므로 ([§국소화의 성질들, ⁋명제 2](/ko/math/commutative_algebra/properties_of_localization#prop2){: data-lid="mpfp2" }) 이 complex는 exact이다. $\mathfrak{p}=\ann_A(z)$로 적으면 [보조정리 7](#lem7){: data-lid="v5u5j" }의 증명의 localization 논증을 $(x)=0$인 경우에 적용하여 $\mathfrak{p}B=\ann_B(z/1)$이고 $z/1\neq 0$임을 알며, 곧 $\mathfrak{p}B\in\Ass B$이므로 $\mathfrak{p}B\cdot s=0$인 $s\neq 0$이 존재한다. 이제 degree $1$ 이상의 항들의 rank의 합이 $0$이 될 때까지 [보조정리 5](#lem5){: data-lid="rbadb" }의 소거를 반복할 수 있음을 주장한다. 현재 complex에서 degree $i\geq 1$의 항이 $0$이 아닌 가장 큰 $i$를 잡으면, $i$의 최대성과 exactness에 의하여 $i$번째 differential은 injective이다. 만일 그 성분이 전부 $\mathfrak{p}B$에 속한다면 첫 basis vector $g_1$에 대하여 $s g_1\neq 0$이 kernel에 속하게 되어 모순이므로 ([정리 4](#thm4){: data-lid="qgvii" } 직후의 관찰) 어떤 성분은 unit이고, [보조정리 5](#lem5){: data-lid="c9lh2" }로 소거하면 rank의 합이 줄어든 exact complex를 얻는다. 위치 $i$에서 수행된 소거의 횟수를 $t_i$라 하면, 최종 상태에서 degree $1$ 이상의 항이 모두 $0$이므로 $1\leq i\leq n$에서 $n_i=t_i+t_{i+1}$ ($t_{n+1}=0$)이고, 이를 풀면 $t_i=r_i$이다. 한편 [보조정리 5](#lem5){: data-lid="s76y3" }의 둘째 결과를 소거마다 추적하면 $I_r(\varphi_i)_\mathfrak{p}$는 $r\leq t_i$에서 $B$와 같고 $r>t_i$에서 최종 상태의 zero map의 minor ideal이 되어 $0$이다. 곧 임의의 $\mathfrak{p}\in\Ass A$에서
+[(1)$\Rightarrow$(2)] 먼저 rank에 대한 조건을 $\Ass A$의 원소들에서 localize하여 확인한다. Ideal이 $0$인지, 그리고 non-zerodivisor를 갖는지는 모두 $\Ass A$의 원소들에서 판정되므로 이것으로 충분하다. 그 다음 grade에 대한 조건을 complex의 길이에 대한 귀납법으로 보인다. 우선 $\mathfrak{p}\in\Ass A$를 고정하고 $B=A_\mathfrak{p}$로 localize한 complex $(F_\bullet)_\mathfrak{p}$를 분석한다. Localization은 exact이므로 ([§국소화의 성질들, ⁋명제 2](/ko/math/commutative_algebra/properties_of_localization#prop2){: data-lid="mpfp2" }) 이 complex는 exact이다. $\mathfrak{p}=\ann_A(z)$로 적으면 [보조정리 7](#lem7){: data-lid="v5u5j" }의 증명의 localization 논증을 $(x)=0$인 경우에 적용하여 $\mathfrak{p}B=\ann_B(z/1)$이고 $z/1\neq 0$임을 알며, 곧 $\mathfrak{p}B\in\Ass B$이므로 $\mathfrak{p}B\cdot s=0$인 $s\neq 0$이 존재한다. 이제 degree $1$ 이상의 항들의 rank의 합이 $0$이 될 때까지 [보조정리 5](#lem5){: data-lid="rbadb" }의 소거를 반복할 수 있음을 주장한다. 현재 complex에서 degree $i\geq 1$의 항이 $0$이 아닌 가장 큰 $i$를 잡으면, $i$의 최대성과 exactness에 의하여 $i$번째 differential은 injective이다. 만일 그 성분이 전부 $\mathfrak{p}B$에 속한다면 첫 basis vector $g_1$에 대하여 $s g_1\neq 0$이 kernel에 속하게 되어 모순이므로 ([정리 4](#thm4){: data-lid="qgvii" } 직후의 관찰) 어떤 성분은 unit이고, [보조정리 5](#lem5){: data-lid="c9lh2" }로 소거하면 rank의 합이 줄어든 exact complex를 얻는다. 위치 $i$에서 수행된 소거의 횟수를 $t_i$라 하면, 최종 상태에서 degree $1$ 이상의 항이 모두 $0$이므로 $1\leq i\leq n$에서 $n_i=t_i+t_{i+1}$ ($t_{n+1}=0$)이고, 이를 풀면 $t_i=r_i$이다. 한편 [보조정리 5](#lem5){: data-lid="s76y3" }의 둘째 결과를 소거마다 추적하면 $I_r(\varphi_i)_\mathfrak{p}$는 $r\leq t_i$에서 $B$와 같고 $r>t_i$에서 최종 상태의 zero map의 minor ideal이 되어 $0$이다. 곧 임의의 $\mathfrak{p}\in\Ass A$에서
 
 $$I_{r_i}(\varphi_i)_\mathfrak{p}=A_\mathfrak{p},\qquad I_{r_i+1}(\varphi_i)_\mathfrak{p}=0$$
 
@@ -263,7 +263,7 @@ $$\operatorname{grade}I(d_i)\geq\operatorname{grade}(x_1,\ldots,x_n)\geq n\geq i
 
 ## Hilbert-Burch 정리
 
-판정법의 대표적인 응용은 projective dimension이 $2$인 cyclic module의 free resolution이 완전히 결정된다는 것이다. 준비로 기호를 하나 도입한다. $A$-linear map $\varphi:A^{n-1} \rightarrow A^n$이 주어지면, $\varphi$의 행렬에서 $i$번째 행을 지운 $(n-1)\times(n-1)$ minor를 $\delta_i$라 하고
+판정법의 대표적인 응용은 projective dimension이 $2$인 cyclic module의 free resolution이 완전히 결정된다는 것이다. Noetherian local ring $A$의 $0$이 아닌 proper ideal $I$에 대하여 $\pd_A(A/I)=2$이면, $A/I$는 $0\rightarrow A^m\rightarrow A^n\rightarrow A$ 꼴의 free resolution을 갖는다. 이때 $A^n\rightarrow A$는 $0$이 아니므로 rank가 $1$이고, [정리 10](#thm10)의 rank 등식에 의하여 $n=m+1$이다. 준비로 기호를 하나 도입한다. $A$-linear map $\varphi:A^{n-1} \rightarrow A^n$이 주어지면, $\varphi$의 행렬에서 $i$번째 행을 지운 $(n-1)\times(n-1)$ minor를 $\delta_i$라 하고
 
 $$\Delta:A^n \rightarrow A;\qquad \Delta(e_i)=(-1)^{i+1}\delta_i$$
 
@@ -306,7 +306,7 @@ $$I=\im\psi=a\cdot\im\Delta=aJ$$
 이다. 마지막으로 $a$가 $A$-regular임을 본다. $\operatorname{grade}(I)\geq 1$이므로 $I$는 non-zerodivisor $w'$를 포함하고, $w'=aj$ ($j\in J$)로 적으면 $ba=0$인 $b$에 대하여 $bw'=baj=0$이므로 $b=0$이다.
 :::
 
-이 정리에서 map $\varphi$는 resolution의 <em-ko>마지막</em-ko> 행렬이고, ideal $I$의 generator들은 그 행렬의 maximal minor들에 공통 인자 $a$를 곱한 것들로 강제된다. 곧 pd $2$의 cyclic module의 resolution은 행렬 하나로 완전히 재구성된다. 거꾸로의 방향은 grade $2$ 조건만 갖추면 어떤 행렬에서 출발하든 이러한 resolution이 실제로 만들어진다는 생성 장치를 준다. 다음 예시에서 이 장치를 돌려본다.
+이 정리에서 map $\varphi$는 resolution의 <em-ko>마지막</em-ko> 행렬이고, ideal $I$의 generator들은 그 행렬의 maximal minor들에 공통 인자 $a$를 곱한 것들로 강제된다. 곧 pd $2$의 cyclic module의 resolution은 행렬 $\varphi$와 $A$-regular 원소 $a$로 완전히 재구성된다. 거꾸로의 방향은 grade $2$ 조건만 갖추면 어떤 행렬에서 출발하든 이러한 resolution이 실제로 만들어진다는 생성 장치를 준다. 다음 예시에서 이 장치를 돌려본다.
 
 ::: 예시 13
 Field $\mathbb{K}$에 대하여 $A=\mathbb{K}[[\x,\y,\z]]$와 ideal $I=(\y\z,\x\z,\x\y)$를 생각하자. $V(I)$는 세 좌표축의 합집합이다. [§Depth, ⁋예시 11](/ko/math/commutative_algebra/depth#ex11){: data-lid="xd5hf" }에서 본 것처럼 $A$는 차원 $3$의 Noetherian local ring이고, maximal ideal $(\x,\y,\z)$가 정확히 $3$개의 원소로 생성되므로 regular local ring이다. ([§차원, ⁋정의 12](/ko/math/commutative_algebra/Krull_dimension#def12){: data-lid="6w0bl" })
@@ -317,7 +317,7 @@ $$\varphi=\begin{pmatrix}\x&0\\-\y&\y\\0&-\z\end{pmatrix}$$
 
 로 정의하자. 세 개의 $2\times 2$ minor는 행 $\{1,2\}$에서 $\x\y$, 행 $\{1,3\}$에서 $-\x\z$, 행 $\{2,3\}$에서 $\y\z$이므로 $I_2(\varphi)=I$이고, $\delta_1=\y\z$, $\delta_2=-\x\z$, $\delta_3=\x\y$이므로
 
-$$\Delta=(\y\z,\ \x\z,\ \x\y)$$
+$$\Delta=(\y\z, \x\z, \x\y)$$
 
 이다. 실제로 $\Delta\circ\varphi=0$은 $\y\z\cdot\x+\x\z\cdot(-\y)=0$과 $\x\z\cdot\y+\x\y\cdot(-\z)=0$으로 직접 확인된다.
 

@@ -99,7 +99,7 @@ $$ax_0 = (g - nv)\frac{b}{g} = b - n\frac{vb}{g}$$
 [정리 5](#thm5){: data-lid="adom6" }에서 $b = 1$로 두면 $g \mid 1$, 곧 $g = 1$일 때 해가 존재하고 그 개수는 $g = 1$이다.
 :::
 
-특히 $n = p$가 prime이면 $0$이 아닌 모든 class가 역원을 가지므로 $\mathbb{Z}/p\mathbb{Z}$는 체이다. 역원의 구체적 계산에는 [§나눗셈과 유클리드 호제법, ⁋예시 9](/ko/math/number_theory/euclidean_algorithm#ex9){: data-lid="bpiem" }처럼 유클리드 호제법을 거꾸로 푸는 방법을 쓴다. 가령 $7^{-1} \bmod 50$을 구하려면 $50 = 7 \cdot 7 + 1$에서 $1 = 50 - 7\cdot 7$이므로 $7 \cdot (-7) \equiv 1 \pmod{50}$이고, $7^{-1} \equiv -7 \equiv 43 \pmod{50}$이다.
+특히 $n = p$가 prime이면 $0$이 아닌 모든 class가 역원을 가지므로 $\mathbb{Z}/p\mathbb{Z}$는 체이다. 역원의 구체적 계산에는 [§나눗셈과 유클리드 호제법, ⁋예시 9](/ko/math/number_theory/euclidean_algorithm#ex9){: data-lid="bpiem" }처럼 확장 유클리드 호제법을 쓴다. 가령 $7^{-1} \bmod 50$을 구하려면 $50 = 7 \cdot 7 + 1$에서 $1 = 50 - 7\cdot 7$이므로 $7 \cdot (-7) \equiv 1 \pmod{50}$이고, $7^{-1} \equiv -7 \equiv 43 \pmod{50}$이다.
 
 ::: 예시 7
 $14x \equiv 30 \pmod{100}$을 푼다. $\gcd(14, 100) = 2$이고 $2 \mid 30$이므로 해가 존재하고 법 $100$에서 $2$개이다. 양변과 법을 $2$로 나누면 $7x \equiv 15 \pmod{50}$인데, 이 변형은 [명제 3](#prop3){: data-lid="dx2e7" }과 같은 논증으로 동치가 보장된다. $7^{-1} \equiv 43 \pmod{50}$이므로 $x \equiv 15 \cdot 43 = 645 \equiv 45 \pmod{50}$이다. 법 $100$으로는 $x \equiv 45, 95 \pmod{100}$이다. 확인하면 $14 \cdot 45 = 630 \equiv 30$, $14 \cdot 95 = 1330 \equiv 30 \pmod{100}$이다. 법을 $100$으로 둔 채 양변을 $2$로 나누어 $7x \equiv 15 \pmod{100}$으로 쓰면 해 $x \equiv 45$ 하나만 얻어 $95$를 놓친다.
@@ -153,6 +153,8 @@ $$x_0 = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 
 
 [명제 10](#prop10){: data-lid="bf2jz" }은 중국인의 나머지 정리의 일반화이다. $g = 1$이면 조건 $g \mid (a-b)$가 항상 성립하고 [§나눗셈과 유클리드 호제법, ⁋명제 13](/ko/math/number_theory/euclidean_algorithm#prop13){: data-lid="zbz7m" }에 의하여 $\lcm(m, n) = mn$이다. 위의 반례에서 $x \equiv 1 \pmod 4$, $x \equiv 2 \pmod 6$은 $g = 2 \nmid 1$이므로 해가 없고, $x \equiv 1 \pmod 4$, $x \equiv 3 \pmod 6$은 $g = 2 \mid 2$이고 $\lcm = 12$이므로 해가 법 $12$에 대해 유일하다.
 
+다음 그림은 정수 $x$를 행이 $x\bmod m$, 열이 $x\bmod n$인 칸에 적은 것이다. $(m,n)=(3,5)$이면 $0,\ldots,14$가 모든 칸을 한 번씩 채우고, $(m,n)=(4,6)$이면 $0,\ldots,11$이 $2\mid(a-b)$인 칸 $(a,b)$만 채운다. 테두리를 친 빈칸이 해가 없는 $x\equiv1\pmod4$, $x\equiv2\pmod6$에 해당한다.
+
 {% diagram Math/Number_Theory/Chinese_Remainder_Theorem-1.svg width="29.48em" alt="(x mod m, x mod n)가 지나는 칸" %}
 
 ::: 예시 11
@@ -168,5 +170,5 @@ $x \equiv 2 \pmod{12}$, $x \equiv 8 \pmod{18}$을 푼다. $\gcd(12, 18) = 6$이�
 ::: 증명
 필요성은 [명제 10](#prop10){: data-lid="x6ciz" }의 필요성 부분과 같다. 해 $x$에 대해 $\gcd(n_i, n_j)$는 $x - a_i$와 $x - a_j$를 모두 나누므로 [§나눗셈과 유클리드 호제법, ⁋명제 2](/ko/math/number_theory/euclidean_algorithm#prop2){: data-lid="3wbnn" }의 (2)에 의하여 그 차 $a_j - a_i$도 나눈다.
 
-충분성을 보인다. 각 소수 $p$에 대해 $e_i(p)$를 $n_i$의 소인수분해에서 $p$의 지수라 하자. 소인수분해의 존재와 유일성은 [§소수와 산술의 기본정리, ⁋정리 4](/ko/math/number_theory/primes#thm4){: data-lid="0iba7" }에 의한다. 합동식 $x \equiv a_i \pmod{n_i}$는 $n_i$를 나누는 각 소수 $p$에 대한 $x \equiv a_i \pmod{p^{e_i(p)}}$들을 모두 만족하는 것과 동치이다. 소수 $p$ 하나를 고정하고, $p$가 나누는 법 중 지수가 최대인 $n_{i_0}$를 택한다. 임의의 $i$에 대해 $e = \min(e_i(p), e_{i_0}(p)) = e_i(p)$이므로 가정 $\gcd(n_i, n_{i_0}) \mid (a_i - a_{i_0})$에서 $p^{e_i(p)} \mid (a_i - a_{i_0})$를 얻는다. 따라서 $x \equiv a_{i_0} \pmod{p^{e_{i_0}(p)}}$이면 $x \equiv a_{i_0} \equiv a_i \pmod{p^{e_i(p)}}$이다. 즉 소수 $p$에 대한 조건은 $x \equiv a_{i_0} \pmod{p^{e_{i_0}(p)}}$ 하나로 줄어든다. 모든 소수에 대해 이렇게 줄이면 법이 서로 다른 소수의 거듭제곱인 연립합동식이 되고, 그 법들은 쌍마다 서로소이다. [정리 8](#thm8){: data-lid="mzwb0" }에 의하여 이 연립합동식은 해를 가지며 그 해는 법 $\prod_p p^{\max_i e_i(p)} = L$에 대해 유일하다. 줄이기 전의 연립합동식과 동치이므로 원래 연립합동식도 같은 해를 갖는다.
+충분성을 보인다. 각 소수 $p$에 대해 $e_i(p)$를 $n_i$의 소인수분해에서 $p$의 지수라 하자. 소인수분해의 존재와 유일성은 [§소수와 산술의 기본정리, ⁋정리 4](/ko/math/number_theory/primes#thm4){: data-lid="0iba7" }에 의한다. 합동식 $x \equiv a_i \pmod{n_i}$는 $n_i$를 나누는 각 소수 $p$에 대한 $x \equiv a_i \pmod{p^{e_i(p)}}$들을 모두 만족하는 것과 동치이다. 소수 $p$ 하나를 고정하고, $p$가 나누는 법 중 지수가 최대인 $n_{i_0}$를 택한다. 임의의 $i$에 대해 $e = \min(e_i(p), e_{i_0}(p)) = e_i(p)$이므로 가정 $\gcd(n_i, n_{i_0}) \mid (a_i - a_{i_0})$에서 $p^{e_i(p)} \mid (a_i - a_{i_0})$를 얻는다. 따라서 $x \equiv a_{i_0} \pmod{p^{e_{i_0}(p)}}$이면 $x \equiv a_{i_0} \equiv a_i \pmod{p^{e_i(p)}}$이다. 즉 소수 $p$에 대한 조건은 $x \equiv a_{i_0} \pmod{p^{e_{i_0}(p)}}$ 하나로 줄어든다. 모든 소수에 대해 이렇게 줄이면 법이 서로 다른 소수의 거듭제곱인 연립합동식이 되고, 그 법들은 쌍마다 서로소이다. [정리 8](#thm8){: data-lid="mzwb0" }에 의하여 이 연립합동식은 해를 가지며 그 해는 법 $\prod_p p^{\max_i e_i(p)}$에 대해 유일하다. 한편 양의 정수 $m$이 모든 $n_i$의 배수인 것은 모든 소수 $p$에 대해 $m$에서의 $p$의 지수가 $\max_i e_i(p)$ 이상인 것과 동치이므로, 가장 작은 양의 공배수 $L$은 $\prod_p p^{\max_i e_i(p)}$이다. 줄이기 전의 연립합동식과 동치이므로 원래 연립합동식도 같은 해를 갖는다.
 :::

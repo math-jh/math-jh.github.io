@@ -47,13 +47,13 @@ Compact Riemann surface $X$ 위의 divisor들에 대하여 다음이 성립한�
 4. $p$를 중심으로 하는 local coordinate $z$를 택하고, $f\in L(D)$를 $f$의 Laurent series의 $z^{-D(p)}$의 계수로 보내는 선형사상 $L(D)\rightarrow\mathbb{C}$를 생각하자. 이 map의 kernel은 정확히 $L(D-p)$이므로 첫째 주장이 성립한다. 이제 $\deg D=n\geq -1$이라 하면 $\deg(D-(n+1)p)=-1$이므로 셋째 결과에 의하여 $L(D-(n+1)p)=0$이고, $L(D)$는 이로부터 $p$를 하나씩 더하여 얻어지므로 그 차원은 $n+1$ 이하이다.
 :::
 
-극 대신 1-form의 극을 제한할 수도 있다. $X$ 위의 divisor $D$에 대하여, $\omega=0$이거나 $\divisor(\omega)+D\geq 0$을 만족하는 $\omega\in\mathcal{M}^1(X)$들의 공간을 $L^{(1)}(D)$로 적자. 그럼 $L^{(1)}(0)=\Omega^1(X)$이다. $0$이 아닌 meromorphic 1-form $\omega_0$이 존재할 때 $K=\divisor(\omega_0)$이라 하면, [§미분형식과 유수정리, ⁋명제 2](/ko/math/riemann_surfaces/differential_forms#prop2)와 $\divisor(h\omega_0)=\divisor(h)+K$로부터 isomorphism
+같은 방식으로 meromorphic 1-form의 극을 제한할 수도 있다. $X$ 위의 divisor $D$에 대하여, $\omega=0$이거나 $\divisor(\omega)+D\geq 0$을 만족하는 $\omega\in\mathcal{M}^1(X)$들의 공간을 $L^{(1)}(D)$로 적자. 그럼 $L^{(1)}(0)=\Omega^1(X)$이다. $0$이 아닌 meromorphic 1-form $\omega_0$이 존재할 때 $K=\divisor(\omega_0)$이라 하면, [§미분형식과 유수정리, ⁋명제 2](/ko/math/riemann_surfaces/differential_forms#prop2)와 $\divisor(h\omega_0)=\divisor(h)+K$로부터 isomorphism
 
 $$L(D+K)\cong L^{(1)}(D);\qquad h\mapsto h\omega_0\tag{1}$$
 
 을 얻는다. 특히 $\ell(K)=\dim\Omega^1(X)$이다.
 
-[명제 2](#prop2)의 넷째 결과의 상한은 $\mathbb{P}^1$에서 얻어진다. [§리만 곡면의 divisor, ⁋명제 4](/ko/math/riemann_surfaces/divisors#prop4)에 의하여 $\mathbb{P}^1$ 위의 degree $n$인 divisor는 모두 $n(\infty)$와 linearly equivalent하고, $n\geq 0$일 때 $L(n(\infty))$는 $\mathbb{C}$에서 극을 갖지 않고 $\infty$에서 order가 $n$ 이하인 극을 갖는 유리함수, 즉 degree가 $n$ 이하인 polynomial들의 공간이므로 $\ell(n(\infty))=n+1$이다. 거꾸로 이 상한은 $\mathbb{P}^1$에서만 얻어진다.
+[명제 2](#prop2)의 넷째 결과의 상한은 $\mathbb{P}^1$에서 얻어진다. [§리만 곡면의 divisor, ⁋명제 4](/ko/math/riemann_surfaces/divisors#prop4)에 의하여 $\mathbb{P}^1$ 위의 degree $n$인 divisor는 모두 $n(\infty)$와 linearly equivalent하고, $n\geq 0$일 때 $L(n(\infty))$는 $\mathbb{C}$에서 극을 갖지 않고 $\infty$에서 order가 $n$ 이하인 극을 갖는 유리함수, 즉 degree가 $n$ 이하인 polynomial들의 공간이므로 $\ell(n(\infty))=n+1$이다. 거꾸로 $\deg D\geq 1$일 때 이 상한은 $\mathbb{P}^1$에서만 얻어진다.
 
 ::: 명제 3
 Compact Riemann surface $X$ 위에 $\deg D\geq 1$이고 $\ell(D)=\deg D+1$인 divisor $D$가 존재한다면 $X\cong\mathbb{P}^1$이다.
@@ -70,7 +70,7 @@ $X=\mathbb{C}/\Lambda$라 하자. $\deg D=n\geq 1$이라면 $\ell(D)=n$임을 �
 $n=1$이라면 $D\sim(A(D))$이고 상수함수가 $L((A(D)))$에 속하므로 $\ell(D)\geq 1$이다. $n\geq 2$라 하고 점 $p$를 고정하자. $\sum p_i=A(D)$를 만족하면서 어느 것도 $p$가 아닌 점들 $p_1,\ldots,p_n$을 택할 수 있다. 실제로 $p_1,\ldots,p_{n-1}$을 $p$와 다르게, 그리고 $p_n=A(D)-\sum_{i<n}p_i$ 또한 $p$와 다르게 잡으면 된다. 그럼 $D\sim\sum(p_i)$이므로 $\divisor(f)+D=\sum(p_i)$를 만족하는 $f\in L(D)$가 존재하고, $\ord_p(f)=-D(p)$이므로 $f\not\in L(D-p)$이다. 따라서 귀납적 가정에 의하여 $\ell(D)\geq\ell(D-p)+1=n$이다.
 :::
 
-Genus가 더 커지면 $\ell(D)$는 $\deg D$만으로 결정되지 않으며, $\deg D$가 작을 때에는 [명제 2](#prop2)의 상한보다 작을 수 있다.
+Genus가 더 커지면 $\ell(D)$는 일반적으로 $\deg D$만으로 결정되지 않는다. 다음 예시에서는 한 점 $p$의 배수들에 대하여 $\ell(kp)$를 계산한다.
 
 ::: 예시 5
 $g\geq 1$이라 하고, $\y^2=h(\x)$가 정의하는 genus $g$의 compact Riemann surface $X$와 $h(e)=0$인 점 $p=(e,0)$을 생각하자. $L(kp)$는 $p$에서만 order가 $k$ 이하인 극을 갖는 유리형함수들의 공간이다. [§미분형식과 유수정리, ⁋예시 9](/ko/math/riemann_surfaces/differential_forms#ex9)에서 $p$에서만 극을 갖는 유리형함수의 극의 order로 가능한 양의 정수는 정확히 $1,3,\ldots,2g-1$을 제외한 것들임을 보였다. 가능한 order마다 이를 극의 order로 갖는 함수를 하나씩 택하면, order가 서로 다르므로 이들은 일차독립이다. 또 $L(kp)$의 임의의 원소에서 이들의 적당한 상수배를 차례로 빼면 극의 order를 계속 줄일 수 있으므로, 이들 중 극의 order가 $k$ 이하인 것들과 상수함수 $1$은 $L(kp)$의 basis이다. 따라서
@@ -192,7 +192,7 @@ $$\left(\frac{f_1}{f_0},\ldots,\frac{f_n}{f_0}\right)$$
 
 $$\varphi_D=[1:u:\cdots:u^g:v]:X\rightarrow\mathbb{P}^{g+1}$$
 
-이 embedding임을 보이자. $k(\x)=\x^{2g+2}h(e+1/\x)$라 하면 $h(e)=0$이므로 이는 degree $2g+1$의 polynomial이다. 또 이는 [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12)의 $h$에서 $k$를 만드는 과정을 $h(\x+e)$에 적용한 것이므로 multiple root를 갖지 않는다. $v^2=k(u)$이므로 $(u,v)$는 $X\setminus\{p\}$에서 nonsingular affine plane curve $C=\{\y^2=k(\x)\}$로의 holomorphic map을 정의한다. $u\neq 0$인 $C$의 점은 $x=e+1/u$, $y=v/u^{g+1}$인 $X_0$의 점 하나에서 얻어지고, $u=0$인 $C$의 점은 $v^2=k(0)$의 해들로 $X\setminus X_0$의 점과 일대일로 대응된다. 즉 $(u,v)$는 $X\setminus\{p\}$에서 $C$로의 전단사인 holomorphic map이고 따라서 biholomorphism이다. $C$의 각 점의 근방에서 $u$와 $v$ 중 하나는 local coordinate이므로, $\varphi_D$는 $X\setminus\{p\}$에서 단사이고 그 derivative는 $0$이 아니다. $p$에서는 $v$의 극의 order가 가장 크므로 $\varphi_D(p)=[0:\cdots:0:1]$이고, 다른 점의 image는 첫째 coordinate가 $0$이 아니므로 $\varphi_D(p)$와 다르다. 마지막으로 $\ord_p(u^g/v)=-2g+(2g+1)=1$이므로 $p$에서도 derivative는 $0$이 아니다.
+이 embedding임을 보이자. $k(\x)=\x^{2g+2}h(e+1/\x)$라 하면 $h(e)=0$이므로 이는 degree $2g+1$의 polynomial이다. 또 이는 [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12)의 $h$에서 $k$를 만드는 과정을 $h(\x+e)$에 적용한 것이므로 multiple root를 갖지 않는다. $v^2=k(u)$이므로 $(u,v)$는 $X\setminus\{p\}$에서 nonsingular affine plane curve $C=\{\y^2=k(\x)\}$로의 holomorphic map을 정의한다. $u\neq 0$인 $C$의 점은 $x=e+1/u$, $y=v/u^{g+1}$인 $X_0$의 점 하나에서 얻어진다. $X\setminus X_0$의 근방에서 $z=1/x$, $w=y/x^{g+1}$이라 하면 $u=z/(1-ez)$, $v=w/(1-ez)^{g+1}$이므로, $z=0$인 점에서 $(u,v)=(0,w)$이다. 따라서 $u=0$인 $C$의 점, 즉 $v^2=k(0)$의 해들은 $X\setminus X_0$의 점과 일대일로 대응된다. 즉 $(u,v)$는 $X\setminus\{p\}$에서 $C$로의 전단사인 holomorphic map이고 따라서 biholomorphism이다. $C$의 각 점의 근방에서 $u$와 $v$ 중 하나는 local coordinate이므로, $\varphi_D$는 $X\setminus\{p\}$에서 단사이고 그 derivative는 $0$이 아니다. $p$에서는 $v$의 극의 order가 가장 크므로 $\varphi_D(p)=[0:\cdots:0:1]$이고, 다른 점의 image는 첫째 coordinate가 $0$이 아니므로 $\varphi_D(p)$와 다르다. 마지막으로 $\ord_p(u^g/v)=-2g+(2g+1)=1$이므로 $p$에서도 derivative는 $0$이 아니다.
 
 따라서 $(2g+1)p$는 very ample이고, $X$는 $\mathbb{P}^{g+1}$의 부분다양체로 실현된다. [§리만 곡면, ⁋예시 9](/ko/math/riemann_surfaces/riemann_surfaces#ex9)에서 살펴본 것과 같이 $g\geq 2$일 때 $\y^2=h(\x)$의 $\mathbb{P}^2$에서의 closure는 nonsingular가 아니었지만, 더 큰 projective space를 사용하면 $X$를 직접 넣을 수 있는 것이다.
 :::

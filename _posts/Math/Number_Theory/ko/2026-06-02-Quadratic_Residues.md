@@ -15,7 +15,7 @@ published: false
 
 ---
 
-합동식 $x^2 \equiv a \pmod{m}$이 해를 갖는지는 일차 합동식과 달리 $a$와 $m$의 관계만으로는 바로 읽히지 않는다. 법이 합성수이면 [§합동식과 중국인의 나머지 정리, ⁋정리 8](/ko/math/number_theory/chinese_remainder_theorem#thm8){: data-lid="k8uyl" }에 의하여 소수 거듭제곱 법의 문제로 나뉘므로, 핵심은 법이 홀수 소수인 경우이다. 이 글에서 $p$는 항상 홀수 소수이다.
+합동식 $x^2 \equiv a \pmod{m}$이 해를 갖는지는 일차 합동식과 달리 $a$와 $m$의 관계만으로는 바로 읽히지 않는다. 법이 합성수이면 [§합동식과 중국인의 나머지 정리, ⁋정리 8](/ko/math/number_theory/chinese_remainder_theorem#thm8){: data-lid="k8uyl" }에 의하여 소수 거듭제곱 법의 문제로 나뉜다. 홀수 소수 $p$와 $p\nmid a$에 대하여 $x^2\equiv a\pmod{p^k}$이면, $(x+p^kt)^2\equiv x^2+2xtp^k\pmod{p^{k+1}}$이고 $p\nmid 2x$이므로 $(x+p^kt)^2\equiv a\pmod{p^{k+1}}$이도록 $t$를 택할 수 있다. 따라서 법 $p^k$에서 해가 있는지는 법 $p$에서 해가 있는지로 결정된다. 이 글에서는 $2$의 거듭제곱 법은 다루지 않고 법이 홀수 소수인 경우를 살펴본다. 이하에서 $p$는 항상 홀수 소수이다.
 
 ## 이차 잉여와 Legendre 기호
 

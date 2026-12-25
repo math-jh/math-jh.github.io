@@ -72,7 +72,11 @@ $$2M \sum_{\lvert k/n - x\rvert \geq \delta} w_{n,k}(x) \leq \frac{2M}{\delta^2}
 
 {% interactive Math/Analysis/Stone_Weierstrass-1 width="26em" alt="꺾인 점이 있는 f에 균등하게 다가가는 Bernstein polynomial B_n f" %}
 
-증명에서 $f$의 연속성은 균등연속성의 형태로, 그리고 $[0,1]$의 compactness는 그 균등연속성과 $M$의 유한성을 통해 쓰였다. 또 $f'$이 존재하고 연속이면 $(B_nf)'$도 $f'$으로 균등수렴하지만, 위의 증명이 주는 것은 함수값의 균등근사뿐이다.
+증명에서 $f$의 연속성은 균등연속성의 형태로, 그리고 $[0,1]$의 compactness는 그 균등연속성과 $M$의 유한성을 통해 쓰였다. 위의 증명이 주는 것은 함수값의 균등근사뿐이지만, $f'$이 존재하고 연속이면 $(B_nf)'$도 $f'$으로 균등수렴한다. 실제로 $B_nf$를 미분하여 정리하고 평균값 정리를 적용하면 $n\geq2$에 대하여
+
+$$(B_nf)'(x)=\sum_{k=0}^{n-1}n\left(f\left(\frac{k+1}{n}\right)-f\left(\frac{k}{n}\right)\right)w_{n-1,k}(x)=\sum_{k=0}^{n-1}f'(\xi_k)w_{n-1,k}(x)$$
+
+인 $\xi_k\in(k/n,(k+1)/n)$이 존재한다. $\lvert\xi_k-k/(n-1)\rvert\leq1/n$이고 $f'$은 균등연속이므로 이 식과 $B_{n-1}(f')$의 차이는 $0$으로 균등수렴하고, $B_{n-1}(f')$은 $f'$으로 균등수렴한다.
 
 ## 함수 대수
 
@@ -124,7 +128,7 @@ $x \in X$를 고정한다. 각 $y \neq x$에 대해 [보조정리 6](#lem6){: da
 
 이제 $x$를 움직인다. 열린집합 $V_x = \{t \in X : h_x(t) < f(t) + \varepsilon\}$는 $h_x(x) = f(x)$이므로 $x$를 포함하고, 따라서 $\{V_x\}_{x \in X}$는 $X$의 열린 덮개이다. 다시 compactness로 유한개의 $x_1, \dots, x_n$이 $X$를 덮고, $g = \min(h_{x_1}, \dots, h_{x_n}) \in B$로 두자. 모든 $t$에 대해 $g(t) > f(t) - \varepsilon$이고, $t \in V_{x_j}$인 $j$에서 $g(t) \leq h_{x_j}(t) < f(t) + \varepsilon$이다. 따라서 $\lVert f - g\rVert \leq \varepsilon$이다.
 
-증명에서 compactness는 두 번, 열린 덮개에서 유한 부분덮개를 뽑는 데만 쓰였다. 이 유한성이 있어야 $\max$와 $\min$이 유한개의 함수에 대한 연산이 되어 $B$ 안에 머문다.
+이 증명에서 compactness는 열린 덮개에서 유한 부분덮개를 뽑는 데 두 번 쓰였다. 이 유한성이 있어야 $\max$와 $\min$이 유한개의 함수에 대한 연산이 되어 $B$ 안에 머문다. 또 [보조정리 5](#lem5)의 증명에서 $\lVert f\rVert$가 유한하다는 것도 $X$의 compactness에서 나온다.
 
 ::: 따름정리 7
 $A \subseteq C(X,\mathbb{R})$이 상수함수를 포함하고 점을 분리하는 subalgebra이면 $A$는 조밀하다. 특히 $K \subseteq \mathbb{R}^n$이 컴팩트이면, $n$변수 polynomial의 $K$ 위로의 제한 전체는 $C(K,\mathbb{R})$에서 조밀하다.
@@ -157,18 +161,18 @@ $X = \{z \in \mathbb{C} : \lvert z\rvert = 1\}$이고 $A$를 $z$의 계수가 �
 
 $$\int_0^{2\pi} e^{ik\theta}e^{i\theta}\dd{\theta} = 0$$
 
-이므로 모든 $p \in A$에 대해 $\int_0^{2\pi} p(e^{i\theta})e^{i\theta}\dd{\theta} = 0$이다. 반면 $\overline{e^{i\theta}} e^{i\theta} = 1$이므로 $\bar{z}$에 대해서는 이 적분이 $2\pi$이다. 따라서 모든 $p \in A$에 대해
+이므로 모든 $p \in A$에 대해 $\int_0^{2\pi} p(e^{i\theta})e^{i\theta}\dd{\theta} = 0$이다. 반면 $\overline{e^{i\theta}} e^{i\theta} = 1$이므로 $\bar{z}$에 대해서는 이 적분이 $2\pi$이다. 여기서 복소수값 함수의 적분은 실수부와 허수부의 적분으로 정의한다. $\lvert c\rvert = 1$이고 $c\int g = \lvert\int g\rvert$인 $c$를 잡으면 $\lvert\int g\rvert = \int\operatorname{Re}(cg) \leq \int\lvert g\rvert$이다. 따라서 모든 $p \in A$에 대해
 
 $$2\pi = \left\lvert\int_0^{2\pi}\left(\overline{e^{i\theta}} - p(e^{i\theta})\right)e^{i\theta}\dd{\theta}\right\rvert \leq 2\pi \lVert \bar{z} - p\rVert$$
 
 이고 $\lVert \bar{z} - p\rVert \geq 1$이다. 제한은 상한노름을 키우지 않으므로, 닫힌 단위원판 $\{\lvert z\rvert \leq 1\}$ 위에서도 $z$의 polynomial은 $\bar{z}$로부터 거리 $1$ 이상에 있어 조밀하지 않다.
 :::
 
-증명이 실패하는 지점은 $A_{\mathbb{R}}$이다. 이 예에서 $A_{\mathbb{R}}$은 상수함수뿐이므로 점을 분리하지 못한다. 실수부 $\operatorname{Re}z$ 자체가 $A$에 없기 때문이다.
+증명이 실패하는 지점은 $A_{\mathbb{R}}$이다. 이 예에서 $A_{\mathbb{R}}$은 상수함수뿐이므로 점을 분리하지 못한다. $p = \sum_{k \geq 0} c_kz^k$가 $X$ 위에서 실수값을 가지면 $p = \bar{p} = \sum_{k \geq 0} \bar{c}_kz^{-k}$이고, $j \geq 1$에 대하여 양변에 $e^{-ij\theta}$를 곱하여 적분하면 $2\pi c_j = 0$이기 때문이다.
 
 ## 삼각다항식
 
-연속이고 $2\pi$-주기적인 $f : \mathbb{R} \to \mathbb{C}$에 대해, $F(e^{i\theta}) = f(\theta)$로 단위원 $\mathbb{T} = \{\lvert z\rvert = 1\}$ 위의 함수 $F$를 정의한다. 주기성 때문에 $F$는 잘 정의되고, $e^{i\theta_0}$ 근방에서 $\theta \mapsto e^{i\theta}$가 $(\theta_0 - \pi, \theta_0 + \pi)$에서 $\mathbb{T}\setminus\{-e^{i\theta_0}\}$로의 homeomorphism이므로 $F$는 연속이다. 이 대응은 상한노름을 보존하는 일대일 대응 $C(\mathbb{T},\mathbb{C}) \cong \{$연속 $2\pi$-주기함수$\}$를 준다. $\mathbb{T}$가 컴팩트이므로 [정리 8](#thm8){: data-lid="cswvk" }을 쓸 수 있다.
+연속이고 $2\pi$-주기적인 $f : \mathbb{R} \to \mathbb{C}$에 대해, $F(e^{i\theta}) = f(\theta)$로 단위원 $\mathbb{T} = \{\lvert z\rvert = 1\}$ 위의 함수 $F$를 정의한다. 주기성 때문에 $F$는 잘 정의된다. 또 $0 < r < \pi$에 대하여 $\theta \mapsto e^{i\theta}$는 $[\theta_0 - r, \theta_0 + r]$에서 단사이므로, [§연속함수의 성질, ⁋명제 11](/ko/math/analysis/continuous_functions#prop11)에 의하여 이 구간의 image 위에서 연속인 역함수를 갖는다. 이 image는 $\mathbb{T}$에서 $e^{i\theta_0}$의 근방을 포함하므로 $F$는 $e^{i\theta_0}$에서 연속이다. 이 대응은 상한노름을 보존하는 일대일 대응 $C(\mathbb{T},\mathbb{C}) \cong \{$연속 $2\pi$-주기함수$\}$를 준다. $\mathbb{T}$가 컴팩트이므로 [정리 8](#thm8){: data-lid="cswvk" }을 쓸 수 있다.
 
 *trigonometric polynomial<sub>삼각다항식</sub>*은 $T(\theta) = \sum_{k=-N}^N c_ke^{ik\theta}$ 꼴의 함수이다. $e^{ik\theta} = \cos k\theta + i\sin k\theta$이므로 이는 $\cos k\theta$, $\sin k\theta$의 일차결합과 같다.
 
@@ -184,19 +188,19 @@ $A$를 $\mathbb{T}$ 위의 함수 $z^k$ $(k \in \mathbb{Z})$의 일차결합 전
 
 ## 컴팩트하지 않은 정의역
 
-[정리 2](#thm2){: data-lid="bofok" }는 임의의 컴팩트 구간 $[-R,R]$ 위에서 성립하지만, $R$이 $x$에 따라 커지는 것을 허용하지 않는다. 정의역 전체에서 균등한 근사는 컴팩트하지 않은 정의역에서는 일반적으로 불가능하다. 정리의 가정 중 polynomial 쪽은 아무것도 달라지지 않는다. polynomial은 여전히 상수를 포함하고 $x$로 점을 분리하는 subalgebra이다.
+[정리 2](#thm2){: data-lid="bofok" }는 임의의 컴팩트 구간 $[-R,R]$ 위에서 성립하지만, 근사하는 polynomial은 $R$에 따라 달라진다. 정의역 전체에서 균등한 근사는 컴팩트하지 않은 정의역에서는 일반적으로 불가능하다. 정리의 가정 중 polynomial 쪽은 아무것도 달라지지 않는다. polynomial은 여전히 상수를 포함하고 $x$로 점을 분리하는 subalgebra이다.
 
 ::: 예시 11
 $X = \mathbb{R}$에서 $f(x) = \sin x$를 polynomial로 상한노름 $1/2$ 이내로 근사할 수 있다고 하자. $\lvert \sin x - p(x)\rvert < 1/2$이면 $p$는 $\mathbb{R}$ 위에서 bounded이고, bounded인 polynomial은 상수 $c$이다. 그러나 $\sin x = 1$인 점에서 $\lvert 1 - c\rvert < 1/2$, $\sin x = -1$인 점에서 $\lvert -1 - c\rvert < 1/2$이므로 $2 \leq \lvert 1 - c\rvert + \lvert 1 + c\rvert < 1$이 되어 모순이다.
 :::
 
-위 예는 근사 대상이 bounded인데도 실패하므로, 문제가 근사 대상이 bounded라는 점이 아니라 polynomial이 유한한 차수로 무한히 진동할 수 없다는 데 있음을 보여 준다. 정의역이 bounded이지만 닫혀 있지 않은 경우에도 같은 일이 일어난다.
+위 예는 근사 대상이 bounded인데도 실패하므로, 실패의 원인은 근사 대상이 unbounded라는 데 있는 것이 아니라 polynomial이 유한한 차수로 무한히 진동할 수 없다는 데 있다. 정의역이 bounded이지만 닫혀 있지 않은 경우에도 같은 일이 일어난다.
 
 ::: 예시 12
 $X = (0,1)$에서 bounded인 연속함수 $f(x) = \sin(1/x)$를 생각하자. 어떤 polynomial $p$가 $\lvert f - p\rvert < 1/2$을 모든 $x \in (0,1)$에서 만족한다고 하자. $p$는 $[0,1]$ 위의 연속함수이므로 $x \to 0$일 때 $p(x) \to p(0)$이다. 한편 $x_n = 1/(\pi/2 + 2n\pi)$에서 $f(x_n) = 1$이고 $y_n = 1/(3\pi/2 + 2n\pi)$에서 $f(y_n) = -1$이며 두 수열 모두 $0$으로 수렴한다. 따라서 $\lvert 1 - p(0)\rvert \leq 1/2$이고 $\lvert -1 - p(0)\rvert \leq 1/2$이어서 $2 \leq 1$이 되어 모순이다.
 :::
 
-두 예에서 [정리 4](#thm4){: data-lid="30e5y" }의 증명이 깨지는 곳은 열린 덮개에서 유한 부분덮개를 뽑는 단계이다. $\mathbb{R}$이나 $(0,1)$에서는 $J_y$의 유한 부분족이 $X$ 전체를 덮는다고 보장할 수 없고, 무한개의 $g_y$에 대한 상한은 더 이상 $A$의 폐포 안의 연속함수가 아니다.
+[예시 12](#ex12)에서 [정리 4](#thm4){: data-lid="30e5y" }의 증명이 깨지는 곳은 열린 덮개에서 유한 부분덮개를 뽑는 단계이다. $(0,1)$에서는 $J_y$의 유한 부분족이 $X$ 전체를 덮는다고 보장할 수 없고, 무한개의 $g_y$에 대한 상한은 $A$의 폐포에 속한다는 보장도, 연속이라는 보장도 없다. [예시 11](#ex11)에서는 그보다 앞서 [보조정리 5](#lem5)가 성립하지 않는다. $\mathbb{R}$ 위에서 polynomial의 열 $p_n$이 균등수렴하면 충분히 큰 $n,m$에 대하여 $p_n - p_m$은 bounded인 polynomial이어서 상수이고, 따라서 극한도 polynomial이다. 그러므로 $x$는 폐포에 속하지만 $\lvert x\rvert$는 속하지 않는다.
 
 ---
 

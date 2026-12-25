@@ -22,7 +22,9 @@ published: false
 
 ::: 정의 1
 $A$-module $E$와 그 submodule $M\subseteq E$에 대하여, $M$이 $E$의 *essential submodule*이라는 것, 곧 $E$가 $M$의 *essential extension*이라는 것은 $E$의 $0$이 아닌 임의의 submodule $N$이 $M$과 자명하지 않게 만나는 것, 즉
+
 $$0\neq N\subseteq E\implies N\cap M\neq 0$$
+
 이 성립하는 것이다.
 :::
 
@@ -80,7 +82,9 @@ $\Ass E(A/\mathfrak{p})=\{\mathfrak{p}\}$는 서로 다른 prime에서 나온 in
 
 ::: 정리 6 (Matlis 구조정리)
 Noetherian ring $A$ 위의 임의의 injective module $E$는 적당한 prime ideal들의 족 $(\mathfrak{p}_\lambda)_{\lambda\in\Lambda}$에 대하여
+
 $$E\cong\bigoplus_{\lambda\in\Lambda}E(A/\mathfrak{p}_\lambda)$$
+
 로 분해된다.
 :::
 ::: 증명
@@ -97,11 +101,13 @@ $E=0$이면 빈 족으로 자명하므로 $E\neq 0$이라 하자. 먼저 $0$이 
 
 ::: 명제 7
 Noetherian local ring $(A,\mathfrak{m},\kappa)$ 위의 $0$이 아닌 finitely generated $A$-module $M$에 대하여
+
 $$\operatorname{injdim}_A M=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$$
+
 이 성립한다.
 :::
 ::: 증명
-$s=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$으로 둔다.
+$s=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$으로 둔다. $M\neq 0$이 finitely generated이므로 [§정수적 확장, ⁋보조정리 8](/ko/math/commutative_algebra/integral_extension#lem8)에 의하여 $\mathfrak{m}M\neq M$이고, 따라서 [§Depth, ⁋정리 2](/ko/math/commutative_algebra/depth#thm2)에 의하여 $i=\operatorname{depth}M$에서 $\Ext_A^i(\kappa,M)\neq 0$이다. 특히 $s\geq 0$이다.
 
 먼저 $s\leq\operatorname{injdim}_A M$을 보인다. $\operatorname{injdim}_A M=m<\infty$이라 하면 [§호몰로지 차원, ⁋명제 3](/ko/math/commutative_algebra/homological_dimension#prop3){: data-lid="ivhir" }에 의하여 모든 $A$-module $N$과 $i>m$에 대하여 $\Ext_A^i(N,M)=0$이고, 특히 $N=\kappa$에서 $\Ext_A^i(\kappa,M)=0$이 $i>m$에서 성립하므로 $s\leq m$이다. 따라서 $s\leq\operatorname{injdim}_A M$이며, 이로부터 $s=\infty$인 경우에는 $\operatorname{injdim}_A M=\infty$가 되어 등식이 성립한다.
 
@@ -110,11 +116,15 @@ $s=\sup\{i\mid\Ext_A^i(\kappa,M)\neq 0\}$으로 둔다.
 > $A$의 임의의 prime ideal $\mathfrak{p}$와 임의의 $j>n$에 대하여 $\Ext_A^j(A/\mathfrak{p},M)=0$이다.
 
 이를 위해, 적당한 $j>n$에 대하여 $\Ext_A^j(A/\mathfrak{p},M)\neq 0$인 prime $\mathfrak{p}$들의 모임 $\mathcal{T}$가 공집합임을 보인다. $\mathcal{T}\neq\emptyset$이라 가정하면, $A$가 Noetherian이므로 $\mathcal{T}$는 포함관계에 대한 maximal element $\mathfrak{p}_0$을 갖는다. ([§기본 개념들, ⁋정리 3](/ko/math/commutative_algebra/basic_notions#thm3){: data-lid="75ihn" }) 만일 $\mathfrak{p}_0=\mathfrak{m}$이라면 적당한 $j>n$에서 $\Ext_A^j(\kappa,M)\neq 0$이 되어 $n=s$의 정의에 모순이므로, $\mathfrak{p}_0\subsetneq\mathfrak{m}$이고 $x\in\mathfrak{m}\setminus\mathfrak{p}_0$을 택할 수 있다. $A/\mathfrak{p}_0$은 integral domain이고 $x$의 상이 $0$이 아니므로 곱하기 $x$는 $A/\mathfrak{p}_0$ 위에서 injective이며, 다음의 short exact sequence
+
 $$0\rightarrow A/\mathfrak{p}_0\overset{x}{\rightarrow}A/\mathfrak{p}_0\rightarrow A/(\mathfrak{p}_0+(x))\rightarrow 0$$
+
 을 얻는다. [§동반소아이디얼, ⁋보조정리 6](/ko/math/commutative_algebra/associated_primes#lem6){: data-lid="ssrt3" }에 의하여 $A/(\mathfrak{p}_0+(x))$는 subquotient가 $A/\mathfrak{q}$ 꼴인 filtration을 가지며, 각 $\mathfrak{q}$는 $\mathfrak{p}_0+(x)$를 포함하므로 $x\in\mathfrak{q}\setminus\mathfrak{p}_0$, 곧 $\mathfrak{q}\supsetneq\mathfrak{p}_0$이다. $\mathfrak{p}_0$의 maximality에 의하여 이러한 $\mathfrak{q}$는 $\mathcal{T}$에 속하지 않으므로 $j>n$에서 $\Ext_A^j(A/\mathfrak{q},M)=0$이고, filtration의 short exact sequence들에 $\Hom_A(-,M)$의 long exact sequence를 적용하면 $j>n$에서 $\Ext_A^j(A/(\mathfrak{p}_0+(x)),M)=0$을 얻는다.
 
 이제 위의 short exact sequence에 $\Hom_A(-,M)$을 취한 long exact sequence
+
 $$\cdots\rightarrow\Ext_A^j(A/(\mathfrak{p}_0+(x)),M)\rightarrow\Ext_A^j(A/\mathfrak{p}_0,M)\overset{x}{\rightarrow}\Ext_A^j(A/\mathfrak{p}_0,M)\rightarrow\Ext_A^{j+1}(A/(\mathfrak{p}_0+(x)),M)\rightarrow\cdots$$
+
 에서 가운데 map은 곱하기 $x$가 유도하는 것이므로 $\Ext_A^j(A/\mathfrak{p}_0,M)$ 위의 스칼라 곱 $x$이다. $j>n$이면 $j$와 $j+1$이 모두 $n$보다 크므로 양옆의 항이 $0$이고, 따라서 곱하기 $x:\Ext_A^j(A/\mathfrak{p}_0,M)\rightarrow\Ext_A^j(A/\mathfrak{p}_0,M)$은 isomorphism, 특히 surjective이다. $A$가 Noetherian이므로 $A/\mathfrak{p}_0$은 finitely generated free module들의 resolution을 가지며, 따라서 $\Ext_A^j(A/\mathfrak{p}_0,M)$은 finitely generated $A$-module이다. ([§Depth, ⁋정리 7](/ko/math/commutative_algebra/depth#thm7){: data-lid="afo7l" }의 증명에서와 같은 논증이다.) $x\in\mathfrak{m}$이 이 module 위에 surjective하게 작용하므로 [§정수적 확장, ⁋보조정리 8](/ko/math/commutative_algebra/integral_extension#lem8){: data-lid="68uua" }에 의하여 $j>n$에서 $\Ext_A^j(A/\mathfrak{p}_0,M)=0$이다. 이는 $\mathfrak{p}_0\in\mathcal{T}$에 모순이므로 $\mathcal{T}=\emptyset$이며, 위의 주장을 얻는다.
 
 마지막으로 임의의 ideal $I$에 대하여 $A/I$는 finitely generated $A$-module이므로 [§동반소아이디얼, ⁋보조정리 6](/ko/math/commutative_algebra/associated_primes#lem6){: data-lid="dse8t" }에 의하여 subquotient가 $A/\mathfrak{p}_k$ 꼴인 filtration $0=N_0\subsetneq\cdots\subsetneq N_r=A/I$를 가지며, 위의 주장에 의하여 각 $\Ext_A^{n+1}(A/\mathfrak{p}_k,M)=0$이다. Filtration의 short exact sequence들과 $\Hom_A(-,M)$의 long exact sequence로부터 $k$에 대한 귀납법으로 $\Ext_A^{n+1}(A/I,M)=0$을 얻는다. 따라서 [§호몰로지 차원, ⁋따름정리 5](/ko/math/commutative_algebra/homological_dimension#cor5){: data-lid="tjaou" }에 의하여 $\operatorname{injdim}_A M\leq n=s$이며, 앞서 보인 $s\leq\operatorname{injdim}_A M$과 종합하여 등식을 얻는다.
@@ -125,7 +135,9 @@ $$\cdots\rightarrow\Ext_A^j(A/(\mathfrak{p}_0+(x)),M)\rightarrow\Ext_A^j(A/\math
 ## Matlis duality
 
 이 절에서 $(A,\mathfrak{m},\kappa)$는 Noetherian local ring이고, $E=E(\kappa)$는 residue field의 injective hull이다. 우리는 functor
+
 $$D(-)=\Hom_A(-,E)$$
+
 를 고정한다. $E$가 injective이므로 $D$는 exact contravariant functor이다. 이 절의 목표는 $D$가 유한 길이 module 위에서 완벽한 duality를 이루며, $E$의 endomorphism ring이 $A$의 completion임을 보이는 것이다.
 
 ::: 보조정리 8
@@ -147,9 +159,13 @@ $\Hom_A(\kappa,E)=\Hom_A(A/\mathfrak{m},E)$은 $\mathfrak{m}$에 의하여 소�
 $\length M$에 대한 귀납법으로 증명한다. $\length M=1$이면 $M$은 simple module이고, $A$가 local ring이므로 그 annihilator인 maximal ideal은 $\mathfrak{m}$이어서 $M\cong\kappa$이다. ([§조르당-횔더 정리, ⁋정의 1](/ko/math/commutative_algebra/Jordan-Holder_theorem#def1){: data-lid="rcywl" }) 그럼 [보조정리 8](#lem8){: data-lid="eos5d" }에 의하여 $\length D(\kappa)=\length\kappa=1$이다. 또, evaluation map $\kappa\rightarrow D(D(\kappa))$은 simple module 사이의 map인데, $0\neq x\in\kappa$에 대하여 inclusion $\kappa\hookrightarrow E$이 $D(\kappa)$의 원소로서 $x$에서 $0$이 아닌 값을 주므로 이 evaluation map은 $0$이 아니고, 따라서 injective이다. 양변이 길이 $1$이므로 이는 isomorphism이다.
 
 이제 $\length M=\ell\geq 2$이라 하고 주장이 길이 $\ell$ 미만의 module들에 대하여 성립한다고 가정하자. $M$의 simple submodule $S\cong\kappa$를 택하면 ([§조르당-횔더 정리, ⁋정의 2](/ko/math/commutative_algebra/Jordan-Holder_theorem#def2){: data-lid="kaddl" }) short exact sequence $0\rightarrow S\rightarrow M\rightarrow M/S\rightarrow 0$을 얻고, $\length(M/S)=\ell-1$이다. $D$가 exact이므로
+
 $$0\rightarrow D(M/S)\rightarrow D(M)\rightarrow D(S)\rightarrow 0$$
+
 이 exact이고, 귀납적 가정과 [보조정리 8](#lem8){: data-lid="2jfzm" }에 의하여 $\length D(M/S)=\ell-1$, $\length D(S)=1$이므로 [§힐베르트-사무엘 함수, ⁋보조정리 3](/ko/math/commutative_algebra/hilbert-samuel_function#lem3){: data-lid="9q4i6" }의 길이의 가법성에 의하여 $\length D(M)=\ell$이다. 여기에 $D$를 다시 취하면 exact sequence
+
 $$0\rightarrow D(D(S))\rightarrow D(D(M))\rightarrow D(D(M/S))\rightarrow 0$$
+
 을 얻으며, evaluation map의 naturality에 의하여 이 sequence는 원래의 short exact sequence와 evaluation map들을 세로줄로 하는 commutative diagram을 이룬다. $S$와 $M/S$에서의 evaluation map은 귀납적 가정에 의하여 isomorphism이므로, [\[호몰로지 대수학\] §Diagram chasing, ⁋따름정리 3](/ko/math/homological_algebra/diagram_chasing#cor3){: data-lid="k3iad" }의 short five lemma에 의하여 가운데의 $M\rightarrow D(D(M))$ 또한 isomorphism이다.
 :::
 
@@ -157,7 +173,9 @@ $$0\rightarrow D(D(S))\rightarrow D(D(M))\rightarrow D(D(M/S))\rightarrow 0$$
 
 ::: 보조정리 10
 $E$의 임의의 원소는 $\mathfrak{m}$의 어떤 거듭제곱에 의하여 소멸된다. 곧
+
 $$E=\bigcup_{n\geq 1}(0:_E\mathfrak{m}^n)$$
+
 이 성립한다.
 :::
 ::: 증명
@@ -168,42 +186,60 @@ $0\neq x\in E$을 택하고 cyclic submodule $Ax\subseteq E$을 생각한다. [�
 
 ::: 정리 11
 Noetherian local ring $(A,\mathfrak{m},\kappa)$와 그 residue field의 injective hull $E=E(\kappa)$에 대하여
+
 $$\Hom_A(E,E)\cong\widehat{A}$$
+
 이 성립한다. 여기서 $\widehat{A}=\varprojlim_n A/\mathfrak{m}^n$은 $A$의 $\mathfrak{m}$진 completion이다. ([§완비화, ⁋정의 1](/ko/math/commutative_algebra/completion#def1){: data-lid="nnvqx" })
 :::
 ::: 증명
 $E_n=(0:_E\mathfrak{m}^n)$으로 두면 [보조정리 10](#lem10){: data-lid="co23h" }에 의하여 $E=\bigcup_n E_n$이다. $\varphi\in\Hom_A(E,E)$이면 $x\in E_n$에 대하여 $\mathfrak{m}^n\varphi(x)=\varphi(\mathfrak{m}^nx)=0$이므로 $\varphi(E_n)\subseteq E_n$이다. $E$가 증가하는 $E_n$들의 합집합이므로, $\varphi$를 각 $E_n$으로 제한하는 것은 isomorphism
+
 $$\Hom_A(E,E)\overset{\sim}{\rightarrow}\varprojlim_n\Hom_A(E_n,E)$$
+
 을 준다. 이는 합집합의 universal property, 곧 $E_n$들 위에서 서로 호환되는 map들의 족이 $E$ 전체 위의 map과 일대일로 대응한다는 사실이다. 한편 $E_n$이 $\mathfrak{m}^n$에 의하여 소멸되므로 임의의 $\Hom_A(E_n,E)$의 상은 $(0:_E\mathfrak{m}^n)=E_n$에 들어가고, 따라서
+
 $$\Hom_A(E_n,E)=D(E_n)=D(D(A/\mathfrak{m}^n))\cong A/\mathfrak{m}^n$$
-이다. 마지막 isomorphism은 유한 길이 module $A/\mathfrak{m}^n$에 [명제 9](#prop9){: data-lid="axlf3" }를 적용한 것이며, evaluation map의 naturality에 의하여 $m\leq n$에서의 restriction map $D(E_n)\rightarrow D(E_m)$은 canonical projection $A/\mathfrak{m}^n\rightarrow A/\mathfrak{m}^m$에 대응한다. 그러므로
+
+이다. 마지막 isomorphism은 유한 길이 module $A/\mathfrak{m}^n$에 [명제 9](#prop9){: data-lid="axlf3" }를 적용한 것이며, evaluation map의 naturality에 의하여 $m\leq n$에서의 restriction map $D(E_n)\rightarrow D(E_m)$은 canonical projection $A/\mathfrak{m}^n\rightarrow A/\mathfrak{m}^m$에 대응한다. 또 identification $D(A/\mathfrak{m}^n)\cong E_n$은 $f\mapsto f(1)$로 주어지고 evaluation map은 $a\in A/\mathfrak{m}^n$을 $f\mapsto f(a)=af(1)$로 보내므로, $a$에 대응하는 map $E_n\rightarrow E$는 $a$를 곱하는 것이다. 그러므로
+
 $$\Hom_A(E,E)\cong\varprojlim_n D(E_n)\cong\varprojlim_n A/\mathfrak{m}^n=\widehat{A}$$
-이다.
+
+이고, 이 isomorphism은 $\widehat{A}$의 원소에 그 원소를 곱하는 endomorphism을 대응시키므로 ring isomorphism이다.
 :::
 
 $A$가 완비이면 $\widehat{A}=A$이므로, 이 경우 $\Hom_A(E,E)\cong A$이다. 곧 완비 local ring에서 residue field의 injective hull의 endomorphism은 모두 $A$의 원소에 의한 곱으로 주어진다. 다음 두 예시는 이 이론을 고전적인 상황에서 구체화한다.
 
 ::: 예시 12
 $\mathbb{Z}$의 prime $(p)$에서의 localization $A=\mathbb{Z}_{(p)}$를 생각하자. 이는 maximal ideal $\mathfrak{m}=p\mathbb{Z}_{(p)}$와 residue field $\kappa=A/\mathfrak{m}\cong\mathbb{Z}/p$를 갖는 DVR이다. 우리는 Prüfer $p$-group
-$$E:=\mathbb{Q}/\mathbb{Z}_{(p)}=\{a/p^n+\mathbb{Z}_{(p)}\mid a\in\mathbb{Z},\ n\geq 0\}$$
+
+$$E:=\mathbb{Q}/\mathbb{Z}_{(p)}=\{a/p^n+\mathbb{Z}_{(p)}\mid a\in\mathbb{Z}, n\geq 0\}$$
+
 이 $E(\kappa)$임을 보인다. 여기서 $\mathbb{Z}_{(p)}$가 $p$ 이외의 모든 소수를 unit으로 가지므로 $\mathbb{Q}/\mathbb{Z}_{(p)}$의 임의의 원소가 위와 같이 적힌다.
 
 우선 PID 위에서 divisible module과 injective module이 일치함을 관찰한다. PID의 $0$이 아닌 ideal은 $(a)$ 꼴이고 $a$가 non-zerodivisor이므로 $(a)\cong A$이며, 따라서 $A$-linear map $f:(a)\rightarrow E$는 $f(a)=e$로 결정되고 $f$가 $A$로 확장되는 것은 $e\in aE$인 것과 동치이다. $E$가 divisible, 곧 모든 $0\neq a$에 대하여 $aE=E$이면 이 조건이 항상 성립하므로 [§호몰로지 차원, ⁋보조정리 4](/ko/math/commutative_algebra/homological_dimension#lem4){: data-lid="3qnn1" }에 의하여 $E$는 injective이다. 그런데 $E=\mathbb{Q}/\mathbb{Z}_{(p)}$는 divisible인데, unit은 자명하게 $E$ 위에서 가역이고 곱하기 $p$는 $a/p^n=p\cdot(a/p^{n+1})$에 의하여 surjective이기 때문이다. 따라서 $E$는 injective이다.
 
 다음으로 $E$가 $\kappa$의 essential extension임을 본다. $E$의 $0$이 아닌 진성 submodule은 $(0:_E p^n)\cong\mathbb{Z}/p^n$ 꼴의 유한 cyclic module들이며, 이들과 $E$ 자신은 모두 socle $(0:_E p)=\{a/p+\mathbb{Z}_{(p)}\}\cong\kappa$를 포함한다. 따라서 $\kappa\subseteq E$는 essential이고, [정리 3](#thm3){: data-lid="jtk2u" }의 유일성에 의하여 $E\cong E(\kappa)$이다. 끝으로 [정리 11](#thm11){: data-lid="i1b0y" }에 의하여
+
 $$\Hom_A(E,E)\cong\widehat{A}=\varprojlim_n\mathbb{Z}/p^n=\mathbb{Z}_p$$
+
 이며, 이는 $p$진 정수들의 ring이다.
 :::
 
 ::: 예시 13
 Field $\mathbb{K}$ 위의 formal power series ring $A=\mathbb{K}[[\x]]$을 생각하자. 이는 maximal ideal $(\x)$와 residue field $\kappa\cong\mathbb{K}$를 갖는 complete DVR이며, 그 $0$이 아닌 ideal은 $(\x^n)$ 꼴이다. ([§정칙국소환, ⁋명제 5](/ko/math/commutative_algebra/regular_local_rings#prop5){: data-lid="zkvcn" }) 우리는 Laurent series field $\mathbb{K}((\x))=\Frac(\mathbb{K}[[\x]])$의 quotient
+
 $$E:=\mathbb{K}((\x))/\mathbb{K}[[\x]]$$
+
 이 $E(\kappa)$임을 보인다. $E$의 원소는 유한한 주부 $\sum_{i=1}^{m}a_i\x^{-i}$의 class로 표현되며, 각각은 $\x^m$에 의하여 소멸된다.
 
 $E$는 divisible이다. 임의의 원소는 $\x$에 의하여 나누어지는데, $\sum_i a_i\x^{-i}=\x\cdot\sum_i a_i\x^{-i-1}$이기 때문이고, unit은 $E$ 위에서 가역이므로 $A$의 $0$이 아닌 원소 $\x^n u$에 의한 곱은 모두 surjective이다. 따라서 [예시 12](#ex12){: data-lid="3lz9o" }에서와 같은 Baer 판정법에 의하여 $E$는 injective이다. 또, $E$의 submodule들은 사슬
+
 $$(0:_E\x)\subseteq(0:_E\x^2)\subseteq\cdots,\qquad(0:_E\x^n)\cong\mathbb{K}[[\x]]/(\x^n)$$
+
 을 이루며 어느 것이든 socle $(0:_E\x)=\{a\x^{-1}+\mathbb{K}[[\x]]\}\cong\kappa$를 포함하므로, $\kappa\subseteq E$는 essential이고 $E\cong E(\kappa)$이다. 여기서 $(0:_E\x^n)=\Hom_A(A/(\x^n),E)=D(A/(\x^n))$은 길이 $n$의 module로서 [명제 9](#prop9){: data-lid="ruv1c" }의 계산과 부합한다. 끝으로 $A=\mathbb{K}[[\x]]$가 완비이므로 [정리 11](#thm11){: data-lid="98gb5" }에 의하여
+
 $$\Hom_A(E,E)\cong\widehat{A}=A=\mathbb{K}[[\x]]$$
+
 이다.
 :::
 

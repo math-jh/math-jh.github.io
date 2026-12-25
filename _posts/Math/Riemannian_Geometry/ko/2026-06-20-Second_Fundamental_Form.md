@@ -20,7 +20,7 @@ published: false
 
 ## 접-법 분해와 Gauss 공식
 
-각 점 $p \in M$에서 $T_p \bar{M}$은 직교분해 $T_p \bar{M} = T_p M \oplus N_p M$을 갖는다. 따라서 임의의 $v \in T_p \bar{M}$은 접성분 $v^\top \in T_p M$과 법성분 $v^\perp \in N_p M$의 합으로 유일하게 쓰이며, 이 분해는 $p$에 매끄럽게 의존한다. 우리는 이 점별 분해를 $M$ 위의 벡터장에 적용한다. $M$ 위의 두 벡터장 $X, Y$를 $\bar{M}$ 위로 확장하여 $\bar{\nabla}_X Y$를 계산하면, 이는 $M$의 점에서 $T \bar{M}$의 section이 되고, 이를 접성분과 법성분으로 나눌 수 있다.
+각 점 $p \in M$에서 $T_p \bar{M}$은 직교분해 $T_p \bar{M} = T_p M \oplus N_p M$을 갖는다. 따라서 임의의 $v \in T_p \bar{M}$은 접성분 $v^\top \in T_p M$과 법성분 $v^\perp \in N_p M$의 합으로 유일하게 쓰이며, 이 분해는 $p$에 매끄럽게 의존한다. 실제로 $\dim M = m$이라 하고, $M$이 $x^{m+1} = \cdots = 0$으로 주어지는 $\bar{M}$의 local coordinate를 잡아 $M$ 위에서 coordinate vector field들에 Gram–Schmidt 과정을 순서대로 적용하면, 처음 $m$개는 $TM$의, 나머지는 $NM$의 smooth orthonormal frame이 된다. 우리는 이 점별 분해를 $M$ 위의 벡터장에 적용한다. $M$ 위의 두 벡터장 $X, Y$를 $\bar{M}$ 위로 확장하여 $\bar{\nabla}_X Y$를 계산하면, 이는 $M$의 점에서 $T \bar{M}$의 section이 되고, 이를 접성분과 법성분으로 나눌 수 있다.
 
 ::: 명제 1
 $M$ 위의 벡터장 $X, Y$에 대해, $M$의 점에서 평가한 $\bar{\nabla}_X Y$의 접성분 $(\bar{\nabla}_X Y)^\top$은 $X, Y$를 $\bar{M}$ 위로 확장하는 방식에 의존하지 않으며, restriction metric $g$의 Levi-Civita connection $\nabla$와 일치한다. 즉
@@ -172,7 +172,7 @@ Gauss 방정식은 $M$의 내재적 곡률 $R$이 주변 곡률 $\bar{R}$로부�
 
 $$K(X, Y) = \bar{K}(X, Y) + \langle \mathrm{II}(X, X), \mathrm{II}(Y, Y)\rangle - \lvert \mathrm{II}(X, Y)\rvert^2$$
 
-이 성립한다. 이는 [정리 6](#thm6){: data-lid="xp449" }에 $Z = Y, W = X$를 대입하고 $\langle R(X, Y) Y, X\rangle = K(X, Y)$ ($X, Y$가 정규직교일 때)를 쓴 것이다.
+이 성립한다. 이는 [정리 6](#thm6){: data-lid="xp449" }에 $Z = Y, W = X$를 대입하고 $\langle R(X, Y) Y, X\rangle = K(X, Y)$ ($X, Y$가 정규직교일 때)를 쓴 것이다. 정규직교인 $X, Y$를 같은 평면의 다른 orthonormal basis로 바꾸면 $\langle R(X, Y) Y, X\rangle$에는 basis 변환의 행렬식의 제곱이 곱해지므로 ([§리만 곡률, ⁋명제 5](/ko/math/riemannian_geometry/curvature#prop5)), 이 값은 평면에만 의존한다.
 :::
 
 ## 평균곡률
@@ -191,7 +191,7 @@ $\mathrm{II}$가 텐서이고 trace가 basis 선택에 무관하므로 $H$는 we
 
 ## 측지선과의 관계
 
-제2기본형식은 [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="5qw8j" }에서 구면의 대원을 다룰 때 암묵적으로 사용한 주변 가속도의 접성분이라는 개념을 정확히 메운다. $M$ 위의 곡선 $\gamma$의 주변 가속도 $\bar{D}_t \dot{\gamma}$와 내재적 가속도 $D_t \dot{\gamma}$ 사이의 간격이 곧 제2기본형식이다.
+제2기본형식은 [§측지선, ⁋예시 9](/ko/math/riemannian_geometry/geodesics#ex9){: data-lid="5qw8j" }에서 구면의 대원을 다룰 때 사용한, 주변 가속도의 접성분이 곡면 안에서의 가속도라는 사실을 일반적인 embedded submanifold로 옮기고 그 법성분까지 결정한다. $M$ 위의 곡선 $\gamma$의 주변 가속도 $\bar{D}_t \dot{\gamma}$와 내재적 가속도 $D_t \dot{\gamma}$ 사이의 간격이 곧 제2기본형식이다.
 
 ::: 명제 9
 Embedding된 submanifold $M \subseteq \bar{M}$ 위의 곡선 $\gamma : I \rightarrow M$에 대해, $\gamma$를 $\bar{M}$의 곡선으로 본 주변 가속도 $\bar{D}_t \dot{\gamma}$는
@@ -202,7 +202,11 @@ $$\bar{D}_t \dot{\gamma} = D_t \dot{\gamma} + \mathrm{II}(\dot{\gamma}, \dot{\ga
 :::
 
 ::: 증명
-[명제 1](#prop1){: data-lid="pqt4w" }과 [정의 2](#def2){: data-lid="4cr2l" }는 벡터장에 대한 Gauss 공식 $\bar{\nabla}_X Y = \nabla_X Y + \mathrm{II}(X, Y)$를 준다. 이 공식은 곡선 $\gamma$를 따른 covariant derivative로 그대로 옮겨진다. 즉 곡선 $\gamma$ 위의 접 벡터장 $V$에 대해 $\bar{D}_t V = D_t V + \mathrm{II}(\dot{\gamma}, V)$가 성립하는데, 이는 양변이 $\bar{M}$의 connection과 $M$의 connection을 곡선을 따라 표현한 것이며 좌표 계산으로 $\mathrm{II}$가 $\dot{\gamma}$와 $V$의 점별 값에만 의존한다는 [명제 3](#prop3){: data-lid="s59xt" }을 적용해 얻어진다. 특히 $V = \dot{\gamma}$로 두면
+[명제 1](#prop1){: data-lid="pqt4w" }과 [정의 2](#def2){: data-lid="4cr2l" }는 벡터장에 대한 Gauss 공식 $\bar{\nabla}_X Y = \nabla_X Y + \mathrm{II}(X, Y)$를 준다. 곡선 $\gamma$ 위의 접 벡터장 $V$에 대해서도 $\bar{D}_t V = D_t V + \mathrm{II}(\dot{\gamma}, V)$가 성립한다. 실제로 $M$의 local frame $(E_i)$에 대하여 $V = \sum_i V^i E_i$로 쓰면
+
+$$\bar{D}_t V = \sum_i \dot{V}^i E_i + \sum_i V^i \bar{\nabla}_{\dot{\gamma}} E_i = \sum_i \dot{V}^i E_i + \sum_i V^i \bigl(\nabla_{\dot{\gamma}} E_i + \mathrm{II}(\dot{\gamma}, E_i)\bigr)$$
+
+이고, [명제 3](#prop3){: data-lid="s59xt" }에 의해 $\mathrm{II}$는 둘째 인수에 대해 $C^\infty(M)$-linear이므로 우변은 $D_t V + \mathrm{II}(\dot{\gamma}, V)$이다. 특히 $V = \dot{\gamma}$로 두면
 
 $$\bar{D}_t \dot{\gamma} = D_t \dot{\gamma} + \mathrm{II}(\dot{\gamma}, \dot{\gamma})$$
 

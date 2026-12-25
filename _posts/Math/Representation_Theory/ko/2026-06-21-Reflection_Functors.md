@@ -14,7 +14,7 @@ weight: 103
 published: false
 ---
 
-유한차원 representation을 분류하는 문제는 indecomposable들을 찾는 문제로 환원되며 ([§Krull–Schmidt 정리, ⁋정리 6](/ko/math/representation_theory/krull_schmidt#thm6){: data-lid="hls5i" }), 같은 quiver라도 arrow의 방향을 바꾸면 그 indecomposable들의 모임이 어떻게 달라지는지를 묻는 것은 자연스럽다. *Reflection functor*는 이 물음에 답하는 도구이다. Quiver $Q$의 한 vertex $k$가 모든 arrow를 받기만 하는 *sink*이거나 내보내기만 하는 *source*일 때, 그 vertex에 인접한 arrow를 모두 뒤집어 새 quiver $\sigma_k Q$를 얻고, 동시에 representation을 $\Rep(Q)$에서 $\Rep(\sigma_k Q)$로 옮기는 functor $S_k^+$ 또는 $S_k^-$를 구성한다. 핵심은 이 조작이 dimension vector 위에서 정확히 root lattice의 simple reflection $s_k$로 작용한다는 것이며, 이로써 quiver의 representation 이론과 root system의 조합론이 직접 연결된다. 이 연결은 Gabriel 정리, 곧 representation-finite quiver가 정확히 type $A$, $D$, $E$의 Dynkin quiver임을 밝히는 정리의 핵심 도구가 된다.
+유한차원 representation을 분류하는 문제는 indecomposable들을 찾는 문제로 환원되며 ([§Krull–Schmidt 정리, ⁋정리 6](/ko/math/representation_theory/krull_schmidt#thm6){: data-lid="hls5i" }), 같은 quiver라도 arrow의 방향을 바꾸면 그 indecomposable들의 모임이 어떻게 달라지는지를 묻는 것은 자연스럽다. *Reflection functor*는 이 물음에 답하는 도구이다. Quiver $Q$의 한 vertex $k$가 모든 arrow를 받기만 하는 *sink*이거나 내보내기만 하는 *source*일 때, 그 vertex에 인접한 arrow를 모두 뒤집어 새 quiver $\sigma_k Q$를 얻고, 동시에 representation을 $\Rep(Q)$에서 $\Rep(\sigma_k Q)$로 옮기는 functor $S_k^+$ 또는 $S_k^-$를 구성한다. 핵심은 이 조작이 dimension vector 위에서 정확히 root lattice의 simple reflection $s_k$로 작용한다는 것이며, 이로써 quiver의 representation 이론과 root system의 조합론이 직접 연결된다. 이 연결은 Gabriel 정리, 곧 representation-finite quiver가 정확히 Dynkin quiver임을 밝히는 정리의 핵심 도구가 된다. 여기서 *Dynkin quiver*는 arrow의 방향을 잊은 그래프, 곧 *underlying graph*가 type $A$, $D$, $E$의 Dynkin diagram인 connected quiver를 뜻한다 ([\[리 이론\] §Borel subgroup, ⁋정의 1](/ko/math/lie_theory/borel_subgroup#def1), [⁋정리 6](/ko/math/lie_theory/borel_subgroup#thm6)).
 
 이 글에서 $k$는 field를 가리키고 (vertex를 가리킬 때는 문맥에서 구별된다), $Q=(Q_0,Q_1,s,t)$는 oriented cycle을 가지지 않는 finite quiver이며 ([§Quiver와 경로대수, ⁋정의 1](/ko/math/representation_theory/path_algebras#def1){: data-lid="4gytx" }), representation이라 하면 유한차원 representation을 뜻한다 ([§Quiver와 경로대수, ⁋정의 9](/ko/math/representation_theory/path_algebras#def9){: data-lid="jfc9o" }). Root system과 그 위의 reflection, root lattice의 일반론은 [\[리 이론\] §근계](/ko/math/lie_theory/root_systems){: data-lid="3ksmb" }를 따른다.
 
@@ -174,7 +174,9 @@ $$C^+=S_{k_n}^+\cdots S_{k_2}^+ S_{k_1}^+:\Rep(Q)\rightarrow\Rep(Q)$$
 로 정의한다. Symmetric으로 admissible source sequence를 따라 $S^-$들을 합성하여 $C^-:\Rep(Q)\rightarrow\Rep(Q)$를 정의한다.
 :::
 
-각 vertex를 정확히 한 번씩 sink로 만들어 모든 인접 arrow를 뒤집으므로, 모든 vertex를 거치고 나면 $\sigma_{k_n}\cdots\sigma_{k_1}Q=Q$가 되어 $C^+$는 $\Rep(Q)$를 자기 자신으로 보낸다. Admissible sink sequence는 $Q$에 oriented cycle이 없으므로 항상 존재한다. 매 단계에서 sink를 하나 골라 제거하는 방식으로 위상정렬을 하면 되기 때문이다. 서로 다른 admissible sink sequence는 다른 functor를 줄 수 있으나, dimension vector 위에서는 모두 같은 변환, 곧 Weyl group의 ([\[리 이론\] §근계, ⁋정의 17](/ko/math/lie_theory/root_systems#def17){: data-lid="egf2o" }) *Coxeter element* $c=s_{k_n}\cdots s_{k_1}$로 작용한다.
+각 vertex를 정확히 한 번씩 sink로 만들어 모든 인접 arrow를 뒤집으므로, 모든 vertex를 거치고 나면 $\sigma_{k_n}\cdots\sigma_{k_1}Q=Q$가 되어 $C^+$는 $\Rep(Q)$를 자기 자신으로 보낸다. Admissible sink sequence는 $Q$에 oriented cycle이 없으므로 항상 존재한다. 매 단계에서 sink를 하나 골라 제거하는 방식으로 위상정렬을 하면 되기 때문이다.
+
+$C^+$는 admissible sink sequence의 선택에 의존하지 않는다. 인접하지 않은 두 vertex $i,j$가 모두 sink이면 $S_i^+$는 $i$와 그 이웃의 자료만 쓰고 $i$와 그에 인접한 arrow 위의 자료만 바꾸므로 $S_i^+S_j^+=S_j^+S_i^+$이다. 이제 두 admissible sink sequence $(k_1,\ldots,k_n)$과 $(k_1',\ldots,k_n')$이 주어졌다 하고 $k_1=k_m'$이라 하자. $k_1$은 $Q$의 sink이므로, $r<m$인 $k_r'$이 $k_1$과 인접한다면 그러한 첫 $k_r'$의 차례까지 $k_r'$에서 $k_1$로 가는 arrow가 뒤집히지 않아 $k_r'$이 sink라는 것에 모순이다. 따라서 $k_1',\ldots,k_{m-1}'$은 모두 $k_1$과 인접하지 않고, 위의 등식에 의하여 $S_{k_1}^+$를 둘째 합성에서 가장 먼저 적용하도록 옮길 수 있다. 남은 vertex들에 대하여 이를 반복하면 두 합성이 같은 functor임을 안다. $i,j$가 인접하지 않으면 $s_is_j=s_js_i$이므로, 같은 논증에 의하여 dimension vector 위의 변환 $c=s_{k_n}\cdots s_{k_1}$도 나열의 선택에 의존하지 않는다. $s_1,\ldots,s_n$이 생성하는 group을 $Q$의 Weyl group이라 부르고, $c$를 그 *Coxeter element*라 부른다. $Q$가 Dynkin quiver이면 symmetric Euler form의 $e_1,\ldots,e_n$에 대한 Gram 행렬이 그 type의 Cartan matrix이므로 $e_i$들을 simple root로, $s_i$들을 simple reflection으로 볼 수 있다. Root system의 Weyl group은 simple reflection들로 생성되므로 ([\[리 이론\] §Bruhat decomposition, ⁋명제 2](/ko/math/lie_theory/bruhat_decomposition#prop2)), 이 경우 위의 group은 [\[리 이론\] §근계, ⁋정의 17](/ko/math/lie_theory/root_systems#def17){: data-lid="egf2o" }의 Weyl group과 같다.
 
 ::: 명제 10
 $(k_1,\ldots,k_n)$이 admissible sink sequence이고 $V$가 $Q$의 indecomposable representation이라 하자. $C^+ V\neq 0$이면
@@ -203,11 +205,45 @@ Coxeter functor를 거듭 적용하면 어떤 indecomposable은 유한 번 만�
 $Q$의 indecomposable representation $V$가 *preprojective<sub>전사영적</sub>*라는 것은 어떤 $m\geq 0$에 대하여 $(C^+)^m V=0$인 것이다. Symmetric으로 $V$가 *preinjective<sub>전입사적</sub>*라는 것은 어떤 $m\geq 0$에 대하여 $(C^-)^m V=0$인 것이다.
 :::
 
-Preprojective indecomposable은 $C^+$를 거듭하면 결국 $0$이 되므로, $C^-$로 거슬러 올라가면 모두 어떤 indecomposable projective $P$로부터 $(C^-)^m P$의 꼴로 얻어진다. 곧 preprojective module들은 indecomposable projective들의 $C^-$-orbit을 모두 합한 것이며, symmetric으로 preinjective module들은 indecomposable injective들의 $C^+$-orbit을 모두 합한 것이다. 이 orbit들은 명제 10에 의하여 dimension vector 위에서 Coxeter element $c$의 거듭제곱에 의한 orbit으로 나타나므로, root system의 조합론으로 완전히 통제된다. Dynkin quiver의 경우에는 모든 indecomposable이 preprojective이며, 따라서 다음 절의 Gabriel 정리가 성립한다.
+Preprojective indecomposable은 정확히 indecomposable projective들의 $C^-$-orbit에 놓인 것들이다. 이를 보이기 위하여 각 vertex $i$에 대하여 $P_i=kQe_i$, $I_i=\D(e_ikQ)$라 하자 ([§Auslander–Reiten 이론, ⁋정의 6](/ko/math/representation_theory/auslander_reiten#def6)). $(P_i)_j=e_jkQe_i$의 차원은 $i$에서 $j$로 가는 path의 개수이고, $(I_i)_j=\D(e_ikQe_j)$의 차원은 $j$에서 $i$로 가는 path의 개수이다. 임의의 representation $V$에 대하여 $f\mapsto f(e_i)$와 $f\mapsto(v\mapsto f(v)(e_i))$는 isomorphism
+
+$$\Hom(P_i,V)\cong V_i,\qquad \Hom(V,I_i)\cong\D(V_i)$$
+
+를 $V$에 대하여 자연스럽게 준다. $Q$에 oriented cycle이 없으므로 $\End(P_i)\cong e_ikQe_i=k$이고 $\End(I_i)\cong k$이다. 따라서 $P_i$와 $I_i$는 indecomposable이다. $kQ=\bigoplus_iP_i$이므로 indecomposable projective는 isomorphism을 무시하면 $P_i$들뿐이고, $\D$를 적용하면 indecomposable injective는 $I_i$들뿐이다.
+
+다음으로 $k$가 $Q$의 sink일 때 $\sigma_kQ$의 representation $W$와 $Q$의 representation $V$에 대하여
+
+$$\Hom(S_k^-W,V)\cong\Hom(W,S_k^+V)$$
+
+가 자연스럽게 성립한다. $k$에 인접하지 않은 arrow들과 commute하는 $(f_i)_{i\neq k}$가 주어졌다 하자. 이를 morphism $S_k^-W\rightarrow V$로 확장하는 것은 $\coker W_{\mathrm{out}}$에서 $V_k$로 가는 map을, morphism $W\rightarrow S_k^+V$로 확장하는 것은 $W_k$에서 $\ker V_{\mathrm{in}}$으로 가는 map을 정하는 것이다. 두 확장은 모두 합성
+
+$$W_k\xrightarrow{W_{\mathrm{out}}}\bigoplus_{\alpha:i\rightarrow k}W_{s(\alpha)}\xrightarrow{\bigoplus_\alpha f_{s(\alpha)}}\bigoplus_{\alpha:i\rightarrow k}V_{s(\alpha)}\xrightarrow{V_{\mathrm{in}}}V_k$$
+
+가 $0$일 때에만 존재하고, 이 때 유일하기 때문이다.
+
+이제 $(k_1,\ldots,k_n)$을 $Q$의 admissible sink sequence라 하자. $k_r$은 $\sigma_{k_{r-1}}\cdots\sigma_{k_1}Q$의 sink이므로, 이 quiver의 representation $W$에 대하여 $\Hom(S_{k_r},W)\cong W_{k_r}$이다. $S_{k_1}^+,\ldots,S_{k_{r-1}}^+$는 vertex $k_r$ 위의 공간을 바꾸지 않으므로, 위의 isomorphism을 거듭 적용하면
+
+$$\Hom(S_{k_1}^-\cdots S_{k_{r-1}}^-S_{k_r},V)\cong\Hom(S_{k_r},S_{k_{r-1}}^+\cdots S_{k_1}^+V)\cong V_{k_r}\cong\Hom(P_{k_r},V)$$
+
+가 $V$에 대하여 자연스럽게 성립한다. 따라서 [\[범주론\] §표현가능한 함자, ⁋정리 3](/ko/math/category_theory/representable_functors#thm3)에 의하여
+
+$$P_{k_r}\cong S_{k_1}^-\cdots S_{k_{r-1}}^-S_{k_r}\tag{1}$$
+
+이다.
+
+Indecomposable $V$가 $C^+V=0$을 만족하면, $S_{k_r}^+\cdots S_{k_1}^+V=0$인 가장 작은 $r$에 대하여 명제 8에 의하여 $S_{k_{r-1}}^+\cdots S_{k_1}^+V$는 indecomposable이고 $S_{k_r}$과 isomorphic하다. 여기에 $S_{k_{r-1}}^-,\ldots,S_{k_1}^-$를 차례로 적용하면 명제 8과 (1)에 의하여 $V\cong P_{k_r}$이다. 거꾸로 $C^+P_{k_r}=0$이다. $r>1$이면 $(k_2,\ldots,k_n,k_1)$은 $\sigma_{k_1}Q$의 admissible sink sequence이므로, 여기에 (1)을 적용하면 $S_{k_2}^-\cdots S_{k_{r-1}}^-S_{k_r}$은 $\sigma_{k_1}Q$의 indecomposable projective이고 vertex $k_r$ 위의 공간이 $0$이 아니다. 따라서 이는 $S_{k_1}$이 아니고, 명제 8에 의하여 $S_{k_1}^+P_{k_r}\cong S_{k_2}^-\cdots S_{k_{r-1}}^-S_{k_r}$이다. 이를 반복하면 $S_{k_{r-1}}^+\cdots S_{k_1}^+P_{k_r}\cong S_{k_r}$이고, $S_{k_r}^+S_{k_r}=0$이므로 $C^+P_{k_r}=0$이다. 이 과정의 각 단계에 명제 7을 적용하면 $\underline{\dim}P_{k_r}=s_{k_1}\cdots s_{k_{r-1}}(e_{k_r})$이다.
+
+$(k_n,\ldots,k_1)$은 $Q$의 admissible source sequence이고, arrow의 방향을 모두 뒤집어 같은 논증을 적용하면 $I_{k_r}\cong S_{k_n}^+\cdots S_{k_{r+1}}^+S_{k_r}$이며 $\underline{\dim}I_{k_r}=s_{k_n}\cdots s_{k_{r+1}}(e_{k_r})$이다. 또한 indecomposable $V$에 대하여 $C^-V=0$인 것은 $V$가 어떤 $I_i$와 isomorphic한 것과 동치이다. $s_{k_r}(e_{k_r})=-e_{k_r}$이므로 이로부터 모든 vertex $i$에 대하여
+
+$$c(\underline{\dim}P_i)=-\underline{\dim}I_i\tag{2}$$
+
+임을 안다.
+
+Indecomposable $V$에 대하여 $C^+V\neq 0$이면 각 단계에 명제 8을 적용하여 $C^-C^+V\cong V$이고, 마찬가지로 $C^-V\neq 0$이면 $C^+C^-V\cong V$이다. 이제 $V$가 preprojective indecomposable이라 하고 $(C^+)^{m+1}V=0$인 가장 작은 $m\geq 0$을 택하자. 그럼 명제 10에 의하여 $(C^+)^mV$는 indecomposable이므로 어떤 $P_i$와 isomorphic하고, 따라서 $V\cong(C^-)^mP_i$이다. 거꾸로 $(C^-)^mP_i\neq 0$이면 여기에 $(C^+)^{m+1}$을 적용하여 $C^+P_i=0$을 얻으므로 이는 preprojective이다. 곧 preprojective indecomposable은 $0$이 아닌 $(C^-)^mP_i$들이고, 마찬가지로 preinjective indecomposable은 $0$이 아닌 $(C^+)^mI_i$들이다. 이 orbit들은 명제 10에 의하여 dimension vector 위에서 Coxeter element $c$의 거듭제곱에 의한 orbit으로 나타난다. Dynkin quiver의 경우에는 모든 indecomposable이 preprojective이며 ([§Gabriel 정리, ⁋명제 3](/ko/math/representation_theory/gabriel_theorem#prop3)), 이것이 다음 절에서 서술할 Gabriel 정리의 증명에 쓰인다.
 
 ## Euler form과 Gabriel 정리
 
-명제 7과 명제 10은 indecomposable의 dimension vector가 Weyl group의 action 아래에서 어떻게 움직이는지를 말해 준다. 이를 Euler form 및 Tits form과 결합하면, indecomposable의 dimension vector가 정확히 root임을 알 수 있다. 핵심 관찰은 반사 functor가 dimension vector 위에서 reflection으로 작용하고 ([정의 6](#def6){: data-lid="8y2jl" }의 symmetric form에 대한 simple reflection), reflection이 Tits form을 보존한다는 것이다.
+명제 7과 명제 10은 indecomposable의 dimension vector가 Weyl group의 action 아래에서 어떻게 움직이는지를 말해 준다. $Q$가 Dynkin quiver일 때 이를 Euler form 및 Tits form과 결합하면, indecomposable의 dimension vector가 정확히 positive root들임을 알 수 있다. 핵심 관찰은 반사 functor가 dimension vector 위에서 reflection으로 작용하고 ([정의 6](#def6){: data-lid="8y2jl" }의 symmetric form에 대한 simple reflection), reflection이 Tits form을 보존한다는 것이다.
 
 ::: 명제 12
 Reflection $s_k$는 Tits form을 보존한다. 곧 임의의 $d\in\mathbb{Z}^n$에 대하여 $q(s_k(d))=q(d)$이다. 특히 admissible sink sequence가 주는 Coxeter element $c$도 $q$를 보존한다.
@@ -220,7 +256,7 @@ $$(s_k(d),s_k(d))=(d,d)-2(d,e_k)(e_k,d)+(d,e_k)^2(e_k,e_k)=(d,d)-2(d,e_k)^2+2(d,
 이다. 따라서 $s_k$가 $(-,-)$을, 곧 $q$를 보존한다. Coxeter element $c=s_{k_n}\cdots s_{k_1}$은 이러한 reflection들의 합성이므로 역시 $q$를 보존한다.
 :::
 
-명제 12에 의하여 dimension vector $\underline{\dim} V$가 반사를 통해 움직여도 그 Tits form 값 $q(\underline{\dim} V)$는 변하지 않는다. Indecomposable representation의 dimension vector는 항상 $q(d)\leq 1$을 만족하며, 특히 $Q$가 Dynkin quiver, 곧 그 underlying graph가 type $A$, $D$, $E$인 경우 Tits form은 positive definite이어서 $q(d)=1$인 $d$들이 정확히 root system의 root에 대응한다. 이로부터 다음의 결과가 나오며, 그 완전한 증명은 반사 functor를 핵심 도구로 사용한다.
+명제 12에 의하여 dimension vector $\underline{\dim} V$가 반사를 통해 움직여도 그 Tits form 값 $q(\underline{\dim} V)$는 변하지 않는다. $Q$가 Dynkin quiver인 경우 Tits form은 positive definite이고, $q(d)=1$인 $d\in\mathbb{Z}^n$들이 정확히 root system의 root들이다 ([§Gabriel 정리, ⁋명제 2](/ko/math/representation_theory/gabriel_theorem#prop2)). 이 경우 indecomposable을 반사 functor로 옮겨 simple representation에 이르게 하면, 그 dimension vector는 simple root에 reflection들을 적용한 것이므로 root이다. 이 관찰을 정밀하게 하면 다음 정리를 얻는다.
 
 ::: 정리 13
 (Gabriel) $Q$를 oriented cycle이 없는 connected quiver라 하자. $Q$가 *representation-finite*, 곧 유한개의 indecomposable representation만을 (isomorphism을 무시하여) 가지는 것은 $Q$의 underlying graph가 type $A_n$, $D_n$, $E_6$, $E_7$, $E_8$의 Dynkin diagram인 것과 동치이다. 이 경우 대응
@@ -230,11 +266,11 @@ $$V\mapsto\underline{\dim} V$$
 은 indecomposable representation의 isomorphism class들과 Tits form의 positive root들 사이의 전단사이다.
 :::
 ::: 증명
-완전한 증명은 길어 여기서 재구성하지 않으며, 그 골격만 적고 [ASS, Chapter VII]과 [Br, §5]의 논증을 따른다. 반사 functor가 증명의 두 방향 모두에서 중심 역할을 한다.
+증명은 다음 글의 [§Gabriel 정리, ⁋정리 5](/ko/math/representation_theory/gabriel_theorem#thm5)에서 한다. 여기에서는 이 글의 결과가 그 증명에서 어떻게 쓰이는지만 적는다.
 
-$Q$가 Dynkin이면 Tits form은 positive definite이므로 ([정의 6](#def6){: data-lid="z1tab" }) $q(d)=1$인 정수 vector는 유한개뿐이고, 이들이 type $A$, $D$, $E$ root system의 positive root들에 대응한다. Indecomposable의 dimension vector가 항상 root임은 다음과 같이 본다. Admissible sink sequence를 잡아 Coxeter functor $C^+$를 만들면, 임의의 indecomposable $V$에 대하여 $(C^+)^m V=0$이 되는 $m$이 존재하여 $V$는 preprojective이다 ([정의 11](#def11){: data-lid="52xe7" }). 곧 $V$는 어떤 indecomposable projective $P$에 대하여 $(C^-)^j P$의 꼴이며, projective의 dimension vector에 명제 10의 reflection들을 적용하여 얻어진다. Projective의 dimension vector는 root이고 reflection이 root를 root로, Tits form을 보존하므로 ([명제 12](#prop12){: data-lid="6wysr" }) $V$의 dimension vector도 root이다. 이로써 $V\mapsto\underline{\dim} V$가 indecomposable에서 positive root로 가는 morphism임을 안다. 이 morphism이 단사이고 전사임은, 각 positive root에 대하여 그것을 dimension vector로 가지는 indecomposable이 정확히 하나 존재함을 반사 functor로 추적하여 보인다. Root는 simple reflection들로 simple root $e_k$까지 줄일 수 있고 ([\[리 이론\] §근계](/ko/math/lie_theory/root_systems){: data-lid="nn4oj" }), $e_k$는 simple representation $S_k$의 dimension vector이므로, 이 reflection의 자취를 반사 functor로 들어 올리면 해당 indecomposable이 유일하게 복원된다. Root가 유한개이므로 indecomposable도 유한개이다.
+$Q$가 Dynkin이면 [정의 6](#def6){: data-lid="z1tab" }의 symmetric form의 Gram 행렬이 type $A$, $D$, $E$의 Cartan matrix이므로 Tits form은 positive definite이고, $q(d)=1$인 정수 vector는 유한개뿐이다. 이로부터 Coxeter element $c$가 유한위수를 가지며 nonzero vector를 고정하지 않는다는 것이 나오고, 따라서 임의의 indecomposable $V$에 대하여 $(C^+)^mV=0$인 $m$이 존재하여 $V$는 preprojective이다 ([정의 11](#def11){: data-lid="52xe7" }). 곧 $V$에 admissible sink sequence를 되풀이한 열을 따라 $S_{k_1}^+,S_{k_2}^+,\ldots$를 적용하면 언젠가 처음으로 simple representation $S_{k_r}$에 이른다. 그럼 $\underline{\dim}V=s_{k_1}\cdots s_{k_{r-1}}(e_{k_r})$이고, reflection은 Tits form을 보존하므로 ([명제 12](#prop12){: data-lid="6wysr" }) $V$의 dimension vector는 positive root이다. 거꾸로 positive root에 같은 순서로 simple reflection을 적용하면 유한 번 만에 simple root에 이르고, 이 자취를 [명제 8](#prop8)의 $S_k^-$들로 거슬러 올라가면 해당 root를 dimension vector로 가지는 indecomposable이 유일하게 복원된다. Positive root가 유한개이므로 indecomposable도 유한개이다.
 
-역으로 $Q$가 Dynkin이 아니면 그 underlying graph는 extended Dynkin diagram을 포함하고, 그 위에서 Tits form은 positive definite가 아니어서 $q(d)\leq 1$을 만족하는 dimension vector가 무한히 많은 indecomposable을 허용한다. 따라서 $Q$는 representation-finite가 아니다.
+역으로 $Q$가 representation-finite이면 각 $P_i$의 $C^-$-orbit이 유한하므로 그 끝은 $C^-$에 의하여 $0$이 되는 indecomposable, 곧 어떤 $I_j$이다. 이 orbit들에 나타나는 dimension vector를 모두 더하면 (2)에 의하여 $Q$의 Tits form이 positive definite임을 얻고, 이로부터 underlying graph가 type $A$, $D$, $E$의 Dynkin diagram임이 나온다.
 :::
 
 정리 13은 반사 functor가 어디에 쓰이는지를 가장 선명하게 보여 준다. 한 vertex에서의 반사가 dimension vector 위에서 simple reflection으로 작용한다는 명제 7의 등식이, indecomposable의 분류를 root system의 조합론으로 옮겨 주는 다리가 된다. Indecomposable마다 하나의 positive root가 대응하고, 그 root는 Weyl group의 action으로 simple root까지 환원되며, 그 환원의 매 단계가 곧 하나의 반사 functor이다. 이렇게 quiver의 representation 이론과 finite root system의 분류가 정확히 포개진다는 것이 Gabriel 정리의 내용이다.

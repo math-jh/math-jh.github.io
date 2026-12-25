@@ -89,7 +89,7 @@ $$2^{r_2}\lvert\det M\rvert=\lvert\det(\sigma_i(\alpha_j))\rvert=\sqrt{\lvert\De
 이고 ([§판별식, ⁋명제 2](/ko/math/algebraic_number_theory/discriminants#prop2)), 우변은 $0$이 아니므로 $\iota(\mathcal{O}_\mathbb{K})$는 주어진 covolume을 갖는 full lattice이다. $\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$라면 $[\mathcal{O}_\mathbb{K}:\mathfrak{a}]=\mathfrak{N}(\mathfrak{a})$이므로 식 (1)에 의하여 원하는 결과를 얻는다. 일반적인 $\mathfrak{a}$에 대해서는 $m\mathfrak{a}\subseteq \mathcal{O}_\mathbb{K}$인 양의 정수 $m$을 택하면 $\iota(m\mathfrak{a})=m\iota(\mathfrak{a})$이고, $\mathfrak{a}$를 $m\mathfrak{a}$로 바꿀 때 주어진 식의 양변은 모두 $m^n$배가 된다. 
 :::
 
-이제 [정리 3](#thm3)을 적용할 집합을 고르자. 우리의 목표는 $\mathfrak{a}$에서 norm이 작은 원소를 찾는 것인데, norm의 절댓값이 일정한 값 이하라는 조건은 볼록한 집합을 정의하지 않는다. 대신 산술평균과 기하평균의 부등식을 이용하여 이 조건을 만족하는 볼록한 집합 
+이제 [정리 3](#thm3)을 적용할 집합을 고르자. 우리의 목표는 $\mathfrak{a}$에서 norm이 작은 원소를 찾는 것인데, norm의 절댓값이 일정한 값 이하라는 조건은 일반적으로 볼록한 집합을 정의하지 않는다. 대신 산술평균과 기하평균의 부등식을 이용하여 이 조건을 만족하는 볼록한 집합 
 
 $$X_t=\left\{(x_1,\ldots, x_{r_1},z_1,\ldots, z_{r_2})\in \mathbb{R}^{r_1}\times \mathbb{C}^{r_2}\Bigm\vert\sum_{i=1}^{r_1}\lvert x_i\rvert+2\sum_{j=1}^{r_2}\lvert z_j\rvert\leq t\right\}$$
 
@@ -226,14 +226,14 @@ $$\frac{a_{n+1}}{a_n}=\left(\frac{\pi}{4}\right)^{1/2}\left(1+\frac{1}{n}\right)
 임의의 $C>0$에 대하여, $\lvert\Delta_\mathbb{K}\rvert\leq C$를 만족하는 $\mathbb{C}$의 subfield인 number field $\mathbb{K}$는 유한히 많다. 
 :::
 ::: 증명
-식 (2)에 의하여 $n=[\mathbb{K}:\mathbb{Q}]$는 유한히 많은 값만을 가지므로, $n\geq 2$와 $r_1,r_2$를 고정해도 좋다. $C$와 $n$에만 의존하는 상수 $C'\geq 1$을 충분히 크게 잡고, $\mathbb{R}^{r_1}\times \mathbb{C}^{r_2}$의 subset $X$를 다음과 같이 정의하자. 
+식 (2)에 의하여 $n=[\mathbb{K}:\mathbb{Q}]$는 유한히 많은 값만을 가지므로, $n\geq 2$와 $r_1,r_2$를 고정해도 좋다. $\alpha$에서의 값이 $\sigma_1(\alpha)$인 embedding이 $\sigma_1$뿐인 $\alpha\in \mathcal{O}_\mathbb{K}$를 찾으면 $\mathbb{K}=\mathbb{Q}(\alpha)$이므로, 이러한 $\alpha$를 conjugate들의 절댓값이 제한된 범위에서 찾는 것이 목표이다. $C$와 $n$에만 의존하는 상수 $C'\geq 1$을 충분히 크게 잡고, $\mathbb{R}^{r_1}\times \mathbb{C}^{r_2}$의 subset $X$를 다음과 같이 정의하자. 
 
 1. $r_1>0$이라면 $\lvert x_1\rvert<C'$이고, $i\geq 2$에 대하여 $\lvert x_i\rvert<1$이며, 모든 $j$에 대하여 $\lvert z_j\rvert<1$인 점들의 집합
 2. $r_1=0$이라면 $\lvert\Real(z_1)\rvert<1$, $\lvert\Img(z_1)\rvert<C'$이고, $j\geq 2$에 대하여 $\lvert z_j\rvert<1$인 점들의 집합
 
 $X$는 볼록하고 $X=-X$이며, 그 부피는 $C'$에 비례한다. 따라서 $\vol(X)>2^n\cdot 2^{-r_2}\sqrt{C}$이도록 $C'$을 잡을 수 있고, [명제 4](#prop4)와 [정리 3](#thm3)에 의하여 $\iota(\alpha)\in X$인 $0$이 아닌 $\alpha\in \mathcal{O}_\mathbb{K}$가 존재한다. 
 
-우리의 주장은 $\mathbb{K}=\mathbb{Q}(\alpha)$라는 것이다. $\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert\geq 1$이고, $\sigma_1$과 $\overline{\sigma_1}$을 제외한 모든 embedding $\sigma$에 대하여 $\lvert\sigma(\alpha)\rvert<1$이므로 $\lvert\sigma_1(\alpha)\rvert>1$이다. 따라서 이러한 $\sigma$에 대하여 $\sigma(\alpha)\neq \sigma_1(\alpha)$이다. $r_1=0$인 경우에는 $\lvert\Real(\sigma_1(\alpha))\rvert<1$이므로 $\Img(\sigma_1(\alpha))\neq 0$이고, $\overline{\sigma_1}(\alpha)\neq \sigma_1(\alpha)$ 또한 성립한다. 즉 $\sigma_1$은 $\alpha$에서의 값이 $\sigma_1(\alpha)$인 유일한 embedding이다. 그런데 $\mathbb{Q}(\alpha)$의 embedding은 정확히 $[\mathbb{K}:\mathbb{Q}(\alpha)]$개의 방법으로 $\mathbb{K}$로 확장되므로 $\mathbb{K}=\mathbb{Q}(\alpha)$이다. 
+우리의 주장은 $\mathbb{K}=\mathbb{Q}(\alpha)$라는 것이다. $\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert\geq 1$이고, $\sigma_1$과 $\overline{\sigma_1}$을 제외한 모든 embedding $\sigma$에 대하여 $\lvert\sigma(\alpha)\rvert<1$이므로 $\lvert\sigma_1(\alpha)\rvert\geq 1$이다. 따라서 이러한 $\sigma$에 대하여 $\sigma(\alpha)\neq \sigma_1(\alpha)$이다. $r_1=0$인 경우에는 $\lvert\Real(\sigma_1(\alpha))\rvert<1$이므로 $\Img(\sigma_1(\alpha))\neq 0$이고, $\overline{\sigma_1}(\alpha)\neq \sigma_1(\alpha)$ 또한 성립한다. 즉 $\sigma_1$은 $\alpha$에서의 값이 $\sigma_1(\alpha)$인 유일한 embedding이다. 그런데 $\mathbb{Q}(\alpha)$의 embedding은 정확히 $[\mathbb{K}:\mathbb{Q}(\alpha)]$개의 방법으로 $\mathbb{K}$로 확장되므로 $\mathbb{K}=\mathbb{Q}(\alpha)$이다. 
 
 $\alpha$의 conjugate들의 절댓값은 모두 $C'+1$ 이하이므로, $\alpha$의 minimal polynomial의 계수들은 $C$와 $n$에만 의존하는 상수 이하의 절댓값을 갖는 정수이다. 이러한 polynomial은 유한히 많고, 각각은 $\mathbb{C}$에서 유한히 많은 해를 가지므로 가능한 $\mathbb{K}=\mathbb{Q}(\alpha)$ 또한 유한히 많다. 
 :::

@@ -84,6 +84,8 @@ $$6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$$
 
 [정리 3](#thm3){: data-lid="xwc1u" }의 증명이 여기서 실패하는 지점은 $1/4 + 1/4$이 있던 곳이다. 이 환에서 같은 방법으로 나눗셈을 하면 $(u - m)^2 + 5(v - n)^2$의 상한은 $1/4 + 5/4 = 3/2$이어서 $1$보다 작다는 결론을 얻지 못한다.
 
+나눗셈의 나머지가 $N(\rho)<N(\beta)$를 만족한다는 것은 복소평면에서 $\alpha/\beta$로부터 거리가 $1$보다 작은 곳에 환의 원소가 있다는 것과 같다. 즉 환의 원소를 중심으로 하는 반지름 $1$인 열린 원판들이 $\alpha/\beta$를 모두 덮어야 한다. 다음 그림에서 $\mathbb{Z}[i]$의 원판들은 평면을 덮지만, $\mathbb{Z}[\sqrt{-5}]$에서는 $(1+\sqrt{-5})/2$에서 가장 가까운 원소까지의 거리가 $\sqrt{3/2}>1$이어서 이 점이 덮이지 않는다.
+
 {% diagram Math/Number_Theory/Gaussian_Integers-1.svg width="23.37em" alt="두 lattice의 점을 중심으로 한 반지름 1인 원판" %}
 
 실제로 이 환은 Euclidean domain이 아니다.
@@ -136,7 +138,7 @@ $$7 + i = -i(1 + i)(2 + i)^2$$
 ::: 증명
 $p \equiv 3 \pmod{4}$이면 제곱수의 합이 $4$로 나눈 나머지 $3$을 가질 수 없다. $p = 2$는 $1^2 + 1^2$이다. $p \equiv 1 \pmod{4}$이면 [정리 6](#thm6){: data-lid="2nfs9" }의 3에서 $p = \pi\overline{\pi}$, $N(\pi) = p$이므로 $\pi = x + yi$에 대해 $p = x^2 + y^2$이다.
 
-유일성을 보이자. $p = x^2 + y^2$이면 $N(x + yi) = p$이므로 $x + yi$는 노름이 소수인 Gaussian prime이고 $p \mid N(x + yi)$이므로 $x + yi \mid p = \pi\overline{\pi}$에서 $x + yi$는 $\pi$ 또는 $\overline{\pi}$의 associate이다. 따라서 $x + yi \in \{\pm\pi, \pm i\pi, \pm\overline{\pi}, \pm i\overline{\pi}\}$이다. $\pi = a + bi$이면 이 여덟 원소의 실수부와 허수부는 $(\pm a, \pm b)$ 또는 $(\pm b, \pm a)$이고, $\{\lvert x\rvert, \lvert y\rvert\} = \{a, b\}$가 결정된다.
+유일성을 보이자. $p = x^2 + y^2$이면 $N(x + yi) = p$이므로 $x + yi$는 노름이 소수인 Gaussian prime이고, $(x + yi)(x - yi) = p = \pi\overline{\pi}$에서 $x + yi \mid \pi\overline{\pi}$이므로 $x + yi$는 $\pi$ 또는 $\overline{\pi}$의 associate이다. 따라서 $x + yi \in \{\pm\pi, \pm i\pi, \pm\overline{\pi}, \pm i\overline{\pi}\}$이다. $\pi = a + bi$이면 이 여덟 원소의 실수부와 허수부는 $(\pm a, \pm b)$ 또는 $(\pm b, \pm a)$이고, $\{\lvert x\rvert, \lvert y\rvert\} = \{\lvert a\rvert, \lvert b\rvert\}$가 결정된다.
 :::
 
 ## 두 제곱수로 표현되는 정수
@@ -150,7 +152,7 @@ $p \equiv 3 \pmod{4}$이면 제곱수의 합이 $4$로 나눈 나머지 $3$을 �
 ::: 증명
 $q \equiv 3 \pmod{4}$인 모든 소수의 지수가 짝수라 하고 $n = 2^a\prod p_j^{b_j}\prod q_k^{2c_k}$로 쓰자 ($p_j \equiv 1$, $q_k \equiv 3 \pmod{4}$). $2 = N(1 + i)$이고 $p_j = N(\pi_j)$ ([정리 6](#thm6){: data-lid="fi6hl" }), $q_k^2 = N(q_k)$이므로 각 인수가 가우스 정수의 노름이다. 노름은 multiplicative이므로 그 곱인 $n$도 노름, 곧 두 제곱수의 합이다.
 
-역으로 $n = x^2 + y^2 = N(\alpha)$ ($\alpha = x + yi$)이고 $q \equiv 3 \pmod{4}$인 소수 $q$가 있다고 하자. [정리 6](#thm6){: data-lid="quhzz" }에 의하여 $q$는 Gaussian prime이다. [정리 4](#thm4){: data-lid="9fboo" }에 의하여 $\alpha$를 소인수분해했을 때 $q$의 associate가 나타나는 횟수를 $e$라 하자. 복소켤레는 환의 automorphism이고 $q$를 고정하므로 $\overline{\alpha}$의 소인수분해에서도 $q$의 associate가 정확히 $e$번 나타난다. $n = \alpha\overline{\alpha}$이므로 $n$의 소인수분해에서 $q$의 지수는 $2e$이다. 여기서 $\mathbb{Z}$의 소인수분해와 $\mathbb{Z}[i]$의 소인수분해를 비교할 때는 $q$ 외의 Gaussian prime이 $q$의 associate가 아니라는 사실을 쓴다. 이는 [정리 4](#thm4){: data-lid="g71qs" }의 유일성에서 나온다.
+역으로 $n = x^2 + y^2 = N(\alpha)$ ($\alpha = x + yi$)이고 $q \equiv 3 \pmod{4}$인 소수 $q$가 있다고 하자. [정리 6](#thm6){: data-lid="quhzz" }에 의하여 $q$는 Gaussian prime이다. [정리 4](#thm4){: data-lid="9fboo" }에 의하여 $\alpha$를 소인수분해했을 때 $q$의 associate가 나타나는 횟수를 $e$라 하자. 복소켤레는 환의 automorphism이고 $q$를 고정하므로 $\overline{\alpha}$의 소인수분해에서도 $q$의 associate가 정확히 $e$번 나타난다. $n = \alpha\overline{\alpha}$이므로 [정리 4](#thm4){: data-lid="g71qs" }의 유일성에 의하여 $n$을 $\mathbb{Z}[i]$에서 소인수분해하면 $q$의 associate가 정확히 $2e$번 나타난다. 한편 $\mathbb{Z}$에서 $n = q^km$ ($q\nmid m$)으로 쓰자. $\mathbb{Z}[i]$에서 $q \mid m$이라면 $m/q$는 유리수인 가우스 정수, 곧 정수가 되어 모순이므로 $m$의 $\mathbb{Z}[i]$에서의 소인수분해에는 $q$의 associate가 나타나지 않는다. 따라서 $k = 2e$이다.
 :::
 
 $21 = 3 \cdot 7$은 $3$과 $7$이 모두 $4k + 3$ 꼴이고 지수가 $1$이므로 두 제곱수의 합이 아니다. $4$로 나눈 나머지가 $1$인 것만으로 충분하지 않다는 처음의 관찰이 이렇게 설명된다. 반면 $45 = 3^2 \cdot 5$는 $3$의 지수가 짝수이고 $45 = 6^2 + 3^2$이다. 이 경우 표현이 $3 \cdot (2 + i)$의 노름에서 나온다.

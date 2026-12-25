@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§부분수열과 Bolzano–Weierstrass 정리, ⁋정리 4](/ko/math/analysis/bolzano_weierstrass#thm4){: data-lid="rv8sv" }는 $\mathbb{R}$의 bounded sequence가 수렴하는 부분수열을 가진다고 말한다. 함수열에 대해서도 같은 형태의 정리를 원한다면, 수렴을 균등수렴으로 읽어야 한다. 점별수렴하는 부분수열은 bounded만으로도 얻어지지만, 극한이 연속이라는 보장도, 수렴이 균등하다는 보장도 없다. 이 글에서는 compact metric space $K$ 위의 연속함수열이 균등수렴하는 부분수열을 가지기 위한 조건이 bounded이면서 동등연속인 것임을 보인다. 값은 $\mathbb{R}$ 또는 $\mathbb{C}$에서 취하고, $C(K)$는 $K$ 위의 연속함수 전체에 상한노름 $\lVert f\rVert=\sup_{x\in K}\lvert f(x)\rvert$을 준 거리공간이다. $B(x,r)$은 $K$의 열린 공을 뜻한다. [§균등수렴, ⁋정의 1](/ko/math/analysis/uniform_convergence#def1){: data-lid="plkp6" }에서 보았듯이 이 노름에 대한 수렴이 균등수렴이다.
+[§부분수열과 Bolzano–Weierstrass 정리, ⁋정리 4](/ko/math/analysis/bolzano_weierstrass#thm4){: data-lid="rv8sv" }는 $\mathbb{R}$의 bounded sequence가 수렴하는 부분수열을 가진다고 말한다. 함수열에 대해서도 같은 형태의 정리를 원한다면, 수렴을 균등수렴으로 읽어야 한다. Bounded만으로는 정의역의 셀 수 있는 subset 위에서 점별수렴하는 부분수열을 얻을 뿐이고([보조정리 5](#lem5)), 정의역 전체에서는 점별수렴하는 부분수열조차 없을 수 있다. ([예시 8](#ex8)) 전체에서 점별수렴하더라도 극한이 연속이라는 보장도, 수렴이 균등하다는 보장도 없다. 이 글에서는 compact metric space $K$ 위의 연속함수열이 균등수렴하는 부분수열을 가지기 위한 조건이 bounded이면서 동등연속인 것임을 보인다. 값은 $\mathbb{R}$ 또는 $\mathbb{C}$에서 취하고, $C(K)$는 $K$ 위의 연속함수 전체에 상한노름 $\lVert f\rVert=\sup_{x\in K}\lvert f(x)\rvert$을 준 거리공간이다. $B(x,r)$은 $K$의 열린 공을 뜻한다. [§균등수렴, ⁋정의 1](/ko/math/analysis/uniform_convergence#def1){: data-lid="plkp6" }에서 보았듯이 이 노름에 대한 수렴이 균등수렴이다.
 
 ## 유계성과 동등연속성
 
@@ -70,12 +70,12 @@ $E$가 셀 수 있는 집합이고 $f_n:E\rightarrow\mathbb{C}$가 각 점에서
 :::
 
 ::: 증명
-$E=\{x_1,x_2,\dots\}$로 나열한다. 유한집합이면 아래 과정이 유한 번에 끝나므로 무한집합인 경우만 다룬다. $(f_n(x_1))_n$은 bounded 수열이므로 [§부분수열과 Bolzano–Weierstrass 정리, ⁋정리 4](/ko/math/analysis/bolzano_weierstrass#thm4){: data-lid="gr9iz" }에 의하여 $(f_n)$의 부분수열 $S_1=(f_{1,k})_k$가 있어 $f_{1,k}(x_1)$이 수렴한다. 다음으로 $(f_{1,k}(x_2))_k$도 bounded이므로 $S_1$의 부분수열 $S_2=(f_{2,k})_k$로서 $f_{2,k}(x_2)$가 수렴하는 것이 있다. 같은 방식으로 $S_{j}$를 $S_{j-1}$의 부분수열로서 $f_{j,k}(x_j)$가 수렴하도록 귀납적으로 잡는다.
+$E=\{x_1,x_2,\dots\}$로 나열한다. 유한집합이면 아래 과정이 유한 번에 끝나므로 무한집합인 경우만 다룬다. $(f_n(x_1))_n$은 bounded 수열이므로 그 실수부와 허수부도 bounded이다. 실수부에 [§부분수열과 Bolzano–Weierstrass 정리, ⁋정리 4](/ko/math/analysis/bolzano_weierstrass#thm4){: data-lid="gr9iz" }를 적용하여 부분수열을 뽑고, 그 안에서 허수부에 다시 적용하면 $(f_n)$의 부분수열 $S_1=(f_{1,k})_k$로서 $f_{1,k}(x_1)$이 수렴하는 것을 얻는다. 다음으로 $(f_{1,k}(x_2))_k$도 bounded이므로 $S_1$의 부분수열 $S_2=(f_{2,k})_k$로서 $f_{2,k}(x_2)$가 수렴하는 것이 있다. 같은 방식으로 $S_{j}$를 $S_{j-1}$의 부분수열로서 $f_{j,k}(x_j)$가 수렴하도록 귀납적으로 잡는다.
 
 이제 대각선 $g_k=f_{k,k}$를 취한다. $f_{k,k}=f_{n_k}$라 하자. $S_{k+1}$이 $S_k$의 부분수열이므로 $S_{k+1}$의 $k$번째 항은 $S_k$의 $k$번째 항 이후에 나타나고, $S_{k+1}$ 안에서 $(k+1)$번째 항은 $k$번째 항 뒤에 오므로 $n_{k+1}>n_k$이다. 즉 $(g_k)$는 $(f_n)$의 부분수열이다. 또한 각 $j$에 대해 $k\geq j$인 항 $g_k$는 모두 $S_j$의 항이고 $S_j$ 안에서 순서를 지키므로, $(g_k)_{k\geq j}$는 $S_j$의 부분수열이다. $f_{j,k}(x_j)$가 수렴하므로 그 부분수열 $g_k(x_j)$도 수렴한다. 이것이 모든 $j$에 대해 성립한다.
 :::
 
-대각선을 취하는 이유는, $S_1\supseteq S_2\supseteq\cdots$의 어느 하나도 모든 점에서 수렴하지는 않지만 $S_j$는 처음 $j$개의 점에서 수렴하기 때문이다. $k$번째 항을 $S_k$에서 가져오면 $j$번째 점에서는 $j$번째 항 이후가 전부 $S_j$ 안에 있게 된다.
+대각선을 취하는 이유는, $S_1\supseteq S_2\supseteq\cdots$의 어느 하나도 모든 점에서 수렴한다는 보장은 없지만 $S_j$는 처음 $j$개의 점에서 수렴하기 때문이다. $k$번째 항을 $S_k$에서 가져오면 $j$번째 점에서는 $j$번째 항 이후가 전부 $S_j$ 안에 있게 된다.
 
 ## Arzelà–Ascoli 정리
 
@@ -134,7 +134,9 @@ $K=[0,2\pi]$에서 $f_n(x)=\sin(nx)$는 $\lVert f_n\rVert\leq1$이므로 uniform
 
 $$\int_0^{2\pi}\bigl(\sin(ax)-\sin(bx)\bigr)^2\dd{x}=2\pi$$
 
-이다. 피적분함수는 $\lVert f_a-f_b\rVert^2$ 이하이므로 $2\pi\leq2\pi\lVert f_a-f_b\rVert^2$, 즉 $\lVert f_a-f_b\rVert\geq1$이다. 따라서 서로 다른 항 사이의 거리가 모두 $1$ 이상이고, 어떤 부분수열도 상한노름에 대해 Cauchy가 아니다. 점별수렴하는 부분수열이 존재하는지와는 무관하게 균등수렴하는 부분수열은 없다.
+이다. 피적분함수는 $\lVert f_a-f_b\rVert^2$ 이하이므로 $2\pi\leq2\pi\lVert f_a-f_b\rVert^2$, 즉 $\lVert f_a-f_b\rVert\geq1$이다. 따라서 서로 다른 항 사이의 거리가 모두 $1$ 이상이고, 어떤 부분수열도 상한노름에 대해 Cauchy가 아니다. 
+
+더 강하게, $(f_n)$은 점별수렴하는 부분수열도 갖지 않는다. 임의의 부분수열은 $n_{j+1}\geq6n_j$를 만족하는 부분수열 $(f_{n_j})$를 포함한다. $f_{n_j}$가 $1/2$ 이상인 구간과 $-1/2$ 이하인 구간의 길이는 각각 $2\pi/(3n_j)$이고, 이 길이의 구간에서 $n_{j+1}x$는 $4\pi$ 이상 변하므로 그 안에 $f_{n_{j+1}}\geq1/2$인 길이 $2\pi/(3n_{j+1})$의 닫힌구간과 $f_{n_{j+1}}\leq-1/2$인 같은 길이의 닫힌구간이 모두 있다. 따라서 $I_j$ 위에서 $j$가 홀수이면 $f_{n_j}\geq1/2$이고 짝수이면 $f_{n_j}\leq-1/2$인 닫힌구간들의 감소열 $I_1\supseteq I_2\supseteq\cdots$를 잡을 수 있다. 이들의 교집합에 속하는 점에서 $(f_{n_j})$는 발산하고, 이를 포함하는 처음의 부분수열도 발산한다.
 :::
 
 이 예는 [정리 7](#thm7){: data-lid="4ckag" }의 관점에서도 읽힌다. $\{f_n\}$을 포함하는 $C[0,2\pi]$의 closed unit ball은 닫혀 있고 uniformly bounded이지만 compact가 아니고, 모자라는 조건이 동등연속이다.
@@ -157,7 +159,7 @@ $K$가 compact metric space이고 $(f_n)$이 $K$ 위의 함수열로서, 상수 
 $\varepsilon>0$에 대해 $\delta=\varepsilon/L$로 두면($L=0$이면 모든 $f_n$이 상수이므로 임의의 $\delta$) $d(x,y)<\delta$일 때 모든 $n$에 대해 $\lvert f_n(x)-f_n(y)\rvert\leq L d(x,y)<\varepsilon$이므로 $(f_n)$은 equicontinuous이다. 각 $f_n$은 Lipschitz이므로 연속이다. 또 $K$가 compact이어서 $D=\sup_{x,y\in K}d(x,y)$가 유한하고, $\lvert f_n(x)\rvert\leq\lvert f_n(x_0)\rvert+LD$이므로 $(f_n)$은 uniformly bounded이다. [정리 6](#thm6){: data-lid="0eiv7" }을 적용하면 된다.
 :::
 
-특히 $K=[a,b]$이고 $f_n$이 미분가능하며 $\lvert f_n'\rvert\leq L$이면 [§평균값 정리와 테일러 정리, ⁋정리 3](/ko/math/analysis/mean_value_theorem#thm3){: data-lid="hy5fn" }에 의하여 $f_n$은 Lipschitz constant $L$을 가지므로 위의 결론이 성립한다.
+특히 $K=[a,b]$이고 $f_n$이 실수값을 갖는 미분가능한 함수로서 $\lvert f_n'\rvert\leq L$이면 [§평균값 정리와 테일러 정리, ⁋정리 3](/ko/math/analysis/mean_value_theorem#thm3){: data-lid="hy5fn" }에 의하여 $f_n$은 Lipschitz constant $L$을 가지므로 위의 결론이 성립한다. 복소수값을 갖는 경우에는 실수부와 허수부에 이를 각각 적용하여 Lipschitz constant $2L$을 얻는다.
 
 Uniform boundedness(여기서는 한 점에서의 boundedness)가 빠지면 결론이 무너진다. 상수함수열 $f_n\equiv n$은 $L=0$으로 균등 Lipschitz이지만, 모든 점에서 $f_n(x)=n\rightarrow\infty$이므로 점별수렴하는 부분수열조차 없다. 반대로 Lipschitz 조건이 빠져도 무너진다는 것이 [예시 8](#ex8){: data-lid="2k37b" }이다. 두 조건은 각각 [정리 6](#thm6){: data-lid="zi6gd" }의 두 가정에 대응하며, 어느 쪽도 다른 쪽으로 대신할 수 없다.
 

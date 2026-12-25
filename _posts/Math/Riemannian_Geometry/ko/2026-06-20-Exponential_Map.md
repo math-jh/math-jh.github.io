@@ -1,7 +1,7 @@
 ---
 title: "지수사상"
-description: "측지선의 자료를 한 점의 접공간 위로 모으는 지수사상을 정의하고 매끄러움을 보인다. 역함수 정리로 정규근방과 정규좌표를 얻고 계량, 크리스토펠 기호, 가우스 보조정리를 다룬다."
-excerpt: "측지선을 한 점의 접공간 위로 모으는 지수사상과 정규좌표, 가우스 보조정리"
+description: "측지선의 자료를 한 점의 접공간 위로 모으는 지수사상을 정의하고 매끄러움을 보인다. 역함수 정리로 정규근방과 정규좌표를 얻고 계량, 크리스토펠 기호, 가우스 보조정리를 다룬 뒤, 짧은 측지선이 최단곡선이라는 것과 호프-리노 정리를 증명한다."
+excerpt: "측지선을 한 점의 접공간 위로 모으는 지수사상과 정규좌표, 가우스 보조정리, 호프-리노 정리"
 
 categories: [Math / Riemannian Geometry]
 permalink: /ko/math/riemannian_geometry/exponential_map
@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="e17f9" }에서 우리는 Riemannian manifold $(M, g)$의 각 점 $p$와 vector $v \in T_p M$마다 초기조건 $\gamma(0) = p$, $\dot{\gamma}(0) = v$를 만족하는 측지선이 국소적으로 유일하게 존재함을 보았다. 이 측지선을 $\gamma_v$로 적기로 하자. 같은 글의 [§측지선, ⁋참고 10](/ko/math/riemannian_geometry/geodesics#rmk10){: data-lid="yo0w0" }에서 예고했듯, 대응 $v \mapsto \gamma_v(1)$은 한 점의 tangent space 위로 측지선의 자료를 모아 manifold의 국소 구조를 linearize하는 도구가 된다. 이 글에서는 이 대응, 즉 *exponential map*을 정식으로 도입하고, 그것이 smooth 국소 diffeomorphism임을 보인 뒤, 이로부터 얻는 normal coordinate와 Gauss lemma를 다룬다.
+[§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="e17f9" }에서 우리는 Riemannian manifold $(M, g)$의 각 점 $p$와 vector $v \in T_p M$마다 초기조건 $\gamma(0) = p$, $\dot{\gamma}(0) = v$를 만족하는 측지선이 국소적으로 유일하게 존재함을 보았다. 유일성에 의해 이러한 측지선들은 정의역의 공통부분에서 일치하므로, 이들을 모두 이어 붙이면 가장 큰 열린구간에서 정의된 측지선을 얻는다. 이를 $\gamma_v$로 적기로 하자. 같은 글의 [§측지선, ⁋참고 10](/ko/math/riemannian_geometry/geodesics#rmk10){: data-lid="yo0w0" }에서 예고했듯, 대응 $v \mapsto \gamma_v(1)$은 한 점의 tangent space 위로 측지선의 자료를 모아 manifold의 국소 구조를 linearize하는 도구가 된다. 이 글에서는 이 대응, 즉 *exponential map*을 정식으로 도입하고, 그것이 smooth 국소 diffeomorphism임을 보인 뒤, 이로부터 얻는 normal coordinate와 Gauss lemma를 다룬다. 마지막으로 이를 사용하여 짧은 측지선이 최단곡선임을 보이고 Hopf–Rinow 정리를 증명한다.
 
 ## Exponential map의 정의
 
@@ -30,54 +30,50 @@ $$\mathcal{E}_p = \{v \in T_p M \mid \gamma_v \text{ is defined on an interval c
 
 $$\exp_p(v) = \gamma_v(1)$$
 
-로 정의한다. 여기서 $\gamma_v$는 [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="lhdag" }의 초기조건 $\gamma_v(0) = p$, $\dot{\gamma}_v(0) = v$를 만족하는 유일한 측지선이다.
+로 정의한다. 여기서 $\gamma_v$는 [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="lhdag" }의 초기조건 $\gamma_v(0) = p$, $\dot{\gamma}_v(0) = v$를 만족하는, 가장 큰 열린구간에서 정의된 측지선이다.
 :::
 
-$v = 0$에 대응하는 측지선은 상수곡선 $\gamma_0(t) \equiv p$이므로 $0 \in \mathcal{E}_p$이며 $\exp_p(0) = p$이다. Exponential map의 정의역 $\mathcal{E}_p$가 $0$의 한 근방을 포함한다는 사실과 그 위에서 $\exp_p$가 매끄럽다는 사실은 다음 절에서 측지선이 초기조건에 매끄럽게 의존한다는 성질로부터 보일 것이다. 정의에 앞서, exponential map이 어떻게 측지선 전체의 자료를 담는지를 보이는 동차성을 정리해 둔다.
+$v = 0$에 대응하는 측지선은 상수곡선 $\gamma_0(t) \equiv p$이므로 $0 \in \mathcal{E}_p$이며 $\exp_p(0) = p$이다. 정의역 $\mathcal{E}_p$가 열린집합이고 그 위에서 $\exp_p$가 매끄럽다는 사실은 다음 절에서 측지선이 초기조건에 매끄럽게 의존한다는 성질로부터 보일 것이다. 그에 앞서, exponential map이 어떻게 측지선 전체의 자료를 담는지를 보이는 동차성을 정리해 둔다.
 
-다음 보조정리는 측지선을 정의하는 방정식이 매개변수 $t$의 일차 재척도에 대해 가지는 동차성<sub>homogeneity</sub>을 표현한다. 직관적으로, 초기속도를 $s$배 늘리면 같은 자취를 $s$배 빠르게 지나가는 측지선을 얻는다.
+다음 보조정리는 측지선을 정의하는 방정식이 매개변수 $t$의 일차 재척도에 대해 가지는 동차성<sub>homogeneity</sub>을 표현한다. 즉 초기속도에 $s$를 곱하면 같은 측지선을 $s$배의 속도로 지나가는 측지선을 얻는다. ($s < 0$이면 반대 방향으로 지나간다.)
 
 ::: 보조정리 2
-Riemannian manifold $(M, g)$의 점 $p$, vector $v \in T_p M$, 그리고 실수 $s > 0$에 대해, $\gamma_v$가 $t = s$에서 정의되면 $\gamma_{sv}$는 $t = 1$에서 정의되고
+Riemannian manifold $(M, g)$의 점 $p$, vector $v \in T_p M$, 그리고 실수 $s$에 대해, $\gamma_v(st)$가 정의되는 모든 $t$에서 $\gamma_{sv}(t)$도 정의되고
 
 $$\gamma_{sv}(t) = \gamma_v(st)$$
 
-가 두 측지선이 모두 정의되는 모든 $t$에서 성립한다. 특히 $\exp_p(sv) = \gamma_v(s)$이다.
+가 성립한다. 특히 $\gamma_v$가 $t = s$에서 정의되면 $sv \in \mathcal{E}_p$이고 $\exp_p(sv) = \gamma_v(s)$이다.
 :::
 
 ::: 증명
-곡선 $\sigma(t) := \gamma_v(st)$를 정의하자. 연쇄법칙에 의해 $\dot{\sigma}(t) = s \dot{\gamma}_v(st)$이고, 곡선을 따른 covariant derivative에 대해 다시 연쇄법칙을 적용하면
+곡선 $\sigma(t) := \gamma_v(st)$를 정의하자. $\gamma_v$의 정의역은 $0$을 포함하는 열린구간이므로, $\gamma_v(st)$가 정의되는 $t$들도 $0$을 포함하는 열린구간을 이룬다. 연쇄법칙에 의해 $\dot{\sigma}(t) = s \dot{\gamma}_v(st)$이고, 곡선을 따른 covariant derivative에 대해 다시 연쇄법칙을 적용하면
 
 $$D_t \dot{\sigma}(t) = D_t\bigl(s \dot{\gamma}_v(st)\bigr) = s^2 (D_t \dot{\gamma}_v)(st)$$
 
-이다. $\gamma_v$가 측지선이므로 $D_t \dot{\gamma}_v \equiv 0$이고, 따라서 $D_t \dot{\sigma} \equiv 0$이 되어 $\sigma$도 측지선이다. 또한 $\sigma(0) = \gamma_v(0) = p$이고 $\dot{\sigma}(0) = s \dot{\gamma}_v(0) = sv$이므로, $\sigma$는 초기조건 $\sigma(0) = p$, $\dot{\sigma}(0) = sv$를 만족하는 측지선이다. [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="cby68" }의 유일성에 의해 $\sigma = \gamma_{sv}$이고, 따라서 $\gamma_{sv}(t) = \gamma_v(st)$이다. 여기에 $t = 1$을 대입하면 $\exp_p(sv) = \gamma_{sv}(1) = \gamma_v(s)$를 얻는다.
+이다. $\gamma_v$가 측지선이므로 $D_t \dot{\gamma}_v \equiv 0$이고, 따라서 $D_t \dot{\sigma} \equiv 0$이 되어 $\sigma$도 측지선이다. 또한 $\sigma(0) = \gamma_v(0) = p$이고 $\dot{\sigma}(0) = s \dot{\gamma}_v(0) = sv$이므로, $\sigma$는 초기조건 $\sigma(0) = p$, $\dot{\sigma}(0) = sv$를 만족하는 측지선이다. [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="cby68" }의 유일성에 의해 $\sigma$는 $\gamma_{sv}$를 $\sigma$의 정의역으로 제한한 것이고, 따라서 $\gamma_{sv}(t) = \gamma_v(st)$이다. $\gamma_v$가 $t = s$에서 정의되면 $\sigma$는 $[0, 1]$을 포함하는 구간에서 정의되므로, $t = 1$을 대입하여 $\exp_p(sv) = \gamma_{sv}(1) = \gamma_v(s)$를 얻는다.
 :::
 
-[보조정리 2](#lem2){: data-lid="o9q4e" }는 한 vector $v$를 따르는 반직선 $s \mapsto sv$가 exponential map 아래에서 측지선 $s \mapsto \gamma_v(s)$로 보내짐을 말해 준다. 즉 exponential map은 $T_p M$의 원점을 지나는 직선들을 $p$를 지나는 측지선들로 옮기며, 이것이 exponential map이 $p$ 근방의 기하를 그 tangent space 위로 끌어올리는 방식이다.
+[보조정리 2](#lem2){: data-lid="o9q4e" }는 한 vector $v$가 정하는 직선 $s \mapsto sv$가 exponential map 아래에서 측지선 $s \mapsto \gamma_v(s)$로 보내짐을 말해 준다. 즉 exponential map은 $T_p M$의 원점을 지나는 직선들을 $p$를 지나는 측지선들로 옮기며, 이것이 exponential map이 $p$ 근방의 기하를 그 tangent space 위로 끌어올리는 방식이다.
 
 ## 매끄러움과 0에서의 미분
 
-Exponential map이 $0$의 근방에서 정의되고 매끄럽다는 사실은 상미분방정식 해의 초기조건에 대한 smooth 의존성에서 나온다. [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="xaqo9" }의 증명에서 측지선 방정식은 $TM$ 위의 일계 상미분방정식 시스템으로 환원되었으며, 그 우변이 $(\gamma, w)$에 매끄럽게 의존하므로, 상미분방정식의 표준적 정리에 의해 그 흐름은 시간과 초기조건 모두에 매끄럽게 의존한다. 이를 exponential map에 적용한다.
+Exponential map의 정의역이 열린집합이고 그 위에서 exponential map이 매끄럽다는 사실은 상미분방정식 해의 초기조건에 대한 smooth 의존성에서 나온다. [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="xaqo9" }의 증명에서 측지선 방정식은 위치와 속도를 변수로 하는 일계 상미분방정식 시스템으로 환원되었다. 이는 $TM$ 위의 벡터장의 integral flow에 대한 방정식이므로, 벡터장의 flow에 대한 일반적인 정리를 적용할 수 있다.
 
 ::: 명제 3
-Riemannian manifold $(M, g)$의 점 $p$에 대해, $0 \in T_p M$의 적당한 열린근방 $V \subseteq \mathcal{E}_p$가 존재하여 $\exp_p : V \rightarrow M$이 매끄럽다. 더욱이 $V$를 $0$에 대해 *star-shaped*인 것으로, 즉 $v \in V$이면 모든 $0 \le s \le 1$에 대해 $sv \in V$이도록 택할 수 있다.
+Riemannian manifold $(M, g)$에 대하여 $TM$의 subset $\mathcal{E} = \bigcup_{p \in M} \mathcal{E}_p$는 열린집합이고, 각 $v \in \mathcal{E}_p$를 $\exp_p(v)$로 보내는 함수 $\mathcal{E} \rightarrow M$은 매끄럽다. 특히 각각의 점 $p$에 대해 $\mathcal{E}_p$는 $T_p M$의 열린집합이고 $\exp_p : \mathcal{E}_p \rightarrow M$은 매끄럽다. 더욱이 $\mathcal{E}_p$는 $0$에 대해 *star-shaped*이다. 즉 $v \in \mathcal{E}_p$이면 모든 $0 \le s \le 1$에 대해 $sv \in \mathcal{E}_p$이다.
 :::
 
 ::: 증명
-측지선 방정식의 흐름을 생각하자. [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="79gky" }의 증명에서 보았듯, $(p, v) \in TM$을 초기조건 $\gamma(0) = p$, $\dot{\gamma}(0) = v$로 하는 측지선 $\gamma_{(p, v)}(t)$는 $TM$ 위의 일계 상미분방정식 시스템의 해이며, 그 우변은 매끄럽다. 상미분방정식 흐름의 초기조건과 시간에 대한 smooth 의존성에 의해, 점 $(p, 0) \in TM$의 적당한 열린근방 $\mathcal{O} \subseteq TM$과 $\varepsilon > 0$이 존재하여, $(q, w) \in \mathcal{O}$이면 측지선 $\gamma_{(q, w)}(t)$가 $t \in (-\varepsilon, \varepsilon)$에서 정의되고 $(t, q, w)$에 매끄럽게 의존한다.
+각각의 $v \in TM$에 대하여, $TM$ 안의 곡선 $t \mapsto \dot{\gamma}_v(t)$의 $t = 0$에서의 속도벡터를 $G(v) \in T_v(TM)$이라 하자. $M$의 local coordinate $(x^i)$와 이에 대응하는 $TM$의 local coordinate $(x^i, w^i)$에서 측지선 방정식을 [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7){: data-lid="79gky" }의 증명과 같이 일계 시스템으로 쓰면
 
-이제 $\delta > 0$을 충분히 작게 잡아 집합 $\{w \in T_p M : \lVert w \rVert_g < \delta\}$이 $\mathcal{O} \cap T_p M$에 포함되도록 하고
+$$G = \sum_k w^k \frac{\partial}{\partial x^k} - \sum_{i, j, k} \Gamma_{ij}^k(x) w^i w^j \frac{\partial}{\partial w^k}$$
 
-$$V := \{v \in T_p M : \lVert v \rVert_g < \delta\varepsilon/2\}$$
+이므로 $G$는 $TM$ 위의 smooth 벡터장이다. 또 이 식에 의해 $G$의 integral flow는 정확히 측지선 $\gamma$의 속도 $\dot{\gamma}$로 주어지는 곡선들이다. 따라서 $v$에서 시작하는 $G$의 maximal integral flow는 $\gamma_v$의 정의역에서 정의된 $\dot{\gamma}_v$이다.
 
-로 두자. $v \in V$이면 $w := (2/\varepsilon)v$가 $\lVert w \rVert_g < \delta$를 만족하므로 $\gamma_w$는 $(-\varepsilon, \varepsilon)$ 위에서, 특히 $t = \varepsilon/2$에서 정의된다. 따라서 $v = (\varepsilon/2)w$에 [보조정리 2](#lem2){: data-lid="4geff" }를 적용하면 $\gamma_v$는 $t = 1$에서 정의되고 $\gamma_v(t) = \gamma_w(\varepsilon t/2)$이므로, $V \subseteq \mathcal{E}_p$이고
-
-$$\exp_p(v) = \gamma_v(1) = \gamma_{(p, w)}(\varepsilon/2)$$
-
-이다. 우변이 $w$에, 따라서 $v$에 매끄럽게 의존하므로 $\exp_p$는 $V$ 위에서 매끄럽다. 마지막으로 $V$는 $\lVert \cdot \rVert_g$에 대한 원점 중심의 열린 공이므로 $0$에 대해 star-shaped이다.
+이제 [\[미분다양체\] §벡터장, ⁋정리 6](/ko/math/manifolds/vector_fields#thm6)을 $G$에 적용하자. $G$의 flow를 $\phi^t$라 하면 $\phi^1$의 정의역은 정확히 $\mathcal{E}$이고, 이는 $TM$의 열린집합이며 $\phi^1$은 그 위에서 매끄럽다. $\phi^1(v) = \dot{\gamma}_v(1)$이므로, $v \in \mathcal{E}_p$에 대하여 $\exp_p(v) = \gamma_v(1)$은 $\phi^1(v)$를 projection $TM \rightarrow M$으로 보낸 것이다. 따라서 첫째 주장을 얻고, 이를 $T_p M$으로 제한하면 둘째 주장을 얻는다. 마지막으로 $v \in \mathcal{E}_p$이면 $\gamma_v$가 $[0, 1]$에서 정의되므로 [보조정리 2](#lem2){: data-lid="4geff" }에 의해 $0 \le s \le 1$에 대해 $sv \in \mathcal{E}_p$이다.
 :::
 
-[보조정리 2](#lem2){: data-lid="4g236" }는 $V$가 star-shaped이어야 하는 이유를 설명한다. $v \in V$가 $\exp_p(v) = \gamma_v(1)$이 정의되도록 한다면, 같은 측지선의 자취 위의 점 $\gamma_v(s) = \exp_p(sv)$ ($0 \le s \le 1$)도 정의되어야 자연스러우며, 이는 정확히 $sv \in V$를 요구하는 조건이다. 이제 exponential map의 핵심 성질, 즉 $0$에서의 미분을 계산한다. 여기서 우리는 vector space $T_p M$의 한 점 $0$에서의 tangent space $T_0(T_p M)$을 vector space 자신 $T_p M$과 표준적으로 동일시한다. 구체적으로, $v \in T_p M$을 곡선 $t \mapsto tv$의 $t = 0$에서의 속도벡터로 보는 동일시이다.
+[보조정리 2](#lem2){: data-lid="4g236" }에 의해 $v \in \mathcal{E}_p$이면 $[0, 1]$에서 $\gamma_v(s) = \exp_p(sv)$이므로, $\mathcal{E}_p$가 star-shaped라는 것은 $\exp_p(v)$로 가는 측지선 전체가 $\exp_p$의 image 안에 있음을 뜻한다. 이제 exponential map의 핵심 성질, 즉 $0$에서의 미분을 계산한다. 여기서 우리는 vector space $T_p M$의 한 점 $0$에서의 tangent space $T_0(T_p M)$을 vector space 자신 $T_p M$과 표준적으로 동일시한다. 구체적으로, $v \in T_p M$을 곡선 $t \mapsto tv$의 $t = 0$에서의 속도벡터로 보는 동일시이다.
 
 ::: 명제 4
 위의 표준적 동일시 $T_0(T_p M) \cong T_p M$ 아래에서, exponential map $\exp_p$의 $0$에서의 미분은 항등사상이다. 즉
@@ -104,7 +100,7 @@ Riemannian manifold $(M, g)$의 점 $p$에 대해, $0$의 star-shaped 열린근�
 :::
 
 ::: 증명
-[명제 3](#prop3){: data-lid="3qwy3" }에 의해 $\exp_p$는 $0$의 star-shaped 열린근방 위에서 매끄러우며, [명제 4](#prop4){: data-lid="yj3wo" }에 의해 $(d\exp_p)_0 = \id_{T_p M}$은 isomorphism이다. 따라서 manifold 사이의 smooth 함수에 대한 [\[미분다양체\] §부분다양체와 역함수 정리, ⁋따름정리 5](/ko/math/manifolds/submanifolds#cor5){: data-lid="qomph" }에 의해, $0$의 적당한 열린근방 $V_0$ 위에서 $\exp_p$가 $V_0$와 $\exp_p(V_0)$ 사이의 diffeomorphism을 정의한다. $V_0$ 안에 $0$ 중심의 star-shaped 열린 공 $V$를 잡으면 ([명제 3](#prop3){: data-lid="2wrcr" }의 증명처럼 $\lVert \cdot \rVert_g$에 대한 충분히 작은 공) $\exp_p\vert_V$도 diffeomorphism이며, $U = \exp_p(V)$는 normal neighborhood이다.
+[명제 3](#prop3){: data-lid="3qwy3" }에 의해 $\exp_p$는 $0$의 열린근방 $\mathcal{E}_p$ 위에서 매끄러우며, [명제 4](#prop4){: data-lid="yj3wo" }에 의해 $(d\exp_p)_0 = \id_{T_p M}$은 isomorphism이다. 따라서 manifold 사이의 smooth 함수에 대한 [\[미분다양체\] §부분다양체와 역함수 정리, ⁋따름정리 5](/ko/math/manifolds/submanifolds#cor5){: data-lid="qomph" }에 의해, $0$의 적당한 열린근방 $V_0$ 위에서 $\exp_p$가 $V_0$와 $\exp_p(V_0)$ 사이의 diffeomorphism을 정의한다. $V_0$ 안에 $\lVert \cdot \rVert_g$에 대한 $0$ 중심의 열린 공 $V$를 잡으면 이는 [명제 3](#prop3){: data-lid="2wrcr" }의 의미에서 $0$에 대해 star-shaped이고 $\exp_p\vert_V$도 diffeomorphism이며, $U = \exp_p(V)$는 normal neighborhood이다.
 :::
 
 Normal neighborhood 위에서 exponential map의 역사상은 $T_p M$ 위로의 smooth 좌표를 준다. 여기에 tangent space의 orthonormal basis를 통한 선형동형을 합성하면 manifold 위의 구체적인 coordinate system을 얻는다.
@@ -221,7 +217,7 @@ $$\langle \dot{\gamma}_v(1), (d\exp_p)_v(w) \rangle_q = \langle (d\exp_p)_v(v), 
 
 {% diagram Math/Riemannian_Geometry/Exponential_Map-1.svg width="30.29em" alt="Gauss lemma: exp_p는 T_pM의 동심원 S_r과 원점에서 나가는 ray를 측지구면 exp_p(S_r)과 방사 측지선으로 옮기며, v ⊥ w이면 q=exp_p(v)에서 γ̇_v(1)과 (d exp_p)_v(w)도 수직이다" %}
 
-Gauss lemma는 normal neighborhood 안에서 exponential map이 방사방향으로는 *등거리*임을 (방사 측지선의 arc length가 $T_p M$에서의 거리 $\lVert v \rVert$와 같음을) 함의하며, 이는 측지선이 충분히 짧은 구간에서 길이를 최소화함을 증명하는 출발점이 된다. 이 사실은 [§측지선, ⁋따름정리 5](/ko/math/riemannian_geometry/geodesics#cor5){: data-lid="15rgq" } 뒤에서 언급했던 "측지선이 충분히 짧은 구간에서 최단곡선"이라는 주장을 정당화한다.
+[보조정리 8](#lem8)에서 $w = v$인 경우는 방사 측지선 $\gamma_v\vert_{[0, 1]}$의 길이가 $T_p M$에서의 거리 $\lVert v \rVert$와 같음을 뜻한다. 여기에 Gauss lemma의 직교성을 더하면 이 측지선이 $p$와 $\exp_p(v)$를 잇는 곡선들 중 가장 짧다는 것을 보일 수 있다. 이는 [§측지선, ⁋따름정리 5](/ko/math/riemannian_geometry/geodesics#cor5){: data-lid="15rgq" } 뒤에서 언급했던, 측지선이 충분히 짧은 구간에서 길이를 최소화한다는 주장으로, [명제 12](#prop12)에서 증명한다.
 
 ## 예시
 
@@ -248,10 +244,86 @@ $$\gamma_v(t) = (\cos rt) p + \frac{\sin rt}{r} v$$
 
 $$\exp_p(v) = \gamma_v(1) = (\cos r) p + \frac{\sin r}{r} v, \qquad r = \lVert v \rVert$$
 
-이다. 기하적으로 $\exp_p$는 접평면 $T_p S^2$의 vector $v$를, $v$ 방향의 대원을 따라 arc length $r = \lVert v \rVert$만큼 나아간 점으로 보내는 *방사사상*이다. 이 사상은 $r < \pi$인 영역, 즉 열린 공 $\{v : \lVert v \rVert < \pi\}$ 위에서 diffeomorphism이며, 그 image는 $p$의 대척점 $-p$를 제외한 $S^2 \setminus \{-p\}$로서 $p$의 normal neighborhood이다. 반지름 $r$의 측지구면 $\exp_p(S_r)$은 $p$로부터 측지거리 $r$만큼 떨어진 위도원이며, [정리 9](#thm9){: data-lid="5yuey" }가 말하듯 $p$에서 나오는 대원들(경도선)이 이 위도원들과 직교한다. $r = \pi$에서 $\exp_p$가 구면 $S_\pi$ 전체를 한 점 $-p$로 보내 diffeomorphism이 깨지는 것은, normal neighborhood가 일반적으로 $T_p M$ 전체로 확장되지 않는 전형적인 예이다.
+이다. 기하적으로 $\exp_p$는 접평면 $T_p S^2$의 vector $v$를, $v$ 방향의 대원을 따라 arc length $r = \lVert v \rVert$만큼 나아간 점으로 보내는 *방사사상*이다. 이 사상은 $r < \pi$인 영역, 즉 열린 공 $\{v : \lVert v \rVert < \pi\}$ 위에서 diffeomorphism이며, 그 image는 $p$의 대척점 $-p$를 제외한 $S^2 \setminus \{-p\}$로서 $p$의 normal neighborhood이다. 반지름 $r$의 측지구면 $\exp_p(S_r)$은 $p$로부터의 거리가 $r$인 위도원이며 ([명제 12](#prop12)), [정리 9](#thm9){: data-lid="5yuey" }가 말하듯 $p$에서 나오는 대원들(경도선)이 이 위도원들과 직교한다. $r = \pi$에서 $\exp_p$가 구면 $S_\pi$ 전체를 한 점 $-p$로 보내 diffeomorphism이 깨지는 것은, normal neighborhood가 일반적으로 $T_p M$ 전체로 확장되지 않는 전형적인 예이다.
 :::
 
 [예시 11](#ex11){: data-lid="89iz0" }에서 보듯 $S^2$의 exponential map은 한 점의 접평면에서 측지거리를 따라 구면을 펴는 사상이며, 이는 지도제작에서 한 점을 중심으로 한 *방위투영*의 기하적 모형이기도 하다. 일반의 Riemannian manifold에서도 exponential map은 같은 방식으로 tangent space의 평탄한 기하를 측지선을 따라 manifold 위로 옮기며, 이로써 우리는 한 점 근방의 곡률 정보를 tangent space 위의 좌표로 환원해 분석할 수 있다.
+
+## 최단곡선과 완비성
+
+이 절에서 $(M, g)$는 connected Riemannian manifold이고 $d_g$는 [§리만 계량, ⁋정의 2](/ko/math/riemannian_geometry/Riemannian_metric#def2) 뒤에서 정의한 거리이다. $d_g$가 대칭이고 삼각부등식을 만족한다는 것은 정의에서 바로 나오며, $p \neq q$이면 $d_g(p, q) > 0$이라는 것은 다음 명제에서 얻는다.
+
+::: 명제 12
+점 $p \in M$에 대해 $\delta > 0$을 $\exp_p$가 열린 공 $\{v \in T_p M : \lVert v \rVert_g < \delta\}$ 위에서 그 image로의 diffeomorphism이 되도록 택하자.
+
+1. $\lVert v \rVert_g < \delta$이면 $d_g(p, \exp_p(v)) = \lVert v \rVert_g$이다. 즉 측지선 $\gamma_v\vert_{[0, 1]}$은 $p$에서 $\exp_p(v)$로 가는 곡선들 중 길이가 가장 짧다. 또한 길이가 $\lVert v \rVert_g$인 다른 곡선은 모두 $\gamma_v\vert_{[0, 1]}$을 단조롭게 다시 매개화한 것이다.
+2. $0 < \rho \le \delta$이면 $\exp_p\bigl(\{v \in T_p M : \lVert v \rVert_g < \rho\}\bigr) = \{q \in M : d_g(p, q) < \rho\}$이다.
+
+특히 $p \neq q$이면 $d_g(p, q) > 0$이고, $d_g$가 정의하는 위상은 $M$의 원래 위상과 같다.
+:::
+
+::: 증명
+$U = \exp_p(\{\lVert v \rVert_g < \delta\})$라 하고, $x \in U$에 대해 $x = \exp_p(u)$, $\lVert u \rVert_g < \delta$일 때 $r(x) = \lVert u \rVert_g$라 하자. $r$은 $U$에서 연속이고 $U \setminus \{p\}$에서 매끄럽다. $x = \exp_p(u) \neq p$에서 $\nu_x := (d\exp_p)_u(u / \lVert u \rVert_g)$라 하면 [보조정리 8](#lem8)에 의해 $\nu_x$는 단위벡터이고, 임의의 $\xi = (d\exp_p)_u(w) \in T_x M$에 대해
+
+$$\langle \nu_x, \xi \rangle = \frac{\langle u, w \rangle_p}{\lVert u \rVert_g} = \dd{r_x}(\xi)$$
+
+이다. 따라서 $\lvert \dd{r_x}(\xi) \rvert \le \lVert \xi \rVert_g$이고, 등호는 $\xi$가 $\nu_x$의 상수배일 때에만 성립한다.
+
+$0 < \rho < \delta$라 하고 $B_\rho = \exp_p(\{\lVert v \rVert_g < \rho\})$라 하자. 우리는 $c : [0, 1] \rightarrow M$이 $c(0) = p$이고 $c(1) \notin B_\rho$인 조각마다 smooth한 곡선이면 $\length(c) \ge \rho$임을 보인다. $B_\rho$는 열린집합이므로 $c(t) \notin B_\rho$인 가장 작은 $t$가 존재하며, 이를 $t_1$이라 하자. $\exp_p(\{\lVert v \rVert_g \le \rho\})$는 콤팩트이므로 닫혀 있고 $c([0, t_1))$을 포함한다. 따라서 $c(t_1)$도 여기에 속하고, $r(c(t_1)) = \rho$이다. $t_0$을 $c(t) = p$인 가장 큰 $t \in [0, t_1]$이라 하면
+
+$$\rho = \int_{t_0}^{t_1} \frac{d}{\dd{t}} r(c(t)) \dd{t} \le \int_{t_0}^{t_1} \lVert \dot{c}(t) \rVert_g \dd{t} \le \length(c)\tag{$\dagger$}$$
+
+이다.
+
+(1) $v = 0$이면 자명하므로 $0 < \rho := \lVert v \rVert_g < \delta$라 하자. $\exp_p$가 주어진 공 위에서 단사이므로 $\exp_p(v) \notin B_\rho$이고, 위에서 보인 것에 의해 $p$에서 $\exp_p(v)$로 가는 모든 곡선의 길이는 $\rho$ 이상이다. $\gamma_v\vert_{[0, 1]}$의 길이는 [§측지선, ⁋명제 6](/ko/math/riemannian_geometry/geodesics#prop6)에 의해 $\rho$이므로 첫째 주장을 얻는다. 곡선 $c$의 길이가 $\rho$이면 식 ($\dagger$)의 부등호가 모두 등호이므로, $c$는 $[t_0, t_1]$ 밖에서 상수이고 그 안에서는 $\dot{c} = \lVert \dot{c} \rVert_g \nu_{c(t)}$이다. $c(t) = \exp_p(u(t))$로 쓰면 $\dot{u}$는 $u / \lVert u \rVert_g$의 음이 아닌 상수배이므로 $u / \lVert u \rVert_g$는 상수이다. 따라서 $u(t)$는 $0$에서 $v$까지의 선분을 단조롭게 움직인다.
+
+(2) $\lVert v \rVert_g < \rho$이면 (1)에 의해 $d_g(p, \exp_p(v)) < \rho$이다. 거꾸로 $d_g(p, q) < \rho$이면 $d_g(p, q) < \rho' < \rho$인 $\rho'$과 길이가 $\rho'$보다 작은 $p$에서 $q$로 가는 곡선이 존재하므로, 위에서 보인 것에 의해 $q \in B_{\rho'}$이다.
+
+마지막 주장을 보이자. $p \neq q$이면 $q \notin B_\rho$인 $\rho < \delta$가 존재하므로 $d_g(p, q) \ge \rho > 0$이다. 또 $\exp_p$가 diffeomorphism이므로 $\rho \rightarrow 0$일 때 $B_\rho$들은 $p$에서의 neighborhood basis를 이루고, (2)에 의해 이들은 $d_g$에 대한 열린 공이다.
+:::
+
+[명제 12](#prop12)는 $p$ 근방에서의 결과이다. 전역적으로는 두 점을 잇는 최단곡선이 존재하지 않을 수 있다. 가령 $\mathbb{R}^2 \setminus \{0\}$에서 $(-1, 0)$과 $(1, 0)$ 사이의 거리는 $2$이지만 길이가 $2$인 곡선은 존재하지 않는다. 다음 정리는 완비성이 이러한 경우를 배제한다는 것을 보여준다.
+
+::: 정리 13 (Hopf–Rinow)
+Connected Riemannian manifold $(M, g)$에 대하여 다음이 모두 동치이다.
+
+1. 어떤 점 $p \in M$에 대하여 $\exp_p$가 $T_p M$ 전체에서 정의된다.
+2. $M$의 모든 측지선은 $\mathbb{R}$ 전체에서 정의된 측지선으로 연장된다. 즉 $M$은 geodesically complete이다.
+3. 거리공간 $(M, d_g)$가 complete이다.
+4. $d_g$에 대해 closed이고 bounded인 $M$의 subset은 모두 콤팩트이다.
+
+또한 이 조건들이 성립하면, 임의의 두 점 $p, q \in M$에 대하여 $p$에서 $q$로 가는 길이 $d_g(p, q)$의 측지선이 존재한다.
+:::
+
+::: 증명
+우선 단위속력 측지선 두 개를 이어 붙인 곡선 $c : [0, L] \rightarrow M$의 길이가 $d_g(c(0), c(L))$이면 $c$는 측지선임을 보이자. 이어 붙인 점을 $t_0 \in (0, L)$이라 하고 $w = \dot{c}(t_0^-) - \dot{c}(t_0^+)$라 하자. $w$를 $c$를 따라 parallel transport한 벡터장에 $\varphi(0) = \varphi(L) = 0$, $\varphi(t_0) = 1$인 smooth function $\varphi$를 곱한 것을 $V$라 하고, $c_s(t) = \exp_{c(t)}(sV(t))$라 하자. [명제 3](#prop3)에 의해 이는 작은 $s$에 대해 정의되고, $[0, t_0]$과 $[t_0, L]$ 위에서 각각 $(s, t)$에 매끄럽게 의존한다. $c_s$는 $c$와 끝점이 같으므로 [§측지선, ⁋명제 2](/ko/math/riemannian_geometry/geodesics#prop2)에 의해
+
+$$2L E(c_s) \ge \length(c_s)^2 \ge \length(c)^2 = 2L E(c)$$
+
+이고, 따라서 $E(c_s)$의 $s = 0$에서의 미분은 $0$이다. 한편 두 구간에 각각 [§측지선, ⁋정리 3](/ko/math/riemannian_geometry/geodesics#thm3)을 적용하면 이 미분은 $\langle V(t_0), \dot{c}(t_0^-) - \dot{c}(t_0^+)\rangle = \lVert w \rVert_g^2$이다. 따라서 $w = 0$이고, [§측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7)의 유일성에 의해 $c$는 하나의 측지선이다.
+
+**최단 측지선의 존재.** (1)의 점 $p$와 임의의 $q \in M$에 대하여, $p$에서 $q$로 가는 길이 $\ell := d_g(p, q)$의 측지선이 존재함을 보이자. $\ell > 0$이라 가정해도 된다. 우선 다음을 보인다.
+
+> ($\ast$) 임의의 점 $y \neq q$와 충분히 작은 $\rho > 0$에 대하여, $\lVert v \rVert_g = 1$인 $v \in T_y M$이 존재하여 $d_g(\exp_y(\rho v), q) = d_g(y, q) - \rho$이다.
+
+$\rho$를 [명제 12](#prop12)의 $\delta$와 $d_g(y, q)$보다 작게 잡고 $S = \exp_y(\{\lVert u \rVert_g = \rho\})$라 하자. $S$는 콤팩트이고 $d_g(-, q)$는 연속이므로, $S$ 위에서 $d_g(-, q)$를 최소로 하는 점 $x = \exp_y(\rho v)$가 존재한다. $y$에서 $q$로 가는 곡선은 [명제 12](#prop12)의 증명에서와 같이 $S$의 어떤 점 $x'$을 지나므로, 그 길이는 $d_g(y, x') + d_g(x', q) \ge \rho + d_g(x, q)$ 이상이다. 따라서 $d_g(y, q) \ge \rho + d_g(x, q)$이고, 삼각부등식에 의해 등호가 성립한다.
+
+($\ast$)를 $y = p$에 적용하여 얻은 단위벡터를 $v$라 하고 $\gamma(t) = \exp_p(tv)$라 하자. (1)에 의해 $\gamma$는 모든 $t$에서 정의된다. 집합 $A = \{t \in [0, \ell] \mid d_g(\gamma(t), q) = \ell - t\}$는 닫혀 있고, $v$의 정의에 의해 양수인 원소를 갖는다. $A$의 최댓값 $t_0$이 $\ell$보다 작다고 가정하자. 그럼 $\gamma(t_0) \neq q$이므로 ($\ast$)에 의해, 작은 $\rho > 0$과 $\gamma(t_0)$에서 출발하는 길이 $\rho$의 측지선이 존재하여 그 끝점 $x$가 $d_g(x, q) = \ell - t_0 - \rho$를 만족한다. 이 때
+
+$$d_g(p, x) \ge d_g(p, q) - d_g(x, q) = t_0 + \rho$$
+
+이므로, $\gamma\vert_{[0, t_0]}$과 이 측지선을 이어 붙인 길이 $t_0 + \rho$의 곡선은 $p$에서 $x$로 가는 최단곡선이다. 위에서 보인 것에 의해 이는 하나의 측지선이고, 따라서 $\gamma\vert_{[0, t_0 + \rho]}$와 같다. 그럼 $x = \gamma(t_0 + \rho)$이고 $t_0 + \rho \in A$가 되어 $t_0$이 최댓값이라는 것에 모순이다. 따라서 $\ell \in A$, 즉 $\gamma(\ell) = q$이다.
+
+**(1) ⟹ (4).** $K$가 closed이고 bounded이면 어떤 $R > 0$에 대하여 $K$의 모든 점은 $p$로부터의 거리가 $R$ 이하이다. 방금 보인 것에 의해 $K \subseteq \exp_p(\{\lVert v \rVert_g \le R\})$이고, 우변은 콤팩트집합의 연속함수에 의한 image이므로 콤팩트이다. $K$는 닫혀 있으므로 콤팩트이다.
+
+**(4) ⟹ (3).** Cauchy sequence는 bounded이므로 그 closure는 콤팩트이다. 따라서 수렴하는 subsequence를 가지며, Cauchy sequence 자신도 수렴한다.
+
+**(3) ⟹ (2).** 단위속력 측지선 $\gamma$의 최대 정의역이 $(a, b)$이고 $b < \infty$라 가정하자. $d_g(\gamma(t), \gamma(t')) \le \lvert t - t' \rvert$이므로, (3)에 의해 $t \rightarrow b$일 때 $\gamma(t)$는 어떤 점 $x \in M$으로 수렴한다. [명제 3](#prop3)에 의해 $\mathcal{E}$는 $0 \in T_x M$의 열린근방이므로, $x$의 열린근방 $W$와 $\eta > 0$이 존재하여 $y \in W$이고 $\lVert w \rVert_g \le \eta$인 모든 $w \in T_y M$이 $\mathcal{E}$에 속한다. $\gamma(t) \in W$이고 $b - t < \eta$인 $t$를 택하면 $\eta \dot{\gamma}(t) \in \mathcal{E}$이므로 [보조정리 2](#lem2)에 의해 $\gamma$는 $t + \eta > b$까지 연장되고, 이는 모순이다. $a > -\infty$인 경우는 $\gamma$를 거꾸로 매개화하면 같다. 단위속력이 아닌 측지선은 상수이거나 단위속력 측지선을 일정한 비율로 다시 매개화한 것이다.
+
+**(2) ⟹ (1).** 정의에서 자명하다. 또 (2)가 성립하면 모든 점 $p$가 (1)을 만족하므로, 위에서 보인 최단 측지선의 존재에 의해 마지막 주장을 얻는다.
+:::
+
+특히 콤팩트이고 connected인 Riemannian manifold는 (4)를 만족하므로 geodesically complete이다. 이하에서는 [정리 13](#thm13)의 조건들을 만족하는 connected Riemannian manifold를 단순히 complete라 부른다.
 
 ---
 

@@ -155,7 +155,7 @@ $$\int_{\mathbb{R}^k}f(x+y)\dd{x}=\int_{\mathbb{R}^k}f(x)\dd{x}$$
 
 이다.
 
-둘째 결과를 이용하면 measure의 변환을 상수 하나의 계산으로 바꿀 수 있다. 선형변환 $T:\mathbb{R}^k\rightarrow\mathbb{R}^k$가 가역이면 $E\mapsto m(T(E))$는 translation invariant인 measure이고, 이에 대응하는 상수는 $T$에만 의존한다. 이 상수가 $\lvert\det T\rvert$라는 것이 다음 정리이다. $k$개의 벡터가 만드는 평행육면체의 부피를 행렬식의 절댓값으로 해석한 [\[선형대수학\] §행렬식, §§넓이와 부피](/ko/math/linear_algebra/determinant#넓이와-부피)의 논의는 $E=[0,1)^k$인 경우에 해당한다.
+둘째 결과를 이용하면 measure의 변환을 상수 하나의 계산으로 바꿀 수 있다. 선형변환 $T:\mathbb{R}^k\rightarrow\mathbb{R}^k$가 가역이면 $E\mapsto m(T(E))$는 translation invariant인 measure이고, 이에 대응하는 상수는 $T$에만 의존한다. 이 상수가 $\lvert\det T\rvert$라는 것이 다음 정리이다. $k$개의 벡터가 만드는 평행육면체의 부피를 행렬식의 절댓값으로 해석한 [\[선형대수학\] §행렬식, §§행렬식의 기하학적 의미](/ko/math/linear_algebra/determinant#행렬식의-기하학적-의미)의 논의는 $E=[0,1)^k$인 경우에 해당한다.
 
 ::: 정리 7
 선형변환 $T:\mathbb{R}^k\rightarrow\mathbb{R}^k$와 $E\in\mathcal{L}(\mathbb{R}^k)$에 대하여 $T(E)\in\mathcal{L}(\mathbb{R}^k)$이고
@@ -217,7 +217,7 @@ $$0\leq x-\sum_{i=1}^na_i3^{-i}\leq\sum_{i=n+1}^\infty 2\cdot 3^{-i}=3^{-n}$$
 이므로 모든 $n$에 대하여 $x\in C_n$이다. 두 수열이 $n$번째 항에서 처음으로 다르면 대응하는 두 점은 $C_n$의 서로 다른 구간에 속하므로, 이 대응은 $\{0,2\}^\mathbb{N}$에서 $C$로의 단사함수이다. $\{0,2\}^\mathbb{N}$은 uncountable이다. ([\[집합론\] §기수들 사이의 연산, ⁋명제 10](/ko/math/set_theory/operation_of_cardinals#prop10))
 :::
 
-$m$은 complete measure이므로 [예시 9](#ex9)의 $C$의 모든 subset은 Lebesgue measurable set이다. $C$의 cardinality는 $\mathbb{R}$의 cardinality $2^{\aleph_0}$과 같으므로 $\mathcal{L}(\mathbb{R})$의 cardinality는 $2^{2^{\aleph_0}}$이다. 반면 $\mathcal{B}(\mathbb{R})$의 cardinality는 $2^{\aleph_0}$이라는 사실이 알려져 있다. 따라서 Borel set이 아닌 Lebesgue measurable set이 존재한다.
+$m$은 complete measure이므로 [예시 9](#ex9)의 $C$의 모든 subset은 Lebesgue measurable set이다. $C$의 cardinality는 $\mathbb{R}$의 cardinality $2^{\aleph_0}$과 같으므로 $\mathcal{L}(\mathbb{R})$의 cardinality는 $2^{2^{\aleph_0}}$이다. 반면 $\mathcal{B}(\mathbb{R})$은 끝점이 유리수인 열린구간들의 모임에서 시작하여, 여집합과 countable한 합집합을 취하는 과정을 모든 countable ordinal에 걸쳐 반복하면 얻어진다. 각 단계에서 얻는 집합들의 개수와 단계의 개수가 모두 $2^{\aleph_0}$ 이하이므로 $\mathcal{B}(\mathbb{R})$의 cardinality는 $2^{\aleph_0}$이다. 따라서 Borel set이 아닌 Lebesgue measurable set이 존재한다.
 
 그럼에도 $\mathbb{R}^k$의 모든 subset이 Lebesgue measurable set인 것은 아니다. 다음 정리에 의해, 모든 subset이 Lebesgue measurable set이라는 성질은 measure가 $0$인 집합에 대해서만 성립한다.
 

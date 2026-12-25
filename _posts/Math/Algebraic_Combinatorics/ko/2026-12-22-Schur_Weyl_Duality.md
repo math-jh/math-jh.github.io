@@ -212,13 +212,15 @@ $W\otimes\det^r$이 polynomial representation이 되도록 하는 $r$을 택하�
 
 $$x_1\otimes\cdots\otimes x_m\mapsto\sum_{i=1}^mx_1\otimes\cdots\otimes Xx_i\otimes\cdots\otimes x_m$$
 
-으로 작용한다. $\sl_n$의 Cartan subalgebra $\mathfrak{h}$로는 trace가 $0$인 대각행렬들의 부분공간을, positive root로는 $i<j$에 대하여 $\diag(d_1,\ldots,d_n)\mapsto d_i-d_j$로 주어지는 것들을 택한다. $(i,j)$ 성분만 $1$이고 나머지가 $0$인 행렬을 $E_{ij}$라 하면, simple root에 대응되는 raising operator와 coroot은 각각
+으로 작용한다. 이하에서 사용하는 Lie algebra의 용어들은 [\[리 이론\] §근계](/ko/math/lie_theory/root_systems)와 [\[리 이론\] §최고 무게 가군](/ko/math/lie_theory/highest_weight_modules)의 것이다. $\sl_n$의 Cartan subalgebra $\mathfrak{h}$로는 trace가 $0$인 대각행렬들의 부분공간을, positive root로는 $i<j$에 대하여 $\diag(d_1,\ldots,d_n)\mapsto d_i-d_j$로 주어지는 것들을 택한다. $(i,j)$ 성분만 $1$이고 나머지가 $0$인 행렬을 $E_{ij}$라 하면, simple root에 대응되는 raising operator와 coroot은 각각
 
 $$e_i=E_{i,i+1},\qquad h_i=E_{ii}-E_{i+1,i+1},\qquad 1\leq i\leq n-1$$
 
 이다.
 
 $\ell(\lambda)\leq n$인 $\lambda\vdash m$에 대하여 $\mathbb{S}_\lambda(V)$의 weight들은 $s_\lambda$에서 읽을 수 있다. $\mu\in\mathbb{N}^n$에 대하여, 모든 $\diag(a_1,\ldots,a_n)$이 $a_1^{\mu_1}\cdots a_n^{\mu_n}$을 곱하는 것으로 작용하는 벡터들의 부분공간을 $\mathbb{S}_\lambda(V)_\mu$라 하자. $\T^m(V)$는 $v_{i_1}\otimes\cdots\otimes v_{i_m}$들을 basis로 가지므로 이러한 부분공간들의 direct sum이고, 이 분해는 $S_m$의 작용으로 보존되므로 $\mathbb{S}_\lambda(V)=\bigoplus_\mu\mathbb{S}_\lambda(V)_\mu$이다. [정리 4](#thm4)에 의하여 $\dim\mathbb{S}_\lambda(V)_\mu$는 $s_\lambda$의 $\x^\mu$의 계수, 즉 shape이 $\lambda$이고 weight가 $\mu$인 tableau의 개수이다. 이로써 tableau의 weight라는 이름은 표현론에서의 weight와 맞는다.
+
+$\mathfrak{h}^\ast$의 원소 $\alpha$가 dominant integral weight라는 것은 모든 $\alpha(h_i)$가 음이 아닌 정수라는 것이고 ([\[리 이론\] §최고 무게 가군, ⁋정의 11](/ko/math/lie_theory/highest_weight_modules#def11)), $L(\alpha)$는 $\alpha$를 highest weight로 갖는 irreducible highest weight module이다. ([\[리 이론\] §최고 무게 가군, ⁋정의 9](/ko/math/lie_theory/highest_weight_modules#def9))
 
 ::: 정리 11
 $\ell(\lambda)\leq n$이면 $\mathbb{S}_\lambda(V)$는 $\sl_n$의 representation으로서 irreducible이고,
@@ -228,7 +230,7 @@ $$\bar\lambda(h_i)=\lambda_i-\lambda_{i+1},\qquad 1\leq i\leq n-1$$
 로 정해지는 dominant integral weight $\bar\lambda$에 대하여 $\mathbb{S}_\lambda(V)\cong L(\bar\lambda)$이다. 따라서 $\sl_n$의 모든 유한차원 irreducible representation은 $\lambda_n=0$인 유일한 $\lambda$에 대한 $\mathbb{S}_\lambda(V)$와 isomorphic하다.
 :::
 ::: 증명
-$U\subseteq\mathbb{S}_\lambda(V)$가 $\sl_n$-invariant subspace라 하자. $\id\in\gl_n$은 $\mathbb{S}_\lambda(V)$ 위에 $m=\lvert\lambda\rvert$를 곱하는 것으로 작용하고 $\gl_n=\sl_n\oplus\mathbb{C}\id$이므로 $U$는 $\gl_n$-invariant이다. $\GL_n(\mathbb{C})$의 모든 원소는 $\exp X$ 꼴이고 $\rho(\exp X)=\exp(\dd{\rho}(X))$이므로 $U$는 $\GL_n(\mathbb{C})$-invariant이다. [정리 3](#thm3)에 의하여 $U=0$이거나 $U=\mathbb{S}_\lambda(V)$이다.
+$U\subseteq\mathbb{S}_\lambda(V)$가 $\sl_n$-invariant subspace라 하자. $\id\in\gl_n$은 $\mathbb{S}_\lambda(V)$ 위에 $m=\lvert\lambda\rvert$를 곱하는 것으로 작용하고 $\gl_n=\sl_n\oplus\mathbb{C}\id$이므로 $U$는 $\gl_n$-invariant이다. $\GL_n(\mathbb{C})$의 모든 원소는 $\exp X$ 꼴이다. 이는 Jordan block마다 확인하면 되는데, $c\neq 0$이고 $N$이 nilpotent이면 $c(\id+N)$은 $(\log c)\id+\sum_{r\geq 1}(-1)^{r-1}N^r/r$의 exponential이기 때문이다. 그런데 $\rho(\exp X)=\exp(\dd{\rho}(X))$이므로 $U$는 $\GL_n(\mathbb{C})$-invariant이다. [정리 3](#thm3)에 의하여 $U=0$이거나 $U=\mathbb{S}_\lambda(V)$이다.
 
 $\mathbb{S}_\lambda(V)_\lambda$의 차원은 $K_{\lambda\lambda}=1$이므로 $0$이 아닌 $v\in\mathbb{S}_\lambda(V)_\lambda$를 택할 수 있다. $\diag(d_1,\ldots,d_n)\in\gl_n$은 $v$에 $\sum_i\lambda_id_i$를 곱하는 것으로 작용하므로 $h_iv=(\lambda_i-\lambda_{i+1})v$이다. 대각행렬 $H=\diag(d_1,\ldots,d_n)$에 대하여 $[H,e_i]=(d_i-d_{i+1})e_i$이므로, $e_iv$는 $\lambda$의 $i$번째 성분에 $1$을 더하고 $i+1$번째 성분에서 $1$을 뺀 $\mu$에 대하여 $H$가 $\sum_j\mu_jd_j$를 곱하는 것으로 작용하는 벡터이다. $e_iv\neq 0$이라면 $\mu\in\mathbb{N}^n$이고 $\mathbb{S}_\lambda(V)_\mu\neq 0$이어야 하는데, $\mu$를 재배열한 partition을 $\mu^+$라 할 때 $s_\lambda$의 대칭성과 [§Schur function, ⁋명제 3](/ko/math/algebraic_combinatorics/schur_functions#prop3)에 의하여 $\mu^+\trianglelefteq\lambda$이고,
 

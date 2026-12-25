@@ -156,7 +156,7 @@ $a,s>0$이라 하자.
     이므로 $\sum_{n\in\mathbb{Z}}\frac{1}{n^2+a^2}=\frac{\pi}{a}\coth(\pi a)$이다.
 :::
 
-[정리 6](#thm6)의 결론은 모든 점에서의 등식이므로, $f\in L^1(\mathbb{R})$이고 둘째 조건이 성립한다는 것만으로는 얻어지지 않는다. 이때 a.e. $x$에서는 등식이 성립하지만, $x=0$이 여기에서 제외되는 점일 수 있다.
+[정리 6](#thm6)의 결론은 모든 점에서의 등식이므로, $f\in L^1(\mathbb{R})$이고 둘째 조건이 성립한다는 것만으로는 얻어지지 않는다. 이때 급수 $\sum_{n\in\mathbb{Z}}\hat{F}(n)e^{inx}$는 균등수렴하고 그 합의 Fourier coefficient는 $F$의 것과 같으므로, [§정규직교기저와 푸리에 급수, ⁋명제 13](/ko/math/real_analysis/orthonormal_bases#prop13)의 둘째 결과에 의해 a.e. $x$에서는 등식이 성립한다. 그러나 $x=0$이 여기에서 제외되는 점일 수 있다.
 
 ::: 예시 8
 $f=\chi_{[-\pi,\pi]}$라 하자. $\hat{f}(0)=2\pi$이고 $n\neq 0$이면 $\hat{f}(n)=2\sin(n\pi)/n=0$이므로 $\frac{1}{2\pi}\sum\hat{f}(n)e^{inx}=1$이다. 그러나 $x=\pi$에서 $\sum_jf(\pi+2\pi j)=f(\pi)+f(-\pi)=2$이다. 즉 $f$가 연속이라는 가정은 빠질 수 없다.

@@ -17,7 +17,7 @@ published: false
 
 Lie group의 국소 구조는 그 Lie algebra에 담겨 있으며 ([§리 군, ⁋정리 17](/ko/math/lie_theory/Lie_groups#thm17){: data-lid="13rhz" }), Lie algebra의 구조 이론은 두 극단적인 부류, 곧 *solvable<sub>가해</sub>* Lie algebra와 *nilpotent* Lie algebra의 분석에서 출발한다. 이 두 부류는 각각 Lie group의 solvability와 nilpotency에 대응하며, 임의의 유한차원 Lie algebra는 가장 큰 solvable ideal인 radical로 quotient를 취해 semisimple 부분을 떼어내는 방식으로 분석된다. 이 글에서 우리는 먼저 추상 Lie algebra에 대한 subalgebra, ideal, homomorphism, quotient, 그리고 adjoint representation을 정리하고, derived series와 lower central series를 통해 solvability와 nilpotency를 정의한다. 그 뒤 nilpotency를 ad-nilpotency로 판정하는 Engel의 정리와, solvable Lie algebra가 동시 상삼각화 가능함을 보이는 Lie의 정리를 증명한다.
 
-이 글 전체에서 $k$는 고정된 체이고, 별다른 언급이 없는 한 $\mathfrak{g}$는 $k$ 위에 정의된 유한차원 Lie algebra이다. ([§리 군, ⁋정의 8](/ko/math/lie_theory/Lie_groups#def8){: data-lid="h6mcj" }) Lie bracket은 $[-,-]$로 적으며, anticommutativity와 Jacobi identity는 자유로이 사용한다.
+이 글 전체에서 $k$는 고정된 체이고, 별다른 언급이 없는 한 $\mathfrak{g}$는 $k$ 위에 정의된 유한차원 Lie algebra이다. ([§리 군, ⁋정의 8](/ko/math/lie_theory/Lie_groups#def8){: data-lid="h6mcj" }) 여기서는 이 정의의 $\mathbb{R}$을 $k$로 바꾸고, anticommutativity 대신 모든 $x$에 대하여 $[x,x]=0$일 것을 요구한다. 표수가 $2$가 아니면 두 조건은 같다. Lie bracket은 $[-,-]$로 적으며, anticommutativity와 Jacobi identity는 자유로이 사용한다.
 
 ## Subalgebra, ideal, quotient
 
@@ -202,7 +202,7 @@ $$(\mathfrak{a}+\mathfrak{b})/\mathfrak{b}\cong\mathfrak{a}/(\mathfrak{a}\cap\ma
 유한차원 Lie algebra $\mathfrak{g}$의 *radical<sub>근기</sub>* $\rad\mathfrak{g}$은 $\mathfrak{g}$의 solvable ideal 가운데 포함관계에 대하여 가장 큰 것이다.
 :::
 
-이러한 가장 큰 solvable ideal이 유일하게 존재함을 확인해 둔다. $\mathfrak{g}$가 유한차원이므로, 차원이 최대인 solvable ideal $\mathfrak{r}$을 택할 수 있다. 만일 $\mathfrak{a}$가 임의의 solvable ideal이면 위에서 본 대로 $\mathfrak{r}+\mathfrak{a}$도 solvable ideal이고 $\mathfrak{r}\subseteq\mathfrak{r}+\mathfrak{a}$이다. $\mathfrak{r}$의 차원이 최대이므로 $\mathfrak{r}+\mathfrak{a}=\mathfrak{r}$, 곧 $\mathfrak{a}\subseteq\mathfrak{r}$이다. 따라서 $\mathfrak{r}$은 모든 solvable ideal을 포함하는 유일한 가장 큰 solvable ideal이다. Quotient $\mathfrak{g}/\rad\mathfrak{g}$은 자명하지 않은 solvable ideal을 갖지 않으며, 이러한 Lie algebra를 *semisimple*이라 부른다. 임의의 유한차원 Lie algebra는 이렇게 solvable 부분과 semisimple 부분으로 나뉘어 분석된다.
+이러한 가장 큰 solvable ideal이 유일하게 존재함을 확인해 둔다. $\mathfrak{g}$가 유한차원이므로, 차원이 최대인 solvable ideal $\mathfrak{r}$을 택할 수 있다. 만일 $\mathfrak{a}$가 임의의 solvable ideal이면 위에서 본 대로 $\mathfrak{r}+\mathfrak{a}$도 solvable ideal이고 $\mathfrak{r}\subseteq\mathfrak{r}+\mathfrak{a}$이다. $\mathfrak{r}$의 차원이 최대이므로 $\mathfrak{r}+\mathfrak{a}=\mathfrak{r}$, 곧 $\mathfrak{a}\subseteq\mathfrak{r}$이다. 따라서 $\mathfrak{r}$은 모든 solvable ideal을 포함하는 유일한 가장 큰 solvable ideal이다. Quotient $\mathfrak{g}/\rad\mathfrak{g}$은 자명하지 않은 solvable ideal을 갖지 않으며, 이러한 Lie algebra를 *semisimple*이라 부른다. 표수 $0$에서 이는 [§근계, ⁋정의 2](/ko/math/lie_theory/root_systems#def2)의 semisimple과 같으며, 이는 다음 글에서 증명한다. 임의의 유한차원 Lie algebra는 이렇게 solvable 부분과 semisimple 부분으로 나뉘어 분석된다.
 
 ## Engel의 정리
 

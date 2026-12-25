@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§Riemann 적분, ⁋정의 4](/ko/math/analysis/riemann_integral#def4){: data-lid="zfu91" }에서 정의한 적분은 컴팩트구간 위의 bounded function에 대한 것이다. $\int_1^\infty x^{-2}\dd{x}$나 $\int_0^1 x^{-1/2}\dd{x}$처럼 구간이 유계가 아니거나 함수가 유계가 아닌 경우에는 상합과 하합 자체가 의미를 잃는다. 이런 적분은 컴팩트구간 위의 적분을 먼저 구한 다음 구간을 늘리거나 singular point로 접근시키는 극한으로 정의한다. 계산 위주의 설명은 [\[미적분학\] §이상적분, ⁋정의 1](/ko/math/calculus/improper_integrals#def1){: data-lid="xfmio" }과 [\[미적분학\] §이상적분, ⁋정의 2](/ko/math/calculus/improper_integrals#def2){: data-lid="j7k02" }에 있고, 이 글은 수렴 판정을 엄밀하게 다룬다.
+[§Riemann 적분, ⁋정의 4](/ko/math/analysis/riemann_integral#def4){: data-lid="zfu91" }에서 정의한 적분은 컴팩트구간 위의 bounded function에 대한 것이다. $\int_1^\infty x^{-2}\dd{x}$나 $\int_0^1 x^{-1/2}\dd{x}$처럼 구간이 유계가 아니거나 함수가 유계가 아닌 경우에는 상합과 하합 자체가 의미를 잃는다. 이런 적분은 컴팩트구간 위의 적분을 먼저 구한 다음 구간을 늘리거나 함수가 유계가 아닌 점으로 접근시키는 극한으로 정의한다. 계산 위주의 설명은 [\[미적분학\] §이상적분, ⁋정의 1](/ko/math/calculus/improper_integrals#def1){: data-lid="xfmio" }과 [\[미적분학\] §이상적분, ⁋정의 2](/ko/math/calculus/improper_integrals#def2){: data-lid="j7k02" }에 있고, 이 글은 수렴 판정을 엄밀하게 다룬다.
 
 ## 이상적분의 정의
 
@@ -27,7 +27,7 @@ $$\int_a^\beta f(x)\dd{x} = \lim_{c \rightarrow \beta^-} \int_a^c f(x)\dd{x}$$
 가 실수로 존재하면 *이상적분<sub>improper integral</sub>* $\int_a^\beta f$가 *수렴*한다고 하고, 그 극한값을 적분값으로 정한다. 극한이 존재하지 않거나 $\pm\infty$이면 *발산*한다고 한다.
 :::
 
-$\beta = \infty$이면 구간이 유계가 아닌 경우이고, $\beta$가 유한하며 $f$가 $\beta$ 근방에서 유계가 아니면 함수가 유계가 아닌 경우이다. singular point가 왼쪽 끝점 $\alpha$에 있는 $f : (\alpha, b] \rightarrow \mathbb{R}$에는 $\lim_{c \rightarrow \alpha^+} \int_c^b f$로 같은 방식의 정의를 쓴다. singular point가 양쪽 끝이거나 구간 내부의 점 $c$에 있는 경우에는 singular point에서 구간을 둘로 쪼개어, 두 이상적분이 *각각* 수렴할 때에만 수렴한다고 하고 그 합을 적분값으로 정한다. 쪼개는 점은 어디에 잡아도 상관이 없다. [§Riemann 적분, ⁋명제 16](/ko/math/analysis/riemann_integral#prop16){: data-lid="sz2ci" }에 의하여 $\int_a^b = \int_a^c + \int_c^b$이므로 $\int_a^\beta f$의 수렴 여부는 $\int_c^\beta f$의 수렴 여부와 같기 때문이다. 이후의 정리는 $[a,\beta)$ 형태에 대해 쓰며, 다른 형태는 구간을 쪼개거나 $x \mapsto -x$로 옮겨 같은 방식으로 다룬다.
+$\beta = \infty$이면 구간이 유계가 아닌 경우이고, $\beta$가 유한하며 $f$가 $\beta$ 근방에서 유계가 아니면 함수가 유계가 아닌 경우이다. $f$가 어떤 근방에서도 유계가 아닌 점과 $\pm\infty$인 끝점을 *singular point*라 부르자. Singular point가 왼쪽 끝점 $\alpha$에 있는 $f : (\alpha, b] \rightarrow \mathbb{R}$에는 $\lim_{c \rightarrow \alpha^+} \int_c^b f$로 같은 방식의 정의를 쓴다. Singular point가 구간 내부에 있으면 그 점에서, 양쪽 끝에 있으면 내부의 아무 점에서 구간을 둘로 쪼개어, 두 이상적분이 *각각* 수렴할 때에만 수렴한다고 하고 그 합을 적분값으로 정한다. 양쪽 끝에 있는 경우 쪼개는 점은 어디에 잡아도 상관이 없다. [§Riemann 적분, ⁋명제 16](/ko/math/analysis/riemann_integral#prop16){: data-lid="sz2ci" }에 의하여 $\int_a^b = \int_a^c + \int_c^b$이므로 $\int_a^\beta f$의 수렴 여부는 $\int_c^\beta f$의 수렴 여부와 같기 때문이다. 이후의 정리는 $[a,\beta)$ 형태에 대해 쓰며, 다른 형태는 구간을 쪼개거나 $x \mapsto -x$로 옮겨 같은 방식으로 다룬다.
 
 $f$가 $[a,\beta]$ 전체에서 Riemann integrable이면 이상적분은 새로운 것을 주지 않는다. $\lvert f\rvert \leq M$이라 하면 $\lvert \int_a^\beta f - \int_a^c f\rvert = \lvert\int_c^\beta f\rvert \leq M(\beta - c)$이고 이는 $c \rightarrow \beta^-$에서 $0$으로 가므로, 이상적분은 Riemann integral과 같은 값으로 수렴한다. 가령 $\sin x/x$는 $x = 0$에서 값 $1$을 주어 연속으로 확장되므로 $\int_0^1 (\sin x/x)\dd{x}$는 보통의 적분이다.
 
@@ -155,7 +155,7 @@ $\sum_{n=1}^\infty n^{-p}$는 $p \gt 1$일 때 수렴하고 $p \leq 1$일 때 �
 $p \gt 0$이면 $x^{-p}$는 감소하는 양의 함수이므로 [정리 8](#thm8){: data-lid="veidf" }과 [명제 2](#prop2){: data-lid="dsq8f" }가 곧바로 적용된다. $p \leq 0$이면 항 $n^{-p}$가 $0$으로 가지 않으므로 발산한다.
 :::
 
-[정리 8](#thm8){: data-lid="jjy1o" }의 두 가정은 모두 필요하다. $f(x) = \sin^2(\pi x)$는 음이 아니지만 감소하지 않고, $f(n) = 0$이므로 $\sum f(n)$은 수렴하는데 각 $[n, n+1]$에서 $\int_n^{n+1} f = 1/2$이므로 $\int_1^\infty f$는 발산한다.
+[정리 8](#thm8){: data-lid="jjy1o" }에서 $f$가 감소한다는 가정은 빠질 수 없다. $f(x) = \sin^2(\pi x)$는 음이 아니지만 감소하지 않고, $f(n) = 0$이므로 $\sum f(n)$은 수렴하는데 각 $[n, n+1]$에서 $\int_n^{n+1} f = 1/2$이므로 $\int_1^\infty f$는 발산한다. 한편 $f \geq 0$은 증명을 간단히 하는 가정이다. 감소함수 $f$가 $f(x_0) \lt 0$인 $x_0$을 가지면 $x \geq x_0$에서 $f(x) \leq f(x_0)$이므로 급수와 적분이 모두 $-\infty$로 발산한다.
 
 ## 수렴하는 이상적분과 피적분함수의 거동
 

@@ -15,7 +15,7 @@ published: false
 
 ---
 
-구간 $[a,b]$ 위의 bounded function $f$의 적분은 그래프 아래의 넓이를 직사각형 띠들로 근사하여 얻는다. [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="pwj8v" }에서는 분할의 각 부분구간에서 임의로 고른 점의 함숫값을 높이로 하는 Riemann 합의 극한으로 이를 정의하였다. 이 글에서는 점을 고르는 대신 각 부분구간에서 $f$의 infimum과 supremum을 높이로 삼는 Darboux 합을 쓴다. 부분구간에서 고른 점의 함숫값은 infimum과 supremum 사이에 있으므로 어떤 Riemann 합도 같은 분할의 두 Darboux 합 사이에 놓이고, 두 Darboux 합이 같은 값으로 모이면 Riemann 합의 극한도 그 값이 된다. 이 방식의 적분가능성은 Riemann 합의 극한으로 정의한 적분가능성과 동치이며 적분값도 같다. 극한을 직접 다루는 대신 상합과 하합이라는 두 개의 실수만 비교하면 되므로 증명이 훨씬 간결해진다.
+구간 $[a,b]$ 위의 bounded function $f$의 적분은 그래프 아래의 넓이를 직사각형 띠들로 근사하여 얻는다. [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="pwj8v" }에서는 분할의 각 부분구간에서 임의로 고른 점의 함숫값을 높이로 하는 Riemann 합의 극한으로 이를 정의하였다. 이 글에서는 점을 고르는 대신 각 부분구간에서 $f$의 infimum과 supremum을 높이로 삼는 Darboux 합을 쓴다. 부분구간에서 고른 점의 함숫값은 infimum과 supremum 사이에 있으므로 어떤 Riemann 합도 같은 분할의 두 Darboux 합 사이에 놓이고, 두 Darboux 합이 같은 값으로 모이면 Riemann 합의 극한도 그 값이 된다. 이 방식의 적분가능성은 Riemann 합의 극한으로 정의한 적분가능성과 동치이며 적분값도 같다. 이는 [정리 5](#thm5)를 얻은 뒤에 확인한다. 극한을 직접 다루는 대신 상합과 하합이라는 두 개의 실수만 비교하면 되므로 증명이 훨씬 간결해진다.
 
 ## 분할과 Darboux 합
 
@@ -93,6 +93,12 @@ Bounded function $f : [a,b] \to \mathbb{R}$이 적분가능한 것은 모든 $\v
 :::
 
 [보조정리 2](#lem2){: data-lid="enddw" }에 의하여 $U(P,f) - L(P,f) < \varepsilon$인 분할을 세분해도 같은 부등식이 유지된다. 이후의 증명에서는 필요한 분할 몇 개를 공통세분 하나로 합치는 데 이 사실을 계속 쓴다.
+
+이제 [정의 4](#def4)의 적분이 [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11)에서 Riemann 합의 극한으로 정의한 적분과 같음을 확인하자. $f$가 적분가능하고 $\lvert f\rvert \leq K$, $K > 0$이라 하자. $\varepsilon > 0$에 대하여 $U(P_0, f) - L(P_0, f) < \varepsilon$인 분할 $P_0$을 잡고, $P_0$의 점이 $m$개라 하자. 임의의 분할 $P$의 부분구간 가운데 내부에 $P_0$의 점을 포함하는 것은 $m$개 이하이고, $U(P, f)$와 $U(P \cup P_0, f)$는 이러한 부분구간에서만 다르며 그 차이는 하나마다 $2K\lVert P\rVert$ 이하이다. 따라서
+
+$$U(P, f) \leq U(P \cup P_0, f) + 2Km\lVert P\rVert \leq U(P_0, f) + 2Km\lVert P\rVert$$
+
+이고, 같은 방식으로 $L(P, f) \geq L(P_0, f) - 2Km\lVert P\rVert$이다. $\lVert P\rVert < \varepsilon/(2Km)$이면 $\int_a^b f - 2\varepsilon < L(P, f)$이고 $U(P, f) < \int_a^b f + 2\varepsilon$이므로, $P$에 대한 모든 Riemann 합은 $\int_a^b f$와의 차이가 $2\varepsilon$보다 작다. 역으로 Riemann 합이 $S$로 수렴한다 하고, $P$에 대한 모든 Riemann 합과 $S$의 차이가 $\varepsilon$보다 작도록 하는 분할 $P$를 잡자. 표본점 $t_i \in I_i$를 바꾸어 가며 $\sum_i f(t_i)\Delta x_i$의 supremum과 infimum을 취하면 각각 $U(P, f)$와 $L(P, f)$이므로 $S - \varepsilon \leq L(P, f) \leq U(P, f) \leq S + \varepsilon$이다. $\varepsilon$이 임의이므로 [정리 5](#thm5)에 의하여 $f$는 적분가능하고 $\int_a^b f = S$이다.
 
 ## 연속함수와 단조함수
 
@@ -177,13 +183,13 @@ $$U(P, f) - L(P, f) \leq \frac{1}{N}(b-a) + \frac{\varepsilon}{2} < \varepsilon$
 같은 논증으로 $f$는 모든 무리수에서 연속이다. $x_0$가 무리수이고 $\varepsilon > 0$이면, $f \geq \varepsilon$인 점은 유한개이고 $x_0$는 그중에 없으므로, $x_0$의 충분히 작은 근방에서는 $f < \varepsilon$이다. 반면 유리수 $p/q$에서는 $f(p/q) = 1/q > 0$인데 그 근방에 $f = 0$인 무리수가 있으므로 불연속이다. 따라서 불연속점 집합은 $[0,1]$의 유리수 전체이고, [정리 8](#thm8){: data-lid="qykxw" }로는 이 함수의 적분가능성을 얻을 수 없다.
 :::
 
-Dirichlet function과 Thomae function은 모두 유리수에서 불연속이지만, Dirichlet function의 진동은 모든 점에서 $1$로 일정한 반면 Thomae function의 진동은 점프의 크기 $1/q$가 $q$와 함께 $0$으로 모이기 때문에 상합과 하합의 차에 기여하는 부분이 작게 통제된다. 이 현상을 정확히 기술하는 것이 다음 판정법이다.
+Dirichlet function과 Thomae function은 모두 유리수에서 불연속이다. 점 $x$를 포함하는 열린구간 위에서 $\sup f - \inf f$를 구하고, 이러한 모든 열린구간에 대하여 infimum을 취한 값을 $x$에서의 진동이라 하자. Dirichlet function의 진동은 모든 점에서 $1$로 일정한 반면 Thomae function의 진동은 점프의 크기 $1/q$가 $q$와 함께 $0$으로 모이기 때문에 상합과 하합의 차에 기여하는 부분이 작게 통제된다. 이 현상을 정확히 기술하는 것이 다음 판정법이다.
 
 ::: 정리 11 (Lebesgue 판정법)
 Bounded function $f : [a,b] \to \mathbb{R}$이 Riemann 적분가능한 것은 $f$의 불연속점 집합이 측도 $0$인 것과 동치이다. 여기서 집합 $S \subseteq \mathbb{R}$이 *측도 $0$*이라 함은 모든 $\varepsilon > 0$에 대하여 $S$를 덮는 가산개의 구간들로 길이의 합이 $\varepsilon$ 미만인 것이 있다는 뜻이다.
 :::
 
-가산집합은 측도 $0$이므로 Thomae function은 이 판정법과 부합한다. Dirichlet function의 불연속점 집합은 $[0,1]$ 전체이고 이는 측도 $0$이 아니다. 유한집합은 측도 $0$이므로 [정리 8](#thm8){: data-lid="r5663" }은 이 판정법의 특수한 경우이고, 단조함수의 불연속점은 가산개이므로 [정리 7](#thm7){: data-lid="w5tak" }도 그러하다. 이 글에서는 측도의 도구가 필요한 이 정리를 진술만 한다.
+가산집합은 $n$번째 점을 길이 $\varepsilon/2^{n+1}$인 구간으로 덮으면 되므로 측도 $0$이고, 따라서 Thomae function은 이 판정법과 부합한다. Dirichlet function의 불연속점 집합은 $[0,1]$ 전체이고 이는 측도 $0$이 아니다. 만일 길이의 합이 $1$보다 작은 가산개의 구간이 $[0,1]$을 덮는다면, 각 구간을 조금 늘려 길이의 합이 여전히 $1$보다 작은 열린구간들로 바꿀 수 있다. $[0,1]$이 컴팩트이므로 이 가운데 유한개가 $[0,1]$을 덮는데, $[0,1]$을 덮는 유한개의 열린구간의 길이의 합은 $1$보다 크므로 모순이다. 유한집합은 측도 $0$이므로 [정리 8](#thm8){: data-lid="r5663" }은 이 판정법의 특수한 경우이고, 단조함수의 불연속점은 가산개이므로 [정리 7](#thm7){: data-lid="w5tak" }도 그러하다. 이 글에서는 측도의 도구가 필요한 이 정리를 진술만 한다.
 
 ## 적분의 성질
 

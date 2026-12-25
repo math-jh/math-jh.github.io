@@ -145,7 +145,13 @@ $$\left\lvert\frac12\sum_{i,j}\bigl(\partial_i\partial_j f(a+\theta h)-\partial_
 
 symmetric matrix $A$와 그 이차형식 $Q(h)=\sum_{i,j}A_{ij}h_ih_j$가 *positive definite*라는 것은 모든 $h\neq 0$에 대하여 $Q(h)>0$인 것이고, *negative definite*라는 것은 모든 $h\neq 0$에 대하여 $Q(h)<0$인 것이며, *indefinite*라는 것은 $Q$가 양의 값과 음의 값을 모두 갖는 것이다. 어느 경우도 아닌 것은 $Q\ge 0$ 또는 $Q\le 0$이면서 $Q(h)=0$인 $h\neq 0$이 있는 경우이다.
 
-일반적인 $n$에 대한 판정은 선형대수학의 결과이다. 실수 symmetric matrix는 [\[선형대수학\] §스펙트럼 정리, ⁋정리 5](/ko/math/linear_algebra/spectral_theorem#thm5){: data-lid="qb1px" }에 의하여 orthogonal basis로 대각화되므로 $Q$는 고윳값 $\lambda_1,\dots,\lambda_n$에 대해 $\sum\lambda_ia_i^2$ 꼴이 되고, 따라서 positive definite인 것은 모든 고윳값이 양수인 것, negative definite인 것은 모든 고윳값이 음수인 것, indefinite인 것은 양의 고윳값과 음의 고윳값이 모두 있는 것과 동치이다. 부호를 이루는 양·음·영의 개수가 기저의 선택에 의존하지 않는다는 것이 [\[선형대수학\] §이차형식과 실베스터 관성법칙, ⁋정리 3](/ko/math/linear_algebra/quadratic_forms#thm3){: data-lid="ea31o" }의 내용이며, 그래서 이 판정은 어떤 좌표에서 계산해도 같은 결과를 준다. 고윳값을 구하지 않고 leading principal minor만으로도 판정할 수 있다. $A$의 왼쪽 위 $k\times k$ 부분행렬의 행렬식을 $\Delta_k$라 하면, $A$가 positive definite인 것은 $\Delta_1,\dots,\Delta_n$이 모두 양수인 것과 동치이고, negative definite인 것은 모든 $k$에 대해 $(-1)^k\Delta_k>0$인 것과 동치이다 (Sylvester 판정법).
+일반적인 $n$에 대한 판정은 선형대수학의 결과이다. 실수 symmetric matrix는 [\[선형대수학\] §스펙트럼 정리, ⁋정리 5](/ko/math/linear_algebra/spectral_theorem#thm5){: data-lid="qb1px" }에 의하여 orthonormal basis로 대각화되므로, 이 basis에 대한 $h$의 좌표를 $a_1,\dots,a_n$이라 하면 $Q$는 고윳값 $\lambda_1,\dots,\lambda_n$에 대해 $\sum\lambda_ia_i^2$ 꼴이 되고, 따라서 positive definite인 것은 모든 고윳값이 양수인 것, negative definite인 것은 모든 고윳값이 음수인 것, indefinite인 것은 양의 고윳값과 음의 고윳값이 모두 있는 것과 동치이다. 부호를 이루는 양·음·영의 개수가 기저의 선택에 의존하지 않는다는 것이 [\[선형대수학\] §이차형식과 실베스터 관성법칙, ⁋정리 3](/ko/math/linear_algebra/quadratic_forms#thm3){: data-lid="ea31o" }의 내용이며, 그래서 이 판정은 어떤 좌표에서 계산해도 같은 결과를 준다. 고윳값을 구하지 않고 leading principal minor만으로도 판정할 수 있다. $A$의 왼쪽 위 $k\times k$ 부분행렬의 행렬식을 $\Delta_k$라 하면, $A$가 positive definite인 것은 $\Delta_1,\dots,\Delta_n$이 모두 양수인 것과 동치이고, negative definite인 것은 모든 $k$에 대해 $(-1)^k\Delta_k>0$인 것과 동치이다 (Sylvester 판정법). 
+
+$A$가 positive definite이면 처음 $k$개의 좌표만 남긴 $Q$의 제한도 positive definite이므로 왼쪽 위 $k\times k$ 부분행렬 $A_k$의 고윳값은 모두 양수이고, 그 곱인 $\Delta_k$도 양수이다. 역으로 모든 $\Delta_k$가 양수라 하고 $A_k$가 positive definite임을 $k$에 대한 귀납법으로 보이자. $k=1$이면 자명하다. $A_{k-1}$이 positive definite이라 하고 $A_k$의 마지막 열을 $(v,d)$, $v\in\mathbb{R}^{k-1}$이라 하면, $u\in\mathbb{R}^{k-1}$과 $t\in\mathbb{R}$에 대하여 제곱완성으로
+
+$$Q(u,t)=u^\mathsf{T}A_{k-1}u+2tv^\mathsf{T}u+dt^2=(u+tA_{k-1}^{-1}v)^\mathsf{T}A_{k-1}(u+tA_{k-1}^{-1}v)+(d-v^\mathsf{T}A_{k-1}^{-1}v)t^2$$
+
+이다. 이 변수변환의 행렬식은 $1$이므로 $\Delta_k=\Delta_{k-1}(d-v^\mathsf{T}A_{k-1}^{-1}v)$이고, 따라서 $t^2$의 계수는 양수이며 $A_k$는 positive definite이다. Negative definite에 대한 판정은 이를 $-A$에 적용한 것이다.
 
 실제 문제는 대부분 $n=2$이므로 이 경우를 직접 확인해 둔다.
 
@@ -191,7 +197,7 @@ $n=2$이고 $\nabla f(a)=0$이면 [명제 6](#prop6){: data-lid="4bra1" }을 이
 
 ## 판정이 되지 않는 경우
 
-[정리 7](#thm7){: data-lid="86sr6" }의 1과 2는 충분조건이고, 3은 필요조건이다. 따라서 $H_f(a)$가 definite도 indefinite도 아닌 경우, 즉 $Q_a\ge 0$이면서 $Q_a(h)=0$인 $h\neq 0$이 있는 경우에는 이 판정법만으로 결론을 낼 수 없다. 이차 항이 사라지는 방향에서는 삼차 이상의 항이 거동을 결정하기 때문이다.
+[정리 7](#thm7){: data-lid="86sr6" }의 1과 2는 충분조건이고, 3은 필요조건이다. 따라서 $H_f(a)$가 definite도 indefinite도 아닌 경우, 즉 $Q_a\ge 0$ 또는 $Q_a\le 0$이면서 $Q_a(h)=0$인 $h\neq 0$이 있는 경우에는 이 판정법만으로 결론을 낼 수 없다. 이차 항이 사라지는 방향에서는 삼차 이상의 항이 거동을 결정하기 때문이다.
 
 ::: 예시 8 (같은 Hessian, 다른 결과)
 $f(x,y)=x^4+y^4$, $g(x,y)=-x^4-y^4$, $h(x,y)=x^2+y^3$의 원점은 모두 critical point이다. $H_f(0)=H_g(0)=0$이고 $H_h(0)=\begin{pmatrix}2&0\\0&0\end{pmatrix}$로 모두 definite가 아닌 semidefinite이지만, 결과는 서로 다르다. $f$는 원점 밖에서 $f>0=f(0)$이므로 strict 극솟값을 가지고, $g$는 마찬가지로 strict 극댓값을 가진다. $h$는 $h(0,y)=y^3$이 $y>0$에서 양수, $y<0$에서 음수이므로 극값이 아니다. 같은 Hessian $\diag(2,0)$을 갖는 $x^2+y^4$는 극솟값을 갖는다는 점에서 $h$와 대비된다.

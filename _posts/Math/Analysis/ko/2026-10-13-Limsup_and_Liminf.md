@@ -19,13 +19,13 @@ published: false
 
 ## 꼬리의 상한과 하한
 
-수열 $(a_n)$이 진동하면 $\sup_k a_k$는 앞쪽의 몇몇 항에 지배당한다. 가령 $a_n = 1/n$이면 $\sup_k a_k = 1$이지만 수열은 $0$으로 간다. 앞의 유한개 항을 버리고 $n$번째 항 이후만 보면 이 문제가 사라지므로, 버리는 항의 수를 늘려 가며 상한이 어디로 내려가는지를 본다.
+수열 $(a_n)$의 상한 $\sup_k a_k$는 앞쪽의 몇몇 항만으로 정해질 수 있다. 가령 $a_n = 1/n$이면 $\sup_k a_k = 1$이지만 수열은 $0$으로 간다. 앞의 유한개 항을 버리고 $n$번째 항 이후만 보면 이 문제가 사라지므로, 버리는 항의 수를 늘려 가며 상한이 어디로 내려가는지를 본다.
 
 ::: 정의 1
 실수열 $(a_n)_{n\ge 1}$에 대하여 $$u_n = \sup_{k\ge n} a_k,\quad l_n = \inf_{k\ge n} a_k \qquad (u_n, l_n\in\overline{\mathbb{R}})$$ 로 두고, *상극한<sub>limit superior</sub>*과 *하극한<sub>limit inferior</sub>*을 $$\limsup_{n\to\infty} a_n = \inf_{n\ge 1} u_n,\quad \liminf_{n\to\infty} a_n = \sup_{n\ge 1} l_n$$ 으로 정의한다.
 :::
 
-$n$이 커지면 상한을 취하는 집합 $\{a_k : k\ge n\}$이 줄어들므로 $u_n$은 감소(비증가)하고, 같은 이유로 $l_n$은 증가(비감소)한다. 따라서 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="12hus" }과 같은 이유로 $\inf_n u_n$은 $n\to\infty$일 때 $u_n$의 극한과 같고, $\sup_n l_n$은 $l_n$의 극한과 같다. 상극한과 하극한은 어떤 수열에 대해서도 $\overline{\mathbb{R}}$의 원소로 존재하며, 존재성 문제가 없다는 점이 극한과의 가장 큰 차이이다. 수열의 값 자체에 $\pm\infty$가 들어가지는 않는다. $\pm\infty$는 $u_n$, $l_n$ 또는 상극한, 하극한으로만 나타난다.
+$n$이 커지면 상한을 취하는 집합 $\{a_k : k\ge n\}$이 줄어들므로 $u_n$은 감소(비증가)하고, 같은 이유로 $l_n$은 증가(비감소)한다. $\inf_n u_n$은 $n\to\infty$일 때 $u_n$의 극한과 같다. 실제로 $u_n$은 모두 $+\infty$이거나 모두 실수이다. 앞의 경우에는 극한을 $+\infty$로 둔다. 뒤의 경우에는 $(u_n)$이 아래로 bounded이면 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="12hus" }을, 그렇지 않으면 [§수열의 수렴, ⁋명제 12](/ko/math/analysis/convergence_of_sequences#prop12)의 셋째 결과를 $(-u_n)$에 적용하면 된다. 같은 이유로 $\sup_n l_n$은 $l_n$의 극한과 같다. 상극한과 하극한은 어떤 수열에 대해서도 $\overline{\mathbb{R}}$의 원소로 존재하며, 존재성 문제가 없다는 점이 극한과의 가장 큰 차이이다. 수열의 값 자체에 $\pm\infty$가 들어가지는 않는다. $\pm\infty$는 $u_n$, $l_n$ 또는 상극한, 하극한으로만 나타난다.
 
 ::: 명제 2
 임의의 실수열 $(a_n)$에 대하여 다음이 성립한다.
@@ -79,7 +79,7 @@ $s=-\infty$이면 $u_n\to-\infty$이고 $a_n\le u_n$이므로 $a_n\to-\infty$이
 
 ## 수렴과의 관계
 
-수렴하는 수열은 모든 부분수열이 같은 극한으로 가므로 $E$가 한 점이다. [정리 4](#thm4){: data-lid="ohl27" }에 의하여 이는 상극한과 하극한이 같다는 것을 뜻해야 한다. 이를 부분수열 없이 [정의 1](#def1){: data-lid="k4t7t" }만으로 직접 증명한다.
+[§부분수열과 Bolzano–Weierstrass 정리, ⁋명제 2](/ko/math/analysis/bolzano_weierstrass#prop2)에 의하여 수렴하는 수열은 모든 부분수열이 같은 극한으로 가므로 $E$가 한 점이다. [정리 4](#thm4){: data-lid="ohl27" }에 의하여 이는 상극한과 하극한이 같다는 것을 뜻해야 한다. 이를 부분수열 없이 [정의 1](#def1){: data-lid="k4t7t" }만으로 직접 증명한다.
 
 ::: 정리 5
 실수열 $(a_n)$과 $L\in\overline{\mathbb{R}}$에 대하여 $a_n\to L$일 필요충분조건은 $\limsup a_n = \liminf a_n = L$인 것이다. 특히 $(a_n)$이 실수로 수렴할 필요충분조건은 상극한과 하극한이 같은 유한한 값을 갖는 것이다.

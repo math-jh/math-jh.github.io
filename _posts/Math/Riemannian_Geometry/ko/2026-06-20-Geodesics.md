@@ -60,7 +60,7 @@ $$V(t) := \left.\frac{\partial \Gamma}{\partial s}\right\vert_{s = 0}(t) \in T_{
 
 {% diagram Math/Riemannian_Geometry/Geodesics-2.svg width="20.49em" alt="끝점 γ(a), γ(b)를 고정한 변분 곡선족 γ_s(t)=Γ(s,t)와, γ 위의 속도벡터 γ̇(t) 및 양 끝에서 소멸하는 변분장 V(t)" %}
 
-이제 곡선을 따른 미분을 명시하기 위해, $\Gamma$를 따라 정의된 vector field $\partial_t \Gamma$와 $\partial_s \Gamma$를 생각한다. Levi-Civita connection $\nabla$는 곡선을 따른 covariant derivative $D_t, D_s$를 유도하며, $\Gamma$의 좌표성분에 대한 직접적인 계산으로부터 다음의 *대칭 보조정리*
+이제 곡선을 따른 미분을 명시하기 위해, $\Gamma$를 따라 정의된 vector field $\partial_t \Gamma$와 $\partial_s \Gamma$를 생각한다. Levi-Civita connection $\nabla$는 곡선을 따른 covariant derivative $D_t, D_s$를 유도하며 ([§레비-치비타 접속, §§리만 계량과의 호환성](/ko/math/riemannian_geometry/Levi-Civita_connection#리만-계량과의-호환성)), $\Gamma$의 좌표성분에 대한 직접적인 계산으로부터 다음의 *대칭 보조정리*
 
 $$D_s \partial_t \Gamma = D_t \partial_s \Gamma$$
 
@@ -79,7 +79,7 @@ $$\left.\frac{d}{\dd{s}}\right\vert_{s = 0} E(\gamma_s) = -\int_a^b \langle V(t)
 :::
 
 ::: 증명
-$E(\gamma_s) = \frac{1}{2}\int_a^b \langle \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t}$이므로 적분기호 안에서 $s$에 대해 미분하면, $\nabla$가 metric과 compatible, 즉 [§레비-치비타 접속, ⁋정의 1](/ko/math/riemannian_geometry/Levi-Civita_connection#def1){: data-lid="x0m19" }의 식이 곡선을 따른 미분 $D_s$에 대해서도 성립하므로
+$E(\gamma_s) = \frac{1}{2}\int_a^b \langle \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t}$이므로 적분기호 안에서 $s$에 대해 미분하면, $\nabla$가 metric과 compatible, 즉 [§레비-치비타 접속, ⁋정의 1](/ko/math/riemannian_geometry/Levi-Civita_connection#def1){: data-lid="x0m19" }의 식이 [§레비-치비타 접속, ⁋명제 2](/ko/math/riemannian_geometry/Levi-Civita_connection#prop2)의 증명에서와 같이 곡선을 따른 미분 $D_s$에 대해서도 성립하므로
 
 $$\frac{d}{\dd{s}} E(\gamma_s) = \frac{1}{2}\int_a^b \partial_s \langle \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t} = \int_a^b \langle D_s \partial_t \Gamma, \partial_t \Gamma\rangle \dd{t}$$
 
@@ -131,14 +131,14 @@ $$\ddot{\gamma}^k(t) + \sum_{i, j = 1}^n \Gamma_{ij}^k(\gamma(t)) \dot{\gamma}^i
 ::: 증명
 $\gamma$가 측지선이면 $D_t \dot{\gamma} = 0$이므로 [정리 3](#thm3){: data-lid="60bad" }의 고정변분 공식 우변의 피적분함수가 항등적으로 $0$이 되어 모든 고정변분에 대해 제1변분이 소멸한다.
 
-역으로 모든 고정변분에 대해 제1변분이 소멸한다 하자. [정리 3](#thm3){: data-lid="2e5g5" }에 의해 모든 고정변분장 $V$에 대해 $\int_a^b \langle V, D_t \dot{\gamma}\rangle \dd{t} = 0$이다. $D_t \dot{\gamma}$가 어떤 점 $t_0 \in (a, b)$에서 $0$이 아니라고 가정하자. $\varphi : [a, b] \rightarrow [0, \infty)$를 $\varphi(t_0) > 0$이고 $\varphi(a) = \varphi(b) = 0$이며 $t_0$의 작은 근방 밖에서 $0$인 bump function이라 하면, $V(t) := \varphi(t) D_t \dot{\gamma}(t)$는 $V(a) = V(b) = 0$을 만족하는 곡선 $\gamma$ 위의 vector field이며 어떤 고정변분의 변분장으로 실현된다. 이때
+역으로 모든 고정변분에 대해 제1변분이 소멸한다 하자. [정리 3](#thm3){: data-lid="2e5g5" }에 의해 모든 고정변분장 $V$에 대해 $\int_a^b \langle V, D_t \dot{\gamma}\rangle \dd{t} = 0$이다. $D_t \dot{\gamma}$가 어떤 점 $t_0 \in (a, b)$에서 $0$이 아니라고 가정하자. $\varphi : [a, b] \rightarrow [0, \infty)$를 $\varphi(t_0) > 0$이고 $\varphi(a) = \varphi(b) = 0$이며 $t_0$의 작은 근방 밖에서 $0$인 bump function이라 하자. 이 근방은 $\gamma$에 의한 image가 하나의 local coordinate $(x^i)$ 안에 들어가도록 잡는다. $V(t) := \varphi(t) D_t \dot{\gamma}(t)$는 $V(a) = V(b) = 0$을 만족하는 곡선 $\gamma$ 위의 vector field이다. 이 근방에서는 좌표성분이 $\gamma^k(t) + s V^k(t)$인 점을 $\Gamma(s, t)$로, 그 밖에서는 $\Gamma(s, t) = \gamma(t)$로 두면 $V$를 변분장으로 갖는 고정변분을 얻는다. 이때
 
 $$\int_a^b \langle V, D_t \dot{\gamma}\rangle \dd{t} = \int_a^b \varphi(t) \lVert D_t \dot{\gamma}(t)\rVert_g^2 \dd{t} > 0$$
 
 이 되어 가정에 모순이다. 따라서 $D_t \dot{\gamma} \equiv 0$, 즉 $\gamma$는 측지선이다.
 :::
 
-[따름정리 5](#cor5){: data-lid="bbvcy" }는 측지선이 정확히 에너지 functional의 Euler-Lagrange 방정식을 푸는 곡선임을 말해 준다. [명제 2](#prop2){: data-lid="3keuw" }와 결합하면, 측지선은 일정한 속력을 가지므로 (다음 명제) 동시에 길이의 임계 곡선이기도 하다. 다만 측지선이 항상 길이의 *최소화* 곡선인 것은 아니며, 충분히 짧은 구간에서만 그러함을 보일 수 있다.
+[따름정리 5](#cor5){: data-lid="bbvcy" }는 측지선이 정확히 에너지 functional의 Euler-Lagrange 방정식을 푸는 곡선임을 말해 준다. [명제 2](#prop2){: data-lid="3keuw" }와 결합하면, 상수곡선이 아닌 측지선은 길이의 임계 곡선이기도 하다. 측지선은 일정한 속력을 가지므로 (다음 명제), 고정변분 $\Gamma$에 대하여 함수 $s \mapsto 2(b - a) E(\gamma_s) - \length(\gamma_s)^2$은 음이 아니고 $s = 0$에서 $0$이다. 따라서 $s = 0$에서 이 함수의 미분은 $0$이고, $E(\gamma_s)$의 미분이 $0$이므로 $\length(\gamma_s)$의 미분도 $0$이다. 다만 측지선이 항상 길이의 *최소화* 곡선인 것은 아니며, 충분히 짧은 구간에서만 그러하다는 것을 다음 글에서 보일 것이다.
 
 측지선이 일정한 속력을 갖는다는 사실은 위에서 언급했듯 metric-compatibility의 직접적 귀결이다.
 
@@ -175,10 +175,16 @@ $$\ddot{\gamma}^k = -\sum_{i, j = 1}^n \Gamma_{ij}^k(\gamma) \dot{\gamma}^i \dot
 
 $$\dot{\gamma}^k = w^k, \qquad \dot{w}^k = -\sum_{i, j = 1}^n \Gamma_{ij}^k(\gamma) w^i w^j, \qquad k = 1, \ldots, n$$
 
-으로 환원할 수 있다. 우변은 $(\gamma^k, w^k)$에 대해 매끄러우며, [§레비-치비타 접속, ⁋명제 6](/ko/math/riemannian_geometry/Levi-Civita_connection#prop6){: data-lid="ll0zq" }에 의해 $\Gamma_{ij}^k$가 smooth 함수이므로 특히 국소적으로 Lipschitz이다. 따라서 상미분방정식의 Picard-Lindelöf 정리에 의해 초기조건 $\gamma^k(t_0) = p^k$, $w^k(t_0) = v^k$를 만족하는 해가 $t_0$의 어떤 열린구간 위에서 유일하게 존재한다. 이 해의 첫 성분 $\gamma = (\gamma^k)$가 원하는 측지선이며, Picard-Lindelöf 정리의 유일성으로부터 두 측지선은 정의역의 공통부분에서 일치한다.
+으로 환원할 수 있다. 우변은 $(\gamma^k, w^k)$에 대해 매끄러우며, [§레비-치비타 접속, ⁋명제 6](/ko/math/riemannian_geometry/Levi-Civita_connection#prop6){: data-lid="ll0zq" }에 의해 $\Gamma_{ij}^k$가 smooth 함수이므로 특히 국소적으로 Lipschitz이다. 따라서 상미분방정식의 Picard-Lindelöf 정리에 의해 초기조건 $\gamma^k(t_0) = p^k$, $w^k(t_0) = v^k$를 만족하는 해가 $t_0$의 어떤 열린구간 위에서 유일하게 존재한다. 이 해의 첫 성분 $\gamma = (\gamma^k)$가 원하는 측지선이다.
+
+이제 두 측지선 $\gamma_1, \gamma_2$가 같은 초기조건을 만족한다 하고, 그 정의역의 공통부분을 $J$라 하자. $J$는 $t_0$을 포함하는 구간이다. 집합
+
+$$A = \{t \in J \mid \gamma_1(t) = \gamma_2(t) \text{ and } \dot{\gamma}_1(t) = \dot{\gamma}_2(t)\}$$
+
+는 $t_0$을 포함하고, 연속성에 의해 $J$에서 닫혀 있다. 또한 임의의 $t \in A$에 대하여 $\gamma_1(t)$ 근방의 local coordinate에서 Picard-Lindelöf 정리의 유일성을 적용하면 $\gamma_1$과 $\gamma_2$가 $t$의 근방에서 일치하므로, $A$는 $J$에서 열려 있다. $J$가 connected이므로 $A = J$이고, 두 측지선은 정의역의 공통부분에서 일치한다.
 :::
 
-위 정리의 해가 정의되는 구간 $I$는 일반적으로 $\mathbb{R}$ 전체가 아닐 수 있다. 임의의 시간에 대해 측지선이 항상 정의되는 manifold를 *geodesically complete<sub>측지적으로 완비된</sub>*라 부르며, 이는 Hopf-Rinow 정리를 통해 거리공간으로서의 완비성과 동치임이 알려져 있다. 측지선의 정의역을 최대한 늘려 얻는 자료가 exponential map의 출발점이 된다 ([참고 10](#rmk10){: data-lid="qxlmh" }).
+위 정리의 해가 정의되는 구간 $I$는 일반적으로 $\mathbb{R}$ 전체가 아닐 수 있다. 임의의 시간에 대해 측지선이 항상 정의되는 manifold를 *geodesically complete<sub>측지적으로 완비된</sub>*, 혹은 간단히 *complete*라 부른다. Connected manifold의 경우 이는 거리공간 $(M, d_g)$의 완비성과 동치이며, 이를 [§지수사상, ⁋정리 13](/ko/math/riemannian_geometry/exponential_map#thm13)에서 증명한다. 측지선의 정의역을 최대한 늘려 얻는 자료가 exponential map의 출발점이 된다 ([참고 10](#rmk10){: data-lid="qxlmh" }).
 
 ## 예시
 
@@ -201,10 +207,10 @@ $$\gamma(t) = (\cos t) p + (\sin t) v$$
 
 $$\ddot{\gamma}(t) = -(\cos t) p - (\sin t) v = -\gamma(t)$$
 
-이다. 한편 $S^2$의 점 $\gamma(t)$에서 unit normal vector는 위치벡터 $\gamma(t)$ 자신이므로, $\ddot{\gamma}(t) = -\gamma(t)$는 모든 $t$에서 $T_{\gamma(t)} S^2$에 수직이다. 매장된 submanifold의 Levi-Civita connection에 대한 가속도 $D_t \dot{\gamma}$는 주변 공간 $\mathbb{R}^3$에서의 가속도 $\ddot{\gamma}$를 tangent space $T_{\gamma(t)} S^2$로 정사영한 것과 같다는 사실을 적용하면, 접성분이 $0$이므로 $D_t \dot{\gamma} = 0$이다. 따라서 대원은 측지선이며, [정리 7](#thm7){: data-lid="npmy0" }의 유일성에 의해 $S^2$의 측지선은 정확히 대원들 (을 일정한 속력으로 매개화한 곡선들) 임을 알 수 있다.
+이다. 한편 $S^2$의 점 $\gamma(t)$에서 unit normal vector는 위치벡터 $\gamma(t)$ 자신이므로, $\ddot{\gamma}(t) = -\gamma(t)$는 모든 $t$에서 $T_{\gamma(t)} S^2$에 수직이다. [§레비-치비타 접속, ⁋명제 11](/ko/math/riemannian_geometry/Levi-Civita_connection#prop11)에 의해 $D_t \dot{\gamma}$는 $\ddot{\gamma}$를 $T_{\gamma(t)} S^2$ 위로 정사영한 것이므로 $D_t \dot{\gamma} = 0$이다. 따라서 대원은 측지선이며, [정리 7](#thm7){: data-lid="npmy0" }의 유일성에 의해 $S^2$의 측지선은 정확히 대원들 (을 일정한 속력으로 매개화한 곡선들) 임을 알 수 있다.
 :::
 
-[예시 9](#ex9){: data-lid="bajro" }에서 사용한 "주변 공간의 가속도를 tangent space로 정사영한 것이 곡선 위의 covariant derivative"라는 사실은 [§리만 계량, §§Normal bundle](/ko/math/riemannian_geometry/Riemannian_metric#normal-bundle){: data-lid="szp2l" }에서 도입한 tangential-normal 분해를 곡선의 가속도에 적용한 것이다. 이 관찰은 일반적인 매장된 submanifold의 측지선을 다룰 때 핵심적인 도구가 된다.
+[예시 9](#ex9){: data-lid="bajro" }에서 사용한 정사영은 [§리만 계량, §§Normal bundle](/ko/math/riemannian_geometry/Riemannian_metric#normal-bundle){: data-lid="szp2l" }에서 도입한 tangential-normal 분해를 곡선의 가속도에 적용한 것이다. 이 관찰은 일반적인 embedded submanifold의 측지선을 다룰 때 핵심적인 도구가 된다.
 
 ::: 참고 10
 [정리 7](#thm7){: data-lid="sdypz" }은 각 $(p, v) \in TM$마다 그 점에서 출발하는 유일한 측지선 $\gamma_v$를 대응시킨다. $v$를 적절히 줄여 측지선이 $t = 1$까지 정의되도록 하면, 대응 $v \mapsto \gamma_v(1)$은 $T_p M$에서 $0$의 한 근방에서 $M$으로의 smooth 함수를 정의하는데, 이를 점 $p$에서의 *exponential map*이라 부른다. Exponential map은 측지선의 자료를 한 점의 tangent space 위로 모아 manifold의 국소 구조를 linearize하는 도구이다.

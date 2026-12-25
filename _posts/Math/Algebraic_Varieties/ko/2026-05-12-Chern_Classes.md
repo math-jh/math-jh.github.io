@@ -28,6 +28,8 @@ Complex vector bundle $\mathcal{E} \rightarrow X$마다 cohomology class $c_i(\m
 
 공리는 Chern class를 직접 구성하지 않고 그것이 따라야 할 규칙만 못박는다. Naturality는 Chern class가 다발의 위상적 정보만에 의존함을, Whitney 공식은 direct sum을 곱으로 옮김을, normalization은 가장 단순한 다발인 line bundle에서의 값을 고정한다. 놀랍게도 이 세 규칙만으로 Chern class가 유일하게 결정되고 또 실제로 존재하는데, 이는 splitting principle을 확립한 뒤 [명제 6](#prop6){: data-lid="fp35m" }에서 증명한다. 한편 rank $r$ 다발에서는 $c_i(\mathcal{E}) = 0$ ($i > r$)이므로 total Chern class는 $c(\mathcal{E}) = 1 + c_1(\mathcal{E}) + \cdots + c_r(\mathcal{E})$로 끝난다.
 
+Vector bundle들의 short exact sequence $0\rightarrow\mathcal{E}'\rightarrow\mathcal{E}\rightarrow\mathcal{E}''\rightarrow0$은 $\mathcal{E}$에 metric을 주면 complex vector bundle로서 split한다. 따라서 Whitney 공식은 $c(\mathcal{E})=c(\mathcal{E}')\smile c(\mathcal{E}'')$의 꼴로 short exact sequence에 대해서도 성립한다. 한편 algebraically closed field 위의 smooth variety $X$에 대해서는 cohomology 대신 Chow ring에 값을 갖는 Chern class $c_i(\mathcal{E})\in A^i(X)$가 정의되고 같은 공식들을 만족한다. ([\[교차이론\] §Segre class와 Chern class, ⁋정의 4](/ko/math/intersection_theory/chern_classes#def4), [\[교차이론\] §Segre class와 Chern class, ⁋정리 9](/ko/math/intersection_theory/chern_classes#thm9)) $\mathbb{K}=\mathbb{C}$이면 cycle class map이 이를 위의 Chern class로 보낸다.
+
 ## Line bundle의 천 특성류
 
 Chern class는 일반적으로 직접 계산하기 어렵지만, line bundle에 대해서는 완전히 기하학적으로 이해되며, 이 경우가 이후 모든 계산의 토대가 된다.
@@ -41,11 +43,19 @@ $$c_1(\mathcal{L}) = [D] \in H^2(X, \mathbb{Z})$$
 :::
 
 ::: 증명
-Exponential exact sequence
+$X$를 analytic topology를 갖는 complex manifold로, $\mathcal{L}$을 그 위의 holomorphic line bundle로 보고, 이 증명에서 $\mathcal{O}_X$는 holomorphic function들의 sheaf를 뜻한다 하자. Exponential exact sequence
 
 $$0 \rightarrow \mathbb{Z} \rightarrow \mathcal{O}_X \xrightarrow{f\mapsto e^{2\pi if}} \mathcal{O}_X^{\ast} \rightarrow 0$$
 
-의 long exact sequence는 connecting homomorphism $\delta: H^1(X, \mathcal{O}_X^{\ast}) \rightarrow H^2(X, \mathbb{Z})$를 준다. Line bundle은 transition cocycle $\{g_{\alpha\beta}\} \in H^1(X, \mathcal{O}_X^{\ast})$로 분류되며 ([§선다발과 벡터다발](/ko/math/algebraic_varieties/line_bundles){: data-lid="3wquc" }), $c_1(\mathcal{L}) = \delta([\mathcal{L}])$이 위상적 $c_1$과 일치한다. 한편 section $s$를 국소적으로 $s_\alpha$로 적으면 $s_\alpha = g_{\alpha\beta}s_\beta$이고 $D = \divisor(s)$는 국소방정식 $s_\alpha = 0$으로 주어지므로, $\delta$를 추적하면 $\delta([\mathcal{L}])$이 $D$의 cycle class $[D]$와 일치한다. 다른 section $s'$를 택하면 $s'/s$가 전역 유리함수이므로 $\divisor(s') - \divisor(s) = \divisor(s'/s)$는 principal divisor이고, principal divisor의 cycle class는 $0$이므로 $[D]$는 $s$에 무관하다. 위상적 추적의 자세한 계산은 [Hart], [BT]로 미룬다.
+의 long exact sequence는 connecting homomorphism $\delta: H^1(X, \mathcal{O}_X^{\ast}) \rightarrow H^2(X, \mathbb{Z})$를 준다. Line bundle은 transition cocycle $\{g_{\alpha\beta}\} \in H^1(X, \mathcal{O}_X^{\ast})$로 분류되며 ([§선다발과 벡터다발](/ko/math/algebraic_varieties/line_bundles){: data-lid="3wquc" }), $\mathcal{O}_X$를 complex-valued continuous function들의 sheaf $\mathcal{C}_X$로 바꾸면 임의의 complex line bundle에 대해서도 같은 방식으로 $\delta:H^1(X,\mathcal{C}_X^\ast)\rightarrow H^2(X,\mathbb{Z})$가 정의된다. $\mathcal{C}_X$의 higher cohomology가 $0$이므로 이 $\delta$는 isomorphism이다. 모든 line bundle은 $\mathbb{P}^\infty$ 위의 $\mathcal{O}(1)$의 pullback이고 ([\[대수적 위상수학\] §분류공간, ⁋정리 8](/ko/math/algebraic_topology/classifying_spaces#thm8)) $\delta$는 pullback과 교환되므로, $H^2(\mathbb{P}^\infty,\mathbb{Z})\cong\mathbb{Z}$의 모든 원소는 $\delta([\mathcal{O}(1)])$의 정수배이다. 즉 $\delta([\mathcal{O}(1)])$은 generator이고, $\delta$의 부호를 이것이 hyperplane class가 되도록 정하면 naturality에 의하여 모든 line bundle에 대하여 $c_1(\mathcal{L})=\delta([\mathcal{L}])$이다.
+
+이제 $D=\divisor(s)=\sum_in_iD_i$를 prime divisor들의 일차결합으로 쓰면 $\mathcal{L}\cong\mathcal{O}_X(D)\cong\bigotimes_i\mathcal{O}_X(D_i)^{\otimes n_i}$이다. $c_1=\delta$는 group homomorphism이고 $[D]=\sum_in_i[D_i]$이므로, prime divisor $D$에 대하여 $c_1(\mathcal{O}_X(D))=[D]$임을 보이면 충분하다.
+
+$D$의 singular locus를 $S$라 하고 $X^\circ=X\setminus S$, $D^\circ=D\setminus S$라 하자. $S$는 $X$에서 complex codimension이 $2$ 이상인 closed algebraic subset이므로, $S\supseteq\operatorname{Sing}(S)\supseteq\cdots$를 작은 것부터 차례로 제거하면 각 단계에서 제거하는 것은 real codimension이 $4$ 이상인 closed submanifold이고, Thom isomorphism ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 2](/ko/math/algebraic_topology/characteristic_classes#thm2)) 에 의하여 degree $3$ 이하의 relative cohomology가 $0$이다. 따라서 restriction $H^2(X,\mathbb{Z})\rightarrow H^2(X^\circ,\mathbb{Z})$은 isomorphism이다. 한편 $D$가 irreducible이므로 $D^\circ$는 $X^\circ$의 connected closed complex submanifold이고, 그 tubular neighborhood에 excision과 Thom isomorphism을 적용하면 $H^2(X^\circ,X^\circ\setminus D^\circ;\mathbb{Z})\cong H^0(D^\circ;\mathbb{Z})\cong\mathbb{Z}$이다. 이 group의 원소는 $D^\circ$의 한 점을 transversal하게 지나는 작은 complex disk $\Delta$로의 restriction으로 결정되며, $H^2(\Delta,\Delta\setminus 0;\mathbb{Z})$의 양의 generator로 제한되는 원소를 $\eta$라 하면 cycle class $[D]$는 그 $X^\circ$로의 restriction이 $\eta$의 image인 class이다.
+
+$\sigma$를 $\divisor(\sigma)=D$인 $\mathcal{O}_X(D)$의 표준 section이라 하고 $L=\mathcal{O}_X(D)\vert_{X^\circ}$, $L_0=L\setminus 0(X^\circ)$이라 하자. $\sigma$는 morphism of pairs $(X^\circ,X^\circ\setminus D^\circ)\rightarrow(L,L_0)$을 정의하므로, $L$의 Thom class $u\in H^2(L,L_0;\mathbb{Z})$로부터 $\sigma^\ast u\in H^2(X^\circ,X^\circ\setminus D^\circ;\mathbb{Z})$를 얻는다. 국소 frame에 대하여 $\sigma$는 $D^\circ$의 국소방정식이고 $D^\circ$는 smooth하므로, $\sigma$를 위의 disk $\Delta$로 제한한 것은 원점에서 simple zero를 갖는 holomorphic function이다. 이는 원점 근방에서 방향을 보존하는 homeomorphism이므로 $\sigma^\ast u$의 $\Delta$로의 restriction은 양의 generator이고, 따라서 $\sigma^\ast u=\eta$이다. 그런데 $\sigma$는 $(x,t)\mapsto t\sigma(x)$를 통해 zero section과 homotopic하므로, $\sigma^\ast u$의 $H^2(X^\circ,\mathbb{Z})$에서의 image는 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3)의 Euler class $e(L)$이다. 즉 $e(L)$은 $[D]$의 $X^\circ$로의 restriction과 같다.
+
+남은 것은 line bundle의 Euler class가 $c_1$과 같다는 것이다. $\mathbb{P}^n$의 hyperplane은 smooth하므로, 위의 결과를 이에 적용하면 $e(\mathcal{O}(1))$은 hyperplane class이고 이는 $c_1(\mathcal{O}(1))$과 같다. Euler class와 $c_1$은 모두 pullback과 교환되고 모든 line bundle은 $\mathbb{P}^\infty$ 위의 $\mathcal{O}(1)$의 pullback이므로, 임의의 line bundle에 대하여 둘은 같다. 따라서 $c_1(\mathcal{O}_X(D))$와 $[D]$는 $X^\circ$ 위에서 같고, $H^2(X,\mathbb{Z})\rightarrow H^2(X^\circ,\mathbb{Z})$이 isomorphism이므로 $X$ 위에서도 같다. 좌변 $c_1(\mathcal{L})$은 $s$와 무관하므로 $[\divisor(s)]$ 또한 $s$의 선택에 의존하지 않는다.
 :::
 
 즉 line bundle의 $c_1$은 임의의 section의 영점 자리이며 그 class는 section 선택에 무관한데, 이것이 Chern class의 기하학적 원형이다. 대수적으로는 이 등식이 $A^1(X) = \mathrm{Pic}(X)$에서 성립하고, cycle class map을 거쳐 $H^2(X, \mathbb{Z})$로 보내진 것이 위의 명제이다. 같은 그림이 높은 rank로도 이어진다. Globally generated rank $r$ 다발 $\mathcal{E}$의 generic section $s$는 codimension $r$의 영점자리 $Z(s)$를 가지며 그 class가 top Chern class $c_r(\mathcal{E})$이다. 더 일반적으로 generic section $s_1, \ldots, s_{r-p+1}$을 택하면, 이들이 fiber에서 일차종속이 되는 점들의 자리인 *degeneracy locus*는 codimension $p$의 cycle이고 그 class가 $c_p(\mathcal{E})$이다 ([Ful]). 요컨대 $c_p(\mathcal{E})$는 $\mathcal{E}$가 $r-p+1$개의 독립 section을 갖지 못하게 하는 obstruction을 재는 cycle이다.
@@ -60,7 +70,7 @@ Line bundle의 tensor product·쌍대는 $c_1$과 다음과 같이 잘 맞물린
 :::
 
 ::: 증명
-Line bundle은 transition cocycle로 $H^1(X, \mathcal{O}_X^{\ast})$의 원소를 주며, tensor product는 cocycle의 곱(즉 $H^1$에서의 덧셈)에, dual은 역원에 대응한다. [명제 2](#prop2){: data-lid="5aogd" }의 $c_1 = \delta$는 group homomorphism $H^1(X, \mathcal{O}_X^{\ast}) \rightarrow H^2(X, \mathbb{Z})$이므로 곱을 합으로, 역원을 음수로 보낸다. 따라서 1과 2가 성립한다. Divisor의 언어로도 같은 결론을 얻는다. $\mathcal{L} = \mathcal{O}_X(D)$, $\mathcal{M} = \mathcal{O}_X(E)$이면 $\mathcal{L} \otimes \mathcal{M} = \mathcal{O}_X(D+E)$, $\mathcal{L}^{\vee} = \mathcal{O}_X(-D)$이므로 [명제 2](#prop2){: data-lid="p63be" }로부터 $c_1$이 더해지고 부호가 뒤집힌다.
+Complex-valued continuous function들의 sheaf를 $\mathcal{C}_X$라 하자. Line bundle은 transition cocycle로 $H^1(X, \mathcal{C}_X^{\ast})$의 원소를 주며, tensor product는 cocycle의 곱(즉 $H^1$에서의 덧셈)에, dual은 역원에 대응한다. [명제 2](#prop2){: data-lid="5aogd" }의 증명에서 본 $c_1 = \delta$는 group homomorphism $H^1(X, \mathcal{C}_X^{\ast}) \rightarrow H^2(X, \mathbb{Z})$이므로 곱을 합으로, 역원을 음수로 보낸다. 따라서 1과 2가 성립한다. $X$가 smooth variety이면 divisor의 언어로도 같은 결론을 얻는다. $\mathcal{L} = \mathcal{O}_X(D)$, $\mathcal{M} = \mathcal{O}_X(E)$이면 $\mathcal{L} \otimes \mathcal{M} = \mathcal{O}_X(D+E)$, $\mathcal{L}^{\vee} = \mathcal{O}_X(-D)$이므로 [명제 2](#prop2){: data-lid="p63be" }로부터 $c_1$이 더해지고 부호가 뒤집힌다.
 :::
 
 이처럼 line bundle에서는 $c_1$이 $\mathrm{Pic}(X) \rightarrow H^2(X, \mathbb{Z})$의 group homomorphism으로 완전히 이해된다. 일반적인 vector bundle은 line bundle들의 direct sum으로 분해되지 않지만, 이는 실계수 다항식이 실수 위에서는 인수분해되지 않아도 복소수로 올라가면 일차식들로 쪼개지는 것과 같다. 다음의 splitting principle은 이 *extension*의 기하학적 버전으로, 임의의 다발의 Chern class 계산을 line bundle의 경우로 환원해 준다.
@@ -78,7 +88,11 @@ $$H^{\ast}(\mathbb{P}(\mathcal{E})) \cong H^{\ast}(X)[\xi] / \bigl(\xi^r + \pi^{
 :::
 
 ::: 증명
-각 fiber $\pi^{-1}(x) \cong \mathbb{P}^{r-1}$ 위에서 $\xi$는 hyperplane class로 제한되므로, $1, \xi, \ldots, \xi^{r-1}$은 fiber cohomology $H^{\ast}(\mathbb{P}^{r-1})$의 basis로 제한된다. Leray–Hirsch 정리 ([BT])에 의해 $H^{\ast}(\mathbb{P}(\mathcal{E}))$는 이들을 free basis로 하는 $H^{\ast}(X)$-module이고, 따라서 $\pi^{\ast}$은 단사이다. 한편 $\xi^r$은 이 basis로 유일하게 전개되며, 그 전개에 나타나는 계수를 $-\pi^{\ast}c_i(\mathcal{E})$로 두는 것이 Grothendieck의 방식대로 Chern class의 정의와 일치한다. 따라서 위의 관계식을 얻는다.
+각 fiber $\pi^{-1}(x) \cong \mathbb{P}^{r-1}$ 위에서 $\xi$는 hyperplane class로 제한되므로, $1, \xi, \ldots, \xi^{r-1}$은 fiber cohomology $H^{\ast}(\mathbb{P}^{r-1})$의 basis로 제한된다. [\[대수적 위상수학\] §사영다발과 Leray–Hirsch 정리, ⁋정리 1](/ko/math/algebraic_topology/projective_bundles#thm1)에 의해 $H^{\ast}(\mathbb{P}(\mathcal{E}))$는 이들을 free basis로 하는 $H^{\ast}(X)$-module이고, 따라서 $\pi^{\ast}$은 단사이다. 한편 tautological line bundle $\mathcal{O}_\mathcal{E}(-1)\subseteq\pi^\ast\mathcal{E}$의 quotient를 $\mathcal{Q}$라 하면 Whitney 공식에 의하여
+
+$$c(\mathcal{Q})=\pi^\ast c(\mathcal{E})(1-\xi)^{-1}=\pi^\ast c(\mathcal{E})(1+\xi+\xi^2+\cdots)$$
+
+이고, $\mathcal{Q}$의 rank는 $r-1$이므로 이 식의 degree $2r$ 성분 $\sum_{i=0}^r\pi^\ast c_i(\mathcal{E})\xi^{r-i}$은 $0$이다. 이것이 위의 관계식이고, $1,\xi,\ldots,\xi^{r-1}$이 free basis이므로 다른 관계식은 없다.
 :::
 
 ::: 명제 5 (Splitting principle)
@@ -99,9 +113,9 @@ Splitting principle의 핵심은 $f^{\ast}$이 단사라는 점이다. $Y$는 $X
 :::
 
 ::: 증명
-**존재성.** [명제 4](#prop4){: data-lid="c45d8" }의 관계식 $\xi^r + \pi^{\ast}c_1\xi^{r-1} + \cdots + \pi^{\ast}c_r = 0$을 $c_i(\mathcal{E})$의 정의로 삼으면 (Grothendieck), 이렇게 얻은 $c_i$가 세 공리를 모두 만족함을 확인할 수 있다 ([BT]).
+**존재성.** [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 6](/ko/math/algebraic_topology/characteristic_classes#def6)에서 Euler class를 이용하여 $c_i(\mathcal{E})$를 구성하였고, 이들은 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋명제 7](/ko/math/algebraic_topology/characteristic_classes#prop7)과 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 9](/ko/math/algebraic_topology/characteristic_classes#thm9)에 의하여 naturality와 Whitney 공식을 만족한다. 또 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 11](/ko/math/algebraic_topology/characteristic_classes#ex11)에 의하여 $c_1(\mathcal{O}(1))$은 hyperplane class이므로 normalization도 성립한다. Grothendieck의 방식으로는 $\xi^r$을 $1,\xi,\ldots,\xi^{r-1}$로 전개하여 얻는 관계식 $\xi^r + \pi^{\ast}c_1\xi^{r-1} + \cdots + \pi^{\ast}c_r = 0$의 계수를 $c_i(\mathcal{E})$의 정의로 삼으며, [명제 4](#prop4){: data-lid="c45d8" }에 의하여 이는 같은 class를 준다.
 
-**유일성.** 공리를 만족하는 두 이론 $c, c'$가 있다 하자. 먼저 line bundle에서는 둘이 일치한다. 임의의 line bundle $\mathcal{L}$은 classifying space $\mathbb{P}^{\infty}$로의 연속사상 $g: X \rightarrow \mathbb{P}^{\infty}$에 대해 $\mathcal{L} = g^{\ast}\mathcal{O}(1)$의 꼴이고, naturality와 normalization에 의해 $c_1(\mathcal{L}) = g^{\ast}c_1(\mathcal{O}(1)) = c_1'(\mathcal{L})$이기 때문이다. 일반 $\mathcal{E}$에 대해서는 [명제 5](#prop5){: data-lid="m8ml4" }로 $f^{\ast}\mathcal{E} = \bigoplus_i \mathcal{L}_i$이고 $f^{\ast}$이 단사인 $f: Y \rightarrow X$를 택하면, Whitney 공식과 normalization으로
+**유일성.** 공리를 만족하는 두 이론 $c, c'$가 있다 하자. 먼저 line bundle에서는 둘이 일치한다. 임의의 line bundle $\mathcal{L}$은 classifying space $\mathbb{P}^{\infty}$로의 연속함수 $g: X \rightarrow \mathbb{P}^{\infty}$에 대해 $\mathcal{L} = g^{\ast}\mathcal{O}(1)$의 꼴이고 ([\[대수적 위상수학\] §분류공간, ⁋정리 8](/ko/math/algebraic_topology/classifying_spaces#thm8)), naturality와 normalization에 의해 $c_1(\mathcal{L}) = g^{\ast}c_1(\mathcal{O}(1)) = c_1'(\mathcal{L})$이기 때문이다. 일반 $\mathcal{E}$에 대해서는 [명제 5](#prop5){: data-lid="m8ml4" }로 $f^{\ast}\mathcal{E} = \bigoplus_i \mathcal{L}_i$이고 $f^{\ast}$이 단사인 $f: Y \rightarrow X$를 택하면, Whitney 공식과 normalization으로
 
 $$f^{\ast}c(\mathcal{E}) = \prod_i \bigl(1 + c_1(\mathcal{L}_i)\bigr) = f^{\ast}c'(\mathcal{E})$$
 
@@ -120,7 +134,7 @@ $$c_\t(\mathcal{E}) = \prod_{i=1}^r (1 + x_i\t)$$
 이며, 따라서 $c_k(\mathcal{E})$는 $x_1, \ldots, x_r$의 $k$차 elementary symmetric polynomial이다.
 :::
 
-Chern root $x_i$ 자체는 $Y$ 위에서만 정의되지만, $c_k(\mathcal{E})$는 이들의 대칭함수이므로 $x_i$의 선택과 순서에 무관하게 $H^{\ast}(X)$로 내려온다. 즉 Chern class를 *root*로 분해해 다항식처럼 다루되, 대칭함수만 취해 $X$로 되돌아오는 것이다. 한편 Chern polynomial의 한 가지 불편은 direct sum이 곱으로 나타난다는 점인데(Whitney), 곱을 합으로 바꾸는 $\exp$를 사용하면 이를 덧셈으로 정리할 수 있다.
+Chern root $x_i$ 자체는 $Y$ 위에서만 정의되지만, $c_k(\mathcal{E})$는 이들의 대칭함수이므로 $x_i$의 선택과 순서에 무관하게 $H^{\ast}(X)$로 내려온다. 즉 Chern class를 *root*로 분해해 다항식처럼 다루되, 대칭함수만 취해 $X$로 되돌아오는 것이다. 한편 Whitney 공식에서 direct sum은 total Chern class의 곱으로 나타난다. Chern root들의 곱 대신 합 $\sum_i e^{x_i}$를 취하면 direct sum은 덧셈으로 옮겨지고, $e^{x+y}=e^xe^y$이므로 tensor product는 곱으로 옮겨진다.
 
 ::: 정의 8
 Chern root $x_1, \ldots, x_r$를 갖는 vector bundle $\mathcal{E}$의 *Chern character<sub>천 지표</sub>*를
@@ -151,7 +165,7 @@ $$\chern(\mathcal{E} \otimes \mathcal{F}) = \sum_{i,j} e^{x_i + y_j} = \Bigl(\su
 이다. 두 등식 모두 $f^{\ast}$이 단사이므로 원래 공간 $X$에서 성립한다.
 :::
 
-이 성질 덕분에 Chern character는 vector bundle들의 Grothendieck group에서 cohomology로 가는 ring homomorphism을 주며, 이것이 Riemann–Roch 류의 정리에서 Chern character가 자연스러운 언어가 되는 이유이다.
+Vector bundle들의 isomorphism class로 생성되는 free abelian group을, short exact sequence $0\rightarrow\mathcal{E}'\rightarrow\mathcal{E}\rightarrow\mathcal{E}''\rightarrow0$마다 $[\mathcal{E}]=[\mathcal{E}']+[\mathcal{E}'']$로 두어 얻은 group을 *Grothendieck group*이라 하며, 여기에 tensor product가 ring 구조를 준다. 위의 성질에 의하여 Chern character는 이 ring에서 $H^\bullet(X,\mathbb{Q})$로의 ring homomorphism을 주며, 이것이 Riemann–Roch 류의 정리에서 Chern character가 자연스러운 언어가 되는 이유이다.
 
 ## 접다발의 천 특성류와 Euler characteristic
 
@@ -166,7 +180,7 @@ $$\rchi_{\mathrm{top}}(X) = \int_X c_n(T_X)$$
 :::
 
 ::: 증명
-Top Chern class $c_n(T_X)$는 complex rank $n$ vector bundle $T_X$를 rank $2n$ oriented real vector bundle로 보았을 때의 Euler class $e(T_X)$와 일치한다. Euler class의 적분은 generic section의 영점 수를 부호와 함께 센 것이고, $T_X$의 generic section은 generic vector field이므로 그 영점 수는 Poincaré–Hopf 정리에 의해 $\rchi_{\mathrm{top}}(X)$와 같다. 따라서 $\int_X c_n(T_X) = \int_X e(T_X) = \rchi_{\mathrm{top}}(X)$이다. 위상적 논증의 자세한 내용은 [BT]로 미룬다.
+Top Chern class $c_n(T_X)$는 complex rank $n$ vector bundle $T_X$를 rank $2n$ oriented real vector bundle로 보았을 때의 Euler class $e(T_X)$와 일치한다. Euler class의 적분은 generic section의 영점 수를 부호와 함께 센 것이고, $T_X$의 generic section은 generic vector field이므로 그 영점 수는 Poincaré–Hopf 정리에 의해 $\rchi_{\mathrm{top}}(X)$와 같다. 따라서 $\int_X c_n(T_X) = \int_X e(T_X) = \rchi_{\mathrm{top}}(X)$이다.
 :::
 
 ::: 예시 11

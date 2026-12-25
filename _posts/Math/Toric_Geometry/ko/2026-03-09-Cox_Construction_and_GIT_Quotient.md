@@ -47,7 +47,7 @@ Categorical quotient $\varphi: X \rightarrow Y$가 *geometric quotient<sub>기�
 Geometric quotient는 통상 $Y = X/G$로 표기하며, $Y$의 점은 정확히 $X$의 $G$-orbit과 일대일 대응한다. Categorical quotient는 closure가 서로 만나는 orbit들을 한 점으로 묶지만 ([명제 3](#prop3){: data-lid="bxt9h" }), geometric quotient는 모든 orbit을 분리한다. 직관적으로 두 개념 사이의 간극은 $X$ 안에 *다른 orbit의 closure에 포함되는 orbit*이 있을 때 발생한다.
 
 ::: 명제 3
-Reductive group $G$가 affine variety $X = \Spec A$ 위에 작용한다고 하자. 그러면 invariant subring
+Reductive group $G$가 affine variety $X = \Spec A$ 위에 작용한다고 하자. 그럼 invariant subring
 
 $$A^G = \{a \in A \mid g \cdot a = a \text{ for all } g \in G\} \subseteq A$$
 
@@ -55,22 +55,35 @@ $$A^G = \{a \in A \mid g \cdot a = a \text{ for all } g \in G\} \subseteq A$$
 
 $$\varphi : X \rightarrow X /\!/ G := \Spec(A^G)$$
 
-는 categorical quotient이다. 더욱이 두 점 $x, x' \in X$가 $\varphi$에 의해 같은 image를 가질 필요충분조건은 두 orbit closure $\overline{G\cdot x}$와 $\overline{G\cdot x'}$가 교차하는 것이다.
+는 categorical quotient이다. 더욱이 다음이 성립한다. 
+
+1. $\varphi$는 surjective이고, $X$의 임의의 $G$-invariant closed subset의 image는 닫혀 있다. 
+2. 두 점 $x, x' \in X$가 $\varphi$에 의해 같은 image를 가질 필요충분조건은 두 orbit closure $\overline{G\cdot x}$와 $\overline{G\cdot x'}$가 교차하는 것이다.
 :::
 
 ::: 증명
-$A^G$의 finite generation은 *Hilbert finiteness theorem*의 결과이다. $G$가 reductive, 곧 모든 유한차원 representation이 완전가약(completely reducible)인 group이므로 모든 rational $G$-module 또한 완전가약이고, 그 결과 $A$는 trivial한 invariant 성분과 그 보충 $G$-불변 부분공간 $A_0$로 분해된다:
+$A^G$의 finite generation은 *Hilbert finiteness theorem*의 결과이다. $G$가 reductive, 곧 모든 유한차원 representation이 완전가약(completely reducible)인 group이므로 모든 rational $G$-module 또한 완전가약이고, 그 결과 $A$는 $A^G$와, 자명하지 않은 irreducible subrepresentation들의 합 $A_0$로 분해된다:
 
 $$A = A^G \oplus A_0.$$
 
-이로부터 $A^G$ 방향으로의 *Reynolds operator* $R: A \rightarrow A^G$가 정의된다. Reynolds operator는 $A^G$-module homomorphism이며 $A^G$ 위에서 항등이다. 이를 이용하면 임의의 $G$-invariant ideal $I \subseteq A$의 inverse image와 $R(I) = I \cap A^G$의 관계로부터 $A^G$의 ideal에 관한 ascending chain condition이 $A$의 그것에서 따라나오므로, $A$가 Noetherian이면 $A^G$도 Noetherian이다. 더 강한 finite generation은 $A$가 finitely generated $\mathbb{C}$-algebra일 때 $A^G$가 적당한 $G$-stable finitely generated subalgebra의 invariants와 일치함을 보임으로써 얻어진다 ([Mum] §1.1 또는 [New] §3.4).
+이로부터 $A^G$ 방향으로의 *Reynolds operator* $R: A \rightarrow A^G$가 정의된다. $A^G$의 원소를 곱하는 것은 $G$-equivariant이므로 $A_0$를 보존하고, 따라서 Reynolds operator는 $A^G$-module homomorphism이며 $A^G$ 위에서 항등이다. 또 $G$-invariant ideal $I\subseteq A$도 같은 방식으로 분해되므로 $R(I)=I\cap A^G$이다. 
 
-이제 $\varphi$의 categorical quotient 성질을 본다. $G$-invariant morphism $f: X \rightarrow Z = \Spec B$가 주어지면 이에 대응하는 ring homomorphism $f^\sharp: B \rightarrow A$의 image는 $G$-invariant element로 이루어지므로 $A^G$에 포함된다. 따라서 $f^\sharp$는 $B \rightarrow A^G$를 거쳐 분해되고, 이는 $f$가 $\varphi$를 통해 유일하게 분해됨을 뜻한다. 일반적인 $Z$에 대해서는 affine cover로 환원하면 동일한 결론이 따른다.
+이제 $J\subseteq A^G$가 ideal이라 하자. $a\in JA\cap A^G$를 $a=\sum j_ia_i$ ($j_i\in J$, $a_i\in A$)로 적으면 $a=R(a)=\sum j_iR(a_i)\in J$이므로 $JA\cap A^G=J$이다. 그럼 $J\mapsto JA$는 $A^G$의 ideal들에서 $A$의 ideal들로의, inclusion을 보존하는 injective map이므로, $A$가 Noetherian이면 $A^G$도 Noetherian이다. 이제 $A$의 generator들을 포함하는 유한차원 $G$-stable subspace $V \subseteq A$를 잡으면 $G$-equivariant surjection $\operatorname{Sym} V \rightarrow A$를 얻고, 완전가약성에 의해 $(\operatorname{Sym} V)^G \rightarrow A^G$도 surjective이다. 앞의 논증을 $\operatorname{Sym} V$에 적용하면 $(\operatorname{Sym} V)^G$는 $0$차 성분이 $\mathbb{C}$인 graded Noetherian ring이므로 finitely generated $\mathbb{C}$-algebra이고, 따라서 그 image인 $A^G$도 그러하다.
 
-두 점이 같은 image를 가질 조건을 보인다. 두 orbit closure가 교차하면 그 교집합 위에서 모든 $G$-invariant 함수는 두 점에서 같은 값을 가지므로, 임의의 $f \in A^G$에 대해 $f(x) = f(x')$이다. 역으로 $\overline{G \cdot x} \cap \overline{G \cdot x'} = \emptyset$이라 가정하자. 두 closed $G$-불변 부분집합이 disjoint이므로 그 ideal들 $I_x, I_{x'} \subseteq A$에 대해 $I_x + I_{x'} = A$이다. Reductivity로부터 $I_x^G + I_{x'}^G = A^G$가 성립하며, 이로부터 $f(x) = 0$, $f(x') = 1$인 $f \in A^G$가 존재한다. 따라서 $\varphi(x) \ne \varphi(x')$이다.
+나머지 주장들은 다음의 관찰에서 나온다. $X_1,\ldots,X_r$이 $X$의 $G$-invariant closed subset이고 $\bigcap X_i=\emptyset$이라 하자. 이들의 ideal $I_1,\ldots,I_r$은 $G$-invariant이고 $\sum I_i=A$이므로, $1=\sum b_i$를 만족하는 $b_i\in I_i$들이 존재한다. 여기에 $R$을 적용하고 $a_i=R(b_i)\in I_i\cap A^G$라 하면
+
+$$1=\sum_{i=1}^ra_i,\qquad a_i\in A^G,\qquad a_i\vert_{X_i}=0\tag{1}$$
+
+이다. 
+
+우선 첫째 주장을 보이자. $\mathfrak{m}$이 $A^G$의 maximal ideal이면 $\mathfrak{m}A\cap A^G=\mathfrak{m}$이므로 $\mathfrak{m}A\neq A$이고, $\mathfrak{m}A$를 포함하는 $A$의 maximal ideal에 해당하는 점이 $\varphi$에 의해 $\mathfrak{m}$으로 옮겨진다. 따라서 $\varphi$는 surjective이다. $W\subseteq X$가 $G$-invariant closed subset이고 $y\not\in\varphi(W)$라 하면, $W$와 $\varphi^{-1}(y)$는 서로소인 $G$-invariant closed subset이다. 식 (1)에 의해 $W$에서 $0$이고 $\varphi^{-1}(y)$에서 $1$인 $a\in A^G$가 존재하고, $a$를 $\Spec(A^G)$ 위의 함수로 보면 $\varphi(W)$에서 $0$이고 $y$에서 $1$이므로 $y\not\in\overline{\varphi(W)}$이다. 따라서 $\varphi(W)$는 닫혀 있다. 
+
+둘째 주장에서, $a\in A^G$는 각 orbit closure 위에서 상수이므로 두 orbit closure가 교차하면 모든 $a\in A^G$에 대해 $a(x)=a(x')$이고, 따라서 $\varphi(x)=\varphi(x')$이다. 역으로 $\overline{G \cdot x} \cap \overline{G \cdot x'} = \emptyset$이면 식 (1)에 의해 $a(x) = 0$, $a(x') = 1$인 $a \in A^G$가 존재하므로 $\varphi(x) \ne \varphi(x')$이다.
+
+마지막으로 $\varphi$가 categorical quotient임을 보인다. $\varphi$가 $G$-invariant인 것은 자명하다. $G$-invariant morphism $f: X \rightarrow Z$가 주어졌다 하자. $\varphi$가 surjective이므로 $f=\tilde{f}\circ\varphi$를 만족하는 $\tilde{f}$는 많아야 하나이고, 이는 $\Spec(A^G)$를 그 열린집합으로 바꾸어도 마찬가지이다. 만일 $Z=\Spec B$가 affine이면 $f$에 대응하는 ring homomorphism $B\rightarrow A$의 image는 $G$-invariant element로 이루어지므로 $A^G$에 포함되고, $B\rightarrow A^G$가 $\tilde{f}$를 정의한다. 일반적인 $Z$에 대해서는 유한한 affine open cover $\{V_i\}$를 택하고 $X_i=X\setminus f^{-1}(V_i)$라 하자. $X_i$들은 $G$-invariant closed subset이고 $\bigcap X_i=\emptyset$이므로 식 (1)의 $a_i\in A^G$들을 얻는다. $\sum a_i=1$이므로 $\Spec(A^G)$는 열린집합 $\Spec((A^G)_{a_i})$들로 덮이고, $a_i\vert_{X_i}=0$이므로 $\Spec(A_{a_i})\subseteq f^{-1}(V_i)$이다. 분해 $A=A^G\oplus A_0$를 localize하면 $(A_{a_i})^G=(A^G)_{a_i}$이므로, affine인 경우에 의해 $f\vert_{\Spec(A_{a_i})}:\Spec(A_{a_i})\rightarrow V_i$는 $\Spec((A^G)_{a_i})$를 지나 분해된다. 이렇게 얻은 morphism들은 유일성에 의해 교집합 위에서 일치하므로 $\tilde{f}:\Spec(A^G)\rightarrow Z$로 이어붙는다.
 :::
 
-여기서 얻은 $\Spec(A^G)$를 $G$-action의 *affine GIT quotient*라 부른다. 위 명제의 두 번째 부분이 categorical quotient와 geometric quotient의 차이를 정량화한다. 즉 $X/\!/G$의 한 점은 $X$의 *$G$-orbit들의 equivalence class*에 대응하되, 그 동치관계는 *orbit closure가 사슬로 연결됨*이다. 모든 orbit이 이미 닫혀 있다면 이 equivalence class는 곧 orbit 자체이고 이 경우 categorical quotient는 geometric quotient가 된다.
+여기서 얻은 $\Spec(A^G)$를 $G$-action의 *affine GIT quotient*라 부른다. 위 명제의 두 번째 부분이 categorical quotient와 geometric quotient의 차이를 정량화한다. 즉 $X/\!/G$의 한 점은 $X$의 *$G$-orbit들의 equivalence class*에 대응하되, 그 동치관계는 *orbit closure가 서로 만나는 것*이다. 모든 orbit이 이미 닫혀 있다면 이 equivalence class는 곧 orbit 자체이고 이 경우 categorical quotient는 geometric quotient가 된다. 실제로 [정의 2](#def2)의 첫째 조건은 [명제 3](#prop3)의 둘째 결과에서 나온다. 둘째 조건의 경우, $\varphi^{-1}(U)$가 열려 있으면 그 여집합은 $G$-invariant closed subset이고 $\varphi$가 surjective이므로 그 image는 $U$의 여집합이며, 이는 [명제 3](#prop3)의 첫째 결과에 의해 닫혀 있다. 셋째 조건은 모든 $a\in A^G$에 대해 $(A_a)^G=(A^G)_a$인 것이다.
 
 ::: 참고 4
 명제의 finite generation 부분은 $G$가 reductive라는 가정을 본질적으로 사용한다. Nagata는 unipotent group의 action에 대해 invariant ring이 finitely generated가 아닐 수 있음을 보여 Hilbert의 14번째 문제의 반례를 제시하였다. 본 글에서 $G$를 reductive로 제한하는 것은 단순한 편의가 아니라 GIT가 성립하기 위한 핵심 가정이다.
@@ -140,7 +153,7 @@ Toric variety $X_\Sigma$의 *homogeneous coordinate ring<sub>동차 좌표환</s
 $$S = \mathbb{C}[\x_\rho \mid \rho \in \Sigma(1)].$$
 :::
 
-Cox ring $S$는 polynomial ring이므로 특히 UFD이다. 이로써 toric variety의 coordinate ring은 일반 variety보다 훨씬 단순한 형태로 인코딩된다 — 실제로 toric variety가 아닌 일반 variety에 대해서도 Cox ring을 정의할 수 있으나, polynomial ring이 되는 것은 toric의 경우뿐이다.
+Cox ring $S$는 polynomial ring이므로 특히 UFD이다. 이로써 toric variety의 coordinate ring은 일반 variety보다 훨씬 단순한 형태로 인코딩된다. 실제로 divisor class group이 finitely generated free abelian group인 smooth projective variety에 대해서도 Cox ring을 정의할 수 있으나, 그 가운데 Cox ring이 polynomial ring이 되는 것은 toric variety뿐임이 알려져 있다.
 
 이제 $S$ 위의 grading을 도입한다. [§토러스 인자와 선다발, ⁋정의 1](/ko/math/toric_geometry/toric_divisors#def1){: data-lid="1jcbv" }에서 살펴본 torus-invariant prime divisor $D_\rho$에 대해, [§토러스 인자와 선다발, ⁋명제 4](/ko/math/toric_geometry/toric_divisors#prop4){: data-lid="zgsgx" }에서 우리는 Weil divisor class group $\Cl(X_\Sigma)$가 exact sequence
 
@@ -179,22 +192,32 @@ Toric variety $X_\Sigma$는 $\mathbb{C}^{\Sigma(1)} \setminus Z(\Sigma)$에 대�
 
 $$X_\Sigma \cong (\mathbb{C}^{\Sigma(1)} \setminus Z(\Sigma)) /\!/ G$$
 
-로 나타난다. 더욱이 $\Sigma$가 *simplicial* fan일 때 — 즉 각 cone이 그 차원만큼의 $\mathbb{R}$-linearly independent한 ray generator로 생성될 때 — 이 quotient는 geometric quotient가 된다.
+로 나타난다. 더욱이 이 quotient가 geometric quotient인 것은 $\Sigma$가 *simplicial* fan인 것, 즉 각 cone이 $\mathbb{R}$-linearly independent한 ray generator들로 생성되는 것과 동치이다. 
 :::
 
 ::: 증명
 Cox의 원래 논문의 증명을 따라간다. 먼저 $G$가 $\mathbb{C}^{\Sigma(1)} \setminus Z(\Sigma)$ 위에 잘 정의된 action을 가짐을 본다: $Z(\Sigma)$는 coordinate subspace들의 union이며 $G$의 action은 $(\mathbb{C}^\ast)^{\Sigma(1)}$의 action으로부터 유도된 diagonal action이므로 coordinate subspace들을 보존한다.
 
-각 cone $\sigma \in \Sigma$에 대해 $U_\sigma = \Spec \mathbb{C}[\sigma^\vee \cap M]$는 toric variety의 affine chart이다. 이제 $\hat{\x}_\sigma$에 의해 localize한 ring $S_{\hat{\x}_\sigma}$의 $0$차 부분 $(S_{\hat{\x}_\sigma})^{(0)}$은 $G$-invariant element들로 구성되며, Cox는 이것이 $\mathbb{C}[\sigma^\vee \cap M]$와 isomorphic함을 보였다:
+각 cone $\sigma \in \Sigma$에 대해 $U_\sigma = \Spec \mathbb{C}[\sigma^\vee \cap M]$는 toric variety의 affine chart이다. 또
 
-$$(S_{\hat{\x}_\sigma})^{(0)} \cong \mathbb{C}[\sigma^\vee \cap M].$$
+$$W_\sigma=\{x\in\mathbb{C}^{\Sigma(1)}\mid\hat{\x}_\sigma(x)\neq0\}=\Spec S_{\hat{\x}_\sigma}$$
 
-이로부터 $U_\sigma$가 $\mathbb{C}^{\Sigma(1)} \setminus Z(\Sigma)$의 $G$-invariant open subset에 대한 quotient로 얻어진다. 이러한 affine chart들이 fan의 조합론에 따라 적절히 glueing되어 전체 $X_\Sigma$가 categorical quotient로서 얻어진다.
+라 하면 이는 $G$-invariant open subset이고, $Z(\Sigma)$의 정의에 의해 $W_\sigma$들의 합집합이 $\mathbb{C}^{\Sigma(1)}\setminus Z(\Sigma)$이다. $W_\sigma$는 $\rho\not\subseteq\sigma$인 모든 $\rho$에 대해 $\x_\rho\neq 0$인 점들의 집합이므로, $W_\sigma\cap W_{\sigma'}=W_{\sigma\cap\sigma'}$이다. 
 
-Simplicial인 경우, 각 cone이 simplicial이므로 local chart $U_\sigma$에 대한 action의 stabilizer가 유한군이 되어 ([명제 3](#prop3){: data-lid="rjnto" }의 orbit closure 기준이 단순화됨) geometric quotient가 된다. 역으로 geometric quotient이려면 stabilizer가 유한해야 하고, 이는 각 cone이 simplicial임을 의미한다.
+우선 $(S_{\hat{\x}_\sigma})^G$를 계산하자. $G$는 $S_{\hat{\x}_\sigma}$의 monomial $\prod_\rho\x_\rho^{a_\rho}$에 class $[\sum_\rho a_\rho D_\rho]$가 정의하는 $G=\Hom_\mathbb{Z}(\Cl(X_\Sigma),\mathbb{C}^\ast)$의 character 또는 그 역으로 작용한다. $\Cl(X_\Sigma)$가 finitely generated이므로 그 원소가 정의하는 character가 자명한 것은 그 원소가 $0$인 것과 동치이고, 따라서 $(S_{\hat{\x}_\sigma})^G$는 $0$차 부분 $(S_{\hat{\x}_\sigma})^{(0)}$이다. 위의 exact sequence에 의해 $\sum_\rho a_\rho D_\rho$의 class가 $0$인 것은 적당한 $m\in M$에 대해 $a_\rho=\langle m,u_\rho\rangle$인 것이고, 이러한 $m$은 유일하다. 한편 $\prod_\rho\x_\rho^{a_\rho}$가 $S_{\hat{\x}_\sigma}$에 속하는 것은 $\rho\subseteq\sigma$인 모든 $\rho$에 대해 $a_\rho\geq 0$인 것이다. $\sigma$는 $\rho\subseteq\sigma$인 $u_\rho$들로 생성되므로, $a_\rho=\langle m,u_\rho\rangle$일 때 이 조건은 $m\in\sigma^\vee$와 같다. 따라서 $\rchi^m\mapsto\prod_\rho\x_\rho^{\langle m,u_\rho\rangle}$은 isomorphism
+
+$$\mathbb{C}[\sigma^\vee \cap M]\cong(S_{\hat{\x}_\sigma})^{(0)}=(S_{\hat{\x}_\sigma})^G\tag{2}$$
+
+을 정의한다. $G$는 $(\mathbb{C}^\ast)^{\Sigma(1)}$의 closed subgroup이고, 그 유한차원 representation은 character들의 direct sum이므로 reductive이다. 그럼 [명제 3](#prop3){: data-lid="rjnto" }에 의해 식 (2)가 정의하는 $\varphi_\sigma:W_\sigma\rightarrow U_\sigma$는 categorical quotient이다. 
+
+이제 $\varphi_\sigma$들을 이어붙이자. $\tau$가 $\sigma$의 face이면 [§아핀 토릭 다양체, ⁋명제 13](/ko/math/toric_geometry/affine_toric_varieties#prop13)에 의해 $\tau=\sigma\cap u^\perp$인 $u\in\sigma^\vee\cap M$에 대해 $U_\tau=\{\rchi^u\neq0\}\subseteq U_\sigma$이다. $\rchi^u$에 대응하는 monomial $\prod_\rho\x_\rho^{\langle u,u_\rho\rangle}$에서 $\rho\subseteq\sigma$인 $\x_\rho$의 지수는 $0$ 이상이고, 이것이 양수인 것은 $\rho\not\subseteq\tau$인 것과 동치이다. 따라서 $\varphi_\sigma^{-1}(U_\tau)=W_\tau$이고, 식 (2)는 $\sigma$와 $\tau$에 대해 같은 식으로 주어지므로 $\varphi_\sigma\vert_{W_\tau}=\varphi_\tau$이다. 임의의 두 cone $\sigma,\sigma'$에 대해 $\sigma\cap\sigma'$은 둘의 face이고 $U_\sigma\cap U_{\sigma'}=U_{\sigma\cap\sigma'}$이므로, $\varphi_\sigma$들은 $\varphi^{-1}(U_\sigma)=W_\sigma$를 만족하는 morphism $\varphi:\mathbb{C}^{\Sigma(1)}\setminus Z(\Sigma)\rightarrow X_\Sigma$로 이어붙는다. $f:\mathbb{C}^{\Sigma(1)}\setminus Z(\Sigma)\rightarrow Z$가 $G$-invariant morphism이면 각 $f\vert_{W_\sigma}$는 유일한 $\tilde{f}_\sigma:U_\sigma\rightarrow Z$를 통해 분해되고, $\varphi_{\sigma\cap\sigma'}$에 대한 유일성에 의해 $\tilde{f}_\sigma$와 $\tilde{f}_{\sigma'}$은 $U_{\sigma\cap\sigma'}$ 위에서 일치한다. 따라서 이들은 $f=\tilde{f}\circ\varphi$를 만족하는 유일한 $\tilde{f}:X_\Sigma\rightarrow Z$를 정의하고, $\varphi$는 categorical quotient이다. 
+
+$\Sigma$가 simplicial이라 하자. [정의 2](#def2)의 조건들은 각 $\varphi_\sigma:W_\sigma\rightarrow U_\sigma$에 대해 확인하면 충분하고, [명제 3](#prop3) 뒤에서 본 것과 같이 이를 위해서는 $W_\sigma$의 모든 $G$-orbit이 $W_\sigma$에서 닫혀 있음을 보이면 된다. $g=(g_\rho)\in(\mathbb{C}^\ast)^{\Sigma(1)}$이 $G$에 속하는 것은 모든 $m\in M$에 대해 $\prod_\rho g_\rho^{\langle m,u_\rho\rangle}=1$인 것이다. $x\in W_\sigma$의 stabilizer에 속하는 $g$는 $\rho\not\subseteq\sigma$일 때 $g_\rho=1$을 만족한다. $\rho\subseteq\sigma$인 $u_\rho$들은 linearly independent이므로, 이러한 $\rho$ 각각에 대해 $k=\langle m,u_\rho\rangle>0$이고 $\sigma$의 다른 ray generator 위에서 $0$인 $m\in M$이 존재하고, 이 $m$에 대한 위의 조건은 $g_\rho^k=1$이 된다. 따라서 $W_\sigma$의 모든 점의 stabilizer는 유한하고, $G$의 identity component $G^\circ$의 orbit들은 모두 같은 차원 $\dim G$를 갖는다. 그럼 [\[대수다양체\] §대수적 군, ⁋명제 22](/ko/math/algebraic_varieties/algebraic_groups#prop22)의 둘째 결과에 의해 $W_\sigma$의 모든 $G^\circ$-orbit은 닫혀 있고, 유한 개의 $G^\circ$-orbit의 합집합인 $G$-orbit도 그러하다. 
+
+거꾸로 simplicial이 아닌 $\sigma\in\Sigma$가 존재한다 하자. 그럼 모두 $0$은 아닌 정수 $c_\rho$들에 대해 $\sum_{\rho\subseteq\sigma}c_\rho u_\rho=0$이고, 부호를 바꾸어 $c_\rho<0$인 $\rho$가 있다고 할 수 있다. $\rho\subseteq\sigma$이면 $x_\rho=0$, 아니면 $x_\rho=1$인 점을 $x$라 하고, $\rho\subseteq\sigma$이고 $c_\rho\geq 0$이면 $x'_\rho=0$, 아니면 $x'_\rho=1$인 점을 $x'$이라 하자. 두 점은 $W_\sigma$에 속하고, $0$인 좌표가 서로 다르므로 서로 다른 $G$-orbit에 속한다. 이제 $m\in\sigma^\vee\cap M$이라 하자. $m\in\sigma^\perp$이면 $\prod_\rho\x_\rho^{\langle m,u_\rho\rangle}$은 두 점에서 모두 $1$이다. $m\not\in\sigma^\perp$이면 이 monomial은 $x$에서 $0$이고, $x'$에서도 $0$이다. 만일 $x'$에서 $0$이 아니라면 $c_\rho\geq 0$인 모든 $\rho\subseteq\sigma$에 대해 $\langle m,u_\rho\rangle=0$이어야 하는데, 그럼 $\sum_{c_\rho<0}c_\rho\langle m,u_\rho\rangle=0$이고 각 $\langle m,u_\rho\rangle$는 $0$ 이상이므로 $m\in\sigma^\perp$이 되어 모순이기 때문이다. 따라서 $\varphi(x)=\varphi(x')$이고, $\varphi$의 이 fiber는 하나의 orbit이 아니므로 $\varphi$는 geometric quotient가 아니다. 
 :::
 
-명제 9의 geometric quotient 버전은 매우 중요하다. Simplicial toric variety의 경우 점들이 실제로 $G$의 orbit으로 대응되므로 homogeneous coordinate의 직관적 이해가 가능하다. Non-simplicial 경우에는 categorical quotient에 그치므로 점들이 $G$-orbit과 일대일 대응하지는 않지만, 여전히 좋은 geometric interpretation을 제공한다.
+Simplicial toric variety의 경우 점들이 실제로 $G$의 orbit으로 대응되므로 homogeneous coordinate의 직관적 이해가 가능하다. Non-simplicial 경우에는 categorical quotient에 그치므로 점들이 $G$-orbit과 일대일 대응하지는 않지만, 여전히 좋은 geometric interpretation을 제공한다.
 
 ## 예시
 
@@ -256,15 +279,25 @@ Cox ring $S$의 $\beta$차 성분은 monomial $\prod_\rho \x_\rho^{a_\rho}$들�
 
 명제 12는 Cox ring이 toric variety의 모든 line bundle의 global section을 동시에 인코딩한다는 것을 의미한다. 이는 projective space에서 $\mathbb{C}[\x_0, \ldots, \x_n]$이 모든 $\mathcal{O}_{\mathbb{P}^n}(d)$의 global section을 담고 있는 것과 정확히 일치한다. 이 관점에서 Cox ring은 toric variety의 divisor class group으로 graded된 *universal* coordinate ring이다.
 
-더 나아가 sheaf에 대한 대응도 존재한다. Smooth toric variety $X_\Sigma$ 위의 quasi-coherent sheaf $\mathcal{F}$에 대해 graded $S$-module $\Gamma_\ast(\mathcal{F})$를 적절히 정의하면, graded $S$-module의 category를 $B(\Sigma)$-torsion module들이 이루는 부분범주로 나눈 quotient category와 quasi-coherent sheaf의 category 사이에 equivalence가 성립한다. Simplicial이지만 singular한 경우에는 $\Cl(X_\Sigma)$-grading 대신 $\Pic(X_\Sigma)$로 graded된 Veronese subring $\bigoplus_{\alpha \in \Pic(X_\Sigma)} S_\alpha$를 써야 한다. 이는 projective space에서의 Serre correspondence를 일반화하는 결과이다.
+더 나아가 sheaf에 대한 대응도 존재한다. Smooth toric variety $X_\Sigma$ 위의 quasi-coherent sheaf $\mathcal{F}$에 대해 $\Cl(X_\Sigma)$-graded $S$-module
+
+$$\Gamma_\ast(\mathcal{F})=\bigoplus_{\alpha\in\Cl(X_\Sigma)}H^0(X_\Sigma,\mathcal{F}\otimes\mathcal{O}_{X_\Sigma}(\alpha))$$
+
+를 생각하자. 각 원소가 $B(\Sigma)$의 적당한 거듭제곱에 의해 $0$이 되는 graded $S$-module을 $B(\Sigma)$-torsion module이라 부른다. 그럼 $\Gamma_\ast$는 $X_\Sigma$ 위의 quasi-coherent sheaf의 category에서, graded $S$-module의 category에서 $B(\Sigma)$-torsion module들을 $0$으로 보아 얻어지는 category로의 equivalence를 정의한다. 여기서 $B(\Sigma)$-torsion module을 $0$으로 본다는 것은 kernel과 cokernel이 모두 $B(\Sigma)$-torsion인 homomorphism을 isomorphism으로 본다는 뜻이다. Simplicial이지만 singular한 경우에는 $S$ 대신 $\Pic(X_\Sigma)$로 graded된 subring $\bigoplus_{\alpha \in \Pic(X_\Sigma)} S_\alpha$를 써야 한다. 이는 projective space 위의 quasi-coherent sheaf와 graded $\mathbb{C}[\x_0,\ldots,\x_n]$-module 사이의 대응을 일반화하는 결과이며, 이 글에서는 증명 없이 받아들인다. ([Cox95])
 
 ## Secondary fan과 birational geometry
 
-Cox 구성은 toric variety의 birational geometry를 이해하는 데도 강력한 도구이다. [§토릭 다양체의 정의, ⁋명제 8](/ko/math/toric_geometry/toric_varieties#prop8){: data-lid="l0u8x" }에서 보았듯이 lattice polytope으로부터 projective toric variety가 구성되며, Cox 구성의 관점에서 이러한 polytope의 변화는 GIT quotient에서 linearization의 변화에 정확히 대응한다.
+Cox 구성은 toric variety의 birational geometry를 이해하는 데도 강력한 도구이다. [§토릭 다양체의 정의, ⁋명제 8](/ko/math/toric_geometry/toric_varieties#prop8){: data-lid="l0u8x" }에서 보았듯이 lattice polytope으로부터 projective toric variety가 구성되며, Cox 구성의 관점에서 이러한 polytope의 변화는 GIT quotient에서 linearization의 변화에 대응한다.
 
-구체적으로, Cox ring $S$와 group $G$를 고정하면 서로 다른 linearization은 서로 다른 ample line bundle의 선택, 즉 character space의 chamber 선택에 대응한다. Effective cone $\mathrm{Eff}(X_\Sigma)$ — divisor class group에서 pseudo-effective divisor들이 이루는 cone — 은 유한 개의 rational polyhedral chamber로 분해되며, 각 chamber 내부에서는 GIT quotient가 같은 birational type의 toric variety를 준다. 이 chamber 분해를 *secondary fan*이라 부른다.
+구체적으로, $X_\Sigma$가 complete이고 simplicial이라 하고 Cox ring $S$와 group $G$를 고정하면, linearization은 $G$의 character, 곧 $\Cl(X_\Sigma)$의 원소의 선택이다. $\beta=[\sum_\rho a_\rho D_\rho]$가 정의하는 linearization에 대해 $k$제곱의 invariant section들의 공간은 [예시 5](#ex5)에서와 같이 $S_{k\beta}$이고, [명제 12](#prop12)의 증명에 의해 그 basis는 polytope
 
-Secondary fan은 toric variety의 moduli space를 이해하는 데 중요하며, 특히 toric Mori theory와 밀접하게 연관된다. Wall crossing은 birational contraction이나 flip에 대응하여 toric variety의 minimal model program을 구체적으로 기술할 수 있게 한다. 자세한 논의는 본 글의 범위를 벗어나므로 [CLS] Chapter 14 및 [Mum] §2를 참고한다.
+$$P_\beta=\{m\in M_\mathbb{R}\mid\langle m,u_\rho\rangle\geq-a_\rho\text{ for all }\rho\in\Sigma(1)\}$$
+
+을 $k$배한 것의 lattice point들이다. 따라서 $P_\beta$가 full-dimensional이면 GIT quotient $\Proj\bigoplus_{k\geq 0}S_{k\beta}$는 $P_\beta$의 normal fan이 정의하는 toric variety이고, $\beta$를 바꾸는 것은 $P_\beta$의 facet들을 평행이동하는 것이다. 
+
+이제 $\Cl(X_\Sigma) \otimes_\mathbb{Z} \mathbb{R}$ 안에서 effective divisor들의 class가 이루는 cone인 effective cone $\mathrm{Eff}(X_\Sigma)$은 유한 개의 rational polyhedral chamber로 분해되며, 각 chamber 내부에서는 GIT quotient가 변하지 않고 이웃한 chamber로 벽을 넘으면 fan이 다른 toric variety로 바뀐다. 이 chamber 분해를 *secondary fan*이라 부른다.
+
+$P_\beta$가 full-dimensional인 $\beta$들에서 얻어지는 toric variety들은 모두 같은 torus $T_N$을 open dense subset으로 포함하므로 서로 birational하다. 따라서 secondary fan은 $\Sigma(1)$에 속하는 ray들만으로 만들어지는 projective toric variety들과, 이들 사이의 birational map이 벽을 넘을 때마다 어떻게 바뀌는지를 유한한 조합론적 자료로 기술한다. 자세한 논의는 본 글의 범위를 벗어나므로 [CLS] Chapter 14 및 [Mum] §2를 참고한다.
 
 ---
 

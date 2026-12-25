@@ -84,7 +84,7 @@ $$\mathfrak{N}(\mathfrak{a})=\lvert \mathcal{O}_\mathbb{K}/\mathfrak{a}\rvert$$
 
 ## Different
 
-이제 trace form을 생각하자. $\mathbb{L}$의 $A$-submodule $M$에 대하여 
+Discriminant $\Delta_\mathbb{K}$는 $\mathcal{O}_\mathbb{K}$의 integral basis $e_1,\ldots, e_n$에 대한 행렬 $(\tr_{\mathbb{K}/\mathbb{Q}}(e_ie_j))$의 행렬식이다. Trace form에 대한 dual basis를 $e_1^\ast,\ldots, e_n^\ast$라 하면 $e_i=\sum_j\tr_{\mathbb{K}/\mathbb{Q}}(e_ie_j)e_j^\ast$이므로, $\lvert\Delta_\mathbb{K}\rvert$는 $\mathcal{O}_\mathbb{K}$의 $\bigoplus_j\mathbb{Z}e_j^\ast$에서의 index이다. 이 index 대신 $\bigoplus_j\mathbb{Z}e_j^\ast$ 자체를 생각하면 prime ideal마다의 정보를 얻을 수 있다. 이를 일반적인 $A$와 $B$에 대하여 정의하자. $\mathbb{L}$의 $A$-submodule $M$에 대하여 
 
 $$M^\vee=\{x\in \mathbb{L}\mid \tr_{\mathbb{L}/\mathbb{K}}(xM)\subseteq A\}$$
 

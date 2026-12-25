@@ -76,7 +76,7 @@ Goursat 정리는 삼각형이라는 특정 경로에 대한 진술이지만, �
 영역 $\Omega \subseteq \mathbb{C}$가 *star-shaped<sub>별모양</sub>*라는 것은, 어떤 점 $z_\ast \in \Omega$이 있어 임의의 $z \in \Omega$에 대하여 $z_\ast$와 $z$를 잇는 선분 $[z_\ast, z] = \{(1-t)z_\ast + tz \mid t \in [0, 1]\}$이 통째로 $\Omega$에 들어 있는 것이다. 이러한 $z_\ast$를 $\Omega$의 *star center<sub>별중심</sub>*라 한다.
 :::
 
-직관적으로 star-shaped 영역이란 어떤 한 점에서 영역 전체가 <em-ko>보이는</em-ko> 영역, 곧 그 점에서 임의의 점으로 똑바로 선을 그어도 영역 밖으로 나가지 않는 영역이다. 임의의 *convex<sub>볼록</sub>* 영역(임의의 두 점을 잇는 선분이 영역에 들어 있는 영역)은 모든 점이 별중심이 되므로 star-shaped이다. 가령 열린 원판이나 평면 전체, 또는 한 직선을 떼어 낸 반평면이 그러하다. 반면 원점을 뺀 평면 $\mathbb{C}\setminus\{0\}$은 star-shaped가 아닌데, 어떤 중심을 잡아도 그 중심과 원점을 잇는 직선의 반대쪽 점으로 가는 선분이 원점을 지나 영역을 벗어나기 때문이다. 이 차이가 바로 $1/z$의 적분이 소멸하지 않는 ([§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="qukep" }) 위상적 이유이다.
+직관적으로 star-shaped 영역이란 어떤 한 점에서 영역 전체가 <em-ko>보이는</em-ko> 영역, 곧 그 점에서 임의의 점으로 똑바로 선을 그어도 영역 밖으로 나가지 않는 영역이다. 임의의 *convex<sub>볼록</sub>* 영역(임의의 두 점을 잇는 선분이 영역에 들어 있는 영역)은 모든 점이 별중심이 되므로 star-shaped이다. 가령 열린 원판이나 평면 전체, 또는 열린 반평면이 그러하다. 반면 원점을 뺀 평면 $\mathbb{C}\setminus\{0\}$은 star-shaped가 아닌데, 어떤 중심을 잡아도 그 중심과 원점을 잇는 직선의 반대쪽 점으로 가는 선분이 원점을 지나 영역을 벗어나기 때문이다. 이 차이가 바로 $1/z$의 적분이 소멸하지 않는 ([§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="qukep" }) 위상적 이유이다.
 
 ::: 정리 3 (star-shaped 영역의 원시함수)
 $\Omega \subseteq \mathbb{C}$가 star-shaped 영역이고 $f$가 $\Omega$에서 holomorphic이라 하자. 그러면 $f$는 $\Omega$에서 원시함수 $F$를 가진다. 곧 $\Omega$에서 holomorphic이고 $F' = f$인 $F$가 존재한다.
@@ -147,7 +147,7 @@ $\Omega \subseteq \mathbb{C}$가 영역이고 $f$가 $\Omega$에서 holomorphic�
 
 $$\int_{\gamma_0} f(z)\dd{z} = \int_{\gamma_1} f(z)\dd{z}$$
 
-이다. 특히 $\gamma$가 $\Omega$ 안에서 null-homotopic한 closed 곡선이면 $\oint_\gamma f\dd{z} = 0$이다.
+이다. $\gamma_0, \gamma_1$이 두 piecewise $C^1$ closed 곡선이고 $\Omega$ 안에서 closed 곡선으로서, 곧 $H(a, s) = H(b, s)$인 homotopy $H$로 homotopic할 때에도 같은 등식이 성립한다. 특히 $\gamma$가 $\Omega$ 안에서 null-homotopic한 closed 곡선이면 $\oint_\gamma f\dd{z} = 0$이다.
 :::
 
 ::: 증명
@@ -167,10 +167,10 @@ $$\int_{\Gamma_{j-1}} f\dd{z} = \int_{\Gamma_j} f\dd{z}$$
 
 끝으로 다각선 $\Gamma_0$과 곡선 $\gamma_0$의 적분이 같음을 본다. 각 $i$에 대해 호 $\gamma_0\vert_{[t_{i-1}, t_i]}$와 선분 $[w_{i-1,0}, w_{i,0}]$은 같은 끝점을 갖고 둘 다 공통 원판 $D_i$ 안에 있다. [정리 3](#thm3){: data-lid="s4dnz" }에 의해 이 원판 위에서 $f$가 원시함수를 가지므로 두 경로의 적분이 끝값의 차로 같아져 일치하며 ([§복소적분, ⁋따름정리 9](/ko/math/complex_analysis/complex_integration#cor9){: data-lid="k226f" }의 경로 독립), $i$에 대해 더하면 $\int_{\gamma_0} f\dd{z} = \int_{\Gamma_0} f\dd{z}$이다. 같은 논증으로 $\int_{\gamma_1} f\dd{z} = \int_{\Gamma_m} f\dd{z}$이므로, 위 결과와 합쳐 $\int_{\gamma_0} f\dd{z} = \int_{\gamma_1} f\dd{z}$를 얻는다.
 
-Null-homotopic한 closed 곡선의 경우, closed 곡선에 대한 homotopy를 같은 방식으로 다루면 ($H(a,s) = H(b,s)$이라 $w_{0,j} = w_{n,j}$이고, 양 끝 세로변이 길이 $0$인 대신 같은 선분을 서로 반대 방향으로 지나 상쇄됨) 그 적분이 상수 곡선의 적분과 같고, 상수 곡선의 적분은 $0$이다.
+Closed 곡선으로서 homotopic한 두 closed 곡선의 경우도 같은 방식으로 다룬다. 이때는 $H(a,s) = H(b,s)$이므로 $w_{0,j} = w_{n,j}$이고, 양 끝 세로변은 같은 선분을 서로 반대 방향으로 지나 상쇄되므로 두 적분이 같다. 특히 null-homotopic한 closed 곡선의 적분은 상수 곡선의 적분과 같고, 상수 곡선의 적분은 $0$이다.
 :::
 
-[정리 6](#thm6){: data-lid="bho1y" }은 holomorphic function의 적분이 경로 자체가 아니라 경로의 homotopy류에만 의존함을 말한다. 같은 두 끝점을 잇되 영역 안에서 서로 끌어당겨 포갤 수 있는 두 경로는 같은 적분값을 주고, 영역 안에서 한 점으로 오므릴 수 있는 closed path는 적분이 $0$이다. Star-shaped 영역에서는 임의의 closed 곡선이 별중심으로 직선을 따라 수축되어 null-homotopic하므로, [따름정리 4](#cor4){: data-lid="ki98i" }가 이 정리의 특수한 경우로 회복된다. 한편 $\mathbb{C}\setminus\{0\}$에서 원점을 감는 원은 원점이라는 구멍에 걸려 한 점으로 수축되지 못하므로 null-homotopic하지 않고, [정리 6](#thm6){: data-lid="wrmyo" }은 그 적분이 $0$이라고 주장하지 않는다. 적분이 $0$이 됨을 보장하는 영역은 모든 closed 곡선이 수축되는 영역이며, 이것이 다음 정의이다.
+[정리 6](#thm6){: data-lid="bho1y" }은 holomorphic function의 적분이 경로 자체가 아니라 경로의 homotopy류에만 의존함을 말한다. 같은 두 끝점을 잇되 영역 안에서 서로 끌어당겨 포갤 수 있는 두 경로는 같은 적분값을 주고, 영역 안에서 한 점으로 오므릴 수 있는 closed path는 적분이 $0$이다. Star-shaped 영역에서는 임의의 closed 곡선이 별중심으로 직선을 따라 수축되어 null-homotopic하므로, [따름정리 4](#cor4){: data-lid="ki98i" }가 이 정리의 특수한 경우로 회복된다. 한편 $\mathbb{C}\setminus\{0\}$에서 원점을 감는 원은 null-homotopic하지 않다. 만일 null-homotopic하다면 [정리 6](#thm6){: data-lid="wrmyo" }에 의해 $\oint \dd{z}/z = 0$이어야 하는데, [§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10)에 의해 이 적분은 $2\pi i$이기 때문이다. 적분이 $0$이 됨을 보장하는 영역은 모든 closed 곡선이 수축되는 영역이며, 이것이 다음 정의이다.
 
 ::: 정의 7
 영역 $\Omega \subseteq \mathbb{C}$가 *simply connected<sub>단순연결</sub>*라는 것은, $\Omega$ 안의 임의의 closed 곡선이 $\Omega$ 안에서 null-homotopic한 것이다. 곧 어떤 closed 곡선도 $\Omega$ 안에 머물면서 한 점으로 연속적으로 수축될 수 있는 것이다.
@@ -187,7 +187,9 @@ $$\oint_\gamma f(z)\dd{z} = 0$$
 :::
 
 ::: 증명
-$\Omega$가 단순연결이므로 자취가 $\Omega$에 들어 있는 임의의 closed curve $\gamma$는 $\Omega$ 안에서 null-homotopic하고, [정리 6](#thm6){: data-lid="uw4ut" }에 의해 $\oint_\gamma f\dd{z} = 0$이다. 모든 closed path에서 적분이 소멸하므로 적분이 경로에 무관하며, 기준점 $z_0 \in \Omega$를 하나 고정하고 $z_0$에서 $z$까지 자취가 $\Omega$에 든 임의의 곡선을 따라 $F(z) = \int f\dd{\zeta}$로 정의하면 (영역은 연결되어 있어 경로가 존재하고, 경로 독립성으로 값이 잘 정의된다) [정리 3](#thm3){: data-lid="5ghk7" }의 증명과 같은 국소 논증으로 $F' = f$임이 따라 나와 $F$가 원시함수이다.
+$\Omega$가 단순연결이므로 자취가 $\Omega$에 들어 있는 임의의 closed curve $\gamma$는 $\Omega$ 안에서 null-homotopic하고, [정리 6](#thm6){: data-lid="uw4ut" }에 의해 $\oint_\gamma f\dd{z} = 0$이다. 따라서 적분은 경로에 무관하다.
+
+이제 기준점 $z_0 \in \Omega$를 하나 고정하고, $\Omega$ 안의 꺾은선으로 $z_0$과 이어지는 점들의 집합을 $A$라 하자. $\Omega$의 각 점을 중심으로 $\Omega$에 포함되는 원판을 잡으면 그 원판의 점들은 중심과 선분으로 이어지므로, $A$와 $\Omega \setminus A$는 모두 열려 있다. $\Omega$가 연결되어 있고 $z_0 \in A$이므로 $A = \Omega$이다. 그럼 임의의 $z \in \Omega$에 대하여 $z_0$에서 $z$까지 자취가 $\Omega$에 든 piecewise $C^1$ 곡선이 존재하고, 이를 따라 $F(z) = \int f\dd{\zeta}$로 정의하면 이 값은 곡선의 선택에 의존하지 않는다. 이제 [정리 3](#thm3){: data-lid="5ghk7" }의 증명과 같은 국소 논증으로 $F' = f$를 얻으므로 $F$가 원시함수이다.
 :::
 
 [따름정리 8](#cor8){: data-lid="hzmey" }은 영역의 위상만으로 holomorphic function의 적분이 경로에 의존하는지를 완전히 결정한다. 단순연결이라는 전역적 조건과 holomorphicity라는 국소적 조건이 만나면, 경로의 형태와 무관하게 닫힌 적분이 소멸하고 원시함수가 전역적으로 존재한다. 이는 [정리 3](#thm3){: data-lid="eldxg" }의 star-shaped 가정을 위상적으로 가장 약화한 형태이며, 가령 단순연결 영역에서는 $0$이 아닌 holomorphic function이 로그와 거듭제곱근을 단일하게 정의받는 등 여러 전역적 구성을 가능하게 한다. 단순연결이 아닌 영역에서 적분이 얼마나 어긋나는지는 closed path가 구멍을 감는 횟수로 측정되며, 이를 재는 양이 회전수이다.
@@ -206,7 +208,11 @@ $$n(\gamma, z_0) = \frac{1}{2\pi i}\oint_\gamma \frac{\dd{z}}{z - z_0}$$
 
 {% interactive Math/Complex_Analysis/Cauchy_Theorem-3 width="22em" alt="스스로 교차하는 closed 곡선의 회전수가 점의 위치에 따라 2, 1, 0, -1로 바뀌는 모습" %}
 
-회전수는 closed path $\gamma$가 점 $z_0$의 둘레를 반시계방향으로 몇 바퀴 도는지를 세는 정수이다. 적분 $\oint_\gamma \dd{z}/(z - z_0)$의 피적분함수 $1/(z - z_0)$은 $z_0$을 중심으로 한 편각의 미소 변화를 재므로, 경로를 한 바퀴 돌며 그 편각의 총 변화량을 모은 것이 적분이고, 이를 $2\pi i$로 나누면 회전 횟수가 된다. 가령 $z_0$을 중심으로 반시계방향으로 한 번 도는 원에 대해서는 [§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="l3rjd" }의 계산에서 $n(\gamma, z_0) = 1$이고, 같은 원을 거꾸로 돌면 $-1$, $z_0$을 감지 않는 경로에 대해서는 $0$이다. 이 양이 항상 정수임을 보인다.
+회전수는 closed path $\gamma$가 점 $z_0$의 둘레를 반시계방향으로 몇 바퀴 도는지를 세는 정수이다. 경로 위의 점을 $z - z_0 = re^{i\theta}$로 적으면
+
+$$\frac{\dd{z}}{z - z_0} = \frac{\dd{r}}{r} + i\dd{\theta}$$
+
+이고, closed path에서 첫째 항의 적분은 $\ln r$의 변화량이므로 $0$이다. 따라서 적분 $\oint_\gamma \dd{z}/(z - z_0)$은 편각의 총 변화량에 $i$를 곱한 것이고, 이를 $2\pi i$로 나누면 회전 횟수가 된다. 가령 $z_0$을 중심으로 반시계방향으로 한 번 도는 원에 대해서는 [§복소적분, ⁋명제 10](/ko/math/complex_analysis/complex_integration#prop10){: data-lid="l3rjd" }의 계산에서 $n(\gamma, z_0) = 1$이고, 같은 원을 거꾸로 돌면 $-1$, $z_0$을 감지 않는 경로에 대해서는 $0$이다. 이 양이 항상 정수임을 보인다.
 
 ::: 명제 10
 [정의 9](#def9){: data-lid="57ixj" }의 가정 아래, 회전수 $n(\gamma, z_0)$은 정수이다.
@@ -230,7 +236,7 @@ $$g(b) = \int_a^b \frac{\gamma'(\tau)}{\gamma(\tau)}\dd{\tau} = \oint_\gamma \fr
 이므로 $n(\gamma, 0) = g(b)/(2\pi i) = k$는 정수이다.
 :::
 
-[명제 10](#prop10){: data-lid="m3474" }의 증명은 회전수의 정수성이 곧 복소지수의 주기성 $e^w = 1 \iff w \in 2\pi i\mathbb{Z}$에서 비롯함을 드러낸다. 적분 $g(b)$는 경로를 따라 누적된 $\log\gamma$의 변화량이고, 경로가 닫혀 출발점으로 돌아오면 $\gamma$의 절댓값은 제자리이되 편각만 $2\pi$의 정수배만큼 어긋날 수 있는데, 그 정수가 바로 회전수이다. 이로써 회전수는 closed path가 한 점을 감는 위상적 횟수를 적분으로 포착하며, 단순연결이 아닌 영역에서 Cauchy 정리가 어긋나는 정도를 정량화하는 도구가 된다. 가령 $f$가 $z_0$을 뺀 영역에서 holomorphic일 때 closed path integral이 $n(\gamma, z_0)$에 비례하여 결정되는 현상이 적분공식과 잔여정리에서 본격적으로 전개된다.
+[명제 10](#prop10){: data-lid="m3474" }의 증명은 회전수의 정수성이 곧 복소지수의 주기성 $e^w = 1 \iff w \in 2\pi i\mathbb{Z}$에서 비롯함을 드러낸다. 적분 $g(b)$는 경로를 따라 누적된 $\log\gamma$의 변화량이고, 경로가 닫혀 출발점으로 돌아오면 $\gamma$의 절댓값은 제자리이되 편각만 $2\pi$의 정수배만큼 어긋날 수 있는데, 그 정수가 바로 회전수이다. 이로써 회전수는 closed path가 한 점을 감는 위상적 횟수를 적분으로 포착하며, 단순연결이 아닌 영역에서 Cauchy 정리가 어긋나는 정도를 정량화하는 도구가 된다. 가령 $f$가 단순연결 영역에서 한 점 $z_0$을 뺀 곳에서 holomorphic일 때 closed path integral이 $n(\gamma, z_0)$에 비례하여 결정되는 현상이 적분공식과 잔여정리에서 본격적으로 전개된다.
 
 ---
 

@@ -312,7 +312,15 @@ $$\text{모든 $t$에 대하여 $\phi^t(Z)=Z$이고, 모든 $z\in Z$에 대하�
 
 $Z=M$은 이를 만족한다. $p\in Z$가 critical point이면 $p$의 근방이 $Z$에 포함되므로 $W^u(p)\subseteq Z$이고, 따라서 (6)에 의해 $p$에서 나가는 trajectory는 모두 $Z$의 critical point로 간다. 즉 $Z$에 속하는 critical point들은 $C_\bullet(f)$의 subcomplex를 생성하고, 이를 $C_\bullet(Z)$로 적는다. $Z_k=Z\cap U_k$라 하자. $q\in Z$이고 $\lambda_q=k$일 때, $q$ 근방의 상자에 포함되는 원판 $\{y=0,\lvert x\rvert\leq\delta'\}\subseteq W^u(q)$를 $D_q$로 적고 여기에 $\mathfrak{o}_q$가 정하는 orientation을 준다. [명제 6](#prop6)에 의해 $W^u(q)\setminus\{q\}\subseteq U_{k-1}$이므로 $\partial D_q\subseteq Z_{k-1}$이다.
 
-일반적으로 oriented compact $k$차원 manifold with boundary $E$는 그 orientation에 대응되는 generator들이 정하는 $H_k(E,\partial E)$의 원소 $[E]$를 갖는다. Orientation과 generator의 대응은 $[E]$의 connecting homomorphism에 의한 image가 $[\partial E]$이도록 정하고, 여기서 $\partial E$의 orientation은 바깥쪽을 향하는 벡터를 처음에 놓는 규약으로 주어진다. ([§경계가 있는 다양체, ⁋정의 9](/ko/math/manifolds/manifolds_with_boundary#def9)) $E\subseteq Z_k$이고 $\partial E\subseteq Z_{k-1}$이면 $[E]$의 $H_k(Z_k,Z_{k-1})$에서의 image도 $[E]$로 적는다. 특히 $[D_q]\in H_k(Z_k,Z_{k-1})$이 정의되고, 반지름이 다른 두 원판의 차이는 $Z_{k-1}$에 속하므로 이는 $\delta'$의 선택과 무관하다.
+일반적으로 oriented compact $k$차원 manifold with boundary $E$에 대하여, $\partial E$를 제외한 모든 점 $z$에서 $H_k(E,E\setminus\{z\})\cong\mathbb{Z}$의 generator 중 $E$의 orientation에 대응되는 것으로 옮겨지는 원소 $[E]\in H_k(E,\partial E)$가 유일하게 존재한다. 실제로 $E$의 boundary에 바깥쪽으로 $\partial E\times[0,1)$을 붙인 manifold를 $N$이라 하면, $\partial E\times[0,1)$과 $N\setminus E=\partial E\times(0,1)$이 모두 $\partial E$와 homotopically equivalent하므로
+
+$$H_k(N,N\setminus E)\cong H_k(N,\partial E\times[0,1))\cong H_k(E,\partial E)$$
+
+이고, 원하는 결과는 [\[대수적 위상수학\] §푸앵카레 쌍대성, ⁋보조정리 8](/ko/math/algebraic_topology/Poincare_duality#lem8)을 $N$과 그 compact subset $E$에 적용한 것이다.
+
+$\partial E$에는 바깥쪽을 향하는 벡터를 처음에 놓는 규약으로 orientation을 준다. ([§경계가 있는 다양체, ⁋정의 9](/ko/math/manifolds/manifolds_with_boundary#def9)) $[E]$의 connecting homomorphism에 의한 image는 $\partial E$의 각 점에서 generator로 옮겨지고, 이 generator가 $\partial E$의 orientation에 대응되는 것인지는 그 점의 근방, 즉 $\mathbb{R}^k$의 반공간에서의 계산이므로 $k$에 의해서만 정해진다. 따라서 orientation과 generator의 대응을 $k$에 대하여 귀납적으로 정하여, 항상 이 image가 $[\partial E]$이도록 할 수 있다.
+
+$E\subseteq Z_k$이고 $\partial E\subseteq Z_{k-1}$이면 $[E]$의 $H_k(Z_k,Z_{k-1})$에서의 image도 $[E]$로 적는다. 특히 $[D_q]\in H_k(Z_k,Z_{k-1})$이 정의되고, 반지름이 다른 두 원판의 차이는 $Z_{k-1}$에 속하므로 이는 $\delta'$의 선택과 무관하다.
 
 ::: 보조정리 18
 (6)의 $Z$에 대하여, $j\neq k$이면 $H_j(Z_k,Z_{k-1})=0$이고, $H_k(Z_k,Z_{k-1})$은 $q\in\Crit(f)\cap Z$, $\lambda_q=k$인 $[D_q]$들을 basis로 갖는 free abelian group이다.
@@ -335,7 +343,7 @@ $$[E]=\sum_{\lambda_q=k}\sum_{z\in E\cap W^s(q)}\varepsilon(z)[D_q]$$
 이다.
 :::
 ::: 증명
-(3)에 의해 $W^s(q)$는 $U_k$의 닫힌집합이므로 $E\cap W^s(q)$는 compact이고, transversality에 의해 $0$차원이므로 유한집합이다. 이들 각각의 점 $z$에 대하여 $E$의 interior에 포함되고 서로소인 작은 닫힌 원판 $E_z\ni z$를 택하면, $E$에서 $E_z$들의 interior를 제외한 것은 $Z_{k-1}$에 포함되므로 $[E]=\sum_z[E_z]$이다.
+(3)에 의해 $W^s(q)$는 $U_k$의 닫힌집합이므로 $E\cap W^s(q)$는 compact이고, transversality에 의해 $0$차원이므로 유한집합이다. 이들 각각의 점 $z$에 대하여 $E$의 interior에 포함되고 서로소인 작은 닫힌 원판 $E_z\ni z$를 택하고, $E$에서 $E_z$들의 interior를 제외한 것을 $E'$이라 하자. Excision에 의한 isomorphism $H_k(E,E')\cong\bigoplus_zH_k(E_z,\partial E_z)$에서 $[E]$의 image는 각각의 $E_z$의 interior의 점에서 $E$의 orientation에 대응되는 generator로 옮겨지므로 $([E_z])_z$이다. $E'\subseteq Z_{k-1}$이므로 $H_k(Z_k,Z_{k-1})$에서 $[E]=\sum_z[E_z]$이다.
 
 $z\in W^s(q)$라 하고, $\phi^T(z)$가 $q$ 근방의 상자의 interior에 속하는 $T$를 택하자. $E_z$를 충분히 작게 택하면 $\phi^T(E_z)$도 이 interior에 포함되고, transversality에 의해 $x$ 성분은 $\phi^T(E_z)$에서 $\mathbb{R}^k$의 원점의 닫힌근방으로의 diffeomorphism이다. $\phi^T$가 $W^s(q)$의 normal direction의 orientation을 보존하므로, 이 diffeomorphism은 $\varepsilon(z)=+1$이면 orientation을 보존하고 $\varepsilon(z)=-1$이면 뒤집는다. 따라서 $[E_z]=[\phi^T(E_z)]=\varepsilon(z)[D_q]$이다.
 :::
@@ -367,7 +375,7 @@ $$\Psi_{(f,g)}:H_k(C_\bullet(f))\rightarrow H_k(M)$$
 
 [정리 20](#thm20)에 의해 $H_\bullet(C_\bullet(f))$는 $f$, $g$와 orientation을 어떻게 택하더라도 서로 isomorphic하다. 서로 다른 선택에서 얻은 complex들 사이에는 trajectory를 세어 얻는 chain map이 있고, 이 chain map이 위의 isomorphism과 compatible하다.
 
-Morse–Smale인 두 쌍 $(f_0,g_0)$, $(f_1,g_1)$과 각각의 orientation들을 고정하자. $S^1=\mathbb{R}/2\mathbb{Z}$의 좌표를 $s\in[-1,1]$이라 하고, $M\times S^1$ 위의 함수
+Morse–Smale인 두 쌍 $(f_0,g_0)$, $(f_1,g_1)$과 각각의 orientation들을 고정하자. 이 chain map은 $f_0$의 critical point를 $s=0$에, $f_1$의 critical point를 $s=1$에 갖고 앞의 것들의 index만 $1$만큼 커지는 $M\times[0,1]$ 위의 함수를 만들어, 그 사이의 trajectory를 센 것이다. 앞에서 얻은 [정리 11](#thm11), [정리 12](#thm12), [정리 16](#thm16)은 boundary가 없는 compact manifold에 대한 것이므로, $M\times[0,1]$ 두 개를 양 끝에서 붙인 $M\times S^1$ 위에서 대칭인 함수를 만들고 그 중 한쪽만을 본다. $S^1=\mathbb{R}/2\mathbb{Z}$의 좌표를 $s\in[-1,1]$이라 하고, $M\times S^1$ 위의 함수
 
 $$F(x,s)=f_s(x)+h(s)$$
 

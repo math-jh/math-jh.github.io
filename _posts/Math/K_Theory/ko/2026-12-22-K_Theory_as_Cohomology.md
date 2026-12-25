@@ -187,7 +187,7 @@ Base point가 주어진 compact Hausdorff space들에 대하여 다음이 성립
 
 $$0\rightarrow\widetilde{K}^{-1}(X_k)\rightarrow\widetilde{K}^{-1}(S^1)\overset{\delta}{\rightarrow}\widetilde{K}^0(S^2)\rightarrow\widetilde{K}^0(X_k)\rightarrow 0$$
 
-을 준다. $\widetilde{K}^{-1}(S^1)=\widetilde{K}^0(S^2)\cong\mathbb{Z}$이다. $D^2\rightarrow X_k$는 pair의 morphism $(D^2,S^1)\rightarrow(X_k,S^1)$을 정의하고 이는 quotient $S^2$ 사이의 homeomorphism을 유도하므로, sequence의 naturality에 의하여 $\delta$는 $f^\ast:\widetilde{K}^{-1}(S^1)\rightarrow\widetilde{K}^{-1}(S^1)$과 $(D^2,S^1)$의 connecting homomorphism $\widetilde{K}^{-1}(S^1)\rightarrow\widetilde{K}^0(S^2)$의 합성이다. 뒤의 것은 $D^2$가 contractible이므로 isomorphism이고, $f$는 $\id_{S^1}$을 $k$번 더한 것이므로 [보조정리 8](#lem8)에 의하여 $f^\ast$는 $k$를 곱하는 homomorphism이다. 따라서
+을 준다. $\widetilde{K}^{-1}(S^1)=\widetilde{K}^0(S^2)\cong\mathbb{Z}$이다. $D^2\rightarrow X_k$는 pair의 morphism $(D^2,S^1)\rightarrow(X_k,S^1)$을 정의하고 이는 quotient $S^2$ 사이의 homeomorphism을 유도하므로, sequence의 naturality에 의하여 $\delta$는 $f^\ast:\widetilde{K}^{-1}(S^1)\rightarrow\widetilde{K}^{-1}(S^1)$과 $(D^2,S^1)$의 connecting homomorphism $\widetilde{K}^{-1}(S^1)\rightarrow\widetilde{K}^0(S^2)$의 합성이다. 뒤의 것은 $D^2$가 contractible이므로 isomorphism이고, $f$는 $\id_{S^1}$을 $k$번 더한 것이므로 [보조정리 8](#lem8)에 의하여 $f^\ast$는 $k$를 곱하는 homomorphism이다. 즉 $\widetilde{K}^{-1}(X_k)=0$이다. 한편 $X_k$의 base point $x_0$에 대하여 $X_k\rightarrow\{x_0\}$이 pair $(X_k,\{x_0\})$의 long exact sequence를 split하고 $K^{-1}(\{x_0\})=\widetilde{K}^0(S^1)=0$이므로, $K^{-1}(X_k)\cong\widetilde{K}^{-1}(X_k)$이다. 따라서
 
 $$\widetilde{K}^0(X_k)\cong\mathbb{Z}/k,\qquad K^{-1}(X_k)=0$$
 
@@ -276,7 +276,7 @@ $$0\rightarrow K^0(F_k,F_{k-1})\rightarrow K^0(F_k)\rightarrow K^0(F_{k-1})\righ
 을 생각하자. 위쪽 행은 exact이고, 아래쪽 행은 pair $(X\times F_k,X\times F_{k-1})$의 long exact sequence의 일부이다. $(X\times F_k)/(X\times F_{k-1})=X_+\wedge S^{2d_k}$이고 [§Bott 주기성, ⁋따름정리 18](/ko/math/k-theory/bott_periodicity#cor18)에 의하여 $\widetilde{K}^0(S^{2d_k})$는 $b\ast\cdots\ast b$로 생성되므로, 왼쪽의 세로 homomorphism은 (2)를 $d_k$번 합성한 isomorphism이다. 오른쪽의 세로 homomorphism은 귀납적 가정에 의하여 isomorphism이다. 그럼 위쪽 행의 마지막 homomorphism이 전사이므로 $K^\ast(X\times F_k)\rightarrow K^\ast(X\times F_{k-1})$ 또한 전사이고, 따라서 아래쪽 행의 long exact sequence에서 connecting homomorphism은 모두 $0$이다. 즉 아래쪽 행도 양 끝에 $0$을 붙여 exact이고, [\[호몰로지 대수학\] §Diagram chasing, ⁋따름정리 2](/ko/math/homological_algebra/diagram_chasing#cor2)에 의하여 가운데 homomorphism은 isomorphism이다.
 :::
 
-가령 $F=S^{2d}$이면 한 점과 $S^{2d}$로 이루어진 열을 사용하여, $K^\ast(X\times S^{2d})$가 $1$과 $b\ast\cdots\ast b$를 basis로 갖는 free $K^\ast(X)$-module임을 안다. $S^{2d}$는 contractible인 두 closed hemisphere의 합집합이므로 [명제 12](#prop12)에 의하여 $\widetilde{K}^0(S^{2d})$의 두 원소의 곱은 항상 $0$이고, 따라서 $d\geq 1$일 때 ring으로서 $K^0(S^{2d})\cong\mathbb{Z}[\x]/(\x^2)$이다.
+가령 $F=S^{2d}$이면 한 점과 $S^{2d}$로 이루어진 열을 사용하여, $K^\ast(X\times S^{2d})$가 $1$과 $b\ast\cdots\ast b$를 basis로 갖는 free $K^\ast(X)$-module임을 안다. $d\geq 1$이라면 $S^{2d}$는 contractible인 두 closed hemisphere의 합집합이므로 [명제 12](#prop12)에 의하여 $\widetilde{K}^0(S^{2d})$의 두 원소의 곱은 항상 $0$이고, 따라서 ring으로서 $K^0(S^{2d})\cong\mathbb{Z}[\x]/(\x^2)$이다.
 
 $\CP^n$은 $\CP^0\subseteq\CP^1\subseteq\cdots\subseteq\CP^n$에서 $\CP^k/\CP^{k-1}\cong S^{2k}$이므로 [명제 13](#prop13)의 가정을 만족하고, 따라서 $K^0(\CP^n)$은 rank $n+1$의 free abelian group이다. $\CP^n$의 tautological line bundle도 $H$로 적고 $x=[H]-1$로 두자. $n=1$이면 $x=b$이다.
 

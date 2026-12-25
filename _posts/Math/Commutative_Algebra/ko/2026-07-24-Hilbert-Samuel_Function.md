@@ -122,7 +122,7 @@ $$H_M(n+1)-H_M(n)=H_C(n+1)-H_K(n)$$
     $$H_R(n)=\binom{n+s-1}{s-1}$$
 
     이다. 즉 $P_R$는 degree가 정확히 $s-1$이고, [정리 5](#thm5){: data-lid="kuiaq" }의 degree 상한이 실제로 달성된다.  
-    이제 $s\geq 2$라 하고, $0$이 아닌 degree $e$의 homogeneous polynomial $f\in R$에 대하여 $S=R/(f)$를 생각하자. $R$는 integral domain이므로 곱하기 $f$는 injective이고, 각각의 $n\geq e$에 대하여 exact sequence
+    이제 $s\geq 2$라 하고, degree $e\geq 1$의 $0$이 아닌 homogeneous polynomial $f\in R$에 대하여 $S=R/(f)$를 생각하자. $R$는 integral domain이므로 곱하기 $f$는 injective이고, 각각의 $n\geq e$에 대하여 exact sequence
 
     $$0 \rightarrow R_{n-e} \overset{f}{\rightarrow} R_n \rightarrow S_n \rightarrow 0$$
 
@@ -130,8 +130,8 @@ $$H_M(n+1)-H_M(n)=H_C(n+1)-H_K(n)$$
 
     $$H_S(n)=\binom{n+s-1}{s-1}-\binom{n-e+s-1}{s-1}$$
 
-    을 얻는다. 우변의 두 다항식은 degree $s-1$과 leading coefficient $1/(s-1)!$을 공유하므로 최고차항이 소거되고, $n^{s-1}-(n-e)^{s-1}$의 최고차항이 $e(s-1)n^{s-2}$라는 것에서 $P_S$는 degree $s-2$와 leading coefficient $e/(s-2)!$을 갖는 것을 안다. 가령 $s=2$인 경우, 즉 평면곡선의 경우 $H_S$는 결국 상수 $e$와 일치한다.
-2. Polynomial ring $\mathbb{K}[\x,\y]$의 degree $3n$ 부분들을 모아 $R_n=\mathbb{K}[\x,\y]_{3n}$으로 정의된 graded ring $R=\bigoplus_{n\geq 0}R_n$을 생각하자. 그럼 $R_0=\mathbb{K}$이고 $R_1$은 네 monomial $\x^3, \x^2\y,\x\y^2,\y^3$을 basis로 갖는다. Degree $3n$의 임의의 monomial $\x^a\y^b$는, $a\geq 3$이면 $\x^3$을, 아니면 $b\geq 3$이므로 $\y^3$을 뽑아내는 과정을 반복하여 degree $3$ monomial $n$개의 곱으로 적을 수 있으므로 $R$는 $R_0$ 위에서 $R_1$의 네 원소로 생성된다. 그럼 모든 $n\geq 0$에서
+    을 얻는다. 우변의 두 다항식은 degree $s-1$과 leading coefficient $1/(s-1)!$을 공유하므로 최고차항이 소거되고, $n^{s-1}-(n-e)^{s-1}$의 최고차항이 $e(s-1)n^{s-2}$라는 것에서 $P_S$는 degree $s-2$와 leading coefficient $e/(s-2)!$을 갖는 것을 안다. 가령 $s=2$인 경우 $H_S$는 결국 상수 $e$와 일치하고, $s=3$인 경우, 즉 평면곡선의 경우 $P_S$는 leading coefficient가 $e$인 일차식이다.
+2. Polynomial ring $\mathbb{K}[\x,\y]$의 degree $3n$ 부분들을 모아 $R_n=\mathbb{K}[\x,\y]_{3n}$으로 정의된 graded ring $R=\bigoplus_{n\geq 0}R_n$을 생각하자. 그럼 $R_0=\mathbb{K}$이고 $R_1$은 네 monomial $\x^3, \x^2\y,\x\y^2,\y^3$을 basis로 갖는다. $n\geq 2$일 때 degree $3n$의 임의의 monomial $\x^a\y^b$는 $a\geq 3$이거나 $b\geq 3$이므로 $\x^3$이나 $\y^3$을 뽑아낼 수 있고, 이를 반복하면 degree $3$ monomial $n$개의 곱으로 적을 수 있다. 따라서 $R$는 $R_0$ 위에서 $R_1$의 네 원소로 생성된다. 그럼 모든 $n\geq 0$에서
 
     $$H_R(n)=\dim_\mathbb{K}\mathbb{K}[\x,\y]_{3n}=3n+1$$
 

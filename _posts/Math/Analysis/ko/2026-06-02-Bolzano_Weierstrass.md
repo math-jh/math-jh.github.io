@@ -91,7 +91,7 @@ Bisection method에서 무한히 많은 항이 들어 있는 쪽을 택하는 �
 
 ## 집적점
 
-수렴하는 부분수열의 극한을 수열의 *집적점<sub>cluster point</sub>*이라 한다. 이 용어는 수열에 대한 것이며, 집합의 집적점(accumulation point)과 다르다. $(-1)^n$의 집적점은 $1$과 $-1$ 둘이지만, 이 수열의 값의 집합 $\{1, -1\}$은 집적점을 갖지 않는다. 수열은 같은 값을 반복해서 취할 수 있고, 그 값이 수열의 집적점이 되기 때문이다.
+수렴하는 부분수열의 극한을 수열의 *집적점<sub>cluster point</sub>*이라 한다. 이 용어는 수열에 대한 것이며, 집합의 집적점(accumulation point)과 다르다. 점 $x$가 집합 $A\subseteq\mathbb{R}$의 집적점이라는 것은 모든 $r>0$에 대하여 $0<\lvert y-x\rvert<r$인 $y\in A$가 존재한다는 것이고, [§거리공간과 열린집합·닫힌집합, ⁋정의 11](/ko/math/analysis/metric_spaces#def11)에서는 이를 limit point라 부른다. $(-1)^n$의 집적점은 $1$과 $-1$ 둘이지만, 이 수열의 값의 집합 $\{1, -1\}$은 집적점을 갖지 않는다. 수열은 같은 값을 반복해서 취할 수 있고, 그 값이 수열의 집적점이 되기 때문이다.
 
 [정리 4](#thm4){: data-lid="nmyhe" }는 bounded sequence가 집적점을 적어도 하나 가진다는 말이다. 수렴하는 수열은 [명제 2](#prop2){: data-lid="v6wel" }에 의해 집적점이 하나뿐이다. 다음 명제는 bounded 수열에 한하여 그 역이 성립함을 보인다.
 
@@ -100,7 +100,7 @@ Bounded sequence $(a_n)$의 모든 집적점이 $L$과 같으면 $a_n \to L$이�
 :::
 
 ::: 증명
-$a_n \not\to L$이라 가정하자. 이는 어떤 $\varepsilon_0 > 0$에 대해, 모든 $N$마다 $\lvert a_n - L\rvert \geq \varepsilon_0$인 $n \geq N$이 존재한다는 뜻이다. 이때 $\varepsilon_0$은 수렴하지 않음의 부정에서 정해지는 고정된 수이다. 따라서 $\lvert a_n - L\rvert \geq \varepsilon_0$인 첨자 $n_1 < n_2 < \cdots$을 귀납적으로 고를 수 있다. $(a_{n_k})$는 bounded이므로 [정리 4](#thm4){: data-lid="h6720" }에 의하여 수렴하는 부분수열을 가지며, 그 극한을 $L'$이라 하자. 이는 $(a_n)$의 부분수열이므로 $L'$은 $(a_n)$의 집적점이다. 한편 모든 항이 $\lvert a_{n_k} - L\rvert \geq \varepsilon_0$이므로 극한에서 $\lvert L' - L\rvert \geq \varepsilon_0 > 0$이고, $L' \neq L$이다. 이는 모든 집적점이 $L$이라는 가정에 모순이다.
+$a_n \not\to L$이라 가정하자. 이는 어떤 $\varepsilon_0 > 0$에 대해, 모든 $N$마다 $\lvert a_n - L\rvert \geq \varepsilon_0$인 $n \geq N$이 존재한다는 뜻이다. 이때 $\varepsilon_0$은 수렴의 정의를 부정하여 얻는 고정된 수이다. 따라서 $\lvert a_n - L\rvert \geq \varepsilon_0$인 첨자 $n_1 < n_2 < \cdots$을 귀납적으로 고를 수 있다. $(a_{n_k})$는 bounded이므로 [정리 4](#thm4){: data-lid="h6720" }에 의하여 수렴하는 부분수열을 가지며, 그 극한을 $L'$이라 하자. 이는 $(a_n)$의 부분수열이므로 $L'$은 $(a_n)$의 집적점이다. 한편 모든 항이 $\lvert a_{n_k} - L\rvert \geq \varepsilon_0$이므로 극한에서 $\lvert L' - L\rvert \geq \varepsilon_0 > 0$이고, $L' \neq L$이다. 이는 모든 집적점이 $L$이라는 가정에 모순이다.
 :::
 
 Bounded라는 가정은 필수이다. 수열 $1, 0, 2, 0, 3, 0, \dots$은 집적점이 $0$ 하나뿐이지만 $0$으로 수렴하지 않는다.
@@ -134,7 +134,7 @@ $[a, b]$ 안의 수열은 극한이 $[a, b]$에 속하는 수렴 부분수열을
 구간이 closed라는 가정과 $\mathbb{R}$ 안에서 생각한다는 가정이 모두 필요하다.
 
 ::: 예시 9 (closedness와 완비성이 빠진 경우)
-(1) 열린 구간 $(0, 1)$ 안의 수열 $a_n = 1/n$은 bounded이지만, 모든 부분수열이 $0$으로 수렴하고 $0 \notin (0, 1)$이므로 $(0, 1)$ 안에서 수렴하는 부분수열이 없다.
+(1) 열린 구간 $(0, 1)$ 안의 수열 $a_n = 1/(n+1)$은 bounded이지만, 모든 부분수열이 $0$으로 수렴하고 $0 \notin (0, 1)$이므로 $(0, 1)$ 안에서 수렴하는 부분수열이 없다.
 
 (2) $\mathbb{Q}$ 안에서 생각하면 $[1, 2] \cap \mathbb{Q}$처럼 closed interval 모양의 집합에서도 정리가 깨진다. $a_n = \lfloor 10^n \sqrt{2}\rfloor / 10^n$, 곧 $\sqrt{2}$의 소수점 아래 $n$째 자리까지의 절삭은 유리수이고 $[1, 2]$에 들어 있다. 또 $0 \leq \sqrt{2} - a_n < 10^{-n}$이므로 $\mathbb{R}$에서 $a_n \to \sqrt{2}$이다. [명제 2](#prop2){: data-lid="me9ta" }에 의하여 모든 부분수열이 $\sqrt{2}$로 수렴한다. [§수열의 수렴, ⁋명제 2](/ko/math/analysis/convergence_of_sequences#prop2){: data-lid="q5bwu" } 때문에 어떤 부분수열이 유리수 $q$로 수렴하면 $q = \sqrt{2}$여야 하는데, $\sqrt{2}$는 유리수가 아니다. 따라서 $\mathbb{Q}$ 안에서 수렴하는 부분수열이 없다.
 :::

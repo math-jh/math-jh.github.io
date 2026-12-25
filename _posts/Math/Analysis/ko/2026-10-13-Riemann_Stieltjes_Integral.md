@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="vqxgg" }의 Riemann 합 $\sum f(t_i)\Delta x_i$에서 각 부분구간 $[x_{i-1}, x_i]$는 길이 $\Delta x_i$만큼의 비중으로 기여한다. 비중을 길이가 아닌 다른 양으로 바꾸면 적분의 용도가 크게 넓어진다. 막대 $[a,b]$ 위에 질량이 분포해 있고 $\alpha(x)$가 $[a,x]$에 놓인 질량이라 하자. 부분구간 $[x_{i-1}, x_i]$의 질량은 $\alpha(x_i) - \alpha(x_{i-1})$이므로, 위치 $x$의 함수 $f(x)$를 질량으로 가중해 모두 더한 양은 $\sum f(t_i)(\alpha(x_i) - \alpha(x_{i-1}))$로 근사된다. 질량이 밀도 함수로 주어지면 이 합은 Riemann 합과 다르지 않다. 그러나 한 점에 질량이 몰려 있으면 그 점의 밀도는 존재하지 않고, $\alpha$는 그 점에서 값이 점프한다. 길이 대신 $\alpha$의 증분을 쓰는 적분은 이런 경우까지 한 식으로 다룬다. 확률분포의 기댓값이 같은 구조를 갖는다.
+[\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="vqxgg" }의 Riemann 합 $\sum f(t_i)\Delta x_i$에서 각 부분구간 $[x_{i-1}, x_i]$는 길이 $\Delta x_i$만큼의 비중으로 기여한다. 비중을 길이가 아닌 다른 양으로 바꾸면 적분의 용도가 크게 넓어진다. 막대 $[a,b]$ 위에 질량이 분포해 있고 $\alpha(x)$가 $[a,x]$에 놓인 질량이라 하자. $(x_{i-1}, x_i]$에 놓인 질량은 $\alpha(x_i) - \alpha(x_{i-1})$이므로, 위치 $x$의 함수 $f(x)$를 질량으로 가중해 모두 더한 양은 $\sum f(t_i)(\alpha(x_i) - \alpha(x_{i-1}))$로 근사된다. 질량이 밀도 함수로 주어지면 이 합은 Riemann 합과 다르지 않다. 그러나 한 점에 질량이 몰려 있으면 그 점의 밀도는 존재하지 않고, $\alpha$는 그 점에서 값이 점프한다. 길이 대신 $\alpha$의 증분을 쓰는 적분은 이런 경우까지 한 식으로 다룬다. 확률분포의 기댓값이 같은 구조를 갖는다.
 
 ## 정의와 상합·하합
 
@@ -94,7 +94,7 @@ $\Delta(\alpha_1 + \alpha_2)_i = \Delta(\alpha_1)_i + \Delta(\alpha_2)_i$이고 
 
 ## 계단함수에 대한 적분
 
-$\alpha$의 변화가 몇 개의 점에서만 일어나면 적분은 유한합이 된다. $a \leq s_1 < \cdots < s_N \leq b$이고 $\alpha$가 $[a, s_1)$, $(s_1, s_2)$, $\ldots$, $(s_N, b]$의 각 구간에서 상수일 때 $\alpha$를 *계단함수<sub>step function</sub>*라 부른다. 각 $s_k$에서의 점프를 $c_k = \alpha(s_k+) - \alpha(s_k-)$로 적는다. 단 양 끝에서는 $\alpha(a-) = \alpha(a)$, $\alpha(b+) = \alpha(b)$로 약속한다. 점프의 크기에는 $s_k$에서의 값 $\alpha(s_k)$가 들어가지 않는다는 점에 주의하자. $\alpha(s_k)$는 $\alpha(s_k-)$와 $\alpha(s_k+)$ 사이의 어느 값이어도 된다.
+$\alpha$의 변화가 몇 개의 점에서만 일어나면 적분은 유한합이 된다. $a \leq s_1 < \cdots < s_N \leq b$이고 $\alpha$가 $[a, s_1)$, $(s_1, s_2)$, $\ldots$, $(s_N, b]$의 각 구간에서 상수일 때 $\alpha$를 *계단함수<sub>step function</sub>*라 부른다. 각 $s_k$에서의 점프를 $c_k = \alpha(s_k+) - \alpha(s_k-)$로 적는다. 단 양 끝에서는 $\alpha(a-) = \alpha(a)$, $\alpha(b+) = \alpha(b)$로 약속한다. $s_k$가 $(a,b)$의 점이면 점프의 크기에 $s_k$에서의 값 $\alpha(s_k)$가 들어가지 않는다는 점에 주의하자. 이때 $\alpha(s_k)$는 $\alpha(s_k-)$와 $\alpha(s_k+)$ 사이의 어느 값이어도 된다.
 
 ::: 정리 6 (계단함수에 대한 적분)
 $\alpha$가 위와 같은 계단함수이고 bounded function $f$가 각 $s_k$에서 연속이면 $f \in \mathcal{R}(\alpha)$이고
@@ -114,7 +114,7 @@ $$S - \eta C \leq L(P, f, \alpha) \leq U(P, f, \alpha) \leq S + \eta C$$
 이다. 그럼 $S - \eta C \leq \underline{\int} f\dd{\alpha} \leq \overline{\int} f\dd{\alpha} \leq S + \eta C$이고 $\eta$가 임의이므로 두 적분은 모두 $S$이다.
 :::
 
-이 정리에서 $f$의 연속성은 $\alpha$가 점프하는 점에서만 필요하고, 다른 점에서 $f$가 얼마나 거칠어도 상관없다. 이는 $\alpha$가 그 밖의 점에서는 증분을 만들지 않기 때문이다. 가령 $\alpha = \lfloor x \rfloor$를 $[0, n]$ 위에서 생각하면 $\alpha$는 $1, 2, \ldots, n$에서 크기 1로 점프하므로, $f(x) = x^2$에 대하여 $\int_0^n x^2\dd{\lfloor x \rfloor} = 1 + 4 + \cdots + n^2$이다. $\lfloor x \rfloor$는 거의 모든 점에서 도함수가 0이지만 이 적분은 0이 아니다. $\int f\dd{\alpha}$를 $\int f\alpha'\dd{x}$로 읽는 것은 $\alpha$가 미분가능할 때만 허용된다.
+이 정리에서 $f$의 연속성은 $\alpha$가 점프하는 점에서만 필요하고, 다른 점에서 $f$가 얼마나 거칠어도 상관없다. 이는 $\alpha$가 그 밖의 점에서는 증분을 만들지 않기 때문이다. 가령 $\alpha = \lfloor x \rfloor$를 $[0, n]$ 위에서 생각하면 $\alpha$는 $1, 2, \ldots, n$에서 크기 1로 점프하므로, $f(x) = x^2$에 대하여 $\int_0^n x^2\dd{\lfloor x \rfloor} = 1 + 4 + \cdots + n^2$이다. $\lfloor x \rfloor$는 거의 모든 점에서 도함수가 0이지만 이 적분은 0이 아니다. 따라서 $\int f\dd{\alpha}$를 언제나 $\int f\alpha'\dd{x}$로 읽을 수 있는 것은 아니며, $\alpha$가 $C^1$이면 그렇게 읽을 수 있음을 뒤의 [정리 9](#thm9)에서 보인다.
 
 [정리 6](#thm6){: data-lid="606t8" }의 가정 "$f$가 점프하는 점에서 연속"을 단순히 "$f$와 $\alpha$가 같은 점에서 동시에 불연속이 아님"으로 읽어서는 안 된다. 실제로 필요한 조건은 방향까지 고려한 것이고, 이를 두 단계로 나누어 확인한다. 먼저 같은 쪽으로 불연속이면 적분이 존재하지 않는다.
 
@@ -164,11 +164,11 @@ $\alpha(x) = x$이면 $\alpha' = 1$이므로 이 정리는 [정의 1](#def1){: d
 
 ## 확률분포의 기댓값
 
-확률변수 $X$의 누적분포함수 $F(x) = P(X \leq x)$는 증가함수이고, $X$의 값이 모두 $(a, b]$에 놓이도록 $[a,b]$를 잡으면 $F(a) = 0$, $F(b) = 1$이다. 구간의 왼쪽 끝을 $F(a) = 0$이 되도록 잡는 것이 중요하다. $a$에 확률이 몰려 있으면 $F(a) > 0$이고, 약속 $\alpha(a-) = \alpha(a)$ 때문에 그 점의 질량이 $\int_a^b$에 반영되지 않는다. 연속함수 $g$에 대하여
+실수값을 갖는 확률변수 $X$에 대하여 $X \leq x$일 확률 $F(x) = P(X \leq x)$를 $X$의 *누적분포함수*라 한다. $F$는 증가함수이고, $X$의 값이 모두 $(a, b]$에 놓이도록 $[a,b]$를 잡으면 $F(a) = 0$, $F(b) = 1$이다. 구간의 왼쪽 끝을 $F(a) = 0$이 되도록 잡는 것이 중요하다. $a$에 확률이 몰려 있으면 $F(a) > 0$이고, 약속 $\alpha(a-) = \alpha(a)$ 때문에 그 점의 질량이 $\int_a^b$에 반영되지 않는다. 연속함수 $g$에 대하여
 
 $$E[g(X)] = \int_a^b g\dd{F}$$
 
-로 쓰면 이산분포와 연속분포가 같은 식에 들어간다. $X$가 $s_1 < \cdots < s_N$의 값을 확률 $p_k$로 취하면 $F$는 $s_k$에서 크기 $p_k$로 점프하는 계단함수이고 [정리 6](#thm6){: data-lid="2axvv" }에 의하여 $E[g(X)] = \sum_k p_k g(s_k)$이다. $X$가 연속인 밀도 $\rho$를 가지면 $F(x) = \int_a^x \rho$는 [§미적분의 기본정리, ⁋정리 2](/ko/math/analysis/fundamental_theorem_of_calculus#thm2){: data-lid="us5nl" }에 의하여 $C^1$이고 $F' = \rho$이므로 [정리 9](#thm9){: data-lid="615fz" }에 의하여 $E[g(X)] = \int_a^b g(x)\rho(x)\dd{x}$이다.
+를 $g(X)$의 *기댓값*의 정의로 삼으면 이산분포와 연속분포의 통상적인 식이 모두 여기에서 나온다. $X$가 $s_1 < \cdots < s_N$의 값을 확률 $p_k$로 취하면 $F$는 $s_k$에서 크기 $p_k$로 점프하는 계단함수이고 [정리 6](#thm6){: data-lid="2axvv" }에 의하여 $E[g(X)] = \sum_k p_k g(s_k)$이다. $X$가 연속인 밀도 $\rho$를 가지면, 곧 $F(x) = \int_a^x \rho$인 연속함수 $\rho$가 있으면, $F$는 [§미적분의 기본정리, ⁋정리 2](/ko/math/analysis/fundamental_theorem_of_calculus#thm2){: data-lid="us5nl" }에 의하여 $C^1$이고 $F' = \rho$이므로 [정리 9](#thm9){: data-lid="615fz" }에 의하여 $E[g(X)] = \int_a^b g(x)\rho(x)\dd{x}$이다.
 
 두 성분이 섞인 분포도 같은 식으로 계산된다. $X$가 확률 $p$로 점 $s \in (a, b]$에 있고 확률 $1 - p$로 연속 밀도 $\rho$를 따르면 $F(x) = p\mathbf{1}_{[s, \infty)}(x) + (1-p)\int_a^x \rho$이다. 연속함수 $g$는 두 항 각각에 대하여 적분가능하므로([정리 4](#thm4){: data-lid="g9r2u" }) [명제 5](#prop5){: data-lid="dj5u4" }에 의하여 적분이 두 항으로 갈라지고, [정리 6](#thm6){: data-lid="32x00" }과 [정리 9](#thm9){: data-lid="vqf1s" }를 각각 적용하면
 
@@ -202,7 +202,7 @@ $$U(P, \alpha, f) - L(P, \alpha, f) = U(P, f, \alpha) - L(P, f, \alpha)$$
 이다. 같은 분할 $P$에서 두 차가 같으므로, [정리 3](#thm3){: data-lid="19ppp" }에 의하여 $f \in \mathcal{R}(\alpha)$이면 $\alpha \in \mathcal{R}(f)$이고 역도 성립한다. 이때 $L(P, \alpha, f) = B - U(P, f, \alpha)$의 supremum을 $P$에 대하여 취하면 $\int \alpha\dd{f} = B - \overline{\int} f\dd{\alpha} = B - \int f\dd{\alpha}$이다.
 :::
 
-$f$와 $\alpha$가 같은 점에서 같은 쪽으로 불연속이면 $f \in \mathcal{R}(\alpha)$도 $\alpha \in \mathcal{R}(f)$도 성립하지 않는다는 점이 [명제 7](#prop7){: data-lid="g06me" }에서 나온다. 부분적분은 두 적분이 존재할 때의 등식이 아니라, 한쪽의 존재가 다른 쪽의 존재를 함축한다는 내용까지 담고 있다. 가령 $f(x) = x$와 $\alpha = \lfloor x \rfloor$를 $[0, n]$에서 생각하면 [정리 6](#thm6){: data-lid="pj7w4" }에 의하여 $\int x\dd{\lfloor x \rfloor} = 1 + \cdots + n = n(n+1)/2$이므로, [정리 10](#thm10){: data-lid="3eobc" }에 의하여 $\int_0^n \lfloor x \rfloor\dd{x} = n^2 - n(n+1)/2 = n(n-1)/2$이다. 이는 Abel의 합산법을 적분의 언어로 쓴 것에 해당한다.
+$f$와 $\alpha$가 같은 점에서 같은 쪽으로 불연속이면 $f \in \mathcal{R}(\alpha)$도 $\alpha \in \mathcal{R}(f)$도 성립하지 않는다는 점이 [명제 7](#prop7){: data-lid="g06me" }에서 나온다. 부분적분은 두 적분이 존재할 때의 등식이 아니라, 한쪽의 존재가 다른 쪽의 존재를 함축한다는 내용까지 담고 있다. 가령 $f(x) = x$와 $\alpha = \lfloor x \rfloor$를 $[0, n]$에서 생각하면 [정리 6](#thm6){: data-lid="pj7w4" }에 의하여 $\int x\dd{\lfloor x \rfloor} = 1 + \cdots + n = n(n+1)/2$이므로, [정리 10](#thm10){: data-lid="3eobc" }에 의하여 $\int_0^n \lfloor x \rfloor\dd{x} = n^2 - n(n+1)/2 = n(n-1)/2$이다. 이는 [§급수의 재배열과 곱, ⁋정리 1](/ko/math/analysis/rearrangements_and_products#thm1)을 적분의 언어로 쓴 것에 해당한다.
 
 ## 유계변동함수
 

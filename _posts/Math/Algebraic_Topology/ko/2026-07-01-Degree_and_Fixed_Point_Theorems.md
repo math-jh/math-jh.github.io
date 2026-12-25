@@ -20,7 +20,11 @@ published: false
 
 앞선 글에서 우리는 homology를 계산하는 도구들을 마련하였고, 특히 Mayer-Vietoris exact sequence를 이용해 여러 공간의 homology를 얻을 수 있음을 보았다. ([§호몰로지의 계산, ⁋명제 7](/ko/math/algebraic_topology/computation_of_homology#prop7){: data-lid="d5yl4" }) 이 절의 출발점은 구 $S^n$의 최고차 homology가 정확히 $\mathbb{Z}$ 하나라는 사실이다. 이 사실은 대단히 강력한 결과를 함축한다. 임의의 연속함수 $f:S^n\rightarrow S^n$은 함수 $H_n(f):H_n(S^n)\rightarrow H_n(S^n)$을 유도하는데 ([§호몰로지, ⁋명제 12](/ko/math/algebraic_topology/homology#prop12){: data-lid="xtl48" }), $H_n(S^n)\cong\mathbb{Z}$이므로 $\mathbb{Z}$에서 $\mathbb{Z}$로의 group homomorphism은 어떤 정수를 곱하는 것에 지나지 않는다. 곧 임의의 자기사상 $f$에 정수 하나가 자연스럽게 붙으며, 우리는 이 정수 하나가 fixed point의 존재나 구면 위의 벡터장 문제와 같은 기하학적 물음들을 지배함을 보게 된다.
 
-먼저 구의 homology를 확정한다. 표기의 편의를 위해, [§호몰로지의 계산, ⁋명제 4](/ko/math/algebraic_topology/computation_of_homology#prop4){: data-lid="mchx0" } 부근에서 도입한 reduced homology $\widetilde{H}_k(X)=H_k(X,x)$를 사용한다. 이는 nonempty path-connected space에 대하여 $H_k(X)$와 $k>0$에서 일치하고 $k=0$에서만 $\mathbb{Z}$ 하나만큼 작다.
+먼저 구의 homology를 확정한다. 표기의 편의를 위해, [§호몰로지의 계산, ⁋명제 4](/ko/math/algebraic_topology/computation_of_homology#prop4){: data-lid="mchx0" } 부근에서 도입한 reduced homology $\widetilde{H}_k(X)=H_k(X,x)$를 사용한다. 공집합이 아닌 $X$에 대하여, 쌍 $(X,x)$의 long exact sequence에서 $H_k(x)\rightarrow H_k(X)$는 상수함수 $X\rightarrow x$가 주는 left inverse를 가지므로 단사이고, 따라서 합성
+
+$$\ker\bigl(H_k(X)\rightarrow H_k(\ast)\bigr)\hookrightarrow H_k(X)\rightarrow H_k(X,x)$$
+
+은 isomorphism이다. 우리는 이를 통해 $\widetilde{H}_k(X)$를 $H_k(X)\rightarrow H_k(\ast)$의 kernel과 동일시한다. 이렇게 보면 $\widetilde{H}_k$는 base point를 보존하지 않는 연속함수에 대해서도 functor이다. 또, $k>0$이면 $\widetilde{H}_k(X)=H_k(X)$이고, $k=0$이면 $H_0(X)\cong\widetilde{H}_0(X)\oplus\mathbb{Z}$이다.
 
 ::: 명제 1
 모든 $n\geq 0$에 대하여, reduced homology는
@@ -30,13 +34,13 @@ $$\widetilde{H}_k(S^n)\cong\begin{cases}\mathbb{Z}&k=n\\ 0&k\neq n\end{cases}$$
 으로 주어진다. 특히 $n\geq 1$이면 $H_n(S^n)\cong\mathbb{Z}$이고 $0<k<n$과 $k>n$에 대하여 $H_k(S^n)=0$이며, $H_0(S^n)\cong\mathbb{Z}$이다.
 :::
 ::: 증명
-$n$에 대한 귀납법을 사용한다. 기저 단계 $n=0$에서 $S^0$은 두 점으로 이루어진 공간이므로 [§호몰로지, ⁋명제 9](/ko/math/algebraic_topology/homology#prop9){: data-lid="w14vt" }와 [§호몰로지, ⁋명제 10](/ko/math/algebraic_topology/homology#prop10){: data-lid="8xmp8" }에 의하여 $H_0(S^0)\cong\mathbb{Z}\oplus\mathbb{Z}$이고 다른 homology는 모두 $0$이다. 한 점을 없애는 reduced homology의 정의에 의하여 $\widetilde{H}_0(S^0)\cong\mathbb{Z}$이고 다른 degree에서는 $0$이므로 주장이 성립한다.
+$n$에 대한 귀납법을 사용한다. 기저 단계 $n=0$에서 $S^0$은 두 점으로 이루어진 공간이므로 [§호몰로지, ⁋명제 9](/ko/math/algebraic_topology/homology#prop9){: data-lid="w14vt" }와 [§호몰로지, ⁋명제 10](/ko/math/algebraic_topology/homology#prop10){: data-lid="8xmp8" }에 의하여 $H_0(S^0)\cong\mathbb{Z}\oplus\mathbb{Z}$이고 다른 homology는 모두 $0$이다. $H_0(S^0)\rightarrow H_0(\ast)=\mathbb{Z}$는 두 성분의 합이므로 그 kernel $\widetilde{H}_0(S^0)$은 두 점의 차 $[p_+]-[p_-]$가 생성하는 $\mathbb{Z}$이고, 다른 degree에서는 $0$이므로 주장이 성립한다.
 
 이제 $n\geq 1$이라 하고 $S^{n-1}$에 대하여 주장이 성립한다고 가정하자. $S^n$을 북극과 남극을 각각 조금 넘겨 부풀린 두 열린집합
 
 $$U=S^n\setminus\{\text{남극}\},\qquad V=S^n\setminus\{\text{북극}\}$$
 
-의 합집합으로 나타내자. 각 극을 뺀 $U,V$는 stereographic projection에 의해 $\mathbb{R}^n$과 homeomorphic하므로 contractible이고, 교집합 $U\cap V$는 적도 방향으로 $S^{n-1}$에 deformation retract한다. [§호몰로지의 계산, ⁋명제 7](/ko/math/algebraic_topology/computation_of_homology#prop7){: data-lid="61eqq" }의 Mayer-Vietoris exact sequence는 계수와 무관하게 성립하며, 이를 reduced homology 판본으로 적용하면 각 $k$에 대하여 exact sequence
+의 합집합으로 나타내자. 각 극을 뺀 $U,V$는 stereographic projection에 의해 $\mathbb{R}^n$과 homeomorphic하므로 contractible이고, 교집합 $U\cap V$는 적도 방향으로 $S^{n-1}$에 deformation retract한다. [§호몰로지의 계산, ⁋명제 7](/ko/math/algebraic_topology/computation_of_homology#prop7){: data-lid="61eqq" }의 Mayer-Vietoris exact sequence는 $U$, $V$, $U\cap V$, $S^n$을 모두 한 점 $\ast=\ast\cup\ast$로 보내는 함수들에 대하여 자연스럽고, 이 함수들이 유도하는 homomorphism은 $U\cap V\neq\emptyset$의 한 점이 주는 right inverse들에 의해 모든 항에서 전사이다. 그 kernel들만 모으면 다시 exact sequence가 되므로, 각 $k$에 대하여 exact sequence
 
 $$\widetilde{H}_k(U)\oplus\widetilde{H}_k(V)\rightarrow\widetilde{H}_k(S^n)\overset{\partial}{\rightarrow}\widetilde{H}_{k-1}(U\cap V)\rightarrow\widetilde{H}_{k-1}(U)\oplus\widetilde{H}_{k-1}(V)$$
 
@@ -93,7 +97,7 @@ $$r:S^n\rightarrow S^n;\qquad r(x_0,\ldots,x_i,\ldots,x_n)=(x_0,\ldots,-x_i,\ldo
 의 degree는 $\deg r=-1$이다.
 :::
 ::: 증명
-좌표의 이름을 바꾸어도 일반성을 잃지 않으므로 첫 좌표를 뒤집는 반사사상 $r(x_0,x_1,\ldots,x_n)=(-x_0,x_1,\ldots,x_n)$을 생각하자. $n\geq 1$이면 좌표축이 둘 이상이므로, [명제 1](#prop1){: data-lid="3rrfr" }의 증명에서 사용한 분해 $S^n=U\cup V$를 북극과 남극이 뒤집히지 않는 축, 가령 마지막 좌표축 위에 놓이도록 택할 수 있다. 그럼 이 반사사상은 두 극을 각각 고정하여 $U$와 $V$를 각각 자기 자신으로 보내고, 적도 $U\cap V\simeq S^{n-1}$을 자기 자신으로 보내되 그 위에서 첫 좌표를 뒤집는 반사사상으로 작용한다. Mayer-Vietoris의 connecting homomorphism은 이러한 morphism들에 대하여 자연스러우므로, [명제 1](#prop1){: data-lid="h27pu" }의 isomorphism $\widetilde{H}_n(S^n)\cong\widetilde{H}_{n-1}(S^{n-1})$ 아래에서 $S^n$의 반사사상이 유도하는 준동형은 $S^{n-1}$의 반사사상이 유도하는 준동형과 일치한다. 따라서 degree를 계산하는 문제가 한 차원 낮아지며, 귀납적으로 $n=0$의 경우로 환원된다.
+좌표의 이름을 바꾸어도 일반성을 잃지 않으므로 첫 좌표를 뒤집는 반사사상 $r(x_0,x_1,\ldots,x_n)=(-x_0,x_1,\ldots,x_n)$을 생각하자. $n\geq 1$이면 좌표축이 둘 이상이므로, [명제 1](#prop1){: data-lid="3rrfr" }의 증명에서 사용한 분해 $S^n=U\cup V$를 북극과 남극이 뒤집히지 않는 축, 가령 마지막 좌표축 위에 놓이도록 택할 수 있다. 그럼 이 반사사상은 두 극을 각각 고정하여 $U$와 $V$를 각각 자기 자신으로 보내고, 교집합 $U\cap V$를 자기 자신으로 보내되 그 안의 적도 $S^{n-1}$ 위에서 첫 좌표를 뒤집는 반사사상으로 작용한다. 일반적으로 $U$를 $U$로, $V$를 $V$로 보내는 연속함수는 Mayer-Vietoris exact sequence를 만드는 데 쓴 쌍들의 long exact sequence와 excision isomorphism을 모두 보존하므로 connecting homomorphism과 가환한다. 따라서 [명제 1](#prop1){: data-lid="h27pu" }의 isomorphism $\widetilde{H}_n(S^n)\cong\widetilde{H}_{n-1}(S^{n-1})$ 아래에서 $S^n$의 반사사상이 유도하는 준동형은 $S^{n-1}$의 반사사상이 유도하는 준동형과 일치한다. 이로써 degree를 계산하는 문제가 한 차원 낮아지며, 귀납적으로 $n=0$의 경우로 환원된다.
 
 $n=0$의 경우, 반사사상은 $S^0$의 두 점을 맞바꾼다. $\widetilde{H}_0(S^0)\cong\mathbb{Z}$은 두 점의 형식적 차 $[p_+]-[p_-]$가 생성하는데, 두 점을 맞바꾸는 morphism은 이 generator를 $[p_-]-[p_+]$, 곧 그 부호를 뒤집은 것으로 보내므로 유도되는 준동형은 $-1$을 곱하는 morphism이다. 따라서 반사사상의 degree는 $-1$이며, 귀납법에 의하여 모든 $n\geq 0$에서 $\deg r=-1$이다.
 :::
@@ -180,7 +184,9 @@ $$x\cdot v(x)=-x_1x_2+x_2x_1-\cdots-x_{2m-1}x_{2m}+x_{2m}x_{2m-1}=0$$
 
 ## Lefschetz 고정점 정리
 
-Brouwer 정리는 원판이라는 특정한 공간에 대한 결과였다. 이를 임의의 콤팩트 공간으로 확장하려면, 자기사상이 homology에 남기는 흔적 전체를 하나의 정수로 요약하는 불변량이 필요하다. 그 불변량이 Lefschetz 수이며, 이를 정의하기 위해 우리는 계수를 유리수로 바꾼 homology를 사용한다. [§호몰로지의 계산, ⁋정의 6](/ko/math/algebraic_topology/computation_of_homology#def6){: data-lid="09h97" } 이후의 논의에서 보았듯 계수군을 임의의 abelian group으로 바꾸어도 homology theory는 그대로 성립하므로, 계수를 $\mathbb{Q}$로 잡은 homology $H_i(X;\mathbb{Q})=H_i(X)\otimes_\mathbb{Z}\mathbb{Q}$를 생각할 수 있다. 이는 $\mathbb{Q}$ 위의 vector space이며, $X$가 유한 CW complex이거나 삼각화가능한 콤팩트 공간이면 각 $H_i(X;\mathbb{Q})$는 유한차원이고 충분히 큰 $i$에 대하여 $0$이다. 유한차원 vector space 사이의 선형사상에는 trace $\operatorname{tr}$이 정의되므로, 다음이 유의미하다.
+Brouwer 정리는 원판이라는 특정한 공간에 대한 결과였다. 이를 임의의 콤팩트 공간으로 확장하려면, 자기사상이 homology에 남기는 흔적 전체를 하나의 정수로 요약하는 불변량이 필요하다. 그 불변량이 Lefschetz 수이며, 이를 정의하기 위해 우리는 계수를 유리수로 바꾼 homology를 사용한다. [§호몰로지의 계산, ⁋정의 6](/ko/math/algebraic_topology/computation_of_homology#def6){: data-lid="09h97" } 이후의 논의에서 보았듯 계수군을 임의의 abelian group으로 바꾸어도 homology theory는 그대로 성립하므로, 계수를 $\mathbb{Q}$로 잡은 homology $H_i(X;\mathbb{Q})$를 생각할 수 있다. 이는 chain complex $C_\bullet(X)\otimes_\mathbb{Z}\mathbb{Q}$의 homology인데, $-\otimes_\mathbb{Z}\mathbb{Q}$가 exact functor이므로 $H_i(X;\mathbb{Q})\cong H_i(X)\otimes_\mathbb{Z}\mathbb{Q}$이다. 특히 이는 $\mathbb{Q}$ 위의 vector space이다.
+
+어떤 공간이 *삼각화가능*하다는 것은 그 공간이 simplicial complex, 곧 어떤 $\mathbb{R}^N$ 안의 simplex들을 서로 face에서만 만나도록 모아 붙인 공간과 homeomorphic한 것이다. $X$가 삼각화가능한 콤팩트 공간이면 여기에 필요한 simplex는 유한개이므로, [§호몰로지의 계산, ⁋정리 5](/ko/math/algebraic_topology/computation_of_homology#thm5)에 의하여 각 $H_i(X;\mathbb{Q})$는 유한차원이고 충분히 큰 $i$에 대하여 $0$이다. $X$가 유한 CW complex, 곧 유한개의 cell로 이루어진 CW complex ([§CW 복체, ⁋정의 1](/ko/math/algebraic_topology/cw_complexes#def1)) 인 경우에도, 그 homology가 cell들을 basis로 갖는 chain complex로 계산되므로 마찬가지이다. ([§CW 복체, ⁋정리 4](/ko/math/algebraic_topology/cw_complexes#thm4)) 유한차원 vector space 사이의 선형사상에는 trace $\operatorname{tr}$이 정의되므로, 다음이 유의미하다.
 
 ::: 정의 9
 $X$를 유한 CW complex이거나 삼각화가능한 콤팩트 공간이라 하고, $f:X\rightarrow X$를 연속함수라 하자. 각 $i$에 대하여 유도된 선형사상 $f_\ast:H_i(X;\mathbb{Q})\rightarrow H_i(X;\mathbb{Q})$의 trace를 취하여 얻는 정수
@@ -190,7 +196,11 @@ $$L(f)=\sum_{i\geq 0}(-1)^i\operatorname{tr}\bigl(f_\ast:H_i(X;\mathbb{Q})\right
 를 $f$의 *Lefschetz number<sub>렙셰츠 수</sub>*라 부른다.
 :::
 
-정의의 합은 유한합이다. $X$가 위의 조건을 만족하면 유한개의 $i$에 대해서만 $H_i(X;\mathbb{Q})\neq 0$이기 때문이다. 또한 각 trace는 언제나 정수이고 따라서 $L(f)$도 정수인데, 이는 $H_i(X;\mathbb{Q})$가 $H_i(X)$의 torsion을 없앤 free abelian group에 $\mathbb{Q}$를 텐서한 것이고 $f_\ast$가 그 free abelian group 위의 준동형에서 유래하여 정수 행렬로 표현되기 때문이다. Lefschetz 수는 명백히 homotopy 불변량이다. Homotopic한 두 morphism은 각 $H_i(X;\mathbb{Q})$ 위에서 같은 선형사상을 유도하므로 trace가 일치한다. 특별히 $f=\id_X$이면 각 $f_\ast$가 항등사상이고 그 trace는 $\dim_\mathbb{Q}H_i(X;\mathbb{Q})$, 곧 $i$번째 Betti 수이므로 $L(\id_X)=\sum_i(-1)^i\dim_\mathbb{Q}H_i(X;\mathbb{Q})$은 $X$의 Euler characteristic과 같다.
+정의의 합은 유한합이다. $X$가 위의 조건을 만족하면 유한개의 $i$에 대해서만 $H_i(X;\mathbb{Q})\neq 0$이기 때문이다. 또한 각 trace는 언제나 정수이고 따라서 $L(f)$도 정수인데, 이는 $H_i(X;\mathbb{Q})$가 $H_i(X)$의 torsion을 없앤 free abelian group에 $\mathbb{Q}$를 텐서한 것이고 $f_\ast$가 그 free abelian group 위의 준동형에서 유래하여 정수 행렬로 표현되기 때문이다. Lefschetz 수는 명백히 homotopy 불변량이다. Homotopic한 두 morphism은 각 $H_i(X;\mathbb{Q})$ 위에서 같은 선형사상을 유도하므로 trace가 일치한다. 특별히 $f=\id_X$이면 각 $f_\ast$가 항등사상이고 그 trace는 $\dim_\mathbb{Q}H_i(X;\mathbb{Q})$이다. 이 차원을 $X$의 $i$번째 *Betti number<sub>베티 수</sub>*라 부르고, 그 교대합
+
+$$L(\id_X)=\sum_i(-1)^i\dim_\mathbb{Q}H_i(X;\mathbb{Q})$$
+
+을 $X$의 *Euler characteristic<sub>오일러 지표</sub>*라 부른다.
 
 ::: 정리 10 (Lefschetz fixed point 정리)
 $X$를 유한 CW complex이거나 삼각화가능한 콤팩트 공간이라 하고, $f:X\rightarrow X$를 연속함수라 하자. 만일 $L(f)\neq 0$이면 $f$는 fixed point를 갖는다.
@@ -198,15 +208,29 @@ $X$를 유한 CW complex이거나 삼각화가능한 콤팩트 공간이라 하�
 ::: 증명
 대우, 곧 $f$가 fixed point를 갖지 않으면 $L(f)=0$임을 보인다. 증명은 두 개의 축으로 이루어지며, 여기에서는 그 골격만 제시하고 세부는 [Hat]의 §2.C에 넘긴다.
 
+우선 $X$가 유한 simplicial complex인 경우만 보이면 충분하다는 것을 확인하자. $X$가 삼각화가능한 콤팩트 공간이면 이는 자명하다. $X$가 유한 CW complex이면, $X$를 어떤 $\mathbb{R}^N$의 부분공간으로 볼 수 있고 $\mathbb{R}^N$에서의 적당한 열린근방 $U$에서 $X$로의 retraction이 존재함이 알려져 있다. $\mathbb{R}^N$을 충분히 잘게 삼각화하여 $X$와 만나는 simplex들의 합집합 $K$가 $U$에 포함되도록 하고, 이 retraction을 $K$로 제한한 것을 $r:K\rightarrow X$, inclusion을 $\iota:X\hookrightarrow K$라 하자. 이제 $h=\iota\circ f\circ r:K\rightarrow K$라 하면, $h(y)=y$인 점 $y$는 $X$에 속하고 따라서 $f(y)=y$이므로, $f$가 fixed point를 갖지 않으면 $h$도 fixed point를 갖지 않는다. 또한 $r\circ\iota=\id_X$이므로 각각의 $i$에 대하여 $H_i(-;\mathbb{Q})$ 위에서
+
+$$\operatorname{tr}(h_\ast)=\operatorname{tr}(\iota_\ast f_\ast r_\ast)=\operatorname{tr}(f_\ast r_\ast\iota_\ast)=\operatorname{tr}(f_\ast)$$
+
+이고, 따라서 $L(h)=L(f)$이다. 즉 $X$와 $f$를 $K$와 $h$로 바꾸어도 된다.
+
 첫째 축은 순수하게 algebraic한 사실, 곧 trace의 교대합이 chain 준위에서 계산되어도 homology 준위에서 계산되어도 같다는 것이다. 유한차원 $\mathbb{Q}$-vector space들의 chain complex $(C_i,\partial)$와 그 위의 chain map $\varphi_\bullet=(\varphi_i)$가 주어지면
 
 $$\sum_i(-1)^i\operatorname{tr}(\varphi_i:C_i\rightarrow C_i)=\sum_i(-1)^i\operatorname{tr}(\varphi_\ast:H_i\rightarrow H_i)$$
 
 가 성립한다. 이는 각 $C_i$를 cycle, boundary, 그리고 그 여공간으로 분해하여 trace를 항별로 세면 얻어지는데, boundary와 여공간의 기여가 이웃한 degree에서 부호를 달리하며 상쇄되고 오직 homology의 기여만 남기 때문이다. 이 항등식을 *Hopf trace formula*라 부른다.
 
-둘째 축은 기하이다. $f$가 fixed point를 갖지 않으면, $X$가 콤팩트하므로 $x$와 $f(x)$ 사이의 거리에 양의 하한 $\varepsilon>0$이 존재한다. $X$의 삼각화를 충분히 잘게 세분하고 simplicial approximation 정리를 적용하면, $f$와 homotopic한 simplicial map $g$를 얻되 각 simplex $\sigma$가 자기 자신과 서로소인 simplex들로 보내지도록, 곧 $g(\sigma)\cap\sigma=\emptyset$이 되도록 할 수 있다. 그럼 $g$가 유도하는 chain 준위의 morphism $g_\#:C_i\rightarrow C_i$은 각 기저 simplex를 자기 자신을 포함하지 않는 chain으로 보내므로 그 행렬의 대각성분이 모두 $0$이고, 따라서 모든 $i$에서 $\operatorname{tr}(g_\#)=0$이다.
+둘째 축은 기하이다. Simplicial complex 사이의 연속함수가 *simplicial map*이라는 것은 각 simplex를 어떤 simplex 위로 affine하게 보내며, 이 때 vertex를 vertex로 보내는 것이다. Simplicial approximation 정리는 유한 simplicial complex $K$ 위의 연속함수 $f:X\rightarrow X$에 대하여, $K$를 충분히 잘게 세분한 $K'$과 simplicial map $g:K'\rightarrow K$가 존재하여, 모든 $x\in X$에 대하여 $g(x)$가 $f(x)$를 포함하는 $K$의 가장 작은 simplex에 속하도록 할 수 있다는 것이다. 특히 $g(x)$와 $f(x)$를 잇는 선분이 그 simplex 안에 있으므로 $g$는 $f$와 homotopic하다.
 
-두 축을 결합하면, $g$에 Hopf trace formula를 적용하여
+이제 $f$가 fixed point를 갖지 않는다 하자. $X$가 콤팩트하므로 $x$와 $f(x)$ 사이의 거리에 양의 하한 $\varepsilon>0$이 존재한다. $X$의 삼각화 $K$를 미리 세분하여 모든 simplex의 지름이 $\varepsilon/2$보다 작도록 하고, 여기에 simplicial approximation 정리를 적용하여 $K'$과 $g$를 얻자. 그럼 $K'$의 임의의 simplex $\sigma$에 대하여 $g(\sigma)\cap\sigma=\emptyset$이다. 만일 $x,y\in\sigma$가 $g(y)=x$를 만족한다면
+
+$$\lvert y-f(y)\rvert\leq\lvert y-x\rvert+\lvert g(y)-f(y)\rvert<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon$$
+
+이 되어 모순이기 때문이다.
+
+$K$와 $K'$의 $i$-skeleton을 각각 $K^i$, $K'^i$라 하면, $K'$이 $K$의 세분이므로 $K^i\subseteq K'^i$이고, $g$는 simplicial map이므로 $g(K'^i)\subseteq K^i\subseteq K'^i$이다. 따라서 $g$를 $K'$에서 $K'$으로의 함수로 보면 이는 skeleton들을 보존하고, $K'$의 $i$-simplex들을 basis로 갖는 vector space $C_i=H_i(K'^i,K'^{i-1};\mathbb{Q})$ 위의 chain map $g_\#$을 유도한다. [§CW 복체, ⁋정리 4](/ko/math/algebraic_topology/cw_complexes#thm4)에 의하여 이 chain complex의 homology는 $H_i(X;\mathbb{Q})$이고, $g_\#$이 여기에 유도하는 함수는 $g_\ast$이다. 그런데 $i$-simplex $\sigma$에 대하여 $g(\sigma)\cap\sigma=\emptyset$이므로 $g_\#(\sigma)$는 $\sigma$를 제외한 $i$-simplex들의 linear combination이다. 즉 $g_\#$의 행렬의 대각성분은 모두 $0$이고, 모든 $i$에서 $\operatorname{tr}(g_\#)=0$이다.
+
+두 축을 결합하면, $g_\#$에 Hopf trace formula를 적용하여
 
 $$L(g)=\sum_i(-1)^i\operatorname{tr}(g_\ast:H_i\rightarrow H_i)=\sum_i(-1)^i\operatorname{tr}(g_\#:C_i\rightarrow C_i)=0$$
 
@@ -235,7 +259,11 @@ Degree와 Lefschetz 수의 상호작용을 구면 위에서 구체적으로 살�
 
     {% interactive Math/Algebraic_Topology/Degree_and_Fixed_Point_Theorems-2 width="24em" alt="z가 원을 한 바퀴 돌 때 z^k가 도는 바퀴 수" %}
 
-    더 높은 차원에서도, $S^{n-1}$의 degree $k$ morphism을 $S^n$으로 매다는 suspension을 취하면 degree가 보존되어 ($\id$과 반사사상의 관계가 [명제 4](#prop4){: data-lid="o4f1f" }에서 한 차원씩 옮겨간 것과 같은 이유로) 모든 정수 degree의 $S^n$ 자기사상을 얻는다.
+    더 높은 차원에서도, $S^{n-1}$의 자기사상 $f$에 대하여 그 *suspension*
+
+    $$\Sigma f:S^n\rightarrow S^n;\qquad \bigl(\sqrt{1-t^2}x,t\bigr)\mapsto\bigl(\sqrt{1-t^2}f(x),t\bigr)\qquad(x\in S^{n-1}, -1\leq t\leq 1)$$
+
+    는 두 극을 고정하고 적도 위에서는 $f$이므로, [명제 4](#prop4){: data-lid="o4f1f" }의 증명에서와 같이 $\deg\Sigma f=\deg f$이다. 따라서 $f_k$에서 시작하여 이를 되풀이하면 모든 정수 degree의 $S^n$ 자기사상을 얻는다.
 
 2. **구면 위의 Lefschetz 수.** $n\geq 1$에 대하여 $f:S^n\rightarrow S^n$을 생각하자. [명제 1](#prop1){: data-lid="uy5hw" }에 의하여 $H_0(S^n;\mathbb{Q})\cong\mathbb{Q}$, $H_n(S^n;\mathbb{Q})\cong\mathbb{Q}$이고 그 밖의 homology는 $0$이다. $S^n$이 path-connected이므로 $f_\ast$는 $H_0$ 위에서 항등사상이어서 trace가 $1$이고, $H_n$ 위에서는 $\deg f$를 곱하는 morphism이어서 trace가 $\deg f$이다. 따라서
 
@@ -248,7 +276,7 @@ Degree와 Lefschetz 수의 상호작용을 구면 위에서 구체적으로 살�
 4. **역방향의 결론.** 위 관계를 뒤집으면, $\deg f\neq(-1)^{n+1}$인 $S^n$ 자기사상은 반드시 fixed point를 가진다. 예컨대 $n=2$인 경우 $L(f)=1+\deg f$이므로, $S^2$의 자기사상 중 degree가 $-1$이 아닌 것은 모두 fixed point를 가진다. 특히 degree $0$인 상수함수나 degree $1$인 항등사상은 물론이고, 앞서 만든 degree $k\neq-1$의 어떤 morphism도 fixed point를 피할 수 없다.
 :::
 
-이 예시들은 하나의 정수 불변량인 degree가 구면 자기사상의 위상적 행동을 얼마나 촘촘히 통제하는지를 보여준다. Degree는 morphism이 실현할 수 있는 값 전체를 훑고, Lefschetz 수는 그 degree를 fixed point의 존재 여부와 직접 연결한다. 두 불변량이 맞물려, 예컨대 짝수 차원 구에서는 antipodal morphism만이 유일하게 degree를 통해 fixed point를 피할 자격을 얻는다는 섬세한 결론에 이른다.
+이 예시들은 하나의 정수 불변량인 degree가 구면 자기사상의 위상적 행동을 얼마나 촘촘히 통제하는지를 보여준다. Degree는 morphism이 실현할 수 있는 값 전체를 훑고, Lefschetz 수는 그 degree를 fixed point의 존재 여부와 직접 연결한다. 두 불변량이 맞물려, 가령 짝수 차원 구에서는 degree가 $-1$인 morphism만이 fixed point를 갖지 않을 수 있다는 결론에 이른다.
 
 --- 
 

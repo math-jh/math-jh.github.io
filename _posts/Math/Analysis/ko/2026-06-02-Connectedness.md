@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[\[미적분학\] §연속함수, ⁋정리 5](/ko/math/calculus/continuity#thm5){: data-lid="vc2xu" }는 연속함수의 그래프가 끊어지지 않는다는 직관과 함께 도구로 받아들여졌다. 이 직관이 실수의 어떤 성질에 의존하는지는 유리수 위에서 정리가 깨지는 데서 드러난다. $f(x) = x^2 - 2$는 $\mathbb{Q}$ 위의 연속함수이고 $f(0) = -2 < 0 < 2 = f(2)$이지만 $\mathbb{Q}$에는 $f$의 영점이 없다. 정의역에서 빠진 것은 $\sqrt{2}$ 하나이며, 이 한 점 때문에 $\mathbb{Q}\cap[0,2]$는 두 조각으로 갈라진다. 이 글에서는 갈라지지 않는다는 성질을 connectedness로 정식화하고, 그것이 연속함수에 의해 보존됨을 보여 중간값 정리를 얻는다.
+[\[미적분학\] §연속함수, ⁋정리 5](/ko/math/calculus/continuity#thm5){: data-lid="vc2xu" }는 연속함수의 그래프가 끊어지지 않는다는 직관과 함께 도구로 받아들여졌다. 이 직관이 실수의 어떤 성질에 의존하는지는 유리수 위에서 정리가 깨지는 데서 드러난다. $f(x) = x^2 - 2$는 $\mathbb{Q}$ 위의 연속함수이고 $f(0) = -2 < 0 < 2 = f(2)$이지만 $\mathbb{Q}$에는 $f$의 영점이 없다. $[0,2]$에서 $f$의 영점이 되어야 할 점 $\sqrt{2}$가 정의역에서 빠져 있고, $\mathbb{Q}\cap[0,2]$는 이 점을 경계로 두 조각으로 갈라진다. 이 글에서는 갈라지지 않는다는 성질을 connectedness로 정식화하고, 그것이 연속함수에 의해 보존됨을 보여 중간값 정리를 얻는다.
 
 ## 연결집합
 
@@ -90,7 +90,7 @@ $f : \mathbb{R} \rightarrow \mathbb{R}$를 $x \neq 0$에서 $f(x) = \sin(1/x)$, 
 실제로 $0 \notin J$이면 $f$가 $J$ 위에서 연속이므로 [따름정리 4](#cor4){: data-lid="g4tp8" }의 (1)에 의해 $f(J)$가 구간이다. $J = \{0\}$이면 $f(J) = \{0\}$이다. 그 외의 경우 $J$는 $0$과 다른 한 점을 포함하는 구간이므로 어떤 $\varepsilon > 0$에 대해 $(0, \varepsilon) \subseteq J$ 또는 $(-\varepsilon, 0) \subseteq J$이다. 앞의 경우를 보자. $k$가 충분히 크면 $x = 1/(\pi/2 + 2\pi k)$와 $x = 1/(3\pi/2 + 2\pi k)$가 $(0, \varepsilon)$에 속하고 이 점들에서 $f$의 값은 각각 $1$, $-1$이다. $f$는 $(0, \varepsilon)$에서 연속이므로 $f((0,\varepsilon))$은 $-1$과 $1$을 포함하는 구간이고, $f(J) \subseteq [-1, 1]$이므로 $f(J) = [-1, 1]$이다. 뒤의 경우도 같다.
 :::
 
-즉 중간값 성질은 연속성보다 약한 조건이다. [따름정리 4](#cor4){: data-lid="mmats" }를 쓸 때에는 연속성을 어디서 확인했는지를 구간 전체에서 점검해야 하며, 사잇값을 취한다는 사실로부터 연속성을 거꾸로 이끌어서는 안 된다.
+즉 intermediate value property는 연속성보다 약한 조건이다. [따름정리 4](#cor4){: data-lid="mmats" }를 쓸 때에는 연속성을 어디서 확인했는지를 구간 전체에서 점검해야 하며, 사잇값을 취한다는 사실로부터 연속성을 거꾸로 이끌어서는 안 된다.
 
 ## 응용
 
@@ -104,14 +104,14 @@ $f : [0, 1] \rightarrow [0, 1]$이 연속이면 $f(c) = c$인 $c \in [0, 1]$이 
 $g(x) = f(x) - x$는 $[0, 1]$에서 연속이다. $f$의 치역이 $[0,1]$에 포함되므로 $g(0) = f(0) \geq 0$이고 $g(1) = f(1) - 1 \leq 0$이다. 따라서 $0$은 $g(0)$과 $g(1)$ 사이에 있고, [따름정리 4](#cor4){: data-lid="t51kr" }의 (2)에 의해 $g(c) = 0$인 $c \in [0, 1]$이 존재한다.
 :::
 
-정의역과 공역이 같은 구간 $[0,1]$이라는 가정이 모두 쓰인다. $f(x) = x + 1$은 $\mathbb{R}$ 위에서 연속이지만 fixed point가 없고, $f(x) = x/2$는 $(0, 1]$을 자기 자신으로 보내지 않는다. 구간 $(0,1)$에서 $f(x) = x^2$은 $(0, 1)$을 자기 자신으로 보내지만 $f(x) = x$의 해는 $0$, $1$뿐이어서 fixed point가 없다. 닫힌구간이 필요한 이유는 위 증명이 $g(0) \geq 0$, $g(1) \leq 0$이라는 끝점에서의 값에 의존하기 때문이다.
+정의역과 공역이 같은 구간 $[0,1]$이라는 가정이 모두 쓰인다. $f(x) = x + 1$은 $\mathbb{R}$ 위에서 연속이지만 fixed point가 없고, $f(x) = x/2 + 1$은 $[0, 1]$에서 연속이지만 image가 $[1, 3/2]$이고 $f(x) = x$의 해가 $2$뿐이어서 fixed point가 없다. 구간 $(0,1)$에서 $f(x) = x^2$은 $(0, 1)$을 자기 자신으로 보내지만 $f(x) = x$의 해는 $0$, $1$뿐이어서 fixed point가 없다. 닫힌구간이 필요한 이유는 위 증명이 $g(0) \geq 0$, $g(1) \leq 0$이라는 끝점에서의 값에 의존하기 때문이다.
 
 ::: 명제 7
 홀수 $n$에 대하여 실계수 $n$차 polynomial $p$는 real root를 가진다.
 :::
 
 ::: 증명
-최고차 계수로 나누어 $p(x) = x^n + a_{n-1} x^{n-1} + \cdots + a_0$이라 해도 root는 변하지 않는다. $R = 1 + \sum_{i=0}^{n-1} \lvert a_i\rvert$로 두고 $\lvert x\rvert \geq R$이라 하자. $R > 1$이므로 $\lvert x\rvert \geq 1$이고 $i \leq n - 1$에 대해 $\lvert x\rvert^i \leq \lvert x\rvert^{n-1}$이므로
+최고차 계수로 나누어 $p(x) = x^n + a_{n-1} x^{n-1} + \cdots + a_0$이라 해도 root는 변하지 않는다. $R = 1 + \sum_{i=0}^{n-1} \lvert a_i\rvert$로 두고 $\lvert x\rvert \geq R$이라 하자. $R \geq 1$이므로 $\lvert x\rvert \geq 1$이고 $i \leq n - 1$에 대해 $\lvert x\rvert^i \leq \lvert x\rvert^{n-1}$이므로
 
 $$\Bigl\lvert \sum_{i=0}^{n-1} a_i x^i \Bigr\rvert \leq \Bigl(\sum_{i=0}^{n-1} \lvert a_i\rvert\Bigr)\lvert x\rvert^{n-1} < R \lvert x\rvert^{n-1} \leq \lvert x\rvert^n$$
 

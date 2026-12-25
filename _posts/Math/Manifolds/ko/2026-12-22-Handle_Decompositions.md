@@ -1,6 +1,6 @@
 ---
 title: "Handle 분해"
-description: "Morse function의 sublevel set이 critical value를 지나지 않으면 변하지 않고, critical point 하나를 지날 때 handle 하나가 붙는다는 것을 증명한다. 이로부터 manifold가 index마다 cell을 하나씩 갖는 CW complex와 homotopy equivalent함을 보이고, compact manifold의 handle decomposition을 얻는다."
+description: "Morse function의 sublevel set이 critical value를 지나지 않으면 변하지 않고, critical point 하나를 지날 때 handle 하나가 붙는다는 것을 증명한다. 이로부터 manifold가 critical point마다 그 index를 차원으로 하는 cell을 하나씩 갖는 CW complex와 homotopy equivalent함을 보이고, compact manifold의 handle decomposition을 얻는다."
 excerpt: "Gradient flow, critical point를 지날 때의 handle attachment와 homotopy type, CW complex 구조와 handle decomposition"
 
 categories: [Math / Manifolds]
@@ -119,6 +119,8 @@ $$f=c-\xi+\eta,\qquad\xi=\lvert x\rvert^2,\quad\eta=\lvert y\rvert^2$$
 
 이다. $\varepsilon<\varepsilon_0$을 원점을 중심으로 하는 반지름 $\sqrt{2\varepsilon}$인 닫힌 공이 $U$의 image에 포함되도록 작게 택하고, $U$에서 $r=\xi+2\eta$라 하자. $\{r\leq 2\varepsilon\}$은 이 닫힌 공에 포함되므로 $M$의 compact set이다.
 
+우리는 $f$를 $p$의 근방에서만 줄여, $\{F\leq c+\varepsilon\}=M^{c+\varepsilon}$이면서 $F(p)<c-\varepsilon$인 함수 $F$를 만든다. 그럼 $F$는 $c-\varepsilon$과 $c+\varepsilon$ 사이에서 critical value를 갖지 않으므로 [정리 4](#thm4)에 의해 $M^{c+\varepsilon}$은 $\{F\leq c-\varepsilon\}$과 diffeomorphic하고, 이 집합과 $M^{c-\varepsilon}$의 차이가 handle임을 보이면 된다.
+
 **1단계: 함수의 수정.** $t>0$에서 $\theta(t)=e^{-1/t}$, $t\leq 0$에서 $\theta(t)=0$이라 하고
 
 $$\beta(t)=\frac{3}{4}\frac{\theta(2\varepsilon-t)}{\theta(2\varepsilon-t)+\theta(t-5\varepsilon/3)},\qquad\mu(t)=\int_t^{2\varepsilon}\beta(t')\dd{t'}$$
@@ -149,7 +151,9 @@ $U$에서
 
 $$A=f-(c-\varepsilon)=\eta-\xi+\varepsilon,\qquad B=(c-\varepsilon)-F=\mu(r)-A$$
 
-라 하면 $H$는 $r\leq 2\varepsilon$, $A\geq 0$, $B\geq 0$으로 주어진다. $A+B=\mu(r)$이므로 $H$의 점에서 $r=2\varepsilon$인 것은 $A=B=0$인 것과 같다. 이러한 점들의 집합을 $K$라 하자. $H$에서 정의된 함수 $\tilde{B}$를 $K$ 밖에서
+라 하면 $H$는 $r\leq 2\varepsilon$, $A\geq 0$, $B\geq 0$으로 주어진다. $A+B=\mu(r)$이므로 $H$의 점에서 $r=2\varepsilon$인 것은 $A=B=0$인 것과 같다. 이러한 점들의 집합을 $K$라 하자.
+
+$H$를 handle과 동일시할 때 $B$를 그대로 사용하면, $A=0$에서 $B=\mu(r)$이고 $\mu$의 모든 계수의 도함수가 $r=2\varepsilon$에서 $0$이므로 attaching map이 corner에서 $C^\infty$가 되지 않는다. 이를 피하기 위해 $B$에 양의 함수를 곱하여 $A=0$에서 $2\varepsilon-r$이 되도록 한다. 즉 $H$에서 정의된 함수 $\tilde{B}$를 $K$ 밖에서
 
 $$\tilde{B}=\frac{B}{\mu(r)}(2\varepsilon-r)=\left(1-\frac{A}{\mu(r)}\right)(2\varepsilon-r)$$
 

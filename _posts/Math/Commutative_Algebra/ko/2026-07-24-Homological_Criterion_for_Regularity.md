@@ -159,7 +159,7 @@ $$\pd_{A_\mathfrak{m}}\kappa(\mathfrak{m})\leq\pd_A(A/\mathfrak{m})\leq\operator
 이고, [정리 3](#thm3){: data-lid="cj44w" }에 의하여 $A_\mathfrak{m}$은 regular local ring이다.
 :::
 
-기하적으로 이 따름정리는 affine space가 모든 점에서, 나아가 모든 subvariety를 따라 매끄럽다는 사실의 대수적 표현이다. Regular라는 성질이 이제 finitely generated algebra의 세계에서도 안정적으로 확인되는 성질이 된 셈이다.
+Algebraically closed field 위의 algebraic variety에서 smooth point는 곧 그 점에서의 local ring이 regular인 점이므로, 기하적으로 이 따름정리는 affine space가 모든 점에서 smooth라는 사실의 대수적 표현이다. Regular라는 성질이 이제 finitely generated algebra의 세계에서도 안정적으로 확인되는 성질이 된 셈이다.
 
 ## 정칙국소환은 UFD
 
@@ -217,9 +217,9 @@ $$x^ma=\pi c$$
 와 같은 뜻이다. $m$에 대한 귀납법으로 $\pi\mid a$를 보인다. $m=0$이면 그 자체로 $\pi\mid a$이다. $m\geq 1$이면 $x\mid \pi c$인데 $x$가 prime element이고 $x\nmid\pi$이므로 $x\mid c$이고, $c=xc_1$으로 적은 뒤 domain에서 $x$를 소거하면 $x^{m-1}a=\pi c_1$이 되어 귀납 가정을 적용할 수 있다. 따라서 $\pi\mid a$이고, $\pi$는 $A$의 prime element이다.
 :::
 
-이 보조정리의 조건 $x\nmid\pi$는 생략할 수 없다. 가령 $\pi=x^2$이라면 $\pi/1$은 $A_x$의 unit이라 아예 조건이 성립하지 않지만, 조건을 성립시키더라도 $x$의 거듭제곱이 섞인 원소는 $A_x$에서의 소성으로부터 $A$에서의 소성을 복원할 수 없다. 증명의 귀납 단계가 정확히 이 거듭제곱을 벗겨내는 과정이다.
+이 보조정리의 조건 $x\nmid\pi$는 생략할 수 없다. 가령 $q$가 $x$와 associate가 아닌 $A$의 prime element일 때 $\pi=xq$라 하면, $\pi/1$은 $A_x$에서 $q/1$의 unit배이므로 prime element이지만 $\pi$는 $A$에서 reducible이다. 증명의 귀납 단계가 정확히 이러한 $x$의 거듭제곱을 벗겨내는 과정이다.
 
-다음 두 보조정리는 성격이 다르다. 최종 증명에서 우리는 어떤 ideal이 free module임을 보여야 하는데, 처음에 손에 들어오는 정보는 그 ideal이 stably free라는 것, 곧 free module을 direct sum하면 free가 된다는 것뿐이다. 일반적으로 stably free module은 free가 아닐 수 있지만, rank $1$에서는 exterior algebra를 통해 자유성을 복원할 수 있다.
+다음 세 보조정리는 성격이 다르다. 최종 증명에서 우리는 $x$를 포함하지 않는 codimension $1$의 prime ideal $\mathfrak{p}$에 대하여 $\mathfrak{p}A_x$가 free module임을 보일 것이다. 그럼 $\mathfrak{p}A_x$는 principal ideal이고, 그 generator를 [보조정리 9](#lem9)를 통해 $A$의 prime element로 되돌릴 수 있다. 그런데 처음에 얻을 수 있는 정보는 $\mathfrak{p}A_x$가 stably free라는 것, 곧 적당한 유한한 rank의 free module을 direct sum하면 free가 된다는 것뿐이다. 일반적으로 stably free module은 free가 아닐 수 있지만, rank $1$인 경우, 즉 모든 prime ideal에서의 localization이 rank $1$의 free module인 경우에는 exterior algebra를 통해 free임을 보일 수 있다.
 
 ::: 보조정리 10
 Ring $A$와 $A$-module $P,Q$가 주어졌다 하고, $\bigwedge^2P=0$이라 하자. 그럼 각각의 $k\geq 1$에 대하여 다음의 $A$-module isomorphism
@@ -349,7 +349,7 @@ $$\mathfrak{p}A_x=(p/1)A_x=(\pi/1)A_x$$
 
 증명의 뼈대를 되짚어보면, $x\in\mathfrak{m}\setminus\mathfrak{m}^2$이 prime element라는 사실은 $A$가 regular라는 것에서 나오고, $x$를 invert한 ring $A_x$는 국소적으로 더 작은 차원의 regular local ring들로 이루어져 귀납이 작동하며, $\mathfrak{p}A_x$의 유한 free resolution은 locally principal ideal을 진짜 principal ideal로 승격시키는 지점에서 개입한다. 유한한 free resolution 없이는 invertible module이 free일 이유가 전혀 없다는 점에서, 이 정리는 [정리 3](#thm3){: data-lid="hslye" }과 마찬가지로 free resolution의 언어가 실질적인 계산력을 갖는다는 것을 보여준다.
 
-기하적으로 Auslander--Buchsbaum 정리는 smooth point의 local ring에서는 언제나 유일한 소인수분해가 가능하다는 선언이다. Algebraic variety의 smooth point에서의 local ring은 regular local ring이므로, 그 점 근방의 함수는 unit과 순서를 무시하면 유일한 방식으로 irreducible element들의 곱으로 분해되고, 특히 codimension $1$의 부분다양체는 국소적으로 방정식 하나로 잘려 나온다. ([보조정리 8](#lem8){: data-lid="74bv7" }의 첫째 결과) 이것이 smooth variety 위에서 divisor 이론이 특히 투명해지는 대수적 이유이다. 지금까지 우리는 free resolution의 길이라는 정보만으로 어떤 ring이 regular인지를 판정하고 나아가 UFD라는 것까지 끌어냈는데, free resolution이 담고 있는 정보는 길이에 그치지 않으며, 이후의 글에서는 Fitting ideal과 determinantal 방법 등 free resolution의 행렬 표현을 더 정밀하게 읽어내는 도구들을 다룬다.
+기하적으로 Auslander--Buchsbaum 정리는 smooth point의 local ring에서는 언제나 유일한 소인수분해가 가능하다는 선언이다. 앞에서와 같이 smooth point에서의 local ring은 regular local ring이므로, 그 점 근방의 함수는 unit과 순서를 무시하면 유일한 방식으로 irreducible element들의 곱으로 분해되고, 특히 codimension $1$의 부분다양체는 국소적으로 방정식 하나로 잘려 나온다. ([보조정리 8](#lem8){: data-lid="74bv7" }의 첫째 결과) 이것이 smooth variety 위에서 divisor 이론이 특히 투명해지는 대수적 이유이다. 지금까지 우리는 free resolution의 길이라는 정보만으로 어떤 ring이 regular인지를 판정하고 나아가 UFD라는 것까지 끌어냈는데, free resolution이 담고 있는 정보는 길이에 그치지 않으며, 이후의 글에서는 Fitting ideal과 determinantal 방법 등 free resolution의 행렬 표현을 더 정밀하게 읽어내는 도구들을 다룬다.
 
 ---
 

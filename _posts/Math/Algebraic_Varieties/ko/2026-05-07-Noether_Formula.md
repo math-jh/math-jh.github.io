@@ -96,7 +96,7 @@ Euler characteristic의 정의에 의해
 
 $$\rchi(\mathcal{O}_S)=h^0(\mathcal{O}_S)-h^1(\mathcal{O}_S)+h^2(\mathcal{O}_S)$$
 
-이다. $S$가 connected projective variety이므로 $h^0(\mathcal{O}_S)=1$이다. [§세르 쌍대성, ⁋명제 2](/ko/math/algebraic_varieties/serre_duality#prop2){: data-lid="rpi4i" }에 의해
+이다. $S$가 connected projective variety이므로 $h^0(\mathcal{O}_S)=1$이다. [§세르 쌍대성](/ko/math/algebraic_varieties/serre_duality)에서 본 $S$ 위의 Serre duality에 의해
 
 $$h^2(\mathcal{O}_S)=h^0(K_S)=p_g$$
 
@@ -111,7 +111,7 @@ $$\rchi(\mathcal{O}_S)=1-q+p_g$$
 
 $$K_S^2+\rchi_{\mathrm{top}}(S)=12(1-q+p_g)$$
 
-의 형태로도 쓸 수 있다. 이 식에서 $q$와 $p_g$는 surface의 birational equivalence class의 불변량이며, 특히 $q$와 $p_g$는 birational transform 하에서 변하지 않는다. 반면 $K_S^2$과 $\rchi_{\mathrm{top}}(S)$는 blow-up을 통해 변화하나, 그 변화량이 서로 정확히 상쇄되어 Noether formula의 등식을 유지한다.
+의 형태로도 쓸 수 있다. 이 식에서 $q$와 $p_g$는 surface의 birational equivalence class의 불변량이다. 실제로 한 점의 blow-up $\pi:\widetilde{S}\rightarrow S$에 대하여 $\pi_\ast\mathcal{O}_{\widetilde{S}}=\mathcal{O}_S$이고 $i>0$이면 $R^i\pi_\ast\mathcal{O}_{\widetilde{S}}=0$이므로 $h^i(\mathcal{O}_{\widetilde{S}})=h^i(\mathcal{O}_S)$이며, smooth projective surface 사이의 birational map은 점들의 blow-up과 그 역들의 합성이다. ([Hart], V, §3, §5) 반면 $K_S^2$과 $\rchi_{\mathrm{top}}(S)$는 blow-up을 통해 변화하나, 그 변화량이 서로 정확히 상쇄되어 Noether formula의 등식을 유지한다.
 
 ## 예시
 
@@ -182,7 +182,7 @@ $$c_1=(4-d)h,\qquad c_2=(d^2-4d+6)h^2$$
 
 $$\int_S c_2=d(d^2-4d+6)$$
 
-이다. 이제 $\rchi(\mathcal{O}_S)$를 계산한다. Lefschetz hyperplane theorem에 의해 $q=h^1(\mathcal{O}_S)=0$이고, Serre duality에 의해 $h^2(\mathcal{O}_S)=h^0(K_S)=h^0(\mathcal{O}_S(d-4))$이다. $d<4$이면 $p_g=0$이므로 $\rchi(\mathcal{O}_S)=1$이고, $d=4$이면 $K_S=0$이므로 $p_g=1$이어서 $\rchi(\mathcal{O}_S)=2$이다. 일반적으로
+이다. 이제 $\rchi(\mathcal{O}_S)$를 계산한다. Short exact sequence $0\rightarrow\mathcal{O}_{\mathbb{P}^3}(-d)\rightarrow\mathcal{O}_{\mathbb{P}^3}\rightarrow\mathcal{O}_S\rightarrow0$과 [§사영공간의 코호몰로지, ⁋명제 1](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop1)의 $H^1(\mathbb{P}^3,\mathcal{O})=H^2(\mathbb{P}^3,\mathcal{O}(-d))=0$에 의하여 $q=h^1(\mathcal{O}_S)=0$이고, Serre duality에 의해 $h^2(\mathcal{O}_S)=h^0(K_S)=h^0(\mathcal{O}_S(d-4))$이다. $d<4$이면 $p_g=0$이므로 $\rchi(\mathcal{O}_S)=1$이고, $d=4$이면 $K_S=0$이므로 $p_g=1$이어서 $\rchi(\mathcal{O}_S)=2$이다. 일반적으로
 
 $$p_g=h^0(\mathcal{O}_S(d-4))=\binom{d-1}{3}=\frac{(d-1)(d-2)(d-3)}{6}$$
 

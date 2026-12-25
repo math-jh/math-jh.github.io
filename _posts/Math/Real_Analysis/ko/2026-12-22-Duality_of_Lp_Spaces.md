@@ -135,7 +135,7 @@ $$\int_{[0,1]}\lvert g\rvert\dd{m}=\lim_{n\rightarrow\infty}\int_{[0,1]}f_ng\dd{
 
 ## Regular complex Borel measure
 
-이제 $X$를 LCH space라 하자. Complex Borel measure $\mu$에 대하여 $f\mapsto\int_Xf\dd{\mu}$는 $C_0(X)$ 위의 linear functional이고, $\left\lvert\int_Xf\dd{\mu}\right\rvert\leq\lvert\mu\rvert(X)\sup\lvert f\rvert$이므로 연속이다. 서로 다른 measure가 같은 functional을 정하지 않도록 하려면 [§Riesz 표현정리, ⁋정의 6](/ko/math/real_analysis/riesz_representation_theorem#def6)과 같은 조건이 필요하다.
+이제 $X$를 LCH space라 하자. Complex Borel measure $\mu$에 대하여 $f\mapsto\int_Xf\dd{\mu}$는 $C_0(X)$ 위의 linear functional이고, $\left\lvert\int_Xf\dd{\mu}\right\rvert\leq\lvert\mu\rvert(X)\sup\lvert f\rvert$이므로 연속이다. 그런데 서로 다른 measure가 같은 functional을 정할 수 있다. 가령 $X=[0,\omega_1]$에 order topology를 주고, Borel set $E$가 $[0,\omega_1)$의 unbounded closed subset을 포함하면 $\nu(E)=1$, 그렇지 않으면 $\nu(E)=0$이라 하자. 그럼 $\nu$는 $\nu(\{\omega_1\})=0$인 Borel measure이므로 $\omega_1$에서의 Dirac measure와 다르지만, 모든 $f\in C(X)$에 대하여 $\int_Xf\dd{\nu}=f(\omega_1)$이다. 이러한 경우를 제외하려면 [§Riesz 표현정리, ⁋정의 6](/ko/math/real_analysis/riesz_representation_theorem#def6)과 같은 조건이 필요하다.
 
 ::: 정의 7
 LCH space $X$ 위의 complex Borel measure $\mu$는 $\lvert\mu\rvert$가 regular measure일 때 *regular*라 한다. $X$ 위의 regular complex Borel measure들의 모임을 $M(X)$로 적는다.

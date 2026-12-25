@@ -84,11 +84,11 @@ $M_n$은 각 항의 상한 $\lVert f_n\rVert_\infty$로 잡는 것이 가장 좋
 ## 연속성의 보존
 
 ::: 정리 6
-$E$ 위의 연속함수들의 열 $(f_n)$이 $f$로 균등수렴하면 $f$도 $E$ 위에서 연속이다.
+거리공간 $E$ 위의, $\mathbb{R}$ 또는 $\mathbb{C}$에 값을 갖는 연속함수들의 열 $(f_n)$이 $f$로 균등수렴하면 $f$도 $E$ 위에서 연속이다.
 :::
 
 ::: 증명
-$a \in E$와 $\varepsilon > 0$을 잡는다. 균등수렴으로 $\lVert f_n - f\rVert_\infty < \varepsilon/3$인 $n$을 하나 고정한다. $f_n$이 $a$에서 연속이므로 $\lvert x - a\rvert < \delta$이면 $\lvert f_n(x) - f_n(a)\rvert < \varepsilon/3$인 $\delta > 0$이 있다. 이때 $\lvert x - a\rvert < \delta$인 $x \in E$에 대해
+$E$의 거리를 $d$라 하고 $a \in E$와 $\varepsilon > 0$을 잡는다. 균등수렴으로 $\lVert f_n - f\rVert_\infty < \varepsilon/3$인 $n$을 하나 고정한다. $f_n$이 $a$에서 연속이므로 $d(x, a) < \delta$이면 $\lvert f_n(x) - f_n(a)\rvert < \varepsilon/3$인 $\delta > 0$이 있다. 이때 $d(x, a) < \delta$인 $x \in E$에 대해
 
 $$\lvert f(x) - f(a)\rvert \leq \lvert f(x) - f_n(x)\rvert + \lvert f_n(x) - f_n(a)\rvert + \lvert f_n(a) - f(a)\rvert < \varepsilon$$
 
@@ -196,7 +196,9 @@ $f_n(x) \leq f_{n+1}(x)$인 증가열의 경우에는 $-f_n$에 [정리 11](#thm
 
 (2) 극한의 연속성이 빠진 경우. $[0,1]$은 컴팩트이고 $x^n$은 연속이며 감소하지만 극한이 $x = 1$에서만 $1$인 함수여서 불연속이고, 균등수렴하지 않는다. [정리 6](#thm6){: data-lid="u14ma" }에 의해 연속함수열의 균등극한은 연속이어야 하므로, [정리 11](#thm11){: data-lid="b5cnk" }의 결론이 성립하려면 극한의 연속성이 필요하다.
 
-(3) 단조성이 빠진 경우. [예시 8](#ex8){: data-lid="hytv3" }의 $f_n(x) = nx(1-x^2)^n$은 컴팩트집합 $[0,1]$ 위의 연속함수이고 연속함수 $0$으로 점별수렴하지만 $\lVert f_n\rVert_\infty \rightarrow \infty$이다. 이 열은 $n$에 대해 단조가 아니다. 각 $x$에서 $f_n(x)$는 처음에는 증가하다가 나중에 $0$으로 줄어든다.
+(3) 단조성이 빠진 경우. [예시 8](#ex8){: data-lid="hytv3" }의 $f_n(x) = nx(1-x^2)^n$은 컴팩트집합 $[0,1]$ 위의 연속함수이고 연속함수 $0$으로 점별수렴하지만 $\lVert f_n\rVert_\infty \rightarrow \infty$이다. 이 열은 $n$에 대해 단조가 아니다. $0<x<1/\sqrt{2}$이면 $f_n(x)$는 처음에는 증가하다가 나중에 $0$으로 줄어든다.
+
+(4) $f_n$의 연속성이 빠진 경우. $[0,1]$ 위에서 $f_n$을 $(0, 1/n)$에서 $1$이고 그 밖에서 $0$인 함수라 하면, $f_n$은 $n$에 대해 감소하며 연속함수 $0$으로 점별수렴하지만 $\lVert f_n\rVert_\infty = 1$이다.
 :::
 
 ---

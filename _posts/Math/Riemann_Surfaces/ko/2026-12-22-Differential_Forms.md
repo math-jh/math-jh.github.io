@@ -205,7 +205,7 @@ $X=\mathbb{P}^1$과 $X=\mathbb{C}/\Lambda$에 대해서는 앞에서의 계산�
 $g\geq 1$에 대하여 [명제 4](#prop4)의 $g$개의 1-form들은 $\Omega^1(X)$의 $\mathbb{C}$-basis이다.
 :::
 
-[정리 12](#thm12)의 등호는 임의의 compact Riemann surface에 대하여 성립한다. ([\[복소기하학\] §돌보 코호몰로지, ⁋예시 11](/ko/math/complex_geometry/dolbeault_cohomology#ex11)) 이 글의 다른 결과들은 이를 사용하지 않는다. 등호가 성립하면 [정리 12](#thm12)의 증명의 단사인 $\mathbb{R}$-선형사상은 차원이 같은 두 공간 사이의 isomorphism이므로, 임의의 homomorphism $H_1(X;\mathbb{Z})\rightarrow\mathbb{R}$은 유일한 holomorphic 1-form의 주기의 실수부로 나타난다.
+[정리 12](#thm12)의 등호는 임의의 compact Riemann surface에 대하여 성립하며, 이는 뒤에서 Riemann–Roch 정리를 증명하는 과정에서 얻어진다. ([§Riemann–Roch 정리, ⁋정리 5](/ko/math/riemann_surfaces/riemann_roch_theorem#thm5)) 이 글의 다른 결과들은 이를 사용하지 않는다. 등호가 성립하면 [정리 12](#thm12)의 증명의 단사인 $\mathbb{R}$-선형사상은 차원이 같은 두 공간 사이의 isomorphism이므로, 임의의 homomorphism $H_1(X;\mathbb{Z})\rightarrow\mathbb{R}$은 유일한 holomorphic 1-form의 주기의 실수부로 나타난다.
 
 $g=1$인 경우, $0$이 아닌 $\omega\in\Omega^1(X)$의 주기들은 lattice를 이룬다. 이를 구체적인 식으로 주어진 $X$에서 살펴보자.
 

@@ -93,7 +93,7 @@ $$\Phi_q(\x)=\frac{\x^q-1}{\x^{q/p}-1}=1+\x^{q/p}+\cdots+\x^{(p-1)q/p}$$
 
 $$(\zeta^{q/p}-1)\Phi_q'(\zeta)=q\zeta^{-1}\tag{1}$$
 
-이다. 양변에 norm을 취하면 $N_{\mathbb{K}/\mathbb{Q}}(\Phi_q'(\zeta))$는 $N_{\mathbb{K}/\mathbb{Q}}(q)=q^{\varphi(q)}$의 약수이므로 $p$의 거듭제곱이고 ($N_{\mathbb{K}/\mathbb{Q}}(\zeta)$는 $\mathbb{Z}$의 unit이다), [§판별식, ⁋명제 3](/ko/math/algebraic_number_theory/discriminants#prop3)에 의하여 $\Delta(\Phi_q)$ 또한 그러하다. 따라서 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\zeta]]$는 $p$의 거듭제곱이고, $p$로 나누어떨어지지 않으므로 $1$이다. 이로써 첫째 결과를 얻는다. 
+이다. 양변에 norm을 취하면 $N_{\mathbb{K}/\mathbb{Q}}(\Phi_q'(\zeta))$는 $N_{\mathbb{K}/\mathbb{Q}}(q)=q^{\varphi(q)}$의 약수이므로 부호를 제외하면 $p$의 거듭제곱이고 ($N_{\mathbb{K}/\mathbb{Q}}(\zeta)$는 $\mathbb{Z}$의 unit이다), [§판별식, ⁋명제 3](/ko/math/algebraic_number_theory/discriminants#prop3)에 의하여 $\Delta(\Phi_q)$ 또한 그러하다. 따라서 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\zeta]]$는 $p$의 거듭제곱이고, $p$로 나누어떨어지지 않으므로 $1$이다. 이로써 첫째 결과를 얻는다. 
 
 둘째 결과는 [§소 아이디얼의 분해, ⁋정리 5](/ko/math/algebraic_number_theory/factorization_of_primes#thm5)를 $\overline{\Phi_q}=(\x-1)^{\varphi(q)}$에 적용한 것이다. 이 때 $p$ 위에 있는 prime ideal은 $(p,1-\zeta)$이고, $p=\Phi_q(1)=\prod_{a\in(\mathbb{Z}/q\mathbb{Z})^\times}(1-\zeta^a)$가 $1-\zeta$의 배수이므로 이는 $(1-\zeta)$와 같다. 
 
@@ -114,7 +114,7 @@ $$\Delta_\mathbb{K}=(-1)^{\varphi(n)/2}\frac{n^{\varphi(n)}}{\prod_{p\mid n}p^{\
 이다. 
 :::
 ::: 증명
-우선 $n\geq 1$에 대하여 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\zeta_n]$이고 $\lvert\Delta_\mathbb{K}\rvert$가 주어진 식의 절댓값과 같다는 것을 $n$의 서로 다른 소인수의 개수에 대한 귀납법으로 보이자. $n=1$이면 자명하고, $n=p^r$인 경우는 [명제 3](#prop3)이다. 이제 $q,m>1$이 서로소이고 $q$가 prime $p$의 거듭제곱이라 하고 $n=qm$이라 하자. $\zeta_n^m$과 $\zeta_n^q$는 각각 primitive $q$-th root of unity와 primitive $m$-th root of unity이고 $\zeta_n$은 이들의 거듭제곱의 곱이므로 $\mathbb{Q}(\zeta_n)$은 $\mathbb{Q}(\zeta_q)$와 $\mathbb{Q}(\zeta_m)$의 compositum이며, $\varphi(n)=\varphi(q)\varphi(m)$이다. 귀납적 가정에 의하여 $\Delta_{\mathbb{Q}(\zeta_q)}$는 $p$의 거듭제곱이고 $\Delta_{\mathbb{Q}(\zeta_m)}$의 소인수는 모두 $m$의 약수이므로 이들은 서로소이다. 따라서 [§판별식, ⁋명제 11](/ko/math/algebraic_number_theory/discriminants#prop11)에 의하여 $\mathcal{O}_\mathbb{K}$는 $\zeta_q^i\zeta_m^j$들로 생성되고, 이들은 모두 $\mathbb{Z}[\zeta_n]$의 원소이다. 또 $\lvert\Delta_\mathbb{K}\rvert=\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert^{\varphi(m)}\lvert\Delta_{\mathbb{Q}(\zeta_m)}\rvert^{\varphi(q)}$이므로 주어진 식을 얻는다. 
+우선 $n\geq 1$에 대하여 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\zeta_n]$이고 $\lvert\Delta_\mathbb{K}\rvert$가 주어진 식의 절댓값과 같다는 것을 $n$의 서로 다른 소인수의 개수에 대한 귀납법으로 보이자. $n=1$이면 자명하고, $n=p^r$인 경우는 [명제 3](#prop3)이다. 이제 $q,m>1$이 서로소이고 $q$가 prime $p$의 거듭제곱이라 하고 $n=qm$이라 하자. $\zeta_n^m$과 $\zeta_n^q$는 각각 primitive $q$-th root of unity와 primitive $m$-th root of unity이고 $\zeta_n$은 이들의 거듭제곱의 곱이므로 $\mathbb{Q}(\zeta_n)$은 $\mathbb{Q}(\zeta_q)$와 $\mathbb{Q}(\zeta_m)$의 compositum이며, $\varphi(n)=\varphi(q)\varphi(m)$이다. 귀납적 가정에 의하여 $\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert$는 $p$의 거듭제곱이고 $\Delta_{\mathbb{Q}(\zeta_m)}$의 소인수는 모두 $m$의 약수이므로 이들은 서로소이다. 따라서 [§판별식, ⁋명제 11](/ko/math/algebraic_number_theory/discriminants#prop11)에 의하여 $\mathcal{O}_\mathbb{K}$는 $\zeta_q^i\zeta_m^j$들로 생성되고, 이들은 모두 $\mathbb{Z}[\zeta_n]$의 원소이다. 또 $\lvert\Delta_\mathbb{K}\rvert=\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert^{\varphi(m)}\lvert\Delta_{\mathbb{Q}(\zeta_m)}\rvert^{\varphi(q)}$이므로 주어진 식을 얻는다. 
 
 $n\geq 3$이라면 $\mathbb{K}$의 $\mathbb{C}$로의 embedding은 $\zeta_n$을 실수가 아닌 복소수로 보내므로 모두 complex embedding이다. 즉 $r_2=\varphi(n)/2$이고, [§판별식, ⁋정리 12](/ko/math/algebraic_number_theory/discriminants#thm12)에 의하여 $\Delta_\mathbb{K}$의 부호는 $(-1)^{\varphi(n)/2}$이다. 
 :::

@@ -15,17 +15,17 @@ published: false
 
 ---
 
-[§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="izqx4" }는 닫힌 경로를 따른 적분을 경로 안의 극에서의 residue 계산으로 바꾸어 준다. 이를 실변수 적분에 쓰려면 적분 구간을 닫힌 경로의 일부로 만들어야 한다. 실축 위의 구간에 복소평면 안의 호나 선분을 이어 붙여 경로를 닫고, 닫힌 경로 전체의 적분을 residue로 계산한 다음, 우리가 원하지 않는 부분의 적분이 극한에서 $0$이 됨을 보이면 실축 위의 적분만 남는다. 이 글의 모든 계산은 이 세 단계를 따르며, 경로마다 달라지는 것은 어떤 호를 붙이는가와 그 호 위의 적분이 왜 소멸하는가이다. 소멸의 근거는 매번 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="eo0ok" }, 곧 경로 위의 적분의 절댓값이 경로의 길이와 피적분함수의 최댓값의 곱 이하라는 부등식이다.
+[§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="izqx4" }는 닫힌 경로를 따른 적분을 경로 안의 극에서의 residue 계산으로 바꾸어 준다. 이를 실변수 적분에 쓰려면 적분 구간을 닫힌 경로의 일부로 만들어야 한다. 실축 위의 구간에 복소평면 안의 호나 선분을 이어 붙여 경로를 닫고, 닫힌 경로 전체의 적분을 residue로 계산한 다음, 우리가 원하지 않는 부분의 적분이 극한에서 $0$이 됨을 보이면 실축 위의 적분만 남는다. 이 글의 계산은 대부분 이 세 단계를 따르며, 경로마다 달라지는 것은 어떤 호를 붙이는가와 그 호 위의 적분이 왜 소멸하는가이다. 소멸의 근거는 대개 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="eo0ok" }, 곧 경로 위의 적분의 절댓값이 경로의 길이와 피적분함수의 최댓값의 곱 이하라는 부등식이고, 이것으로 부족한 Fourier integral에서는 [보조정리 3](#lem3)을 쓴다.
 
 이 글에서 쓰는 유수정리는 다음 형태이다. $f$가 닫힌 경로 $\gamma$와 그 내부에서 유한 개의 극을 제외하고 holomorphic이고 극이 $\gamma$ 위에 놓이지 않으면, $\gamma$가 내부의 각 극을 한 번씩 반시계방향으로 도는 경우
 
 $$\oint_\gamma f(z)\dd{z} = 2\pi i\sum_j \operatorname{Res}_{z=z_j} f$$
 
-이다. 극이 단순극이면 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="zzobd" }에 의하여 $\operatorname{Res}_{z=z_0}f = \lim_{z\to z_0}(z-z_0)f(z)$이고, $f=g/h$에서 $h(z_0)=0$, $h'(z_0)\neq0$, $g(z_0)\neq0$이면 $\operatorname{Res}_{z=z_0}f = g(z_0)/h'(z_0)$이다. 이상적분은 [\[미적분학\] §이상적분, ⁋정의 1](/ko/math/calculus/improper_integrals#def1){: data-lid="0z8wk" }로 정의하고, 수렴은 [\[미적분학\] §이상적분, ⁋명제 3](/ko/math/calculus/improper_integrals#prop3){: data-lid="rwtzk" }에 의하여 판정한다. 특히 양쪽이 무한대인 이상적분은 두 극한을 독립적으로 보내어 정의하므로, $\int_{-R}^{R}$에서 $R\to\infty$로 보낸 극한과 일반적으로는 다르다. 이 차이가 아래 여러 곳에서 실제로 문제가 된다.
+이다. 이는 $\gamma$와 그 내부를 포함하고 유한 개의 극을 제외하면 $f$가 holomorphic인 단순연결 영역 $\Omega$에 유수정리를 적용한 것이다. 이 글의 경로에서는 $\Omega$를 경로를 포함하는 원판이나 정사각형으로 잡을 수 있고, $\log$의 분지를 쓰는 [명제 11](#prop11)과 [예시 12](#ex12)에서는 절단선을 뺀 평면으로 잡는다. 이는 star-shaped이므로 단순연결이다. 극이 단순극이면 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="zzobd" }에 의하여 $\operatorname{Res}_{z=z_0}f = \lim_{z\to z_0}(z-z_0)f(z)$이고, $f=g/h$에서 $h(z_0)=0$, $h'(z_0)\neq0$, $g(z_0)\neq0$이면 $\operatorname{Res}_{z=z_0}f = g(z_0)/h'(z_0)$이다. 이상적분은 [\[미적분학\] §이상적분, ⁋정의 1](/ko/math/calculus/improper_integrals#def1){: data-lid="0z8wk" }로 정의하고, 수렴은 [\[미적분학\] §이상적분, ⁋명제 3](/ko/math/calculus/improper_integrals#prop3){: data-lid="rwtzk" }에 의하여 판정한다. 특히 양쪽이 무한대인 이상적분은 두 극한을 독립적으로 보내어 정의하므로, $\int_{-R}^{R}$에서 $R\to\infty$로 보낸 극한과 일반적으로는 다르다. 이 차이가 아래 여러 곳에서 실제로 문제가 된다.
 
 ## 유리함수의 무한적분
 
-가장 단순한 경우는 유리함수 $f=P/Q$의 $\int_{-\infty}^{\infty}f(x)\dd{x}$이다. 실축 $[-R,R]$에 상반평면의 반원호 $C_R=\{Re^{i\theta}\mid 0\le\theta\le\pi\}$를 이어 붙여 닫힌 경로를 만든다. 반원호는 둘레 $\pi R$의 arc이므로, 그 위의 적분이 $0$으로 가려면 $f$가 $R$보다 빠르게 감소해야 한다. 유리함수는 이를 분모와 분자의 차수 차이로 보장한다.
+가장 단순한 경우는 유리함수 $f=P/Q$의 $\int_{-\infty}^{\infty}f(x)\dd{x}$이다. 실축 $[-R,R]$에 상반평면의 반원호 $C_R=\{Re^{i\theta}\mid 0\le\theta\le\pi\}$를 이어 붙여 닫힌 경로를 만든다. 반원호는 길이가 $\pi R$이므로, $f$가 $1/R$보다 빠르게 감소하면 그 위의 적분이 $0$으로 간다. 유리함수는 이를 분모와 분자의 차수 차이로 보장한다.
 
 ::: 명제 1 (유리함수의 무한적분)
 $P,Q$가 polynomial이고 $Q$가 실축 위에서 영점을 갖지 않으며 $\deg Q\ge\deg P+2$라 하자. $f=P/Q$이면 $\int_{-\infty}^{\infty}f(x)\dd{x}$는 수렴하고
@@ -70,7 +70,7 @@ $$\int_{C_R}\frac{z}{z^2+1}\dd{z}\rightarrow i\pi\neq0$$
 $\cos ax$나 $\sin ax$가 곱해진 적분은 $\int f(x)e^{iax}\dd{x}$의 실수부와 허수부로 다룬다. 이때는 $\lvert e^{iaz}\rvert=e^{-a\Img z}$가 상반평면에서 $1$ 이하이므로, 반원호 위에서 $f$가 단지 $0$으로 가기만 하면 충분하다. 이를 정확히 하는 것이 Jordan 보조정리이다.
 
 ::: 보조정리 3 (Jordan)
-$a>0$이라 하고 $f$가 $\{\Img z\ge0,\ \lvert z\rvert\ge R_0\}$에서 연속이라 하자. $M(R)=\max_{z\in C_R}\lvert f(z)\rvert$가 $R\to\infty$에서 $0$으로 가면
+$a>0$이라 하고 $f$가 $\{\Img z\ge0, \lvert z\rvert\ge R_0\}$에서 연속이라 하자. $M(R)=\max_{z\in C_R}\lvert f(z)\rvert$가 $R\to\infty$에서 $0$으로 가면
 
 $$\lim_{R\to\infty}\int_{C_R}f(z)e^{iaz}\dd{z}=0$$
 
@@ -147,13 +147,13 @@ $$\oint_{\lvert z\rvert=1}F(z)\dd{z}=\int_0^{2\pi}F(e^{i\theta})ie^{i\theta}\dd{
 이다. $F(e^{i\theta})$의 분모는 $R(\cos\theta,\sin\theta)$의 분모에서 오므로 단위원 위에서 $0$이 되지 않고, 따라서 $F$는 단위원 위에 극이 없다. 단위원은 내부의 각 극을 한 번씩 반시계방향으로 돌므로 [§유수정리, ⁋정리 2](/ko/math/complex_analysis/residue_theorem#thm2){: data-lid="ienqq" }에 의하여 결론을 얻는다.
 :::
 
-주의할 점은 $F$의 극에 원점이 포함될 수 있다는 것이다. $1/(iz)$ 인자와, $\cos n\theta$ 같은 항에서 나오는 $z^{-n}$ 때문에 원점은 보통 극이 되며, 이 경우 residue는 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="x5a50" }의 단순극 공식이 아니라 Laurent expansion이나 고차극 공식으로 구해야 한다.
+주의할 점은 $F$의 극에 원점이 포함될 수 있다는 것이다. $1/(iz)$ 인자와, $\cos n\theta$ 같은 항에서 나오는 $z^{-n}$ 때문에 원점이 극이 될 수 있으며, 그 order가 $2$ 이상이면 residue는 [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="x5a50" }의 단순극 공식이 아니라 Laurent expansion이나 고차극 공식으로 구해야 한다.
 
 표준적인 경우로 $a>1$일 때 $\int_0^{2\pi}\dd{\theta}/(a+\cos\theta)$를 보자. 치환하면 피적분함수가
 
 $$F(z)=\frac{1}{iz}\cdot\frac{1}{a+\frac12(z+z^{-1})}=\frac{2}{i}\cdot\frac{1}{z^2+2az+1}$$
 
-이 되고, 분모의 두 근 $z_\pm=-a\pm\sqrt{a^2-1}$은 $z_+z_-=1$을 만족한다. $a>1$이면 $\lvert z_+\rvert<1<\lvert z_-\rvert$이므로 단위원판 안의 극은 $z_+$ 하나이고, [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="4yatq" }에 의하여 그 residue는 $2/\bigl(i(z_+-z_-)\bigr)=1/\bigl(i\sqrt{a^2-1}\bigr)$이다. 따라서 적분은 $2\pi/\sqrt{a^2-1}$이다. 가정이 빠지는 경우는 $\lvert a\rvert<1$이다. 이때 $z_\pm$가 모두 단위원 위에 놓이고, 원래 적분에서는 $a+\cos\theta_0=0$인 $\theta_0$에서 $-\sin\theta_0\neq0$이어서 피적분함수가 $1/(\theta-\theta_0)$처럼 발산하므로 적분이 수렴하지 않는다.
+이 되고, 분모의 두 근 $z_\pm=-a\pm\sqrt{a^2-1}$은 $z_+z_-=1$을 만족한다. $a>1$이면 $\lvert z_+\rvert<1<\lvert z_-\rvert$이므로 단위원판 안의 극은 $z_+$ 하나이고, [§유수정리, ⁋명제 3](/ko/math/complex_analysis/residue_theorem#prop3){: data-lid="4yatq" }에 의하여 그 residue는 $2/\bigl(i(z_+-z_-)\bigr)=1/\bigl(i\sqrt{a^2-1}\bigr)$이다. 따라서 적분은 $2\pi/\sqrt{a^2-1}$이다. 실수 $a$에 대하여 단위원 위에 극이 없다는 가정이 깨지는 경우는 $\lvert a\rvert\leq1$이다. $\lvert a\rvert<1$이면 $z_\pm$가 모두 단위원 위에 놓이고, 원래 적분에서는 $a+\cos\theta_0=0$인 $\theta_0$에서 $-\sin\theta_0\neq0$이어서 피적분함수가 $1/(\theta-\theta_0)$처럼 발산하므로 적분이 수렴하지 않는다. $\lvert a\rvert=1$이면 $z_+=z_-=-a$가 단위원 위의 이중근이고, 피적분함수가 $1/(\theta-\theta_0)^2$처럼 발산하므로 역시 적분이 수렴하지 않는다.
 
 ::: 예시 7 (고차극이 원점에 있는 경우)
 $\int_0^{2\pi}\cos2\theta/(5-4\cos\theta)\dd{\theta}=\pi/6$이다. $\cos2\theta=(z^2+z^{-2})/2=(z^4+1)/(2z^2)$이고 $5-4\cos\theta=5-2z-2z^{-1}=-(2z-1)(z-2)/z$이므로
@@ -216,7 +216,7 @@ $R$을 크게, $\varepsilon$을 작게 잡아 $Q$의 상반평면 영점이 모�
 
 $$\int_{[-R,R]\setminus\bigcup(c_l-\varepsilon,c_l+\varepsilon)}f(x)e^{iax}\dd{x}+\sum_l\int_{\gamma_{l,\varepsilon}}fe^{iaz}\dd{z}+\int_{C_R}fe^{iaz}\dd{z}=2\pi i\sum_{\Img z_j>0}\operatorname{Res}\bigl(fe^{iaz}\bigr)$$
 
-이다. $fe^{iaz}$는 $c_l$에서 단순극 또는 removable singularity이므로(분자가 $0$이면 residue가 $0$이다) [보조정리 8](#lem8){: data-lid="bmxud" }에서 $\theta_1=\pi$, $\theta_2=0$으로 놓으면 각 작은 반원 적분은 $-i\pi\operatorname{Res}_{z=c_l}(fe^{iaz})$로 수렴한다. $C_R$ 위의 적분은 [명제 4](#prop4){: data-lid="vbl4v" }의 증명처럼 [보조정리 3](#lem3){: data-lid="jt2w0" }으로 $0$으로 간다. 이항하면 주장을 얻는다.
+이다. $fe^{iaz}$는 $c_l$에서 단순극 또는 removable singularity이므로(분자가 $0$이면 residue가 $0$이다) [보조정리 8](#lem8){: data-lid="bmxud" }에서 $\theta_1=0$, $\theta_2=\pi$로 놓고 $\gamma_{l,\varepsilon}$이 그 호를 반대 방향으로 지남을 고려하면 각 작은 반원 적분은 $-i\pi\operatorname{Res}_{z=c_l}(fe^{iaz})$로 수렴한다. $C_R$ 위의 적분은 [명제 4](#prop4){: data-lid="vbl4v" }의 증명처럼 [보조정리 3](#lem3){: data-lid="jt2w0" }으로 $0$으로 간다. 이항하면 주장을 얻는다.
 :::
 
 작은 반원이 시계방향이어서 $-\pi i\operatorname{Res}$가 좌변에 나타나고, 이를 우변으로 넘겨 $+\pi i\operatorname{Res}$가 된다. 이 부호가 실수하기 쉬운 곳이다.
@@ -314,7 +314,7 @@ $$\sum_{n=-\infty}^{\infty}f(n)=-\sum_{j}\operatorname{Res}_{z=z_j}\bigl[\pi\cot
 :::
 
 ::: 증명
-먼저 $\Gamma_N$ 위에서 $\lvert\cot\pi z\rvert$가 $N$과 무관한 상수로 유계임을 보인다. 수직변 $z=\pm(N+1/2)+iy$에서 $\cos(\pi z)=\mp i(-1)^N\sinh\pi y$, $\sin(\pi z)=(-1)^N\cosh\pi y$이므로 $\lvert\cot\pi z\rvert=\lvert\tanh\pi y\rvert\le1$이다. 수평변 $z=x\pm i(N+1/2)$에서는 $s=\sinh^2\pi y$로 두면
+먼저 $\Gamma_N$ 위에서 $\lvert\cot\pi z\rvert$가 $N$과 무관한 상수로 유계임을 보인다. 수직변 $z=\pm(N+1/2)+iy$에서 $\cos(\pi z)=\mp i(-1)^N\sinh\pi y$, $\sin(\pi z)=\pm(-1)^N\cosh\pi y$이므로 $\lvert\cot\pi z\rvert=\lvert\tanh\pi y\rvert\le1$이다. 수평변 $z=x\pm i(N+1/2)$에서는 $s=\sinh^2\pi y$로 두면
 
 $$\lvert\cot\pi z\rvert^2=\frac{\cos^2\pi x+s}{\sin^2\pi x+s}\le\frac{1+s}{s}=\coth^2\pi y$$
 

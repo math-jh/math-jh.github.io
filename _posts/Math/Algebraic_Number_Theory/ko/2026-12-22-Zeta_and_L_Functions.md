@@ -141,7 +141,7 @@ $$L(s,\chi_0)=\zeta(s)\prod_{p\mid m}\left(1-\frac{1}{p^s}\right)\tag{3}$$
 법 $m$에 대한 Dirichlet character $\chi\neq \chi_0$에 대하여 $L(1,\chi)\neq 0$이다. 
 :::
 ::: 증명
-$G=(\mathbb{Z}/m\mathbb{Z})^\times$라 하고, 모든 $\chi\in\widehat{G}$에 대한 곱 $F(s)=\prod_\chi L(s,\chi)$를 생각하자. $p\nmid m$인 prime $p$의 $G$에서의 order를 $f_p$라 하고 $g_p=\varphi(m)/f_p$라 하면, [보조정리 4](#lem4)의 넷째 결과에 의하여 
+$G=(\mathbb{Z}/m\mathbb{Z})^\times$라 하고, 모든 $\chi\in\widehat{G}$에 대한 곱 $F(s)=\prod_\chi L(s,\chi)$를 생각하자. 어떤 $\chi\neq\chi_0$에 대하여 $L(1,\chi)=0$이면 $L(s,\chi_0)$의 단순극이 상쇄되어 $F(s)$는 $\Real(s)>0$에서 holomorphic이 된다. 우리는 이것이 $F(s)$를 나타내는 급수의 계수가 음이 아니라는 것과 모순임을 보인다. $p\nmid m$인 prime $p$의 $G$에서의 order를 $f_p$라 하고 $g_p=\varphi(m)/f_p$라 하면, [보조정리 4](#lem4)의 넷째 결과에 의하여 
 
 $$\prod_{\chi\in\widehat{G}}(1-\chi(p)\x)=\prod_{\zeta^{f_p}=1}(1-\zeta\x)^{g_p}=(1-\x^{f_p})^{g_p}\tag{5}$$
 
@@ -253,9 +253,9 @@ $$\sum_\chi\chi(a)^{-1}\log L(s,\chi)=\sum_p\left(\sum_\chi\chi(pa^{-1})\right)\
 $\chi=\chi_0$인 경우 식 (3)과 [명제 6](#prop6)에 의하여 $\log L(s,\chi_0)=\log\frac{1}{s-1}+O(1)$이다. $\chi\neq \chi_0$이라면 [정리 7](#thm7)에 의하여 $s\rightarrow 1^+$일 때 $L(s,\chi)$는 $0$이 아닌 $L(1,\chi)$로 수렴한다. 따라서 $L(1,\chi)$의 근방에서 정의된 연속인 로그함수와 $\log L(s,\chi)$의 차는 $1$에 충분히 가까운 $s>1$에 대하여 $2\pi i \mathbb{Z}$의 값을 갖는 연속함수, 즉 상수이고, $\log L(s,\chi)$는 bounded이다. 그럼 위의 식의 좌변은 $\log\frac{1}{s-1}+O(1)$이므로 원하는 결과를 얻는다. 
 :::
 
-[\[정수론\] §소수와 산술의 기본정리, ⁋정리 7](/ko/math/number_theory/primes#thm7)은 $m=4$, $a=3$인 경우에 해당한다. 그 증명은 임의의 $m$과 $a$로 일반화되지 않지만, 위의 증명은 모든 $a$를 동시에 다룬다. 
+[\[정수론\] §소수와 산술의 기본정리, ⁋정리 8](/ko/math/number_theory/primes#thm8)은 $m=4$, $a=3$인 경우에 해당한다. 그 증명은 임의의 $m$과 $a$로 일반화되지 않지만, 위의 증명은 모든 $a$를 동시에 다룬다. 
 
-$p\equiv 1\pmod{m}$인 것은 $p$가 $\mathbb{Q}(\zeta_m)$에서 split completely하는 것과 같으므로 ([§이차체와 원분체, ⁋따름정리 6](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#cor6)), [정리 12](#thm12)는 $\mathbb{Q}(\zeta_m)$에서 split completely하는 prime들의 density가 $1/[\mathbb{Q}(\zeta_m):\mathbb{Q}]$라는 것을 보여준다. 이는 일반적인 Galois extension에서도 성립한다. 
+$p=2$를 제외하면 $p\equiv 1\pmod{m}$인 것은 $p$가 $\mathbb{Q}(\zeta_m)$에서 split completely하는 것과 같으므로 ([§이차체와 원분체, ⁋따름정리 6](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#cor6)), [정리 12](#thm12)는 $\mathbb{Q}(\zeta_m)$에서 split completely하는 prime들의 density가 $1/[\mathbb{Q}(\zeta_m):\mathbb{Q}]$라는 것을 보여준다. 이는 일반적인 Galois extension에서도 성립한다. 
 
 ::: 명제 13
 Number field의 Galois extension $\mathbb{L}/\mathbb{K}$에 대하여, $\mathbb{L}$에서 split completely하는 $\mathcal{O}_\mathbb{K}$의 prime ideal들의 집합의 Dirichlet density는 $1/[\mathbb{L}:\mathbb{K}]$이다. 

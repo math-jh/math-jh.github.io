@@ -35,7 +35,7 @@ $K$ 자신을 거리공간으로 보아도 같은 개념이 된다. $K$의 열�
 $K\subseteq X$가 *sequentially compact*라는 것은 $K$의 점으로 이루어진 모든 점열이 $K$의 점으로 수렴하는 부분수열을 가지는 것이다.
 :::
 
-극한이 $K$ 안에 있어야 한다는 조건이 핵심이다. $x_n=1/n$은 $(0,1)$의 점열이지만 모든 부분수열이 $0\notin(0,1)$로 수렴하므로, $(0,1)$은 sequentially compact가 아니다.
+극한이 $K$ 안에 있어야 한다는 조건이 핵심이다. $x_n=1/(n+1)$은 $(0,1)$의 점열이지만 모든 부분수열이 $0\notin(0,1)$로 수렴하므로, $(0,1)$은 sequentially compact가 아니다.
 
 거리공간이 *complete*라는 것은 모든 Cauchy sequence가 수렴하는 것이다. 이에 더해 다음 조건이 필요하다.
 
@@ -90,7 +90,7 @@ $\delta$를 고르는 방식은 반례를 부정하여 $1/n$ 크기의 공을 �
 :::
 
 ::: 증명
-[정리 5](#thm5){: data-lid="m8oso" }에 의해 $K$는 totally bounded이므로 bounded이다. 닫혀 있음을 보이기 위해 $K$의 점열 $x_n\to x\in X$를 잡는다([§거리공간과 열린집합·닫힌집합, ⁋명제 12](/ko/math/analysis/metric_spaces#prop12){: data-lid="a2saj" }에서 보았듯 닫힌집합은 이런 극한을 모두 포함하는 집합이다). $K$가 sequentially compact이므로 부분수열 $x_{n_k}$가 $K$의 점 $y$로 수렴하는데, 수렴하는 점열의 부분수열은 [§부분수열과 Bolzano–Weierstrass 정리, ⁋명제 2](/ko/math/analysis/bolzano_weierstrass#prop2){: data-lid="l3pxi" }에 의하여 같은 극한으로 수렴하고 극한은 [§수열의 수렴, ⁋명제 2](/ko/math/analysis/convergence_of_sequences#prop2){: data-lid="7onxz" }에 의하여 유일하므로 $x=y\in K$이다.
+[정리 5](#thm5){: data-lid="m8oso" }에 의해 $K$는 totally bounded이므로 bounded이다. 닫혀 있음을 보이기 위해 $K$의 점열 $x_n\to x\in X$를 잡는다([§거리공간과 열린집합·닫힌집합, ⁋명제 12](/ko/math/analysis/metric_spaces#prop12){: data-lid="a2saj" }에서 보았듯 닫힌집합은 이런 극한을 모두 포함하는 집합이다). $K$가 sequentially compact이므로 부분수열 $x_{n_k}$가 $K$의 점 $y$로 수렴한다. 실수열 $d(x_n,x)\to0$에 [§부분수열과 Bolzano–Weierstrass 정리, ⁋명제 2](/ko/math/analysis/bolzano_weierstrass#prop2){: data-lid="l3pxi" }를 적용하면 $d(x_{n_k},x)\to0$이므로 $x_{n_k}\to x$이기도 하고, 극한은 [§거리공간과 열린집합·닫힌집합, ⁋명제 7](/ko/math/analysis/metric_spaces#prop7){: data-lid="7onxz" }에 의하여 유일하므로 $x=y\in K$이다.
 :::
 
 ## Heine–Borel 정리
@@ -126,12 +126,12 @@ $$e_n(x)=\max\Bigl(0,1-\frac{\lvert x-c_n\rvert}{h_n}\Bigr)$$
 
 {% diagram Math/Analysis/Compactness-1.svg width="27.95em" alt="서로소인 구간 위에 세운 봉우리 e_n" %}
 
-$\mathbb{R}^n$에서는 bounded 점열이 수렴하는 부분수열을 갖지만, 함수공간에서는 이 성질이 깨진다. $e_n$이 서로 다른 구간에 봉우리를 하나씩 세워 서로 멀어지는 것이 원인이다.
+$\mathbb{R}^n$에서는 bounded 점열이 수렴하는 부분수열을 갖지만, function space에서는 이 성질이 깨진다. $e_n$이 서로 다른 구간에 봉우리를 하나씩 세워 서로 멀어지는 것이 원인이다.
 :::
 
 ## Cantor 교집합 정리
 
-닫힌 구간이 $[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$ 꼴로 줄어들면 공통부분이 비어 있지 않다는 [§부분수열과 Bolzano–Weierstrass 정리, ⁋보조정리 5](/ko/math/analysis/bolzano_weierstrass#lem5){: data-lid="maj83" }가 compact set 일반으로 확장된다.
+닫힌 구간이 $[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$ 꼴로 줄어들고 그 길이가 $0$으로 가면 공통부분이 비어 있지 않다는 [§부분수열과 Bolzano–Weierstrass 정리, ⁋보조정리 5](/ko/math/analysis/bolzano_weierstrass#lem5){: data-lid="maj83" }가 compact set 일반으로 확장된다.
 
 ::: 정리 10 (Cantor 교집합 정리)
 거리공간 $X$에서 $K_1\supseteq K_2\supseteq\cdots$이 비어 있지 않은 compact set들의 감소열이면, $\bigcap_{n\geq1}K_n\neq\emptyset$이다.

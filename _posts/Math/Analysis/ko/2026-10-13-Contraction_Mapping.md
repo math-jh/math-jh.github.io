@@ -25,7 +25,7 @@ published: false
 거리공간 $(X,d)$의 모든 Cauchy sequence가 $X$의 점으로 수렴하면 $(X,d)$를 *완비 거리공간<sub>complete metric space</sub>*이라 한다.
 :::
 
-완비성은 위상이 아니라 거리의 성질이다. [§Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="ktj4x" }에 의하여 $\mathbb{R}$은 완비이지만 $\mathbb{R}$과 homeomorphic한 $(0,1)$은 보통의 거리에서 완비가 아니다. $x_n = 1/n$은 $(0,1)$에서 Cauchy sequence이지만 극한 $0$이 $(0,1)$ 밖에 있다. 같은 이유로 $(0,1]$도 완비가 아니다. 유리수 집합 $\mathbb{Q}$도 완비가 아니다. $\sqrt{2}$의 decimal expansion를 소수점 아래 $n$째 자리에서 끊은 수열은 $\mathbb{Q}$의 Cauchy sequence이지만 $\mathbb{Q}$에서는 [§실수의 완비성, ⁋예시 5](/ko/math/analysis/completeness_of_reals#ex5){: data-lid="qq1o1" }에 의하여 극한이 없다.
+완비성은 위상이 아니라 거리의 성질이다. [§Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="ktj4x" }에 의하여 $\mathbb{R}$은 완비이다. 한편 $x\mapsto\tan(\pi(x-1/2))$는 $(0,1)$에서 $\mathbb{R}$로의 연속인 전단사이고 그 역함수도 연속이므로 $(0,1)$은 $\mathbb{R}$과 homeomorphic하지만, 보통의 거리에서 완비가 아니다. $x_n = 1/(n+1)$은 $(0,1)$에서 Cauchy sequence이지만 극한 $0$이 $(0,1)$ 밖에 있다. 같은 이유로 $(0,1]$도 완비가 아니다. 유리수 집합 $\mathbb{Q}$도 완비가 아니다. $\sqrt{2}$의 decimal expansion를 소수점 아래 $n$째 자리에서 끊은 수열은 $\mathbb{Q}$의 Cauchy sequence이지만 $\mathbb{Q}$에서는 [§실수의 완비성, ⁋예시 5](/ko/math/analysis/completeness_of_reals#ex5){: data-lid="qq1o1" }에 의하여 극한이 없다.
 
 완비인 대표적인 공간은 $\mathbb{R}$이다. $\mathbb{R}^n$도 보통의 거리 $\lVert x-y\rVert$에서 완비이다. $(x^{(m)})$이 $\mathbb{R}^n$의 Cauchy sequence이면, 각 좌표 $i$에 대해 $\lvert x^{(m)}_i - x^{(l)}_i\rvert\le \lVert x^{(m)}-x^{(l)}\rVert$이므로 $(x^{(m)}_i)_m$은 $\mathbb{R}$의 Cauchy sequence이고 [§Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="w6m1k" }에 의하여 어떤 $x_i$로 수렴한다. $x=(x_1,\dots,x_n)$이라 하면 $\lVert x^{(m)}-x\rVert^2$은 $n$개의 항 $\lvert x^{(m)}_i-x_i\rvert^2$의 합이고 각 항이 $0$으로 가므로 $x^{(m)}\to x$이다.
 
@@ -72,7 +72,7 @@ $$\begin{aligned}
 
 ## 축소사상과 고정점 정리
 
-방정식 $f(x)=x$의 해를 *fixed point<sub>고정점</sub>*이라 한다. $f$를 반복해서 적용하는 수열 $x_{n+1}=f(x_n)$이 수렴한다면 그 극한은 $f$가 연속인 한 fixed point이다. 이 수열이 언제 수렴하는지는 $f$가 점들 사이의 거리를 얼마나 줄이는가에 달려 있고, 이를 정확히 하는 것이 다음 정의이다.
+방정식 $f(x)=x$의 해를 *fixed point<sub>고정점</sub>*이라 한다. $f$를 반복해서 적용하는 수열 $x_{n+1}=f(x_n)$이 수렴한다면 그 극한은 $f$가 연속인 한, 곧 $y_n\to y$이면 $f(y_n)\to f(y)$인 한 fixed point이다. 이 수열이 언제 수렴하는지는 $f$가 점들 사이의 거리를 얼마나 줄이는가에 달려 있고, 이를 정확히 하는 것이 다음 정의이다.
 
 ::: 정의 4
 거리공간 $(X,d)$에서 $X$로 가는 함수 $f$가 *축소사상<sub>contraction</sub>*이라는 것은, 어떤 상수 $0\le k<1$이 있어 모든 $x,y\in X$에 대해
@@ -108,7 +108,7 @@ d(x_m,x_n)&\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)\le d(x_1,x_0)\sum_{j=n}^{m-1}k^j \\
 
 $(x_n)$이 Cauchy 수열임을 보이자. $\varepsilon>0$이 주어지면 $k^n\to0$이므로 $k^N d(x_1,x_0)/(1-k)<\varepsilon$이 되는 $N$을 잡을 수 있다($d(x_1,x_0)=0$이면 어떤 $N$이든 된다). 그러면 $m>n\ge N$에서 $d(x_m,x_n)\le k^n d(x_1,x_0)/(1-k)<\varepsilon$이다. 이처럼 $N$을 $m$과 무관하게 잡을 수 있는 것은 위의 추정이 $m$에 의존하지 않는 우변을 갖기 때문이다. $X$가 완비이므로 $x_n\to x^\ast\in X$인 $x^\ast$가 존재한다.
 
-$f$는 연속이므로 $f(x^\ast)=\lim f(x_n)=\lim x_{n+1}=x^\ast$이다. 즉 $x^\ast$는 fixed point이다. fixed point이 둘, $p$와 $q$가 있다면 $d(p,q)=d(f(p),f(q))\le k d(p,q)$에서 $(1-k)d(p,q)\le0$이고 $1-k>0$이므로 $d(p,q)=0$이다. 따라서 fixed point은 유일하다.
+$d(f(x_n),f(x^\ast))\le k d(x_n,x^\ast)\to0$이므로 $f(x^\ast)=\lim f(x_n)=\lim x_{n+1}=x^\ast$이다. 즉 $x^\ast$는 fixed point이다. fixed point이 둘, $p$와 $q$가 있다면 $d(p,q)=d(f(p),f(q))\le k d(p,q)$에서 $(1-k)d(p,q)\le0$이고 $1-k>0$이므로 $d(p,q)=0$이다. 따라서 fixed point은 유일하다.
 
 오차 추정은 위의 부등식에서 $m\to\infty$로 보내면 된다. 거리 함수는 $\lvert d(x_m,x_n)-d(x^\ast,x_n)\rvert\le d(x_m,x^\ast)\to0$이므로 $d(x_m,x_n)\to d(x^\ast,x_n)$이고, 부등식 $d(x_m,x_n)\le k^nd(x_1,x_0)/(1-k)$는 [§수열의 수렴, ⁋명제 6](/ko/math/analysis/convergence_of_sequences#prop6){: data-lid="7bhvx" }에 의하여 극한에서도 유지되어 첫째 추정을 준다. 둘째 추정은 $j\ge n$에 대해 $d(x_{j+1},x_j)\le k^{j-n+1}d(x_n,x_{n-1})$이라는 것에서 같은 방식으로 $d(x_m,x_n)\le\sum_{j\ge n}k^{j-n+1}d(x_n,x_{n-1})=\frac{k}{1-k}d(x_n,x_{n-1})$을 얻고 $m\to\infty$로 보내면 된다.
 :::
@@ -191,7 +191,7 @@ $\mathbb{R}$은 비가산 집합이다.
 $\mathbb{R}$이 가산이라 가정하고 $\mathbb{R}=\{a_1,a_2,\dots\}$로 나열하자. 각 $n$에 대해 $U_n=\mathbb{R}\setminus\{a_n\}$은 열린집합이다. 또한 $\mathbb{R}$의 공집합이 아닌 열린집합은 구간을 포함하므로 무한히 많은 점을 가지고, 따라서 $a_n$ 이외의 점을 포함한다. 즉 $U_n$은 dense이다. $\mathbb{R}$은 [§Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="vfh8y" }에 의하여 완비이므로 [정리 9](#thm9){: data-lid="f57ly" }에 의해 $\bigcap_nU_n$은 공집합이 아니다. 그러나 이 교집합의 점 $x$는 모든 $a_n$과 다르므로 $\mathbb{R}$의 원소가 아니다. 이는 모순이다.
 :::
 
-이 증명은 실수가 가산이 아님을 [§부분수열과 Bolzano–Weierstrass 정리, ⁋보조정리 5](/ko/math/analysis/bolzano_weierstrass#lem5){: data-lid="m9kfl" }의 구간 축소 논증이나 [§거리공간과 열린집합·닫힌집합, ⁋명제 23](/ko/math/analysis/metric_spaces#prop23){: data-lid="dor44" }의 대각선 논법과 달리 완비성만으로 보여 준다. 같은 논증은 isolated point이 없는 임의의 비어 있지 않은 완비 거리공간이 비가산임을 보인다. 다음 글에서는 거리공간의 compactness를 다룬다.
+이 증명은 실수가 가산이 아님을 [§부분수열과 Bolzano–Weierstrass 정리, ⁋보조정리 5](/ko/math/analysis/bolzano_weierstrass#lem5){: data-lid="m9kfl" }의 구간 축소 논증이나 [§거리공간과 열린집합·닫힌집합, ⁋명제 23](/ko/math/analysis/metric_spaces#prop23){: data-lid="dor44" }의 대각선 논법과 달리 완비성만으로 보여 준다. 같은 논증은 isolated point, 곧 $\{x\}$가 열린집합인 점 $x$가 없는 임의의 비어 있지 않은 완비 거리공간이 비가산임을 보인다. 다음 글에서는 거리공간의 compactness를 다룬다.
 
 ---
 

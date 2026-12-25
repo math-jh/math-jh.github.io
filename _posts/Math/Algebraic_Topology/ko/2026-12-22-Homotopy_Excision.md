@@ -31,7 +31,7 @@ $$\pi_i(Y_1,Y_0,\ast)\rightarrow\pi_i(Y,Y_2,\ast)$$
 는 $1\leq i<p+q$이면 전단사이고 $i=p+q\geq 1$이면 전사이다.
 :::
 
-증명은 Puppe에 의한 것으로, cube의 subdivision과 general position 논증만을 사용한다. $\pi_i(Y,Y_2)$의 원소를 나타내는 $f:I^i\rightarrow Y$가 주어졌을 때, 우리는 $f$를 변형하여 $Y_1$ 안으로 옮기고 싶다. 이를 방해하는 것은 $f^{-1}(Y\setminus Y_1)$이다. 만일 $I^i$의 마지막 좌표 방향으로 볼 때 이 집합과 아래쪽 face $I^{i-1}\times\{0\}$ 사이에 $f^{-1}(Y\setminus Y_2)$의 점이 없다면, 이 face를 마지막 좌표를 따라 $f^{-1}(Y\setminus Y_1)$보다 위로 밀어올리고 그 위쪽 부분만을 남겨 이 집합을 없앨 수 있을 것이다. 그동안 face의 image가 $Y_2$를 벗어나지 않기 때문이다. 연결성에 대한 가정은 두 집합을 각각 cube의 서로 다른 모서리 근처로 몰아넣어 이러한 상황을 만드는 데에 쓰인다.
+증명은 Puppe에 의한 것으로, cube의 subdivision과 general position 논증만을 사용한다. $\pi_i(Y,Y_2)$의 원소를 나타내는 $f:I^i\rightarrow Y$가 주어졌을 때, 우리는 $f$를 변형하여 $Y_1$ 안으로 옮기고 싶다. 이를 방해하는 것은 $f^{-1}(Y\setminus Y_1)$이다. 만일 $I^i$의 마지막 좌표 방향으로 볼 때 이 집합과 아래쪽 face $I^{i-1}\times\{0\}$ 사이에 $f^{-1}(Y\setminus Y_2)$의 점이 없다면, 이 face를 마지막 좌표를 따라 $f^{-1}(Y\setminus Y_1)$보다 위로 밀어올리고 그 위쪽 부분만을 남겨 이 집합을 없앨 수 있을 것이다. 그동안 face의 image가 $Y_2$를 벗어나지 않기 때문이다. 연결성에 대한 가정은 두 집합을 각각 cube의 서로 다른 모서리 근처로 몰아넣어 이러한 상황을 만드는 데에 쓰인다. 구체적으로 $I^i$를 작은 cube들로 나눈 후, $f^{-1}(Y\setminus Y_2)$의 점은 자신이 속하는 작은 cube에서 중점보다 작은 좌표를 적어도 $p+1$개, $f^{-1}(Y\setminus Y_1)$의 점은 중점보다 큰 좌표를 적어도 $q+1$개 갖도록 $f$를 변형한다. 마지막 좌표를 잊으면 이러한 좌표는 각각 적어도 $p$개와 $q$개가 남는데, 남은 좌표는 모두 $i-1$개이므로 $i\leq p+q$이면 두 집합의 projection은 만날 수 없다.
 
 $\mathbb{R}^n$에서의 *cube*란 $a\in\mathbb{R}^n$, $\delta>0$과 subset $L\subseteq\{1,\ldots,n\}$이 정하는
 
@@ -139,7 +139,7 @@ Base point $a_0\in A$를 $A$의 $0$-cell로 잡고, $A\times I$에서 $(A\times\
 
 ## Freudenthal suspension theorem
 
-Base point $x_0$를 갖는 공간 $X$의 reduced suspension은 $\Sigma X=X\wedge S^1$, 즉 $X\times I$에서 $(X\times\partial I)\cup(\{x_0\}\times I)$를 한 점으로 줄인 공간이다. $\Sigma S^n\cong S^{n+1}$이고, base point를 보존하는 연속함수 $f$에 $\Sigma f=f\wedge\id_{S^1}$을 대응시키면 homomorphism
+Base point를 갖는 두 공간 $X,Y$의 *smash product* $X\wedge Y$는 $X\times Y$에서 $X\vee Y=(X\times\{y_0\})\cup(\{x_0\}\times Y)$를 한 점으로 줄인 공간이다. Base point를 보존하는 두 함수 $f,g$에 대하여 $f\times g$가 이들 사이에 유도하는 함수를 $f\wedge g$로 적는다. Base point $x_0$를 갖는 공간 $X$의 reduced suspension은 $\Sigma X=X\wedge S^1$, 즉 $X\times I$에서 $(X\times\partial I)\cup(\{x_0\}\times I)$를 한 점으로 줄인 공간이다. $\Sigma S^n\cong S^{n+1}$이고, base point를 보존하는 연속함수 $f$에 $\Sigma f=f\wedge\id_{S^1}$을 대응시키면 homomorphism
 
 $$E:\pi_i(X)\rightarrow\pi_{i+1}(\Sigma X);\qquad[f]\mapsto[\Sigma f]$$
 
@@ -186,7 +186,7 @@ $n\geq 2$라 하자.
     이다.
 :::
 ::: 증명
-1. 유한 개의 sphere에 대하여, $\prod_\alpha S^n_\alpha$는 $\bigvee_\alpha S^n_\alpha$를 subcomplex로 갖고 나머지 cell의 차원은 $2n$ 이상이다. 따라서 [§CW 복체, ⁋보조정리 17](/ko/math/algebraic_topology/cw_complexes#lem17)에 의하여 이 pair는 $(2n-1)$-connected이고, $n<2n-1$이므로 $\pi_n(\bigvee_\alpha S^n_\alpha)\cong\pi_n(\prod_\alpha S^n_\alpha)\cong\bigoplus_\alpha\pi_n(S_\alpha^n)$이다. 이제 [따름정리 9](#cor9)로부터 원하는 결과를 얻는다. 일반적인 경우, [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)에 의하여 $S^n$에서 오는 함수와 그 homotopy는 유한 개의 sphere의 wedge sum을 지나므로 유한한 경우로부터 따라온다.
+1. 유한 개의 cell을 갖는 CW complex들은 compact Hausdorff이므로, 이들의 유한한 곱은 cell들의 곱을 cell로 갖는 CW complex이다. 따라서 유한 개의 sphere에 대하여, $\prod_\alpha S^n_\alpha$는 $\bigvee_\alpha S^n_\alpha$를 subcomplex로 갖고 나머지 cell의 차원은 $2n$ 이상이다. 따라서 [§CW 복체, ⁋보조정리 17](/ko/math/algebraic_topology/cw_complexes#lem17)에 의하여 이 pair는 $(2n-1)$-connected이고, $n<2n-1$이므로 $\pi_n(\bigvee_\alpha S^n_\alpha)\cong\pi_n(\prod_\alpha S^n_\alpha)\cong\bigoplus_\alpha\pi_n(S_\alpha^n)$이다. 이제 [따름정리 9](#cor9)로부터 원하는 결과를 얻는다. 일반적인 경우, [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)에 의하여 $S^n$에서 오는 함수와 그 homotopy는 유한 개의 sphere의 wedge sum을 지나므로 유한한 경우로부터 따라온다.
 2. $A=\bigvee_\alpha S^n_\alpha$라 하자. $(X,A)$는 $n$-connected이고 $A$는 $(n-1)$-connected이며 $n\geq 2$에서 $n+1\leq n+(n-1)$이므로, [따름정리 7](#cor7)에 의하여 $\pi_{n+1}(X,A)\cong\pi_{n+1}(X/A)$이다. $X/A$는 $\bigvee_\beta S^{n+1}_\beta$이고 $\Phi_\beta$는 그 $\beta$번째 inclusion으로 옮겨지므로 첫째 결과에 의하여 $\pi_{n+1}(X,A)$에 대한 주장을 얻는다. 이제 exact sequence
 
     $$\pi_{n+1}(X,A)\overset{\partial}{\rightarrow}\pi_n(A)\rightarrow\pi_n(X)\rightarrow\pi_n(X,A)=0$$
@@ -209,7 +209,11 @@ $$H_n(X^{n+1})\cong H_n(X^n)/\langle(\varphi_\beta)_\ast[S^n]\rangle_\beta$$
 
 이다.
 
-1. $n=1$이면 [§피복공간, ⁋정리 13](/ko/math/algebraic_topology/covering_spaces#thm13)에 의하여 $\pi_1(X^1)$은 inclusion $S^1_\alpha\hookrightarrow X^1$들이 생성하는 free group이고, $\pi_1(X^2)$는 이를 $[\varphi_\beta]$들이 생성하는 normal subgroup으로 나눈 것이다. $H_1(X^1)$은 $S^1_\alpha$들을 basis로 갖는 free abelian group이므로 $h_1:\pi_1(X^1)\rightarrow H_1(X^1)$은 abelianization이고, 따라서 $H_1(X^2)$는 $\pi_1(X^2)$의 abelianization이다.
+1. $n=1$이라 하자. 우선 $\pi_1(X^1)$은 inclusion $S^1_\alpha\hookrightarrow X^1$들을 generator로 갖는 free group이다. 유한 개의 circle의 wedge sum을, circle 하나와 나머지 circle들의 wedge sum에 각각 base point의 contractible한 근방을 더한 두 열린집합으로 덮으면, 교집합이 contractible이므로 [§피복공간, ⁋따름정리 14](/ko/math/algebraic_topology/covering_spaces#cor14)와 circle의 개수에 대한 귀납법으로 이를 얻는다. 일반적인 경우는 [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)에 의하여 loop와 그 homotopy가 유한 개의 circle의 wedge sum을 지난다는 것으로부터 따라온다.
+
+    다음으로 $\pi_1(X^2)$는 $\pi_1(X^1)$을 $[\varphi_\beta]$들이 생성하는 normal subgroup으로 나눈 것이다. 이를 보이기 위해 connected CW complex $Y$에 $\varphi:S^1\rightarrow Y$를 따라 $2$-cell $e$ 하나를 붙인 공간을, $e$와 $e$의 중심을 뺀 여집합 $V$의 두 열린집합으로 덮자. $e$는 contractible이고 $V$는 $Y$로 strong deformation retract하며, $e\cap V$의 fundamental group은 infinite cyclic이고 그 generator는 $V$에서 $[\varphi]$의 conjugate로 옮겨진다. 따라서 [§피복공간, ⁋따름정리 14](/ko/math/algebraic_topology/covering_spaces#cor14)에 의하여 $\pi_1(Y\cup e)$는 $\pi_1(Y)$를 $[\varphi]$가 생성하는 normal subgroup으로 나눈 것이다. 이를 반복하면 유한 개의 $2$-cell을 붙인 경우를 얻고, 일반적인 경우는 다시 [§CW 복체, ⁋명제 2](/ko/math/algebraic_topology/cw_complexes#prop2)로부터 따라온다.
+
+    $H_1(X^1)$은 $S^1_\alpha$들을 basis로 갖는 free abelian group이므로 $h_1:\pi_1(X^1)\rightarrow H_1(X^1)$은 abelianization이고, 따라서 $H_1(X^2)$는 $\pi_1(X^2)$의 abelianization이다.
 2. $n\geq 2$이면 [명제 10](#prop10)에 의하여 $h_n:\pi_n(X^n)\rightarrow H_n(X^n)$은 basis를 basis로 옮기므로 isomorphism이고, $\pi_n(X^{n+1})$과 $H_n(X^{n+1})$은 서로 대응되는 subgroup으로 나눈 quotient이므로 $h_n$은 isomorphism이다.
 
     $h_{n+1}$에 대하여, $H_{n+1}(X^{n+1})\rightarrow H_{n+1}(X)$가 전사이므로 $X=X^{n+1}$이라 해도 된다. $c\in H_{n+1}(X)$의 $H_{n+1}(X,X^n)$에서의 image를 $\bar{c}$라 하자. [명제 10](#prop10)에 의하여 $[\Phi]\mapsto\Phi_\ast[D^{n+1}]$이 정의하는 homomorphism $\pi_{n+1}(X,X^n)\rightarrow H_{n+1}(X,X^n)$은 basis를 basis로 옮기므로 isomorphism이고, $\bar{c}$에 대응되는 원소를 $\gamma$라 하자. $\partial\gamma\in\pi_n(X^n)$의 $h_n$에 의한 image는 $\partial\bar{c}=0$이고 $h_n$은 $X^n$에서 isomorphism이므로 $\partial\gamma=0$이다. 따라서 $\gamma$는 적당한 $\gamma'\in\pi_{n+1}(X)$에서 오고, $h_{n+1}(\gamma')$과 $c$는 $H_{n+1}(X,X^n)$에서 같은 image를 갖는다. $H_{n+1}(X^n)=0$이므로 $H_{n+1}(X)\rightarrow H_{n+1}(X,X^n)$은 단사이고 $h_{n+1}(\gamma')=c$이다.
@@ -221,7 +225,7 @@ $$H_n(X^{n+1})\cong H_n(X^n)/\langle(\varphi_\beta)_\ast[S^n]\rangle_\beta$$
 단순연결 CW complex 사이의 연속함수 $f:X\rightarrow Y$가 모든 $n$에 대하여 isomorphism $H_n(X)\rightarrow H_n(Y)$를 유도한다면 $f$는 homotopy equivalence이다.
 :::
 ::: 증명
-[§CW 복체, ⁋정리 18](/ko/math/algebraic_topology/cw_complexes#thm18)에 의하여 $f$가 cellular라 해도 되고, 그럼 mapping cylinder $M$은 $X$를 subcomplex로 갖는 CW complex이다. 가정에 의하여 모든 $n$에 대하여 $H_n(M,X)=0$이다. $X$가 path-connected이고 $\pi_1(M)=0$이므로 $(M,X)$는 $1$-connected이다. 이제 $n\geq 2$이고 $(M,X)$가 $(n-1)$-connected라 하자. $X$가 $1$-connected이므로 [따름정리 7](#cor7)에 의하여 $i\leq n$이면 $\pi_i(M,X)\cong\pi_i(M/X)$이다. 따라서 $M/X$는 $(n-1)$-connected이고, [명제 11](#prop11)에 의하여
+[§CW 복체, ⁋정리 18](/ko/math/algebraic_topology/cw_complexes#thm18)에 의하여 $f$가 cellular라 해도 되고, 그럼 mapping cylinder $M$은 $X$를 subcomplex로 갖는 CW complex이다. $M$의 cell은 $Y$의 cell들과, $X$의 각각의 $k$-cell $e$에 대한 $k$-cell $e\times\{0\}$과 $(k+1)$-cell $e\times(0,1)$이고, $f$가 cellular이므로 $e\times(0,1)$의 boundary는 $M$의 $k$-skeleton에 포함되기 때문이다. 가정에 의하여 모든 $n$에 대하여 $H_n(M,X)=0$이다. $X$가 path-connected이고 $\pi_1(M)=0$이므로 $(M,X)$는 $1$-connected이다. 이제 $n\geq 2$이고 $(M,X)$가 $(n-1)$-connected라 하자. $X$가 $1$-connected이므로 [따름정리 7](#cor7)에 의하여 $i\leq n$이면 $\pi_i(M,X)\cong\pi_i(M/X)$이다. 따라서 $M/X$는 $(n-1)$-connected이고, [명제 11](#prop11)에 의하여
 
 $$\pi_n(M,X)\cong\pi_n(M/X)\cong H_n(M/X)\cong H_n(M,X)=0$$
 
@@ -244,7 +248,7 @@ $$\pi_n^s(X)=\varinjlim\left(\cdots\rightarrow\pi_{n+k}(\Sigma^kX)\overset{E}{\r
 $\pi_{n+k}(\Sigma^kX)\rightarrow\pi_n^s(X)$는 $k\geq n+2$이고 $n+k\geq 2$이면 isomorphism이다. $X$가 connected이면 $k\geq n$이고 $n+k\geq 2$일 때 이미 isomorphism이다. 특히 $k\geq n+2$이고 $n+k\geq 2$이면 $\pi_n^s\cong\pi_{n+k}(S^k)$이고, $n<0$이면 $\pi_n^s(X)=0$이다.
 :::
 ::: 증명
-$\Sigma^kX=X\wedge S^k$는 $X$의 base point가 아닌 $m$-cell마다 $(m+k)$-cell을 하나씩 갖고, 나머지 cell은 base point뿐이다. 따라서 [§CW 복체, ⁋따름정리 19](/ko/math/algebraic_topology/cw_complexes#cor19)에 의하여 $k\geq 1$이면 $\Sigma^kX$는 $(k-1)$-connected이고, [정리 8](#thm8)에 의하여 $E:\pi_{n+k}(\Sigma^kX)\rightarrow\pi_{n+k+1}(\Sigma^{k+1}X)$는 $n+k<2k-1$, 즉 $k\geq n+2$이면 isomorphism이다. $k$가 더 커져도 이 조건은 유지되므로 첫째 주장을 얻는다. $X$가 connected이면 base point를 보존하는 homotopy equivalence로 $X$를 $0$-skeleton이 한 점인 CW complex로 바꿀 수 있으므로 $\Sigma^kX$는 $k$-connected이고, 조건은 $n+k<2k+1$, 즉 $k\geq n$이 된다. $n<0$이면 충분히 큰 $k$에 대하여 $n+k\leq k-1$이므로 $\pi_{n+k}(\Sigma^kX)=0$이다.
+$\Sigma^kX=X\wedge S^k$는 $X$의 base point가 아닌 $m$-cell마다 $(m+k)$-cell을 하나씩 갖고, 나머지 cell은 base point뿐이다. 따라서 [§CW 복체, ⁋따름정리 19](/ko/math/algebraic_topology/cw_complexes#cor19)에 의하여 $k\geq 1$이면 $\Sigma^kX$는 $(k-1)$-connected이고, [정리 8](#thm8)에 의하여 $E:\pi_{n+k}(\Sigma^kX)\rightarrow\pi_{n+k+1}(\Sigma^{k+1}X)$는 $n+k<2k-1$, 즉 $k\geq n+2$이면 isomorphism이다. $k$가 더 커져도 이 조건은 유지되므로 첫째 주장을 얻는다. $X$가 connected이면 [§CW 복체, ⁋정리 20](/ko/math/algebraic_topology/cw_complexes#thm20)에 의하여 $0$-skeleton이 한 점인 CW complex $Z$와 base point를 보존하는 weak homotopy equivalence $Z\rightarrow X$가 존재한다. [§CW 복체, ⁋정리 13](/ko/math/algebraic_topology/cw_complexes#thm13)의 base point가 있는 경우를 사용하여 [§CW 복체, ⁋정리 14](/ko/math/algebraic_topology/cw_complexes#thm14)의 증명을 반복하면, 이는 base point를 고정하는 homotopy에 대하여 homotopy equivalence이다. 따라서 $X$를 $Z$로 바꾸어도 되므로 $\Sigma^kX$는 $k$-connected이고, 조건은 $n+k<2k+1$, 즉 $k\geq n$이 된다. $n<0$이면 충분히 큰 $k$에 대하여 $n+k\leq k-1$이므로 $\pi_{n+k}(\Sigma^kX)=0$이다.
 :::
 
 ::: 예시 15

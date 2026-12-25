@@ -15,7 +15,7 @@ published: false
 
 ---
 
-수열 $(a_n)$이 $L$로 수렴한다는 [§수열의 수렴, ⁋정의 1](/ko/math/analysis/convergence_of_sequences#def1){: data-lid="51qjt" }는 극한 $L$을 미리 알고 있어야 쓸 수 있다. 극한을 모르고 수렴을 확정하는 방법은 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="svth4" } 하나뿐이었다. 점화식이나 급수로 정의된 수열은 대개 단조하지 않고, 극한값은 수렴을 알고 난 뒤에야 구할 수 있다. 이 글의 목표는 항들 서로 사이의 거리만으로 수렴을 판정하는 조건, 곧 Cauchy 조건이 실수에서는 수렴과 동치임을 보이는 것이다. 이 동치는 $\mathbb{Q}$에서는 성립하지 않으며, 그 차이가 실수의 완비성이 하는 일을 드러낸다.
+수열 $(a_n)$이 $L$로 수렴한다는 [§수열의 수렴, ⁋정의 1](/ko/math/analysis/convergence_of_sequences#def1){: data-lid="51qjt" }는 극한 $L$을 미리 알고 있어야 쓸 수 있다. 극한을 모르고 수렴을 확정하는 방법으로 지금까지 얻은 것은 단조수열에 대한 [§수열의 수렴, ⁋정리 8](/ko/math/analysis/convergence_of_sequences#thm8){: data-lid="svth4" }과, 상극한과 하극한을 비교하는 [§상극한과 하극한, ⁋정리 5](/ko/math/analysis/limsup_and_liminf#thm5)이다. 그러나 점화식이나 급수로 정의된 수열은 대개 단조하지 않고, 상극한과 하극한을 직접 구하는 것도 쉽지 않다. 이 글의 목표는 항들 서로 사이의 거리만으로 수렴을 판정하는 조건, 곧 Cauchy 조건이 실수에서는 수렴과 동치임을 보이는 것이다. 이 동치는 $\mathbb{Q}$에서는 성립하지 않으며, 그 차이가 실수의 완비성이 하는 일을 드러낸다.
 
 ## Cauchy 수열
 
@@ -76,11 +76,11 @@ $$\lvert a_n - L\rvert \leq \lvert a_n - a_{n_k}\rvert + \lvert a_{n_k} - L\rver
 Cauchy sequence가 항상 수렴하는 성질은 $\mathbb{R}$의 성질이며, 수렴하는 점이 공간 안에 있어야 한다는 조건이 숨어 있다. 같은 정의를 $\mathbb{Q}$에서 적용하면 판정법이 깨진다.
 
 ::: 예시 5 (유리수에서 수렴하지 않는 Cauchy sequence)
-$a_n = \lfloor 10^n\sqrt{2}\rfloor/10^n$, 즉 $\sqrt{2}$를 소수점 아래 $n$째 자리에서 버린 값이라 하자($a_1 = 1.4$, $a_2 = 1.41$, $a_3 = 1.414, \ldots$). 각 $a_n$은 유리수이고 $0 \leq \sqrt{2} - a_n < 10^{-n}$이다. $m \geq n \geq N$이면 $a_m$과 $a_n$ 모두 구간 $(\sqrt{2} - 10^{-N},\ \sqrt{2}]$에 들어 있으므로
+$a_n = \lfloor 10^n\sqrt{2}\rfloor/10^n$, 즉 $\sqrt{2}$를 소수점 아래 $n$째 자리에서 버린 값이라 하자($a_1 = 1.4$, $a_2 = 1.41$, $a_3 = 1.414, \ldots$). 각 $a_n$은 유리수이고 $0 \leq \sqrt{2} - a_n < 10^{-n}$이다. $m \geq n \geq N$이면 $a_m$과 $a_n$ 모두 구간 $(\sqrt{2} - 10^{-N}, \sqrt{2}]$에 들어 있으므로
 
 $$\lvert a_m - a_n\rvert < 10^{-N}$$
 
-이다. 임의의 $\varepsilon > 0$에 대해 $10^{-N} < \varepsilon$이 되도록 $N$을 잡으면 $(a_n)$은 Cauchy이다. 이 검증에는 극한이 등장하지 않는다.
+이다. 임의의 $\varepsilon > 0$에 대해 $10^{-N} < \varepsilon$이 되도록 $N$을 잡으면 $(a_n)$은 Cauchy이다. 이 검증에서는 $(a_n)$이 수렴한다는 사실을 쓰지 않았다.
 
 그러나 $(a_n)$은 $\mathbb{Q}$ 안에서 수렴하지 않는다. $a_n \rightarrow q$인 유리수 $q$가 있다면, 이 수렴은 $\mathbb{R}$에서도 성립한다. 그런데 $0 \leq \sqrt{2} - a_n < 10^{-n}$이므로 $\mathbb{R}$에서 $a_n \rightarrow \sqrt{2}$이고, [§수열의 수렴, ⁋명제 2](/ko/math/analysis/convergence_of_sequences#prop2){: data-lid="gxrap" }에 의해 $q = \sqrt{2}$가 된다. $\sqrt{2}$가 무리수이므로 모순이다.
 :::
@@ -104,7 +104,7 @@ s_{2N} - s_N &= \sum_{k=N+1}^{2N} \frac{1}{k} \\
 $a_n = \log n$도 마찬가지이다. 평균값 정리에 의해 $\log(n+1) - \log n \leq 1/n \rightarrow 0$이지만, $\log(2N) - \log N = \log 2$이므로 $\varepsilon = \log 2$에 대하여 Cauchy 조건이 성립하지 않는다. 사실 이 수열은 bounded가 아니므로 [명제 3](#prop3){: data-lid="8veru" }의 대우로도 Cauchy가 아님이 바로 나온다.
 :::
 
-이 예시에서 위반된 것은 Cauchy 조건에서 $m$과 $n$이 서로 멀리 떨어질 수 있다는 점이다. $N$ 이상의 인접하지 않은 첨자 쌍을 함께 통제해야 한다는 것이 Cauchy 조건의 요점이며, 인접 차만으로는 수렴을 보장하지 못한다. 이를 보장하려면 인접 차가 합쳐서 유한할 정도로 빠르게 줄어든다는 추가 조건이 필요하다. 다음 명제는 그러한 조건의 표준적인 형태이다.
+이 예시에서 위반된 것은 Cauchy 조건에서 $m$과 $n$이 서로 멀리 떨어질 수 있다는 점이다. $N$ 이상의 인접하지 않은 첨자 쌍을 함께 통제해야 한다는 것이 Cauchy 조건의 요점이며, 인접 차만으로는 수렴을 보장하지 못한다. 인접 차의 합이 유한할 정도로 인접 차가 빠르게 줄어들면 수렴이 보장되며, 다음 명제는 그러한 조건의 표준적인 형태이다.
 
 ## Contractive sequence
 
@@ -135,7 +135,7 @@ $a_1 = 1$, $a_{n+1} = 1 + 1/a_n$으로 정의된 수열은 수렴한다. 귀납�
 
 $$a_{n+1} - a_n = \frac{1}{a_n} - \frac{1}{a_{n-1}} = \frac{a_{n-1} - a_n}{a_n a_{n-1}}$$
 
-이므로 $n \geq 2$에서 $\lvert a_{n+1} - a_n\rvert \leq \frac{1}{2}\lvert a_n - a_{n-1}\rvert$이다. 첫 항부터 수축 조건이 성립하는 것은 아니므로, 수열 $b_n = a_{n+1}$에 [명제 7](#prop7){: data-lid="f349t" }을 적용한다. $(b_n)$이 수렴하므로 $(a_n)$도 수렴하고, 극한 $L$은 $L \geq 1$이며 $L = 1 + 1/L$을 만족한다. 즉 $L^2 - L - 1 = 0$이고 $L = (1 + \sqrt{5})/2$이다.
+이므로 $n \geq 2$에서 $\lvert a_{n+1} - a_n\rvert \leq \frac{1}{2}\lvert a_n - a_{n-1}\rvert$이다. 이는 $c = 1/2$에 대한 [명제 7](#prop7){: data-lid="f349t" }의 가정이므로 $(a_n)$은 수렴하고, 극한 $L$은 $L \geq 1$이며 $L = 1 + 1/L$을 만족한다. 즉 $L^2 - L - 1 = 0$이고 $L = (1 + \sqrt{5})/2$이다.
 :::
 
 ---

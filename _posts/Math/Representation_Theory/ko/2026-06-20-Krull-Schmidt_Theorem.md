@@ -17,7 +17,7 @@ published: false
 
 앞선 글에서 우리는 quiver $Q$의 representation들이 이루는 category $\Rep(Q)$가 path algebra $kQ$ 위의 left module들이 이루는 category와 동치임을 보였다 ([§Quiver와 경로대수, ⁋정리 12](/ko/math/representation_theory/path_algebras#thm12){: data-lid="332sc" }). 이 동치 아래에서 유한차원 representation은 $k$ 위에서 유한차원인, 따라서 유한 길이를 갖는 $kQ$-module에 대응한다. 표현론의 첫 번째 목표는 이러한 대상들을 가능한 한 작은 조각으로 쪼개고 그 조각들을 분류하는 것이다. 이 글에서 우리는 그러한 분해가 존재하며 본질적으로 유일하다는 것, 곧 *Krull–Schmidt 정리*를 증명한다.
 
-분해의 더 이상 쪼갤 수 없는 단위는 *indecomposable* 대상이다. 분해의 존재성은 길이에 대한 귀납으로 어렵지 않게 얻어지지만, 유일성은 그렇지 않다. 유일성의 핵심은 indecomposable 대상의 endomorphism ring이 *local ring*이라는 사실이며, 이는 다시 *Fitting의 보조정리*로부터 따라온다. 이 글에서 $k$는 field이고, module이라 하면 별다른 언급이 없는 한 left module을 뜻한다. 길이와 composition series의 일반론은 [\[가환대수학\] §조르당-횔더 정리, ⁋정의 2](/ko/math/commutative_algebra/Jordan-Holder_theorem#def2){: data-lid="brsuw" }에서 다룬 것을 따른다. $\Rep(Q)\cong\lMod{kQ}$의 동치 덕분에 우리는 representation과 module을 자유롭게 오가며, 결과는 어느 쪽 언어로 적어도 무방하다.
+분해의 더 이상 쪼갤 수 없는 단위는 *indecomposable* 대상이다. 분해의 존재성은 길이에 대한 귀납으로 어렵지 않게 얻어지지만, 유일성은 그렇지 않다. 유일성의 핵심은 indecomposable 대상의 endomorphism ring이 *local ring*이라는 사실이며, 이는 다시 *Fitting의 보조정리*로부터 따라온다. 이 글에서 $k$는 field이고, module이라 하면 별다른 언급이 없는 한 left module을 뜻한다. 길이와 composition series의 일반론은 [\[가환대수학\] §조르당-횔더 정리, ⁋정의 2](/ko/math/commutative_algebra/Jordan-Holder_theorem#def2){: data-lid="brsuw" }에서 다룬 것을 따른다. 그 글의 ring은 commutative이지만, simple module과 길이의 정의, 길이의 additivity, 그리고 유한 길이를 갖는 것이 Artinian인 동시에 Noetherian인 것과 동치라는 사실은 commutativity를 쓰지 않으므로 임의의 ring $A$ 위의 left module에 대해서도 같은 증명으로 성립한다. $\Rep(Q)\cong\lMod{kQ}$의 동치 덕분에 우리는 representation과 module을 자유롭게 오가며, 결과는 어느 쪽 언어로 적어도 무방하다.
 
 ## Indecomposable
 
@@ -93,24 +93,24 @@ $$(\id_M-\rho)(\id_M+\rho+\rho^2+\cdots+\rho^{N-1})=\id_M-\rho^N=\id_M$$
 
 ## Krull–Schmidt 정리
 
-이제 유한 길이 module의 indecomposable 분해가 존재하며 isomorphism과 순서를 무시하면 유일함을 증명한다. 존재성은 길이에 대한 귀납으로, 유일성은 endomorphism ring이 local이라는 사실을 이용한 exchange 논법으로 얻는다. 다음 보조정리가 두 분해를 맞바꾸는 핵심 단계를 담는다.
+이제 유한 길이 module의 indecomposable 분해가 존재하며 isomorphism과 순서를 무시하면 유일함을 증명한다. 존재성은 길이에 대한 귀납으로, 유일성은 endomorphism ring이 local이라는 사실을 이용한 exchange 논법으로 얻는다. 다음 보조정리는 한 분해의 indecomposable 인자를 다른 분해의 인자와 비교하는 데에 쓰인다.
 
 ::: 보조정리 5
-$M$이 유한 길이를 갖는 indecomposable $A$-module이라 하자. $M\cong N_1\oplus\cdots\oplus N_s$인 isomorphism이 주어지고, 이 분해에 대한 projection $\pi_j:M\rightarrow N_j$와 포함 $\iota_j:N_j\rightarrow M$을 생각하면 $\sum_{j=1}^s\iota_j\pi_j=\id_M$이다. 그럼 어떤 $j$가 존재하여 $\pi_j:M\rightarrow N_j$가 split monomorphism, 곧 왼쪽 역을 가지는 단사사상이고, 그 image $\pi_j(M)$은 $N_j$의 한 direct summand이다. 특히 그 $N_j$가 indecomposable이면 $\pi_j:M\rightarrow N_j$는 isomorphism이다.
+$M$이 유한 길이를 갖는 indecomposable $A$-module이고, 어떤 module $N$의 direct summand라 하자. 곧 $pq=\id_M$인 $q:M\rightarrow N$과 $p:N\rightarrow M$이 있다고 하자. $N=N_1\oplus\cdots\oplus N_s$가 임의의 분해이고 $\pi_j:N\rightarrow N_j$와 $\iota_j:N_j\rightarrow N$이 그 projection과 포함이면, 어떤 $j$에 대하여 $(p\iota_j)(\pi_jq)$가 $M$의 automorphism이다. 이 때 $\pi_jq:M\rightarrow N_j$는 split monomorphism, 곧 왼쪽 역을 가지는 단사사상이고, 그 image는 $N_j$의 direct summand이다. 특히 그 $N_j$가 indecomposable이면 $\pi_jq:M\rightarrow N_j$와 $p\iota_j:N_j\rightarrow M$은 모두 isomorphism이다.
 :::
 ::: 증명
-분해 $M\cong N_1\oplus\cdots\oplus N_s$를 동일시하면 projection과 포함의 정의로부터 $\sum_{j=1}^s\iota_j\pi_j=\id_M$이다. $\id_M$은 $\End_A(M)$의 가역원이고, $M$이 유한 길이 indecomposable이므로 [따름정리 4](#cor4){: data-lid="o6wt5" }에 의하여 $\End_A(M)$은 local ring이다. 따름정리 4 직후에 관찰한 대로, local ring에서 가역원이 유한개의 합으로 적히면 그 합의 항 중 적어도 하나가 가역이다. 따라서 어떤 $j$에 대하여 $\theta:=\iota_j\pi_j\in\End_A(M)$이 automorphism이다.
+$\sum_{j=1}^s\iota_j\pi_j=\id_N$이므로
 
-이 $j$를 고정하자. $\theta=\iota_j\pi_j$가 가역이므로
+$$\sum_{j=1}^s (p\iota_j)(\pi_jq)=p\Bigl(\sum_{j=1}^s\iota_j\pi_j\Bigr)q=pq=\id_M$$
 
-$$(\theta^{-1}\iota_j)\circ\pi_j=\theta^{-1}(\iota_j\pi_j)=\theta^{-1}\theta=\id_M$$
+이다. $M$이 유한 길이 indecomposable이므로 [따름정리 4](#cor4){: data-lid="o6wt5" }에 의하여 $\End_A(M)$은 local ring이다. 따름정리 4 직후에 관찰한 대로, local ring에서 가역원이 유한개의 합으로 적히면 그 합의 항 중 적어도 하나가 가역이다. 따라서 어떤 $j$에 대하여 $\theta=(p\iota_j)(\pi_jq)\in\End_A(M)$이 automorphism이다.
 
-이고, 따라서 $\pi_j:M\rightarrow N_j$는 왼쪽 역 $\sigma:=\theta^{-1}\iota_j:N_j\rightarrow M$을 가지는 split monomorphism이다. 일반적으로 왼쪽 역 $\sigma$를 가지는 morphism $\pi_j$에 대하여 $\pi_j\sigma:N_j\rightarrow N_j$는 $(\pi_j\sigma)(\pi_j\sigma)=\pi_j(\sigma\pi_j)\sigma=\pi_j\sigma$이므로 idempotent이고, 이로부터 $N_j=\im(\pi_j\sigma)\oplus\ker(\pi_j\sigma)$이며 $\im(\pi_j\sigma)=\pi_j(M)$이다. 곧 $\pi_j(M)$은 $N_j$의 direct summand이고, $\pi_j$는 $M$에서 이 summand 위로의 isomorphism이다.
+이 $j$를 고정하고 $f=\pi_jq$, $h=p\iota_j$라 하면 $hf=\theta$이다. 따라서 $(\theta^{-1}h)f=\id_M$이고, $f:M\rightarrow N_j$는 왼쪽 역 $\theta^{-1}h$를 가지는 split monomorphism이다. $e=f\theta^{-1}h\in\End_A(N_j)$는 $e^2=f(\theta^{-1}hf)\theta^{-1}h=e$이므로 idempotent이고, 이로부터 $N_j=\im e\oplus\ker e$이다. $\theta^{-1}hf=\id_M$에서 $\theta^{-1}h$는 전사이므로 $\im e=f(M)$이다. 곧 $f(M)$은 $N_j$의 direct summand이고, $f$는 $M$에서 이 summand 위로의 isomorphism이다.
 
-끝으로 $N_j$가 indecomposable이라 하자. $N_j=\pi_j(M)\oplus\ker(\pi_j\sigma)$인데 $\pi_j(M)\cong M\neq 0$이므로 indecomposable의 정의에 의하여 $\ker(\pi_j\sigma)=0$, 곧 $\pi_j(M)=N_j$이다. 따라서 단사사상 $\pi_j:M\rightarrow N_j$가 전사이기도 하여 isomorphism이다.
+끝으로 $N_j$가 indecomposable이라 하자. $N_j=f(M)\oplus\ker e$인데 $f(M)\cong M\neq 0$이므로 indecomposable의 정의에 의하여 $\ker e=0$, 곧 $f(M)=N_j$이다. 따라서 $f$는 isomorphism이고, $h=\theta f^{-1}$ 또한 isomorphism이다.
 :::
 
-위 보조정리의 핵심은 다음과 같다. 유한 길이 indecomposable $M$이 indecomposable들의 direct sum $N_1\oplus\cdots\oplus N_s$와 isomorphic이면, projection $\pi_j$ 중 적어도 하나가 $M$과 $N_j$ 사이의 isomorphism이다. 곧 indecomposable $M$은 그것과 isomorphic인 임의의 indecomposable 분해의 한 조각과 반드시 isomorphic이다. 이 관찰을 두 분해에 적용하면 분해의 유일성이 따라온다.
+위 보조정리에서 $N$은 indecomposable일 필요가 없다. 한 module의 두 indecomposable decomposition이 주어지면, 첫째 분해의 각 인자는 이 module의 indecomposable direct summand이므로 [보조정리 5](#lem5)를 둘째 분해에 적용하여 이와 isomorphic한 인자를 둘째 분해에서 찾을 수 있다. 분해의 유일성은 이렇게 찾은 인자를 하나씩 떼어내는 귀납으로 증명한다.
 
 ::: 정리 6
 (Krull–Schmidt) $M$이 nonzero 유한 길이 $A$-module이면, $M$은 유한개의 indecomposable submodule들의 direct sum
@@ -128,23 +128,13 @@ $$M=M_1\oplus M_2\oplus\cdots\oplus M_r$$
 
 $$M=M_1\oplus\cdots\oplus M_r=N_1\oplus\cdots\oplus N_s$$
 
-가 주어졌다 하자. $r$에 대한 귀납으로 진행한다. $r=0$이면 $M=0$이고 $s=0$이므로 자명하다. $r\geq 1$이라 하자. $M_1$에 관련된 morphism들을 모은다. 둘째 분해에 대한 projection $\pi_j:M\rightarrow N_j$와 포함 $\iota_j:N_j\rightarrow M$, 그리고 첫째 분해에 대한 $M_1$로의 projection $p:M\rightarrow M_1$과 포함 $q:M_1\rightarrow M$을 생각하자. $\sum_{j=1}^s\iota_j\pi_j=\id_M$이므로 $M_1$ 위에서
+가 주어졌다 하자. $r$에 대한 귀납으로 진행한다. $r=0$이면 $M=0$이고 $s=0$이므로 자명하다. $r\geq 1$이라 하자. 첫째 분해에 대한 $M_1$로의 projection $p:M\rightarrow M_1$과 포함 $q:M_1\rightarrow M$은 $pq=\id_{M_1}$을 만족한다. 둘째 분해에 대한 projection $\pi_j:M\rightarrow N_j$와 포함 $\iota_j:N_j\rightarrow M$을 생각하면, $M_1$이 indecomposable이고 각 $N_j$도 indecomposable이므로 [보조정리 5](#lem5){: data-lid="s3obc" }에 의하여 $f=\pi_jq:M_1\rightarrow N_j$와 $h=p\iota_j:N_j\rightarrow M_1$이 모두 isomorphism인 $j$가 존재한다. 순서를 바꾸어 $j=1$이라 해도 좋다.
 
-$$\sum_{j=1}^s (p\iota_j)(\pi_j q)=p\Bigl(\sum_{j=1}^s\iota_j\pi_j\Bigr)q=pq=\id_{M_1}$$
-
-이 성립한다. 여기서 각 $p\iota_j\pi_j q$는 $M_1$의 endomorphism이다. $M_1$이 유한 길이 indecomposable이므로 [따름정리 4](#cor4){: data-lid="sxww2" }에 의하여 $\End_A(M_1)$은 local ring이고, 가역원 $\id_{M_1}$이 위와 같이 $s$개의 합으로 적혔으므로 어떤 $j$에 대하여 $g:=(p\iota_j)(\pi_j q)\in\End_A(M_1)$이 automorphism이다. 순서를 바꾸어 $j=1$이라 해도 좋다.
-
-이제 $f:=\pi_1 q:M_1\rightarrow N_1$과 $h:=p\iota_1:N_1\rightarrow M_1$을 보면 $hf=g$가 automorphism이다. 따라서 $f$는 단사이고 $g^{-1}h$가 $f$의 왼쪽 역이므로 $f$는 split monomorphism이며, $f(M_1)$은 $N_1$의 direct summand이다. 그런데 $N_1$이 indecomposable이고 $f(M_1)\cong M_1\neq 0$이므로, [보조정리 5](#lem5){: data-lid="s3obc" }의 마지막 결론과 같은 논법에 의하여 $f:M_1\rightarrow N_1$이 isomorphism이다.
-
-이로부터 $M_1\cong N_1$을 얻었다. 남은 것은 $M_1$을 떼어낸 나머지가 다시 같은 형태의 두 분해를 이룬다는 것이며, 이를 위해 $N_1$이 $M_2\oplus\cdots\oplus M_r$의 보충으로 $M_1$을 대신할 수 있음을 보인다. $M''=M_2\oplus\cdots\oplus M_r$로 두면 $M=M_1\oplus M''$이고 $p:M\rightarrow M_1$은 $M''$을 따른 projection이다. 합성
-
-$$p\iota_1=h:N_1\rightarrow M_1$$
-
-은 $hf=g$가 isomorphic이고 $f$가 isomorphic이므로 $h=gf^{-1}$ 또한 isomorphic이다. 따라서 $\iota_1(N_1)\cap M''=0$이다. 실제로 $x\in\iota_1(N_1)\cap M''$이면 $x=\iota_1(y)$인 $y\in N_1$이 있고 $x\in M''=\ker p$이므로 $h(y)=p\iota_1(y)=p(x)=0$인데, $h$가 단사이므로 $y=0$, 곧 $x=0$이다. 또 길이를 비교하면 $\length(\iota_1(N_1))+\length(M'')=\length(N_1)+\length(M'')=\length(M_1)+\length(M'')=\length(M)$이므로, $\iota_1(N_1)\oplus M''$이 $M$의 길이와 같은 submodule이어서 $M$ 전체와 일치한다. 곧
+이로부터 $M_1\cong N_1$을 얻었다. 남은 것은 $M_1$을 떼어낸 나머지가 다시 같은 형태의 두 분해를 이룬다는 것이며, 이를 위해 $N_1$이 $M_2\oplus\cdots\oplus M_r$의 보충으로 $M_1$을 대신할 수 있음을 보인다. $M''=M_2\oplus\cdots\oplus M_r$로 두면 $M=M_1\oplus M''$이고 $p:M\rightarrow M_1$은 $\ker p=M''$인 projection이다. 먼저 $\iota_1(N_1)\cap M''=0$이다. 실제로 $x\in\iota_1(N_1)\cap M''$이면 $x=\iota_1(y)$인 $y\in N_1$이 있고 $x\in M''=\ker p$이므로 $h(y)=p\iota_1(y)=p(x)=0$인데, $h$가 단사이므로 $y=0$, 곧 $x=0$이다. 또 길이를 비교하면 $\length(\iota_1(N_1))+\length(M'')=\length(N_1)+\length(M'')=\length(M_1)+\length(M'')=\length(M)$이므로, $\iota_1(N_1)\oplus M''$이 $M$의 길이와 같은 submodule이어서 $M$ 전체와 일치한다. 곧
 
 $$M=N_1\oplus M''=N_1\oplus M_2\oplus\cdots\oplus M_r$$
 
-이 성립한다 (여기서 $\iota_1(N_1)$을 $N_1$과 동일시하였다). 한편 $M=N_1\oplus N_2\oplus\cdots\oplus N_s$였으므로, 두 direct sum에서 공통 인자 $N_1$을 소거하면
+이 성립한다 (여기서 $\iota_1(N_1)$을 $N_1$과 동일시하였다). 한편 둘째 분해 $M=N_1\oplus N_2\oplus\cdots\oplus N_s$의 $N_1$도 같은 submodule $\iota_1(N_1)$이다. 따라서 $M_2\oplus\cdots\oplus M_r$과 $N_2\oplus\cdots\oplus N_s$는 모두 $M/N_1$과 isomorphic하고
 
 $$M_2\oplus\cdots\oplus M_r\cong N_2\oplus\cdots\oplus N_s$$
 
@@ -153,12 +143,12 @@ $$M_2\oplus\cdots\oplus M_r\cong N_2\oplus\cdots\oplus N_s$$
 마지막으로 representation에 대한 진술은 $\Rep(Q)\cong\lMod{kQ}$의 동치에서 따라온다 ([§Quiver와 경로대수, ⁋정리 12](/ko/math/representation_theory/path_algebras#thm12){: data-lid="jc5vd" }). 유한차원 representation은 $k$ 위에서 유한차원, 따라서 유한 길이인 $kQ$-module에 대응하고, indecomposable representation은 indecomposable module에 대응하며 direct sum이 보존되므로, module에 대한 위의 결과가 그대로 옮겨진다.
 :::
 
-위 증명의 핵심은 첫째 분해의 indecomposable 조각 $M_1$을 둘째 분해의 어떤 조각 $N_1$과 맞바꾸어 $M=N_1\oplus M_2\oplus\cdots\oplus M_r$를 얻은 데에 있다. 이렇게 한 분해의 한 조각을 다른 분해의 조각으로 교체할 수 있다는 성질을 *exchange property*라 부르며, [따름정리 4](#cor4){: data-lid="mdix7" }가 보장하는 local endomorphism ring이 정확히 이 교체를 가능케 하는 조건이다. 일단 $M_1$을 $N_1$로 바꾸고 나면 양쪽 분해에서 $N_1$을 소거하여 $M_2\oplus\cdots\oplus M_r\cong N_2\oplus\cdots\oplus N_s$를 얻고, 귀납이 이를 마무리한다.
+위 증명의 핵심은 첫째 분해의 indecomposable 조각 $M_1$을 둘째 분해의 어떤 조각 $N_1$과 맞바꾸어 $M=N_1\oplus M_2\oplus\cdots\oplus M_r$를 얻은 데에 있다. 이렇게 한 분해의 한 조각을 다른 분해의 조각으로 교체할 수 있다는 성질을 *exchange property*라 부르며, [따름정리 4](#cor4){: data-lid="mdix7" }가 보장하는 local endomorphism ring이 정확히 이 교체를 가능케 하는 조건이다. 일단 $M_1$을 $N_1$로 바꾸고 나면 양쪽 분해가 같은 submodule $N_1$을 인자로 가지므로, $M/N_1$을 비교하여 $M_2\oplus\cdots\oplus M_r\cong N_2\oplus\cdots\oplus N_s$를 얻고, 귀납이 이를 마무리한다.
 
 이 정리가 보장하는 유일성 덕분에, 유한차원 representation $V$에 대하여 그 분해에 나타나는 indecomposable들의 isomorphism class와 각각의 중복도가 $V$의 불변량으로 잘 정의된다. 따라서 $\Rep(Q)$의 유한차원 대상을 이해하는 문제는 indecomposable representation들을 isomorphism을 무시하고 분류하는 문제로 환원된다. 예시 2에서 본 $V$까지 포함하여 선형 $A_2$ quiver의 indecomposable은 두 simple representation과 한 개의 비simple indecomposable로 이루어지며, 이러한 분류가 모든 quiver에 대하여 가능한지, 가능하다면 그 목록이 무엇인지가 다음 논의의 주제이다.
 
 ::: 참고 7
-Krull–Schmidt 정리는 indecomposable들의 isomorphism class를 유한차원 representation 이론의 기본 단위로 확정한다. 이 단위 위에서 indecomposable들 사이의 morphism을 체계적으로 기술하는 것이 *Auslander–Reiten theory*이며, almost split sequence와 Auslander–Reiten quiver가 그 핵심 도구이다. 또한 어떤 quiver $Q$가 유한개의 indecomposable representation만을 가지는지, 곧 *representation-finite*인지를 묻는 문제의 답이 *Gabriel의 정리*로, $Q$의 underlying graph가 type $A$, $D$, $E$의 Dynkin diagram일 때에 한정된다. 두 이론 모두 분해의 존재성과 유일성을 전제로 indecomposable의 세계를 분석하므로, 이 글의 결과가 그 출발점에 놓인다.
+Krull–Schmidt 정리는 indecomposable들의 isomorphism class를 유한차원 representation 이론의 기본 단위로 확정한다. 이 단위 위에서 indecomposable들 사이의 morphism을 체계적으로 기술하는 것이 *Auslander–Reiten theory*이다. 또한 어떤 connected quiver $Q$가 유한개의 indecomposable representation만을 가지는지, 곧 *representation-finite*인지를 묻는 문제의 답이 *Gabriel의 정리*로, $Q$에서 arrow의 방향을 잊은 그래프, 곧 $Q$의 *underlying graph*가 type $A$, $D$, $E$의 Dynkin diagram일 때에 한정된다 ([\[리 이론\] §Borel subgroup, ⁋정의 1](/ko/math/lie_theory/borel_subgroup#def1)). 두 이론 모두 분해의 존재성과 유일성을 전제로 indecomposable의 세계를 분석하므로, 이 글의 결과가 그 출발점에 놓인다.
 :::
 
 ---

@@ -153,7 +153,7 @@ Normed space $V$ 위의 linear functional $L:V\rightarrow\mathbb{C}$에 대하�
 첫째 조건에서 둘째 조건이 나오는 것은 자명하다. 둘째 조건을 가정하면 $\lVert x\rVert\leq\delta$일 때 $\lvert Lx\rvert\leq 1$인 $\delta>0$이 존재하고, $x\neq 0$이면 $\delta x/\lVert x\rVert$에 이를 적용하여 $\lvert Lx\rvert\leq\delta^{-1}\lVert x\rVert$를 얻는다. 셋째 조건을 가정하면 $\lvert Lx-Lx'\rvert\leq C\lVert x-x'\rVert$이므로 $L$은 연속이다.
 :::
 
-가령 $C([0,1])$에 $L^2([0,1])$의 내적을 주고 $Lf=f(0)$이라 하자. $f_n(x)=\max(0,1-nx)$이면 $Lf_n=1$이지만 $\lVert f_n\rVert_2^2=1/(3n)\rightarrow 0$이므로 $L$은 연속이 아니다.
+가령 $C([0,1])$에 $L^2([0,1])$의 내적을 주고 $Lf=f(0)$이라 하자. $f_n(x)=\max(0,1-nx)$이면 $Lf_n=1$이지만 $\lVert f_n\rVert_2^2=1/(3n)\rightarrow 0$이므로 $L$은 연속이 아니다. 무한차원 Hilbert space $H$에도 연속이 아닌 linear functional이 존재한다. $H$의 벡터공간으로서의 basis를 단위벡터들로 잡고 그중 서로 다른 $e_1,e_2,\ldots$를 택하여, $Le_n=n$이고 나머지 basis의 원소에서는 $0$이 되도록 $L$을 정하면 [보조정리 8](#lem8)의 셋째 조건이 성립하지 않기 때문이다.
 
 ::: 정리 9 (Riesz representation theorem)
 Hilbert space $H$ 위의 continuous linear functional $L:H\rightarrow\mathbb{C}$에 대하여, 모든 $x\in H$에 대하여

@@ -130,7 +130,7 @@ $$\mu_1+\cdots+\mu_r\leq\sum_j\min(r,\lambda'_j)=\lambda_1+\cdots+\lambda_r$$
 이제 $\rho_n$은 surjective이고 $k>n$이면 $\rho_n(e_k)=0$이므로, $\lambda_1\leq n$이고 $\lambda\vdash k$인 $\rho_n(e_\lambda)$들은 $\Lambda_{A,n}^k$을 생성한다. 한편 $\lambda_1\leq n$은 $\ell(\lambda')\leq n$과 같고, 위의 식에 $\rho_n$을 취하면 $\ell(\lambda)\leq n$인 $\lambda$들에 대하여 $\rho_n(e_{\lambda'})$들을 $\rho_n(m_\mu)$들로 나타내는 행렬 또한 대각성분이 $1$인 삼각행렬이므로, [명제 3](#prop3)에 의하여 이들은 $\Lambda_{A,n}^k$의 basis이다.
 :::
 
-특히 $\Lambda$에서는 $e_k$들 사이에 아무런 관계식이 없으므로, $\Lambda_A$에서 정의되는 ring homomorphism은 $e_k$들의 image를 임의로 정하는 것으로 주어진다.
+특히 $\Lambda_A$에서는 $e_k$들 사이에 아무런 관계식이 없으므로, $\Lambda_A$에서 정의되는 $A$-algebra homomorphism은 $e_k$들의 image를 임의로 정하는 것으로 주어진다.
 
 ## Involution ω
 

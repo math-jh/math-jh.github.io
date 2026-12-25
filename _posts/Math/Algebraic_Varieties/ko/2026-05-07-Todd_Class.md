@@ -17,7 +17,7 @@ $$\chi(X,E)=\int_X \operatorname{ch}(E)\cdot\operatorname{td}(T_X)$$
 의 형태를 갖는다. 여기서 우변을 구성하는 두 가지 핵심적인 불변량이 바로 **Chern character** $\operatorname{ch}(E)$와 **Todd class** $\operatorname{td}(T_X)$이다. 본 글에서는 이들의 정의, 기본 성질, 그리고 저차원에서의 명시적인 계산을 다룬다.
 
 ::: 정의 1 (Chern character)
-vector bundle $E$가 Chern roots $x_1,\ldots,x_r$을 갖는다고 하자. 그러면 $E$의 **Chern character** $\operatorname{ch}(E)$는
+vector bundle $E$가 Chern roots $x_1,\ldots,x_r$을 갖는다고 하자. ([§천 특성류, ⁋정의 7](/ko/math/algebraic_varieties/chern_classes#def7)) 그럼 $E$의 **Chern character** $\operatorname{ch}(E)$는
 
 $$\operatorname{ch}(E)=\sum_{i=1}^r e^{x_i}$$
 
@@ -46,7 +46,7 @@ $$\operatorname{ch}(E\otimes F)=\operatorname{ch}(E)\cdot\operatorname{ch}(F)$$
 가 성립한다.
 :::
 ::: 증명
-Splitting principle에 의해, 적당한 base change 후에는 $E'$, $E''$가 각각 Chern roots $\{x_i'\}$, $\{x_j''\}$를 갖는 line bundle들의 direct sum으로 분해된다. 그러면 $E$의 Chern roots는 $\{x_i'\}\cup\{x_j''\}$가 되므로,
+Splitting principle에 의해, 적당한 base change 후에는 $E'$, $E''$가 각각 Chern roots $\{x_i'\}$, $\{x_j''\}$를 갖는 line bundle들의 direct sum으로 분해된다. Whitney 공식은 short exact sequence에 대해서도 성립하여 $c(E)=c(E')c(E'')$이므로 $E$의 Chern roots는 $\{x_i'\}\cup\{x_j''\}$가 되고,
 
 $$\operatorname{ch}(E)=\sum_i e^{x_i'}+\sum_j e^{x_j''}=\operatorname{ch}(E')+\operatorname{ch}(E'')$$
 
@@ -57,11 +57,11 @@ $$\operatorname{ch}(E\otimes F)=\sum_{i,j} e^{x_i+y_j}=\left(\sum_i e^{x_i}\righ
 가 성립한다. $\square$
 :::
 
-[명제 2](#prop2){: data-lid="3brn0" }의 첫 번째 성질은 Chern character를 Grothendieck group $K_0(X)$ 위에서 잘 정의된 group homomorphism
+[명제 2](#prop2){: data-lid="3brn0" }의 첫 번째 성질은 Chern character를 Grothendieck group $K_0(X)$, 곧 vector bundle들의 isomorphism class로 생성되고 위의 exact sequence마다 $[E]=[E']+[E'']$인 abelian group 위에서 잘 정의된 group homomorphism
 
 $$\operatorname{ch}: K_0(X)\rightarrow A^\bullet(X)\otimes_\mathbb{Z}\mathbb{Q}$$
 
-으로 확장시킨다. 여기서 $A^\bullet(X)$는 $X$의 Chow ring이다.
+으로 확장시킨다. 여기서 $A^\bullet(X)$는 smooth variety $X$의 Chow ring이고, Chern class는 $c_i(E)\in A^i(X)$로 본다. ([\[교차이론\] §Segre class와 Chern class, ⁋정의 4](/ko/math/intersection_theory/chern_classes#def4))
 
 다음으로 Todd class를 정의한다.
 
@@ -72,6 +72,12 @@ $$\operatorname{td}(E)=\prod_{i=1}^r \frac{x_i}{1-e^{-x_i}}$$
 
 으로 정의된다. 여기서 $\frac{x}{1-e^{-x}}$는 $1+\frac{1}{2}x+\frac{1}{12}x^2-\frac{1}{720}x^4+\cdots$로 전개되는 formal power series이다.
 :::
+
+Power series $x/(1-e^{-x})$는 smooth divisor에 대한 Riemann–Roch 공식에서 나온다. Smooth variety $X$의 smooth divisor $D$에 대하여 $0\rightarrow\mathcal{O}_X(-D)\rightarrow\mathcal{O}_X\rightarrow\mathcal{O}_D\rightarrow0$이므로 $\operatorname{ch}(\mathcal{O}_D)=1-e^{-D}$이다. 이제 $\operatorname{td}$가 short exact sequence를 곱으로 보내고, $\chi(\mathcal{F})=\int\operatorname{ch}(\mathcal{F})\operatorname{td}(T)$가 $X$ 위의 $\mathcal{O}_D$와 $D$ 위의 structure sheaf에 대하여 모두 성립한다 하자. $0\rightarrow T_D\rightarrow T_X\vert_D\rightarrow\mathcal{O}_X(D)\vert_D\rightarrow0$이므로
+
+$$\int_X(1-e^{-D})\operatorname{td}(T_X)=\chi(\mathcal{O}_D)=\int_D\operatorname{td}(T_D)=\int_XD\cdot\frac{\operatorname{td}(T_X)}{\operatorname{td}(\mathcal{O}_X(D))}$$
+
+이고, $\operatorname{td}(\mathcal{O}_X(D))=D/(1-e^{-D})$이면 이 등식이 항상 성립한다.
 
 Todd class 역시 Chern roots에 대한 대칭 함수이므로 Chern class들의 다항식으로 나타난다. 구체적으로 전개하면,
 
@@ -95,7 +101,7 @@ $$\operatorname{td}(E)=\operatorname{td}(E')\cdot\operatorname{td}(E'').$$
 특히 $\operatorname{td}(E\oplus F)=\operatorname{td}(E)\cdot\operatorname{td}(F)$가 성립한다.
 :::
 ::: 증명
-Splitting principle에 의해 $E'$의 Chern roots를 $\{x_i'\}$, $E''$의 Chern roots를 $\{x_j''\}$라 하면 $E$의 Chern roots는 $\{x_i'\}\cup\{x_j''\}$이다. 따라서
+Splitting principle에 의해 $E'$의 Chern roots를 $\{x_i'\}$, $E''$의 Chern roots를 $\{x_j''\}$라 하면, $c(E)=c(E')c(E'')$이므로 $E$의 Chern roots는 $\{x_i'\}\cup\{x_j''\}$이다. 따라서
 
 $$\operatorname{td}(E)=\prod_i \frac{x_i'}{1-e^{-x_i'}}\cdot\prod_j \frac{x_j''}{1-e^{-x_j''}}=\operatorname{td}(E')\cdot\operatorname{td}(E'')$$
 

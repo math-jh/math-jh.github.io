@@ -78,7 +78,7 @@ $$I_{(n+1)-i}(\varphi')=I_{n-i}(\varphi)+I_{(n+1)-i}(\varphi)=I_{n-i}(\varphi)$$
 
 이고, 마지막 등호는 $I_{(n+1)-i}(\varphi)\subseteq I_{n-i}(\varphi)$에 의한 것이다. 곧 새 generating set으로 계산한 $\operatorname{Fitt}_i$가 처음의 것과 같다.
 
-마지막으로 임의의 두 presentation을 비교한다. 두 presentation의 generating set을 각각 $G$, $G'$이라 하자. $G'$의 원소들은 $M$의 원소이므로 $G$의 generator들로 표현되며, 이들을 하나씩 $G$에 추가하여 합집합 $G\cup G'$에 이르는 각 단계에서, 방금 보인 결과에 의하여 $\operatorname{Fitt}_i$가 변하지 않는다. 각 단계에서 어떤 relation 행렬을 택하든 그 값이 같다는 것은 첫 부분에서 보장되므로, $G$로 계산한 $\operatorname{Fitt}_i(M)$은 $G\cup G'$로 계산한 것과 같다. 마찬가지로 $G'$로 계산한 것과도 같으므로, 두 presentation은 같은 Fitting ideal을 준다.
+마지막으로 임의의 두 presentation을 비교한다. 두 presentation의 generating set을 각각 $G$, $G'$이라 하자. $G'$의 원소들은 $M$의 원소이므로 $G$의 generator들로 표현되며, 이들을 하나씩 $G$에 추가하여 합집합 $G\cup G'$에 이르는 각 단계에서, 방금 보인 결과에 의하여 $\operatorname{Fitt}_i$가 변하지 않는다. 각 단계에서 어떤 relation 행렬을 택하든 그 값이 같다는 것은 첫 부분에서 보장된다. 또 generator의 순서를 바꾸는 것은 relation 행렬의 행을 치환하는 것이고, 이때 minor들은 부호만 바뀌므로 $\operatorname{Fitt}_i$는 순서에도 의존하지 않는다. 그러므로 $G$로 계산한 $\operatorname{Fitt}_i(M)$은 $G\cup G'$로 계산한 것과 같다. 마찬가지로 $G'$로 계산한 것과도 같으므로, 두 presentation은 같은 Fitting ideal을 준다.
 :::
 
 가장 익숙한 예로 finitely generated abelian group에서 Fitting ideal을 계산해 본다.
@@ -130,7 +130,9 @@ $$\ann(M)^n\subseteq\operatorname{Fitt}_0(M)\subseteq\ann(M)$$
 이 성립한다.
 :::
 ::: 증명
-$M$의 presentation $A^m\overset{\varphi}{\to}A^n\to M\to0$을 generator $g_1,\ldots,g_n$과 함께 고정하자. $\operatorname{Fitt}_0(M)=I_n(\varphi)$는 $\varphi$의 $n$개의 열을 골라 만든 $n\times n$ 부분행렬 $\psi$들의 행렬식으로 생성된다.
+$M$을 생성하는 원소 $g_1,\ldots,g_n$을 잡고, 이들이 정의하는 surjection $\pi:A^n\to M$의 kernel이 finitely generated임을 먼저 확인하자. $M$은 finitely presented이므로 유한개의 relation만을 갖는 generator $h_1,\ldots,h_{n'}$이 있다. $h_j=\sum_ic_{ij}g_i$, $g_i=\sum_jd_{ji}h_j$로 적고 $h_j$ 대신 $\tilde{h}_j=\sum_ic_{ij}e_i\in A^n$을 생각하면, $h_j$들의 유한개의 relation에 $\tilde{h}_j$를 대입한 원소들과 $e_i-\sum_jd_{ji}\tilde{h}_j$들은 모두 $\ker\pi$에 속한다. 거꾸로 $\sum_ia_ie_i\in\ker\pi$이면 이는 둘째 꼴의 원소들을 빼고 나면 $\sum_{i,j}a_id_{ji}\tilde{h}_j$이고, $\sum_{i,j}a_id_{ji}h_j=\sum_ia_ig_i=0$이므로 첫째 꼴의 원소들의 일차결합이다. 따라서 이 유한개의 원소들이 $\ker\pi$를 생성한다.
+
+이제 이로부터 얻어지는 presentation $A^m\overset{\varphi}{\to}A^n\to M\to0$을 고정하자. $\operatorname{Fitt}_0(M)=I_n(\varphi)$는 $\varphi$의 $n$개의 열을 골라 만든 $n\times n$ 부분행렬 $\psi$들의 행렬식으로 생성된다.
 
 먼저 $\operatorname{Fitt}_0(M)\subseteq\ann(M)$을 보인다. 이러한 $\psi=(\psi_{il})$의 각 열은 $\varphi$의 열, 곧 relation이므로 각각의 $l$에서 $\sum_i\psi_{il}g_i=0$이다. 행벡터 $g=(g_1,\ldots,g_n)$으로 적으면 이는 $g\psi=0$을 뜻한다. Commutative ring 위의 정사각행렬 $\psi$에 대하여 $\psi\operatorname{adj}(\psi)=(\det\psi)I$를 만족하는 수반행렬<sub>adjugate</sub> $\operatorname{adj}(\psi)$이 존재하므로 ([\[다중선형대수학\] §행렬식, ⁋명제 9](/ko/math/multilinear_algebra/determinants#prop9){: data-lid="1xtzt" }의 증명에서 이 항등식을 확인하였다), 오른쪽에 $\operatorname{adj}(\psi)$를 곱하면
 
@@ -145,7 +147,7 @@ $$(a_1e_1)\wedge\cdots\wedge(a_ne_n)=a_1\cdots a_n(e_1\wedge\cdots\wedge e_n)$$
 인데, 좌변의 각 $a_je_j$를 $c_k$들의 조합으로 전개하면 이는 $c_{k_1}\wedge\cdots\wedge c_{k_n}$ 꼴의 항들의 $A$-linear combination이 되고, [\[다중선형대수학\] §행렬식, ⁋보조정리 4](/ko/math/multilinear_algebra/determinants#lem4){: data-lid="4gneo" }에 의하여 각 항은 $\varphi$의 $n\times n$ minor에 $e_1\wedge\cdots\wedge e_n$을 곱한 것이다. 두 표현의 $e_1\wedge\cdots\wedge e_n$ 계수를 비교하면 $a_1\cdots a_n\in I_n(\varphi)=\operatorname{Fitt}_0(M)$이다. 이러한 곱들이 $\ann(M)^n$을 생성하므로 $\ann(M)^n\subseteq\operatorname{Fitt}_0(M)$이다.
 :::
 
-두 포함관계에 radical을 취하고 $\sqrt{\ann(M)^n}=\sqrt{\ann(M)}$임을 쓰면 $\sqrt{\operatorname{Fitt}_0(M)}=\sqrt{\ann(M)}$을 얻는다. 곧 $\operatorname{Fitt}_0(M)$은 annihilator와 같은 radical을 가지므로, radical의 수준에서 $M$이 소멸하는 곳을 그대로 기억한다.
+두 포함관계에 radical을 취하고 $\sqrt{\ann(M)^n}=\sqrt{\ann(M)}$임을 쓰면 $\sqrt{\operatorname{Fitt}_0(M)}=\sqrt{\ann(M)}$을 얻는다. 곧 $\operatorname{Fitt}_0(M)$은 annihilator와 같은 radical을 갖는다. $M$이 finitely generated이므로 $M_\mathfrak{p}\neq 0$인 것은 $\ann(M)\subseteq\mathfrak{p}$인 것과 동치이고 ([§국소화, ⁋명제 5](/ko/math/commutative_algebra/localization#prop5)), 따라서 이는 $\operatorname{Fitt}_0(M)\subseteq\mathfrak{p}$인 것과도 동치이다.
 
 셋째 성질은 local ring에서 generator의 개수를 읽어내는 것이다.
 

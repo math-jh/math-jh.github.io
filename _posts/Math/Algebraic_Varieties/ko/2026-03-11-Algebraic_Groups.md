@@ -53,7 +53,7 @@ $$i: G \rightarrow G;\qquad g \mapsto g^{-1}$$
 2. Multiplicative group $\mathbb{G}_m$은 $\mathbb{A}^1 \setminus \{0\}$에 multiplication을 준 것이다. 이는 principal open set이므로 affine variety $Z(\x\y - 1) \subseteq \mathbb{A}^2$와 isomorphic하고 ([§아핀다양체, ⁋명제 7](/ko/math/algebraic_varieties/affine_varieties#prop7){: data-lid="rg4zr" }), 이 좌표에서 inversion이 $(x,y) \mapsto (y,x)$이므로 morphism이다. Coordinate ring은 $\mathbb{K}[\x, \x^{-1}]$이다.
 3. General linear group $\GL(n;\mathbb{K})$는 $\mathbb{A}^{n^2}$의 principal open set $D(\det)$이므로 affine variety이고, 그 coordinate ring은 $\mathbb{K}[\x_{11}, \ldots, \x_{nn}][1/\det]$이다. Multiplication의 각 성분은 $\x_{ij}$들의 다항식이고 Cramer 공식 $i(A) = (\det A)^{-1}\operatorname{adj}(A)$의 각 성분은 $D(\det)$ 위의 regular function이므로 ([§아핀다양체, ⁋정의 14](/ko/math/algebraic_varieties/affine_varieties#def14){: data-lid="gqxk6" }) 둘 다 morphism이다. $n = 1$이면 $\GL(1;\mathbb{K}) = \mathbb{G}_m$이다.
 4. Special linear group $\SL(n;\mathbb{K}) = Z(\det - 1)$은 $\GL(n;\mathbb{K})$의 닫힌집합이며, multiplication과 inversion의 restriction이 다시 morphism이므로 ([§준사영다양체, ⁋명제 12](/ko/math/algebraic_varieties/quasi_projective_varieties#prop12){: data-lid="vhg1x" }) algebraic group이다.
-5. Smooth plane cubic $E \subseteq \mathbb{P}^2$ 위의 inflection point $O$를 하나 고정하면, chord-tangent 구성은 $O$를 identity로 하는 abelian group 구조를 $E$에 주며, group law가 유리식으로 주어지므로 $m$과 $i$는 morphism이다. 이를 *타원곡선<sub>elliptic curve</sub>*이라 부른다. $E$는 projective variety이므로 위의 예시들과 달리 affine variety가 아니고, 이 차이가 algebraic group의 구조론에서 가장 큰 분기점이 된다.
+5. Smooth plane cubic $E \subseteq \mathbb{P}^2$ 위의 inflection point $O$를 하나 고정하면, $O$를 identity로 하고 다음 조건으로 정해지는 abelian group 구조가 $E$에 존재한다. 세 점 $p,q,r\in E$의 합이 $O$인 것은 어떤 직선이 $E$와 만나는 점들이 multiplicity를 세어 $p,q,r$인 것이다. 이를 chord-tangent 구성이라 부른다. Group law는 유리식으로 주어지고, 그 분모가 $0$이 되는 점들의 근방에서는 이를 그곳에서 정의되는 다른 유리식으로 바꾸어 적을 수 있으므로 $m$과 $i$는 morphism이다. 이를 *타원곡선<sub>elliptic curve</sub>*이라 부른다. Projective variety 위의 regular function은 상수뿐인데, 두 점 이상을 갖는 affine variety에는 두 점을 구별하는 좌표함수가 있으므로 $E$는 위의 예시들과 달리 affine variety가 아니다. 이 차이는 algebraic group의 구조론에서 가장 큰 분기점이 된다.
 6. Finite group $\Gamma$는 유한개의 점으로 이루어진 affine algebraic set이고 그 위의 모든 함수가 regular이므로 algebraic group이다. 가령 $\operatorname{char}\mathbb{K}$가 $n$을 나누지 않으면 $\mu_n = Z(\x^n - 1) \subseteq \mathbb{G}_m$은 $n$개의 점으로 이루어진 algebraic group이며 $\mathbb{Z}/n\mathbb{Z}$와 isomorphic하다.
 :::
 
@@ -196,7 +196,7 @@ $$\sum_i f_i(x) a_i(g) = f(g^{-1} \cdot x), \qquad \text{즉}\qquad g \cdot f = 
 
 이제 $B \otimes_\mathbb{K} A \otimes_\mathbb{K} A = \mathbb{K}[X \times G \times G]$의 원소는 $X \times G \times G$ 위의 함수이므로, 두 원소가 같음을 보이려면 모든 점에서의 값을 비교하면 충분하다. 위의 식으로부터 $(\Delta_B \otimes \id_A)\Delta_B(f)$를 점 $(x, g, h)$에서 evaluate한 값은 $(g \cdot (h \cdot f))(x)$이고, $(\id_B \otimes \Delta)\Delta_B(f)$를 같은 점에서 evaluate한 값은 $((gh) \cdot f)(x)$이다. $f \mapsto g \cdot f$가 left action이므로 두 값은 같으며, 따라서 coassociativity가 성립한다. Counit 조건은 $e \cdot f = f$를 옮겨적은 것이다.
 
-역으로 algebra homomorphism인 comodule structure $\Delta_B$가 주어졌다 하자. $i \circ i = \id_G$이므로 $S \circ S = \id_A$이고, 따라서 $\Delta_B$의 두 factor를 바꾼 뒤 $S \otimes \id_B$를 합성하면 algebra homomorphism $B \rightarrow A \otimes_\mathbb{K} B = \mathbb{K}[G \times X]$를 얻는다. 이는 morphism $\alpha: G \times X \rightarrow X$를 유도하며 ([§아핀다양체, ⁋명제 18](/ko/math/algebraic_varieties/affine_varieties#prop18){: data-lid="rgvva" }), 위의 계산을 거꾸로 밟으면 comodule의 두 조건이 각각 action의 두 조건을 준다.
+역으로 algebra homomorphism인 comodule structure $\Delta_B$가 주어졌다 하자. $i \circ i = \id_G$이므로 $S \circ S = \id_A$이고, 따라서 $\Delta_B$의 두 factor를 바꾼 뒤 $S \otimes \id_B$를 합성하면 algebra homomorphism $B \rightarrow A \otimes_\mathbb{K} B = \mathbb{K}[G \times X]$를 얻는다. [§아핀다양체, ⁋명제 18](/ko/math/algebraic_varieties/affine_varieties#prop18){: data-lid="rgvva" }의 증명에서와 같이 $X$의 좌표함수들의 image를 성분으로 하는 함수는 $\alpha^\ast$가 이 homomorphism인 유일한 morphism $\alpha: G \times X \rightarrow X$를 정의하며, 위의 계산을 거꾸로 밟으면 comodule의 두 조건이 각각 action의 두 조건을 준다.
 :::
 
 ## 대수적 군의 표현
@@ -365,7 +365,7 @@ $$0 = \Delta_B\left(\sum_\rchi f_\rchi\right) = \sum_\rchi f_\rchi \otimes \rchi
 이고, $X^\ast(T)$가 basis이므로 모든 $f_\rchi$가 $0$이다.
 :::
 
-$B_\rchi$의 $0$이 아닌 원소가 *weight* $\rchi$를 갖는다고 말하고, $B_\rchi$를 $\rchi$의 *weight space*, [명제 20](#prop20){: data-lid="1k5l5" }의 분해를 $B$의 *weight decomposition*이라 부른다. $B$가 유한차원이 아니어도 분해가 성립한다는 점과 각 조각이 character 하나로 기술된다는 점이 torus에 특유한 것이며, 이 때문에 torus의 action은 계산 가능한 대상이 된다.
+$B_\rchi$의 $0$이 아닌 원소가 *weight* $\rchi$를 갖는다고 말하고, $B_\rchi$를 $\rchi$의 *weight space*, [명제 20](#prop20){: data-lid="1k5l5" }의 분해를 $B$의 *weight decomposition*이라 부른다. $B$가 유한차원이 아니어도 분해가 성립한다는 점과 각 조각이 character 하나로 기술된다는 점은 일반적인 algebraic group에서는 기대할 수 없는 성질이며, 이 때문에 torus의 action은 계산 가능한 대상이 된다.
 
 $T = (\mathbb{G}_m)^n$이 $\mathbb{A}^n$ 위에 좌표별 multiplication으로 작용하는 경우 $B = \mathbb{K}[\x_1, \ldots, \x_n]$이고, monomial $\x^b$에 대해 $(t \cdot \x^b)(x) = (t^{-1}x)^b = t^{-b} x^b$이므로 $t \cdot \x^b = \rchi^{-b}(t) \x^b$이며 $\x^b$는 weight $\rchi^{-b}$를 갖는다. 따라서 이 경우 [명제 20](#prop20){: data-lid="6gnwo" }의 분해는 다항식을 monomial들의 합으로 적는 것에 지나지 않는다. 반면 $T_n$이 $\GL(n;\mathbb{K})$ 위에 conjugation으로 작용하면 좌표함수 $\x_{ij}$에 대하여
 
@@ -437,11 +437,12 @@ Connected가 아닌 $G$에 대해서는 $G^\circ$로 바꾸어 생각하면 된�
 Orbit들의 집합 자체에 기하학적 구조를 주는 일반론은 geometric invariant theory에서 다룬다. 여기서는 그 대신 orbit 하나가 variety로서 어떻게 생겼는지만 살펴본다. Orbit $G \cdot x$는 집합으로서 coset space $G/G_x$와 같으므로, 자연스러운 질문은 임의의 closed subgroup $H \subseteq G$에 대하여 $G/H$가 variety 구조를 갖는지의 여부일 것이다.
 
 ::: 정리 24
-Algebraic group $G$와 그 closed subgroup $H$에 대하여, 다음을 만족하는 quasi-projective algebraic set $G/H$와 morphism $\pi: G \rightarrow G/H$가 존재한다.
+Affine algebraic group $G$와 그 closed subgroup $H$에 대하여, 다음을 만족하는 quasi-projective algebraic set $G/H$와 morphism $\pi: G \rightarrow G/H$가 존재한다.
 
 1. $\pi$는 전사이고 그 fiber들은 정확히 $H$의 left coset들이다.
 2. $G$는 $G/H$ 위에 transitive하게 작용하고 $\pi$는 이 작용에 대해 equivariant이며, $\pi(e)$의 stabilizer는 $H$이다.
 3. $\dim G/H = \dim G - \dim H$이다.
+4. Quasi-projective algebraic set $Z$로의 morphism $\psi: G \rightarrow Z$가 $H$의 각 left coset 위에서 상수이면, $\psi = \bar\psi \circ \pi$를 만족하는 morphism $\bar\psi: G/H \rightarrow Z$가 유일하게 존재한다.
 :::
 
 ::: 증명
@@ -449,10 +450,10 @@ Algebraic group $G$와 그 closed subgroup $H$에 대하여, 다음을 만족하
 
 $$H = \{g \in G \mid \rho(g)L = L\}$$
 
-이 되도록 할 수 있다는 것이다. 이를 얻고 나면 $G$는 $V$의 직선들의 공간 $\mathbb{P}(V)$ 위에 작용하고 ([§그라스만 다양체, ⁋예시 2](/ko/math/algebraic_varieties/grassmannians#ex2){: data-lid="ftw79" }), $L$에 해당하는 점의 orbit이 [명제 22](#prop22){: data-lid="5tss6" }와 같은 논증으로 locally closed subset이 되므로 이것을 $G/H$로 삼으면 된다. 차원에 대한 주장 역시 같은 문헌에 함께 있다.
+이고, $g \mapsto \rho(g)L$이 $G$에서 그 image 위로의 separable morphism이 되도록 할 수 있다는 것이다. 여기에서 variety 사이의 dominant morphism $X\rightarrow Y$가 *separable*이라는 것은 이것이 유도하는 field extension $K(X)/K(Y)$가 separable이라는 것으로, $\operatorname{char}\mathbb{K}=0$이면 언제나 성립한다. $G$가 irreducible이 아닐 때에는 이 조건을 각 component에 대하여 요구한다. 이를 얻고 나면 $G$는 $V$의 직선들의 공간 $\mathbb{P}(V)$ 위에 작용하고 ([§그라스만 다양체, ⁋예시 2](/ko/math/algebraic_varieties/grassmannians#ex2){: data-lid="ftw79" }), $L$에 해당하는 점의 orbit이 [명제 22](#prop22){: data-lid="5tss6" }와 같은 논증으로 locally closed subset, 곧 자신의 closure 안에서 열린집합이 되므로 이것을 $G/H$로 삼으면 된다. 넷째 조건은 위의 separability로부터 나오며, 그 증명과 차원에 대한 주장 역시 같은 문헌에 함께 있다.
 :::
 
-$\operatorname{char}\mathbb{K} = 0$일 때에는 더 나아가, $G$가 $X$ 위에 transitive하게 작용하면 $x \in X$에 대해 $gG_x \mapsto g \cdot x$가 유도하는 morphism $G/G_x \rightarrow X$가 isomorphism이 된다. Positive characteristic에서는 이것이 bijective morphism이기는 하나 isomorphism이 아닐 수 있다. Transitive한 action이 주어진 variety를 *homogeneous space*라 부르며, 위의 사실은 homogeneous space가 언제나 $G/H$ 꼴로 나타남을 말해준다.
+넷째 조건에 의해 $G/H$는 isomorphism을 제외하고 유일하게 결정된다. 또 affine algebraic group $G$가 $X$ 위에 transitive하게 작용하면, $x \in X$에 대해 $g \mapsto g \cdot x$는 $G_x$의 각 left coset 위에서 상수이므로 bijective morphism $G/G_x \rightarrow X$, $gG_x \mapsto g \cdot x$를 유도한다. $\operatorname{char}\mathbb{K} = 0$일 때에는 더 나아가 이것이 isomorphism이 된다. 이 때 bijective morphism은 birational이므로 $X$의 공집합이 아닌 어떤 열린집합 위에서 isomorphism이고, $G$가 양쪽에 transitive하게 작용하며 이 morphism이 equivariant이므로 그 열린집합을 $G$의 원소들로 옮기면 $X$ 전체 위에서 isomorphism임을 안다. Positive characteristic에서는 이것이 isomorphism이 아닐 수 있다. Transitive한 action이 주어진 variety를 *homogeneous space*라 부르며, 위의 사실은 $\operatorname{char}\mathbb{K} = 0$일 때 affine algebraic group의 homogeneous space가 언제나 $G/H$ 꼴로 나타남을 말해준다.
 
 ::: 예시 25
 이 예시에서는 $\operatorname{char}\mathbb{K} = 0$을 가정한다. $\GL(n;\mathbb{K})$는 Grassmannian $\Gr(k, n)$ 위에 $g \cdot W = g(W)$로 작용한다. ([§그라스만 다양체, ⁋정의 1](/ko/math/algebraic_varieties/grassmannians#def1){: data-lid="oreah" }) 임의의 $k$차원 부분공간의 basis를 전체 공간의 basis로 확장할 수 있으므로 이 action은 transitive하다. Standard subspace $W_0 = \operatorname{span}(e_1, \ldots, e_k)$의 stabilizer는 $W_0$을 보존하는 가역행렬들, 곧 왼쪽 아래 $(n-k) \times k$ block이 $0$인 행렬들의 집합

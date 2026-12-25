@@ -17,7 +17,7 @@ published: false
 
 Lie algebra $\mathfrak{g}$의 표현론은 본질적으로 결합대수의 module 이론으로 환원된다. 그 환원을 가능하게 하는 대상이 *universal enveloping algebra*이며, 이는 $\mathfrak{g}$의 Lie bracket을 결합대수의 commutator로 실현하는 가장 보편적인 결합대수이다. 이 글에서 우리는 이 대수를 tensor algebra의 quotient로 정의하고, 그 보편 성질을 서술한 뒤, canonical filtration을 통해 얻어지는 associated graded가 symmetric algebra와 isomorphic임을 주장하는 Poincaré–Birkhoff–Witt 정리를 증명한다. 이 정리는 자연스러운 morphism $\mathfrak{g}\rightarrow U(\mathfrak{g})$가 단사임을 즉시 함의하며, semisimple Lie algebra의 표현론 전체의 기초가 된다.
 
-이 글 전체에서 $k$는 고정된 체이고, $\mathfrak{g}$는 $k$ 위에 정의된 Lie algebra이다. ([§리 군, ⁋정의 8](/ko/math/lie_theory/Lie_groups#def8){: data-lid="8h049" }) Lie algebra의 정의는 임의의 체 위에서 동일하게 주어지므로, 우리는 기반 체를 $k$로 일반화하여 사용한다.
+이 글 전체에서 $k$는 고정된 체이고, $\mathfrak{g}$는 $k$ 위에 정의된 Lie algebra이다. 곧 $\mathfrak{g}$는 $k$-벡터공간이고, 그 위의 $k$-bilinear map $[-,-]:\mathfrak{g}\times\mathfrak{g}\rightarrow\mathfrak{g}$가 모든 $x\in\mathfrak{g}$에 대한 등식 $[x,x]=0$과 Jacobi identity를 만족한다. $[x+y,x+y]=0$을 전개하면 $[x,y]=-[y,x]$를 얻으며, $k$의 characteristic이 $2$가 아니면 역으로 $[x,y]=-[y,x]$로부터 $[x,x]=0$을 얻으므로 이 정의는 $\mathbb{R}$이나 $\mathbb{C}$ 위에서 [§리 군, ⁋정의 8](/ko/math/lie_theory/Lie_groups#def8){: data-lid="8h049" }과 일치한다.
 
 ## 결합대수의 commutator
 
@@ -31,7 +31,7 @@ $$[a,b]=ab-ba$$
 으로 정의되는 연산 $[-,-]:A\times A\rightarrow A$을 $A$의 *commutator<sub>교환자</sub>*라 부른다.
 :::
 
-이 연산이 anticommutativity와 Jacobi identity를 만족하는 것은 직접 계산으로 확인된다. 실제로 $[a,b]=ab-ba=-(ba-ab)=-[b,a]$이며, 임의의 $a,b,c\in A$에 대하여
+이 연산은 $k$-bilinear이고, $[a,a]=0$과 Jacobi identity를 만족하는 것은 직접 계산으로 확인된다. 실제로 $[a,a]=aa-aa=0$이며, 임의의 $a,b,c\in A$에 대하여
 
 $$\begin{aligned}
 [[a,b],c]+[[b,c],a]+[[c,a],b]&=(ab-ba)c-c(ab-ba)\\
@@ -59,7 +59,7 @@ $$U(\mathfrak{g})=\T(\mathfrak{g})/\mathfrak{I}$$
 를 $\mathfrak{g}$의 *universal enveloping algebra<sub>보편 포락 대수</sub>*라 부른다. 합성 $\mathfrak{g}=\T^1(\mathfrak{g})\hookrightarrow\T(\mathfrak{g})\twoheadrightarrow U(\mathfrak{g})$로 얻어지는 $k$-linear map을 $\iota:\mathfrak{g}\rightarrow U(\mathfrak{g})$로 표기한다.
 :::
 
-Generator $x\otimes y-y\otimes x-[x,y]$는 $[x,y]\neq 0$일 때 tensor algebra의 degree $2$ 성분과 degree $1$ 성분이 섞인 비동차<sub>inhomogeneous</sub> 원소이므로, abelian이 아닌 $\mathfrak{g}$에 대하여 $\mathfrak{I}$는 homogeneous 이데알이 아니다. 이는 symmetric algebra나 exterior algebra를 정의할 때 사용한 [\[다중선형대수학\] §텐서대수, ⁋정의 5](/ko/math/multilinear_algebra/tensor_algebras#def5){: data-lid="hj1gq" }의 homogeneous 이데알과의 결정적인 차이이며, 따라서 $U(\mathfrak{g})$는 $\T(\mathfrak{g})$의 grading을 물려받지 않는다. 그 대신 $U(\mathfrak{g})$는 아래 [정의 6](#def6){: data-lid="armg4" }에서 보듯 자연스러운 여과를 가지며, PBW 정리의 핵심은 이 여과의 associated graded가 symmetric algebra와 isomorphic이라는 데에 있다.
+Generator $x\otimes y-y\otimes x-[x,y]$는 $[x,y]\neq 0$일 때 tensor algebra의 degree $2$ 성분과 degree $1$ 성분이 섞인 비동차<sub>inhomogeneous</sub> 원소이다. 만일 $\mathfrak{I}$가 homogeneous 이데알이라면 이 원소의 degree $1$ 성분 $[x,y]$도 $\mathfrak{I}$에 속하여 $\iota([x,y])=0$이어야 하는데, 뒤의 [따름정리 11](#cor11)에 의해 $\iota$는 단사이다. 따라서 abelian이 아닌 $\mathfrak{g}$에 대하여 $\mathfrak{I}$는 homogeneous 이데알이 아니다. 이는 symmetric algebra나 exterior algebra를 정의할 때 사용한 [\[다중선형대수학\] §텐서대수, ⁋정의 5](/ko/math/multilinear_algebra/tensor_algebras#def5){: data-lid="hj1gq" }의 homogeneous 이데알과의 결정적인 차이이며, 따라서 $U(\mathfrak{g})$는 $\T(\mathfrak{g})$의 grading을 물려받지 않는다. 그 대신 $U(\mathfrak{g})$는 아래 [정의 6](#def6){: data-lid="armg4" }에서 보듯 자연스러운 여과를 가지며, PBW 정리의 핵심은 이 여과의 associated graded가 symmetric algebra와 isomorphic이라는 데에 있다.
 
 $U(\mathfrak{g})$에서 $\iota(x)\iota(y)-\iota(y)\iota(x)=\iota([x,y])$가 성립함을 강조해 둔다. 정의에 의하여 $x\otimes y-y\otimes x-[x,y]\in\mathfrak{I}$이므로 quotient에서 이 원소는 $0$이 되고, $\iota$가 $\T^1$에서의 morphism이라는 점을 함께 쓰면 위 등식을 얻는다. 표기의 번거로움을 피하기 위해, 이후 $\iota$를 생략하고 $\mathfrak{g}$의 원소와 그 $U(\mathfrak{g})$에서의 상을 같은 기호로 적으며, $U(\mathfrak{g})$에서의 곱은 병치<sub>juxtaposition</sub>로 적는다. 이 표기 하에서 위의 관계는 $U(\mathfrak{g})$ 안에서
 
@@ -193,7 +193,26 @@ $$x_i\cdot z_S=x_j\cdot(x_i\cdot z_{S'})+[x_i,x_j]\cdot z_{S'}$$
 
 로 정의한다. 우변의 $x_i\cdot z_{S'}$은 길이 $n-1$짜리 기저원소에 대한 action이라 귀납 가정으로 이미 정의되어 있으며, 귀납 가정에는 그 값이 $x_i\cdot z_{S'}=z_{(i,S')}+w$의 꼴로 $w$가 길이 $n-1$ 이하인 기저원소들의 일차결합이 된다는 것을 함께 포함시킨다. 그럼 $j<i$이고 $j\leq S'$이므로 $j\leq(i,S')$이고, 따라서 $x_j\cdot z_{(i,S')}$은 길이 $n$인 기저원소에 대한 action이지만 조건 1로 이미 주어져 있으며, $x_j\cdot w$는 길이 $n-1$ 이하인 기저원소들에 대한 action이라 다시 귀납 가정 안에 든다. $[x_i,x_j]\cdot z_{S'}$도 길이 $n-1$짜리에 대한 action이다. 이렇게 정의된 $x_i\cdot z_S$ 또한 $z_{(i,S)}$와 길이 $n$ 이하인 기저원소들의 일차결합의 합이 되므로 귀납 가정이 그대로 이어지며, 이 정의가 조건 1을 만족함은 구성에서 자명하다.
 
-이제 조건 2가 모든 $i,j$와 모든 기저원소 $z_S$에 대하여 성립함을 $\lvert S\rvert$에 대한 귀납법으로 확인한다. 대칭성에 의해 $i>j$인 경우만 보면 되고, $i=j$이면 좌변이 자명히 $0$이며 $[x_i,x_i]=0$이다. $i>j$이고 $j\leq S$인 경우, action의 정의가 정확히 $x_i\cdot(x_j\cdot z_S)=x_j\cdot(x_i\cdot z_S)+[x_i,x_j]\cdot z_S$가 되도록 위에서 $x_i\cdot z_{(j,S)}$을 정의하였으므로 조건 2가 성립한다. $j\leq S$가 아닌 일반적인 경우는 $S=(l,S')$ ($l\leq S'$, $l<j<i$)로 쓰고, $x_l$을 한 칸 끄집어낸 뒤 길이 $n-1$인 $S'$에 대한 귀납 가정과 $\mathfrak{g}$의 Jacobi identity를 사용하여 정리하면 얻어진다. Jacobi identity가 들어가는 곳은 세 첨자 $i,j,l$에 대한 이중 commutator들이 상쇄되어야 하는 부분이며, 이는 $\mathfrak{g}$가 [§리 군, ⁋정의 8](/ko/math/lie_theory/Lie_groups#def8){: data-lid="177y9" }의 Lie algebra라는 가정이 사용되는 유일한 지점이다.
+이제 조건 2가 모든 $i,j$와 모든 기저원소 $z_S$에 대하여 성립함을 $\lvert S\rvert$에 대한 귀납법으로 확인한다. 대칭성에 의해 $i>j$인 경우만 보면 되고, $i=j$이면 좌변이 자명히 $0$이며 $[x_i,x_i]=0$이다. $i>j$이고 $j\leq S$인 경우, action의 정의가 정확히 $x_i\cdot(x_j\cdot z_S)=x_j\cdot(x_i\cdot z_S)+[x_i,x_j]\cdot z_S$가 되도록 위에서 $x_i\cdot z_{(j,S)}$을 정의하였으므로 조건 2가 성립한다. $j\leq S$가 아닌 일반적인 경우는 $S=(l,S')$ ($l\leq S'$, $l<j<i$)로 쓰자. 그럼 $z_S=x_l\cdot z_{S'}$이고 $S'$의 길이가 $n-1$이므로 귀납 가정에 의해 $x_j\cdot z_S=x_l\cdot(x_j\cdot z_{S'})+[x_j,x_l]\cdot z_{S'}$이고, 따라서
+
+$$x_i\cdot(x_j\cdot z_S)=x_i\cdot\bigl(x_l\cdot(x_j\cdot z_{S'})\bigr)+x_i\cdot\bigl([x_j,x_l]\cdot z_{S'}\bigr)$$
+
+이다. 첫 항에서 $x_j\cdot z_{S'}=z_{(j,S')}+w$로 쓰면, $l\leq(j,S')$이므로 길이 $n$인 $z_{(j,S')}$에는 바로 앞의 경우를, 길이 $n-1$ 이하인 기저원소들의 일차결합 $w$에는 귀납 가정을 적용하여 $x_i$와 $x_l$의 순서를 바꿀 수 있다. 둘째 항에는 $S'$에 대한 귀납 가정을 적용하면
+
+$$\begin{aligned}
+x_i\cdot(x_j\cdot z_S)&=x_l\cdot\bigl(x_i\cdot(x_j\cdot z_{S'})\bigr)+[x_i,x_l]\cdot(x_j\cdot z_{S'})\\
+&\quad+[x_j,x_l]\cdot(x_i\cdot z_{S'})+[x_i,[x_j,x_l]]\cdot z_{S'}
+\end{aligned}$$
+
+을 얻는다. 같은 논증이 $i$와 $j$를 바꾼 식에 대해서도 성립하므로, 두 식을 빼면 가운데의 두 항이 상쇄되고
+
+$$\begin{aligned}
+x_i\cdot(x_j\cdot z_S)-x_j\cdot(x_i\cdot z_S)&=x_l\cdot\bigl([x_i,x_j]\cdot z_{S'}\bigr)+\bigl([x_i,[x_j,x_l]]-[x_j,[x_i,x_l]]\bigr)\cdot z_{S'}\\
+&=x_l\cdot\bigl([x_i,x_j]\cdot z_{S'}\bigr)+[[x_i,x_j],x_l]\cdot z_{S'}\\
+&=[x_i,x_j]\cdot(x_l\cdot z_{S'})=[x_i,x_j]\cdot z_S
+\end{aligned}$$
+
+가 된다. 여기서 둘째 등식이 Jacobi identity이고, 이 증명에서 Jacobi identity가 사용되는 곳은 여기뿐이다.
 
 조건 2가 확립되면, 대응 $x_i\mapsto\bigl(s\mapsto x_i\cdot s\bigr)$은 $\mathfrak{g}$에서 $\End_k(\S(\mathfrak{g}))_{\mathrm{Lie}}$로의 Lie algebra homomorphism이다. 실제로 조건 2가 바로 $[x_i,x_j]$의 action이 action들의 commutator와 일치한다는 진술이고, $\bigl(x_i\bigr)$가 $\mathfrak{g}$의 기저이므로 이는 $\mathfrak{g}$ 전체에서의 Lie algebra homomorphism으로 확장된다. [명제 4](#prop4){: data-lid="u5ikv" }에 의하여 이는 결합대수 준동형, 곧 $U(\mathfrak{g})$-module 구조
 
@@ -279,7 +298,7 @@ $$\begin{aligned}
 
 $$\Omega=2fe+h+\frac{1}{2}h^2$$
 
-으로 다시 쓸 수 있는데, 이는 $ef=fe+h$를 사용해 $ef+fe=2fe+h$로 정렬한 것이다. 이 Casimir element는 $\sl_2$의 유한차원 representation 분류에서 각 irreducible representation 위에 스칼라로 작용하여, representation을 구별하는 불변량의 역할을 한다. ([§근계, ⁋정의 8](/ko/math/lie_theory/root_systems#def8){: data-lid="w1x6c" })
+으로 다시 쓸 수 있는데, 이는 $ef=fe+h$를 사용해 $ef+fe=2fe+h$로 정렬한 것이다. $k=\mathbb{C}$일 때 이 Casimir element는 $\sl_2$의 유한차원 representation 분류에서 각 irreducible representation 위에 스칼라로 작용하여, representation을 구별하는 불변량의 역할을 한다. ([§sl₂의 표현론, ⁋정의 7](/ko/math/lie_theory/representations_of_sl2#def7))
 
 ---
 

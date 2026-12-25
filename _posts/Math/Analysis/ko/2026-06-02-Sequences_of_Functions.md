@@ -23,7 +23,7 @@ published: false
 $E$ 위의 함수열 $(f_n)$이 함수 $f: E \to \mathbb{R}$로 *점별수렴<sub>pointwise convergence</sub>*한다는 것은, 각 $x \in E$에 대해 수열 $(f_n(x))$이 $f(x)$로 수렴하는 것이다. 곧 각 $x \in E$와 각 $\varepsilon > 0$에 대해 자연수 $N$이 존재하여 $n \geq N$이면 $\lvert f_n(x) - f(x)\rvert < \varepsilon$이다.
 :::
 
-정의에서 $N$은 $x$와 $\varepsilon$ 둘 모두에 의존할 수 있다. 점별수렴은 점마다 따로 일어나는 수열의 수렴을 모아 놓은 것일 뿐이어서, 한 점에서의 수렴 속도에 관한 정보는 이웃한 점으로 전달되지 않는다. 이 글의 반례들은 모두 여기서 나온다.
+정의에서 $N$은 $x$와 $\varepsilon$ 둘 모두에 의존할 수 있다. 점별수렴은 점마다 따로 일어나는 수열의 수렴을 모아 놓은 것일 뿐이어서, 한 점에서의 수렴 속도에 관한 정보는 이웃한 점으로 전달되지 않는다. 아래에서 볼 연속성과 적분에 대한 반례는 여기서 나온다.
 
 각 점에서의 극한은 [§수열의 수렴, ⁋명제 2](/ko/math/analysis/convergence_of_sequences#prop2){: data-lid="6ssaw" }에서 보았듯 유일하므로 점별극한 $f$는 있으면 하나뿐이고, $f = \lim_{n\to\infty} f_n$으로 적는다. 또 $f_n \to f$, $g_n \to g$가 점별로 성립하면 각 점에서 수열의 극한법칙을 적용하여 $f_n + c g_n \to f + c g$와 $f_n g_n \to fg$가 점별로 성립함을 얻는다. 점별극한이 잃어버리는 것은 이런 대수적 구조가 아니라 연속성·적분·미분 같은 해석적 성질이다.
 
@@ -85,13 +85,13 @@ $$f_n'(x) = \sqrt{n}\cos(nx)$$
 
 세 가지 실패는 모두 두 극한을 어느 순서로 취하느냐의 문제로 쓸 수 있다. $f_n \to f$가 $E$에서 점별로 성립한다고 하자.
 
-연속성부터 보자. 각 $f_n$이 $a \in E$에서 연속이면 $\lim_{x \to a} f_n(x) = f_n(a)$이고, $f_n(a) \to f(a)$이다. 그러므로
+연속성부터 보자. $a \in E$가 $E$의 집적점이고 각 $f_n$이 $a$에서 연속이면 $\lim_{x \to a} f_n(x) = f_n(a)$이고, $f_n(a) \to f(a)$이다. 그러므로
 
 $$\lim_{n\to\infty}\Bigl(\lim_{x\to a} f_n(x)\Bigr) = f(a), \qquad \lim_{x\to a}\Bigl(\lim_{n\to\infty} f_n(x)\Bigr) = \lim_{x\to a} f(x)$$
 
 이다. 따라서 $f$가 $a$에서 연속인 것은 이 두 반복극한이 같은 것과 동치이다. [예시 2](#ex2){: data-lid="e7tag" }에서 $a = 1$이면 첫째 값은 $1$이고, 둘째 값은 $\lim_{x\to 1^-} 0 = 0$이다.
 
-적분은 Riemann 합의 극한이다. 구간 $[a,b]$의 표본점 달린 분할 $P$에 대한 Riemann 합을 $S(P, g)$라 하면, [\[미적분학\] §적분, ⁋정의 11](/ko/math/calculus/integration#def11){: data-lid="8m219" }에서 보았듯 $\int_a^b g = \lim_{\lVert P\rVert \to 0} S(P, g)$이다. 합은 유한합이므로 고정된 $P$에서 $S(P, f_n) \to S(P, f)$이고, 따라서 $f_n$과 $f$가 모두 적분가능할 때
+적분은 Riemann 합의 극한이다. 구간 $[a,b]$의 표본점 달린 분할 $P$에 대한 Riemann 합을 $S(P, g)$라 하면, [§Riemann 적분, §§Riemann 판정법](/ko/math/analysis/riemann_integral#riemann-판정법){: data-lid="8m219" }에서 보았듯 $\int_a^b g = \lim_{\lVert P\rVert \to 0} S(P, g)$이다. 합은 유한합이므로 고정된 $P$에서 $S(P, f_n) \to S(P, f)$이고, 따라서 $f_n$과 $f$가 모두 적분가능할 때
 
 $$\int_a^b f = \lim_{\lVert P\rVert \to 0}\Bigl(\lim_{n\to\infty} S(P, f_n)\Bigr), \qquad \lim_{n\to\infty}\int_a^b f_n = \lim_{n\to\infty}\Bigl(\lim_{\lVert P\rVert \to 0} S(P, f_n)\Bigr)$$
 

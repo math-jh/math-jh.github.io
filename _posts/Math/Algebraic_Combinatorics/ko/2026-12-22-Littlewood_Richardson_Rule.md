@@ -109,7 +109,7 @@ $$T\cdot U=P\bigl(w(T)w(U)\bigr)$$
 
 $$s_\lambda s_\mu=\sum_{(T,U)}\x^T\x^U=\sum_{(T,U)}\x^{T\cdot U}\tag{2}$$
 
-이다. 여기에서 합은 shape이 각각 $\lambda,\mu$인 tableau의 쌍 $(T,U)$ 전체에 대한 것이다. 따라서 $c_{\lambda\mu}^\nu$를 구하기 위해서는 주어진 tableau $V$가 $T\cdot U$로 몇 번 나타나는지를 세면 된다.
+이다. 여기에서 합은 shape이 각각 $\lambda,\mu$인 tableau의 쌍 $(T,U)$ 전체에 대한 것이다. 따라서 $c_{\lambda\mu}^\nu$를 구하기 위해서는 주어진 tableau $V$가 $T\cdot U$로 몇 번 나타나는지를 세면 된다. 이 횟수가 $V$의 shape에만 의존한다는 것은 다음 명제에서 함께 얻는다.
 
 Shape이 $\nu/\lambda$인 tableau $S$에 대해서도 맨 아래 행부터 차례로, 각 행은 왼쪽에서 오른쪽으로 읽어 얻는 word를 row word라 부르고 $w(S)$로 적는다.
 
@@ -121,6 +121,8 @@ $$\{(T,U)\mid\text{$T$ has shape $\lambda$, $U$ has shape $\mu$, }T\cdot U=V\},\
 사이에 전단사가 존재한다. 단, $\lambda\not\subseteq\nu$이면 둘째 집합은 공집합으로 둔다.
 :::
 ::: 증명
+두 집합을 각각 정수행렬들의 한 집합 $\mathcal{B}$와 대응시킨다. 행렬 $B$를 위아래의 두 부분으로 나누면, 두 부분의 insertion tableau로부터 $(T,U)$를 얻고 $B$의 recording tableau로부터 $S$를 얻는다. $\mathcal{B}$를 정의하기 전에 이 두 가지를 먼저 확인하자.
+
 $\ell=\ell(\lambda)$라 하고, $i$번째 행의 모든 칸에 $i$를 적은 shape $\lambda$의 tableau를 $T_\lambda$라 하자. 음이 아닌 정수행렬 $B$에 대하여 $B$의 처음 $\ell$개의 행으로 이루어진 행렬을 $C$, 나머지 행들로 이루어진 행렬을 $A$라 하자. [§RSK 대응, ⁋정리 4](/ko/math/algebraic_combinatorics/rsk_correspondence#thm4)의 $B$에 대응되는 쌍들의 수열은 $C$에 대응되는 것 뒤에, $A$에 대응되는 것의 첫째 성분에 $\ell$을 더한 것을 이어 붙인 것이다. 따라서
 
 $$P(B)=P(C)\cdot P(A)\tag{3}$$

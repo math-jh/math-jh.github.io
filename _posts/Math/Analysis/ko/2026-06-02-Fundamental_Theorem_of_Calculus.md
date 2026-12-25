@@ -17,7 +17,7 @@ published: false
 
 [§미분, ⁋정의 1](/ko/math/analysis/differentiation#def1){: data-lid="eig60" }은 difference quotient의 극한으로, [§Riemann 적분, ⁋정의 4](/ko/math/analysis/riemann_integral#def4){: data-lid="7sjvb" }는 분할에 따른 하합의 supremum과 상합의 infimum으로 정의되며, 정의만 보아서는 두 연산 사이에 어떤 관계도 보이지 않는다. 미적분의 기본정리는 이 둘이 서로를 되돌린다는 사실이다. 적분의 상한을 변수로 놓고 미분하면 피적분함수가 돌아오고(제1기본정리), 함수의 도함수를 적분하면 그 함수의 증분이 돌아온다(제2기본정리).
 
-두 방향은 가정이 서로 다르다. 앞의 것은 피적분함수가 연속인 점에서만 성립하고, 뒤의 것은 도함수가 적분가능하다는 가정이 있어야 의미가 있다. 이 글은 두 정리를 각각에 필요한 가정 아래에서 증명하고, 가정이 빠지면 무엇이 무너지는지를 반례로 확인한 뒤, 부분적분·치환적분·적분의 평균값 정리를 이 위에서 엄밀하게 세운다.
+두 방향은 가정이 서로 다르다. 앞의 것은 피적분함수가 연속인 점에서 보장되고, 뒤의 것은 도함수가 적분가능하다는 가정이 있어야 의미가 있다. 이 글은 두 정리를 각각에 필요한 가정 아래에서 증명하고, 가정이 빠지면 무엇이 무너지는지를 반례로 확인한 뒤, 부분적분·치환적분·적분의 평균값 정리를 이 위에서 엄밀하게 세운다.
 
 이 글에서 $f$가 적분가능하다는 것은 $[a,b]$에서 Riemann integrable하다는 뜻이다. 다음 성질을 그대로 쓴다. [§Riemann 적분, ⁋정의 4](/ko/math/analysis/riemann_integral#def4){: data-lid="rtsai" }에 의하여 적분가능한 함수는 bounded이고, [§Riemann 적분, ⁋명제 12](/ko/math/analysis/riemann_integral#prop12){: data-lid="g42ep" }에 의하여 적분은 선형이며 단조이고, [§Riemann 적분, ⁋명제 16](/ko/math/analysis/riemann_integral#prop16){: data-lid="syyec" }에 의하여 구간가법성 $\int_a^c f = \int_a^b f + \int_b^c f$가 성립한다. 또 [§Riemann 적분, ⁋명제 13](/ko/math/analysis/riemann_integral#prop13){: data-lid="7ryou" }에 의하여 $f$가 적분가능하면 $\lvert f\rvert$도 적분가능하고 $\bigl\lvert\int_a^b f\bigr\rvert \leq \int_a^b \lvert f\rvert$이며 적분가능한 함수의 곱은 적분가능하고, [§Riemann 적분, ⁋정리 6](/ko/math/analysis/riemann_integral#thm6){: data-lid="zgsv6" }에 의하여 연속함수는 적분가능하다. 끝점의 대소와 무관하게 구간가법성을 쓰기 위해 $\int_y^x f = -\int_x^y f$, $\int_x^x f = 0$으로 약속한다.
 
@@ -45,7 +45,7 @@ $$\begin{aligned}
 이다. $x > y$인 경우는 두 문자를 바꾸면 된다. $\varepsilon > 0$이 주어지면 $\delta = \varepsilon/M$이 $\lvert y - x\rvert < \delta$일 때 $\lvert F(y) - F(x)\rvert < \varepsilon$이 되게 하므로 $F$는 연속이다 ($M = 0$이면 $F \equiv 0$이다).
 :::
 
-$F$가 연속이라는 결론은 $f$가 불연속이어도 유지된다. 적분이 평균을 취하는 연산이라 $f$의 불연속이 $F$에서는 꺾임으로 완화되기 때문이다. 그러나 미분가능성은 다르다. 꺾임은 미분가능성을 깨므로, $F'$의 존재는 $f$의 연속성에 달려 있다.
+$F$가 연속이라는 결론은 $f$가 불연속이어도 유지된다. 적분이 평균을 취하는 연산이라 $f$의 불연속이 $F$에서는 꺾임으로 완화되기 때문이다. 그러나 미분가능성은 다르다. 꺾임은 미분가능성을 깨므로, $f$가 불연속인 점에서는 $F'$의 존재가 보장되지 않는다.
 
 ::: 정리 2 (제1기본정리)
 $f$가 $[a,b]$에서 적분가능하고 $x_0 \in [a,b]$에서 연속이면, $F$는 $x_0$에서 미분가능하고 $F'(x_0) = f(x_0)$이다. ($x_0$가 끝점이면 단측 도함수이다.)
@@ -73,7 +73,7 @@ $$\begin{aligned}
 {% diagram Math/Analysis/Fundamental_Theorem_of_Calculus-1.svg width="23.72em" alt="높이 f(x_0) - ε과 f(x_0) + ε인 두 직사각형 사이에 끼인 띠 F(x_0 + h) - F(x_0)" %}
 :::
 
-증명에서 보듯 $F'(x_0)$는 $x_0$ 근방에서 $f$의 평균값의 극한이다. 연속성은 이 평균이 $f(x_0)$로 모이게 하는 조건이고, 그것이 빠지면 결론도 무너진다.
+증명에서 보듯 $F'(x_0)$는 $x_0$ 근방에서 $f$의 평균값의 극한이다. 연속성은 이 평균이 $f(x_0)$로 모이게 하는 조건이고, 그것이 빠지면 결론이 성립하지 않을 수 있다.
 
 ::: 예시 3 (연속성이 빠진 경우)
 $f$가 $[-1,1]$에서 $x < 0$이면 $0$, $x \geq 0$이면 $1$이라 하자. $f$는 적분가능하고 $F(x) = \int_{-1}^x f$는 $x \leq 0$에서 $0$, $x \geq 0$에서 $x$이다. 따라서 $F$는 연속이지만 $0$에서 좌미분계수 $0$과 우미분계수 $1$이 달라 미분가능하지 않다.
@@ -102,7 +102,7 @@ $F(y) = \int_a^y f$라 하면 [정리 2](#thm2){: data-lid="838qu" }에 의해 $
 이제 반대 방향을 다룬다. 이번에는 $f$의 연속성을 요구하지 않는다. 함수 $G$가 주어지고 그 도함수가 적분가능하다는 것만 가정한다.
 
 ::: 정리 5 (제2기본정리)
-$G : [a,b] \rightarrow \mathbb{R}$가 연속이고 $(a,b)$에서 미분가능하며, $f = G'$이 $(a,b)$에서 정의된 도함수를 $[a,b]$로 임의로 확장한 함수가 적분가능하다고 하자. 그러면
+$G : [a,b] \rightarrow \mathbb{R}$가 연속이고 $(a,b)$에서 미분가능하다고 하자. $f : [a,b] \rightarrow \mathbb{R}$가 적분가능하고 모든 $x \in (a,b)$에서 $f(x) = G'(x)$이면
 
 $$\int_a^b f = G(b) - G(a)$$
 
@@ -125,7 +125,7 @@ $$L(P,f) \leq G(b) - G(a) \leq U(P,f)$$
 가 성립한다. $P$는 임의였고 $G(b) - G(a)$는 $P$에 의존하지 않으므로, 이는 $\sup_P L(P,f) \leq G(b) - G(a) \leq \inf_P U(P,f)$를 뜻한다. $f$가 적분가능하면 양 끝이 모두 $\int_a^b f$이므로 $\int_a^b f = G(b) - G(a)$이다.
 :::
 
-증명은 $f$가 적분가능하다는 사실을 마지막에 한 번만 쓴다. $G(b) - G(a)$가 모든 하합 이상, 모든 상합 이하인 수라는 것까지는 $f$에 대한 가정 없이 얻어지고, 적분가능성이 그런 수가 하나뿐임을 보장한다. 원시함수를 아는 경우에 적분이 끝점의 값으로 환원되는 것은 이 때문이다. $f$가 연속이면 [§Riemann 적분, ⁋정리 6](/ko/math/analysis/riemann_integral#thm6){: data-lid="73gnw" }에 의하여 $f$는 적분가능하므로 $G' = f$인 어떤 $G$로든 $\int_a^b f = G(b) - G(a)$이고, 이 값은 원시함수의 선택에 의존하지 않는다.
+증명에서 끝점의 값 $f(a)$와 $f(b)$는 $G$와 아무 관계가 없어도 된다. 또 증명은 $f$가 적분가능하다는 사실을 마지막에 한 번만 쓴다. $G(b) - G(a)$가 모든 하합 이상, 모든 상합 이하인 수라는 것까지는 $f$가 bounded라는 것만으로 얻어지고, 적분가능성이 그런 수가 하나뿐임을 보장한다. 원시함수를 아는 경우에 적분이 끝점의 값으로 환원되는 것은 이 때문이다. $f$가 연속이면 [§Riemann 적분, ⁋정리 6](/ko/math/analysis/riemann_integral#thm6){: data-lid="73gnw" }에 의하여 $f$는 적분가능하므로 $G' = f$인 어떤 $G$로든 $\int_a^b f = G(b) - G(a)$이고, 이 값은 원시함수의 선택에 의존하지 않는다.
 
 [정리 5](#thm5){: data-lid="ize03" }의 두 가정은 모두 필요하다. $G$의 연속성이 끝점에서 빠지면, $G(x) = 0$ ($0 \leq x < 1$), $G(1) = 1$은 $(0,1)$에서 $G' = 0$이고 $\int_0^1 0 = 0 \neq G(1) - G(0)$이다. 증명에서 평균값 정리를 $[x_{i-1}, x_i]$ 전체에서 쓰기 때문에 끝점에서의 연속성이 필요하다. 한편 $G'$의 적분가능성이 빠지는 경우는 더 미묘하다. $G$가 모든 점에서 미분가능해도 $G'$가 적분가능하지 않을 수 있다.
 
@@ -143,7 +143,7 @@ $$G'(x_n) = -\frac{2}{x_n} = -2\sqrt{2\pi n}$$
 이 되어 $n \rightarrow \infty$일 때 $-\infty$로 발산한다. bounded가 아닌 함수는 [§Riemann 적분, ⁋정의 4](/ko/math/analysis/riemann_integral#def4){: data-lid="w7e7a" }에 의하여 Riemann integrable하지 않으므로 $\int_0^1 G'$ 자체가 정의되지 않고, [정리 5](#thm5){: data-lid="in8va" }의 등식은 의미를 잃는다. 이 경우 적분을 정의하는 쪽을 넓혀야 비로소 $G(1) - G(0)$을 복원할 수 있다.
 :::
 
-$G'$가 bounded이기만 하면 충분한 것도 아니다. 모든 점에서 미분가능하고 $G'$가 bounded이지만 Riemann integrable하지 않은 함수가 존재한다(Volterra의 예). 따라서 [정리 5](#thm5){: data-lid="i79jg" }의 가정은 $G'$의 적분가능성 자체여야 한다.
+$G'$가 bounded이기만 하면 충분한 것도 아니다. 모든 점에서 미분가능하고 $G'$가 bounded이지만 Riemann integrable하지 않은 함수가 존재한다. Volterra의 예는 interior가 공집합이고 측도 $0$이 아닌 닫힌집합 $C \subseteq [0,1]$을 잡아, $C$ 위에서는 $G = 0$으로 두고 여집합의 각 구간에서는 양 끝점 근방에서 $x^2\sin(1/x)$와 같은 모양인 함수를 이어 붙인 것이다. 이때 $G'$는 $C$의 모든 점에서 불연속이므로 [§Riemann 적분, ⁋정리 11](/ko/math/analysis/riemann_integral#thm11)에 의하여 Riemann integrable하지 않다. 따라서 [정리 5](#thm5){: data-lid="i79jg" }의 가정은 $G'$의 적분가능성 자체여야 한다.
 
 ## 부분적분과 치환적분
 

@@ -201,11 +201,15 @@ $$U_n'=U_n\setminus\bigcup_{k=1}^n\cl(V_k),\qquad V_n'=V_n\setminus\bigcup_{k=1}
 (Urysohn metrization theorem) Second countable인 $T_3$-space는 metrizable이다.
 :::
 ::: 증명
-증명의 핵심은 $X$를 Hilbert cube $[0,1]^{\mathbb{N}}$의 부분공간으로 매장하는 것이다. Hilbert cube는
+증명의 핵심은 $X$에서 Hilbert cube $[0,1]^{\mathbb{N}}$으로의 embedding을 만드는 것이다. Hilbert cube 위의 product topology는
 
 $$\rho((x_n),(y_n))=\sum_{n=1}^\infty\frac{\lvert x_n-y_n\rvert}{2^n}$$
 
-이 정의하는 거리로 metrizable이며, metric space의 부분공간은 다시 metric space이므로, $X$가 $[0,1]^{\mathbb{N}}$의 부분공간과 homeomorphic임을 보이면 충분하다.
+이 정의하는 거리로 주어진다. 우선 $\lvert x_n-y_n\rvert\leq 2^n\rho((x_n),(y_n))$이므로 각 성분으로의 projection은 $\rho$가 정의하는 위상에 대하여 연속이고, 따라서 product topology의 열린집합은 $\rho$에 대하여 열려 있다. 거꾸로 $\epsilon>0$이 주어지면 $2^{-N}<\epsilon/2$인 $N$에 대하여, $n\leq N$일 때 $\lvert x_n-y_n\rvert<\epsilon/2$인 모든 $(y_n)$은
+
+$$\rho((x_n),(y_n))<\frac{\epsilon}{2}\sum_{n=1}^N\frac{1}{2^n}+\sum_{n>N}\frac{1}{2^n}<\frac{\epsilon}{2}+\frac{1}{2^N}<\epsilon$$
+
+을 만족하므로, $\rho$에 대하여 열린집합은 product topology에서도 열린집합이다. Metric space의 부분공간은 다시 metric space이므로, $X$가 $[0,1]^{\mathbb{N}}$의 부분공간과 homeomorphic임을 보이면 충분하다.
 
 먼저 $X$는 [보조정리 8](#lem8){: data-lid="tacnr" }에 의해 normal이므로 [정리 2](#thm2){: data-lid="k0mv5" }를 사용할 수 있다. $X$의 countable base $\{B_n\}_{n\geq 1}$을 고정하고, $\cl(B_m)\subseteq B_n$을 만족하는 순서쌍 $(m,n)$마다 [정리 2](#thm2){: data-lid="49of0" }를 서로소인 두 닫힌집합 $\cl(B_m)$과 $X\setminus B_n$에 적용하여, $\cl(B_m)$에서 $1$의 값을, $X\setminus B_n$에서 $0$의 값을 갖는 연속함수를 하나씩 얻는다. 이러한 순서쌍은 가산 개이므로 이렇게 얻은 함수들을 $f_1,f_2,\ldots$로 나열할 수 있다.
 
@@ -216,8 +220,6 @@ $$\rho((x_n),(y_n))=\sum_{n=1}^\infty\frac{\lvert x_n-y_n\rvert}{2^n}$$
 $$F:X\rightarrow[0,1]^{\mathbb{N}},\qquad F(x)=(f_1(x),f_2(x),\ldots)$$
 
 를 정의한다. 각 좌표함수 $f_k$가 연속이므로 $F$는 연속이다. $F$가 단사임은 $X$가 $T_1$인 데에서 따른다. 서로 다른 두 점 $x\neq y$에 대해 $\{y\}$는 닫힌집합이고 $x\notin\{y\}$이므로 위의 분리 성질에서 어떤 $f_k$가 $f_k(x)=1$, $f_k(y)=0$이 되기 때문이다. 끝으로 $F$가 image 위로의 homeomorphism임을 보이려면 $F$가 열린 사상임을, 즉 $X$의 열린집합 $U$에 대해 $F(U)$가 $F(X)$에서 열려 있음을 확인하면 된다. $x\in U$가 주어지면 위의 분리 성질에서 $f_k(x)>0$이고 $X\setminus U$ 위에서 $f_k=0$인 $f_k$가 존재하므로, $k$번째 좌표가 양수인 $[0,1]^{\mathbb{N}}$의 열린집합과 $F(X)$의 교집합은 $F(x)$를 포함하며 $F(U)$ 안에 놓인다. 이로써 $F$는 image 위로의 homeomorphism이 되어 $X$는 metrizable이다.
-
-여기서 사용한 embedding 보조사실, 즉 점과 닫힌집합을 분리하는 연속함수족이 항상 곱공간으로의 embedding을 낳는다는 사실과 Hilbert cube의 거리화 가능성에 대한 세부 논증은 표준적인 문헌을 따른다. **[Mun]**
 :::
 
 이 정리는 second countable이라는 가산성 조건이 붙는 순간 위상적 separation axiom과 거리 구조가 사실상 같은 것임을 말해 준다. 이로써 우리는 추상적인 위상공간과 익숙한 metric space 사이의 간극이 생각보다 좁다는 사실을 확인한다.

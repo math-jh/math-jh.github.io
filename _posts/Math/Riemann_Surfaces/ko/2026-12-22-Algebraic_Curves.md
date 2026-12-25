@@ -128,7 +128,7 @@ Compact Riemann surface $X$ 위의 상수가 아닌 유리형함수 $f$에 대�
 
 [정리 5](#thm5)의 $f$는 지정한 점 $p_1,\ldots,p_n$에서의 조건만을 만족하며, 그 밖의 점에서는 극을 가질 수 있다. 지정한 점들에서 주어진 극을 갖고 다른 점에서는 극을 갖지 않는 유리형함수를 찾는 것은 더 어려운 문제이다. 가령 [§유리형함수, ⁋따름정리 13](/ko/math/riemann_surfaces/meromorphic_functions#cor13)에 의하면 복소토러스에서는 단 하나의 단순극도 이와 같이 실현할 수 없다. 이 문제의 obstruction을 하나의 벡터공간으로 모으자.
 
-점 $p\in X$의 근방에서 정의된 유리형함수들의 germ의 공간을 $\mathcal{M}_p$라 하고, divisor $D$에 대하여 $\mathcal{M}_p(D)=\{f\in\mathcal{M}_p\mid\ord_p(f)\geq -D(p)\}$라 하자.
+점 $p\in X$의 근방에서 정의된 유리형함수들의 germ, 즉 $p$의 충분히 작은 근방에서 일치하는 것들을 같은 것으로 본 equivalence class들의 공간을 $\mathcal{M}_p$라 하고, divisor $D$에 대하여 $\mathcal{M}_p(D)=\{f\in\mathcal{M}_p\mid\ord_p(f)\geq -D(p)\}$라 하자.
 
 ::: 정의 7
 Compact Riemann surface $X$ 위의 divisor $D$에 대하여

@@ -74,7 +74,7 @@ $$\omega = \sum_{i=1}^n c_i d\log \x_i = \Psi\left(\sum_{i=1}^n c_i e_i^\ast\rig
 가 되어 $\omega$가 $\Psi$의 image에 들어간다. $\Psi$의 단사성은 $\{d\log \x_i\}$가 $\mathcal{O}(T_N)$-module로서의 $\Omega^1(T_N)$의 free basis이므로 자명하다.
 :::
 
-위 명제는 단순히 차원만 맞춰주는 것이 아니라, $T_N$-invariant 1-form들이 character lattice의 lattice point들과 *공식적으로 같은 것*임을 알려준다. 따라서 $T_N$ 위에서 고려할 가장 자연스러운 top form은 $M$의 임의의 $\mathbb{Z}$-기저 $m_1, \ldots, m_n$에 대해
+위 명제는 단순히 차원만 맞춰주는 것이 아니라, $T_N$-invariant 1-form들이 정확히 $d\log(\rchi^m)$ ($m\in M$)들의 $\mathbb{C}$-linear combination임을 알려준다. 따라서 $T_N$ 위에서 고려할 가장 자연스러운 top form은 $M$의 임의의 $\mathbb{Z}$-기저 $m_1, \ldots, m_n$에 대해
 
 $$\omega_{T_N} := d\log(\rchi^{m_1}) \wedge \cdots \wedge d\log(\rchi^{m_n}) \in \Omega^n(T_N)^{T_N}$$
 
@@ -107,7 +107,7 @@ Smooth variety $X$ 위의 reduced effective divisor $D \subseteq X$가 *simple n
 먼저 임의의 smooth variety와 SNC divisor에 대해 logarithmic pole만 허용한 form들의 sheaf를 정의한 뒤 (Saito-Deligne의 표준 정의), 이를 toric variety의 toric boundary에 적용한다.
 
 ::: 정의 6
-Smooth variety $X$와 [정의 5](#def5){: data-lid="4zjhw" }의 SNC divisor $D \subseteq X$의 쌍 $(X, D)$에 대해, *logarithmic cotangent sheaf<sub>로그 코탄젠트 층</sub>* $\Omega^1_X(\log D)$는 $D$ 바깥에서 holomorphic이며 $D$를 따라서는 1차 이하의 극만 갖는 rational 1-form들로 이루어진 $\mathcal{O}_X$-module subsheaf이다. 추상적으로 affine open $U \subseteq X$에 대해
+Smooth variety $X$와 [정의 5](#def5){: data-lid="4zjhw" }의 SNC divisor $D \subseteq X$의 쌍 $(X, D)$에 대해, *logarithmic cotangent sheaf<sub>로그 코탄젠트 층</sub>* $\Omega^1_X(\log D)$는 $D$ 바깥에서 holomorphic이며 $\omega$와 $\dd{\omega}$가 모두 $D$를 따라 1차 이하의 극만 갖는 rational 1-form $\omega$들로 이루어진 $\mathcal{O}_X$-module subsheaf이다. 추상적으로 affine open $U \subseteq X$에 대해
 
 $$\Omega^1_X(\log D)(U) = \{\omega \in \Omega^1_{\mathbb{C}(X)/\mathbb{C}} \mid \omega \text{와 } \dd{\omega} \text{가 } U \text{ 위에서 } D\text{를 따라 1차 이하의 극을 가짐}\}$$
 
@@ -117,6 +117,12 @@ $$\frac{\dd{z_1}}{z_1}, \ldots, \frac{\dd{z_k}}{z_k}, \dd{z_{k+1}}, \ldots, \dd{
 
 으로 자유롭게 생성되는 free $\mathcal{O}_X$-module이다. 더 높은 degree의 logarithmic form sheaf는 외적으로 $\Omega^p_X(\log D) := \bigwedge^p \Omega^1_X(\log D)$로 정의한다.
 :::
+
+정의에서 국소적인 기술은 다음과 같이 확인할 수 있다. $z=z_1\cdots z_k$라 하고, $D$를 따라 1차 이하의 극을 갖는 $\omega$를 $\omega=\eta/z$, $\eta=\sum_jh_j\dd{z_j}$로 적자. 그럼
+
+$$z\dd{\omega}=\dd{\eta}-\frac{\dd{z}}{z}\wedge\eta=\dd{\eta}-\sum_{i=1}^k\frac{\dd{z_i}}{z_i}\wedge\eta$$
+
+이므로, $\dd{\omega}$가 1차 이하의 극을 갖는 것은 $\sum_{i\leq k}(\dd{z_i}/z_i)\wedge\eta$가 극을 갖지 않는 것과 같다. $i\leq k$라 하자. $j>k$이면 이 form의 $\dd{z_i}\wedge\dd{z_j}$의 계수는 $h_j/z_i$이고, $j\leq k$이고 $j\neq i$이면 $h_j/z_i-h_i/z_j$이다. 어느 경우이든 이들이 극을 갖지 않으려면 $j\neq i$인 모든 $h_j$가 $z_i$로 나누어떨어져야 한다. 따라서 $j\leq k$이면 $h_j$는 $z/z_j$로, $j>k$이면 $h_j$는 $z$로 나누어떨어지고, $\omega$는 $\dd{z_j}/z_j$ ($j\leq k$)와 $\dd{z_j}$ ($j>k$)의 $\mathcal{O}_X$-linear combination이다. 거꾸로 이러한 $\omega$가 조건을 만족하는 것은 $\dd{(\dd{z_j}/z_j)}=0$에서 나온다. 
 
 [§아핀 토릭 다양체, ⁋명제 9](/ko/math/toric_geometry/affine_toric_varieties#prop9){: data-lid="eaxcr" }에서 보았듯 smooth toric variety $X_\Sigma$의 affine chart $U_\sigma$는 적당한 좌표에서 $\mathbb{C}^k \times (\mathbb{C}^\ast)^{n-k}$이고 boundary는 좌표 hyperplane $\{\x_1 = 0\}, \ldots, \{\x_k = 0\}$의 합이므로, smooth toric variety의 toric boundary는 자동으로 [정의 5](#def5){: data-lid="502nu" }의 SNC divisor이며 [정의 6](#def6){: data-lid="ur6nk" }의 logarithmic cotangent sheaf $\Omega^p_{X_\Sigma}(\log D)$가 잘 정의된다.
 
@@ -151,7 +157,7 @@ $$\Phi: M \otimes_\mathbb{Z} \mathcal{O}_{X_\Sigma} \rightarrow \Omega^1_{X_\Sig
 이 얻어진다. 이것이 isomorphism인 것은 각 $U_\sigma$ 위에서 확인하면 되는데, 위의 좌표에서 $U_\sigma$ 위의 $\Omega^1(\log D)$의 $\mathcal{O}_{U_\sigma}$-module 기저는 정확히 $\{\dd{\x_i}/\x_i\}_{i=1}^k \cup \{\dd{\x_j}\}_{j=k+1}^n$이며 ($\x_j$가 invertible이므로 $\dd{\x_j}$와 $\dd{\x_j}/\x_j$는 $\mathcal{O}_{U_\sigma}^\ast$ 배만큼 차이가 나며 같은 free module을 span한다), 이는 $\{d\log \rchi^{v_i^\ast}\}_{i=1}^n$과 동일하다. 따라서 $\Phi$는 각 affine chart 위에서 free $\mathcal{O}_{U_\sigma}$-module 사이의 동형이고, 이로부터 global isomorphism이 따라온다.
 :::
 
-이 명제는 두 가지 측면에서 매우 강한 결과이다. 첫째, [정의 6](#def6){: data-lid="umb6o" }의 logarithmic cotangent sheaf $\Omega^1_X(\log D)$는 일반적인 SNC pair $(X, D)$에 대해서는 trivial bundle이 아니다. Toric variety의 경우에만 boundary $D$가 character lattice $M$ 전체의 정보를 정확히 흡수해주어 $\Omega^1(\log D)$가 rank $n$의 trivial bundle이 되는 것이며, 이는 fan의 ray 구조가 $M$의 전 정보를 결정한다는 toric duality의 또 다른 표현이라 할 수 있다.
+이 명제는 두 가지 측면에서 매우 강한 결과이다. 첫째, [정의 6](#def6){: data-lid="umb6o" }의 logarithmic cotangent sheaf $\Omega^1_X(\log D)$는 일반적인 SNC pair $(X, D)$에 대해서는 trivial bundle이 아니다. 그러나 smooth toric variety와 그 toric boundary에 대해서는 언제나 $M$의 기저가 주는 $d\log(\rchi^{m_1}), \ldots, d\log(\rchi^{m_n})$이 global frame을 이루어 $\Omega^1(\log D)$가 rank $n$의 trivial bundle이 된다.
 
 둘째, 비교를 위해 $\Omega^1_{X_\Sigma}$ 자체를 보면 가령 $X_\Sigma = \mathbb{P}^n$의 경우 Euler sequence
 
@@ -188,7 +194,7 @@ $$\Omega^1_{\mathbb{P}^1 \times \mathbb{P}^1}(\log D) = \pr_1^\ast \Omega^1_{\ma
 :::
 
 ::: 참고 12
-[명제 8](#prop8){: data-lid="ggna0" }은 smooth toric variety를 가정하였다. $X_\Sigma$가 simplicial이지만 smooth가 아닌 경우에도 $\mathbb{Q}$-Cartier 수준에서 비슷한 진술이 성립하며, 더 일반적인 normal toric variety에 대해서는 *Zariski differentials* $\widehat{\Omega}^1_{X_\Sigma}(\log D)$를 사용하면 동일한 fan-theoretic 묘사가 가능하다. 자세한 논의는 Cox-Little-Schenck의 §8.1–8.2 참고.
+[명제 8](#prop8){: data-lid="ggna0" }은 smooth toric variety를 가정하였다. 일반적인 toric variety $X_\Sigma$에 대해서는 smooth locus의 inclusion $j:U\hookrightarrow X_\Sigma$를 사용하여 $\widehat{\Omega}^1_{X_\Sigma}(\log D)=j_\ast\Omega^1_U(\log D\vert_U)$로 정의한다. $U$는 $\Sigma$의 smooth cone들이 이루는 fan의 toric variety이므로 [명제 8](#prop8)에 의해 $\Omega^1_U(\log D\vert_U)\cong M\otimes_\mathbb{Z}\mathcal{O}_U$이다. $X_\Sigma$는 normal이고 $X_\Sigma\setminus U$의 codimension은 $2$ 이상이므로 $j_\ast\mathcal{O}_U=\mathcal{O}_{X_\Sigma}$이고, 따라서 $\widehat{\Omega}^1_{X_\Sigma}(\log D)\cong M\otimes_\mathbb{Z}\mathcal{O}_{X_\Sigma}$이다. 자세한 논의는 Cox-Little-Schenck의 §8.1–8.2 참고.
 :::
 
 ## 표준 인자의 fan-이론적 공식
@@ -228,13 +234,25 @@ $\Omega^n_{X_\Sigma}$는 $\omega_X = \mathcal{O}(K_X)$이므로 ([\[대수다양
 
 ## Calabi-Yau hypersurface 위의 Poincaré residue
 
-[명제 13](#prop13){: data-lid="x7y6q" }의 $\omega_\Sigma$가 갖는 또 하나의 핵심적 응용은 anticanonical hypersurface 위의 자연스러운 holomorphic volume form 구성이다. $X_\Sigma$가 Gorenstein Fano toric variety라 가정하고, $f \in H^0(X_\Sigma, \mathcal{O}(-K_{X_\Sigma}))$를 anticanonical section이라 하자. 그럼 $Y := \{f = 0\} \subseteq X_\Sigma$는 $-K_{X_\Sigma}$ linear system 내의 hypersurface이며, [§파노 다양체, ⁋명제 7](/ko/math/toric_geometry/reflexive_polytope_fano#prop7){: data-lid="1e9xe" }의 adjunction에 의해 $Y$가 smooth이면 $K_Y = 0$, 즉 Calabi-Yau hypersurface가 된다.
+[명제 13](#prop13){: data-lid="x7y6q" }의 $\omega_\Sigma$가 갖는 또 하나의 핵심적 응용은 anticanonical hypersurface 위의 자연스러운 holomorphic volume form 구성이다. $X_\Sigma$가 smooth Fano toric variety라 가정하고, $f \in H^0(X_\Sigma, \mathcal{O}(-K_{X_\Sigma}))$를 $0$이 아닌 anticanonical section이라 하자. 그럼 $Y := \{f = 0\} \subseteq X_\Sigma$는 $-K_{X_\Sigma}$ linear system 내의 hypersurface이며, [§파노 다양체, ⁋명제 7](/ko/math/toric_geometry/reflexive_polytope_fano#prop7){: data-lid="1e9xe" }의 adjunction에 의해 $Y$가 smooth이면 $K_Y = 0$, 즉 Calabi-Yau hypersurface가 된다.
 
-이 경우 *Poincaré residue* 
+$Y$가 smooth라 하자. 이 때 $\omega_\Sigma / f$는 $Y$를 따라서만 정확히 1차 pole을 갖는 rational $n$-form이다. $-K_{X_\Sigma} = D$이므로 $f$를 $\divisor(f) + D \ge 0$인 rational function으로 보면 section $f$의 zero divisor는 $Y = \divisor(f) + D$이고, [명제 13](#prop13){: data-lid="v7hqq" }에 의해 $\divisor(\omega_\Sigma) = -D$이므로
 
-$$\operatorname{Res}_Y\left(\frac{\omega_\Sigma}{f}\right) \in H^0(Y, \omega_Y)$$
+$$\divisor\left(\frac{\omega_\Sigma}{f}\right) = -D - (Y - D) = -Y$$
 
-가 정의되며, 이것이 $Y$ 위의 nowhere-vanishing canonical volume form을 정의한다. 핵심은 $\omega_\Sigma$가 [명제 13](#prop13){: data-lid="v7hqq" }에 의해 $\divisor(\omega_\Sigma) = -D$를 가지므로, $f$가 anticanonical, 즉 $\divisor(f) \sim D$인 한 $\omega_\Sigma / f$가 $Y$를 따라 정확히 1차 pole을 갖는 rational $n$-form이라는 점이다. Residue map은 이러한 simple pole form을 hypersurface 위의 holomorphic $(n-1)$-form으로 떨어뜨려준다.
+이다. $Y$의 점 근방에서 $Y$의 local equation을 $g$라 하면, 이 식에 의해 $g\omega_\Sigma/f$는 regular이고 nowhere-vanishing인 $n$-form이다. $Y$가 smooth이므로 $\dd{g}$는 $Y$의 각 점에서 $0$이 아니고, 따라서 그 근방에서 적당한 regular $(n-1)$-form $\eta$에 대해
+
+$$\frac{\omega_\Sigma}{f}=\frac{\dd{g}}{g}\wedge\eta$$
+
+로 적을 수 있다. 이 때 $\eta\vert_Y$는 $g$와 $\eta$의 선택에 의존하지 않는다. 다른 local equation $g'=hg$ ($h$는 $0$이 되지 않는 함수)와 $\omega_\Sigma/f=(\dd{g'}/g')\wedge\eta'$이 주어지면 $\dd{g'}/g'=\dd{g}/g+\dd{h}/h$이므로
+
+$$\dd{g}\wedge(\eta-\eta')=g\frac{\dd{h}}{h}\wedge\eta'$$
+
+이고, 우변은 $Y$의 각 점에서 $0$이다. 그럼 $Y$의 각 점에서 $\eta-\eta'$은 $\dd{g}\wedge\theta$의 꼴이고 $\dd{g}$를 $Y$에 제한한 것은 $0$이므로 $\eta\vert_Y=\eta'\vert_Y$이다. 따라서 이들은 $Y$ 전체에서 정의된 $(n-1)$-form
+
+$$\operatorname{Res}_Y\left(\frac{\omega_\Sigma}{f}\right)=\eta\vert_Y \in H^0(Y, \omega_Y)$$
+
+를 정의하며, 이를 $\omega_\Sigma/f$의 *Poincaré residue*라 부른다. $\dd{g}\wedge\eta=g\omega_\Sigma/f$는 $Y$의 어느 점에서도 $0$이 아니므로 $\eta\vert_Y$도 그러하고, 따라서 Poincaré residue는 $Y$ 위의 nowhere-vanishing holomorphic volume form이다.
 
 즉 logarithmic differential의 toric variety 위에서의 자연스러움이 곧 Calabi-Yau hypersurface의 정준 volume form의 자연스러움으로 직접 변환된다.
 

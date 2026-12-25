@@ -14,7 +14,7 @@ published: false
 
 ---
 
-이 시리즈에서 우리는 Noetherian local ring 위의 finitely generated module에 대하여 [§Depth](/ko/math/commutative_algebra/depth){: data-lid="ryum4" }에서 depth를, [§힐베르트-사무엘 함수](/ko/math/commutative_algebra/hilbert-samuel_function){: data-lid="b6cat" }에서 차원을, 그리고 [§단사가군과 Matlis duality](/ko/math/commutative_algebra/matlis_duality){: data-lid="cdlk6" }에서 injective module의 구조론을 각각 세워 왔다. 이 글에서는 module에서 ideal의 거듭제곱에 의해 소멸되는 부분만을 도려내는 torsion functor를 도입하고, 그 right derived functor로 local cohomology를 정의한다. Injective module의 구조론은 이 derived functor를 finite localization들의 complex, 곧 Čech complex로 계산할 수 있게 해 주며, 그 결과 depth는 local cohomology가 처음으로 살아나는 차수로, 차원은 그 위로는 전부 소멸하는 상한으로 각각 나타난다. 특히 Cohen--Macaulay module의 local cohomology는 단 한 차수에 집중된다.
+이 시리즈에서 우리는 Noetherian local ring 위의 finitely generated module에 대하여 [§Depth](/ko/math/commutative_algebra/depth){: data-lid="ryum4" }에서 depth를, [§힐베르트-사무엘 함수](/ko/math/commutative_algebra/hilbert-samuel_function){: data-lid="b6cat" }에서 차원을, 그리고 [§단사가군과 Matlis duality](/ko/math/commutative_algebra/matlis_duality){: data-lid="cdlk6" }에서 injective module의 구조론을 각각 세워 왔다. 이 글에서는 module에서 ideal의 거듭제곱에 의해 소멸되는 부분만을 도려내는 torsion functor를 도입하고, 그 right derived functor로 local cohomology를 정의한다. Injective module의 구조론은 이 derived functor를 $A$의 원소들의 거듭제곱에서 localize한 module들의 complex, 곧 Čech complex로 계산할 수 있게 해 주며, 그 결과 depth는 local cohomology가 처음으로 살아나는 차수로, 차원은 그 위로는 전부 소멸하는 상한으로 각각 나타난다. 특히 Cohen--Macaulay module의 local cohomology는 단 한 차수에 집중된다.
 
 ## Torsion functor와 국소 코호몰로지
 
@@ -115,7 +115,7 @@ $$0 \rightarrow T \rightarrow I^0 \rightarrow I^1 \rightarrow I^2 \rightarrow\cd
 을 얻는다. 각 항이 $\mathfrak{a}$-torsion이므로 $\Gamma_\mathfrak{a}(I^j)=I^j$이고, 따라서 $H_\mathfrak{a}^i(T)$는 complex $I^\bullet$ 자신의 cohomology이다. 그런데 resolution의 exactness에 의하여 이 complex는 $i\geq 1$에서 exact이고 $\ker(I^0 \rightarrow I^1)=T$이므로 원하는 결과를 얻는다.
 :::
 
-이 보조정리는 다음 절에서 유한 길이 module의 local cohomology를 처리하는 데 쓰인다. 이제 이 절의 주된 목표인 Čech complex를 도입한다. 앞으로 $S'\subseteq S\subseteq\{1,\ldots,r\}$와 원소들 $x_1,\ldots,x_r\in A$에 대하여 $x_S=\prod_{i\in S}x_i$로 적는다 (단 $x_\emptyset=1$). $x_{S'}$의 $A_{x_S}$에서의 image는 unit이므로 (그 역원은 $x_{S\setminus S'}/x_S$이다) [§국소화, ⁋명제 6](/ko/math/commutative_algebra/localization#prop6){: data-lid="ukvs1" }에 의하여 canonical $A$-algebra homomorphism $\varepsilon_{S',S}:A_{x_{S'}} \rightarrow A_{x_S}$가 존재하며, 같은 명제의 유일성에 의하여 이 canonical map들은 서로 호환된다. 즉 $S''\subseteq S'\subseteq S$에 대하여 $\varepsilon_{S',S}\circ\varepsilon_{S'',S'}=\varepsilon_{S'',S}$이다.
+이 보조정리는 다음 절에서 유한 길이 module의 local cohomology를 처리하는 데 쓰인다. 이제 이 절의 주된 목표인 Čech complex를 도입한다. 원소 $x\in A$에 대하여 multiplicative set $\{x^k\}_{k\geq 0}$에서의 localization을 $A_x$, $M_x$로 적는다. ([§국소화, ⁋정의 4](/ko/math/commutative_algebra/localization#def4){: data-lid="vjcqu" }) $\mathfrak{a}=(x_1,\ldots,x_r)$이면 $\Gamma_\mathfrak{a}(M)$은 모든 $i$에 대하여 $x_i$의 어떤 거듭제곱에 의해 소멸되는 원소들의 모임, 곧 canonical map $M\rightarrow\bigoplus_iM_{x_i}$의 kernel이다. Čech complex는 이 map의 오른쪽에 원소들의 곱에서의 localization들을 이어 붙인 complex이며, [정리 8](#thm8)에서 그 cohomology가 $\Gamma_\mathfrak{a}$의 derived functor와 같음을 보일 것이다. 앞으로 $S'\subseteq S\subseteq\{1,\ldots,r\}$와 원소들 $x_1,\ldots,x_r\in A$에 대하여 $x_S=\prod_{i\in S}x_i$로 적는다 (단 $x_\emptyset=1$). $x_{S'}$의 $A_{x_S}$에서의 image는 unit이므로 (그 역원은 $x_{S\setminus S'}/x_S$이다) [§국소화, ⁋명제 6](/ko/math/commutative_algebra/localization#prop6){: data-lid="ukvs1" }에 의하여 canonical $A$-algebra homomorphism $\varepsilon_{S',S}:A_{x_{S'}} \rightarrow A_{x_S}$가 존재하며, 같은 명제의 유일성에 의하여 이 canonical map들은 서로 호환된다. 즉 $S''\subseteq S'\subseteq S$에 대하여 $\varepsilon_{S',S}\circ\varepsilon_{S'',S'}=\varepsilon_{S'',S}$이다.
 
 ::: 정의 7
 원소들 $x=(x_1,\ldots,x_r)$에 대하여, *Čech complex<sub>체흐 복합체</sub>* $\check{C}(x)$를 다음의 $A$-module들
@@ -126,7 +126,7 @@ $$\check{C}(x)^j=\bigoplus_{\substack{S\subseteq\{1,\ldots,r\}\\ \lvert S\rvert=
 
 $$d^j:\check{C}(x)^j \rightarrow \check{C}(x)^{j+1};\qquad (d^j\omega)_S=\sum_{i\in S}(-1)^{\sigma(i,S)}\varepsilon_{S\setminus\{i\},S}(\omega_{S\setminus\{i\}}),\qquad \sigma(i,S)=\lvert\{i'\in S\mid i'<i\}\rvert$$
 
-로 이루어진 complex로 정의한다. 여기서 $A_{x_S}$는 multiplicative set $\{x_S^k\}_{k\geq 0}$에서의 localization이다. ([§국소화, ⁋정의 4](/ko/math/commutative_algebra/localization#def4){: data-lid="vjcqu" }) 또, $A$-module $M$에 대하여 $\check{C}(x;M)=\check{C}(x)\otimes_AM$으로 정의한다.
+로 이루어진 complex로 정의한다. 또, $A$-module $M$에 대하여 $\check{C}(x;M)=\check{C}(x)\otimes_AM$으로 정의한다.
 :::
 
 $d\circ d=0$을 확인하자. $\lvert S\rvert=j+2$인 성분에서 $(d^{j+1}d^j\omega)_S$는 $S$에서 두 원소 $i\neq i'$을 차례로 제거하는 항들의 합인데, canonical map들의 호환성에 의하여 각 항의 계수 map은 제거 순서에 무관하게 $\varepsilon_{S\setminus\{i,i'\},S}$이다. $i'<i$라 하면 $i$를 먼저 제거하는 항의 부호는 $\sigma(i,S)+\sigma(i',S\setminus\{i\})=\sigma(i,S)+\sigma(i',S)$이고 $i'$을 먼저 제거하는 항의 부호는 $\sigma(i',S)+\sigma(i,S\setminus\{i'\})=\sigma(i',S)+\sigma(i,S)-1$이므로, 두 항은 서로 소거된다. 가장 작은 두 경우를 명시적으로 적으면 $r=1$일 때
@@ -190,7 +190,7 @@ $$H_\mathfrak{a}^{i+1}(M)\cong H_\mathfrak{a}^i(M'),\qquad H^{i+1}(\check{C}(x;M
 이므로, $M'$에 귀납적 가정을 적용하면 $H_\mathfrak{a}^{i+1}(M)\cong H^{i+1}(\check{C}(x;M))$을 얻는다. Naturality는 각 단계에서 유지된다. Module homomorphism이 주어지면 선택한 embedding들이 [\[호몰로지 대수학\] §분해, ⁋정리 6](/ko/math/homological_algebra/resolutions#thm6){: data-lid="e05cj" }에 의하여 호환되는 map으로 확장되고, 양쪽의 long exact sequence가 모두 이 확장에 대해 natural하기 때문이다.
 :::
 
-[정리 8](#thm8){: data-lid="mhz62" }의 좌변은 ideal $\mathfrak{a}$만으로 결정되는 반면 우변은 generator들의 선택 $x_1,\ldots,x_r$을 통해 표현되어 있으므로, 두 서술의 일치는 곧 $H^i(\check{C}(x;M))$이 $\mathfrak{a}$의 generator 선택에 무관하다는 사실을 담고 있다. 이는 [§Depth, ⁋정리 5](/ko/math/commutative_algebra/depth#thm5){: data-lid="lzfj4" }에서 Koszul homology의 최고 비소멸 차수가 generator 선택에 무관했던 것과 같은 종류의 현상이다. 나아가 [명제 4](#prop4){: data-lid="wsu09" }의 둘째 결과와 종합하면 $\check{C}(x;M)$의 cohomology는 $\mathfrak{a}$의 radical에만 의존한다.
+[정리 8](#thm8){: data-lid="mhz62" }의 좌변은 ideal $\mathfrak{a}$만으로 결정되는 반면 우변은 generator들의 선택 $x_1,\ldots,x_r$을 통해 표현되어 있으므로, 두 서술의 일치는 곧 $H^i(\check{C}(x;M))$이 $\mathfrak{a}$의 generator 선택에 무관하다는 사실을 담고 있다. 이는 [§Depth, ⁋정리 5](/ko/math/commutative_algebra/depth#thm5){: data-lid="lzfj4" }에서 generator의 개수로부터 Koszul homology의 최고 비소멸 차수를 뺀 값이 generator 선택에 무관했던 것과 같은 종류의 현상이다. 나아가 [명제 4](#prop4){: data-lid="wsu09" }의 둘째 결과와 종합하면 $\check{C}(x;M)$의 cohomology는 $\mathfrak{a}$의 radical에만 의존한다.
 
 Čech complex는 degree $r$에서 끝나므로, 이 정리는 즉시 다음의 소멸을 준다.
 

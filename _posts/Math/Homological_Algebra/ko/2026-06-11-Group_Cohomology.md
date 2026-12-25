@@ -73,7 +73,7 @@ $$H^n(G;M)=\Ext^n_{\mathbb{Z}G}(\mathbb{Z},M)$$
 
 $$d_n[g_1\mid\cdots\mid g_n]=g_1[g_2\mid\cdots\mid g_n]+\sum_{i=1}^{n-1}(-1)^i[g_1\mid\cdots\mid g_ig_{i+1}\mid\cdots\mid g_n]+(-1)^n[g_1\mid\cdots\mid g_{n-1}]$$
 
-으로 정의한다. 가령 $d_1[g]=g[\ ]-[\ ]=g-1$이고, $d_2[g\mid h]=g[h]-[gh]+[g]$이다.
+으로 정의한다. 이 식은 아래 증명에서 쓸 map $g_0[g_1\mid\cdots\mid g_n]\mapsto[g_0\mid g_1\mid\cdots\mid g_n]$이 contracting homotopy가 되도록 $d_n$을 $n$에 대하여 귀납적으로 정한 것이다. 가령 $d_1[g]=g[\ ]-[\ ]=g-1$이고, $d_2[g\mid h]=g[h]-[gh]+[g]$이다.
 
 ::: 정리 4
 위의 데이터는 trivial $G$-module $\mathbb{Z}$의 free resolution
@@ -189,10 +189,10 @@ $$0\rightarrow M\overset{\sigma-1}{\rightarrow}M\overset{N_M}{\rightarrow}M\over
 이고, [§Ext와 Tor, ⁋명제 3](/ko/math/homological_algebra/ext_and_tor#prop3){: data-lid="zb4wx" }에 의해 이것의 cohomology가 $H^n(G;M)$이다. $\ker(\sigma-1)=M^G$이므로 주장의 식들을 얻는다.
 :::
 
-즉 유한 cyclic group의 cohomology는 주기 $2$를 갖는다. 특히 $H^1$은 norm이 $0$인 원소들을 <em-ko>자명한 이유로</em-ko> norm이 $0$인 원소들로 나눈 것으로, 이 quotient가 사라지는지를 묻는 것이 고전적인 Hilbert의 정리 90의 내용이다.
+즉 유한 cyclic group의 cohomology는 주기 $2$를 갖는다. $N_M(m)$을 $m$의 *norm*이라 부르면, 특히 $H^1$은 norm이 $0$인 원소들을 <em-ko>자명한 이유로</em-ko> norm이 $0$인 원소들로 나눈 것으로, 이 quotient가 사라지는지를 묻는 것이 고전적인 Hilbert의 정리 90의 내용이다.
 
 ::: 참고 9
-Group cohomology의 낮은 degree들은 모두 고전적인 대수학의 문제들과 연결된다. $H^1$이 crossed homomorphism을 분류하는 것을 [명제 6](#prop6){: data-lid="avy5a" }에서 보았고, $H^2(G;M)$은 abelian kernel $M$을 갖는 $G$의 extension들을 분류한다는 것이 알려져 있다. ([\[군론\] §군의 확장](/ko/math/group_theory/extensions){: data-lid="s1ud3" }) 또, Galois extension $\mathbb{L}/\mathbb{K}$에 대하여 $\Gal(\mathbb{L}/\mathbb{K})$가 $\mathbb{L}^\times$에 작용하는 상황의 cohomology를 *Galois cohomology*라 부르며, 이 경우 $H^1$이 자명하다는 것이 Hilbert의 정리 90이다. 이들 각각은 별도의 글에서 다루기로 한다.
+Group cohomology의 낮은 degree들은 모두 고전적인 대수학의 문제들과 연결된다. $H^1$이 crossed homomorphism을 분류하는 것을 [명제 6](#prop6){: data-lid="avy5a" }에서 보았고, $H^2(G;M)$은 abelian kernel $M$을 갖는 $G$의 extension들을 분류한다는 것이 알려져 있다. ([\[군론\] §군의 확장](/ko/math/group_theory/extensions){: data-lid="s1ud3" }) 또, 유한 Galois extension $\mathbb{L}/\mathbb{K}$에 대하여 $\Gal(\mathbb{L}/\mathbb{K})$가 $\mathbb{L}^\times$에 작용하는 상황의 cohomology를 *Galois cohomology*라 부르며, 이 경우 $H^1$이 자명하다는 것이 Hilbert의 정리 90이다. 이들 각각은 별도의 글에서 다루기로 한다.
 :::
 
 ---

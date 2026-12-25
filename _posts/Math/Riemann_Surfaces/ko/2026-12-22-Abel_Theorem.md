@@ -117,6 +117,8 @@ $$-\int_X\frac{\dd{f}}{f}\wedge\omega=-2\pi i\left(\operatorname{Res}_b\left(h\f
 이다. $h(b)-h(a)$는 $a$에서 $b$까지의 이 조각에서의 $\omega$의 적분이므로 원하는 식을 얻는다.
 :::
 
+이 $f$에 smooth function $u$에 대한 $e^{-u}$를 곱하면 $\frac{\dd{f}}{f}$는 $\frac{\dd{f}}{f}-\dd{u}$로 바뀐다. $u$를 적당히 택하여 이것이 meromorphic 1-form이 되면 $fe^{-u}$는 유리형함수이다. 다음 보조정리는 이를 방해하는 것이 holomorphic 1-form의 complex conjugate $\overline{\omega_2}$뿐임을 보여주며, [정리 6](#thm6)의 증명에서 $A(D)=0$이라는 가정은 이 항이 $0$임을 보이는 데에 사용된다.
+
 ::: 보조정리 5
 $X$ 위의 smooth인 complex-valued 1-form $\theta$가 $\dd{\theta}=0$을 만족한다면, $\omega_1,\omega_2\in\Omega^1(X)$와 smooth function $u:X\rightarrow\mathbb{C}$가 존재하여 $\theta=\omega_1+\overline{\omega_2}+\dd{u}$이다.
 :::
@@ -226,7 +228,7 @@ $$\operatorname{Im}\tau'=\frac{(ad-bc)\operatorname{Im}\tau}{\lvert c\tau+d\rver
 ::: 예시 12
 $\y^2=\x^3-\x$가 정의하는 genus $1$의 $X$를 생각하자. [§미분형식과 유수정리, ⁋예시 14](/ko/math/riemann_surfaces/differential_forms#ex14)에 의하여 $\omega=\dd{x}/y$의 주기들의 lattice는 적당한 $\alpha\in\mathbb{C}^\times$에 대하여 $\Lambda=\alpha\mathbb{Z}[i]$이므로, [정리 10](#thm10)에 의하여 $X\cong\mathbb{C}/\mathbb{Z}[i]$이다. $p_0=\infty$로 두고 $A:X\rightarrow\mathbb{C}/\Lambda$를 생각하자. $(1+i)\Lambda\subseteq\Lambda$이므로 $\mathbb{C}/\Lambda$에는 $z\mapsto(1+i)z$가 정의하는 degree $2$의 holomorphic map이 존재하는데 ([§정칙사상과 Riemann–Hurwitz 공식, ⁋예시 17](/ko/math/riemann_surfaces/holomorphic_maps#ex17)), 이를 $X$의 방정식으로 적어보자.
 
-$X$ 위의 유리형함수
+이 map에 의한 $x$의 pullback $x'$은 $(x,y)$와 $(x,-y)$에서 같은 값을 가지므로 $x$의 유리함수이고, $\infty$와 또 다른 한 점에서만 order $2$의 극을 갖는다. 이 다른 점을 $(0,0)$으로 두면 $x'$은 $ax+b+c/x$의 꼴이고, 그 계수와 $y'$은 $y'^2=x'^3-x'$과 $\dd{x'}/y'=(1+i)\dd{x}/y$로부터 정해진다. 이렇게 얻은 $X$ 위의 유리형함수
 
 $$x'=\frac{x^2-1}{2ix},\qquad y'=-\frac{(1+i)y(x^2+1)}{4x^2}$$
 

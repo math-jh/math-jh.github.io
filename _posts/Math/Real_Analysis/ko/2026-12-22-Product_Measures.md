@@ -124,7 +124,7 @@ $\sigma$-finite measure space $(X,\mathcal{M},\mu)$, $(Y,\mathcal{N},\nu)$와 $\
 3. $f$가 real-valued라 하여도 된다. $f=f^+-f^-$라 하고 $\varphi_\pm(x)=\int_Yf^\pm(x,y)\dd{\nu(y)}$라 하자. 첫째 결과에 의해 $\int_X\varphi_\pm\dd{\mu}\leq\int_{X\times Y}\lvert f\rvert\dd{(\mu\times\nu)}<\infty$이므로 a.e. $\varphi_+$와 $\varphi_-$가 모두 유한하고, 이러한 $x$에 대하여 $f(x,\cdot)\in L^1(\nu)$이고 그 적분은 $\varphi_+(x)-\varphi_-(x)$이다. 첫째 결과를 $f^+$와 $f^-$에 적용한 두 식을 빼면 (3)의 첫째 등식을 얻는다. $y$에 대해서도 같다.
 :::
 
-첫째 결과를 Tonelli의 정리, 셋째 결과를 Fubini의 정리라 부르기도 한다. 실제로는 둘을 함께 사용하는 경우가 많다. 즉 복소함수 $f$에 대하여 $\int_X\int_Y\lvert f\rvert\dd{\nu}\dd{\mu}<\infty$임을 먼저 확인하면, $f$의 적분의 순서를 바꿀 수 있다. [§적분과 수렴정리, ⁋따름정리 17](/ko/math/real_analysis/lebesgue_integration#cor17)은 $Y=\mathbb{N}$이고 $\nu$가 counting measure인 경우이다.
+첫째 결과를 Tonelli의 정리, 셋째 결과를 Fubini의 정리라 부르기도 한다. 실제로는 둘을 함께 사용하는 경우가 많다. 즉 복소함수 $f$에 대하여 $\int_X\int_Y\lvert f\rvert\dd{\nu}\dd{\mu}<\infty$임을 먼저 확인하면, $f$의 적분의 순서를 바꿀 수 있다. $\mu$가 $\sigma$-finite일 때 [§적분과 수렴정리, ⁋따름정리 17](/ko/math/real_analysis/lebesgue_integration#cor17)은 $Y=\mathbb{N}$이고 $\nu$가 counting measure인 경우이다.
 
 ::: 예시 7 (적분가능성)
 $X=Y=\mathbb{N}$이고 $\mu,\nu$가 counting measure라 하자. $f(n,n)=1$, $f(n,n+1)=-1$이고 나머지 값은 $0$인 함수 $f$에 대하여
@@ -157,7 +157,7 @@ $$\int_X\nu(D_x)\dd{\mu(x)}=1,\qquad\int_Y\mu(D^y)\dd{\nu(y)}=0$$
 $f$가 $\mathcal{M}\otimes\mathcal{N}$에 대한 measurable function이라는 가정도 필요하다. 두 반복적분이 모두 정의되고 $f$가 bounded이며 $\mu(X)=\nu(Y)=1$인 경우에도 그러하다.
 
 ::: 예시 9 (Measurability)
-연속체가설을 가정하자. 그럼 $[0,1]$ 위의 well-ordering $\prec$ 중에서 모든 $y\in[0,1]$에 대하여 $\{x\mid x\prec y\}$가 countable set인 것이 존재한다. 이를 보이기 위해 [\[집합론\] §선택공리, ⁋정리 1](/ko/math/set_theory/axiom_of_choice#thm1)에 의해 $[0,1]$ 위의 임의의 well-ordering $\prec'$을 택하자. 모든 $\{x\mid x\prec'y\}$가 countable set이면 이를 그대로 쓰면 된다. 그렇지 않으면 $S=\{x\mid x\prec'y_0\}$이 uncountable인 가장 작은 $y_0$이 존재한다. $S$는 $\mathbb{R}$의 uncountable subset이므로 연속체가설에 의해 $S$와 $[0,1]$ 사이에 전단사함수가 존재하고, $y_0$의 최소성에 의해 $S$의 각 원소보다 작은 원소는 countable개이다. 따라서 이 전단사함수로 $S$의 순서를 $[0,1]$로 옮기면 된다.
+연속체가설, 즉 $\mathbb{R}$의 임의의 uncountable subset과 $\mathbb{R}$ 사이에 전단사함수가 존재한다는 것을 가정하자. 그럼 $[0,1]$ 위의 well-ordering $\prec$ 중에서 모든 $y\in[0,1]$에 대하여 $\{x\mid x\prec y\}$가 countable set인 것이 존재한다. 이를 보이기 위해 [\[집합론\] §선택공리, ⁋정리 1](/ko/math/set_theory/axiom_of_choice#thm1)에 의해 $[0,1]$ 위의 임의의 well-ordering $\prec'$을 택하자. 모든 $\{x\mid x\prec'y\}$가 countable set이면 이를 그대로 쓰면 된다. 그렇지 않으면 $S=\{x\mid x\prec'y_0\}$이 uncountable인 가장 작은 $y_0$이 존재한다. $S$는 $\mathbb{R}$의 uncountable subset이므로 연속체가설에 의해 $S$와 $[0,1]$ 사이에 전단사함수가 존재하고, $y_0$의 최소성에 의해 $S$의 각 원소보다 작은 원소는 countable개이다. 따라서 이 전단사함수로 $S$의 순서를 $[0,1]$로 옮기면 된다.
 
 이제 $E=\{(x,y)\in[0,1]\times[0,1]\mid x\prec y\}$라 하자. 각각의 $y$에 대하여 $E^y$는 countable set이고, 각각의 $x$에 대하여 $E_x=\{y\mid x\prec y\}$는 countable set $\{y\mid y\prec x\}\cup\{x\}$의 여집합이다. 즉 모든 section은 Borel set이고
 

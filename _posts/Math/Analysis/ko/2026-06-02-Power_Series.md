@@ -15,7 +15,7 @@ published: false
 
 ---
 
-수열 $(c_n)$과 점 $a$가 주어졌을 때 $\sum_{n=0}^\infty c_n(x-a)^n$ 꼴의 급수를 *멱급수<sub>power series</sub>*라 한다. 이 글에서 계수 $c_n$과 변수 $x$는 실수이다. 멱급수는 $x$마다 하나의 수열급수이므로 먼저 어떤 $x$에서 수렴하는지가 문제가 되는데, 수렴하는 점들의 집합이 $a$를 중심으로 하는 대칭 구간 모양이라는 것이 이 글의 출발점이다. 이 구간 안에서 멱급수는 균등수렴에 가까운 성질을 가져 polynomial처럼 미분하고 적분할 수 있으며, 그 합은 항상 무한 번 미분가능하다. 이 성질을 가진 함수를 해석함수라 부르고, 무한 번 미분가능한 함수가 모두 해석적인 것은 아님을 마지막에 확인한다. 상극한은 [§상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1){: data-lid="6pijs" }에서, 급수의 비교판정은 [§무한급수와 수렴판정법, ⁋정리 6](/ko/math/analysis/series#thm6){: data-lid="lon7h" }에서 가져온다.
+수열 $(c_n)$과 점 $a$가 주어졌을 때 $\sum_{n=0}^\infty c_n(x-a)^n$ 꼴의 급수를 *멱급수<sub>power series</sub>*라 한다. 이 글에서 계수 $c_n$과 변수 $x$는 실수이다. 멱급수는 $x$마다 하나의 수열급수이므로 먼저 어떤 $x$에서 수렴하는지가 문제가 되는데, 수렴하는 점들의 집합이 $a$를 중심으로 하는 대칭 구간 모양이라는 것이 이 글의 출발점이다. 이 구간 안에서 멱급수는 균등수렴에 가까운 성질을 가져 polynomial처럼 미분하고 적분할 수 있으며, 그 합은 항상 무한 번 미분가능하다. 각 점의 근방에서 멱급수의 합으로 쓰이는 함수를 해석함수라 부르고, 무한 번 미분가능한 함수가 모두 해석적인 것은 아님을 마지막에 확인한다. 상극한은 [§상극한과 하극한, ⁋정의 1](/ko/math/analysis/limsup_and_liminf#def1){: data-lid="6pijs" }에서, 급수의 비교판정은 [§무한급수와 수렴판정법, ⁋정리 6](/ko/math/analysis/series#thm6){: data-lid="lon7h" }에서 가져온다.
 
 ## 수렴반경
 
@@ -24,7 +24,7 @@ published: false
 ::: 정리 1 (Cauchy–Hadamard)
 $L=\limsup_{n\to\infty}\lvert c_n\rvert^{1/n}\in[0,\infty]$라 두고
 
-$$R=\frac{1}{L}\qquad(1/0=\infty,\ 1/\infty=0)$$
+$$R=\frac{1}{L}\qquad(1/0=\infty,\quad 1/\infty=0)$$
 
 으로 정한다. 멱급수 $\sum c_n(x-a)^n$은 $\lvert x-a\rvert<R$이면 절대수렴하고 $\lvert x-a\rvert>R$이면 발산한다. $R$을 이 멱급수의 *수렴반경<sub>radius of convergence</sub>*이라 한다.
 :::
@@ -84,7 +84,7 @@ $\sum c_n(x-a)^n$의 수렴반경이 $R>0$이고 합이 $f$이면 다음이 성�
 ::: 증명
 (1) $x-a$를 곱하거나 나누는 것은 $x\neq a$에서의 수렴 여부를 바꾸지 않으므로, $\sum nc_n(x-a)^n$과 $\sum c_n(x-a)^n/(n+1)$의 수렴반경을 보면 된다. 앞의 것은 $\limsup(n\lvert c_n\rvert)^{1/n}=\limsup n^{1/n}\lvert c_n\rvert^{1/n}$을 정한다. $n^{1/n}\to1$이므로(어떤 $\delta_n\geq0$에 대하여 $n^{1/n}=1+\delta_n$이라 쓰면 $n=(1+\delta_n)^n\geq n(n-1)\delta_n^2/2$에서 $\delta_n^2\leq2/(n-1)$이다) 임의의 $\varepsilon>0$에 대하여 충분히 큰 $n$에서 $(1-\varepsilon)\lvert c_n\rvert^{1/n}\leq n^{1/n}\lvert c_n\rvert^{1/n}\leq(1+\varepsilon)\lvert c_n\rvert^{1/n}$이고, 상극한을 취하면 $L$이 $(1\pm\varepsilon)$배 사이에 놓이므로 $\varepsilon$이 임의라서 $\limsup(n\lvert c_n\rvert)^{1/n}=L$이다. 적분 급수도 $(n+1)^{1/n}=\bigl((n+1)^{1/(n+1)}\bigr)^{(n+1)/n}\to1$이므로 같은 논증으로 $L$이 유지된다.
 
-(2) $\lvert x-a\rvert<R$인 $x$를 잡고 $\lvert x-a\rvert<r<R$인 $r$을 고른다. 구간 $I=(a-r,a+r)$에서 부분합 $s_N$은 polynomial이고, $s_N'$은 도함수 급수의 부분합이다. (1)에 의하여 도함수 급수의 수렴반경이 $R>r$이므로 [정리 2](#thm2){: data-lid="nmox4" }를 도함수 급수에 적용하면 $s_N'$은 $I$에서 균등수렴한다. 한편 $s_N(a)=c_0$은 수렴한다. [§균등수렴, ⁋정리 9](/ko/math/analysis/uniform_convergence#thm9){: data-lid="ij2z6" }에 의하여, 미분가능한 함수열이 한 점에서 수렴하고 도함수열이 구간에서 균등수렴하면 함수열 자신도 균등수렴하며 극한함수는 미분가능하고 그 도함수는 도함수열의 극한이다. 따라서 $I$ 위에서 $f'=\lim s_N'$, 곧 도함수 급수의 합이다.
+(2) $\lvert x-a\rvert<R$인 $x$를 잡고 $\lvert x-a\rvert<r<R$인 $r$을 고른다. 구간 $I=[a-r,a+r]$에서 부분합 $s_N$은 polynomial이고, $s_N'$은 도함수 급수의 부분합이다. (1)에 의하여 도함수 급수의 수렴반경이 $R>r$이므로 [정리 2](#thm2){: data-lid="nmox4" }를 도함수 급수에 적용하면 $s_N'$은 $I$에서 균등수렴한다. 한편 $s_N(a)=c_0$은 수렴한다. [§균등수렴, ⁋정리 9](/ko/math/analysis/uniform_convergence#thm9){: data-lid="ij2z6" }에 의하여, 미분가능한 함수열이 한 점에서 수렴하고 도함수열이 구간에서 균등수렴하면 함수열 자신도 균등수렴하며 극한함수는 미분가능하고 그 도함수는 도함수열의 극한이다. 따라서 $I$ 위에서 $f'=\lim s_N'$, 곧 도함수 급수의 합이다.
 
 (3) 같은 $x$에 대하여 $a$와 $x$를 잇는 닫힌 구간 $J$ 위에서 $s_N\to f$가 균등하므로 [§균등수렴, ⁋정리 6](/ko/math/analysis/uniform_convergence#thm6){: data-lid="zz3v9" }에 의하여 $f$는 $J$에서 연속이고 $\bigl\lvert\int_a^x(f-s_N)\dd{t}\bigr\rvert\leq\varepsilon_N\lvert x-a\rvert\to0$이다. 이때 $\int_a^x s_N\dd{t}=\sum_{n\leq N}c_n(x-a)^{n+1}/(n+1)$이므로 극한을 취하면 된다.
 :::
@@ -164,14 +164,14 @@ $$\sum_{n=0}^\infty\frac{(-1)^n}{n+1}=1-\frac12+\frac13-\cdots=\log2$$
 [정리 6](#thm6){: data-lid="ohz5n" }의 역은 성립하지 않는다. $x\to1^-$일 때 $f(x)$가 극한을 가져도 경계에서 급수가 수렴한다는 보장은 없다.
 
 ::: 예시 8 (Abel 정리의 역이 실패하는 경우)
-$\sum(-1)^nx^n$은 $\lvert x\rvert<1$에서 $f(x)=1/(1+x)$이므로 $x\to1^-$에서 $f(x)\to1/2$로 극한이 존재한다. 그러나 $x=1$에서의 급수 $1-1+1-1+\cdots$는 부분합이 $1,0,1,0,\ldots$이어서 발산한다. 극한값 $1/2$는 어떤 수렴하는 급수의 합도 아니다.
+$\sum(-1)^nx^n$은 $\lvert x\rvert<1$에서 $f(x)=1/(1+x)$이므로 $x\to1^-$에서 $f(x)\to1/2$로 극한이 존재한다. 그러나 $x=1$에서의 급수 $1-1+1-1+\cdots$는 부분합이 $1,0,1,0,\ldots$이어서 발산한다. 극한값 $1/2$는 이 급수의 합이 아니다.
 :::
 
 역이 성립하려면 계수에 조건이 더 필요하다. $nc_n\to0$이면 $f(x)$의 극한이 존재할 때 $\sum c_n$이 수렴한다는 것이 Tauber의 정리이다. [예시 8](#ex8){: data-lid="0aoog" }의 계수 $(-1)^n$은 이 조건을 만족하지 않는다.
 
 ## 해석함수와 중심 이동
 
-[따름정리 5](#cor5){: data-lid="ekh1i" }에 의하여 멱급수의 합은 $C^\infty$이다. 이 성질을 가진 함수의 부류를 이름 붙인다.
+[따름정리 5](#cor5){: data-lid="ekh1i" }에 의하여 멱급수의 합은 $C^\infty$이다. 이제 각 점의 근방에서 멱급수의 합으로 쓰이는 함수에 이름을 붙인다.
 
 ::: 정의 9
 $U\subseteq\mathbb{R}$이 열린집합이고 $f:U\to\mathbb{R}$이라 하자. $a\in U$의 어떤 근방 $(a-\delta,a+\delta)$에서 $f(x)=\sum c_n(x-a)^n$인 멱급수가 있으면 $f$가 $a$에서 *해석적<sub>analytic</sub>*이라 한다. $U$의 모든 점에서 해석적이면 $U$ 위의 *해석함수*라 한다.
@@ -192,7 +192,13 @@ $x-a=(x-b)+(b-a)$로 쓰고 이항정리를 적용하면 $c_n(x-a)^n=\sum_{k=0}^
 
 $$\sum_{n=0}^\infty\sum_{k=0}^n\binom nk\lvert c_n\rvert\lvert b-a\rvert^{n-k}\lvert x-b\rvert^k=\sum_{n=0}^\infty\lvert c_n\rvert\bigl(\lvert b-a\rvert+\lvert x-b\rvert\bigr)^n$$
 
-이고, $\lvert b-a\rvert+\lvert x-b\rvert<R$이므로 [정리 1](#thm1){: data-lid="gsqo6" }에 의하여 유한하다. 따라서 이중급수는 절대수렴하여 더하는 순서를 바꿀 수 있다([§급수의 재배열과 곱](/ko/math/analysis/rearrangements_and_products){: data-lid="ng2ih" }). $k$를 먼저 고정해 $n$으로 더하면 각 $k$에 대하여 $d_k$가 수렴하고 $f(x)=\sum_kd_k(x-b)^k$를 얻는다.
+이고, $\lvert b-a\rvert+\lvert x-b\rvert<R$이므로 [정리 1](#thm1){: data-lid="gsqo6" }에 의하여 유한하다. 이 합에서 $n>N$인 부분을 $\eta_N$이라 하면 $\eta_N\to0$이다.
+
+$d_k$는 $x$에 의존하지 않고, $x=b$이면 보일 식은 $d_0$의 정의이므로 $x\neq b$라 하자. 각 $k$에 대하여 $d_k(x-b)^k$를 정하는 급수의 항은 모두 위 이중급수의 항이므로 이 급수는 절대수렴하고, $(x-b)^k\neq0$이므로 $d_k$도 수렴한다. 이제 $K\geq N$이라 하자. $n\leq N$인 항은 유한개이므로 더하는 순서를 바꿀 수 있고, 그 합은 $\sum_{n\leq N}c_n(x-a)^n$이다. $\sum_{k\leq K}d_k(x-b)^k$는 여기에 $n>N$이고 $k\leq K$인 항들을 더한 것이므로 둘의 차는 $\eta_N$ 이하이다. $f(x)$와 $\sum_{n\leq N}c_n(x-a)^n$의 차도 $\eta_N$ 이하이므로
+
+$$\left\lvert f(x)-\sum_{k=0}^Kd_k(x-b)^k\right\rvert\leq2\eta_N\qquad(K\geq N)$$
+
+이다. $\eta_N\to0$이므로 $f(x)=\sum_kd_k(x-b)^k$를 얻는다.
 :::
 
 [정리 10](#thm10){: data-lid="ppdcu" }의 새 급수는 수렴반경이 $R-\lvert b-a\rvert$ 이상이라는 것만 보장되고, 더 클 수도 있다. 반대로 함수가 $\mathbb{R}$ 전체에서 $C^\infty$이어도 수렴반경이 유한할 수 있다. $1/(1+x^2)=\sum(-1)^nx^{2n}$은 $\lvert x\rvert\geq1$에서 일반항이 $0$으로 가지 않으므로 수렴반경이 $1$이다. 수렴반경은 실수축 위에서 $f$의 매끄러움만으로는 정해지지 않는다.
@@ -204,7 +210,7 @@ $I$가 열린 구간이고 $f$가 $I$ 위의 해석함수이며, 어떤 $x_0\in 
 :::
 
 ::: 증명
-$Z=\{x\in I:\ \text{모든 }n\text{에 대하여 }f^{(n)}(x)=0\}$이라 하자. 각 $f^{(n)}$이 연속이므로 $Z$는 $I$에서 닫혀 있다. $x\in Z$이면 $f$가 $x$에서 해석적이므로 $x$의 근방에서 $f$는 Taylor series $\sum f^{(n)}(x)(t-x)^n/n!=0$과 같고, 그 근방에서 $f$가 항등적으로 $0$이므로 모든 도함수도 $0$이다. 곧 그 근방이 $Z$에 들어가므로 $Z$는 열려 있다. 구간 $I$는 [§연결성과 중간값 정리, ⁋정리 2](/ko/math/analysis/connectedness#thm2){: data-lid="3qwyb" }에 의하여 연결이고 $x_0\in Z$이므로 $Z=I$이다.
+$Z=\{x\in I\mid \text{모든 }n\text{에 대하여 }f^{(n)}(x)=0\}$이라 하자. 각 $f^{(n)}$이 연속이므로 $Z$는 $I$에서 닫혀 있다. $x\in Z$이면 $f$가 $x$에서 해석적이므로 $x$의 근방에서 $f$는 Taylor series $\sum f^{(n)}(x)(t-x)^n/n!=0$과 같고, 그 근방에서 $f$가 항등적으로 $0$이므로 모든 도함수도 $0$이다. 곧 그 근방이 $Z$에 들어가므로 $Z$는 열려 있다. 구간 $I$는 [§연결성과 중간값 정리, ⁋정리 2](/ko/math/analysis/connectedness#thm2){: data-lid="3qwyb" }에 의하여 연결이고 $x_0\in Z$이므로 $Z=I$이다.
 :::
 
 두 해석함수가 어떤 점의 근방에서 일치하면 차 $f-g$에 [명제 11](#prop11){: data-lid="p0gn2" }을 적용하여 구간 전체에서 일치한다.

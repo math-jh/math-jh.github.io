@@ -231,6 +231,8 @@ $$a_\delta(x)\Omega(x,y)=\sum_{\ell(\lambda)\leq n}a_{\lambda+\delta}(x)s_\lambd
 
 ## Hall inner product
 
+[정리 10](#thm10)은 $\Omega(x,y)$를 세 쌍의 basis $(h_\lambda,m_\lambda)$, $(z_\lambda^{-1}p_\lambda,p_\lambda)$, $(s_\lambda,s_\lambda)$로 전개한 것이다. 이 가운데 첫째 쌍이 서로 dual basis가 되도록 bilinear form을 정의하면, 나머지 두 쌍도 이 bilinear form에 대하여 서로 dual이 된다는 것을 보일 수 있다.
+
 ::: 정의 11
 $h_\lambda$들과 $m_\lambda$들이 $\Lambda$의 basis라는 사실을 이용하여, $\Lambda$ 위의 $\mathbb{Z}$-bilinear form을
 

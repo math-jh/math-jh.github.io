@@ -24,7 +24,13 @@ published: false
 열린집합 $\Omega \subseteq \mathbb{C}$ 위의 holomorphic function들의 모임 $\mathcal{F}$가 *normal family<sub>정규족</sub>*라는 것은, $\mathcal{F}$의 임의의 함수열 $(f_n)$이 $\Omega$의 모든 콤팩트 부분집합 위에서 균등수렴하는 부분열 $(f_{n_k})$을 가지는 것을 뜻한다. 그 극한함수가 $\mathcal{F}$에 속할 것까지는 요구하지 않는다.
 :::
 
-콤팩트 집합 위에서의 균등수렴을 보통 *국소균등수렴<sub>locally uniform convergence</sub>*이라 부르며, 이는 $\Omega$의 각 점이 그 위에서 균등수렴이 일어나는 근방을 가진다는 조건과 같다. Holomorphic function 열이 이렇게 국소균등수렴하면 그 극한도 holomorphic이므로, 정규족의 함수열에서 뽑은 부분열의 극한은 언제나 $\Omega$ 위의 holomorphic function이 된다. 정규족의 정의 자체는 추상적이어서 어떤 족이 정규족인지 가려내는 판정법이 필요한데, 그 가장 강력한 형태가 Montel 정리이다. 그것은 함수값이 콤팩트 집합마다 bounded라는 단순한 조건만으로 정규성을 이끌어 낸다. 증명의 두 축은 도함수의 boundedness에서 나오는 동등연속성과, 가산조밀집합 위에서의 대각선논법이다. 먼저 boundedness가 도함수의 boundedness로, 곧 동등연속성으로 옮겨짐을 본다.
+콤팩트 집합 위에서의 균등수렴을 보통 *국소균등수렴<sub>locally uniform convergence</sub>*이라 부르며, 이는 $\Omega$의 각 점이 그 위에서 균등수렴이 일어나는 근방을 가진다는 조건과 같다. Holomorphic function 열이 이렇게 국소균등수렴하면 [§Cauchy 적분공식, ⁋정리 8](/ko/math/complex_analysis/cauchy_integral_formula#thm8)에 의해 그 극한도 holomorphic이므로, 정규족의 함수열에서 뽑은 부분열의 극한은 언제나 $\Omega$ 위의 holomorphic function이 된다. 이때 도함수도 국소균등수렴한다. $f_n$이 $f$로 국소균등수렴하고 $\overline{D(z_0, r)} \subseteq \Omega$이면, $\lvert z - z_0\rvert \leq r/2$에서 [§Cauchy 적분공식, ⁋정리 2](/ko/math/complex_analysis/cauchy_integral_formula#thm2)를 $f_n - f$에 적용하여
+
+$$\lvert f_n'(z) - f'(z)\rvert \leq \frac{4}{r}\sup_{\lvert w - z_0\rvert = r}\lvert f_n(w) - f(w)\rvert$$
+
+를 얻기 때문이다.
+
+정규족의 정의 자체는 추상적이어서 어떤 족이 정규족인지 가려내는 판정법이 필요한데, 그 가장 강력한 형태가 Montel 정리이다. 그것은 함수값이 콤팩트 집합마다 bounded라는 단순한 조건만으로 정규성을 이끌어 낸다. 증명의 두 축은 도함수의 boundedness에서 나오는 동등연속성과, 가산조밀집합 위에서의 대각선논법이다. 먼저 boundedness가 도함수의 boundedness로, 곧 동등연속성으로 옮겨짐을 본다.
 
 ::: 보조정리 2 (국소유계족의 동등연속성)
 $\mathcal{F}$가 열린집합 $\Omega \subseteq \mathbb{C}$ 위의 holomorphic function 족이고 $\Omega$의 각 콤팩트 부분집합 위에서 *국소유계<sub>locally bounded</sub>*하다고 하자. 곧 임의의 콤팩트 집합 $K \subseteq \Omega$에 대하여 어떤 상수 $M_K$가 있어 모든 $f \in \mathcal{F}$과 $z \in K$에서 $\lvert f(z)\rvert \leq M_K$이다. 그러면 $\mathcal{F}$은 $\Omega$의 각 콤팩트 부분집합 위에서 동등연속이다. 곧 임의의 콤팩트 집합 $K \subseteq \Omega$과 $\varepsilon > 0$에 대하여 어떤 $\delta > 0$이 있어, $z, w \in K$이고 $\lvert z - w\rvert < \delta$이면 모든 $f \in \mathcal{F}$에서 $\lvert f(z) - f(w)\rvert < \varepsilon$이다.
@@ -95,7 +101,7 @@ $\Omega \subseteq \mathbb{C}$가 connected open set이고 injective holomorphic 
 :::
 
 ::: 증명
-$f$이 상수가 아니라고 하고 단사임을 보인다. 단사성에 어긋난다고 가정하여, 서로 다른 두 점 $a, b \in \Omega$ ($a \neq b$) 에서 $f(a) = f(b) = c$이라 하자. 두 보조 함수열을 생각한다. 점 $b$을 포함하지 않는 connected open set $\Omega' = \Omega \setminus \{b\}$ 위에서 함수열
+$f$이 상수가 아니라고 하고 단사임을 보인다. 단사성에 어긋난다고 가정하여, 서로 다른 두 점 $a, b \in \Omega$ ($a \neq b$) 에서 $f(a) = f(b) = c$이라 하자. 두 보조 함수열을 생각한다. Connected open set에서 한 점을 빼도 connected이다. 그 점을 지나는 꺾은선을 그 점 둘레의 작은 원을 따라 돌아가도록 바꿀 수 있기 때문이다. 따라서 점 $b$을 포함하지 않는 connected open set $\Omega' = \Omega \setminus \{b\}$ 위에서 함수열
 
 $$g_n(z) = f_n(z) - f_n(b)$$
 
@@ -128,13 +134,13 @@ $f, g : \Omega \rightarrow \mathbb{D}$이 모두 normalization 조건을 만족�
 이제 normalization의 둘째 조건을 쓴다. $g = h \circ f$이므로 [§복소정칙함수, ⁋명제 3](/ko/math/complex_analysis/holomorphic_functions#prop3){: data-lid="ajnuo" }의 연쇄법칙으로 $g'(z_0) = h'(f(z_0))f'(z_0) = h'(0)f'(z_0) = e^{i\theta}f'(z_0)$이다. 가정에서 $f'(z_0) > 0$과 $g'(z_0) > 0$이 모두 양의 실수이므로, $e^{i\theta} = g'(z_0)/f'(z_0)$도 양의 실수이고 절댓값이 $1$이라 $e^{i\theta} = 1$이다. 따라서 $h = \id$이고 $g = f$이다.
 :::
 
-유일성의 논증은 두 normalization 사상의 차이가 원점을 고정하는 automorphism, 곧 회전으로 환원되고, 도함수가 양의 실수라는 조건이 그 회전을 항등으로 못 박음을 보인다. Normalization 조건 $f'(z_0) > 0$은 사상을 회전의 자유도만큼 고정하는 위상고정 장치인 셈이다. 남은 것은 존재성이며, 이를 위해 단위원판으로 가는 injective holomorphic map들의 모임을 도입한다.
+유일성의 논증은 두 normalization 사상의 차이가 원점을 고정하는 automorphism, 곧 회전으로 환원되고, 도함수가 양의 실수라는 조건이 그 회전을 항등으로 못 박음을 보인다. 따라서 normalization 조건 $f'(z_0) > 0$은 $f'(z_0)$의 편각을 고정하여 회전의 자유도를 없앤다. 남은 것은 존재성이며, 이를 위해 단위원판으로 가는 injective holomorphic map들의 모임을 도입한다.
 
 ## 후보족의 비어 있지 않음
 
 존재성 증명의 무대는 다음 함수족이다. $z_0 \in \Omega$을 고정한 채, $\Omega$를 단위원판 안으로 단사로 보내며 $z_0$을 원점으로 옮기는 holomorphic map 전체를 모은다.
 
-$$\mathcal{F} = \{f : \Omega \rightarrow \mathbb{D} \mid f \text{ 정칙},\ f \text{ 단사},\ f(z_0) = 0\}.$$
+$$\mathcal{F} = \{f : \Omega \rightarrow \mathbb{D} \mid f \text{ 정칙}, f \text{ 단사}, f(z_0) = 0\}.$$
 
 이 족 안에서 $\lvert f'(z_0)\rvert$을 최대화하는 원소를 찾고, 그것이 전사임을 보이는 것이 전략이다. 변분이 의미를 가지려면 우선 $\mathcal{F}$이 비어 있지 않아야 하는데, 여기서 단순연결성이 결정적으로 쓰인다. $\Omega$이 $\mathbb{C}$의 진부분집합이라 어떤 점 $a \notin \Omega$이 있고, $\Omega$이 단순연결이라 $z - a$의 holomorphic 제곱근을 $\Omega$ 위에서 뽑을 수 있다. 이 제곱근이 $\mathcal{F}$의 원소를 만드는 씨앗이다.
 
@@ -226,7 +232,7 @@ $$M = \lvert f^\ast{}'(z_0)\rvert = \lvert \Phi'(0)\rvert\lvert h'(z_0)\rvert < 
 이다. 그런데 $h \in \mathcal{F}$이므로 $\lvert h'(z_0)\rvert \leq M$이어야 하는데 이는 $M < \lvert h'(z_0)\rvert \leq M$이라는 모순이다. 따라서 $f^\ast$은 전사이다.
 :::
 
-[정리 8](#thm8){: data-lid="z9awj" }의 전사성 논증이 증명 전체의 정수이다. 극값사상이 한 점 $\alpha$을 놓쳤다고 가정하면, 그 빈자리를 제곱근으로 메워 도함수를 더 키운 새 사상을 만들 수 있는데, 이는 $\lvert f'(z_0)\rvert$이 이미 최대였다는 데 모순이다. 도함수를 키우는 메커니즘은 제곱사상 $w \mapsto w^2$이 단위원판을 자기 자신으로 두 겹 덮으면서 원점 근처를 늘인다는 사실이며, [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="162bh" }이 그 늘림을 정량적으로 $\lvert \Phi'(0)\rvert < 1$로 포착한다. 곧 전사성은 빈틈을 허용하지 않는 극값성의 직접적 귀결이고, 이로써 $f^\ast : \Omega \rightarrow \mathbb{D}$은 holomorphic 전단사사상이다.
+[정리 8](#thm8){: data-lid="z9awj" }의 전사성 논증이 증명 전체의 정수이다. 극값사상이 한 점 $\alpha$을 놓쳤다고 가정하면, 그 빈자리를 제곱근으로 메워 도함수를 더 키운 새 사상을 만들 수 있는데, 이는 $\lvert f'(z_0)\rvert$이 이미 최대였다는 데 모순이다. 도함수를 키우는 메커니즘은 제곱사상 $w \mapsto w^2$을 끼운 $\Phi$가 원점 근처를 줄인다는 사실이며, [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="162bh" }이 이를 정량적으로 $\lvert \Phi'(0)\rvert < 1$로 포착한다. $f^\ast = \Phi \circ h$이므로 제곱근을 거친 $h$의 도함수는 $f^\ast$의 도함수보다 절댓값이 크다. 곧 전사성은 빈틈을 허용하지 않는 극값성의 직접적 귀결이고, 이로써 $f^\ast : \Omega \rightarrow \mathbb{D}$은 holomorphic 전단사사상이다.
 
 이제 [정리 6](#thm6){: data-lid="sy3jw" }의 존재성이 마무리된다. [정리 8](#thm8){: data-lid="8d568" }의 극값사상 $f^\ast$은 $\Omega$를 $\mathbb{D}$ 위로 보내는 holomorphic 전단사사상이고 $f^\ast(z_0) = 0$을 만족한다. 도함수 조건만 맞추면 되는데, $f^\ast{}'(z_0) = \lvert f^\ast{}'(z_0)\rvert e^{i\vartheta}$ ($\vartheta = \arg f^\ast{}'(z_0)$) 으로 적고 회전 $e^{-i\vartheta}$을 합성한 $f = e^{-i\vartheta}f^\ast$을 보면, 이 역시 $\mathbb{D}$로 가는 holomorphic 전단사사상이고 $f(z_0) = 0$이며
 
@@ -235,7 +241,7 @@ $$f'(z_0) = e^{-i\vartheta}f^\ast{}'(z_0) = e^{-i\vartheta}\lvert f^\ast{}'(z_0)
 이라 $f'(z_0) > 0$이다. 따라서 normalization 조건을 만족하는 holomorphic bijection $f : \Omega \rightarrow \mathbb{D}$이 존재하고, 이미 보인 유일성과 합쳐 [정리 6](#thm6){: data-lid="ag68g" }이 증명된다. $\Omega$이 $\mathbb{D}$와 등각동형이라는 결론은 holomorphic bijection $f$이 등각사상이라는 [§등각사상과 Möbius 변환, ⁋명제 3](/ko/math/complex_analysis/conformal_maps#prop3){: data-lid="gkugi" }에서 곧장 따라 나온다.
 
 ::: 참고 9 (경계로의 확장)
-Riemann 사상정리는 conformal isomorphism의 존재만을 단언할 뿐, 그 사상이 영역의 boundary까지 연속적으로 확장되는지는 말하지 않는다. Boundary가 충분히 좋은 경우, 가령 $\partial\Omega$이 Jordan 곡선이면 사상이 closure $\overline{\Omega}$에서 $\overline{\mathbb{D}}$로의 homeomorphism으로 확장된다는 것이 Carathéodory의 정리이지만, 일반적인 단순연결 영역에서는 boundary가 프랙탈처럼 거칠어 그러한 extension이 성립하지 않을 수 있다. 본문의 변분적 증명은 interior에서의 등각동형만을 다루므로 boundary로의 확장과는 무관하게 작동한다.
+Riemann 사상정리는 conformal isomorphism의 존재만을 단언할 뿐, 그 사상이 영역의 boundary까지 연속적으로 확장되는지는 말하지 않는다. Boundary가 충분히 좋은 경우, 가령 $\partial\Omega$이 단순닫힌곡선, 곧 자기 자신과 만나지 않는 닫힌 곡선이면 사상이 closure $\overline{\Omega}$에서 $\overline{\mathbb{D}}$로의 homeomorphism으로 확장된다는 것이 Carathéodory의 정리이지만, 일반적인 단순연결 영역에서는 boundary가 프랙탈처럼 거칠어 그러한 extension이 성립하지 않을 수 있다. 본문의 변분적 증명은 interior에서의 등각동형만을 다루므로 boundary로의 확장과는 무관하게 작동한다.
 :::
 
 [참고 9](#rmk9){: data-lid="y6gqs" }가 강조하듯, 정리의 내용은 철저히 영역 interior에 관한 것이다. 단순연결성이라는 위상적 가정만으로 interior의 등각형이 단위원판 하나로 통일된다는 사실은, complex analysis에서 위상과 등각기하가 맞물리는 가장 깊은 지점 가운데 하나이다. 단순연결이 아닌 영역에서는 사정이 전혀 달라, 가령 환형 영역들은 그 안팎 반지름의 비라는 등각불변량으로 서로 구별되어 단 하나의 표준영역으로 환원되지 않는다.

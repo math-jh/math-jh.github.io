@@ -119,7 +119,7 @@ $$\ell(D)+\ell(K-D)=g+1\tag{1}$$
 
 인 것과 동치이다. $D\sim 0$이거나 $D\sim K$라면 식 (1)은 자명하다. $X$가 hyperelliptic이고 $D\sim rF^\ast(\infty)$, $0\leq r\leq g-1$이라면, $F$에 대응하는 유리형함수 $x$에 대하여 $1,x,\ldots,x^r\in L(rF^\ast(\infty))$이므로 $\ell(D)\geq r+1$이고, 이미 보인 부등식에 의하여 등호가 성립한다.
 
-거꾸로 $D\not\sim 0$, $D\not\sim K$이고 식 (1)이 성립한다 하자. 우선 $X$가 hyperelliptic임을 $\deg D$에 대한 귀납법으로 보인다. $\deg D=2(\ell(D)-1)$은 짝수이고, $D\not\sim 0$이므로 $\deg D\geq 2$이다. $\deg D=2$라면 $\ell(D)=2$이고, $D$와 linearly equivalent한 effective divisor를 $p+q$로 적으면 $\ell(p+q)=2$이므로 [정리 2](#thm2)의 증명에 의하여 $X$는 hyperelliptic이다. $\deg D\geq 4$라 하면 $\ell(D)\geq 3$이다. $\ell(K-D)\geq 1$이고 $D\not\sim K$이므로 $0$이 아닌 effective divisor $E\in\lvert K-D\rvert$가 존재한다. $E(p)\geq 1$인 점 $p$와 $E(q)=0$인 점 $q$를 택하자. $\ell(D-p-q)\geq 1$이므로 $D'(p)\geq 1$, $D'(q)\geq 1$인 $D'\in\lvert D\rvert$가 존재한다. 이제
+거꾸로 $D\not\sim 0$, $D\not\sim K$이고 식 (1)이 성립한다 하자. 우선 $X$가 hyperelliptic임을 $\deg D$에 대한 귀납법으로 보인다. $\deg D=2(\ell(D)-1)$은 짝수이고, $D\not\sim 0$이므로 $\deg D\geq 2$이다. $\deg D=2$라면 $\ell(D)=2$이고, $D$와 linearly equivalent한 effective divisor를 $p+q$로 적으면 $\ell(p+q)=2$이므로 [정리 2](#thm2)의 증명에 의하여 $X$는 hyperelliptic이다. $\deg D\geq 4$라 하면 $\ell(D)\geq 3$이다. $\ell(K-D)\geq 1$이고 $D\not\sim K$이므로 $0$이 아닌 effective divisor $E\in\lvert K-D\rvert$가 존재한다. 이를 이용하여 식 (1)을 만족하고 $0<\deg D''<\deg D$인 divisor $D''$을 만든 뒤 귀납적 가정을 적용하자. $E(p)\geq 1$인 점 $p$와 $E(q)=0$인 점 $q$를 택하자. $\ell(D-p-q)\geq 1$이므로 $D'(p)\geq 1$, $D'(q)\geq 1$인 $D'\in\lvert D\rvert$가 존재한다. 이제
 
 $$D''=\sum_{s\in X}\min(D'(s),E(s))\cdot s,\qquad S=\sum_{s\in X}\max(D'(s),E(s))\cdot s$$
 
@@ -169,7 +169,7 @@ $\Omega^1(X)$의 basis $\omega_1,\ldots,\omega_g$를 고정하고, local coordin
 
 $$W_z=\det\bigl(f_i^{(j-1)}(z)\bigr)_{1\leq i,j\leq g}$$
 
-를 생각하자. 우선 $\ord_p(W_z)=w(p)$임을 보이자. Basis를 바꾸면 $W_z$에는 $0$이 아닌 상수가 곱해지므로, [명제 7](#prop7)에 의하여 $a_i=n_i-1$에 대하여 $\ord_p(\omega_i)=a_i$라 가정할 수 있다. $z(p)=0$이고 $f_i=z^{a_i}+\cdots$라 하면, $W_z$의 $(i,j)$ 성분은 $a_i(a_i-1)\cdots(a_i-j+2)z^{a_i-j+1}$에 order가 더 큰 항들을 더한 것이다. 따라서
+를 생각하자. $\omega=\sum_ic_i\omega_i$가 $\ord_p(\omega)\geq g$를 만족하는 것은 $1\leq j\leq g$에 대하여 $\sum_ic_if_i^{(j-1)}$이 $p$에서 $0$인 것과 같으므로, $0$이 아닌 이러한 $\omega$가 존재하는 것, 즉 $p$가 Weierstrass point인 것은 $W_z$가 $p$에서 $0$인 것과 동치이다. 우선 더 정확히 $\ord_p(W_z)=w(p)$임을 보이자. Basis를 바꾸면 $W_z$에는 $0$이 아닌 상수가 곱해지므로, [명제 7](#prop7)에 의하여 $a_i=n_i-1$에 대하여 $\ord_p(\omega_i)=a_i$라 가정할 수 있다. $z(p)=0$이고 $f_i=z^{a_i}+\cdots$라 하면, $W_z$의 $(i,j)$ 성분은 $a_i(a_i-1)\cdots(a_i-j+2)z^{a_i-j+1}$에 order가 더 큰 항들을 더한 것이다. 따라서
 
 $$W_z=\det\bigl(a_i(a_i-1)\cdots(a_i-j+2)\bigr)_{i,j}\cdot z^{\sum_ia_i-g(g-1)/2}+\cdots$$
 
@@ -278,12 +278,12 @@ $X$를 genus가 $g$인 algebraic curve라 하자.
 
 4. $\varphi_K=[f_0:\cdots:f_3]$이고 $f_i\in L(K)$라 하자. Degree $k$의 homogeneous polynomial $P$를 $P(f_0,\ldots,f_3)$으로 보내는 것은 $L(kK)$로의 선형사상을 정의하고, 그 kernel은 $\varphi_K(X)$에서 $0$인 polynomial들이다. $k=2$라면 정의역의 차원은 $10$이고 $\ell(2K)=12+1-4=9$이므로, $\varphi_K(X)$에서 $0$이고 $0$이 아닌 $P_2$가 존재한다. $P_2$가 두 일차식의 곱이라면 $\mathcal{M}(X)$가 field이므로 둘 중 하나는 $\varphi_K(X)$에서 $0$인데, $f_i$들은 일차독립이므로 이는 불가능하다. 즉 $P_2$는 irreducible이다. $k=3$이라면 정의역의 차원은 $20$이고 $\ell(3K)=18+1-4=15$이므로 kernel의 차원은 $5$ 이상이다. $P_2$의 배수인 degree $3$의 polynomial들의 공간의 차원은 $4$이므로, $P_2$로 나누어떨어지지 않으면서 $\varphi_K(X)$에서 $0$인 $P_3$이 존재한다.
 
-    이제 $P_2$의 배수가 아닌 degree $e$의 homogeneous polynomial $P$에 대하여 $V=\{P_2=P=0\}$이 $\varphi_K(X)$를 포함한다고 하고, 점 $v\in\mathbb{P}^3\setminus\varphi_K(X)$를 고정하자. 다음 두 조건을 만족하는 평면 $H\ni v$가 존재함을 보인다.
+    남은 것은 $P_2$의 유일성과 $\{P_2=P_3=0\}\subseteq\varphi_K(X)$이다. 이들은 $\varphi_K(X)$에서 $0$인 degree $e$의 polynomial $P$에 대하여 $\{P_2=P=0\}$을 평면으로 자른 점의 개수를 $2e$와 비교하여 얻어지며, 전자는 $e=2$, 후자는 $e=3$인 경우이다. 이제 $P_2$의 배수가 아닌 degree $e$의 homogeneous polynomial $P$에 대하여 $V=\{P_2=P=0\}$이 $\varphi_K(X)$를 포함한다고 하고, 점 $v\in\mathbb{P}^3\setminus\varphi_K(X)$를 고정하자. 다음 두 조건을 만족하는 평면 $H\ni v$가 존재함을 보인다.
 
     - $\varphi_K^\ast H$는 서로 다른 $6$개의 점의 합이다.
     - $H\cap V$는 유한집합이다.
 
-    $P_2$가 irreducible이므로 $\{P_2=0\}$은 $\mathbb{P}^3$의 proper subvariety이고, $V$는 다시 그 안의 proper closed subset이다. 따라서 [\[대수다양체\] §차원, ⁋명제 9](/ko/math/algebraic_varieties/dimension#prop9)에 의하여 $V$는 차원이 $1$ 이하인 유한 개의 irreducible closed subset의 합집합이다. $1$차원인 성분마다 $v$와 다른 점을 하나씩 택하고, $v$를 지나고 이 점들을 지나지 않는 평면 $H_1$을 택하자. $\varphi_K(X)\not\subseteq H_1$이므로 $\varphi_K(X)\cap H_1$은 유한하고, 이 점들을 지나지 않으면서 $v$를 지나는 평면 $H_2$를 택할 수 있다. $H_1,H_2$를 정의하는 일차식을 $\lambda_1,\lambda_2$라 하면 $[\lambda_1:\lambda_2]\circ\varphi_K:X\rightarrow\mathbb{P}^1$은 degree $6$의 holomorphic map이고, 그 fiber들은 $a_1\lambda_1+a_2\lambda_2=0$이 정의하는 평면 $H$에 대한 $\varphi_K^\ast H$이다. Branch point는 유한 개이므로 유한 개의 $H$를 제외하면 첫째 조건이 성립한다. 또 $H_1$이 지나지 않는 각각의 점을 지나는 $H$는 하나뿐이므로, 유한 개의 $H$를 더 제외하면 $H$는 $V$의 $1$차원인 성분을 포함하지 않는다. 이 때 같은 명제에 의하여 $H\cap V$는 유한하다.
+    $P_2$가 irreducible이므로 $\{P_2=0\}$은 $\mathbb{P}^3$의 proper subvariety이다. 만일 $P$가 $\{P_2=0\}$ 전체에서 $0$이라면 [\[대수다양체\] §아핀다양체, ⁋정리 10](/ko/math/algebraic_varieties/affine_varieties#thm10)에 의하여 $P_2$가 $P$를 나누어 가정에 모순이므로, $V$는 다시 $\{P_2=0\}$의 proper closed subset이다. $V$를 유한 개의 irreducible closed subset의 합집합으로 나타내면, [\[대수다양체\] §차원, ⁋명제 9](/ko/math/algebraic_varieties/dimension#prop9)에 의하여 이들의 차원은 $1$ 이하이다. $1$차원인 성분마다 $v$와 다른 점을 하나씩 택하고, $v$를 지나고 이 점들을 지나지 않는 평면 $H_1$을 택하자. $\varphi_K(X)\not\subseteq H_1$이므로 $\varphi_K(X)\cap H_1$은 유한하고, 이 점들을 지나지 않으면서 $v$를 지나는 평면 $H_2$를 택할 수 있다. $H_1,H_2$를 정의하는 일차식을 $\lambda_1,\lambda_2$라 하면 $[\lambda_1:\lambda_2]\circ\varphi_K:X\rightarrow\mathbb{P}^1$은 degree $6$의 holomorphic map이고, 그 fiber들은 $a_1\lambda_1+a_2\lambda_2=0$이 정의하는 평면 $H$에 대한 $\varphi_K^\ast H$이다. Branch point는 유한 개이므로 유한 개의 $H$를 제외하면 첫째 조건이 성립한다. 또 $H_1$이 지나지 않는 각각의 점을 지나는 $H$는 하나뿐이므로, 유한 개의 $H$를 더 제외하면 $H$는 $V$의 $1$차원인 성분을 포함하지 않는다. 이 때 같은 명제에 의하여 $H\cap V$는 유한하다.
 
     이러한 $H\cong\mathbb{P}^2$에서 $P_2$와 $P$가 정의하는 두 곡선은 유한 개의 점에서만 만나므로, [\[대수다양체\] §베주 정리, ⁋명제 1](/ko/math/algebraic_varieties/bezout_theorem#prop1)에 의하여 $H\cap V$는 많아야 $2e$개의 점으로 이루어진다. 한편 $\varphi_K$는 단사이므로 $H\cap V$는 $\varphi_K(X)$의 점 $6$개를 포함한다. 따라서 $e=2$일 수 없고, 이는 $P_2$의 유일성이다. $P=P_3$이라면 $2e=6$이므로 $H\cap V\subseteq\varphi_K(X)$이고, 특히 $v\not\in V$이다. $v$는 $\varphi_K(X)$에 속하지 않는 임의의 점이었으므로 $V=\varphi_K(X)$이다.
 :::

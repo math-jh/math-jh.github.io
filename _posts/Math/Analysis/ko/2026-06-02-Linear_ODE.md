@@ -15,7 +15,7 @@ published: false
 
 ---
 
-[§미분방정식의 존재성과 유일성, ⁋정리 4](/ko/math/analysis/existence_uniqueness_ode#thm4){: data-lid="elxwt" }에서 얻은 해는 local solution이다. 비선형 방정식 $y'=y^2$, $y(0)=1$의 해 $y=1/(1-t)$는 [§미분방정식의 존재성과 유일성, ⁋예시 9](/ko/math/analysis/existence_uniqueness_ode#ex9){: data-lid="ee6oq" }에서 보았듯이 $t=1$에서 발산하므로, 우변이 매끄러워도 해가 정의되는 구간은 우변만으로 정해지지 않는다. 이 글에서 다루는 linear system에서는 이런 일이 일어나지 않는다. 계수가 연속인 구간 전체에서 해가 존재하고, 해 전체의 모임은 유한차원 벡터공간이 되어 선형대수로 다룰 수 있다. 아래에서 $\mathbb{K}$는 $\mathbb{R}$ 또는 $\mathbb{C}$이고, $\mathbb{K}^n$에는 Euclidean norm $\lVert\cdot\rVert$를, $n\times n$ 행렬에는 그로부터 유도된 작용소노름 $\lVert A\rVert$를 쓴다. 따라서 $\lVert Ax\rVert\le\lVert A\rVert\lVert x\rVert$이고 $\lVert AB\rVert\le\lVert A\rVert\lVert B\rVert$이다. 벡터값·행렬값 함수의 미분과 적분은 성분별로 정의하며, $\lVert\int f\rVert\le\int\lVert f\rVert$가 성립한다.
+[§미분방정식의 존재성과 유일성, ⁋정리 4](/ko/math/analysis/existence_uniqueness_ode#thm4){: data-lid="elxwt" }에서 얻은 해는 local solution이다. 비선형 방정식 $y'=y^2$, $y(0)=1$의 해 $y=1/(1-t)$는 [§미분방정식의 존재성과 유일성, ⁋예시 9](/ko/math/analysis/existence_uniqueness_ode#ex9){: data-lid="ee6oq" }에서 보았듯이 $t=1$에서 발산하므로, 우변이 매끄러워도 해가 정의되는 구간은 우변만으로 정해지지 않는다. 이 글에서 다루는 linear system에서는 이런 일이 일어나지 않는다. 계수가 연속인 구간 전체에서 해가 존재하고, 해 전체의 모임은 유한차원 벡터공간이 되어 선형대수로 다룰 수 있다. 아래에서 $\mathbb{K}$는 $\mathbb{R}$ 또는 $\mathbb{C}$이고, $\mathbb{K}^n$에는 Euclidean norm $\lVert\cdot\rVert$를, $n\times n$ 행렬에는 그로부터 유도된 작용소노름 $\lVert A\rVert$를 쓴다. 따라서 $\lVert Ax\rVert\le\lVert A\rVert\lVert x\rVert$이고 $\lVert AB\rVert\le\lVert A\rVert\lVert B\rVert$이다. 벡터값·행렬값 함수의 미분과 적분은 성분별로 정의하며, $\alpha<\beta$에 대하여 $\lVert\int_\alpha^\beta f\rVert\le\int_\alpha^\beta\lVert f\rVert$가 성립한다. $f$가 벡터값이면 $v=\int_\alpha^\beta f$에 대하여 $\lVert v\rVert^2=\int_\alpha^\beta\operatorname{Re}\langle f,v\rangle\le\lVert v\rVert\int_\alpha^\beta\lVert f\rVert$이기 때문이고, 행렬값이면 단위벡터 $u$마다 이를 $fu$에 적용하면 된다.
 
 ## 전역 해의 존재
 
@@ -27,7 +27,7 @@ $$x'(t)=A(t)x(t)+b(t)$$
 을 *선형 미분방정식계<sub>linear system</sub>*라 한다. $b\equiv0$이면 *제차<sub>homogeneous</sub>*, 아니면 *비제차*라 한다.
 :::
 
-우변이 $x$에 대해 선형이므로 해의 크기가 우변에 의해 가속되는 일이 없다. 이 사실을 [§미분방정식의 존재성과 유일성, ⁋정리 4](/ko/math/analysis/existence_uniqueness_ode#thm4){: data-lid="s43o0" }의 Picard iteration이 구간 전체에서 수렴한다는 형태로 쓰면 다음을 얻는다.
+우변이 $x$에 대해 선형이므로 $I$의 컴팩트한 부분구간에서 해의 크기는 기껏해야 지수적으로 커지고, 유한한 시각에 발산하지 않는다. 이 사실을 [§미분방정식의 존재성과 유일성, ⁋정리 4](/ko/math/analysis/existence_uniqueness_ode#thm4){: data-lid="s43o0" }의 Picard iteration이 구간 전체에서 수렴한다는 형태로 쓰면 다음을 얻는다.
 
 ::: 정리 2 (전역 존재와 유일성)
 $A$, $b$가 구간 $I$에서 연속이라 하자. 임의의 $t_0\in I$, $x_0\in\mathbb{K}^n$에 대하여 $x(t_0)=x_0$을 만족하는 해 $x:I\to\mathbb{K}^n$이 존재하고, 유일하다.
@@ -84,7 +84,7 @@ $A$가 $I$에서 연속이라 하자.
 (b)의 결론은 서로 다른 함수 $n$개의 일차독립성이 *같은 linear system의 해*라는 조건 아래에서만 한 점에서 판정된다는 뜻이다. 가령 $(t,0)$과 $(0,t)$는 함수로서 일차독립이지만 $t=0$에서는 모두 $0$이므로, 이 둘은 연속계수 linear system의 해가 될 수 없다.
 
 ::: 정의 4 (기본행렬)
-제차계 $x'=A(t)x$의 해 $x_1,\dots,x_n$이 $S$의 기저일 때, 이들을 열로 하는 행렬값 함수 $\Phi=(x_1\ \cdots\ x_n)$을 *기본행렬<sub>fundamental matrix</sub>*이라 한다.
+제차계 $x'=A(t)x$의 해 $x_1,\dots,x_n$이 $S$의 기저일 때, 이들을 열로 하는 행렬값 함수 $\Phi=(x_1,\ldots,x_n)$을 *기본행렬<sub>fundamental matrix</sub>*이라 한다.
 :::
 
 $\Phi$의 각 열이 해이므로 $\Phi'=A\Phi$이다. [정리 3](#thm3){: data-lid="vzzeh" }의 (b)에 의해 모든 $t\in I$에서 $\det\Phi(t)\ne0$이다. 역으로 $\Phi'=A\Phi$를 만족하고 어떤 한 점에서 가역인 행렬값 함수는 기본행렬이다. 제차계의 일반해는 $x(t)=\Phi(t)c$ ($c\in\mathbb{K}^n$)이고, 초기조건 $x(t_0)=x_0$을 만족하는 해는 $\Phi(t)\Phi(t_0)^{-1}x_0$이다.
@@ -96,7 +96,7 @@ $\Phi$의 각 열이 해이므로 $\Phi'=A\Phi$이다. [정리 3](#thm3){: data-
 기본행렬의 행렬식은 $A$의 trace만으로 결정된다.
 
 ::: 정리 5 (Liouville 공식)
-$x_1,\dots,x_n\in S$이고 $W(t)=\det(x_1(t)\ \cdots\ x_n(t))$ (*Wronskian*)이라 하자. 그러면 $W'(t)=\tr A(t)W(t)$이고, 임의의 $t_0\in I$에 대하여
+$x_1,\dots,x_n\in S$이고 $W(t)=\det(x_1(t),\ldots,x_n(t))$ (*Wronskian*)이라 하자. 그러면 $W'(t)=\tr A(t)W(t)$이고, 임의의 $t_0\in I$에 대하여
 
 $$W(t)=W(t_0)\exp\Bigl(\int_{t_0}^t\tr A(s)\dd{s}\Bigr)$$
 
@@ -104,11 +104,11 @@ $$W(t)=W(t_0)\exp\Bigl(\int_{t_0}^t\tr A(s)\dd{s}\Bigr)$$
 :::
 
 ::: 증명
-$\Phi=(x_1\ \cdots\ x_n)$이라 하고 $\varphi_i$를 $\Phi$의 $i$번째 행이라 하자. [\[선형대수학\] §행렬식, ⁋정의 4](/ko/math/linear_algebra/determinant#def4){: data-lid="tx4gk" }에 의해 행렬식은 각 행에 대해 선형이므로 곱의 미분법칙에 의해
+$\Phi=(x_1,\ldots,x_n)$이라 하고 $\varphi_i$를 $\Phi$의 $i$번째 행이라 하자. [\[선형대수학\] §행렬식, ⁋정의 4](/ko/math/linear_algebra/determinant#def4){: data-lid="tx4gk" }에 의해 행렬식은 열벡터들의 alternating multilinear map이고, [\[선형대수학\] §행렬식의 존재성과 유일성, ⁋따름정리 3](/ko/math/linear_algebra/existence_and_uniqueness_of_determinant#cor3)에 의해 $\det\Phi^t=\det\Phi$이므로 행벡터들에 대해서도 그러하다. 따라서 곱의 미분법칙에 의해
 
 $$W'=\sum_{i=1}^n\det(\varphi_1,\dots,\varphi_i',\dots,\varphi_n)$$
 
-이다. $\Phi'=A\Phi$의 $i$번째 행은 $\varphi_i'=\sum_ja_{ij}\varphi_j$이다. 이를 $i$번째 항에 넣어 전개하면 $j\ne i$인 항에는 같은 행 $\varphi_j$가 두 번 나타나 [\[선형대수학\] §행렬식, ⁋명제 3](/ko/math/linear_algebra/determinant#prop3){: data-lid="ozp7x" }에 의하여 행렬식이 $0$이 되고, $j=i$인 항만 $a_{ii}W$로 남는다. 따라서 $W'=\sum_ia_{ii}W=\tr A\cdot W$이다.
+이다. $\Phi'=A\Phi$의 $i$번째 행은 $\varphi_i'=\sum_ja_{ij}\varphi_j$이다. 이를 $i$번째 항에 넣어 전개하면 $j\ne i$인 항에는 같은 행 $\varphi_j$가 두 번 나타나 [\[선형대수학\] §행렬식, ⁋정의 2](/ko/math/linear_algebra/determinant#def2){: data-lid="ozp7x" }에 의하여 행렬식이 $0$이 되고, $j=i$인 항만 $a_{ii}W$로 남는다. 따라서 $W'=\sum_ia_{ii}W=\tr A\cdot W$이다.
 
 이제 $\bigl(W(t)e^{-\int_{t_0}^t\tr A}\bigr)'=(W'-\tr A\cdot W)e^{-\int_{t_0}^t\tr A}=0$이므로 $We^{-\int_{t_0}^t\tr A}$는 상수이고, $t=t_0$에서의 값이 $W(t_0)$이다.
 :::
@@ -175,7 +175,7 @@ $$F'=Ae^{tA}e^{tB}+e^{tA}Be^{tB}=(A+B)F$$
 (d) 열 $e^{tA}e_j$는 미분 공식에 의해 해이고, $t=0$에서 $e_j$이므로 일차독립이다. 해의 공식은 $\Phi=e^{tA}$를 [정리 6](#thm6){: data-lid="i7ozd" }에 넣고 (a)에 의해 $\Phi(t)\Phi(s)^{-1}=e^{tA}e^{-sA}=e^{(t-s)A}$를 쓴 것이다.
 :::
 
-스칼라의 지수법칙에서 교환 조건이 빠지면 성립하지 않는다. 또 $e^{tA}$의 성분은 $e^{ta_{ij}}$가 아니다. 두 가지는 모두 흔한 오류이다.
+스칼라의 지수법칙에서 교환 조건이 빠지면 일반적으로 성립하지 않는다. 또 $e^{tA}$의 성분은 $e^{ta_{ij}}$가 아니다. 두 가지는 모두 흔한 오류이다.
 
 ::: 예시 9 (교환하지 않는 경우)
 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$이라 하자. $A^2=B^2=0$이므로 $e^A=I+A$, $e^B=I+B$이고
@@ -185,7 +185,7 @@ $$e^Ae^B=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix
 이다. 반면 $S=A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$는 $S^2=I$이므로 $S^{2m}=I$, $S^{2m+1}=S$이고 $e^{A+B}=\cosh(1)I+\sinh(1)S$이다. 이 행렬의 대각성분은 $\cosh(1)<2$이므로 $e^{A+B}\ne e^Ae^B$이다.
 :::
 
-같은 이유로 $A(t)$가 $t$에 따라 변하는 경우 $x(t)=\exp\bigl(\int_{t_0}^tA\bigr)x_0$는 일반적으로 해가 아니다. $\frac{d}{\dd{t}}e^{B(t)}=B'(t)e^{B(t)}$는 $B'$이 $B$와 교환할 때만 성립한다.
+같은 이유로 $A(t)$가 $t$에 따라 변하는 경우 $x(t)=\exp\bigl(\int_{t_0}^tA\bigr)x_0$는 일반적으로 해가 아니다. $\frac{d}{\dd{t}}e^{B(t)}=B'(t)e^{B(t)}$는 $B'$이 $B$와 교환하면 성립하지만 일반적으로는 성립하지 않는다.
 
 ## Jordan canonical form을 이용한 계산
 

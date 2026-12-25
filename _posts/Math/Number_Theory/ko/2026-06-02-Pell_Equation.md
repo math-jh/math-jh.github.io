@@ -23,23 +23,27 @@ published: false
 
 수 $\alpha=x+y\sqrt{d}$ ($x,y\in\mathbb{Z}$) 전체를 $\mathbb{Z}[\sqrt{d}]$로 쓴다. $\sqrt{d}$가 무리수이므로 $\alpha$를 이렇게 적는 방법은 하나뿐이다. $\alpha$의 켤레를 $\overline{\alpha}=x-y\sqrt{d}$, norm을 $N(\alpha)=\alpha\overline{\alpha}=x^2-dy^2$으로 쓰면, $\alpha\mapsto\overline{\alpha}$는 $\mathbb{Q}(\sqrt{d})$의 덧셈과 곱셈을 보존하므로 $N(\alpha\beta)=N(\alpha)N(\beta)$이다. 따라서 $x^2-dy^2=1$의 해는 $N(\alpha)=1$인 $\alpha\in\mathbb{Z}[\sqrt{d}]$와 일대일로 대응하고, 두 해의 곱은 다시 해이다. $N(\alpha)=1$이면 $\alpha^{-1}=\overline{\alpha}$이므로 해의 역도 해이다.
 
-$N(\alpha)=1$이고 $\alpha>1$이면 $0<\overline{\alpha}=\alpha^{-1}<1$이므로 $x=(\alpha+\overline{\alpha})/2>0$이고 $y=(\alpha-\overline{\alpha})/(2\sqrt{d})>0$이다. 거꾸로 $x,y\geq 1$인 해는 $\alpha>1$이다. 이런 해를 *양의 해*라 부른다. 해 $(x,y)$가 주어지면 $x+y\sqrt{d}$, $x-y\sqrt{d}$, $-x+y\sqrt{d}$, $-x-y\sqrt{d}$가 각각 $\alpha$, $\alpha^{-1}$, $-\alpha^{-1}$, $-\alpha$에 해당하므로, 모든 해는 양의 해의 값 $\beta>1$에 대한 $\pm\beta^{\pm 1}$ 꼴이다. $N(\alpha)=-1$인 경우에도 같은 방식으로 $\overline{\alpha}=-\alpha^{-1}$이고, $\alpha>1$이면 $x=(\alpha-\alpha^{-1})/2>0$, $y=(\alpha+\alpha^{-1})/(2\sqrt{d})>0$이다.
+$N(\alpha)=1$이고 $\alpha>1$이면 $0<\overline{\alpha}=\alpha^{-1}<1$이므로 $x=(\alpha+\overline{\alpha})/2>0$이고 $y=(\alpha-\overline{\alpha})/(2\sqrt{d})>0$이다. 거꾸로 $x,y\geq 1$인 해는 $\alpha>1$이다. 이런 해를 *양의 해*라 부른다. 해 $(x,y)$가 주어지면 $x+y\sqrt{d}$, $x-y\sqrt{d}$, $-x+y\sqrt{d}$, $-x-y\sqrt{d}$가 각각 $\alpha$, $\alpha^{-1}$, $-\alpha^{-1}$, $-\alpha$에 해당하므로, 자명하지 않은 모든 해는 양의 해의 값 $\beta>1$에 대한 $\pm\beta^{\pm 1}$ 꼴이다. $N(\alpha)=-1$인 경우에도 같은 방식으로 $\overline{\alpha}=-\alpha^{-1}$이고, $\alpha>1$이면 $x=(\alpha-\alpha^{-1})/2>0$, $y=(\alpha+\alpha^{-1})/(2\sqrt{d})>0$이다.
 
 ## 연분수 전개의 보조 성질
 
 $\sqrt{d}$의 연분수 전개를 $x_0=\sqrt{d}$, $a_k=\lfloor x_k\rfloor$, $x_{k+1}=1/(x_k-a_k)$로 쓰고, 점근분수를 $p_k/q_k=[a_0;a_1,\ldots,a_k]$로 쓴다. 다음 두 사실을 쓴다. 첫째, [§연분수, ⁋명제 3](/ko/math/number_theory/continued_fractions#prop3){: data-lid="jbi3y" }에서 보인 대로 $p_{-1}=1$, $p_0=a_0$, $q_{-1}=0$, $q_0=1$과 점화식 $p_k=a_kp_{k-1}+p_{k-2}$, $q_k=a_kq_{k-1}+q_{k-2}$ 아래 $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$이 성립한다. 특히 $p_k/q_k$는 기약분수이고 $q_k\geq q_{k-1}$이다. 둘째, [§연분수, ⁋명제 5](/ko/math/number_theory/continued_fractions#prop5){: data-lid="hkdch" }에서 보인 대로 무리수 $\alpha$의 전개에서 $k\geq 1$에 대해 $\alpha=(x_kp_{k-1}+p_{k-2})/(x_kq_{k-1}+q_{k-2})$이다.
 
-먼저 $\sqrt{d}$의 완전 몫 $x_k$의 구조를 정리한다. $\overline{x_k}$는 $x_k\in\mathbb{Q}(\sqrt{d})$의 켤레이다.
+먼저 $\sqrt{d}$의 완전 몫, 곧 위의 식 $x_{k+1}=1/(x_k-a_k)$로 정의된 $x_k$의 구조를 정리한다. $\overline{x_k}$는 $x_k\in\mathbb{Q}(\sqrt{d})$의 켤레이다.
 
 ::: 보조정리 1
 정수 $P_k,Q_k$가 존재하여 $x_k=(P_k+\sqrt{d})/Q_k$이고, $(P_0,Q_0)=(0,1)$,
+
 $$P_{k+1}=a_kQ_k-P_k,\qquad Q_{k+1}=\frac{d-P_{k+1}^2}{Q_k}$$
+
 이다. 또 $k\geq 1$이면 $x_k>1$, $-1<\overline{x_k}<0$, $0<Q_k<2\sqrt{d}$, $-\sqrt{d}<P_k<\sqrt{d}$이다.
 :::
 
 ::: 증명
 $k$에 대한 귀납으로 $x_k=(P_k+\sqrt{d})/Q_k$이고 $Q_k\mid d-P_k^2$임을 보인다. $k=0$은 자명하다. $x_k$가 이 꼴이면
+
 $$x_{k+1}=\frac{1}{x_k-a_k}=\frac{Q_k}{\sqrt{d}-P_{k+1}}=\frac{Q_k(\sqrt{d}+P_{k+1})}{d-P_{k+1}^2}$$
+
 이다. 여기서 $P_{k+1}=a_kQ_k-P_k$로 놓았다. $P_{k+1}\equiv-P_k\pmod{Q_k}$이므로 $d-P_{k+1}^2\equiv d-P_k^2\equiv 0\pmod{Q_k}$이고, 따라서 $Q_{k+1}=(d-P_{k+1}^2)/Q_k$는 정수이다. 또 $Q_{k+1}Q_k=d-P_{k+1}^2$이므로 $Q_{k+1}\mid d-P_{k+1}^2$이다.
 
 부등식을 보인다. $k\geq 1$이면 $x_k=1/(x_{k-1}-a_{k-1})>1$이다. 켤레를 취하면 $\overline{x_{k+1}}=1/(\overline{x_k}-a_k)$이다. $\overline{x_0}=-\sqrt{d}<0$이고, $\overline{x_k}<0$이면 $a_k\geq 1$이므로 $\overline{x_k}-a_k<-1$이고 $\overline{x_{k+1}}\in(-1,0)$이다. 따라서 모든 $k\geq 1$에서 $-1<\overline{x_k}<0$이다. 이제 $x_k-\overline{x_k}=2\sqrt{d}/Q_k$인데, $k\geq 1$에서 좌변은 $1$보다 크므로 $Q_k>0$이고 $Q_k<2\sqrt{d}$이다. 마지막으로 $P_k+\sqrt{d}=Q_kx_k>0$이고 $P_k-\sqrt{d}=Q_k\overline{x_k}<0$이므로 $-\sqrt{d}<P_k<\sqrt{d}$이다.
@@ -53,11 +57,17 @@ $Q_k$는 점근분수의 norm과 직접 연결된다.
 
 ::: 증명
 $\sqrt{d}=(x_kp_{k-1}+p_{k-2})/(x_kq_{k-1}+q_{k-2})$의 분모를 없애고 $Q_k$를 곱한 뒤 $Q_kx_k=P_k+\sqrt{d}$를 대입하면
+
 $$\sqrt{d}\bigl(P_kq_{k-1}+Q_kq_{k-2}+\sqrt{d}q_{k-1}\bigr)=P_kp_{k-1}+Q_kp_{k-2}+\sqrt{d}p_{k-1}$$
+
 이다. $\sqrt{d}$가 무리수이고 $P_k,Q_k,p_i,q_i$가 정수이므로 유리수 부분과 $\sqrt{d}$의 계수를 따로 비교할 수 있어
+
 $$dq_{k-1}=P_kp_{k-1}+Q_kp_{k-2},\qquad p_{k-1}=P_kq_{k-1}+Q_kq_{k-2}$$
+
 를 얻는다. 첫째 식에 $q_{k-1}$, 둘째 식에 $p_{k-1}$을 곱해 빼면
+
 $$p_{k-1}^2-dq_{k-1}^2=Q_k\bigl(p_{k-1}q_{k-2}-p_{k-2}q_{k-1}\bigr)=Q_k(-1)^{k-2}=(-1)^kQ_k$$
+
 이다.
 :::
 
@@ -75,7 +85,7 @@ $Q_k=1$인 $k\geq 1$이 존재한다. 그런 가장 작은 $k$를 $\ell$이라 �
 $\ell$을 $Q_k=1$인 가장 작은 $k\geq 1$이라 하면, 위에서 $a_\ell=2a_0$이고 $x_{j+\ell}=x_j$ ($j\geq 1$)이다. 따라서 $Q_{j+\ell}=Q_j$이고 귀납적으로 $Q_{m\ell}=Q_\ell=1$이다. 거꾸로 $Q_k=1$이고 $k=m\ell+r$ ($0\leq r<\ell$)이면, $r>0$일 때 $x_k=x_r$이어서 $Q_r=1$이 되고 $\ell$의 최소성에 모순이므로 $r=0$이다.
 :::
 
-[보조정리 3](#lem3){: data-lid="yg3cj" }에서 $\sqrt{d}=[a_0;\overline{a_1,\ldots,a_{\ell-1},2a_0}]$이고 $\ell$은 최소 주기이다. 이 증명이 $\sqrt{d}$의 전개가 순환함을 보여 주므로 [§연분수, ⁋정리 11](/ko/math/number_theory/continued_fractions#thm11){: data-lid="zb0yv" }을 따로 인용할 필요가 없다.
+[보조정리 3](#lem3){: data-lid="yg3cj" }에서 $\sqrt{d}=[a_0;\overline{a_1,\ldots,a_{\ell-1},2a_0}]$이고 $\ell$은 최소 주기이다. 실제로 $a_1,a_2,\ldots$의 주기가 $m$이면 $x_1=x_{m+1}$이고, 위의 존재 증명에서와 같이 $Q_m=1$이므로 $\ell\mid m$이다. 이 증명이 $\sqrt{d}$의 전개가 순환함을 보여 주므로 [§연분수, ⁋정리 11](/ko/math/number_theory/continued_fractions#thm11){: data-lid="zb0yv" }을 따로 인용할 필요가 없다.
 
 ::: 예시 4
 $d=14$이면 $a_0=3$이고 $(P_0,Q_0)=(0,1)$에서 [보조정리 1](#lem1){: data-lid="r5b33" }의 점화식을 따라 계산한다. $P_1=3$, $Q_1=(14-9)/1=5$이고 $x_1=(3+\sqrt{14})/5\approx 1.35$이므로 $a_1=1$이다. $P_2=1\cdot 5-3=2$, $Q_2=(14-4)/5=2$이고 $x_2=(2+\sqrt{14})/2\approx 2.87$이므로 $a_2=2$이다. $P_3=2\cdot 2-2=2$, $Q_3=(14-4)/2=5$이고 $x_3=(2+\sqrt{14})/5\approx 1.15$이므로 $a_3=1$이다. $P_4=1\cdot 5-2=3$, $Q_4=(14-9)/5=1$이므로 $\ell=4$이고 $a_4=6=2a_0$이다. 즉 $\sqrt{14}=[3;\overline{1,2,1,6}]$이다. 점근분수는 $3/1$, $4/1$, $11/3$, $15/4$이고, [보조정리 2](#lem2){: data-lid="zzjbu" }에 따라 $p_{k-1}^2-14q_{k-1}^2$은 차례로 $-5$, $2$, $-5$, $1$이다. 실제로 $9-14=-5$, $16-14=2$, $121-126=-5$, $225-224=1$이다.
@@ -90,8 +100,10 @@ $d$가 제곱수가 아닌 양의 정수이고 $\ell$이 $\sqrt{d}$의 연분수
 ::: 증명
 $\ell\mid k$이면 [보조정리 3](#lem3){: data-lid="xx88g" }에서 $Q_k=1$이므로 [보조정리 2](#lem2){: data-lid="3vxfn" }에서 $p_{k-1}^2-dq_{k-1}^2=(-1)^k$이다.
 
-거꾸로 양의 정수 $x,y$가 $x^2-dy^2=\pm 1$을 만족한다고 하자. 식에서 $\gcd(x,y)=1$이다. 먼저 $x+y\sqrt{d}>2y$임을 보인다. 부호가 $+1$이면 $x>y\sqrt{d}>y$이다. 부호가 $-1$이면 $x^2=dy^2-1\geq 2y^2-1\geq y^2$이므로 $x\geq y$이다. 어느 경우든 $x+y\sqrt{d}>y+y\sqrt{2}>2y$이다. 따라서
+거꾸로 양의 정수 $x,y$가 $x^2-dy^2=\pm 1$을 만족한다고 하자. 식에서 $\gcd(x,y)=1$이다. 먼저 $x+y\sqrt{d}>2y$임을 보인다. 부호가 $+1$이면 $x>y\sqrt{d}>y$이다. 부호가 $-1$이면 $x^2=dy^2-1\geq 2y^2-1\geq y^2$이므로 $x\geq y$이다. 어느 경우든 $x+y\sqrt{d}\geq y+y\sqrt{2}>2y$이다. 따라서
+
 $$\left\lvert\frac{x}{y}-\sqrt{d}\right\rvert=\frac{\lvert x^2-dy^2\rvert}{y(x+y\sqrt{d})}<\frac{1}{2y^2}$$
+
 이고, [§연분수, ⁋정리 8](/ko/math/number_theory/continued_fractions#thm8){: data-lid="nxjwt" }에 의하여 $x/y$는 $\sqrt{d}$의 점근분수 $p_j/q_j$ ($j\geq 0$)이다. $x/y$와 $p_j/q_j$가 모두 분모가 양수인 기약분수이므로 $x=p_j$, $y=q_j$이다. $k=j+1$로 두면 [보조정리 2](#lem2){: data-lid="yo2cm" }에서 $(-1)^kQ_k=x^2-dy^2=\pm 1$이고 $Q_k>0$이므로 $Q_k=1$이다. [보조정리 3](#lem3){: data-lid="n71vj" }에서 $\ell\mid k$이고, 부호는 $(-1)^k$이다.
 :::
 
@@ -108,11 +120,13 @@ $\varepsilon=x_1+y_1\sqrt{d}$가 fundamental solution이면 $x^2-dy^2=1$의 정�
 ::: 증명
 $N(\varepsilon^n)=1$이므로 $\pm\varepsilon^n$은 해이다. $\varepsilon>1$이므로 $\varepsilon^n$은 $n$에 대해 강증가하여 표현은 유일하다.
 
-$\alpha>1$인 해 $\alpha$가 $\varepsilon$의 거듭제곱임을 보인다. $\varepsilon^n\leq\alpha<\varepsilon^{n+1}$인 정수 $n\geq 1$이 있다. 이때 $\beta=\alpha\varepsilon^{-n}=\alpha\overline{\varepsilon}^{n}$은 $\mathbb{Z}[\sqrt{d}]$의 원소이고 $N(\beta)=1$이며 $1\leq\beta<\varepsilon$이다. $\beta>1$이면 $\beta$는 $\varepsilon$보다 작은 양의 해가 되어 $\varepsilon$의 최소성에 모순이므로 $\beta=1$이고 $\alpha=\varepsilon^n$이다. 앞 절에서 모든 해는 양의 해의 값 $\beta>1$에 대한 $\pm\beta^{\pm 1}$이었고, $\beta=1$인 해는 $\pm 1$이므로 모든 해는 $\pm\varepsilon^n$ ($n\in\mathbb{Z}$)이다.
+$\alpha>1$인 해 $\alpha$가 $\varepsilon$의 거듭제곱임을 보인다. $\varepsilon^n\leq\alpha<\varepsilon^{n+1}$인 정수 $n\geq 1$이 있다. 이때 $\beta=\alpha\varepsilon^{-n}=\alpha\overline{\varepsilon}^{n}$은 $\mathbb{Z}[\sqrt{d}]$의 원소이고 $N(\beta)=1$이며 $1\leq\beta<\varepsilon$이다. $\beta>1$이면 $\beta$는 $\varepsilon$보다 작은 양의 해가 되어 $\varepsilon$의 최소성에 모순이므로 $\beta=1$이고 $\alpha=\varepsilon^n$이다. 앞 절에서 자명하지 않은 모든 해는 양의 해의 값 $\beta>1$에 대한 $\pm\beta^{\pm 1}$이었고, 자명한 해의 값은 $\pm 1=\pm\varepsilon^0$이므로 모든 해는 $\pm\varepsilon^n$ ($n\in\mathbb{Z}$)이다.
 :::
 
 양의 해는 $n\geq 1$에 대한 $x_n+y_n\sqrt{d}=\varepsilon^n$이므로 $\varepsilon^{n+1}=(x_1+y_1\sqrt{d})(x_n+y_n\sqrt{d})$를 전개해 $\sqrt{d}$의 계수를 비교하면
+
 $$x_{n+1}=x_1x_n+dy_1y_n,\qquad y_{n+1}=x_1y_n+y_1x_n$$
+
 을 얻는다. $d=14$이면 $(15,4)$에서 $(15\cdot 15+14\cdot 4\cdot 4,\ 2\cdot 15\cdot 4)=(449,120)$이 되고, 이는 [정리 5](#thm5){: data-lid="rqpyi" }의 $k=8$ 점근분수 $p_7/q_7$이다.
 
 ## 음의 펠 방정식
@@ -146,7 +160,9 @@ fundamental solution의 크기는 $d$에 대해 규칙적으로 증가하지 않
 
 ::: 예시 9
 $d=61$이면 $a_0=7$이고 $\sqrt{61}=[7;\overline{1,4,3,1,2,2,1,3,4,1,14}]$이며 $\ell=11$로 홀수이다. [정리 7](#thm7){: data-lid="g92sc" }에서 $x^2-61y^2=-1$은 풀리고, $k=11$의 점근분수가 $\eta=29718+3805\sqrt{61}$을 준다. 실제로 $29718^2-61\cdot 3805^2=-1$이다. fundamental solution는 $\eta^2$이므로
+
 $$x_1=29718^2+61\cdot 3805^2=1766319049,\qquad y_1=2\cdot 29718\cdot 3805=226153980$$
+
 이고, $1766319049^2-61\cdot 226153980^2=1$이다. 이 값은 $k=22$의 점근분수 $p_{21}/q_{21}$이다. $\ell=11$이 홀수이므로 부호 $+1$은 $k=22$에서야 처음 나타나고, $\eta$ 자체도 $x$좌표가 $3$만 정도이다. $x^2-61y^2=1$을 작은 $y$부터 대입해서 풀려 하면 $y$가 $2$억을 넘을 때까지 해가 나오지 않는다.
 :::
 

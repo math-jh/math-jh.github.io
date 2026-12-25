@@ -158,7 +158,7 @@ $M$이 connected compact manifold이고 $f:M\rightarrow\mathbb{R}$이 Morse func
 :::
 
 ::: 예시 9
-$S^3$을 크기가 $1$인 quaternion들의 group으로 보자. $S^3$의 원소에 의한 conjugation은 순허수 quaternion들의 공간 $\mathbb{R}^3$에 회전으로 작용하고, 이는 kernel이 $\{\pm 1\}$인 전사 group homomorphism $S^3\rightarrow\mathrm{SO}(3)$을 준다. 정이십면체를 보존하는 회전들의 group은 alternating group $A_5$와 isomorphic하고, 이 group의 $S^3$에서의 preimage를 $\Gamma$라 하자. $\Gamma$는 원소가 $120$개인 group이다.
+$S^3$을 크기가 $1$인 quaternion들의 group으로 보자. $S^3$의 원소는 크기가 $1$인 순허수 quaternion $u$에 대하여 $\cos\theta+u\sin\theta$의 꼴이고, 이에 의한 conjugation은 순허수 quaternion들의 공간 $\mathbb{R}^3$에서 $u$를 축으로 하는 각도 $2\theta$의 회전이다. 따라서 conjugation은 kernel이 $\{\pm 1\}$인 전사 group homomorphism $S^3\rightarrow\mathrm{SO}(3)$을 준다. 한편 정이십면체를 보존하는 회전은 $60$개이고, identity가 아닌 것들은 마주 보는 두 모서리의 중점, 두 면의 중심, 두 꼭짓점을 지나는 축에 대한 order $2,3,5$의 회전이다. 정이십면체의 모서리의 중점 $30$개는 서로 수직인 세 직선 위에 놓인 여섯 개씩 다섯 묶음으로 나누어지고, 위의 회전들은 이 다섯 묶음에 차례대로 서로소인 두 transposition의 곱, $3$-cycle, $5$-cycle로 작용한다. 따라서 정이십면체를 보존하는 회전들의 group은 alternating group $A_5$와 isomorphic하다. 이 group의 $S^3$에서의 preimage를 $\Gamma$라 하자. $\Gamma$는 원소가 $120$개인 group이다.
 
 우선 $\Gamma$의 commutator subgroup $\Gamma'$이 $\Gamma$ 자신임을 보이자. $A_5$는 non-abelian simple group이므로 ([\[군론\] §대칭군, ⁋예시 13](/ko/math/group_theory/symmetric_groups#ex13)) 그 commutator subgroup은 $A_5$이고, 따라서 $\Gamma'\rightarrow A_5$는 전사이다. 만일 $\Gamma'\neq\Gamma$라면 $\Gamma'$은 $-1$을 포함하지 않고 $\Gamma'\cong A_5$이다. 그런데 $A_5$는 order가 $2$인 원소를 갖지만, $x^2=1$이면 $(x-1)(x+1)=0$이므로 $S^3$에서 order가 $2$인 원소는 $-1$뿐이다. 이는 모순이다.
 

@@ -115,7 +115,7 @@ $$\mu(E)=\inf\{\mu(V)\mid E\subseteq V\text{ open}\}\tag{2}$$
 
 $$\mu(E)=\sup\{\mu(K)\mid K\subseteq E\text{ compact}\}$$
 
-인 $E\subseteq X$들의 모임이라 하고, 모든 compact set $K$에 대하여 $E\cap K\in\mathcal{M}_F$인 $E\subseteq X$들의 모임을 $\mathcal{M}$이라 하자. 조건 3은 (2)에 의해 성립한다. 또 $\mu(E)=0$이면 $E$의 모든 subset $A$에 대하여 $\mu(A)=0$이고 따라서 $A\in\mathcal{M}_F$이며, 같은 이유로 $A\cap K\in\mathcal{M}_F$이므로 $A\in\mathcal{M}$이다. 즉 $\mu$가 $\mathcal{M}$ 위의 measure임을 보이면 조건 5도 성립한다.
+인 $E\subseteq X$들의 모임이라 하자. $\mu(X)=\infty$이면 $X\notin\mathcal{M}_F$이므로 $\mathcal{M}_F$는 $\sigma$-algebra가 아니다. 그래서 조건을 compact set과의 교집합으로 옮겨, 모든 compact set $K$에 대하여 $E\cap K\in\mathcal{M}_F$인 $E\subseteq X$들의 모임을 $\mathcal{M}$이라 하자. 조건 3은 (2)에 의해 성립한다. 또 $\mu(E)=0$이면 $E$의 모든 subset $A$에 대하여 $\mu(A)=0$이고 따라서 $A\in\mathcal{M}_F$이며, 같은 이유로 $A\cap K\in\mathcal{M}_F$이므로 $A\in\mathcal{M}$이다. 즉 $\mu$가 $\mathcal{M}$ 위의 measure임을 보이면 조건 5도 성립한다.
 
 **1단계.** 임의의 $E_1,E_2,\ldots\subseteq X$에 대하여 $\mu(\bigcup E_i)\leq\sum\mu(E_i)$이다.
 

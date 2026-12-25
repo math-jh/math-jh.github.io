@@ -189,7 +189,7 @@ $$h' = \min\Bigl(\frac{a}{2}, \frac{b}{2M}, \frac{1}{2L}\Bigr)$$
 에 대하여 $(t_n, \varphi(t_n))$에서 출발하는 해 $\chi_n$이 $[t_n - h', t_n + h']$ 위에 존재한다. $t_n \rightarrow \beta$이므로 $\beta - t_n < h'$인 $n$을 고르면 $\chi_n$은 $\beta$를 내점으로 가지고, [명제 7](#prop7){: data-lid="m86ry" }에 의하여 $\varphi$와 겹치는 구간에서 일치한다. 그럼 $\varphi$와 $\chi_n$을 붙여 $\varphi$를 $\beta$ 너머로 연장한 해가 얻어지고, 이는 (1)에 모순이다.
 :::
 
-(2)는 최대 해가 유한한 끝에서 끝나려면 그래프가 $D$의 어떤 컴팩트집합에도 머무르지 않고 $D$의 boundary로 빠져나가야 함을 말한다. $D = \mathbb{R}^2$인 경우 이는 $\beta < \infty$이면 $\lvert \varphi(t)\rvert \rightarrow \infty$ ($t \rightarrow \beta$)라는 뜻이다. $K = [t_0, \beta] \times [-N, N]$에 적용하면 모든 $N$에 대하여 $t$가 $\beta$에 충분히 가까울 때 $\lvert \varphi(t)\rvert > N$이기 때문이다.
+(2)는 최대 해가 유한한 끝에서 끝나려면 그래프가 $D$의 모든 컴팩트집합을 벗어나, $D$의 boundary에 다가가거나 한없이 커져야 함을 말한다. $D = \mathbb{R}^2$인 경우 이는 $\beta < \infty$이면 $\lvert \varphi(t)\rvert \rightarrow \infty$ ($t \rightarrow \beta$)라는 뜻이다. $K = [t_0, \beta] \times [-N, N]$에 적용하면 모든 $N$에 대하여 $t$가 $\beta$에 충분히 가까울 때 $\lvert \varphi(t)\rvert > N$이기 때문이다.
 
 ::: 예시 9 (유한시간 폭발)
 $y' = y^2$, $y(0) = 1$을 보자. $f(t, y) = y^2$은 $\partial f/\partial y = 2y$가 연속이어서 $\mathbb{R}^2$ 위에서 locally Lipschitz이다. 변수분리로 $\dd{y}/y^2 = \dd{t}$를 적분하면 $-1/y = t + C$이고 $y(0) = 1$에서 $C = -1$이므로
@@ -203,7 +203,7 @@ $$\varphi(t) = \frac{1}{1 - t}, \qquad t \in (-\infty, 1)$$
 {% interactive Math/Analysis/Existence_Uniqueness_ODE-3 width="24em" alt="y′ = y^2의 해 y_0/(1 - y_0 t)와 폭발 시각 1/y_0" %}
 :::
 
-반대로 [예시 5](#ex5){: data-lid="1qyjg" }의 방정식은 해가 무수히 많지만 모든 해가 $\mathbb{R}$ 전체에서 정의된다. 따라서 유일성의 실패와 폭발은 서로 다른 현상이다.
+반대로 [예시 5](#ex5){: data-lid="1qyjg" }의 방정식은 해가 무수히 많지만 모든 해가 $\mathbb{R}$ 전체의 해로 연장된다. 해 $\varphi$는 $\varphi' \geq 0$이므로 증가하고, $\varphi \neq 0$인 구간에서는 $(\varphi^{1/3})' = 1$이어서 $\varphi(t) = (t - c)^3$의 꼴이다. 그러므로 $\varphi$는 어떤 $\varphi_{c_1, c_2}$의 제한이며, 여기서 $c_1 = -\infty$와 $c_2 = \infty$도 허용한다. 따라서 유일성의 실패와 폭발은 서로 다른 현상이다.
 
 ## Peano 존재정리
 
@@ -213,7 +213,15 @@ $$\varphi(t) = \frac{1}{1 - t}, \qquad t \in (-\infty, 1)$$
 $f$가 직사각형 $R = [t_0 - a, t_0 + a] \times [y_0 - b, y_0 + b]$ 위에서 연속이고 $M = \max_R \lvert f\rvert$이면, (IVP)는 $[t_0 - h, t_0 + h]$, $h = \min(a, b/M)$ 위에서 적어도 하나의 해를 가진다.
 :::
 
-증명은 Euler 꺾은선 근사 $\varphi_k$를 만드는 데서 시작한다. 꺾은선은 모두 $R$ 안에 있고 기울기의 크기가 $M$ 이하이므로 uniformly bounded이며 동등연속이다. 따라서 [§동등연속성과 Arzelà–Ascoli 정리, ⁋정리 6](/ko/math/analysis/arzela_ascoli#thm6){: data-lid="1s0vw" }에 의하여 균등수렴하는 부분수열이 있고, 그 극한이 (INT)를 만족한다. 이 정리에서는 극한함수가 해임이 보장될 뿐 어느 부분수열을 택하느냐에 따라 다른 극한이 나올 수 있으며, [예시 5](#ex5){: data-lid="uz9gn" }가 정확히 이 경우이다. $f(t, y) = 3y^{2/3}$은 연속이므로 [정리 10](#thm10){: data-lid="0agcc" }이 적용되어 해의 존재가 보장되지만, 립시츠 조건이 없으므로 [정리 4](#thm4){: data-lid="jhgo5" }와 [명제 7](#prop7){: data-lid="j5dr7" }이 적용되지 않고 유일성이 깨진다. [정리 4](#thm4){: data-lid="v76f7" }가 요구하는 조건이 존재가 아니라 유일성에 필요한 조건임이 여기서 드러난다.
+증명에는 *Euler 꺾은선*을 쓴다. $[t_0, t_0 + h]$를 $t_j = t_0 + jh/k$로 $k$등분하고, $\varphi_k(t_0) = y_0$에서 시작하여 $[t_j, t_{j+1}]$에서 기울기가 $f(t_j, \varphi_k(t_j))$인 일차함수가 되도록 연속함수 $\varphi_k$를 차례로 정한다. $[t_0 - h, t_0]$에서도 $t_0$에서 왼쪽으로 가며 같은 방식으로 정한다. 기울기의 크기가 $M$ 이하이므로 $\lvert\varphi_k(t) - y_0\rvert \leq M\lvert t - t_0\rvert \leq b$이고, 따라서 그래프는 $R$ 안에 머물러 다음 기울기를 정할 수 있다. 또 같은 이유로 $(\varphi_k)$는 uniformly bounded이며 동등연속이다. 따라서 [§동등연속성과 Arzelà–Ascoli 정리, ⁋정리 6](/ko/math/analysis/arzela_ascoli#thm6){: data-lid="1s0vw" }에 의하여 균등수렴하는 부분수열이 있다. 그 극한을 $\varphi$라 하자.
+
+$\varphi$가 해임을 보이자. $f$는 $R$에서 균등연속이고, $s$가 $t_j$에서 시작하는 부분구간에 있으면 $\lvert s - t_j\rvert \leq h/k$이고 $\lvert\varphi_k(s) - \varphi_k(t_j)\rvert \leq Mh/k$이다. 따라서 $\varphi_k$의 기울기 $f(t_j, \varphi_k(t_j))$와 $f(s, \varphi_k(s))$의 차이는 $s$에 의존하지 않는 $\varepsilon_k$ 이하이고 $\varepsilon_k \rightarrow 0$이다. 이를 적분하면
+
+$$\left\lvert \varphi_k(t) - y_0 - \int_{t_0}^t f(s, \varphi_k(s))\dd{s}\right\rvert \leq \varepsilon_kh$$
+
+이다. 균등수렴하는 부분수열을 따라 $f(s, \varphi_k(s))$는 $f(s, \varphi(s))$로 균등수렴하므로, 극한을 취하면 $\varphi$는 (INT)를 만족하고 [명제 2](#prop2)에 의하여 해이다.
+
+이 정리는 해의 존재만 말하고 유일성은 말하지 않는다. [예시 5](#ex5){: data-lid="uz9gn" }의 $f(t, y) = 3y^{2/3}$은 연속이므로 [정리 10](#thm10){: data-lid="0agcc" }이 적용되어 해의 존재가 보장되지만, 립시츠 조건이 없으므로 [정리 4](#thm4){: data-lid="jhgo5" }와 [명제 7](#prop7){: data-lid="j5dr7" }이 적용되지 않고 유일성이 깨진다. [정리 4](#thm4){: data-lid="v76f7" }가 요구하는 조건이 존재가 아니라 유일성에 필요한 조건임이 여기서 드러난다.
 
 ---
 

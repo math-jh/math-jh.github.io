@@ -101,7 +101,7 @@ Abelian group들의 모임 $\mathcal{C}$가 $0$을 포함하고 isomorphism에 �
 3. $A\in\mathcal{C}$이면 모든 $i>0$에 대하여 $H_i(K(A,1))\in\mathcal{C}$이다.
 :::
 
-첫째 조건에 의하여 $\mathcal{C}$는 subgroup, quotient group, extension에 대하여 닫혀 있다. 문헌에 따라 첫째 조건만을 Serre class의 정의로 하고, 나머지는 필요할 때 추가로 가정하기도 한다. Homomorphism의 kernel과 cokernel이 모두 $\mathcal{C}$에 속할 때 이를 *$\mathcal{C}$-isomorphism*이라 부른다.
+첫째 조건에 의하여 $\mathcal{C}$는 subgroup, quotient group, extension에 대하여 닫혀 있다. 둘째 조건은 base space와 fiber의 homology가 $\mathcal{C}$에 속할 때 Serre spectral sequence의 $E^2$ 항도 $\mathcal{C}$에 속하게 하는 데에, 셋째 조건은 $K(A,n)$의 homology에 대한 귀납법을 $n=1$에서 시작하는 데에 쓰인다. 문헌에 따라 첫째 조건만을 Serre class의 정의로 하고, 나머지는 필요할 때 추가로 가정하기도 한다. Homomorphism의 kernel과 cokernel이 모두 $\mathcal{C}$에 속할 때 이를 *$\mathcal{C}$-isomorphism*이라 부른다.
 
 ::: 명제 4
 다음의 모임들은 Serre class이다.

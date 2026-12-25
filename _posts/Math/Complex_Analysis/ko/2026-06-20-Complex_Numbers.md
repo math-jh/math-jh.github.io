@@ -44,9 +44,9 @@ $$\lvert z\rvert = \sqrt{a^2 + b^2}$$
 ::: 명제 3
 임의의 복소수 $z, w$에 대하여 다음이 성립한다.
 
-1. $\overline{z + w} = \bar{z} + \bar{w}$이고 $\overline{zw} = \bar{z}\,\bar{w}$이다.
+1. $\overline{z + w} = \bar{z} + \bar{w}$이고 $\overline{zw} = \bar{z} \bar{w}$이다.
 2. $\overline{\bar{z}} = z$이고, $z + \bar{z} = 2\Real z$, $z - \bar{z} = 2i\Img z$이다. 특히 $z = \bar{z}$인 것은 $z$가 실수인 것과 동치이다.
-3. $z\bar{z} = \lvert z\rvert^2$이고, $z \neq 0$이면 $z^{-1} = \dfrac{\bar{z}}{\lvert z\rvert^2}$이다.
+3. $z\bar{z} = \lvert z\rvert^2$이고, $z \neq 0$이면 $z^{-1} = \bar{z}/\lvert z\rvert^2$이다.
 :::
 
 ::: 증명
@@ -56,7 +56,7 @@ $z = a + bi$, $w = c + di$로 둔다.
 
     $$\overline{zw} = \overline{(ac - bd) + (ad + bc)i} = (ac - bd) - (ad + bc)i$$
 
-    이고, 한편 $\bar{z}\,\bar{w} = (a - bi)(c - di) = (ac - bd) - (ad + bc)i$이므로 둘이 같다.
+    이고, 한편 $\bar{z} \bar{w} = (a - bi)(c - di) = (ac - bd) - (ad + bc)i$이므로 둘이 같다.
 
 2. $\overline{\bar{z}} = \overline{a - bi} = a + bi = z$이다. 또 $z + \bar{z} = (a+bi)+(a-bi) = 2a = 2\Real z$이고 $z - \bar{z} = 2bi = 2i\Img z$이다. 따라서 $z = \bar{z}$인 것은 $\Img z = b = 0$, 곧 $z$가 실수인 것과 동치이다.
 
@@ -67,13 +67,13 @@ $z = a + bi$, $w = c + di$로 둔다.
     이므로 $\bar{z}/\lvert z\rvert^2$가 $z$의 곱셈에 대한 역원이다. 역원의 유일성 ([\[선형대수학\] §가환군과 체, ⁋명제 2](/ko/math/linear_algebra/fields#prop2){: data-lid="8942a" }) 에 의해 이것이 $z^{-1}$이다.
 :::
 
-[명제 3](#prop3){: data-lid="04707" }의 셋째 항은 복소수 나눗셈을 실질적으로 계산하는 방법을 준다. 분모와 분자에 분모의 켤레를 곱하면 분모가 실수가 되어, 가령 $\dfrac{1}{1+i} = \dfrac{1-i}{(1+i)(1-i)} = \dfrac{1-i}{2}$와 같이 표준형 $a + bi$로 정리된다. 이어서 절댓값이 곱셈과 어떻게 어울리는지를 보면, 절댓값은 곱셈을 정확히 보존하며 덧셈에 대해서는 삼각부등식을 만족한다.
+[명제 3](#prop3){: data-lid="04707" }의 셋째 항은 복소수 나눗셈을 실질적으로 계산하는 방법을 준다. 분모와 분자에 분모의 켤레를 곱하면 분모가 실수가 되어, 가령 $1/(1+i) = (1-i)/\bigl((1+i)(1-i)\bigr) = (1-i)/2$와 같이 표준형 $a + bi$로 정리된다. 이어서 절댓값이 곱셈과 어떻게 어울리는지를 보면, 절댓값은 곱셈을 정확히 보존하며 덧셈에 대해서는 삼각부등식을 만족한다.
 
 ::: 명제 4
 임의의 복소수 $z, w$에 대하여 다음이 성립한다.
 
 1. $\lvert z\rvert \geq 0$이고, $\lvert z\rvert = 0$인 것은 $z = 0$인 것과 동치이다.
-2. $\lvert zw\rvert = \lvert z\rvert\,\lvert w\rvert$이고 $\lvert \bar{z}\rvert = \lvert z\rvert$이다.
+2. $\lvert zw\rvert = \lvert z\rvert \lvert w\rvert$이고 $\lvert \bar{z}\rvert = \lvert z\rvert$이다.
 3. (삼각부등식) $\lvert z + w\rvert \leq \lvert z\rvert + \lvert w\rvert$이며, 또한 $\bigl\lvert \lvert z\rvert - \lvert w\rvert \bigr\rvert \leq \lvert z - w\rvert$이다.
 :::
 
@@ -82,9 +82,9 @@ $z = a + bi$, $w = c + di$로 둔다.
 
 2. 곱셈의 보존성은 [명제 3](#prop3){: data-lid="22707" }의 켤레의 곱셈성으로부터 따라 나온다.
 
-    $$\lvert zw\rvert^2 = (zw)\overline{(zw)} = zw\bar{z}\bar{w} = (z\bar{z})(w\bar{w}) = \lvert z\rvert^2\,\lvert w\rvert^2$$
+    $$\lvert zw\rvert^2 = (zw)\overline{(zw)} = zw\bar{z}\bar{w} = (z\bar{z})(w\bar{w}) = \lvert z\rvert^2 \lvert w\rvert^2$$
 
-    이고 양변이 음이 아니므로 $\lvert zw\rvert = \lvert z\rvert\,\lvert w\rvert$이다. 또 $\lvert \bar{z}\rvert^2 = \bar{z}\,\overline{\bar{z}} = \bar{z}z = \lvert z\rvert^2$이므로 $\lvert \bar{z}\rvert = \lvert z\rvert$이다.
+    이고 양변이 음이 아니므로 $\lvert zw\rvert = \lvert z\rvert \lvert w\rvert$이다. 또 $\lvert \bar{z}\rvert^2 = \bar{z} \overline{\bar{z}} = \bar{z}z = \lvert z\rvert^2$이므로 $\lvert \bar{z}\rvert = \lvert z\rvert$이다.
 
 3. 먼저 임의의 복소수 $u$에 대해 $\Real u \leq \lvert u\rvert$임에 유의한다. $u = x + yi$이면 $x \leq \sqrt{x^2 + y^2}$이기 때문이다. 이를 $u = z\bar{w}$에 적용하면
 
@@ -93,13 +93,13 @@ $z = a + bi$, $w = c + di$로 둔다.
     &= (z + w)(\bar{z} + \bar{w}) = z\bar{z} + z\bar{w} + w\bar{z} + w\bar{w} \\
     &= \lvert z\rvert^2 + \lvert w\rvert^2 + (z\bar{w} + \overline{z\bar{w}}) \\
     &= \lvert z\rvert^2 + \lvert w\rvert^2 + 2\Real(z\bar{w}) \\
-    &\leq \lvert z\rvert^2 + \lvert w\rvert^2 + 2\lvert z\bar{w}\rvert = \lvert z\rvert^2 + \lvert w\rvert^2 + 2\lvert z\rvert\,\lvert w\rvert = (\lvert z\rvert + \lvert w\rvert)^2
+    &\leq \lvert z\rvert^2 + \lvert w\rvert^2 + 2\lvert z\bar{w}\rvert = \lvert z\rvert^2 + \lvert w\rvert^2 + 2\lvert z\rvert \lvert w\rvert = (\lvert z\rvert + \lvert w\rvert)^2
     \end{aligned}$$
 
-    이고, 둘째 줄에서 $w\bar{z} = \overline{z\bar{w}}$를, 마지막 줄에서 $\lvert z\bar{w}\rvert = \lvert z\rvert\,\lvert w\rvert$를 썼다. 양변에 제곱근을 취하면 삼각부등식을 얻는다. 역삼각부등식은 $\lvert z\rvert = \lvert (z - w) + w\rvert \leq \lvert z - w\rvert + \lvert w\rvert$에서 $\lvert z\rvert - \lvert w\rvert \leq \lvert z - w\rvert$를, $z$와 $w$의 역할을 바꾸어 $\lvert w\rvert - \lvert z\rvert \leq \lvert z - w\rvert$를 얻어 둘을 합치면 따라 나온다.
+    이고, 둘째 줄에서 $w\bar{z} = \overline{z\bar{w}}$를, 마지막 줄에서 $\lvert z\bar{w}\rvert = \lvert z\rvert \lvert w\rvert$를 썼다. 양변에 제곱근을 취하면 삼각부등식을 얻는다. 역삼각부등식은 $\lvert z\rvert = \lvert (z - w) + w\rvert \leq \lvert z - w\rvert + \lvert w\rvert$에서 $\lvert z\rvert - \lvert w\rvert \leq \lvert z - w\rvert$를, $z$와 $w$의 역할을 바꾸어 $\lvert w\rvert - \lvert z\rvert \leq \lvert z - w\rvert$를 얻어 둘을 합치면 따라 나온다.
 :::
 
-곱셈에 대한 절댓값의 보존성 $\lvert zw\rvert = \lvert z\rvert\,\lvert w\rvert$은 복소수에서만 나타나는 특별한 성질로, 실수의 절댓값 $\lvert xy\rvert = \lvert x\rvert\,\lvert y\rvert$를 평면으로 끌어올린 것이다. 이 성질은 곧 보게 될 극형식에서 곱셈이 절댓값을 곱하고 각도를 더하는 변환이라는 사실의 대수적 그림자이다.
+곱셈에 대한 절댓값의 보존성 $\lvert zw\rvert = \lvert z\rvert \lvert w\rvert$은 실수의 절댓값 $\lvert xy\rvert = \lvert x\rvert \lvert y\rvert$를 평면으로 끌어올린 것이다. 이 성질은 곧 보게 될 극형식에서 곱셈이 절댓값을 곱하고 각도를 더하는 변환이라는 사실의 대수적 그림자이다.
 
 ## 극형식과 곱셈의 기하
 
@@ -124,9 +124,9 @@ $$z = r(\cos\theta + i\sin\theta) = re^{i\theta}$$
 ::: 명제 6
 $z = re^{i\theta}$, $w = se^{i\varphi}$ ($r, s > 0$) 이면
 
-$$zw = rs\, e^{i(\theta + \varphi)}$$
+$$zw = rs e^{i(\theta + \varphi)}$$
 
-이다. 따라서 $\lvert zw\rvert = \lvert z\rvert\,\lvert w\rvert$이고 $\arg(zw) = \arg z + \arg w$ (법 $2\pi$) 이다.
+이다. 따라서 $\lvert zw\rvert = \lvert z\rvert \lvert w\rvert$이고 $\arg(zw) = \arg z + \arg w$ (법 $2\pi$) 이다.
 :::
 
 ::: 증명
@@ -140,9 +140,9 @@ $$\begin{aligned}
 
 이므로 $e^{i\theta}e^{i\varphi} = e^{i(\theta + \varphi)}$이다. 따라서
 
-$$zw = (re^{i\theta})(se^{i\varphi}) = rs\, e^{i\theta}e^{i\varphi} = rs\, e^{i(\theta + \varphi)}$$
+$$zw = (re^{i\theta})(se^{i\varphi}) = rs e^{i\theta}e^{i\varphi} = rs e^{i(\theta + \varphi)}$$
 
-이다. $rs > 0$이고 $e^{i(\theta+\varphi)}$가 단위원 위의 점이므로 이것이 $zw$의 극형식이며, 절댓값은 $rs = \lvert z\rvert\,\lvert w\rvert$, 편각은 $\theta + \varphi$이다.
+이다. $rs > 0$이고 $e^{i(\theta+\varphi)}$가 단위원 위의 점이므로 이것이 $zw$의 극형식이며, 절댓값은 $rs = \lvert z\rvert \lvert w\rvert$, 편각은 $\theta + \varphi$이다.
 :::
 
 [명제 6](#prop6){: data-lid="d2bgb" }은 복소수 $z$를 곱하는 변환 $w \mapsto zw$가 평면 위에서 *절댓값 $\lvert z\rvert$만큼의 확대와 각도 $\arg z$만큼의 회전*을 합성한 것임을 말한다. 특히 절댓값이 $1$인 복소수 $e^{i\theta}$를 곱하는 것은 원점을 중심으로 한 각도 $\theta$의 회전이고, $i = e^{i\pi/2}$를 곱하는 것은 반시계방향 $90^\circ$ 회전이다. 이로써 곱셈이라는 대수적 연산이 평면의 닮음변환이라는 기하적 대상과 정확히 대응함을 본다. 같은 사실을 반복 적용하면 거듭제곱과 거듭제곱근의 공식이 따라 나온다.
@@ -156,7 +156,7 @@ $$(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$$
 
 이다. 따라서 양의 정수 $n$에 대하여, $0$이 아닌 복소수 $z = re^{i\theta}$의 $n$제곱근은 정확히 $n$개 존재하며,
 
-$$z_k = r^{1/n}\exp\!\left(i\,\frac{\theta + 2\pi k}{n}\right) \qquad (k = 0, 1, \ldots, n-1)$$
+$$z_k = r^{1/n}\exp \left(i \frac{\theta + 2\pi k}{n}\right) \qquad (k = 0, 1, \ldots, n-1)$$
 
 로 주어진다.
 :::
@@ -168,7 +168,7 @@ $$(\cos\theta + i\sin\theta)^{n+1} = (\cos\theta + i\sin\theta)^n(\cos\theta + i
 
 이다. 음의 정수 $n = -m$ ($m > 0$) 에 대하여는 $(\cos\theta + i\sin\theta)^{-1} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$이므로 위의 결과를 $-\theta$에 적용하면 된다.
 
-이제 $w = se^{i\varphi}$가 $w^n = z$를 만족한다고 하자. 절댓값을 비교하면 $s^n = r$이므로 $s = r^{1/n}$ (양의 실수 제곱근) 이다. 편각을 비교하면 $n\varphi \equiv \theta \pmod{2\pi}$, 곧 어떤 정수 $k$에 대해 $n\varphi = \theta + 2\pi k$이므로 $\varphi = (\theta + 2\pi k)/n$이다. $k$와 $k + n$은 편각을 $2\pi$만큼 차이 나게 하여 같은 복소수를 주므로, 서로 다른 근은 $k = 0, 1, \ldots, n-1$에서 나오는 $n$개뿐이다.
+이제 $w = se^{i\varphi}$가 $w^n = z$를 만족한다고 하자. 절댓값을 비교하면 $s^n = r$이므로 $s = r^{1/n}$ (양의 실수 제곱근) 이다. 편각을 비교하면 $n\varphi \equiv \theta \pmod{2\pi}$, 곧 어떤 정수 $k$에 대해 $n\varphi = \theta + 2\pi k$이므로 $\varphi = (\theta + 2\pi k)/n$이다. $k$와 $k + n$은 편각을 $2\pi$만큼 차이 나게 하여 같은 복소수를 주므로, $z$의 $n$제곱근은 모두 $z_0, z_1, \ldots, z_{n-1}$ 가운데 하나이다. 역으로 위에서 보인 공식에 의해 $z_k^n = re^{i(\theta + 2\pi k)} = z$이고, $0 \leq k < k' \leq n-1$이면 두 편각의 차 $2\pi(k' - k)/n$이 $0$과 $2\pi$ 사이에 있으므로 $z_k \neq z_{k'}$이다. 따라서 $n$제곱근은 정확히 $n$개이다.
 :::
 
 de Moivre 공식의 한 특수한 경우인 $1$의 $n$제곱근, 곧 *root of unity<sub>단위근</sub>*는 $z = 1$에 위 공식을 적용한 $\exp(2\pi i k/n)$ ($k = 0, \ldots, n-1$) 이며, 복소평면에서 단위원에 내접하는 정 $n$각형의 꼭짓점을 이룬다. 이 기하적 그림은 복소수의 곱셈 구조가 평면의 대칭성과 직결됨을 보여 주는 가장 단순한 예이다.
@@ -198,7 +198,7 @@ $$d(z, w) = \lvert z - w\rvert = \sqrt{(a - c)^2 + (b - d)^2}$$
 
 이고, 이것이 곧 $\mathbb{R}^2$에서 점 $(a, b)$와 $(c, d)$ 사이의 유클리드 거리이다 ([\[해석학\] §거리공간과 열린집합·닫힌집합, ⁋명제 3](/ko/math/analysis/metric_spaces#prop3){: data-lid="ycj95" }). 수렴의 동치성은 좌표별 부등식
 
-$$\lvert a_n - a\rvert,\ \lvert b_n - b\rvert \;\leq\; \sqrt{(a_n - a)^2 + (b_n - b)^2} \;\leq\; \lvert a_n - a\rvert + \lvert b_n - b\rvert$$
+$$\lvert a_n - a\rvert, \lvert b_n - b\rvert \leq \sqrt{(a_n - a)^2 + (b_n - b)^2} \leq \lvert a_n - a\rvert + \lvert b_n - b\rvert$$
 
 에서 따라 나온다. 가운데 항이 $d(z_n, z)$이므로, 이것이 $0$으로 가는 것은 양 끝의 두 실수열 $\lvert a_n - a\rvert$, $\lvert b_n - b\rvert$이 모두 $0$으로 가는 것, 곧 $a_n \rightarrow a$이고 $b_n \rightarrow b$인 것과 동치이다.
 :::
@@ -213,7 +213,7 @@ $(\mathbb{C}, d)$는 완비 거리공간이다. 곧 $\mathbb{C}$의 모든 Cauch
 $z_n = a_n + b_n i$가 $\mathbb{C}$에서 Cauchy라 하자. 좌표별 부등식 $\lvert a_m - a_n\rvert \leq \lvert z_m - z_n\rvert$과 $\lvert b_m - b_n\rvert \leq \lvert z_m - z_n\rvert$에 의해 두 실수열 $(a_n)$, $(b_n)$도 각각 Cauchy이다. [\[해석학\] §Cauchy 수열과 완비성, ⁋정리 4](/ko/math/analysis/cauchy_sequences#thm4){: data-lid="f711q" }에 의해 $a_n \rightarrow a$, $b_n \rightarrow b$인 실수 $a, b$가 존재한다. 그러면 [명제 9](#prop9){: data-lid="4vop0" }에 의해 $z_n \rightarrow a + bi \in \mathbb{C}$이다. 따라서 임의의 Cauchy 점열이 $\mathbb{C}$ 안에서 수렴하므로 $(\mathbb{C}, d)$는 완비이다.
 :::
 
-이는 $\mathbb{R}^2$가 완비라는 사실 ([\[해석학\] §거리공간과 열린집합·닫힌집합](/ko/math/analysis/metric_spaces){: data-lid="e3im8" }에서 좌표별 논증으로 언급된 것) 의 한 표현이기도 하다. 완비성은 멱급수의 수렴, 적분의 존재, 부동점 논증 등 complex analysis의 거의 모든 존재 정리가 의지하는 토대이다. 컴팩트성 또한 같은 동일시를 통해 그대로 따라 나온다.
+이는 $\mathbb{R}^2$가 완비라는 사실 ([\[해석학\] §완비 거리공간과 축소사상 정리, §§완비 거리공간](/ko/math/analysis/contraction_mapping#완비-거리공간){: data-lid="e3im8" }에서 좌표별 논증으로 보인 것) 의 한 표현이기도 하다. 완비성은 멱급수의 수렴, 적분의 존재, 부동점 논증 등 complex analysis의 거의 모든 존재 정리가 의지하는 토대이다. 컴팩트성 또한 같은 동일시를 통해 그대로 따라 나온다.
 
 ::: 정리 11 (ℂ의 Bolzano–Weierstrass / Heine–Borel)
 $\mathbb{C}$의 부분집합 $K$가 점렬컴팩트인 것은 $K$가 닫혀 있고 bounded인 것과 동치이다. 특히 $\mathbb{C}$의 임의의 bounded 점열은 수렴하는 부분수열을 가진다.
@@ -245,9 +245,9 @@ Complex analysis에서는 함수가 무한대로 발산하는 양상을 한 점 
 복소평면에 형식적 기호 $\infty$를 하나 덧붙인 집합 $\widehat{\mathbb{C}} = \mathbb{C} \cup \{\infty\}$을 *확장복소평면<sub>extended complex plane</sub>* 혹은 *Riemann sphere<sub>리만 구면</sub>*라 한다.
 :::
 
-$\widehat{\mathbb{C}}$를 구면과 동일시하기 위해, 단위구면 $S^2 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1^2 + x_2^2 + x_3^2 = 1\}$과 그 위의 북극 $N = (0, 0, 1)$을 생각한다. 복소평면을 $\mathbb{R}^3$의 평면 $\{x_3 = 0\}$에 놓고, 점 $z = x + yi$를 $(x, y, 0)$과 동일시한다. *입체사영<sub>stereographic projection</sub>*은 북극 $N$과 평면 위의 점 $z$를 잇는 직선이 구면과 다시 만나는 점을 $z$에 대응시키는 map이다. 직선 $N + t\,(z - N)$이 $S^2$와 만나는 조건을 풀면, $z = x + yi$에 대응하는 구면 위의 점은
+$\widehat{\mathbb{C}}$를 구면과 동일시하기 위해, 단위구면 $S^2 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1^2 + x_2^2 + x_3^2 = 1\}$과 그 위의 북극 $N = (0, 0, 1)$을 생각한다. 복소평면을 $\mathbb{R}^3$의 평면 $\{x_3 = 0\}$에 놓고, 점 $z = x + yi$를 $(x, y, 0)$과 동일시한다. *입체사영<sub>stereographic projection</sub>*은 북극 $N$과 평면 위의 점 $z$를 잇는 직선이 구면과 다시 만나는 점을 $z$에 대응시키는 map이다. 직선 $N + t (z - N)$이 $S^2$와 만나는 조건을 풀면, $z = x + yi$에 대응하는 구면 위의 점은
 
-$$\sigma(z) = \left( \frac{2x}{\lvert z\rvert^2 + 1},\ \frac{2y}{\lvert z\rvert^2 + 1},\ \frac{\lvert z\rvert^2 - 1}{\lvert z\rvert^2 + 1} \right)$$
+$$\sigma(z) = \left( \frac{2x}{\lvert z\rvert^2 + 1}, \frac{2y}{\lvert z\rvert^2 + 1}, \frac{\lvert z\rvert^2 - 1}{\lvert z\rvert^2 + 1} \right)$$
 
 이다. 이 대응은 평면 전체를 북극을 뺀 구면 $S^2 \setminus \{N\}$ 위로 일대일로 보내며, $\lvert z\rvert \rightarrow \infty$일 때 $\sigma(z) \rightarrow N$이므로 $\infty$를 북극 $N$에 대응시키면 $\widehat{\mathbb{C}}$ 전체가 구면 $S^2$와 일대일로 대응한다.
 
@@ -258,12 +258,16 @@ $$\sigma(z) = \left( \frac{2x}{\lvert z\rvert^2 + 1},\ \frac{2y}{\lvert z\rvert^
 ::: 정의 14
 $\widehat{\mathbb{C}}$ 위의 *현거리<sub>chordal metric</sub>* $\chi$를, $z, w \in \mathbb{C}$에 대하여
 
-$$\chi(z, w) = \frac{2\,\lvert z - w\rvert}{\sqrt{1 + \lvert z\rvert^2}\,\sqrt{1 + \lvert w\rvert^2}}, \qquad \chi(z, \infty) = \frac{2}{\sqrt{1 + \lvert z\rvert^2}}$$
+$$\chi(z, w) = \frac{2 \lvert z - w\rvert}{\sqrt{1 + \lvert z\rvert^2} \sqrt{1 + \lvert w\rvert^2}}, \qquad \chi(z, \infty) = \frac{2}{\sqrt{1 + \lvert z\rvert^2}}$$
 
-로 정의한다.
+로 정의하고, $\chi(\infty, z) = \chi(z, \infty)$, $\chi(\infty, \infty) = 0$으로 둔다.
 :::
 
-이 $\chi(z, w)$는 정확히 구면 위의 두 점 $\sigma(z)$, $\sigma(w)$ 사이의 $\mathbb{R}^3$ 직선거리 $\lVert \sigma(z) - \sigma(w)\rVert$와 같으며, $\chi(z, \infty)$는 $\sigma(z)$와 북극 $N$ 사이의 직선거리이다. 따라서 $(\widehat{\mathbb{C}}, \chi)$는 $\mathbb{R}^3$의 부분공간 $S^2$를 그 유클리드 거리로 잰 거리공간과 등거리동형이며, 거리공간 공리는 $S^2 \subseteq \mathbb{R}^3$의 것을 물려받아 자동으로 성립한다. 두 거리 사이의 관계는 다음 명제로 정리된다.
+이 $\chi(z, w)$는 정확히 구면 위의 두 점 $\sigma(z)$, $\sigma(w)$ 사이의 $\mathbb{R}^3$ 직선거리 $\lVert \sigma(z) - \sigma(w)\rVert$와 같다. 실제로 $\sigma(z)$, $\sigma(w)$는 단위벡터이므로 위의 좌표를 대입하면
+
+$$\lVert \sigma(z) - \sigma(w)\rVert^2 = 2 - 2 \sigma(z)\cdot\sigma(w) = \frac{4 \lvert z - w\rvert^2}{(1 + \lvert z\rvert^2)(1 + \lvert w\rvert^2)}$$
+
+이다. 같은 방식으로 $\lVert \sigma(z) - N\rVert^2 = 4/(1 + \lvert z\rvert^2)$이므로 $\chi(z, \infty)$는 $\sigma(z)$와 북극 $N$ 사이의 직선거리이다. 따라서 $(\widehat{\mathbb{C}}, \chi)$는 $\mathbb{R}^3$의 부분공간 $S^2$를 그 유클리드 거리로 잰 거리공간과 등거리동형이며, 거리공간 공리는 $S^2 \subseteq \mathbb{R}^3$의 것을 물려받아 자동으로 성립한다. 두 거리 사이의 관계는 다음 명제로 정리된다.
 
 ::: 명제 15
 현거리 $\chi$는 $\mathbb{C}$ 위에서 표준거리 $d(z, w) = \lvert z - w\rvert$와 같은 위상을 준다. 곧 $\mathbb{C}$의 점열 $(z_n)$과 $z \in \mathbb{C}$에 대해 $\chi(z_n, z) \rightarrow 0$인 것은 $\lvert z_n - z\rvert \rightarrow 0$인 것과 동치이다.
@@ -272,11 +276,11 @@ $$\chi(z, w) = \frac{2\,\lvert z - w\rvert}{\sqrt{1 + \lvert z\rvert^2}\,\sqrt{1
 ::: 증명
 $z \in \mathbb{C}$를 고정하고 $z_n \rightarrow z$ (표준거리) 라 하자. 그러면 $(z_n)$은 bounded이므로 어떤 $M$에 대해 $\lvert z_n\rvert \leq M$이고,
 
-$$\chi(z_n, z) = \frac{2\,\lvert z_n - z\rvert}{\sqrt{1 + \lvert z_n\rvert^2}\,\sqrt{1 + \lvert z\rvert^2}} \leq \frac{2\,\lvert z_n - z\rvert}{\sqrt{1 + \lvert z\rvert^2}} \rightarrow 0$$
+$$\chi(z_n, z) = \frac{2 \lvert z_n - z\rvert}{\sqrt{1 + \lvert z_n\rvert^2} \sqrt{1 + \lvert z\rvert^2}} \leq \frac{2 \lvert z_n - z\rvert}{\sqrt{1 + \lvert z\rvert^2}} \rightarrow 0$$
 
 이다. 분모는 $\sqrt{1 + \lvert z\rvert^2} \geq 1$로 bounded below이고 분자가 $0$으로 가기 때문이다. 역으로 $\chi(z_n, z) \rightarrow 0$이라 하자. 만일 $(z_n)$이 bounded가 아니라면 어떤 부분수열에서 $\lvert z_n\rvert \rightarrow \infty$이고, 그때 $\chi(z_n, z) \rightarrow \chi(\infty, z) = 2/\sqrt{1 + \lvert z\rvert^2} > 0$이 되어 $\chi(z_n, z) \rightarrow 0$에 모순이다. 따라서 $(z_n)$은 bounded이고 $\lvert z_n\rvert \leq M$이라 두면
 
-$$\lvert z_n - z\rvert = \frac{\sqrt{1 + \lvert z_n\rvert^2}\,\sqrt{1 + \lvert z\rvert^2}}{2}\,\chi(z_n, z) \leq \frac{\sqrt{1 + M^2}\,\sqrt{1 + \lvert z\rvert^2}}{2}\,\chi(z_n, z) \rightarrow 0$$
+$$\lvert z_n - z\rvert = \frac{\sqrt{1 + \lvert z_n\rvert^2} \sqrt{1 + \lvert z\rvert^2}}{2} \chi(z_n, z) \leq \frac{\sqrt{1 + M^2} \sqrt{1 + \lvert z\rvert^2}}{2} \chi(z_n, z) \rightarrow 0$$
 
 이다. 따라서 두 거리는 $\mathbb{C}$ 위에서 같은 수렴을 정의하며, 같은 위상을 준다.
 :::

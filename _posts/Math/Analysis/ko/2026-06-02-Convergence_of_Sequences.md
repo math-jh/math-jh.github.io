@@ -35,13 +35,13 @@ $n$이 커질수록 $a_n$이 $L$에 <em-ko>한없이 가까워진다</em-ko>는 
 
 정의는 한정사의 순서를 포함하여 다음과 같이 적힌다.
 
-$$\forall \varepsilon > 0\ \ \exists N \in \mathbb{N}\ \ \forall n \ge N\ \ \lvert a_n - L\rvert < \varepsilon$$
+$$\forall \varepsilon > 0\quad \exists N \in \mathbb{N}\quad \forall n \ge N\quad \lvert a_n - L\rvert < \varepsilon$$
 
-순서를 바꾸면 전혀 다른 명제가 된다. $\exists N\ \forall \varepsilon>0\ \forall n\ge N$ 순서로 쓰면 $n\ge N$인 모든 $n$에 대해 $\lvert a_n - L\rvert$가 모든 양수보다 작아야 하므로 $a_n=L$이고, 이는 $N$번째 항부터 상수인 수열만을 가리킨다. 또 $N$이 $n$에 의존하는 것을 허용하면 $N=n$으로 잡아 아무 수열이나 통과시키게 되므로, $N$은 $n$을 고르기 전에 $\varepsilon$만 보고 정해져야 한다.
+순서를 바꾸면 전혀 다른 명제가 된다. $\exists N$, $\forall \varepsilon>0$, $\forall n\ge N$ 순서로 쓰면 $n\ge N$인 모든 $n$에 대해 $\lvert a_n - L\rvert$가 모든 양수보다 작아야 하므로 $a_n=L$이고, 이는 $N$번째 항부터 상수인 수열만을 가리킨다. 또 $N$이 $n$에 의존하는 것을 허용하면 $N=n+1$로 잡아 조건 $n\ge N$을 거짓으로 만들 수 있어 아무 수열이나 통과시키게 되므로, $N$은 $n$을 고르기 전에 $\varepsilon$만 보고 정해져야 한다.
 
-정의를 부정하면 한정사가 각각 뒤집혀 $(a_n)$이 $L$로 수렴하지 않는다는 것은 $$\exists \varepsilon > 0\ \ \forall N \in \mathbb{N}\ \ \exists n \ge N\ \ \lvert a_n - L\rvert \ge \varepsilon$$ 이 성립한다는 것과 같다. 곧 어떤 고정된 $\varepsilon$에 대해, 아무리 큰 $N$ 뒤에서도 $L$에서 $\varepsilon$ 이상 떨어진 항이 계속 나타난다. 발산은 이것이 모든 실수 $L$에 대해 성립한다는 뜻이다.
+정의를 부정하면 한정사가 각각 뒤집혀 $(a_n)$이 $L$로 수렴하지 않는다는 것은 $$\exists \varepsilon > 0\quad \forall N \in \mathbb{N}\quad \exists n \ge N\quad \lvert a_n - L\rvert \ge \varepsilon$$ 이 성립한다는 것과 같다. 곧 어떤 고정된 $\varepsilon$에 대해, 아무리 큰 $N$ 뒤에서도 $L$에서 $\varepsilon$ 이상 떨어진 항이 계속 나타난다. 발산은 이것이 모든 실수 $L$에 대해 성립한다는 뜻이다.
 
-수렴의 정의를 쓸 때 흔히 틀리는 지점이 몇 가지 있다. 첫째, $\lvert a_n - L\rvert<\varepsilon$이 *무한히 많은* $n$에 대해서만 성립하는 것은 수렴이 아니다. $a_n=(-1)^n$은 $L=1$에 대해 짝수 $n$에서 $\lvert a_n-L\rvert=0$이지만 수렴하지 않는다. 둘째, 정의의 부등식은 $<$이든 $\le$이든 같은 수렴을 준다. $\varepsilon$이 임의의 양수이므로 $\le\varepsilon$을 만족시키는 $N$을 $\varepsilon/2$에 대해 구하면 $<\varepsilon$이 되고, 같은 이유로 결론이 $\lvert a_n-L\rvert<C\varepsilon$ 꼴($C>0$ 고정)로 끝나도 증명은 완결된다. 셋째, 이웃한 항의 차 $\lvert a_{n+1}-a_n\rvert$가 $0$으로 가는 것만으로는 수렴하지 않는다. $a_n=\sqrt{n}$에서 $a_{n+1}-a_n = 1/(\sqrt{n+1}+\sqrt{n})\to 0$이지만 $a_n$은 위로 유계가 아니다.
+수렴의 정의를 쓸 때 흔히 틀리는 지점이 몇 가지 있다. 첫째, $\lvert a_n - L\rvert<\varepsilon$이 *무한히 많은* $n$에 대해서만 성립하는 것은 수렴이 아니다. $a_n=(-1)^n$은 $L=1$에 대해 짝수 $n$에서 $\lvert a_n-L\rvert=0$이지만 수렴하지 않는다. ([예시 4](#ex4)) 둘째, 정의의 부등식은 $<$이든 $\le$이든 같은 수렴을 준다. $\varepsilon$이 임의의 양수이므로 $\le\varepsilon$을 만족시키는 $N$을 $\varepsilon/2$에 대해 구하면 $<\varepsilon$이 되고, 같은 이유로 결론이 $\lvert a_n-L\rvert<C\varepsilon$ 꼴($C>0$ 고정)로 끝나도 증명은 완결된다. 셋째, 이웃한 항의 차 $\lvert a_{n+1}-a_n\rvert$가 $0$으로 가는 것만으로는 수렴하지 않는다. $a_n=\sqrt{n}$에서 $a_{n+1}-a_n = 1/(\sqrt{n+1}+\sqrt{n})\to 0$이지만 $a_n$은 위로 유계가 아니므로 [명제 3](#prop3)에 의하여 수렴하지 않는다.
 
 ## 극한의 기본 성질
 
@@ -89,7 +89,9 @@ $a_n\to A$, $b_n\to B$이면 다음이 성립한다.
 (2) $a_n b_n-AB=a_n(b_n-B)+B(a_n-A)$이므로 $\lvert a_nb_n-AB\rvert\le\lvert a_n\rvert\lvert b_n-B\rvert+\lvert B\rvert\lvert a_n-A\rvert$이다. [명제 3](#prop3){: data-lid="y2c39" }에 의하여 모든 $n$에서 $\lvert a_n\rvert\le M$인 $M$이 있다. $K=\max\{M,\lvert B\rvert\}+1>0$으로 두고 $\varepsilon'=\varepsilon/(2K)$에 대해 $n$이 충분히 크면 $\lvert a_n-A\rvert<\varepsilon'$, $\lvert b_n-B\rvert<\varepsilon'$이다. 그럼 $\lvert a_nb_n-AB\rvert<K\varepsilon'+K\varepsilon'=\varepsilon$이다. 여기서 $a_n$의 크기를 상수 $M$으로 눌러야 하는 이유는, 두 번째 인자의 오차 $\lvert b_n-B\rvert$ 앞에 $n$에 따라 변하는 $a_n$이 곱해져 있기 때문이다.
 
 (3) 먼저 $1/b_n\to1/B$를 보인다. $\varepsilon_0=\lvert B\rvert/2$에 대해 $n\ge N_0$에서 $\lvert b_n-B\rvert<\lvert B\rvert/2$이므로 $\lvert b_n\rvert>\lvert B\rvert/2$이다. 그러므로 $n\ge N_0$에서
-$$\left\lvert\frac1{b_n}-\frac1B\right\rvert=\frac{\lvert b_n-B\rvert}{\lvert b_n\rvert\lvert B\rvert}<\frac{2}{\lvert B\rvert^2}\lvert b_n-B\rvert$$
+
+$$\left\lvert\frac1{b_n}-\frac1B\right\rvert=\frac{\lvert b_n-B\rvert}{\lvert b_n\rvert\lvert B\rvert}\le\frac{2}{\lvert B\rvert^2}\lvert b_n-B\rvert$$
+
 이다. 임의의 $\varepsilon>0$에 대해 $\lvert b_n-B\rvert<\varepsilon\lvert B\rvert^2/2$를 만족하는 $N_1$을 잡고 $n\ge\max\{N_0,N_1\}$을 취하면 좌변이 $\varepsilon$보다 작다. 이제 (2)를 $a_n$과 $1/b_n$에 적용하면 $a_n/b_n\to A/B$이다.
 :::
 
@@ -139,7 +141,9 @@ $(a_n)$이 증가하고 위로 bounded라 하자. 집합 $\{a_n\}$은 공집합�
 $a_1=2$, $a_{n+1}=\frac12\left(a_n+\frac2{a_n}\right)$로 정의된 수열은 수렴하고 극한의 제곱은 $2$이다.
 
 귀납법으로 모든 $n$에서 $a_n>0$이다. 다음으로
+
 $$a_{n+1}^2-2=\frac14\left(a_n^2+4+\frac4{a_n^2}\right)-2=\left(\frac12\left(a_n-\frac2{a_n}\right)\right)^2\ge0$$
+
 이므로 $n\ge2$에서 $a_n^2\ge2$이고, $a_1^2=4$이므로 모든 $n$에서 $a_n^2\ge2$이다. 그러므로 $a_n-a_{n+1}=\frac12(a_n-2/a_n)=(a_n^2-2)/(2a_n)\ge0$이어서 $(a_n)$은 감소하고, $0$ 아래로 내려가지 않으므로 아래로 bounded이다. [정리 8](#thm8){: data-lid="j2le3" }에 의하여 $a_n\to L$인 $L$이 존재한다.
 
 이제 [정리 5](#thm5){: data-lid="s6hc5" }에 의하여 $a_n^2\to L^2$이고, $a_n^2\ge2$이므로 [명제 6](#prop6){: data-lid="v9cv5" }에 의하여 $L^2\ge2$, 특히 $L\ne0$이다. 또 $(a_{n+1})$도 $L$로 수렴하고 $2/a_n\to2/L$이므로 점화식의 양변에서 극한을 취하면 $L=\frac12(L+2/L)$이고 이를 정리하면 $L^2=2$이다.
@@ -157,13 +161,17 @@ $a_n=(1+1/n)^n$은 [정리 8](#thm8){: data-lid="1d76n" }의 전형적인 응용
 
 ::: 증명
 이항정리에 의하여
+
 $$a_n=\sum_{k=0}^{n}\binom nk\frac1{n^k}=\sum_{k=0}^{n}\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right)$$
+
 이다. 여기서 $\binom nk/n^k=\frac{n(n-1)\cdots(n-k+1)}{k!\cdot n^k}$를 $k$개의 인자 $(n-j)/n$의 곱으로 쓴 것이고, $k=0$이면 빈 곱은 $1$이다.
 
 증가함을 보인다. $0\le j<k\le n$에서 $1-j/n\le1-j/(n+1)$이고 두 쪽 모두 음이 아니므로, $a_n$의 $k$번째 항은 $a_{n+1}$의 $k$번째 항 이하이다. 또 $a_{n+1}$에는 $k=n+1$ 항이 더 있고 이는 양수이다. 따라서 $a_n\le a_{n+1}$이다.
 
 위로 bounded임을 보인다. 곱의 각 인자가 $1$ 이하이므로 $a_n$의 $k$번째 항은 $1/k!$ 이하이다. $k\ge1$에서 $k!\ge2^{k-1}$이다($k=1$에서 성립하고, $(k+1)!=(k+1)k!\ge2\cdot2^{k-1}$이므로 귀납적으로 따른다). 그러므로
+
 $$a_n\le1+\sum_{k=1}^{n}\frac1{2^{k-1}}=1+2\left(1-\frac1{2^n}\right)<3$$
+
 이다. [정리 8](#thm8){: data-lid="ef4fr" }에 의하여 $a_n$은 수렴한다. $a_n$이 증가하므로 모든 $n$에서 $a_n\ge a_1=2$이고, [명제 6](#prop6){: data-lid="dhg7o" }에 의하여 $2\le e\le3$이다.
 :::
 

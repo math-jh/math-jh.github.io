@@ -39,7 +39,7 @@ $$\lVert g-s\rVert_p\leq 2M\varepsilon^{1/p}$$
 이고, $\varepsilon$은 임의이다.
 :::
 
-$C_c(\mathbb{R}^k)$의 두 원소가 a.e. 같으면 모든 점에서 같으므로, $C_c(\mathbb{R}^k)$는 $\lVert-\rVert_p$를 norm으로 갖는 $L^p(\mathbb{R}^k)$의 부분공간이다. 즉 $L^p(\mathbb{R}^k)$는 연속함수만으로 정의되는 이 normed space로부터 극한을 더하여 얻어진 Banach space이다. 또 [\[해석학\] §Stone–Weierstrass 정리, ⁋정리 2](/ko/math/analysis/stone_weierstrass#thm2)에 의해 $[a,b]$ 위의 연속함수 $g$는 polynomial $P$로 균등근사되고 $\lVert g-P\rVert_p\leq(b-a)^{1/p}\sup\lvert g-P\rvert$이므로, $1\leq p<\infty$일 때 polynomial들도 $L^p([a,b])$에서 dense이다.
+$C_c(\mathbb{R}^k)$의 두 원소가 a.e. 같으면 모든 점에서 같으므로, $C_c(\mathbb{R}^k)$는 $\lVert-\rVert_p$를 norm으로 갖는 $L^p(\mathbb{R}^k)$의 부분공간이다. 즉 $L^p(\mathbb{R}^k)$는 연속함수만으로 정의되는 이 normed space로부터 극한을 더하여 얻어진 Banach space이다. 또 $1\leq p<\infty$일 때 $[a,b]$ 위의 Lebesgue measure에 [정리 2](#thm2)를 적용하면 $C([a,b])$는 $L^p([a,b])$에서 dense이다. [\[해석학\] §Stone–Weierstrass 정리, ⁋정리 2](/ko/math/analysis/stone_weierstrass#thm2)에 의해 $[a,b]$ 위의 연속함수 $g$는 polynomial $P$로 균등근사되고 $\lVert g-P\rVert_p\leq(b-a)^{1/p}\sup\lvert g-P\rvert$이므로, polynomial들도 $L^p([a,b])$에서 dense이다.
 
 $p=\infty$일 때에는 두 결과의 양상이 다르다. [§가측함수, ⁋정리 11](/ko/math/real_analysis/measurable_functions#thm11)에서 bounded function에 대한 수렴은 균등수렴이므로 simple function들은 여전히 $L^\infty(\mu)$에서 dense이지만, 연속함수들은 그렇지 않다. 가령 $g:\mathbb{R}\rightarrow\mathbb{C}$가 연속이면 $x=0$의 양쪽에서의 값을 비교하여 $\lVert\chi_{[0,1]}-g\rVert_\infty\geq 1/2$임을 안다. 상한노름에 대하여 $C_c(X)$의 원소들의 극한이 되는 함수들은 다음의 공간을 이룬다.
 
@@ -133,7 +133,7 @@ Measurable function $f_n,f:X\rightarrow\mathbb{C}$에 대하여 다음이 성립
     이도록 택하자. $\sum\mu(E_i)<\infty$이므로 a.e. $x$는 유한개의 $E_i$에만 속하고 ([§적분과 수렴정리, §§Almost everywhere](/ko/math/real_analysis/lebesgue_integration#almost-everywhere)), 이러한 $x$에 대하여 $i$가 충분히 크면 $\lvert f_{n_i}(x)-f(x)\rvert\leq 2^{-i}$이다.
 :::
 
-셋째 결과에 의해 $(f_n)$이 $f$와 $h$로 모두 converge in measure하면, 공통의 부분수열을 택하여 a.e. $f=h$임을 안다. $(f_n)$이 $f$로 균등수렴하면 a.e. 점별수렴하고, 충분히 큰 $n$에 대하여 [정의 8](#def8)의 집합이 공집합이므로 $\mu(X)$에 관계없이 converge in measure한다. $\mu(X)<\infty$이면 $\lVert f_n-f\rVert_p\leq\mu(X)^{1/p}\sup\lvert f_n-f\rvert$이므로 $L^p$에서도 수렴한다. $1\leq p<\infty$일 때 이 관계들을 모으면 다음의 그림이 된다. 부분수열이라 적힌 arrow는 부분수열로 옮긴 뒤에 성립하는 함의이고, 대각선은 $\lvert f_n-f\rvert^p\leq(2g)^p$에 [§적분과 수렴정리, ⁋정리 15](/ko/math/real_analysis/lebesgue_integration#thm15)를 적용한 것이다.
+셋째 결과에 의해 $(f_n)$이 $f$와 $h$로 모두 converge in measure하면, 공통의 부분수열을 택하여 a.e. $f=h$임을 안다. $(f_n)$이 $f$로 균등수렴하면 a.e. 점별수렴하고, 충분히 큰 $n$에 대하여 [정의 8](#def8)의 집합이 공집합이므로 $\mu(X)$에 관계없이 converge in measure한다. $\mu(X)<\infty$이면 $\lVert f_n-f\rVert_p\leq\mu(X)^{1/p}\sup\lvert f_n-f\rvert$이므로 $L^p$에서도 수렴한다. $1\leq p<\infty$일 때 이 관계들을 모으면 다음의 그림이 된다. 부분수열이라 적힌 arrow는 부분수열로 옮긴 뒤에 성립하는 함의이고, 대각선은 모든 $n$에 대하여 a.e. $\lvert f_n\rvert\leq g$인 $g\in L^p(\mu)$가 존재할 때의 함의이다. 이때 a.e. $\lvert f\rvert\leq g$이므로, $\lvert f_n-f\rvert^p\leq(2g)^p$에 [§적분과 수렴정리, ⁋정리 15](/ko/math/real_analysis/lebesgue_integration#thm15)를 적용하면 된다.
 
 {% diagram Math/Real_Analysis/Modes_of_Convergence-1.svg width="28.88em" alt="네 가지 수렴 사이의 함의" %}
 

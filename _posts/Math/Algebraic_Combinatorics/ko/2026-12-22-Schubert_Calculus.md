@@ -108,7 +108,7 @@ $$M=a^{-1}(Z)=\{(g,y)\in G\times Y\mid gy\in Z\}$$
 
 는 smooth이고, projection $\pi:M\rightarrow G$의 regular value $g$에 대하여 함수 $y\mapsto gy$는 $Z$에 transverse하다. ([\[미분다양체\] §Sard 정리와 횡단성, ⁋정리 9](/ko/math/manifolds/transversality#thm9)의 증명) 이는 $gY$와 $Z$가 모든 교점에서 transverse하다는 뜻이다. 한편 $\pi$의 critical point들의 집합은 $M$의 Zariski 닫힌집합이므로, critical value들의 집합은 [\[스킴\] §평탄사상, ⁋정리 13](/ko/math/scheme_theory/flat_morphisms#thm13)에 의하여 constructible이다. 그런데 이 집합은 measure가 $0$이므로 $G$의 공집합이 아닌 열린집합을 포함할 수 없고, 따라서 그 closure는 $G$ 전체가 아니다. 이 closure의 여집합을 $U$로 택하면 둘째 결과를 얻고, 이 경우 첫째 결과도 성립한다.
 
-일반적인 $Y$와 $Z$에 대해서는, singular locus를 제거하는 과정을 반복하여 이들을 유한 개의 smooth locally closed subvariety들의 분리합집합 $Y=\bigsqcup Y_i$, $Z=\bigsqcup Z_j$로 나타내자. 위의 결과를 각각의 쌍 $(Y_i,Z_j)$에 적용하면, 일반의 $g$에 대하여 $gY_i\cap Z_j$는 비어 있거나 차원이 $\dim Y_i+\dim Z_j-\dim X$이다. 따라서 $gY\cap Z$의 차원은 $\dim Y+\dim Z-\dim X$ 이하이다. 한편 smooth variety $X$에서 두 subvariety의 교집합의 irreducible component의 codimension은 두 codimension의 합 이하이므로, 모든 component의 차원은 정확히 $\dim Y+\dim Z-\dim X$이다.
+일반적인 $Y$와 $Z$에 대해서는, singular locus를 제거하는 과정을 반복하여 이들을 유한 개의 smooth locally closed subvariety들의 분리합집합 $Y=\bigsqcup Y_i$, $Z=\bigsqcup Z_j$로 나타내자. 위의 결과를 각각의 쌍 $(Y_i,Z_j)$에 적용하면, 일반의 $g$에 대하여 $gY_i\cap Z_j$는 비어 있거나 차원이 $\dim Y_i+\dim Z_j-\dim X$이다. 따라서 $gY\cap Z$의 차원은 $\dim Y+\dim Z-\dim X$ 이하이다. 한편 $gY\cap Z$는 $X\times X$ 안에서 $gY\times Z$와 대각선의 교집합이다. $X$가 smooth이므로 대각선은 국소적으로 $\dim X$개의 방정식으로 정의되고, 방정식 하나마다 irreducible component의 차원은 많아야 $1$만큼 줄어든다. 따라서 $gY\cap Z$의 모든 component의 차원은 $\dim Y+\dim Z-\dim X$ 이상이고, 두 부등식을 합치면 모든 component의 차원은 정확히 $\dim Y+\dim Z-\dim X$이다.
 :::
 
 이 증명은 Sard 정리를 사용하므로 표수 $0$에서만 작동한다. 임의의 algebraically closed field 위에서도 첫째 결과는 성립하지만, 양의 표수에서 둘째 결과는 성립하지 않을 수 있다. Kleiman은 [Kle]에서 양의 표수의 $\Gr(2,4)$의 $2$차원 smooth subvariety로서, Schubert variety $\{W\mid F_1\subseteq W\}$의 일반의 translate과 한 점에서 만나지만 그 점에서 transverse하지 않은 것의 예를 준다.
@@ -140,7 +140,7 @@ $$\sigma_p\sigma_\lambda=\sum_\nu\sigma_\nu$$
 ::: 증명
 $\lvert\nu\rvert=\lvert\lambda\rvert+p$인 $\nu\subseteq((n-k)^k)$를 고정하고 $\mu=\nu^\vee$라 하자. [정리 3](#thm3)에 의하여 $\int\sigma_p\sigma_\lambda\sigma_\mu$가 $\nu/\lambda$가 horizontal strip이면 $1$이고 아니면 $0$임을 보이면 충분하다. 
 
-일반의 두 flag $F_\bullet,F'_\bullet$은 모든 $i$에 대하여 $F_i\cap F'_{n-i}=0$을 만족하고, 이러한 두 flag는 직선 $F_i\cap F'_{n-i+1}$들로부터 얻은 basis를 $v_1,\ldots,v_n$으로 옮기는 $\GL_n(\mathbb{C})$의 원소에 의하여 [명제 2](#prop2)의 증명의 $F_\bullet,F'_\bullet$으로 옮겨진다. 따라서 [따름정리 5](#cor5)에 의하여, 일반의 $n-k+1-p$차원 부분공간 $L\subseteq V$에 대하여 다음의 집합
+일반의 두 flag $F_\bullet,F'_\bullet$은 모든 $i$에 대하여 $F_i\cap F'_{n-i}=0$을 만족하고, 이러한 두 flag는 직선 $F_i\cap F'_{n-i+1}$들로부터 얻은 basis를 $v_1,\ldots,v_n$으로 옮기는 $\GL_n(\mathbb{C})$의 원소에 의하여 [명제 2](#prop2)의 증명의 $F_\bullet,F'_\bullet$으로 옮겨진다. 세 flag를 $\GL_n(\mathbb{C})$의 한 원소로 동시에 옮겨도 이들이 정의하는 Schubert variety들의 교점의 개수는 변하지 않으므로, 세 flag 중 앞의 둘은 이 $F_\bullet,F'_\bullet$으로 고정해도 된다. 따라서 [따름정리 5](#cor5)에 의하여, 일반의 $n-k+1-p$차원 부분공간 $L\subseteq V$에 대하여 다음의 집합
 
 $$\Omega_\lambda(F_\bullet)\cap\Omega_\mu(F'_\bullet)\cap\{W\mid W\cap L\neq 0\}\tag{2}$$
 
@@ -275,7 +275,7 @@ $$Q=\{x_1y_2-x_2y_1=0\}$$
 
 {% diagram Math/Algebraic_Combinatorics/Schubert_Calculus-3.svg width="17.44em" alt="네 직선과 모두 만나는 두 직선" %}
 
-일반의 $l_4$는 $Q$와 서로 다른 두 점에서 만난다. 반면 $l_4$가 $Q$에 접하면 $l_4\cap Q$는 한 점이므로 원하는 직선은 하나뿐이고, 이 때 해당하는 교점의 중복도가 $2$이다. 또 $l_4$가 $l_1,l_2,l_3$과 같은 ruling에 속하면 이러한 직선은 무한히 많다. 
+일반의 $l_4$는 $Q$와 서로 다른 두 점에서 만난다. 반면 $l_4\not\subseteq Q$가 $Q$에 접하면 $l_4\cap Q$는 한 점이므로 원하는 직선은 하나뿐이다. 교집합이 유한하면 중복도를 고려하여 센 교점의 개수는 항상 $\int\sigma_1^4=2$이므로, 이 때 해당하는 교점의 중복도는 $2$이다. 마지막으로 $Q$에는 위에서 $[a]$로 매개화한 직선들 외에 또 하나의 직선족 $\{[sa+tTa]\mid[a]\in\mathbb{P}(A)\}$ ($[s:t]\in\mathbb{P}^1$)이 있고, $l_1,l_2,l_3$은 모두 여기에 속한다. 이 족의 직선은 앞의 족의 모든 직선과 만나므로, $l_4$도 이 족에 속하면 네 직선과 모두 만나는 직선은 무한히 많다. 
 :::
 
 다음 예에서는 Schubert variety가 아니라 vector bundle의 section의 영점집합을 다룬다. 이 때 결과는 일반의 cubic surface뿐만 아니라 모든 smooth cubic surface에서 성립한다.
@@ -296,7 +296,7 @@ $$(L_3,L_4)\mapsto L_3q_3+L_4q_4$$
 
 이다. 직선 $\mathbb{P}(W_0)$ 위에서 $f$의 편미분들은 순서대로 $0,0,q_3,q_4$이므로, $X$가 smooth라는 것으로부터 $q_3$과 $q_4$는 공통영점을 갖지 않고 따라서 서로소이다. $L_3q_3+L_4q_4=0$이면 $q_4$는 $L_3q_3$을 나누고 따라서 $L_3$을 나누는데, $q_4$의 degree는 $2$이므로 $L_3=0$이고 같은 이유로 $L_4=0$이다. 즉 위의 선형사상은 단사이고, 양변의 차원이 모두 $4$이므로 isomorphism이다. 
 
-따라서 $\tau$의 영점은 모두 isolated이고, compact한 $\Gr(2,4)$에서 그 개수는 유한하다. 이제 $E=\Sym^3\mathcal{S}^\vee$라 하면 $c_4(E)$는 $E$의 Euler class이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋명제 7](/ko/math/algebraic_topology/characteristic_classes#prop7)) $E$에서 zero section을 제외한 것을 $E_0$이라 하자. $\tau$는 zero section과 homotopic하므로, Euler class는 Thom class $u\in H^8(E,E_0)$의 $\tau$에 의한 pullback이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3)) $\tau$는 영점들 $p_1,\ldots,p_N$ 밖에서 $E_0$으로 가므로, $p_i$들의 서로소인 근방 $D_i$를 택하면 이 pullback은 $H^8(D_i,D_i\setminus\{p_i\})$의 원소들의 합으로 주어진다. $E$의 trivialization에서 $\tau$는 $p_i$ 근방에서 $\mathbb{C}^4$의 원점 근방으로의 biholomorphic map이고 따라서 방향을 보존하므로, 각각의 원소의 적분은 $1$이다. 즉 $N=\int c_4(E)$이다. $\mathcal{S}^\vee$의 Chern root를 $x_1,x_2$라 하면 $\Sym^3\mathcal{S}^\vee$의 Chern root는 $3x_1,2x_1+x_2,x_1+2x_2,3x_2$이므로
+따라서 $\tau$의 영점은 모두 isolated이고, compact한 $\Gr(2,4)$에서 그 개수는 유한하다. 이제 $E=\Sym^3\mathcal{S}^\vee$라 하면 $c_4(E)$는 $E$의 Euler class이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋명제 7](/ko/math/algebraic_topology/characteristic_classes#prop7)) $E$에서 zero section을 제외한 것을 $E_0$이라 하자. $\tau$는 zero section과 homotopic하므로, Euler class는 Thom class $u\in H^8(E,E_0)$의 $\tau$에 의한 pullback이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋정의 3](/ko/math/algebraic_topology/characteristic_classes#def3)) $\tau$의 영점들을 $p_1,\ldots,p_N$이라 하면 $\tau$는 이들 밖에서 $E_0$으로 가므로, $\tau^\ast u$는 $H^8(\Gr(2,4),\Gr(2,4)\setminus\{p_1,\ldots,p_N\})$의 원소로 정의된다. $p_i$들의 서로소인 열린근방 $D_i$를 택하면 excision에 의하여 이 group은 $\bigoplus_iH^8(D_i,D_i\setminus\{p_i\})$와 같고, 이를 $H^8(\Gr(2,4))$로 보낸 뒤 적분한 값은 각 성분에서 얻은 값의 합이다. $E$의 trivialization에서 $\tau$는 $p_i$ 근방에서 $\mathbb{C}^4$의 원점 근방으로의 biholomorphic map이고 따라서 방향을 보존하므로, 각 성분에서 얻은 값은 $1$이다. 즉 $N=\int c_4(E)$이다. $\mathcal{S}^\vee$의 Chern root를 $x_1,x_2$라 하면 $\Sym^3\mathcal{S}^\vee$의 Chern root는 $3x_1,2x_1+x_2,x_1+2x_2,3x_2$이므로
 
 $$\begin{aligned}c_4(\Sym^3\mathcal{S}^\vee)&=9x_1x_2(2x_1+x_2)(x_1+2x_2)\\&=9x_1x_2\left(2(x_1+x_2)^2+x_1x_2\right)=18\sigma_1^2\sigma_{(1,1)}+9\sigma_{(1,1)}^2\end{aligned}$$
 

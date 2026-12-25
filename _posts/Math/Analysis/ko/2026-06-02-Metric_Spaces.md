@@ -32,7 +32,7 @@ published: false
 ::: 예시 2 (공리가 하나씩 깨지는 경우)
 1. $\mathbb{R}$ 위의 $d(x, y) = (x - y)^2$은 첫째와 둘째 공리를 만족하지만 삼각부등식이 깨진다. $d(0, 2) = 4$인데 $d(0, 1) + d(1, 2) = 2$이다.
 2. $\mathbb{R}$ 위의 $d(x, y) = \lvert x^2 - y^2\rvert$은 대칭이고 삼각부등식도 만족하지만, $d(1, -1) = 0$이므로 $d(x,y) = 0 \implies x = y$가 깨진다.
-3. $\mathbb{R}$ 위의 $d(x, y) = y - x$는 삼각부등식을 등식으로 만족하지만 $x > y$이면 음수이고 대칭도 아니다. 비음성을 $d(x, y) = \max\{y - x, 0\}$으로 고치면 삼각부등식은 유지되지만 이번에는 $d(1, 0) = 0$이어서 $d(x,y) = 0 \implies x = y$와 대칭성이 모두 깨진다.
+3. $\mathbb{R}$ 위의 $d(x, y) = \max\{y - x, 2(x - y)\}$는 $y \geq x$이면 $y - x$이고 $y < x$이면 $2(x - y)$이므로 첫째 공리를 만족한다. $z - x = (y - x) + (z - y)$와 $2(x - z) = 2(x - y) + 2(y - z)$가 모두 $d(x, y) + d(y, z)$ 이하이므로 삼각부등식도 만족하지만, $d(0, 1) = 1$이고 $d(1, 0) = 2$이므로 대칭성이 깨진다.
 :::
 
 ### $\mathbb{R}^n$의 세 거리
@@ -290,7 +290,7 @@ $A \subseteq X$가 dense인 것은 $X$의 비어 있지 않은 모든 열린집�
 $A$가 dense이고 $U$가 비어 있지 않은 열린집합이면 $x \in U$와 $B(x, r) \subseteq U$인 $r$이 있고, [명제 14](#prop14){: data-lid="yzh2m" }의 (2)에 의해 $B(x, r) \cap A \neq \emptyset$이므로 $U \cap A \neq \emptyset$이다. 거꾸로 모든 열린공 $B(x, r)$이 열린집합이므로 $A$의 점을 포함하고, 다시 (2)에 의해 $\overline{A} = X$이다.
 :::
 
-가령 $\mathbb{Q}$는 $\mathbb{R}$에서 dense이다. [§실수의 완비성, ⁋정리 8](/ko/math/analysis/completeness_of_reals#thm8){: data-lid="a2ehe" }에 의하여 임의의 두 실수 사이에 유리수가 있기 때문이다. 같은 이유로 무리수 집합도 dense이다. $\mathbb{Q}^n$은 $\mathbb{R}^n$에서 dense인데, $d_\infty$에서 $B(x, r)$은 $\prod_i (x_i - r, x_i + r)$이고 이는 각 좌표를 유리수로 고른 점을 포함하며, $d_\infty$로 dense인 것은 [명제 17](#prop17){: data-lid="hfp0v" }에 의해 $d_2$로도 dense이기 때문이다. 이산거리 공간에서는 모든 집합이 닫혀 있으므로 dense subset은 $X$ 자신뿐이다.
+가령 $\mathbb{Q}$는 $\mathbb{R}$에서 dense이다. [§실수의 완비성, ⁋정리 8](/ko/math/analysis/completeness_of_reals#thm8){: data-lid="a2ehe" }에 의하여 임의의 두 실수 사이에 유리수가 있기 때문이다. $a < b$일 때 $a - \sqrt{2}$와 $b - \sqrt{2}$ 사이의 유리수에 $\sqrt{2}$를 더하면 $a$와 $b$ 사이의 무리수를 얻으므로 무리수 집합도 dense이다. $\mathbb{Q}^n$은 $\mathbb{R}^n$에서 dense인데, $d_\infty$에서 $B(x, r)$은 $\prod_i (x_i - r, x_i + r)$이고 이는 각 좌표를 유리수로 고른 점을 포함하며, $d_\infty$로 dense인 것은 [명제 17](#prop17){: data-lid="hfp0v" }에 의해 $d_2$로도 dense이기 때문이다. 이산거리 공간에서는 모든 집합이 닫혀 있으므로 dense subset은 $X$ 자신뿐이다.
 
 Dense라는 것은 내부가 크다는 뜻이 아니다. $\mathbb{Q}$는 $\mathbb{R}$에서 dense이지만 어떤 열린구간도 $\mathbb{Q}$에 포함되지 않으므로 $\mathbb{Q}^\circ = \emptyset$이다. 반대로 closure의 내부가 비어 있는 집합, 곧 $(\overline{A})^\circ = \emptyset$인 집합은 어디서도 dense하지 않은 집합이며 *nowhere dense*라 한다. $\mathbb{Z} \subseteq \mathbb{R}$이 그런 예이다. 다음 절의 Cantor 집합은 닫혀 있고 내부가 비었으면서 훨씬 큰 집합이다.
 
@@ -316,7 +316,7 @@ $\mathbb{R}$의 Cantor 집합 $C$는 닫힌집합이고, 내부가 비어 있으
 따라서 $C$가 가산이라면 $\varphi$의 정의역 $\{0, 2\}^{\mathbb{N}}$도 가산이어야 한다. $\{0,2\}^{\mathbb{N}}$의 원소를 $a^{(1)}, a^{(2)}, \dots$로 나열했다고 하면, $b_m = 2 - a^{(m)}_m$으로 정한 수열 $b$는 $\{0, 2\}$의 값을 가지면서 모든 $m$에 대하여 $a^{(m)}$과 $m$번째 항이 다르다. 곧 $b$는 목록에 없으므로 $\{0,2\}^{\mathbb{N}}$은 비가산이고, $C$도 비가산이다.
 :::
 
-Cantor 집합은 $\mathbb{R}$의 닫힌집합이면서 어느 구간도 담지 않지만 $\mathbb{R}$만큼 많은 점을 가진다. 가산집합이면 작다는 직관이나 내부가 비어 있으면 점이 많지 않다는 직관은 모두 이 집합에서 깨진다.
+Cantor 집합은 $\mathbb{R}$의 닫힌집합이면서 어느 열린구간도 담지 않지만 비가산이다. 즉 내부가 비어 있는 닫힌집합이면 점이 많지 않으리라는 직관은 이 집합에서 깨진다.
 
 ---
 

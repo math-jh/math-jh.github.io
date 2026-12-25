@@ -23,8 +23,8 @@ published: false
 Complex manifold $X$ 위에서 exterior derivative $d$는 복소화 형식에도 $\mathbb{C}$-선형으로 확장된다. 국소 holomorphic coordinate $z_1, \ldots, z_n$에서 $(p,q)$-형식은
 
 $$
-\omega = \sum_{\lvert I \rvert = p,\ \lvert J \rvert = q} f_{IJ}\dd{z_I} \wedge \dd{\bar{z}_J}, \qquad
-\dd{z_I} = \dd{z_{i_1}} \wedge \cdots \wedge \dd{z_{i_p}},\ \ \dd{\bar{z}_J} = \dd{\bar{z}_{j_1}} \wedge \cdots \wedge \dd{\bar{z}_{j_q}}
+\omega = \sum_{\lvert I \rvert = p, \lvert J \rvert = q} f_{IJ}\dd{z_I} \wedge \dd{\bar{z}_J}, \qquad
+\dd{z_I} = \dd{z_{i_1}} \wedge \cdots \wedge \dd{z_{i_p}}, \quad \dd{\bar{z}_J} = \dd{\bar{z}_{j_1}} \wedge \cdots \wedge \dd{\bar{z}_{j_q}}
 $$
 
 로 적힌다. 여기서 $\dd{z_I}$와 $\dd{\bar{z}_J}$는 상수계수 closed 형식이므로 ($\dd{(\dd{z_j})} = \dd{(\dd{\bar{z}_j})} = 0$), $\dd{\omega}$는 계수 $f_{IJ}$의 exterior derivative에서만 나온다. 그런데 함수의 exterior derivative는
@@ -114,7 +114,7 @@ $$
 Complex manifold $X$와 고정된 정수 $p \geq 0$에 대하여, $\bar{\partial}$를 미분으로 갖는 cochain complex
 
 $$
-0 \rightarrow \Omega^{p,0}(X) \xrightarrow{\ \bar{\partial}\ } \Omega^{p,1}(X) \xrightarrow{\ \bar{\partial}\ } \Omega^{p,2}(X) \xrightarrow{\ \bar{\partial}\ } \cdots
+0 \rightarrow \Omega^{p,0}(X) \xrightarrow{\bar{\partial}} \Omega^{p,1}(X) \xrightarrow{\bar{\partial}} \Omega^{p,2}(X) \xrightarrow{\bar{\partial}} \cdots
 $$
 
 를 *Dolbeault complex<sub>Dolbeault 복합체</sub>*라 한다. 그 $q$번째 cohomology
@@ -138,7 +138,7 @@ $$
 
 ## $\bar{\partial}$-Poincaré 보조정리
 
-de Rham 이론에서 Poincaré 보조정리는 볼록영역에서 closed 형식이 완전함을 말하며, 이로부터 de Rham complex가 constant sheaf의 fine resolution이 된다. $\bar{\partial}$에 대한 대응물은 폴리디스크에서 $\bar{\partial}$-closed 형식($q \geq 1$)이 $\bar{\partial}$-완전하다는 것으로, 이를 Dolbeault–Grothendieck 보조정리라 한다. 그 핵심은 한 변수 $\bar{\partial}$-방정식 $\partial u/\partial\bar{z} = f$를 Cauchy 적분으로 푸는 것이며, 변수 개수에 대한 귀납으로 일반 차원에 도달한다. 우선 한 변수의 비균질 Cauchy–Riemann equations를 다룬다.
+de Rham 이론에서 Poincaré 보조정리는 볼록영역에서 closed 형식이 완전함을 말하며, 이로부터 de Rham complex가 constant sheaf의 fine resolution이 된다. (Fine sheaf는 [정의 7](#def7) 뒤에서 정의한다.) $\bar{\partial}$에 대한 대응물은 폴리디스크에서 $\bar{\partial}$-closed 형식($q \geq 1$)이 $\bar{\partial}$-완전하다는 것으로, 이를 Dolbeault–Grothendieck 보조정리라 한다. 그 핵심은 한 변수 $\bar{\partial}$-방정식 $\partial u/\partial\bar{z} = f$를 Cauchy 적분으로 푸는 것이며, 변수 개수에 대한 귀납으로 일반 차원에 도달한다. 우선 한 변수의 비균질 Cauchy–Riemann equations를 다룬다.
 
 ::: 보조정리 5 (한 변수 $\bar{\partial}$-문제)
 $f$가 닫힌원판 $\overline{D} = \{ \zeta \in \mathbb{C} : \lvert \zeta \rvert \leq r \}$의 근방에서 정의된 smooth 복소함수라 하자. 그러면
@@ -179,7 +179,13 @@ $$
 g(\zeta) = \frac{1}{2\pi i} \int_{\partial D'} \frac{g(w)}{w - \zeta}\dd{w} + \frac{1}{2\pi i} \int_{D'} \frac{1}{w - \zeta} \frac{\partial g}{\partial \bar{w}}\dd{w} \wedge \dd{\bar{w}}
 $$
 
-가 성립한다 (이는 Stokes 정리를 $g(w)/(w-\zeta)$의 differential form에 적용해 얻는다). 이 공식을 $g = \chi f$에 쓰면 $D'$의 경계가 $\chi f$의 support 바깥에 놓이므로 경계적분이 사라지고, 우변에 남은 둘째 항이 위에서 계산한 $\partial u_1/\partial\bar{\zeta}$와 정확히 같다. 따라서 $\partial u_1/\partial\bar{\zeta} = \chi f$이다.
+가 성립한다. 이를 보이기 위해 $D'$에서 닫힌원판 $\lvert w-\zeta\rvert\leq\varepsilon$을 뺀 영역 $D'_\varepsilon$ 위의 $1$-형식 $g(w)/(w-\zeta)\dd{w}$를 생각하자. $1/(w-\zeta)$는 $D'_\varepsilon$에서 holomorphic이므로 이 형식의 exterior derivative는 $-(w-\zeta)^{-1}(\partial g/\partial\bar{w})\dd{w}\wedge\dd{\bar{w}}$이고, [\[미분다양체\] §스토크스 정리, ⁋정리 1](/ko/math/manifolds/stokes_theorem#thm1)에 의하여
+
+$$
+\int_{\partial D'}\frac{g(w)}{w-\zeta}\dd{w}-\int_{\lvert w-\zeta\rvert=\varepsilon}\frac{g(w)}{w-\zeta}\dd{w}=-\int_{D'_\varepsilon}\frac{1}{w-\zeta}\frac{\partial g}{\partial\bar{w}}\dd{w}\wedge\dd{\bar{w}}
+$$
+
+이다. $w=\zeta+\varepsilon e^{i\theta}$로 두면 좌변의 둘째 적분은 $i\int_0^{2\pi}g(\zeta+\varepsilon e^{i\theta})\dd{\theta}$이므로 $\varepsilon\rightarrow 0$일 때 $2\pi ig(\zeta)$로 수렴하고, $1/(w-\zeta)$가 국소적분가능하므로 우변은 $D'$ 위의 적분으로 수렴한다. 이 공식을 $g = \chi f$에 쓰면 $D'$의 경계가 $\chi f$의 support 바깥에 놓이므로 경계적분이 사라지고, 우변에 남은 둘째 항이 위에서 계산한 $\partial u_1/\partial\bar{\zeta}$와 정확히 같다. 따라서 $\partial u_1/\partial\bar{\zeta} = \chi f$이다.
 
 $V$의 interior에서는 $\chi = 1$이므로 그곳에서 $u = u_1 + u_2$가 smooth하고
 
@@ -190,51 +196,47 @@ $$
 이다. $\zeta_0$가 $D$의 interior의 임의의 점이었으므로 원하는 등식이 interior 전체에서 성립한다.
 :::
 
-이 한 변수 풀이를 변수 개수에 대한 귀납으로 끌어올리면 폴리디스크 전체에서의 결과를 얻는다. 표기를 위해 폴리디스크를 $\Delta = \{ z \in \mathbb{C}^n : \lvert z_j \rvert < r_j \}$로 적는다.
+이 한 변수 풀이를 변수 개수에 대한 귀납으로 끌어올리면 폴리디스크 전체에서의 결과를 얻는다. 표기를 위해 폴리디스크를 $\Delta = \{ z \in \mathbb{C}^n : \lvert z_j \rvert < r_j \}$로 적고, 반지름 $r_j$가 $\infty$인 것도 허용한다.
 
 ::: 보조정리 6 ($\bar{\partial}$-Poincaré 보조정리, Dolbeault–Grothendieck)
 폴리디스크 $\Delta \subseteq \mathbb{C}^n$ 위에서 $q \geq 1$이고 $\omega \in \Omega^{p,q}(\Delta)$가 $\bar{\partial}\omega = 0$이면, $\eta \in \Omega^{p,q-1}(\Delta)$가 존재하여 $\omega = \bar{\partial}\eta$이다. 따라서 $q \geq 1$에 대하여 $H^{p,q}_{\bar{\partial}}(\Delta) = 0$이다.
 :::
 
 ::: 증명
-$p$는 계산에 관여하지 않으므로 ($\dd{z_I}$ 인자는 $\bar{\partial}$를 통과해 그대로 남는다) $p = 0$인 경우를 보이면 충분하다. 증명은 $\omega$에 나타나는 $\dd{\bar{z}_k}$의 index가 처음 몇 개 $\{1, \ldots, m\}$에만 들어 있는가에 대한 귀납으로 한다. 곧 $\omega$가 $\dd{\bar{z}_1}, \ldots, \dd{\bar{z}_m}$만 포함한다고 가정하고 $m$에 대해 귀납한다. $m < q$이면 $\omega = 0$이므로 자명하고, 귀납의 출발은 $m = q$이다.
+$p$는 계산에 관여하지 않으므로 ($\dd{z_I}$ 인자는 $\bar{\partial}$를 통과해 그대로 남는다) $p = 0$인 경우를 보이면 충분하다. 두 폴리디스크 $\Delta'$, $\Delta$에 대하여 $\Delta'$의 closure가 $\Delta$의 compact subset인 것을 $\Delta'\Subset\Delta$로 적자.
 
-$(0,1)$-형식의 경우, 곧 $q = 1$이고 $\omega = \sum_{k=1}^n f_k\dd{\bar{z}_k}$를 먼저 다루어 논법의 골격을 드러낸다. $\bar{\partial}\omega = 0$은 모든 $k, l$에 대하여
-
-$$
-\frac{\partial f_k}{\partial \bar{z}_l} = \frac{\partial f_l}{\partial \bar{z}_k}
-$$
-
-를 뜻한다. 형식이 $\dd{\bar{z}_1}, \ldots, \dd{\bar{z}_m}$만 포함한다는 귀납가정 아래에서, $g$를
+우선 임의의 $\Delta'\Subset\Delta$에 대하여 $\Delta'$ 위에서 $\omega=\bar{\partial}\eta$인 $\eta\in\Omega^{0,q-1}(\Delta')$이 존재함을 보인다. 이는 $\omega$가 $\dd{\bar{z}_1},\ldots,\dd{\bar{z}_m}$만 포함한다고 가정하고 $m$에 대한 귀납법으로 보이며, $m=n$인 경우가 원하는 주장이다. $m<q$이면 $\omega=0$이므로 자명하고, 이것이 귀납의 출발이다. $m\geq q$이고 $m-1$일 때 주장이 임의의 두 폴리디스크에 대하여 성립한다 하자. $\omega$를
 
 $$
-g(z) = \frac{1}{2\pi i} \int \frac{f_m(z_1, \ldots, z_{m-1}, w, z_{m+1}, \ldots, z_n)}{w - z_m}\dd{w} \wedge \dd{\bar{w}}
+\omega=\dd{\bar{z}_m}\wedge\alpha+\beta,\qquad \alpha=\sum_J\alpha_J\dd{\bar{z}_J}
 $$
 
-로 정의하자. 곧 [보조정리 5](#lem5){: data-lid="hj7ib" }의 한 변수 풀이를 $m$번째 변수에 적용한 것이다. 그러면 $\partial g/\partial\bar{z}_m = f_m$이다. 한편 $l > m$인 변수에 대해서는 $f_m$이 그 변수에 대해 holomorphic($\partial f_m/\partial\bar{z}_l = 0$, 형식에 $d\bar{z}_l$이 없으므로 닫힘조건에서 따라온다)이므로 적분기호 아래 미분으로 $\partial g/\partial\bar{z}_l = 0$ ($l > m$)이다. 이제
+로 쓰되 $\alpha$와 $\beta$가 $\dd{\bar{z}_1},\ldots,\dd{\bar{z}_{m-1}}$만 포함하게 하자. $l>m$에 대하여 $\bar{\partial}\omega$에서 $\dd{\bar{z}_l}\wedge\dd{\bar{z}_m}\wedge\dd{\bar{z}_J}$의 계수는 $\partial\alpha_J/\partial\bar{z}_l$이므로, $\bar{\partial}\omega=0$에서 $\partial\alpha_J/\partial\bar{z}_l=0$을 얻는다. 이제 $\Delta'\Subset\Delta''\Subset\Delta$인 폴리디스크 $\Delta''$을 택하고, $\Delta''$의 $m$번째 반지름을 $r''_m$이라 하여
 
 $$
-\omega' = \omega - \bar{\partial} g
+g_J(z) = \frac{1}{2\pi i} \int_{\lvert w\rvert<r''_m} \frac{\alpha_J(z_1, \ldots, z_{m-1}, w, z_{m+1}, \ldots, z_n)}{w - z_m}\dd{w} \wedge \dd{\bar{w}}
 $$
 
-를 보면, $\bar{\partial} g = \sum_l (\partial g/\partial\bar{z}_l)\dd{\bar{z}_l}$의 $m$번째 성분이 $f_m$과 정확히 상쇄되어 $\omega'$에는 $\dd{\bar{z}_m}$ 항이 없고, $l > m$ 성분도 추가되지 않으므로 $\omega'$는 $\dd{\bar{z}_1}, \ldots, \dd{\bar{z}_{m-1}}$만 포함한다. 또 $\bar{\partial}\omega' = \bar{\partial}\omega - \bar{\partial}^2 g = 0$이므로 $\omega'$도 $\bar{\partial}$-닫혀 있다. 귀납가정에 의해 $\omega' = \bar{\partial} h$인 $h$가 존재하고, 따라서
+로 정의하자. 곧 [보조정리 5](#lem5){: data-lid="hj7ib" }의 한 변수 풀이를 $m$번째 변수에 적용한 것이다. 그 증명에서 한 적분기호 아래의 미분은 나머지 변수들에 대해서도 할 수 있으므로 $g_J$는 $\Delta''$에서 smooth하고, $\partial g_J/\partial\bar{z}_m=\alpha_J$이며, $l>m$이면 $\partial\alpha_J/\partial\bar{z}_l=0$이므로 $\partial g_J/\partial\bar{z}_l=0$이다. 따라서 $\gamma=\sum_Jg_J\dd{\bar{z}_J}$로 두면
 
 $$
-\omega = \omega' + \bar{\partial} g = \bar{\partial}(h + g)
+\bar{\partial}\gamma=\dd{\bar{z}_m}\wedge\alpha+\sum_J\sum_{l<m}\frac{\partial g_J}{\partial\bar{z}_l}\dd{\bar{z}_l}\wedge\dd{\bar{z}_J}
 $$
 
-로 $\bar{\partial}$-완전하다.
+이고, $\Delta''$ 위의 형식 $\omega-\bar{\partial}\gamma$는 $\dd{\bar{z}_1},\ldots,\dd{\bar{z}_{m-1}}$만 포함한다. 또 $\bar{\partial}(\omega-\bar{\partial}\gamma)=0$이므로 $\Delta'\Subset\Delta''$에 귀납가정을 적용하면 $\Delta'$ 위에서 $\omega-\bar{\partial}\gamma=\bar{\partial}h$인 $h$가 존재하고, $\omega=\bar{\partial}(\gamma+h)$이다.
 
-$q \geq 2$의 일반 경우도 같은 귀납이 작동한다. $\omega$를 $\omega = \dd{\bar{z}_m} \wedge \alpha + \beta$로 쓰되 $\alpha, \beta$가 $\dd{\bar{z}_m}$을 포함하지 않게 분해하고, $\alpha$의 각 계수에 위와 같이 $m$번째 변수의 Cauchy 적분을 적용해 만든 형식 $\gamma$로 $\omega - \bar{\partial}\gamma$에서 $\dd{\bar{z}_m}$ 항을 모두 제거한다. $\bar{\partial}$-닫힘조건이 이 제거 후에도 $l > m$ index가 다시 생기지 않도록 보장하므로, 포함된 index set이 $\{1, \ldots, m-1\}$로 줄어든 closed 형식을 얻고 귀납가정을 적용한다. $m = q$에서 시작해 $m$을 하나씩 줄여 $m < q$에 이르면 형식이 $0$이 되어 귀납이 끝난다.
+이제 $\Delta$ 전체에서의 $\eta$를 얻기 위해 $\Delta$를 $\Delta_1\Subset\Delta_2\Subset\cdots$인 폴리디스크들의 합집합으로 쓰고 $\Delta_0=\emptyset$으로 두자. 위의 결과에 의하여 각각의 $\Delta_\nu$ 위에는 $\bar{\partial}$를 취하여 $\omega$가 되는 형식이 존재하지만, 이들이 서로의 확장이라는 보장은 없다. 따라서 $\Delta_\nu$ 위의 풀이 $\eta_\nu$가 주어졌을 때 $\Delta_{\nu+1}$ 위의 풀이를 $\eta_\nu$에 맞추어 고른다. $\Delta_{\nu+1}$ 위의 풀이 $\eta'$을 아무것이나 하나 택하면 $\Delta_\nu$ 위에서 $\bar{\partial}(\eta'-\eta_\nu)=0$이다.
 
-엄밀히는 [보조정리 5](#lem5){: data-lid="98l6m" }가 닫힌원판 근방에서의 풀이를 주므로, 폴리디스크 $\Delta$ 전체에서의 결과를 얻으려면 $\Delta$를 안쪽 폴리디스크들의 증가열로 소진하고 각 단계의 풀이를 이어 붙이는 극한 논법이 필요하다. 각 콤팩트 부분폴리디스크에서 위 구성이 풀이를 주고, Mittag-Leffler 형 수렴 논법으로 전역 풀이로 이어붙이면 $\Delta$ 위의 $\eta$를 얻는다.
+$q\geq 2$라 하자. $\Delta_{\nu-1}\Subset P\Subset\Delta_\nu$인 폴리디스크 $P$를 택하면, $\eta'-\eta_\nu$는 $\bar{\partial}$-closed $(0,q-1)$-형식이고 $q-1\geq 1$이므로 앞의 결과에 의하여 $P$ 위에서 $\eta'-\eta_\nu=\bar{\partial}\zeta$인 $\zeta$가 존재한다. $P$ 안에 compact support를 갖고 $\Delta_{\nu-1}$에서 $1$인 smooth function $\chi$에 대하여 $\chi\zeta$를 $P$ 밖에서 $0$으로 확장하고 $\eta_{\nu+1}=\eta'-\bar{\partial}(\chi\zeta)$로 두자. 그럼 $\Delta_{\nu+1}$ 위에서 $\bar{\partial}\eta_{\nu+1}=\omega$이고 $\Delta_{\nu-1}$ 위에서 $\eta_{\nu+1}=\eta'-\bar{\partial}\zeta=\eta_\nu$이다. 따라서 $\mu>\nu$이면 $\eta_\mu$들은 $\Delta_{\nu-1}$에서 모두 같고, 이들이 $\Delta$ 위의 형식 $\eta$를 정의하며 $\bar{\partial}\eta=\omega$이다.
+
+$q=1$이면 $\eta'-\eta_\nu$는 $\Delta_\nu$ 위의 holomorphic function이므로, 그 멱급수를 충분히 높은 차수에서 자른 polynomial $P_\nu$에 대하여 $\Delta_{\nu-1}$ 위에서 $\lvert\eta'-\eta_\nu-P_\nu\rvert\leq 2^{-\nu}$이다. $\eta_{\nu+1}=\eta'-P_\nu$로 두면 $\bar{\partial}\eta_{\nu+1}=\omega$이고, $\eta_{\nu+1}-\eta_\nu$는 $\Delta_\nu$에서 holomorphic이며 $\Delta_{\nu-1}$에서 그 절댓값이 $2^{-\nu}$ 이하이다. 따라서 고정된 $\mu$에 대하여 $\sum_{\nu>\mu}(\eta_{\nu+1}-\eta_\nu)$는 $\Delta_\mu$ 위에서 균등수렴하고 그 합은 holomorphic이다. 즉 $\eta=\lim_\nu\eta_\nu$는 $\Delta_\mu$ 위에서 $\eta_{\mu+1}$과 holomorphic function의 합이므로 smooth하고 $\bar{\partial}\eta=\omega$를 만족한다. $\mu$가 임의였으므로 이는 $\Delta$ 전체에서 성립한다.
 :::
 
-이 보조정리는 $\bar{\partial}$-cohomology가 순전히 국소적으로는 자명함을 말한다. 폴리디스크 위에서는 모든 $\bar{\partial}$-closed 형식($q \geq 1$)이 완전하므로 $H^{p,q}_{\bar{\partial}}(\Delta) = 0$이고, $q = 0$ 부분만 holomorphic $p$-형식으로 살아남는다. 따라서 대역적인 $H^{p,q}_{\bar{\partial}}(X)$의 비자명함은 국소 정보가 아니라 폴리디스크들을 이어 붙이는 대역적 방식, 곧 위상에서 온다. 이 국소 자명성과 대역 비자명성의 간극을 정확히 재는 장치가 sheaf cohomology이며, 그 일치가 Dolbeault 정리이다.
+이 보조정리는 $\bar{\partial}$-cohomology가 순전히 국소적으로는 자명함을 말한다. 폴리디스크 위에서는 모든 $\bar{\partial}$-closed 형식($q \geq 1$)이 완전하므로 $H^{p,q}_{\bar{\partial}}(\Delta) = 0$이고, $q = 0$ 부분만 holomorphic $p$-형식으로 살아남는다. 따라서 대역적인 $H^{p,q}_{\bar{\partial}}(X)$의 비자명함은 국소 정보가 아니라 폴리디스크들을 이어 붙이는 대역적 방식, 곧 대역적 복소구조에서 온다. 이 국소 자명성과 대역 비자명성의 간극을 정확히 재는 장치가 sheaf cohomology이며, 그 일치가 Dolbeault 정리이다.
 
 ## Dolbeault 정리
 
-Smooth manifold에서 de Rham 정리는 de Rham complex가 constant sheaf $\underline{\mathbb{R}}$의 acyclic resolution임을 써서 de Rham cohomology를 sheaf cohomology와 동일시했다. Complex manifold에서는 같은 추상 de Rham 논법이 $\bar{\partial}$-복합체에 적용되어, holomorphic $p$-형식의 sheaf를 분해한다. 먼저 분해할 sheaf를 정한다.
+Smooth manifold에서 de Rham 정리는 de Rham complex가 constant sheaf $\underline{\mathbb{R}}$의 acyclic resolution임을 써서 de Rham cohomology를 sheaf cohomology와 동일시한다. 곧 $\underline{\mathbb{R}}$에서 smooth $k$-형식의 sheaf들의 complex로 가는 resolution에 [\[대수다양체\] §층 코호몰로지, ⁋명제 17](/ko/math/algebraic_varieties/sheaf_cohomology#prop17)을 적용한 것이다. Complex manifold에서는 같은 추상 de Rham 논법이 $\bar{\partial}$-복합체에 적용되어, holomorphic $p$-형식의 sheaf를 분해한다. 먼저 분해할 sheaf를 정한다.
 
 ::: 정의 7
 Complex manifold $X$ 위의 *holomorphic $p$-form<sub>정칙 $p$-형식</sub>*의 sheaf $\Omega^p$를, 각 열린집합 $U \subseteq X$에 대하여 $U$ 위의 holomorphic $(p,0)$-형식
@@ -246,15 +248,23 @@ $$
 들로 정의되는 sheaf라 한다. 곧 국소적으로 $\omega = \sum_{\lvert I \rvert = p} f_I\dd{z_I}$이되 모든 계수 $f_I$가 holomorphic인 형식들의 sheaf이다.
 :::
 
-$p = 0$일 때 $\Omega^0$은 holomorphic function의 structure sheaf $\mathcal{O}_X$이다. $p = 1$일 때 $\Omega^1$은 holomorphic 1-형식의 sheaf로, holomorphic cotangent bundle의 holomorphic section들이 이루는 sheaf이다 ([§복소다양체, ⁋정의 11](/ko/math/complex_geometry/complex_manifolds#def11){: data-lid="hqlmt" }). 조건 $\bar{\partial}\omega = 0$은 $(p,0)$-형식의 계수에 대한 Cauchy–Riemann equations이며, 정의에 의해 $\Omega^p = \ker(\bar{\partial} : \Omega^{p,0} \rightarrow \Omega^{p,1})$로 $\bar{\partial}$-closed $(p,0)$-형식들의 sheaf이다. 이 sheaf의 sheaf cohomology ([\[대수다양체\] §층 코호몰로지, ⁋정의 1](/ko/math/algebraic_varieties/sheaf_cohomology#def1){: data-lid="71sjc" }) $H^q(X, \Omega^p)$가 Dolbeault cohomology의 정체임을 보이려 한다.
+$p = 0$일 때 $\Omega^0$은 holomorphic function의 structure sheaf $\mathcal{O}_X$이다. $p = 1$일 때 $\Omega^1$은 holomorphic 1-형식의 sheaf로, holomorphic cotangent bundle의 holomorphic section들이 이루는 sheaf이다 ([§복소다양체, ⁋정의 11](/ko/math/complex_geometry/complex_manifolds#def11){: data-lid="hqlmt" }). 조건 $\bar{\partial}\omega = 0$은 $(p,0)$-형식의 계수에 대한 Cauchy–Riemann equations이며, 정의에 의해 $\Omega^p = \ker(\bar{\partial} : \Omega^{p,0} \rightarrow \Omega^{p,1})$로 $\bar{\partial}$-closed $(p,0)$-형식들의 sheaf이다. 이 sheaf의 sheaf cohomology ([\[대수다양체\] §층 코호몰로지, ⁋정의 1](/ko/math/algebraic_varieties/sheaf_cohomology#def1){: data-lid="71sjc" }) $H^q(X, \Omega^p)$가 Dolbeault cohomology의 정체임을 보이려 한다. 인용한 글의 정의와 결과들은 variety 위의 sheaf에 대해 적혀 있지만, 이 글에서 쓰는 것들은 정의와 증명 모두 임의의 위상공간 위의 sheaf에 대해 그대로 성립한다.
 
-추상 de Rham 논법의 핵심은 smooth 형식의 sheaf $\mathcal{A}^{p,q}$ (각 $U$에 $\Omega^{p,q}(U)$를 대응시키는 sheaf)가 *fine sheaf<sub>미세층</sub>* 라는 점이다. Fine sheaf는 임의의 open covering에 종속된 partition of unity를 가지는 sheaf로, 그러한 partition of unity가 존재하면 그 sheaf는 sheaf cohomology에서 acyclic하다. Smooth 함수의 partition of unity가 $\mathcal{A}^{p,q}$의 section에 그대로 곱해지므로 $\mathcal{A}^{p,q}$는 fine sheaf이고, 따라서 모든 $q' > 0$에 대하여 $H^{q'}(X, \mathcal{A}^{p,q}) = 0$이다. 이제 $\bar{\partial}$-복합체가 $\Omega^p$의 분해임을 확인한다.
+추상 de Rham 논법의 핵심은 smooth 형식의 sheaf $\mathcal{A}^{p,q}$ (각 $U$에 $\Omega^{p,q}(U)$를 대응시키는 sheaf)가 *fine sheaf<sub>미세층</sub>* 라는 점이다. Paracompact Hausdorff space $X$ 위의 sheaf $\mathcal{F}$가 fine sheaf라는 것은, $X$의 임의의 locally finite open covering $\{U_i\}$에 대하여 sheaf endomorphism $\rho_i:\mathcal{F}\rightarrow\mathcal{F}$들이 존재하여 각 $\rho_i$의 support가 $U_i$에 포함되고 $\sum_i\rho_i=\id$인 것이다. 여기서 $\rho_i$의 support는 $\rho_i$가 stalk에서 $0$이 아닌 점들의 집합의 closure이다. Manifold는 paracompact Hausdorff이고, $\{U_i\}$에 종속된 smooth partition of unity $\{\rho_i\}$가 존재하므로 ([\[미분다양체\] §미분다양체, §§Smooth partition of unity](/ko/math/manifolds/smooth_manifolds#smooth-partition-of-unity)) 형식에 $\rho_i$를 곱하는 morphism을 생각하면 $\mathcal{A}^{p,q}$는 fine sheaf이다. 같은 이유로 vector bundle을 계수로 갖는 smooth 형식들의 sheaf도 fine sheaf이다.
+
+Fine sheaf $\mathcal{F}$는 acyclic이다. 즉 모든 $q>0$에 대하여 $H^q(X,\mathcal{F})=0$이다. 이를 보이기 위해 $\mathcal{F}$의 Godement resolution $0\rightarrow\mathcal{F}\rightarrow\mathcal{G}^0\rightarrow\mathcal{G}^1\rightarrow\cdots$를 생각하자. 이는 flasque resolution이고 ([\[대수다양체\] §층 코호몰로지, ⁋명제 15](/ko/math/algebraic_varieties/sheaf_cohomology#prop15)) flasque sheaf는 acyclic이므로 ([\[대수다양체\] §층 코호몰로지, ⁋명제 16](/ko/math/algebraic_varieties/sheaf_cohomology#prop16)), $H^q(X,\mathcal{F})$는 complex $\Gamma(X,\mathcal{G}^\bullet)$의 cohomology이다. $q>0$이고 $s\in\Gamma(X,\mathcal{G}^q)$가 $\dd{s}=0$을 만족한다 하자. 위의 sequence가 exact이므로 $X$의 locally finite open covering $\{U_i\}$와 $t_i\in\mathcal{G}^{q-1}(U_i)$를 택하여 $U_i$ 위에서 $s=\dd{t_i}$이도록 할 수 있다. 이 covering에 대한 $\rho_i$들은 Godement resolution의 구성에 의하여 complex의 morphism $\rho_i:\mathcal{G}^\bullet\rightarrow\mathcal{G}^\bullet$을 유도한다. $\mathcal{G}^\bullet$의 구성은 열린집합으로의 restriction과 교환하고 endomorphism들의 유한합을 보존하므로, 유도된 $\rho_i$의 support도 $U_i$에 포함되고 $\sum_i\rho_i=\id$이다. 따라서 $\rho_i(t_i)$를 $U_i$ 밖에서 $0$으로 확장한 section들의 합 $t=\sum_i\rho_i(t_i)\in\Gamma(X,\mathcal{G}^{q-1})$이 잘 정의되고
+
+$$
+\dd{t}=\sum_i\rho_i(\dd{t_i})=\sum_i\rho_i(s)=s
+$$
+
+이므로 $H^q(X,\mathcal{F})=0$이다. 특히 모든 $q' > 0$에 대하여 $H^{q'}(X, \mathcal{A}^{p,q}) = 0$이다. 이제 $\bar{\partial}$-복합체가 $\Omega^p$의 분해임을 확인한다.
 
 ::: 명제 8
 Complex manifold $X$와 고정된 $p \geq 0$에 대하여, sheaf의 sequence
 
 $$
-0 \rightarrow \Omega^p \rightarrow \mathcal{A}^{p,0} \xrightarrow{\ \bar{\partial}\ } \mathcal{A}^{p,1} \xrightarrow{\ \bar{\partial}\ } \mathcal{A}^{p,2} \xrightarrow{\ \bar{\partial}\ } \cdots
+0 \rightarrow \Omega^p \rightarrow \mathcal{A}^{p,0} \xrightarrow{\bar{\partial}} \mathcal{A}^{p,1} \xrightarrow{\bar{\partial}} \mathcal{A}^{p,2} \xrightarrow{\bar{\partial}} \cdots
 $$
 
 는 exact sequence이다. 곧 smooth $(p,q)$-형식 sheaf의 $\bar{\partial}$-복합체는 holomorphic $p$-형식 sheaf $\Omega^p$의 분해이며, 각 $\mathcal{A}^{p,q}$가 fine sheaf이므로 이는 fine resolution이다.
@@ -263,11 +273,11 @@ $$
 ::: 증명
 완전성은 stalk 수준에서, 곧 각 점의 임의로 작은 근방에서 확인하면 충분하다. 각 점은 폴리디스크 근방을 가지므로 [보조정리 6](#lem6){: data-lid="y7ztl" }을 그러한 근방에서 쓸 수 있다.
 
-먼저 $\Omega^p \rightarrow \mathcal{A}^{p,0}$의 위치에서의 완전성, 곧 $\Omega^p = \ker(\bar{\partial} : \mathcal{A}^{p,0} \rightarrow \mathcal{A}^{p,1})$이다. 이는 [정의 7](#def7){: data-lid="vrmeh" } 그 자체이다. $\Omega^p$로의 morphism은 inclusion이고, holomorphic $(p,0)$-형식이 정확히 $\bar{\partial}$로 죽는 smooth $(p,0)$-형식이므로 이 위치에서 완전하다 ($\Omega^p \rightarrow \mathcal{A}^{p,0}$이 단사이고 그 image가 $\bar{\partial}$의 kernel과 같다).
+먼저 $\Omega^p \rightarrow \mathcal{A}^{p,0}$의 위치에서의 완전성, 곧 $\Omega^p = \ker(\bar{\partial} : \mathcal{A}^{p,0} \rightarrow \mathcal{A}^{p,1})$이다. 이는 [정의 7](#def7){: data-lid="vrmeh" } 그 자체이다. $\Omega^p$에서의 morphism은 inclusion이고, holomorphic $(p,0)$-형식이 정확히 $\bar{\partial}$로 죽는 smooth $(p,0)$-형식이므로 이 위치에서 완전하다 ($\Omega^p \rightarrow \mathcal{A}^{p,0}$이 단사이고 그 image가 $\bar{\partial}$의 kernel과 같다).
 
 다음으로 $q \geq 1$에서 $\ker(\bar{\partial} : \mathcal{A}^{p,q} \rightarrow \mathcal{A}^{p,q+1}) = \Img(\bar{\partial} : \mathcal{A}^{p,q-1} \rightarrow \mathcal{A}^{p,q})$임을 보인다. 포함 $\Img \subseteq \ker$은 [명제 3](#prop3){: data-lid="5bdi3" }의 $\bar{\partial}^2 = 0$에서 따라온다. 반대 포함을 stalk에서 본다. $x \in X$와 $x$ 근방의 $\bar{\partial}$-closed $(p,q)$-형식 $\omega$의 stalk가 주어지면, $x$의 충분히 작은 폴리디스크 근방 $\Delta$를 잡아 $\omega$가 $\Delta$에서 정의된 $\bar{\partial}$-closed 형식이게 할 수 있다. [보조정리 6](#lem6){: data-lid="3cl9y" }에 의해 $\Delta$에서 $\omega = \bar{\partial}\eta$인 $\eta \in \mathcal{A}^{p,q-1}(\Delta)$가 존재하므로, stalk 수준에서 $\omega$는 $\bar{\partial}$의 image에 든다. 따라서 $\ker \subseteq \Img$이고 이 위치에서도 완전하다.
 
-각 $\mathcal{A}^{p,q}$가 fine sheaf임은 smooth 함수의 partition of unity $\{\rho_i\}$를 $(p,q)$-형식의 section에 점별로 곱하는 연산 $\omega \mapsto \rho_i\omega$이 sheaf morphism이고 $\sum_i \rho_i = 1$을 주므로 따라온다. 따라서 sequence는 $\Omega^p$의 fine resolution이다.
+마지막으로 각 $\mathcal{A}^{p,q}$가 fine sheaf라는 것은 이미 보았으므로, 이 sequence는 $\Omega^p$의 fine resolution이다.
 :::
 
 Fine sheaf는 sheaf cohomology에서 acyclic하므로, 이 fine resolution으로부터 추상 de Rham 정리를 적용할 수 있다. Sheaf cohomology에서 acyclic resolution은 그 global section 복합체의 cohomology로 원래 sheaf의 cohomology를 계산해 준다 ([\[대수다양체\] §층 코호몰로지, ⁋명제 17](/ko/math/algebraic_varieties/sheaf_cohomology#prop17){: data-lid="slf72" }). 이를 위 분해에 적용하면 Dolbeault 정리가 나온다.
@@ -286,10 +296,10 @@ $$
 [명제 8](#prop8){: data-lid="cnw04" }에 의해
 
 $$
-0 \rightarrow \Omega^p \rightarrow \mathcal{A}^{p,0} \xrightarrow{\ \bar{\partial}\ } \mathcal{A}^{p,1} \xrightarrow{\ \bar{\partial}\ } \cdots
+0 \rightarrow \Omega^p \rightarrow \mathcal{A}^{p,0} \xrightarrow{\bar{\partial}} \mathcal{A}^{p,1} \xrightarrow{\bar{\partial}} \cdots
 $$
 
-는 $\Omega^p$의 분해이고, 각 $\mathcal{A}^{p,q}$는 fine sheaf라 $\Gamma(X, -)$-acyclic하다 (fine sheaf는 모든 positive degree sheaf cohomology가 소멸한다). 따라서 이는 acyclic resolution이다.
+는 $\Omega^p$의 분해이고, 각 $\mathcal{A}^{p,q}$는 fine sheaf라 $\Gamma(X, -)$-acyclic하다. 따라서 이는 acyclic resolution이다.
 
 Acyclic resolution에 대한 추상 de Rham 정리는, $0 \rightarrow \mathcal{F} \rightarrow \mathcal{A}^0 \rightarrow \mathcal{A}^1 \rightarrow \cdots$이 $\Gamma(X,-)$-acyclic resolution이면
 
@@ -310,7 +320,7 @@ Dolbeault 정리는 해석적으로 정의된 $\bar{\partial}$-cohomology를 층
 
 ## de Rham 코호몰로지와의 비교
 
-Complex manifold는 동시에 smooth manifold이므로 복소계수 de Rham cohomology $H^k_{\mathrm{dR}}(X, \mathbb{C})$도 가진다. $\Omega^k(X) \otimes \mathbb{C} = \bigoplus_{p+q=k} \Omega^{p,q}(X)$라는 형식 수준의 분해가 있으므로, cohomology 수준에서도
+Complex manifold는 동시에 smooth manifold이므로 복소계수 de Rham cohomology $H^k_{\mathrm{dR}}(X, \mathbb{C})$도 가진다. $X$ 위의 복소계수 smooth $k$-형식의 공간을 $\mathcal{A}^k(X)$라 하면 $\mathcal{A}^k(X) = \bigoplus_{p+q=k} \Omega^{p,q}(X)$라는 형식 수준의 분해가 있으므로, cohomology 수준에서도
 
 $$
 H^k_{\mathrm{dR}}(X, \mathbb{C}) \cong \bigoplus_{p+q=k} H^{p,q}_{\bar{\partial}}(X)
@@ -318,7 +328,7 @@ $$
 
 가 성립하기를 기대할 수 있다. 그러나 이 분해는 일반적인 complex manifold에서는 성립하지 않는다. 문제는 $d = \partial + \bar{\partial}$의 닫힘조건 $\dd{\omega} = 0$이 $\partial\omega = 0$과 $\bar{\partial}\omega = 0$을 따로 함의하지 않는다는 데 있다. $d$-closed 형식을 차수별로 쪼개면 각 조각이 $\bar{\partial}$-닫힌지가 보장되지 않으므로, $d$-cohomology class를 $\bar{\partial}$-cohomology class들로 자연히 분해할 수 없다.
 
-이 분해가 성립하려면 우선 $X$가 콤팩트해야 하고, 그 위에 추가 구조가 더 필요하다. 콤팩트하고 적절한 추가 기하구조를 갖춘 경우에는 위 직합 분해(Hodge decomposition)와 더불어 $H^{p,q}$와 $H^{q,p}$ 사이의 켤레 대칭이 성립하며, 그 결과 de Rham Betti 수가 Hodge 수들의 합 $b_k = \sum_{p+q=k} h^{p,q}$로 쪼개진다. 일반적인 콤팩트 complex manifold에서는 이 등식이 깨지고 부등식 $b_k \leq \sum_{p+q=k} h^{p,q}$만 남는 것이 보통이다. 추가 구조가 무엇이고 그 아래에서 분해가 왜 성립하는지는 별도의 이론을 요구한다.
+이 분해가 보장되는 것은 $X$가 콤팩트하고 적절한 추가 기하구조를 갖춘 경우이다. 이 경우에는 위 직합 분해(Hodge decomposition)와 더불어 $H^{p,q}$와 $H^{q,p}$ 사이의 켤레 대칭이 성립하며, 그 결과 de Rham Betti 수가 Hodge 수들의 합 $b_k = \sum_{p+q=k} h^{p,q}$로 쪼개진다. 일반적인 콤팩트 complex manifold에서는 이 등식이 깨질 수 있고, 언제나 성립하는 것은 부등식 $b_k \leq \sum_{p+q=k} h^{p,q}$이다. 이는 double complex $(\Omega^{\bullet,\bullet}(X),\partial,\bar{\partial})$의 spectral sequence에서 나온다. ([\[호몰로지 대수학\] §스펙트럼 열, ⁋예시 11](/ko/math/homological_algebra/spectral_sequences#ex11)) $\bar{\partial}$에 대한 cohomology를 먼저 취하면 그 첫째 페이지가 $E_1^{p,q}=H^{p,q}_{\bar{\partial}}(X)$이고 이 spectral sequence는 $H^{p+q}_{\mathrm{dR}}(X,\mathbb{C})$로 수렴하는데, 다음 페이지는 앞 페이지의 cohomology이므로 각 성분의 차원은 페이지가 넘어갈 때 늘어나지 않는다. 추가 구조가 무엇이고 그 아래에서 분해가 왜 성립하는지는 별도의 이론을 요구한다.
 
 ## 예시
 
@@ -339,7 +349,7 @@ $$
 ::: 예시 11 (콤팩트 Riemann surface의 Hodge 수)
 $X$를 genus $g$의 콤팩트 connected Riemann surface라 하자. 복소차원이 $1$이므로 Dolbeault cohomology는 $H^{0,0}, H^{1,0}, H^{0,1}, H^{1,1}$의 넷이고, 그 Hodge 수는 다음과 같다.
 
-먼저 $H^{0,0}_{\bar{\partial}}(X) = \mathcal{O}(X) = \mathbb{C}$이므로 $h^{0,0} = 1$이다 ([§복소다양체, ⁋정리 14](/ko/math/complex_geometry/complex_manifolds#thm14){: data-lid="0ifnf" }에 의해 콤팩트 connected complex manifold 위 holomorphic function은 상수). 다음으로 $H^{1,0}_{\bar{\partial}}(X)$은 $\bar{\partial}$-closed $(1,0)$-형식, 곧 전역 holomorphic 1-형식의 공간 $\Omega^1(X)$이다 (분모인 $\bar{\partial}(\Omega^{1,-1})$는 degree가 음수라 없다). 콤팩트 Riemann surface 위 holomorphic 1-형식의 공간의 차원이 정확히 genus와 같다는 것은 Riemann 곡면론의 기본 사실로, 따라서 $h^{1,0} = \dim_{\mathbb{C}} \Omega^1(X) = g$이다. Dolbeault 정리로 $h^{0,1} = \dim_{\mathbb{C}} H^1(X, \mathcal{O}_X)$이고, Serre duality $H^1(X, \mathcal{O}_X) \cong H^0(X, \Omega^1)^\ast$에 의해 $h^{0,1} = h^{1,0} = g$이다. 마지막으로 $H^{1,1}_{\bar{\partial}}(X) \cong H^1(X, \Omega^1)$이며, 이는 다시 Serre duality로 $H^0(X, \mathcal{O}_X)^\ast \cong \mathbb{C}$와 isomorphic하므로 $h^{1,1} = 1$이다.
+먼저 $H^{0,0}_{\bar{\partial}}(X) = \mathcal{O}(X) = \mathbb{C}$이므로 $h^{0,0} = 1$이다 ([§복소다양체, ⁋정리 14](/ko/math/complex_geometry/complex_manifolds#thm14){: data-lid="0ifnf" }에 의해 콤팩트 connected complex manifold 위 holomorphic function은 상수). 다음으로 $H^{1,0}_{\bar{\partial}}(X)$은 $\bar{\partial}$-closed $(1,0)$-형식, 곧 전역 holomorphic 1-형식의 공간 $\Omega^1(X)$이다 (분모인 $\bar{\partial}(\Omega^{1,-1})$는 degree가 음수라 없다). 콤팩트 Riemann surface가 algebraic curve라는 [\[리만 곡면\] §Algebraic curve와 Laurent tail, ⁋정리 3](/ko/math/riemann_surfaces/algebraic_curves#thm3)을 받아들이면, [\[리만 곡면\] §Riemann–Roch 정리, ⁋정리 5](/ko/math/riemann_surfaces/riemann_roch_theorem#thm5)에 의하여 $h^{1,0} = \dim_{\mathbb{C}} \Omega^1(X) = g$이다. Dolbeault 정리로 $h^{0,1} = \dim_{\mathbb{C}} H^1(X, \mathcal{O}_X)$이다. [\[대수다양체\] §세르 쌍대성](/ko/math/algebraic_varieties/serre_duality)에서 본 Serre duality는 콤팩트 complex manifold에서도 성립하며, 우리는 이를 증명 없이 받아들인다. 그럼 $H^1(X, \mathcal{O}_X) \cong H^0(X, \Omega^1)^\ast$에 의해 $h^{0,1} = h^{1,0} = g$이다. 마지막으로 $H^{1,1}_{\bar{\partial}}(X) \cong H^1(X, \Omega^1)$이며, 이는 다시 Serre duality로 $H^0(X, \mathcal{O}_X)^\ast \cong \mathbb{C}$와 isomorphic하므로 $h^{1,1} = 1$이다.
 
 정리하면 콤팩트 Riemann surface의 Hodge 수는 $h^{0,0} = h^{1,1} = 1$, $h^{1,0} = h^{0,1} = g$이다. 한편 위상적으로 $X$의 Betti 수는 $b_0 = b_2 = 1$, $b_1 = 2g$이므로, $b_1 = h^{1,0} + h^{0,1} = 2g$로 degree $1$에서 Hodge 분해가 실제로 성립함을 확인할 수 있다. 곧 Riemann surface에서는 앞 절에서 일반적으로 깨진다고 한 분해가 회복되며, 이는 복소차원 $1$ 콤팩트 complex manifold가 갖추는 추가 기하구조의 한 귀결이다.
 :::

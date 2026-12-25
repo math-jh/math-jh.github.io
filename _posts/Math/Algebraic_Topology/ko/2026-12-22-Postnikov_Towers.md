@@ -112,7 +112,7 @@ $$\pi_{n+1}(M,X_n)\overset{\partial}{\cong}\pi_n(X_n)\cong G,\qquad\pi_i(M,X_n)=
 
 $$\kappa:M\rightarrow M/X_n\hookrightarrow K$$
 
-은 $X_n$을 base point $\ast$로 보내고, 모든 $i\geq 1$에 대하여 isomorphism $\kappa_\ast:\pi_i(M,X_n)\rightarrow\pi_i(K)$를 유도한다. $k=\kappa\vert_{X_{n-1}}$로 두자. $x\in X_n$에 대하여 $t\mapsto\kappa(x,t)$는 $\ast$에서 $k(p_n(x))$로의 path이므로
+은 $X_n$을 base point $\ast$로 보내고, 모든 $i\geq 1$에 대하여 isomorphism $\kappa_\ast:\pi_i(M,X_n)\rightarrow\pi_i(K)$를 유도한다. $\pi_{n+1}(K)$와 $G$는 $\kappa_\ast$의 역과 $\partial$의 합성을 통해 동일시한다. $k=\kappa\vert_{X_{n-1}}$로 두자. $x\in X_n$에 대하여 $t\mapsto\kappa(x,t)$는 $\ast$에서 $k(p_n(x))$로의 path이므로
 
 $$\rho_n(x)=\bigl(p_n(x),t\mapsto\kappa(x,t)\bigr)$$
 
@@ -139,7 +139,7 @@ $$H^{n+1}(M,X_n;G)\rightarrow H^{n+1}(X_{n-1};G)\overset{p_n^\ast}{\rightarrow}H
 
 에 의하여 특히 $p_n^\ast k^{n+1}=0$이다.
 
-$X_1$은 weakly contractible이므로, 단순연결인 CW complex $X$는 $\pi_2(X),\pi_3(X),\ldots$와 $k$-invariant $k^4,k^5,\ldots$로 weak homotopy equivalence를 제외하고 단계적으로 복원된다. $k$-invariant가 모두 $0$인 것은 이 과정이 단순한 곱이라는 뜻이다.
+$X_1$은 weakly contractible이므로, 단순연결인 CW complex $X$에 대하여 각각의 $X_n$은 $\pi_2(X),\ldots,\pi_n(X)$와 $k$-invariant $k^4,\ldots,k^{n+1}$로 weak homotopy equivalence를 제외하고 단계적으로 복원된다. $X$ 자신도 이 tower로부터 복원된다. [명제 2](#prop2)를 반복하여 $X_n$들을 이와 homotopy equivalent한 공간으로 바꾸어 모든 $p_n$이 fibration이 되도록 하면, $i$를 고정할 때 $\pi_i(X_n)$은 $n\geq i$에서 변하지 않으므로 inverse limit의 $\pi_i$는 $\pi_i(X)$이고, 따라서 $X\rightarrow\varprojlim_nX_n$은 weak homotopy equivalence이다. $k$-invariant가 모두 $0$인 것은 이 과정이 단순한 곱이라는 뜻이다.
 
 ::: 명제 6
 [정리 5](#thm5)의 상황에서 다음이 모두 동치이다.
@@ -274,7 +274,11 @@ $$c(f)\in C^{n+1}_{\mathrm{cell}}(X;\pi_n(Y));\qquad c(f)(e_\alpha)=[f\circ\varp
 
 {% diagram Math/Algebraic_Topology/Postnikov_Towers-4.svg width="16.88em" alt="e×I의 boundary의 각 부분에서 c(F)의 값" %}
 
-첫째 결과를 $X\times I$에 적용하면 $c(F)$는 cocycle이므로, $X$의 $(n+1)$-cell $e$에 대하여
+부호는 $e\times I$에 곱의 orientation을 주었을 때의 boundary
+
+$$d_{n+2}(e\times I)=d_{n+1}e\times I+(-1)^{n+1}\bigl(e\times\{1\}-e\times\{0\}\bigr)$$
+
+에서 정해진다. $F$는 $X^n\times\{0\}$에서 $f$, $X^n\times\{1\}$에서 $f_1$이고, 첫째 결과를 $X\times I$에 적용하면 $c(F)$는 cocycle이므로, $X$의 $(n+1)$-cell $e$에 대하여
 
 $$0=c(F)\bigl(d_{n+2}(e\times I)\bigr)=\eta(d_{n+1}e)+(-1)^{n+1}\bigl(c(f_1)(e)-c(f)(e)\bigr)$$
 

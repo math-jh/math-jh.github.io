@@ -14,7 +14,7 @@ weight: 15
 published: false
 ---
 
-복소수체 위의 semisimple Lie algebra $\mathfrak{g}$는 Cartan subalgebra와 root system을 통해 그 구조가 완전히 결정되지만 ([§근계, ⁋명제 12](/ko/math/lie_theory/root_systems#prop12){: data-lid="1wfps" }), 이 복소 대수가 실수 위에서 몇 가지 본질적으로 다른 모습으로 실현된다는 사실은 표현론과 미분기하 양쪽에서 중요하다. 가령 $\sl(2;\mathbb{C})$는 $\sl(2;\mathbb{R})$로도, $\su(2)$로도 실현되는데, 두 실대수는 같은 복소화를 가지면서도 전혀 다른 group을 만든다. 전자에 대응하는 group $\SL(2;\mathbb{R})$은 noncompact이고 후자에 대응하는 group $\SU(2)$는 compact이다. 이 글에서 우리는 복소 Lie algebra의 *real form*을 그 복소화가 원래 대수가 되는 실대수로 정의하고, 그중에서도 Killing form이 음의 정부호인 *compact real form*에 주목한다. 핵심 결과는 임의의 복소 semisimple Lie algebra가 항상 compact real form을 가지며 그것이 본질적으로 유일하다는 것, 그리고 이 compact form을 매개로 한 Weyl의 unitarian trick이 semisimple Lie algebra의 완전가약성에 군론적 증명을 제공한다는 것이다.
+복소수체 위의 semisimple Lie algebra $\mathfrak{g}$는 Cartan subalgebra와 root system을 통해 그 구조가 완전히 결정되지만 ([§Serre 관계식, ⁋정리 7](/ko/math/lie_theory/serre_relations#thm7){: data-lid="1wfps" }), 이 복소 대수가 실수 위에서 몇 가지 본질적으로 다른 모습으로 실현된다는 사실은 표현론과 미분기하 양쪽에서 중요하다. 가령 $\sl(2;\mathbb{C})$는 $\sl(2;\mathbb{R})$로도, $\su(2)$로도 실현되는데, 두 실대수는 같은 복소화를 가지면서도 전혀 다른 group을 만든다. 전자에 대응하는 group $\SL(2;\mathbb{R})$은 noncompact이고 후자에 대응하는 group $\SU(2)$는 compact이다. 이 글에서 우리는 복소 Lie algebra의 *real form*을 그 복소화가 원래 대수가 되는 실대수로 정의하고, 그중에서도 Killing form이 음의 정부호인 *compact real form*에 주목한다. 핵심 결과는 임의의 복소 semisimple Lie algebra가 항상 compact real form을 가지며 그것이 본질적으로 유일하다는 것, 그리고 이 compact form을 매개로 한 Weyl의 unitarian trick이 semisimple Lie algebra의 완전가약성에 군론적 증명을 제공한다는 것이다.
 
 이 글에서 별다른 언급이 없는 한 $\mathfrak{g}$는 $\mathbb{C}$ 위의 유한차원 Lie algebra이고, real form을 다룰 때 $\mathfrak{g}_0,\mathfrak{u}$ 등은 $\mathbb{R}$ 위의 유한차원 Lie algebra이다. Killing form은 [§Killing 형식과 Cartan 판정법, ⁋정의 1](/ko/math/lie_theory/killing_form_and_cartan_criterion#def1){: data-lid="1lx8r" }에서 정의한 $\kappa(x,y)=\tr(\ad x\,\ad y)$를 가리킨다.
 
@@ -53,7 +53,7 @@ $\mathfrak{g}_0$가 복소 Lie algebra $\mathfrak{g}$의 real form이고 $\kappa
 $\mathfrak{g}_0$의 $\mathbb{R}$-basis $(x_1,\ldots,x_n)$을 택하면, 이는 곧 $\mathfrak{g}=\mathfrak{g}_0\otimes_{\mathbb{R}}\mathbb{C}$의 $\mathbb{C}$-basis이기도 하다. 임의의 $x\in\mathfrak{g}_0$에 대하여 $\ad x$가 $\mathfrak{g}_0$를 보존하므로, 이 basis에서 $\mathfrak{g}_0$ 위의 $\ad_{\mathfrak{g}_0}x$를 나타내는 실행렬과 $\mathfrak{g}$ 위의 $\ad_{\mathfrak{g}}x$를 나타내는 복소행렬은 같은 (실)행렬이다. 따라서 임의의 $x,y\in\mathfrak{g}_0$에 대하여 $\ad_{\mathfrak{g}}x\,\ad_{\mathfrak{g}}y$를 나타내는 행렬은 $\ad_{\mathfrak{g}_0}x\,\ad_{\mathfrak{g}_0}y$의 행렬과 같고, 그 trace도 같으므로 $\kappa(x,y)=\kappa_0(x,y)$이다. $\kappa$가 $\mathbb{C}$-bilinear이므로 이 등식이 $\mathfrak{g}_0$ 위에서의 일치로부터 $\mathfrak{g}$ 전체로 유일하게 확장됨이 따른다.
 :::
 
-이 명제는 real form의 Killing form을 복소 대수의 Killing form으로부터 직접 읽을 수 있게 해 준다. 특히 $\mathfrak{g}$가 semisimple, 곧 $\kappa$가 nondegenerate이면 ([§Killing 형식과 Cartan 판정법, ⁋정리 9](/ko/math/lie_theory/killing_form_and_cartan_criterion#thm9){: data-lid="c0fvb" }), restriction $\kappa_0$ 역시 nondegenerate이므로 모든 real form $\mathfrak{g}_0$도 semisimple이다. 그러나 nondegenerate인 실대칭 bilinear form은 signature를 가지므로, $\kappa_0$의 signature는 real form의 불변량이 되어 signature가 다른 real form들을 서로 구별해 준다. 다음 절에서 다루는 compact real form은 이 signature가 가장 한쪽으로 치우친 경우, 곧 $\kappa_0$가 음의 정부호인 경우이다.
+이 명제는 real form의 Killing form을 복소 대수의 Killing form으로부터 직접 읽을 수 있게 해 준다. 특히 $\mathfrak{g}$가 semisimple, 곧 $\kappa$가 nondegenerate이면 ([§Killing 형식과 Cartan 판정법, ⁋정리 9](/ko/math/lie_theory/killing_form_and_cartan_criterion#thm9){: data-lid="c0fvb" }), restriction $\kappa_0$ 역시 nondegenerate이다. 또 $\mathfrak{r}$이 $\mathfrak{g}_0$의 solvable ideal이면 그 복소화 $\mathfrak{r}_{\mathbb{C}}$는 $\mathfrak{g}$의 solvable ideal이므로 $0$이고, 따라서 모든 real form $\mathfrak{g}_0$도 semisimple이다. 그러나 nondegenerate인 실대칭 bilinear form은 signature를 가지므로, $\kappa_0$의 signature는 real form의 불변량이 되어 signature가 다른 real form들을 서로 구별해 준다. 다음 절에서 다루는 compact real form은 이 signature가 가장 한쪽으로 치우친 경우, 곧 $\kappa_0$가 음의 정부호인 경우이다.
 
 ## Compact real form
 
@@ -63,7 +63,21 @@ Real form의 이름에 붙은 *compact*는 그 real form에 대응하는 connect
 복소 semisimple Lie algebra $\mathfrak{g}$의 real form $\mathfrak{u}$가 *compact real form<sub>콤팩트 실형식</sub>*이라는 것은 $\mathfrak{u}$의 Killing form $\kappa_{\mathfrak{u}}$가 음의 정부호, 곧 모든 $0\neq x\in\mathfrak{u}$에 대하여 $\kappa_{\mathfrak{u}}(x,x)<0$인 것이다.
 :::
 
-음의 정부호인 Killing form은 그 자체로 nondegenerate이므로, compact real form $\mathfrak{u}$는 [§Killing 형식과 Cartan 판정법, ⁋정리 9](/ko/math/lie_theory/killing_form_and_cartan_criterion#thm9){: data-lid="1wul2" }에 의해 semisimple이다. 이 정의가 *compact*라는 이름을 정당화하는 까닭은 다음과 같다. $\mathfrak{u}$의 connected simply connected Lie group을 $U$라 하면 ([§리 군, ⁋정리 15](/ko/math/lie_theory/Lie_groups#thm15){: data-lid="7dzbr" }), $-\kappa_{\mathfrak{u}}$는 $\mathfrak{u}$ 위의 양의 정부호 inner product이고 Killing form이 $\Aut(\mathfrak{u})$-불변이므로 ([§Killing 형식과 Cartan 판정법, ⁋명제 3](/ko/math/lie_theory/killing_form_and_cartan_criterion#prop3){: data-lid="vzo3f" }) $\Ad(U)$-불변이다. 따라서 $\Ad:U\rightarrow\GL(\mathfrak{u})$의 image는 직교군 $\mathrm{O}(\mathfrak{u},-\kappa_{\mathfrak{u}})$ 안에 들어가는 closed subgroup이고, 이는 compact이다. Semisimple의 경우 $\ker\Ad=Z(U)$가 이산이고 유한하므로 $U$ 자신도 compact가 된다. 우리는 이 군론적 사실을 동기로만 사용하고, 이후의 논증은 Killing form의 부호 조건만으로 진행한다.
+일반적으로 $\mathbb{R}$ 위의 Lie algebra $\mathfrak{u}$의 Killing form이 음의 정부호이면 이는 nondegenerate이므로, [명제 3](#prop3)에 의해 $\mathfrak{u}_{\mathbb{C}}$의 Killing form도 nondegenerate이다. 그럼 [§Killing 형식과 Cartan 판정법, ⁋정리 9](/ko/math/lie_theory/killing_form_and_cartan_criterion#thm9){: data-lid="1wul2" }에 의해 $\mathfrak{u}_{\mathbb{C}}$가 semisimple이고, 위에서 본 것과 같이 그 real form $\mathfrak{u}$도 semisimple이다. *Compact*라는 이름은 $\mathfrak{u}\neq 0$의 connected simply connected Lie group $U$가 실제로 compact라는 데에서 온다. ([§리 군, ⁋정리 15](/ko/math/lie_theory/Lie_groups#thm15){: data-lid="7dzbr" })
+
+이를 보이자. $-\kappa_{\mathfrak{u}}$는 $\mathfrak{u}$ 위의 양의 정부호 inner product이고, Killing form이 $\Aut(\mathfrak{u})$-불변이므로 ([§Killing 형식과 Cartan 판정법, ⁋명제 3](/ko/math/lie_theory/killing_form_and_cartan_criterion#prop3){: data-lid="vzo3f" }) $\Ad(U)$-불변이다. 따라서 $-\kappa_{\mathfrak{u}}$를 left translation으로 옮겨 얻은 $U$ 위의 Riemannian metric $g$는 bi-invariant이다. $X,Y,Z$를 left invariant vector field라 하면 $g(X,Y)$ 등은 상수함수이고, [§Killing 형식과 Cartan 판정법, ⁋명제 2](/ko/math/lie_theory/killing_form_and_cartan_criterion#prop2)에 의해 $g([X,Y],Z)=g(X,[Y,Z])$이다. 그럼 [\[리만기하학\] §레비-치비타 접속, ⁋명제 5](/ko/math/riemannian_geometry/Levi-Civita_connection#prop5)에 의해
+
+$$2g(\nabla_XY,Z)=-g(X,[Y,Z])+g(Y,[Z,X])+g(Z,[X,Y])=g([X,Y],Z)$$
+
+이고, 따라서 $\nabla_XY=[X,Y]/2$이다. 특히 $\nabla_XX=0$이므로 임의의 $u\in U$에 대해 $t\mapsto u\exp(tX)$는 모든 $t\in\mathbb{R}$에서 정의된 geodesic이고, 모든 geodesic은 이러한 꼴이다. 따라서 $g$는 complete이다. ([\[리만기하학\] §측지선, ⁋정리 7](/ko/math/riemannian_geometry/geodesics#thm7) 이후의 논의) 또 [\[리만기하학\] §리만 곡률, ⁋정의 2](/ko/math/riemannian_geometry/curvature#def2)의 curvature는
+
+$$R(X,Y)Y=\nabla_X\nabla_YY-\nabla_Y\nabla_XY-\nabla_{[X,Y]}Y=-\frac{1}{4}[Y,[X,Y]]-\frac{1}{2}[[X,Y],Y]=\frac{1}{4}[Y,[X,Y]]$$
+
+이므로 $g(R(X,Y)Y,X)=\lVert[X,Y]\rVert^2/4$이다. 이제 $\mathfrak{u}$의 orthonormal basis $(X_1,\ldots,X_n)$과 단위벡터 $Y\in\mathfrak{u}$에 대하여
+
+$$\operatorname{Ric}(Y,Y)=\frac{1}{4}\sum_{i=1}^n\lVert[Y,X_i]\rVert^2=-\frac{1}{4}\sum_{i=1}^n g\bigl((\ad Y)^2X_i,X_i\bigr)=-\frac{1}{4}\kappa_{\mathfrak{u}}(Y,Y)=\frac{1}{4}$$
+
+이다. 여기에서 둘째 등호는 $\ad Y$가 $g$에 대해 skew-symmetric이라는 것에서 나온다. $\mathfrak{u}$는 $0$이 아닌 semisimple Lie algebra이므로 $n\geq 2$이고, 따라서 [\[리만기하학\] §비교 정리, ⁋정리 8](/ko/math/riemannian_geometry/comparison_theorems#thm8)에 의해 $U$는 compact이다.
 
 ::: 예시 5
 $\su(n)$은 trace가 $0$인 skew-Hermitian 복소행렬들의 실 Lie algebra, 곧
@@ -74,10 +88,10 @@ $$\su(n)=\{X\in\Mat_n(\mathbb{C})\mid X^\ast=-X,\ \tr X=0\}$$
 
 $$\su(n)\oplus i\,\su(n)=\{X\in\Mat_n(\mathbb{C})\mid\tr X=0\}=\sl(n;\mathbb{C})$$
 
-이다. 따라서 $\su(n)$은 $\sl(n;\mathbb{C})$의 real form이다. $\su(n)$ 위의 Killing form은 $\kappa(X,Y)=2n\tr(XY)$로 계산되며, $X\in\su(n)$이 $0$이 아니면 $\tr(X^2)=-\tr(X^\ast X)=-\sum_{i,j}\lvert X_{ij}\rvert^2<0$이므로 $\kappa$가 음의 정부호이다. 곧 $\su(n)$은 $\sl(n;\mathbb{C})$의 compact real form이고, 대응하는 group $\SU(n)$은 compact이다.
+이다. 따라서 $\su(n)$은 $\sl(n;\mathbb{C})$의 real form이다. $\Mat_n(\mathbb{C})$ 위에서 $\ad X\ad Y$는 $Z\mapsto XYZ-XZY-YZX+ZYX$이고, $Z\mapsto AZB$의 trace가 $\tr(A)\tr(B)$이므로 그 trace는 $2n\tr(XY)-2\tr(X)\tr(Y)$이다. $X,Y\in\sl(n;\mathbb{C})$이면 $\ad X\ad Y$의 image가 $\sl(n;\mathbb{C})$에 속하므로 $\sl(n;\mathbb{C})$로 제한한 것의 trace도 이와 같고, [명제 3](#prop3)에 의해 $\su(n)$ 위의 Killing form은 $\kappa(X,Y)=2n\tr(XY)$이다. $X\in\su(n)$이 $0$이 아니면 $\tr(X^2)=-\tr(X^\ast X)=-\sum_{i,j}\lvert X_{ij}\rvert^2<0$이므로 $\kappa$가 음의 정부호이다. 곧 $\su(n)$은 $\sl(n;\mathbb{C})$의 compact real form이고, 대응하는 group $\SU(n)$은 compact이다.
 :::
 
-같은 방식으로 다른 고전적 compact group의 Lie algebra가 그 복소화의 compact real form이 된다. 실 skew-symmetric 행렬들의 대수 $\so(n)=\{X\in\Mat_n(\mathbb{R})\mid X^{\mathsf{T}}=-X\}$은 복소화하면 복소 skew-symmetric 행렬들의 대수 $\so(n;\mathbb{C})$가 되어 $\so(n)$이 그 real form이고, $\kappa(X,Y)=(n-2)\tr(XY)$ ($n\geq 3$)이 음의 정부호이므로 $\so(n)$은 compact real form이다. 사원수 위의 unitary group의 Lie algebra인 compact symplectic algebra $\sp(n)=\{X\in\Mat_n(\mathbb{H})\mid X^\ast=-X\}$ 역시 $\sp(2n;\mathbb{C})$의 compact real form이며, 대응하는 group $\mathrm{Sp}(n)$이 compact이다. 이들은 모두 어떤 양의 정부호 Hermitian (또는 그 실·사원수 판본) 형식을 보존하는 group의 Lie algebra이고, 그 보존 조건이 곧 $X^\ast=-X$로 나타나 Killing form의 음의 정부호성을 보장한다.
+같은 방식으로 다른 고전적 compact group의 Lie algebra가 그 복소화의 compact real form이 된다. 실 skew-symmetric 행렬들의 대수 $\so(n)=\{X\in\Mat_n(\mathbb{R})\mid X^{\mathsf{T}}=-X\}$은 복소화하면 복소 skew-symmetric 행렬들의 대수 $\so(n;\mathbb{C})$가 되어 $\so(n)$이 그 real form이다. $\so(n)$ 위에서 $\ad X\ad Y$의 trace는 $\Mat_n(\mathbb{R})$ 위의 $\ad X\ad Y$에 projection $Z\mapsto(Z-Z^{\mathsf{T}})/2$를 합성한 것의 trace이다. $\tr X=\tr Y=0$이므로 $Z\mapsto XYZ-XZY-YZX+ZYX$의 trace는 $2n\tr(XY)$이고, 여기에 transpose를 합성한 것의 trace는 $4\tr(XY)$이므로 $\kappa(X,Y)=(n-2)\tr(XY)$이다. $n\geq 3$이면 이는 음의 정부호이므로 $\so(n)$은 compact real form이다. 사원수 위의 unitary group의 Lie algebra인 compact symplectic algebra $\sp(n)=\{X\in\Mat_n(\mathbb{H})\mid X^\ast=-X\}$ 역시 $\sp(2n;\mathbb{C})$의 compact real form이며, 대응하는 group $\mathrm{Sp}(n)$이 compact이다. 이들은 모두 $X^\ast=-X$인 행렬들로 이루어진 실 Lie algebra $\mathfrak{u}$이다. 행렬 성분들의 절댓값의 제곱의 합이 주는 $\mathfrak{u}$ 위의 inner product는 $\langle X,Y\rangle=-\operatorname{Re}\tr(XY)$이고, 이로부터 $\ad X$가 이 inner product에 대해 skew-symmetric임을 안다. 따라서 $\kappa(X,X)=\tr((\ad X)^2)\leq 0$이고, 등호는 $\ad X=0$, 곧 $X$가 $\mathfrak{u}$의 center에 속할 때에만 성립한다. 그러므로 $\mathfrak{u}$의 center가 $0$이면 Killing form은 음의 정부호이다. $\sl(n;\mathbb{C})$ ($n\geq 2$), $\so(n;\mathbb{C})$ ($n\geq 3$), $\sp(2n;\mathbb{C})$는 semisimple이므로 위의 세 경우에는 이 조건이 만족된다. 반면 trace 조건이 없는 $\{X\in\Mat_n(\mathbb{C})\mid X^\ast=-X\}$는 center $i\mathbb{R}I$를 가지므로 그 Killing form은 음의 정부호가 아니다.
 
 ## 존재성
 
@@ -90,15 +104,31 @@ $\mathfrak{g}$가 복소 semisimple Lie algebra, $\mathfrak{h}$가 Cartan subalg
 2. $\alpha+\beta\in\Phi$일 때 $[e_\alpha,e_\beta]=N_{\alpha,\beta}e_{\alpha+\beta}$로 두면 structure constant $N_{\alpha,\beta}$는 모두 실수이고 $N_{\alpha,\beta}=-N_{-\alpha,-\beta}$를 만족한다.
 :::
 ::: 증명
-각 $\alpha\in\Phi$에 대하여 $\mathfrak{g}_\alpha$는 $1$차원이고 ([§근계, ⁋명제 6](/ko/math/lie_theory/root_systems#prop6){: data-lid="mimw4" } 이후의 $\sl_2$ 분석), Killing form은 $\mathfrak{g}_\alpha\times\mathfrak{g}_{-\alpha}$ 위에서 nondegenerate pairing을 준다 ([§근계, ⁋명제 6](/ko/math/lie_theory/root_systems#prop6){: data-lid="b0k0w" }의 3). 표준적인 $\sl_2$-삼중항 normalization에 따라, 각 $\alpha$에 대하여 $\mathbb{C}e_\alpha\oplus\mathbb{C}h_\alpha\oplus\mathbb{C}e_{-\alpha}\cong\sl(2;\mathbb{C})$가 $[h_\alpha,e_{\pm\alpha}]=\pm2 e_{\pm\alpha}$, $[e_\alpha,e_{-\alpha}]=h_\alpha$를 만족하도록 $e_{\pm\alpha}$를 normalize할 수 있으며, 이때 $h_\alpha$는 coroot $\alpha^\vee$에 대응하여 $[h_\alpha,e_\beta]=\langle\beta,\alpha^\vee\rangle e_\beta$가 성립한다.
+각 $\alpha\in\Phi$에 대하여 $\mathfrak{g}_\alpha$는 $1$차원이고 ([§근계, ⁋명제 6](/ko/math/lie_theory/root_systems#prop6){: data-lid="mimw4" } 이후의 $\sl_2$ 분석), Killing form은 $\mathfrak{g}_\alpha\times\mathfrak{g}_{-\alpha}$ 위에서 nondegenerate pairing을 준다 ([§근계, ⁋명제 6](/ko/math/lie_theory/root_systems#prop6){: data-lid="b0k0w" }의 3). Killing form이 주는 isomorphism $\mathfrak{h}\cong\mathfrak{h}^\ast$에서 $\alpha$에 대응하는 원소를 $H_\alpha$라 하고 $h_\alpha=2H_\alpha/(\alpha,\alpha)$로 두면 $[h_\alpha,e_\beta]=\langle\beta,\alpha^\vee\rangle e_\beta$이고 특히 $[h_\alpha,e_{\pm\alpha}]=\pm 2e_{\pm\alpha}$이다. 따라서 $[e_\alpha,e_{-\alpha}]=h_\alpha$와 조건 2를 만족하도록 $e_\alpha$들을 택하면 된다.
 
-이러한 normalization은 각 root pair $\{\alpha,-\alpha\}$에서 $e_\alpha$를 $0$이 아닌 스칼라배로 바꿀 자유를 남기며, 그에 따라 $e_{-\alpha}$는 $[e_\alpha,e_{-\alpha}]=h_\alpha$를 유지하도록 역수배로 조정된다. Chevalley는 이 자유를 이용해 모든 $N_{\alpha,\beta}$가 정수가 되도록 basis를 택할 수 있음을 보였고 (Chevalley basis), 특히 $N_{\alpha,\beta}$는 실수이다. 같은 구성에서 $N_{\alpha,\beta}=-N_{-\alpha,-\beta}$가 성립함은 $\mathfrak{h}$ 위에서 $h\mapsto -h$로 작용하고 $e_\alpha\mapsto -e_{-\alpha}$로 주어지는 involution이 $\mathfrak{g}$의 automorphism이 되도록 부호를 맞출 수 있다는 데에서 따른다. 우리에게 필요한 것은 모든 $N_{\alpha,\beta}$가 실수이고 이 부호 관계를 만족한다는 사실뿐이다.
+Positive root들의 모임 $\Phi^+$를 고정하고 그 simple root들을 $\alpha_1,\ldots,\alpha_\ell$이라 하자. [§Serre 관계식, ⁋정리 7](/ko/math/lie_theory/serre_relations#thm7)에 의해 $\mathfrak{g}$는 $e_i\in\mathfrak{g}_{\alpha_i}$, $f_i\in\mathfrak{g}_{-\alpha_i}$, $h_i=h_{\alpha_i}$들과 [§Serre 관계식, ⁋정의 3](/ko/math/lie_theory/serre_relations#def3)의 관계식으로 표시된다. $-f_i,-e_i,-h_i$들도 $e_i,f_i,h_i$들과 같은 관계식을 만족하므로
+
+$$\omega(e_i)=-f_i,\qquad\omega(f_i)=-e_i,\qquad\omega(h_i)=-h_i$$
+
+인 Lie algebra homomorphism $\omega:\mathfrak{g}\rightarrow\mathfrak{g}$가 존재한다. Generator들 위에서 $\omega^2=\id$이므로 $\omega$는 automorphism이고, $h_i$들이 $\mathfrak{h}$를 span하므로 모든 $h\in\mathfrak{h}$에 대해 $\omega(h)=-h$이다. 따라서 $\omega(\mathfrak{g}_\alpha)=\mathfrak{g}_{-\alpha}$이다.
+
+이제 $\alpha\in\Phi^+$라 하고 $0\neq x\in\mathfrak{g}_\alpha$를 택하자. $-\omega(x)$는 $\mathfrak{g}_{-\alpha}$의 $0$이 아닌 원소이므로 [§근계, ⁋보조정리 11](/ko/math/lie_theory/root_systems#lem11)에 의해 $[x,-\omega(x)]$는 $h_\alpha$의 $0$이 아닌 스칼라배이고, $x$를 $cx$로 바꾸면 이 스칼라는 $c^2$배가 된다. 따라서 적당한 스칼라배 $e_\alpha$를 택하여 $[e_\alpha,-\omega(e_\alpha)]=h_\alpha$이도록 할 수 있다. $e_{-\alpha}=-\omega(e_\alpha)$로 두면 $\omega^2=\id$에서 $e_\alpha=-\omega(e_{-\alpha})$이고, $[e_{-\alpha},e_\alpha]=-h_\alpha=h_{-\alpha}$이다. 이로써 모든 $\alpha\in\Phi$에 대해 $\omega(e_\alpha)=-e_{-\alpha}$이고 $[e_\alpha,e_{-\alpha}]=h_\alpha$인 $e_\alpha$들을 얻었다. $\alpha+\beta\in\Phi$일 때 $[e_\alpha,e_\beta]=N_{\alpha,\beta}e_{\alpha+\beta}$의 양변에 $\omega$를 적용하면 $[e_{-\alpha},e_{-\beta}]=-N_{\alpha,\beta}e_{-\alpha-\beta}$이므로 $N_{-\alpha,-\beta}=-N_{\alpha,\beta}$이다.
+
+남은 것은 $N_{\alpha,\beta}$가 실수라는 것이다. [§근계, ⁋보조정리 11](/ko/math/lie_theory/root_systems#lem11)에서 $h_\alpha=[e_\alpha,e_{-\alpha}]=\kappa(e_\alpha,e_{-\alpha})H_\alpha$이므로
+
+$$\kappa(e_\alpha,e_{-\alpha})=\frac{2}{(\alpha,\alpha)}>0\tag{1}$$
+
+이 모든 $\alpha\in\Phi$에 대해 성립한다. 한편 $\mathfrak{g}_{-\beta}$는 $1$차원이므로 $[e_\alpha,[e_{-\alpha},e_{-\beta}]]=ce_{-\beta}$인 스칼라 $c$가 있다. $e_\alpha,h_\alpha,e_{-\alpha}$가 span하는 $\sl(2;\mathbb{C})$의 representation $\bigoplus_{k\in\mathbb{Z}}\mathfrak{g}_{-\beta+k\alpha}$를 생각하면 $c$는 유한차원 representation 위에서 $ef$의 고윳값이고, 따라서 [§sl₂의 표현론, ⁋정의 5](/ko/math/lie_theory/representations_of_sl2#def5) 이후의 계산에 의해 음이 아닌 정수이다. 이제 $\kappa([e_\alpha,e_\beta],[e_{-\alpha},e_{-\beta}])$를 식 (1)과 $N_{-\alpha,-\beta}=-N_{\alpha,\beta}$를 써서 계산하고, 또 [§Killing 형식과 Cartan 판정법, ⁋명제 2](/ko/math/lie_theory/killing_form_and_cartan_criterion#prop2)를 써서 계산하면
+
+$$-N_{\alpha,\beta}^2\frac{2}{(\alpha+\beta,\alpha+\beta)}=\kappa([e_\alpha,e_\beta],[e_{-\alpha},e_{-\beta}])=-\kappa(e_\beta,[e_\alpha,[e_{-\alpha},e_{-\beta}]])=-c\frac{2}{(\beta,\beta)}$$
+
+이다. 그러므로 $N_{\alpha,\beta}^2=c(\alpha+\beta,\alpha+\beta)/(\beta,\beta)\geq 0$이고, $N_{\alpha,\beta}$는 실수이다.
 :::
 
-위 명제의 basis를 *Chevalley basis<sub>슈발레 기저</sub>*라 부른다. 이제 이 basis로부터 compact real form을 직접 적는다.
+Simple root들을 $\alpha_1,\ldots,\alpha_\ell$이라 하면 $h_{\alpha_1},\ldots,h_{\alpha_\ell}$이 $\mathfrak{h}$의 basis이므로, 위 명제의 원소들 중 $\{h_{\alpha_i}\}_{1\leq i\leq\ell}\cup\{e_\alpha\}_{\alpha\in\Phi}$는 $\mathfrak{g}$의 basis이다. 이를 *Chevalley basis<sub>슈발레 기저</sub>*라 부른다. 이제 이 basis로부터 compact real form을 직접 적는다.
 
 ::: 정리 7
-$\mathfrak{g}$가 복소 semisimple Lie algebra이고 [명제 6](#prop6){: data-lid="eq2qc" }의 Chevalley basis $\{h_\alpha\}\cup\{e_\alpha\}_{\alpha\in\Phi}$가 주어졌다 하자. 그럼 실 부분공간
+$\mathfrak{g}$가 복소 semisimple Lie algebra이고 [명제 6](#prop6){: data-lid="eq2qc" }의 원소 $h_\alpha,e_\alpha$ ($\alpha\in\Phi$)가 주어졌다 하자. 그럼 실 부분공간
 
 $$\mathfrak{u}=\span_{\mathbb{R}}\bigl(\{i h_\alpha\mid\alpha\in\Phi^+\}\cup\{e_\alpha-e_{-\alpha}\mid\alpha\in\Phi^+\}\cup\{i(e_\alpha+e_{-\alpha})\mid\alpha\in\Phi^+\}\bigr)$$
 
@@ -107,11 +137,15 @@ $$\mathfrak{u}=\span_{\mathbb{R}}\bigl(\{i h_\alpha\mid\alpha\in\Phi^+\}\cup\{e_
 ::: 증명
 먼저 $\mathfrak{u}$가 $\mathfrak{g}$의 real form임을 보인다. $\Phi^+$를 positive root들의 모임이라 하면 ([§근계, ⁋정의 15](/ko/math/lie_theory/root_systems#def15){: data-lid="grik6" }) $\{h_\alpha\mid\alpha\in\Phi^+\}$는 $\mathfrak{h}$를 $\mathbb{C}$-생성하고 (simple root들에 대응하는 것만 남기면 basis가 된다), $\{e_\alpha\}_{\alpha\in\Phi}$가 root space들의 basis이므로, 위 세 묶음의 원소들은 $\mathfrak{g}$를 $\mathbb{C}$-생성한다. 실제로 $ih_\alpha$, $e_\alpha-e_{-\alpha}$, $i(e_\alpha+e_{-\alpha})$ 및 그 $i$배인 $h_\alpha$, $i(e_\alpha-e_{-\alpha})$, $-(e_\alpha+e_{-\alpha})$를 합치면 $\{h_\alpha,e_\alpha,e_{-\alpha}\}$ 전체를 $\mathbb{C}$-생성하므로, $\mathfrak{u}+i\mathfrak{u}=\mathfrak{g}$이다.
 
-$\mathfrak{u}$가 bracket에 대해 닫혀 있음을 확인한다. 이는 conjugation $\tau$를 통해 깔끔하게 처리된다. $\mathfrak{g}$ 위의 conjugate-linear morphism $\tau$를 basis 위에서
+$\mathfrak{u}$가 bracket에 대해 닫혀 있음을 확인한다. 이를 위해 $\mathfrak{u}$를 고정하는 conjugation $\tau$를 구성한다. $\mathfrak{g}$ 위의 conjugate-linear map $\tau$를 Chevalley basis 위에서
 
-$$\tau(h_\alpha)=-h_\alpha,\qquad \tau(e_\alpha)=-e_{-\alpha}$$
+$$\tau(h_{\alpha_i})=-h_{\alpha_i},\qquad \tau(e_\alpha)=-e_{-\alpha}$$
 
-로 정의하고 conjugate-linear하게 확장하자. $\tau$가 bracket을 보존함을 모든 basis 쌍에서 확인하면 된다. $[h_\alpha,e_\beta]=\langle\beta,\alpha^\vee\rangle e_\beta$에 대해
+로 정의하자. $\alpha=\sum_ic_i\alpha_i\in\Phi$이면 $h_\alpha=2H_\alpha/(\alpha,\alpha)$에서
+
+$$h_\alpha=\sum_ic_i\frac{(\alpha_i,\alpha_i)}{(\alpha,\alpha)}h_{\alpha_i}$$
+
+이고 계수가 모두 실수이므로, 모든 $\alpha\in\Phi$에 대해 $\tau(h_\alpha)=-h_\alpha$이다. 정의에서 $\tau^2=\id$이므로, $\tau$가 bracket을 보존함을 모든 basis 쌍에서 확인하면 된다. $\mathfrak{h}$의 원소들끼리의 bracket은 $0$이므로 확인할 것이 없다. $[h_\alpha,e_\beta]=\langle\beta,\alpha^\vee\rangle e_\beta$에 대해
 
 $$\tau[h_\alpha,e_\beta]=\langle\beta,\alpha^\vee\rangle\,\tau(e_\beta)=-\langle\beta,\alpha^\vee\rangle e_{-\beta}$$
 
@@ -119,11 +153,11 @@ $$\tau[h_\alpha,e_\beta]=\langle\beta,\alpha^\vee\rangle\,\tau(e_\beta)=-\langle
 
 $$[\tau h_\alpha,\tau e_\beta]=[-h_\alpha,-e_{-\beta}]=[h_\alpha,e_{-\beta}]=\langle-\beta,\alpha^\vee\rangle e_{-\beta}=-\langle\beta,\alpha^\vee\rangle e_{-\beta}$$
 
-이어서 둘이 같다. $[e_\alpha,e_{-\alpha}]=h_\alpha$에 대해서는 $\tau[e_\alpha,e_{-\alpha}]=\tau(h_\alpha)=-h_\alpha$이고 $[\tau e_\alpha,\tau e_{-\alpha}]=[-e_{-\alpha},-e_\alpha]=[e_{-\alpha},e_\alpha]=-h_\alpha$이다. 마지막으로 $\alpha+\beta\in\Phi$인 경우 $\tau[e_\alpha,e_\beta]=N_{\alpha,\beta}\,\tau(e_{\alpha+\beta})=-N_{\alpha,\beta}e_{-\alpha-\beta}$ ($N_{\alpha,\beta}$가 실수이므로 conjugate-linear 사상이 그대로 통과한다)이고, $[\tau e_\alpha,\tau e_\beta]=[-e_{-\alpha},-e_{-\beta}]=[e_{-\alpha},e_{-\beta}]=N_{-\alpha,-\beta}e_{-\alpha-\beta}=-N_{\alpha,\beta}e_{-\alpha-\beta}$이다 ([명제 6](#prop6){: data-lid="6swa4" }의 $N_{\alpha,\beta}=-N_{-\alpha,-\beta}$). 따라서 $\tau$는 conjugation이며, 그 fixed point set $\mathfrak{g}^{\tau}$는 real form이다.
+이어서 둘이 같다. $[e_\alpha,e_{-\alpha}]=h_\alpha$에 대해서는 $\tau[e_\alpha,e_{-\alpha}]=\tau(h_\alpha)=-h_\alpha$이고 $[\tau e_\alpha,\tau e_{-\alpha}]=[-e_{-\alpha},-e_\alpha]=[e_{-\alpha},e_\alpha]=-h_\alpha$이다. $\alpha+\beta$가 $0$도 root도 아니면 $-\alpha-\beta$도 그러하므로 $[e_\alpha,e_\beta]$와 $[e_{-\alpha},e_{-\beta}]$가 모두 $0$이다. 마지막으로 $\alpha+\beta\in\Phi$인 경우 $\tau[e_\alpha,e_\beta]=N_{\alpha,\beta}\,\tau(e_{\alpha+\beta})=-N_{\alpha,\beta}e_{-\alpha-\beta}$ ($N_{\alpha,\beta}$가 실수이므로 conjugate-linear 사상이 그대로 통과한다)이고, $[\tau e_\alpha,\tau e_\beta]=[-e_{-\alpha},-e_{-\beta}]=[e_{-\alpha},e_{-\beta}]=N_{-\alpha,-\beta}e_{-\alpha-\beta}=-N_{\alpha,\beta}e_{-\alpha-\beta}$이다 ([명제 6](#prop6){: data-lid="6swa4" }의 $N_{\alpha,\beta}=-N_{-\alpha,-\beta}$). 따라서 $\tau$는 conjugation이며, 그 fixed point set $\mathfrak{g}^{\tau}$는 real form이다.
 
 이제 $\mathfrak{u}=\mathfrak{g}^{\tau}$임을 확인한다. $\tau(ih_\alpha)=-i\,\tau(h_\alpha)=ih_\alpha$, $\tau(e_\alpha-e_{-\alpha})=-e_{-\alpha}+e_\alpha=e_\alpha-e_{-\alpha}$, $\tau(i(e_\alpha+e_{-\alpha}))=-i(-e_{-\alpha}-e_\alpha)=i(e_\alpha+e_{-\alpha})$이므로 $\mathfrak{u}$의 generator가 모두 $\tau$-고정이어서 $\mathfrak{u}\subseteq\mathfrak{g}^{\tau}$이다. 한편 $\mathfrak{u}$가 $\mathfrak{g}$를 $\mathbb{C}$-생성하므로 $\dim_{\mathbb{R}}\mathfrak{u}\geq\dim_{\mathbb{C}}\mathfrak{g}=\dim_{\mathbb{R}}\mathfrak{g}^{\tau}$이고, 따라서 $\mathfrak{u}=\mathfrak{g}^{\tau}$이다.
 
-마지막으로 $\mathfrak{u}$ 위에서 Killing form이 음의 정부호임을 보인다. $\mathfrak{g}$의 Killing form $\kappa$를 root decomposition에 대해 분석하면, $\kappa$는 $\mathfrak{h}$와 $\bigoplus_\alpha\mathfrak{g}_\alpha$를 직교시키고 $\alpha+\beta\neq0$인 $\mathfrak{g}_\alpha,\mathfrak{g}_\beta$를 직교시킨다 ([§근계, ⁋명제 6](/ko/math/lie_theory/root_systems#prop6){: data-lid="lyct1" }의 2). 위 normalization에서 $\kappa(e_\alpha,e_{-\alpha})>0$이고 $\kappa(h_\alpha,h_\alpha)>0$임이 $\sl_2$-삼중항의 표준 계산으로 따른다 (Killing form은 $h_\alpha$들의 실 span 위에서 root들이 주는 양의 정부호 inner product로 제한된다). 이제 $\mathfrak{u}$의 generator에서 $\kappa$를 계산하면
+마지막으로 $\mathfrak{u}$ 위에서 Killing form이 음의 정부호임을 보인다. $\mathfrak{g}$의 Killing form $\kappa$를 root decomposition에 대해 분석하면, $\kappa$는 $\mathfrak{h}$와 $\bigoplus_\alpha\mathfrak{g}_\alpha$를 직교시키고 $\alpha+\beta\neq0$인 $\mathfrak{g}_\alpha,\mathfrak{g}_\beta$를 직교시킨다 ([§근계, ⁋명제 6](/ko/math/lie_theory/root_systems#prop6){: data-lid="lyct1" }의 2). 또 식 (1)에 의해 $\kappa(e_\alpha,e_{-\alpha})>0$이고, $h_\alpha=2H_\alpha/(\alpha,\alpha)$에서 $\kappa(h_\alpha,h_\alpha)=4/(\alpha,\alpha)>0$이다. 이제 $\mathfrak{u}$의 generator에서 $\kappa$를 계산하면
 
 $$\kappa(ih_\alpha,ih_\alpha)=-\kappa(h_\alpha,h_\alpha)<0$$
 
@@ -164,7 +198,7 @@ $$H_\tau([x,y],z)=-\kappa([x,y],\tau z)=-\kappa(y,[\,\tau z,x\,])=\kappa(y,[x,\t
 이고, 이는 $\ad x$가 $H_\tau$에 대해 skew-Hermitian, 곧 $(\ad x)^\ast=-\ad x$임을 뜻한다. $x\in i\mathfrak{u}$이면 $\tau x=-x$이므로 같은 계산에서 부호가 한 번 더 뒤집혀 $(\ad x)^\ast=\ad x$, 곧 Hermitian이다.
 :::
 
-이 명제는 compact real form이 $\mathfrak{g}$ 위에 $\Ad(U)$-불변 inner product를 제공한다는 위 동기를 Hermitian form의 형태로 정밀화한 것으로, 두 compact form의 conjugation $\tau_1,\tau_2$를 비교하는 표준 논법의 출발점이 된다. $\theta=\tau_1\tau_2$가 $\mathfrak{g}$의 automorphism이고 $H_{\tau_1}$에 대해 양의 정부호 self-adjoint 작용소가 되므로, 그 실 거듭제곱 $\theta^t$를 통해 $\tau_2$를 $\tau_1$로 연속적으로 옮기는 $\mathfrak{g}$의 automorphism을 만들 수 있다. 우리는 이 표준적 사실의 결론만을 정리로 기록한다.
+이 명제는 compact real form이 $\mathfrak{g}$ 위에 $\Ad(U)$-불변 inner product를 제공한다는 위의 관찰을 Hermitian form의 형태로 정밀화한 것으로, 두 compact form의 conjugation $\tau_1,\tau_2$를 비교하는 표준 논법의 출발점이 된다. $\theta=\tau_1\tau_2$가 $\mathfrak{g}$의 automorphism이고 $H_{\tau_1}$에 대해 양의 정부호 self-adjoint 작용소가 되므로, 그 실 거듭제곱 $\theta^t$를 통해 $\tau_2$를 $\tau_1$로 연속적으로 옮기는 $\mathfrak{g}$의 automorphism을 만들 수 있다. 이로부터 다음을 얻는다.
 
 ::: 정리 9
 복소 semisimple Lie algebra $\mathfrak{g}$의 두 compact real form $\mathfrak{u}_1,\mathfrak{u}_2$에 대하여, $\varphi(\mathfrak{u}_1)=\mathfrak{u}_2$를 만족하는 automorphism $\varphi\in\Aut(\mathfrak{g})$가 존재한다. 특히 $\mathfrak{u}_1$과 $\mathfrak{u}_2$는 $\mathbb{R}$ 위의 Lie algebra로서 isomorphic하다. 곧 $\mathfrak{g}$의 compact real form은 동형을 제외하고 유일하다.
@@ -187,7 +221,11 @@ $$\varphi(\mathfrak{u}_1)=\varphi(\mathfrak{g}^{\tau_1})=\mathfrak{g}^{\varphi\t
 이다. $\varphi$가 automorphism이므로 그 restriction $\varphi\vert_{\mathfrak{u}_1}:\mathfrak{u}_1\rightarrow\mathfrak{u}_2$는 실 Lie algebra isomorphism이고, 따라서 두 compact real form은 isomorphic하다.
 :::
 
-유일성은 compact real form을 복소 semisimple Lie algebra의 불변량으로 취급할 수 있게 한다. 곧 simple 복소 Lie algebra의 분류 ([§근계, ⁋정의 16](/ko/math/lie_theory/root_systems#def16){: data-lid="obonj" }의 Cartan matrix에 의한)는 simple compact Lie algebra, 나아가 단순연결 simple compact Lie group의 분류와 일대일로 대응한다. $A_n,B_n,C_n,D_n$ 계열에 대응하는 compact form이 각각 $\su(n+1),\so(2n+1),\sp(n),\so(2n)$이라는 사실이 그 가장 직접적인 형태이다.
+유일성은 compact real form을 복소 semisimple Lie algebra의 불변량으로 취급할 수 있게 한다. 이 때 simple인 것끼리 대응한다. 복소 simple Lie algebra $\mathfrak{g}$의 compact real form $\mathfrak{u}$가 $0$이 아닌 proper ideal을 가지면 그 복소화가 $\mathfrak{g}$의 $0$이 아닌 proper ideal이 되므로 $\mathfrak{u}$는 simple이다. 거꾸로 Killing form이 음의 정부호인 real simple Lie algebra $\mathfrak{u}$에 대하여, $\tau$를 $\mathfrak{u}_{\mathbb{C}}$ 위의 대응하는 conjugation이라 하고 $\mathfrak{a}$를 $\mathfrak{u}_{\mathbb{C}}$의 simple ideal이라 하자. $\tau\mathfrak{a}=\mathfrak{a}$이면 $\mathfrak{a}^\tau$가 $\mathfrak{u}$의 $0$이 아닌 ideal이므로 $\mathfrak{a}^\tau=\mathfrak{u}$이고, $\mathfrak{u}_{\mathbb{C}}=\mathfrak{a}$는 simple이다. $\tau\mathfrak{a}\neq\mathfrak{a}$이면 $\mathfrak{a}\cap\tau\mathfrak{a}=0$이고 $[\mathfrak{a},\tau\mathfrak{a}]=0$이므로 $\mathfrak{a}$와 $\tau\mathfrak{a}$는 Killing form에 대해 직교하고, $x\in\mathfrak{a}$에 대해 $x+\tau x\in\mathfrak{u}$는
+
+$$\kappa(x+\tau x,x+\tau x)=\kappa(x,x)+\overline{\kappa(x,x)}=2\operatorname{Re}\kappa(x,x)$$
+
+를 만족한다. $x$를 $ix$로 바꾸면 우변의 부호가 바뀌므로 $\kappa$가 $\mathfrak{u}$에서 음의 정부호라는 것에 모순이다. 곧 simple 복소 Lie algebra의 분류 ([§근계, ⁋정의 16](/ko/math/lie_theory/root_systems#def16){: data-lid="obonj" }의 Cartan matrix에 의한)는 simple compact Lie algebra, 나아가 단순연결 simple compact Lie group의 분류와 일대일로 대응한다. $A_n,B_n,C_n,D_n$ 계열에 대응하는 compact form이 각각 $\su(n+1),\so(2n+1),\sp(n),\so(2n)$이라는 사실이 그 가장 직접적인 형태이다.
 
 ## Weyl의 unitarian trick
 
@@ -201,7 +239,7 @@ $\langle-,-\rangle_0$을 $V$ 위의 임의의 Hermitian inner product라 하고,
 
 $$\langle v,w\rangle=\int_U\langle\rho(u)v,\rho(u)w\rangle_0\dd{u}$$
 
-로 평균낸 form을 정의한다. Compactness가 이 적분의 수렴과 $\dd{u}$의 존재를 보장하며, 적분 안의 각 피적분 함수가 양의 정부호 Hermitian form이므로 $\langle-,-\rangle$도 양의 정부호 Hermitian form이다. Haar measure의 left invariance에서 임의의 $g\in U$에 대하여
+로 평균낸 form을 정의한다. Compactness가 이 적분의 수렴과 $\dd{u}$의 존재를 보장하며, 적분 안의 각 피적분 함수가 양의 정부호 Hermitian form이므로 $\langle-,-\rangle$도 양의 정부호 Hermitian form이다. Compact group의 Haar measure는 bi-invariant이므로, 그 right invariance에서 임의의 $g\in U$에 대하여
 
 $$\langle\rho(g)v,\rho(g)w\rangle=\int_U\langle\rho(ug)v,\rho(ug)w\rangle_0\dd{u}=\langle v,w\rangle$$
 

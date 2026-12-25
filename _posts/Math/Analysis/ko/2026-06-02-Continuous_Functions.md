@@ -29,7 +29,7 @@ $f : X \rightarrow Y$가 연속이고 $K \subseteq X$가 컴팩트이면 $f(K)$�
 $f(K)$의 점열 $(y_n)$을 임의로 택하자. 각 $y_n$에 대해 $y_n = f(x_n)$인 $x_n \in K$를 하나씩 고른다. $K$가 컴팩트이므로 어떤 부분수열 $x_{n_k}$와 $x \in K$가 있어 $x_{n_k} \rightarrow x$이다. $f$가 $x$에서 연속이므로 [§함수의 극한과 연속, ⁋정리 4](/ko/math/analysis/limits_and_continuity#thm4){: data-lid="ivnb8" }의 (b)에 의하여 $f(x_{n_k}) \rightarrow f(x)$, 즉 $y_{n_k} \rightarrow f(x)$이고, $f(x) \in f(K)$이다. 따라서 $f(K)$의 모든 점열은 $f(K)$의 점으로 수렴하는 부분수열을 갖는다.
 :::
 
-정리의 내용은 compactness가 닫힘과 bounded의 결합이라는 데 있다. 두 성질은 각각으로는 연속함수에 의해 보존되지 않는다. $\arctan$은 닫힌집합 $\mathbb{R}$를 닫혀 있지 않은 $(-\pi/2, \pi/2)$로 보내고, $1/x$는 bounded인 $(0,1]$을 bounded가 아닌 $[1,\infty)$로 보낸다. 반면 컴팩트 집합의 상은 닫히고 bounded이다. 또 정리의 역방향, 곧 상이 컴팩트이면 정의역이 컴팩트라는 주장은 성립하지 않는다. 상수함수는 아무 정의역에서나 상이 한 점이다.
+$\mathbb{R}^n$의 subset이 컴팩트인 것은 [§컴팩트성, ⁋정리 7](/ko/math/analysis/compactness#thm7)에 의하여 닫히고 bounded인 것과 같지만, 두 성질은 각각으로는 연속함수에 의해 보존되지 않는다. $\arctan$은 닫힌집합 $\mathbb{R}$를 닫혀 있지 않은 $(-\pi/2, \pi/2)$로 보내고, $1/x$는 bounded인 $(0,1]$을 bounded가 아닌 $[1,\infty)$로 보낸다. 반면 컴팩트 집합의 상은 닫히고 bounded이다. 또 정리의 역방향, 곧 상이 컴팩트이면 정의역이 컴팩트라는 주장은 성립하지 않는다. 상수함수는 아무 정의역에서나 상이 한 점이다.
 
 ## 최대·최소 정리
 
@@ -45,7 +45,7 @@ $$M - \frac{1}{n} < y_n \leq M$$
 인 $y_n \in f(K)$가 있고, 이 점열은 $M$으로 수렴한다. $f(K)$가 닫혀 있으므로 [§거리공간과 열린집합·닫힌집합, ⁋명제 12](/ko/math/analysis/metric_spaces#prop12){: data-lid="aa9nh" }에 의하여 극한 $M$은 $f(K)$에 속한다. 즉 $M = f(x_0)$인 $x_0 \in K$가 있고, $f(x_0)$가 최댓값이다. 최솟값은 $\inf f(K)$에 대해 같은 논증을 하면 얻는다. 마지막 주장은 $[a,b]$가 닫히고 bounded여서 [§컴팩트성, ⁋정리 7](/ko/math/analysis/compactness#thm7){: data-lid="xvf5g" }에 의하여 컴팩트라는 사실에서 따른다.
 :::
 
-증명에서 상한이 $f(K)$에 속한다는 점이 닫힘에서 나오고, 상한이 존재한다는 점이 bounded에서 나온다. 따라서 정의역이 컴팩트가 아니거나 $f$가 연속이 아니면 각각 결론이 깨진다.
+증명에서 상한이 $f(K)$에 속한다는 점이 닫힘에서 나오고, 상한이 존재한다는 점이 bounded에서 나온다. 따라서 정의역이 컴팩트가 아니거나 $f$가 연속이 아니면 각각 결론이 깨질 수 있다.
 
 ::: 예시 3 (최대·최소 정리의 가정)
 정의역의 compactness가 빠진 경우로, $f(x) = x$를 $(0,1)$ 위에서 보면 $\sup f = 1$, $\inf f = 0$이지만 어느 값도 취해지지 않는다. 이 경우 $f$는 bounded이므로 문제는 정의역이 닫혀 있지 않다는 데 있다. 반대로 $\mathbb{R}$ 위의 $x$는 닫힌 정의역에서 연속이지만 bounded가 아니어서 최댓값이 없다. $(0,1]$ 위의 $1/x$는 최솟값 $1$은 갖지만 bounded가 아니어서 최댓값이 없다.
@@ -67,11 +67,11 @@ $f : X \rightarrow Y$가 *균등연속<sub>uniformly continuous</sub>*이라는 
 
 연속의 정의를 한정사로 적으면
 
-$$\forall \varepsilon > 0\ \ \forall a \in X\ \ \exists \delta > 0\ \ \forall x \in X\ \ \bigl(d_X(x,a) < \delta \implies d_Y(f(x), f(a)) < \varepsilon\bigr)$$
+$$\forall \varepsilon > 0\quad \forall a \in X\quad \exists \delta > 0\quad \forall x \in X\quad \bigl(d_X(x,a) < \delta \implies d_Y(f(x), f(a)) < \varepsilon\bigr)$$
 
 이고, 균등연속은
 
-$$\forall \varepsilon > 0\ \ \exists \delta > 0\ \ \forall a \in X\ \ \forall x \in X\ \ \bigl(d_X(x,a) < \delta \implies d_Y(f(x), f(a)) < \varepsilon\bigr)$$
+$$\forall \varepsilon > 0\quad \exists \delta > 0\quad \forall a \in X\quad \forall x \in X\quad \bigl(d_X(x,a) < \delta \implies d_Y(f(x), f(a)) < \varepsilon\bigr)$$
 
 이다. 두 조건의 차이는 $\exists \delta$와 $\forall a$의 순서뿐이다. 균등연속이면 연속임은 곧바로 알 수 있고, 역은 [예시 7](#ex7){: data-lid="ultoe" }에서 보듯 성립하지 않는다. 균등연속은 함수 하나의 성질이 아니라 함수와 정의역의 쌍의 성질이다. $x^2$은 $\mathbb{R}$에서는 균등연속이 아니지만 $[0,R]$에서는 균등연속이다.
 
@@ -87,7 +87,7 @@ $f : X \rightarrow Y$가 균등연속이 아닌 것은, 어떤 $\varepsilon > 0$
 ($\Leftarrow$) 이 $\varepsilon$에 대해 어떤 $\delta > 0$이 통한다고 하자. $d_X(x_n, x_n') < \delta$인 $n$을 택하면 $d_Y(f(x_n), f(x_n')) < \varepsilon$이어야 하는데, 이는 가정에 모순이다.
 :::
 
-점열 판정에서 흔한 실수는 $\varepsilon$을 $n$마다 다르게 잡는 것이다. 예를 들어 $d_Y(f(x_n), f(x_n')) \rightarrow 0$이 아니라는 사실만으로는 충분하지 않고, 모든 $n$에서 같은 $\varepsilon$ 이상이라는 하한이 필요하다.
+점열 판정에서 흔한 실수는 $\varepsilon$을 $n$마다 다르게 잡는 것이다. 예를 들어 모든 $n$에서 $f(x_n) \neq f(x_n')$이라는 사실만으로는 충분하지 않고, $n$에 무관한 하한 $\varepsilon$이 필요하다. $d_X(x_n, x_n') \rightarrow 0$이면서 $d_Y(f(x_n), f(x_n'))$이 $0$으로 수렴하지 않으면, 적당한 부분수열에서 이런 하한이 얻어진다.
 
 ::: 정리 6 (Heine–Cantor)
 $K$가 컴팩트이고 $f : K \rightarrow Y$가 연속이면 $f$는 균등연속이다.
@@ -105,7 +105,7 @@ $$d_Y\bigl(f(x_{n_k}), f(x_{n_k}')\bigr) \leq d_Y\bigl(f(x_{n_k}), f(x)\bigr) + 
 이다. 이는 모든 $k$에서 이 거리가 $\varepsilon$ 이상이라는 데 모순이다.
 :::
 
-증명에서 연속성은 한 점 $x$에서만 쓰였고, 두 점열을 같은 점으로 모으는 일을 compactness가 맡았다. 이 때문에 $\delta$는 $x$의 위치에 의존하지 않게 된다.
+증명에서 연속성은 한 점 $x$에서만 쓰였고, 두 점열을 같은 점으로 모으는 일을 compactness가 맡았다. 점마다 $\delta$를 따로 고르는 대신, 모든 점에 통하는 $\delta$가 없다는 가정에서 얻은 두 점열을 한 점으로 모아 그 점에서의 연속성과 모순을 얻은 것이다.
 
 ## 균등연속이 아닌 함수
 
@@ -149,11 +149,15 @@ $x^2$은 $[0,R]$ 위에서 $\lvert x^2 - x'^2 \rvert = \lvert x + x' \rvert \lve
 
 ::: 예시 9 (균등연속이지만 Lipschitz가 아닌 함수)
 $f(x) = \sqrt{x}$를 $[0,\infty)$ 위에서 보자. $x \geq x' \geq 0$이면
+
 $$x = x' + (x - x') \leq x' + 2\sqrt{x'}\sqrt{x - x'} + (x - x') = \bigl(\sqrt{x'} + \sqrt{x - x'}\bigr)^2$$
+
 이므로 $\sqrt{x} \leq \sqrt{x'} + \sqrt{x - x'}$이고, 따라서 $\lvert \sqrt{x} - \sqrt{x'} \rvert \leq \sqrt{\lvert x - x' \rvert}$이다. $\delta = \varepsilon^2$으로 두면 $\lvert x - x' \rvert < \delta$일 때 $\lvert \sqrt{x} - \sqrt{x'} \rvert < \varepsilon$이므로 $f$는 균등연속이다. 이 결론은 정의역이 컴팩트가 아닌 $[0,\infty)$에서도 성립한다. $[0,1]$로 제한하면 [정리 6](#thm6){: data-lid="sv9c9" }으로도 얻어진다.
 
 그러나 $x' = 0$으로 두면
+
 $$\frac{\lvert \sqrt{x} - \sqrt{0} \rvert}{\lvert x - 0 \rvert} = \frac{1}{\sqrt{x}} \rightarrow \infty \quad (x \rightarrow 0^+)$$
+
 이므로 어떤 $L$로도 묶이지 않아, $f$는 $[0,1]$에서도 Lipschitz가 아니다.
 :::
 
@@ -178,5 +182,5 @@ $K$가 컴팩트이고 $f : K \rightarrow Y$가 연속인 전단사이면 $f^{-1
 :::
 
 ::: 증명
-$y_n \rightarrow y$인 $Y$의 점열을 잡고 $x_n = f^{-1}(y_n)$, $x = f^{-1}(y)$라 하자. $x_n \rightarrow x$가 아니라고 가정하면 어떤 $\varepsilon > 0$과 부분수열 $x_{n_k}$가 있어 모든 $k$에 대해 $d_K(x_{n_k}, x) \geq \varepsilon$이다. $K$가 컴팩트이므로 이 부분수열은 다시 수렴하는 부분수열을 갖는다. 그 극한을 $x' \in K$라 하면 $d_K(x', x) \geq \varepsilon$이므로 $x' \neq x$이다. $f$의 연속성과 [§함수의 극한과 연속, ⁋정리 4](/ko/math/analysis/limits_and_continuity#thm4){: data-lid="ivizb" }의 (b)에 의하여 이 부분수열을 따라 $y_{n_k} = f(x_{n_k}) \rightarrow f(x')$인데, 동시에 $y_{n_k} \rightarrow y = f(x)$이다. [§수열의 수렴, ⁋명제 2](/ko/math/analysis/convergence_of_sequences#prop2){: data-lid="er8nr" }에 의하여 $f(x') = f(x)$이고, $f$가 단사이므로 $x' = x$가 되어 모순이다. 따라서 $f^{-1}(y_n) \rightarrow f^{-1}(y)$이다.
+$y_n \rightarrow y$인 $Y$의 점열을 잡고 $x_n = f^{-1}(y_n)$, $x = f^{-1}(y)$라 하자. $x_n \rightarrow x$가 아니라고 가정하면 어떤 $\varepsilon > 0$과 부분수열 $x_{n_k}$가 있어 모든 $k$에 대해 $d_K(x_{n_k}, x) \geq \varepsilon$이다. $K$가 컴팩트이므로 이 부분수열은 다시 수렴하는 부분수열을 갖는다. 그 극한을 $x' \in K$라 하면 $d_K(x', x) \geq \varepsilon$이므로 $x' \neq x$이다. $f$의 연속성과 [§함수의 극한과 연속, ⁋정리 4](/ko/math/analysis/limits_and_continuity#thm4){: data-lid="ivizb" }의 (b)에 의하여 이 부분수열을 따라 $y_{n_k} = f(x_{n_k}) \rightarrow f(x')$인데, 동시에 $y_{n_k} \rightarrow y = f(x)$이다. [§거리공간과 열린집합·닫힌집합, ⁋명제 7](/ko/math/analysis/metric_spaces#prop7){: data-lid="er8nr" }에 의하여 $f(x') = f(x)$이고, $f$가 단사이므로 $x' = x$가 되어 모순이다. 따라서 $f^{-1}(y_n) \rightarrow f^{-1}(y)$이다.
 :::

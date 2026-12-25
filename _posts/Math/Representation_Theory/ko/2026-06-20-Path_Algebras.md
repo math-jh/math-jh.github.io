@@ -230,7 +230,7 @@ $$\alpha m=\alpha e_i m=e_j\alpha e_i m=e_j(\alpha m)\in e_jM=V_j$$
 
 $$M=1\cdot M=\sum_{i\in Q_0}e_iM=\bigoplus_{i\in Q_0}V_i$$
 
-이다. Direct sum인 것은 $e_ie_j=\delta_{ij}e_i$에 의하여 각 $e_iM$이 서로 만나지 않기 때문이다. 이 대응을 $V=G(M)$으로 적는다. Module homomorphism $\varphi:M\rightarrow N$에 대해서는 $G(\varphi)_i=\varphi\vert_{e_iM}:e_iM\rightarrow e_iN$으로 정의한다. $\varphi$가 $e_i$와 교환하므로 $\varphi(e_iM)\subseteq e_iN$이어서 restriction이 잘 정의되고, $\alpha$와의 교환으로부터 [정의 10](#def10){: data-lid="vvrpb" }의 commutativity 조건이 성립하여 $G(\varphi)$는 morphism이다.
+이다. Direct sum인 것은 $\sum_im_i=0$ ($m_i\in e_iM$)의 양변에 $e_j$를 곱하면 $e_je_i=\delta_{ij}e_i$에 의하여 $m_j=0$이기 때문이다. 이 대응을 $V=G(M)$으로 적는다. Module homomorphism $\varphi:M\rightarrow N$에 대해서는 $G(\varphi)_i=\varphi\vert_{e_iM}:e_iM\rightarrow e_iN$으로 정의한다. $\varphi$가 $e_i$와 교환하므로 $\varphi(e_iM)\subseteq e_iN$이어서 restriction이 잘 정의되고, $\alpha$와의 교환으로부터 [정의 10](#def10){: data-lid="vvrpb" }의 commutativity 조건이 성립하여 $G(\varphi)$는 morphism이다.
 
 **두 functor가 서로 역.** Representation $V$에서 출발하여 $G(F(V))$를 계산하면, $F(V)=\bigoplus_i V_i$ 위에서 $e_i$의 action이 $V_i$ 성분으로의 projection이므로 $e_i\bigl(\bigoplus_j V_j\bigr)=V_i$이고, arrow $\alpha$의 action은 정의에 의하여 $V_\alpha$이다. 따라서 $G(F(V))=V$이며, 이 동일시는 morphism에 대해서도 자연스럽다. 거꾸로 module $M$에서 출발하면, $G(M)$의 vertex 공간은 $e_iM$이고 그 direct sum은 위에서 본 것처럼 $M$ 자신이며, 이 동일시 아래에서 path $p$의 action은 $G(M)$ 위에서 정의한 arrow별 action의 합성과 일치한다. 따라서 $F(G(M))=M$이다. 두 동일시가 natural isomorphism을 이루므로 $F,G$는 서로 quasi-inverse인 functor이고, $\Rep(Q)\cong\lMod{kQ}$이다.
 
@@ -239,7 +239,7 @@ $$M=1\cdot M=\sum_{i\in Q_0}e_iM=\bigoplus_{i\in Q_0}V_i$$
 
 정리 12의 동치 아래에서 [정의 11](#def11){: data-lid="tnvs6" }의 representation 구성들은 정확히 module의 대응하는 구성으로 번역된다. Subrepresentation은 $kQ$-submodule에 대응하는데, 부분공간들이 arrow를 따라 닫혀 있다는 조건이 바로 $\bigoplus_i W_i$가 $kQ$의 action에 대하여 닫혀 있다는 조건이기 때문이다. 마찬가지로 representation의 direct sum은 module의 direct sum에 대응한다. 따라서 representation에 대한 모든 분해 이론을 module의 언어로, 또는 그 반대로 옮길 수 있으며, 우리는 다음 글들에서 이 자유로운 번역을 전제로 한다.
 
-이 동치는 또한 representation을 다룰 때 굳이 path algebra 전체를 명시하지 않고 quiver의 자료만으로 작업해도 좋다는 것을 정당화한다. 가령 선형 $A_2$ quiver의 representation은 선형사상 $V_\alpha:V_1\rightarrow V_2$ 하나이고, 이를 분류하는 것은 곧 선형사상을 isomorphism 차이를 무시하고 분류하는 문제, 곧 rank에 의한 분류이다.
+이 동치는 또한 representation을 다룰 때 굳이 path algebra 전체를 명시하지 않고 quiver의 자료만으로 작업해도 좋다는 것을 정당화한다. 가령 선형 $A_2$ quiver의 representation은 선형사상 $V_\alpha:V_1\rightarrow V_2$ 하나이고, 두 representation이 isomorphic한 것은 $V_1$과 $V_2$에서 basis를 바꾸어 두 선형사상이 같은 행렬이 되는 것이므로, 그 isomorphism class는 $\dim V_1$, $\dim V_2$와 $V_\alpha$의 rank에 의하여 정해진다.
 
 ---
 

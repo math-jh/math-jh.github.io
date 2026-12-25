@@ -113,7 +113,7 @@ $$\Delta_\mathbb{K}=\Delta_{\mathbb{K}/\mathbb{Q}}(\omega_1,\ldots, \omega_n)$$
 을 $\mathbb{K}$의 *discriminant<sub>판별식</sub>*라 부른다. 
 :::
 
-$\omega_i\omega_j$가 algebraic integer이므로 그 trace는 정수이고 ([§수체와 정수환, ⁋명제 2](/ko/math/algebraic_number_theory/number_fields#prop2)), 따라서 $\Delta_\mathbb{K}$는 $0$이 아닌 정수이다. Integral basis가 아닌 algebraic integer들의 discriminant는 $\Delta_\mathbb{K}$와 정확히 이들이 생성하는 subgroup의 index만큼 차이난다. 이를 위해 우선 다음을 보이자. 
+$\omega_i\omega_j$가 algebraic integer이므로 그 trace는 정수이고 ([§수체와 정수환, ⁋명제 2](/ko/math/algebraic_number_theory/number_fields#prop2)), 따라서 $\Delta_\mathbb{K}$는 $0$이 아닌 정수이다. Integral basis가 아닌 algebraic integer들의 discriminant는 $\Delta_\mathbb{K}$와 정확히 이들이 생성하는 subgroup의 index의 제곱만큼 차이난다. 이를 위해 우선 다음을 보이자. 
 
 ::: 보조정리 6
 $C\in\Mat_n(\mathbb{Z})$가 $\det C\neq 0$을 만족한다 하고, $C$의 행벡터들이 생성하는 $\mathbb{Z}^n$의 subgroup을 $M$이라 하자. 그럼 $[\mathbb{Z}^n:M]=\lvert\det C\rvert$이다. 

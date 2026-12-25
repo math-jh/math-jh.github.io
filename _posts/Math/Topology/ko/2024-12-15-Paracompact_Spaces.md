@@ -65,7 +65,9 @@ $$\mathcal{V}=(U_i\cap O_k)_{k\geq 1,i\in F_k}$$
 를 생각하자. 각 원소는 열린집합이며 $U_i$에 포함되므로 $\mathcal{V}$는 $\mathcal{U}$의 open refinement이고, $A_k$들이 $\mathbb{R}^n$을 덮으므로 $\mathcal{V}$도 $\mathbb{R}^n$을 덮는다. 끝으로 $\mathcal{V}$가 locally finite임을 본다. 점 $x$에 대하여 $r=\lVert x\rVert$이라 두면 근방 $B_{r+1}=\{y:\lVert y\rVert<r+1\}$은 $O_k$와 만나는 경우 $k-2<r+1$, 곧 $k<r+3$일 때뿐이므로 유한 개의 $k$에 대해서만 $O_k$와 만난다. 각 $k$마다 $\mathcal{V}$의 원소는 유한 개($\lvert F_k\rvert$개)뿐이므로, $B_{r+1}$은 $\mathcal{V}$의 유한히 많은 원소만을 만난다. 따라서 $\mathcal{V}$는 locally finite open refinement이고 $\mathbb{R}^n$은 paracompact이다.
 :::
 
-이 예시의 논증은 $\mathbb{R}^n$의 특수성보다는 두 가지 성질, 곧 국소적 옹골성과 가산 개의 compact set으로의 소진에만 의존한다. 실제로 같은 방법으로 임의의 second countable LCH space, 나아가 가산 개의 compact 부분집합의 합집합으로 적히는 임의의 LCH space가 paracompact임을 보일 수 있다. 이는 뒤에서 다룰 topological manifold의 paracompactness의 바탕이 된다.
+이 예시의 논증이 $\mathbb{R}^n$에 대하여 사용한 것은 $B_k$들이 열린집합이고, $\cl(B_k)$가 compact이고 $B_{k+1}$에 포함되며, $B_k$들의 합집합이 $\mathbb{R}^n$이라는 것뿐이다. LCH space $X$가 가산 개의 compact subset $K_1,K_2,\ldots$의 합집합이면 이러한 열린집합들을 $X$에서도 얻는다. [§국소 옹골공간과 일점 옹골화, ⁋명제 2](/ko/math/topology/locally_compact_spaces#prop2)에 의하여 $X$의 각 점은 closure가 compact인 열린근방을 가진다. $G_0=\emptyset$이라 하고, $G_{k-1}$이 주어지면 compact set $K_k\cup\cl(G_{k-1})$을 closure가 compact인 유한 개의 열린집합으로 덮어 그 합집합을 $G_k$라 하자. 그럼 $\cl(G_k)$는 유한 개의 compact set의 합집합이므로 compact이고, $\cl(G_{k-1})\subseteq G_k$이며, $K_k\subseteq G_k$이므로 $G_k$들의 합집합은 $X$이다. 이제 [예시 4](#ex4)의 $B_k$를 $G_k$로 바꾸면 $X$가 paracompact임을 얻는다. 이 때 $x\in G_j$이면 $G_j$는 $k\geq j+2$인 $O_k$와 만나지 않으므로 local finiteness도 같은 방식으로 성립한다.
+
+특히 second countable LCH space는 paracompact이다. [§옹골성과 필터의 수렴, ⁋명제 12](/ko/math/topology/filter_convergence#prop12)에 의하여 이러한 공간은 closure가 compact인 열린집합 가산 개로 덮이고, 따라서 가산 개의 compact subset의 합집합이기 때문이다. 이는 뒤에서 다룰 topological manifold의 paracompactness의 바탕이 된다.
 
 ## Paracompact Hausdorff 공간의 정규성
 
@@ -86,7 +88,7 @@ $$\cl\Bigl(\bigcup_{i\in I} A_i\Bigr)=\bigcup_{i\in I}\cl(A_i)$$
 반대 포함을 위해 $\bigcup_i\cl(A_i)$가 닫힌집합임을 보이면 충분하다. 이 집합이 닫혀 있으면 $\bigcup_i A_i\subseteq\bigcup_i\cl(A_i)$의 closure 역시 $\bigcup_i\cl(A_i)$에 포함되기 때문이다. 먼저 family $(\cl(A_i))_{i\in I}$가 locally finite임을 관찰한다. 점 $x$의 근방 $V$가 $V\cap A_i\neq\emptyset$을 만족하는 $i$를 유한 개만 갖도록 잡을 수 있는데, $V$를 열린집합으로 택하면 $V\cap\cl(A_i)\neq\emptyset$일 때마다 $V$가 $\cl(A_i)$의 점의 근방이므로 $V\cap A_i\neq\emptyset$이다. 따라서 $V$는 유한 개의 $\cl(A_i)$만을 만나며, $(\cl(A_i))_{i\in I}$도 locally finite이다. 이는 닫힌집합들의 locally finite family이므로 그 합집합 $\bigcup_i\cl(A_i)$는 닫힌집합이다. ([§집합의 내부, 폐포, 경계, ⁋명제 4](/ko/math/topology/other_concepts#prop4){: data-lid="8ddoq" })
 :::
 
-이제 paracompact Hausdorff space가 regular임을 먼저 보인다. 논증의 골격은 다음과 같다. 점과 닫힌집합을 분리하려 할 때, Hausdorff성으로부터 닫힌집합의 각 점을 그 점의 closure가 문제의 점을 피하도록 감싸는 열린집합을 얻고, 이들과 닫힌집합의 여집합으로 이루어진 열린 덮개를 paracompactness로 국소유한하게 세분한 뒤 [보조정리 5](#lem5){: data-lid="e932f" }로 closure를 통제한다.
+이제 paracompact Hausdorff space가 regular임을 먼저 보인다. 논증의 골격은 다음과 같다. 점과 닫힌집합을 분리하려 할 때, Hausdorff성으로부터 닫힌집합의 각 점에 대하여 closure가 문제의 점을 포함하지 않는 열린근방을 얻고, 이들과 닫힌집합의 여집합으로 이루어진 열린 덮개를 paracompactness로 국소유한하게 세분한 뒤 [보조정리 5](#lem5){: data-lid="e932f" }로 closure를 통제한다.
 
 ::: 명제 6
 임의의 paracompact Hausdorff space는 regular space이다. ([§하우스도르프 공간, ⁋정의 3](/ko/math/topology/Hausdorff_spaces#def3){: data-lid="pmsb1" })
@@ -120,7 +122,19 @@ Paracompact 공간의 가장 풍부한 공급원 가운데 하나는 metric spac
 임의의 metric space는 paracompact이다.
 :::
 ::: 증명
-증명의 핵심 착상만 밝히고 세부는 표준적인 문헌을 따른다. **[Mun]** Metric $d$를 가진 공간 $X$와 open covering $(U_\alpha)_{\alpha\in J}$가 주어졌다 하자. 우선 선택공리를 사용하여 index set $J$에 well-ordering을 준다. 각 정수 $n\geq 1$과 각 $\alpha$에 대하여, $U_\alpha$의 점 가운데 경계로부터 적어도 $2^{-n}$만큼 떨어져 있고, 순서상 앞선 어떤 $U_\beta$의 그러한 대응 집합에도 이미 들어 있지 않으며, 이전 단계 $n'<n$에서 이미 덮인 점도 아닌 점들만을 남긴 뒤, 그 점들을 중심으로 반경 $2^{-n-1}$인 열린 공들을 합쳐 집합 $V_{n,\alpha}$을 정의한다. 이때 $\alpha$에 대한 well-ordering과 반경의 기하급수적 축소가 맞물려, family $(V_{n,\alpha})$는 $(U_\alpha)$를 세분하는 열린 덮개가 되며 동시에 locally finite이다. 각 점 $x$에 대하여, $x$가 처음 덮이는 단계의 지표 $n$을 보면 반경 $2^{-n-1}$ 정도의 근방이 유한히 많은 $V_{n',\alpha}$만을 만나기 때문이다. 따라서 $X$는 paracompact이다. 이 구성은 M. E. Rudin이 정리한 형태로 널리 알려져 있다.
+다음은 M. E. Rudin의 증명이다. Metric $d$를 가진 공간 $X$와 open covering $(U_\alpha)_{\alpha\in J}$가 주어졌다 하고, 점 $c$를 중심으로 하고 반경이 $r$인 열린 공을 $B(c,r)$로 적자. 우선 선택공리를 사용하여 index set $J$에 well-ordering을 준다. 이제 정수 $n\geq 1$에 대한 귀납법으로, 각 $\alpha\in J$에 대하여 열린집합 $V_{n,\alpha}$를 다음 세 조건을 만족하는 모든 점 $c$에 대한 $B(c,2^{-n})$들의 합집합으로 정의한다.
+
+1. $\alpha$는 $c\in U_\alpha$를 만족하는 가장 작은 index이다.
+2. 임의의 $j<n$과 $\beta\in J$에 대하여 $c\notin V_{j,\beta}$이다.
+3. $B(c,3\cdot 2^{-n})\subseteq U_\alpha$이다.
+
+셋째 조건에 의하여 $V_{n,\alpha}\subseteq U_\alpha$이다. 또 임의의 $x\in X$에 대하여 $x\in U_\alpha$인 가장 작은 $\alpha$와 $B(x,3\cdot 2^{-n})\subseteq U_\alpha$인 $n$을 택하면, $x$는 어떤 $j<n$에 대한 $V_{j,\beta}$에 속하거나, 그렇지 않으면 세 조건을 모두 만족하여 $V_{n,\alpha}$에 속한다. 따라서 $(V_{n,\alpha})$는 $(U_\alpha)$의 open refinement이다.
+
+이제 $(V_{n,\alpha})$가 locally finite임을 보이자. 점 $x\in X$가 주어졌다 하고, $x\in V_{n,\alpha}$인 $n,\alpha$와 $B(x,2^{-j})\subseteq V_{n,\alpha}$인 정수 $j\geq 1$을 택하자. 우리는 $x$의 근방 $W=B(x,2^{-n-j})$가 $i\geq n+j$인 $V_{i,\beta}$와는 만나지 않고, 각각의 $i<n+j$마다 많아야 하나의 $V_{i,\beta}$와 만난다는 것을 보인다.
+
+$i\geq n+j$라 하자. $i>n$이므로 $V_{i,\beta}$를 이루는 공의 중심 $c$는 둘째 조건에 의하여 $V_{n,\alpha}$에 속하지 않고, 따라서 $d(x,c)\geq 2^{-j}$이다. 그런데 $n+j$와 $i$는 모두 $j+1$ 이상이므로 $2^{-n-j}+2^{-i}\leq 2^{-j}$이고, 따라서 $W$와 $B(c,2^{-i})$는 서로소이다.
+
+$i<n+j$라 하고, $\beta<\gamma$에 대하여 $p\in V_{i,\beta}$와 $q\in V_{i,\gamma}$가 주어졌다 하자. 이들을 포함하는 공의 중심을 각각 $c,c'$이라 하면, 셋째 조건에 의하여 $B(c,3\cdot 2^{-i})\subseteq U_\beta$이고 첫째 조건에 의하여 $c'\notin U_\beta$이므로 $d(c,c')\geq 3\cdot 2^{-i}$이다. 따라서 $d(p,q)>2^{-i}$이다. 반면 $W$의 두 점 사이의 거리는 $2\cdot 2^{-n-j}\leq 2^{-i}$보다 작으므로, $W$는 $V_{i,\beta}$와 $V_{i,\gamma}$를 동시에 만날 수 없다. 이로부터 $(V_{n,\alpha})$는 locally finite이고, $X$는 paracompact이다.
 :::
 
 ## 단위분할의 존재
@@ -148,13 +162,13 @@ Normal space $X$의 point-finite open covering $(U_\alpha)_{\alpha\in J}$가 주
 
 $$(\ast_\alpha)\qquad \{V_\beta\mid\beta<\alpha\}\cup\{U_\beta\mid\beta\geq\alpha\}\ \text{가}\ X\ \text{를 덮는다.}$$
 
-먼저 $(\ast_\alpha)$가 임의의 $\alpha$에서 성립함을 point-finiteness로부터 확인한다. $\beta<\alpha$인 각 $\beta$에 대해 이미 $V_\beta$가 $\cl(V_\beta)\subseteq U_\beta$를 만족하도록 정의되었다고 하자. 점 $x\in X$가 주어지면 $x$는 유한 개의 $U_\gamma$에만 속한다. 만일 이들 가운데 $\gamma\geq\alpha$인 것이 있으면 $x$는 $U_\gamma$로 덮인다. 그렇지 않다면 $x\in U_\gamma$인 모든 $\gamma$는 $\alpha$보다 작으며, 이러한 $\gamma$ 가운데 가장 큰 것을 $\gamma_0$이라 하자. $\gamma_0$ 단계를 마친 뒤 성립하는 덮개성에 의하여 $x$는 $\{V_\beta\mid\beta\leq\gamma_0\}\cup\{U_\beta\mid\beta>\gamma_0\}$ 가운데 하나로 덮이는데, $\gamma_0$의 최대성에 의해 $\beta>\gamma_0$이면 $x\notin U_\beta$이므로 $x$는 어떤 $V_\beta$($\beta\leq\gamma_0<\alpha$)로 덮인다. 어느 경우든 $x$는 $(\ast_\alpha)$의 family로 덮이므로 $(\ast_\alpha)$가 성립한다.
+먼저 $(\ast_\alpha)$가 임의의 $\alpha$에서 성립함을 point-finiteness로부터 확인한다. $\beta<\alpha$인 각 $\beta$에 대해 이미 $V_\beta$가 $\cl(V_\beta)\subseteq U_\beta$를 만족하고 $\{V_\delta\mid\delta\leq\beta\}\cup\{U_\delta\mid\delta>\beta\}$가 $X$를 덮도록 정의되었다고 하자. 점 $x\in X$가 주어지면 $x$는 유한 개의 $U_\gamma$에만 속한다. 만일 이들 가운데 $\gamma\geq\alpha$인 것이 있으면 $x$는 $U_\gamma$로 덮인다. 그렇지 않다면 $x\in U_\gamma$인 모든 $\gamma$는 $\alpha$보다 작으며, 이러한 $\gamma$ 가운데 가장 큰 것을 $\gamma_0$이라 하자. $\gamma_0<\alpha$이므로 귀납 가정에 의하여 $x$는 $\{V_\beta\mid\beta\leq\gamma_0\}\cup\{U_\beta\mid\beta>\gamma_0\}$ 가운데 하나로 덮이는데, $\gamma_0$의 최대성에 의해 $\beta>\gamma_0$이면 $x\notin U_\beta$이므로 $x$는 어떤 $V_\beta$($\beta\leq\gamma_0<\alpha$)로 덮인다. 어느 경우든 $x$는 $(\ast_\alpha)$의 family로 덮이므로 $(\ast_\alpha)$가 성립한다.
 
 이제 $\beta<\alpha$에 대해 $V_\beta$가 정의되었다 할 때 $V_\alpha$를 정의한다. 집합
 
 $$C_\alpha=X\setminus\Bigl(\bigcup_{\beta<\alpha}V_\beta\cup\bigcup_{\beta>\alpha}U_\beta\Bigr)$$
 
-은 닫힌집합이다. $(\ast_\alpha)$에 의하여 이 합집합의 밖에 있는 점, 곧 $C_\alpha$의 점은 어떤 $V_\beta$($\beta<\alpha$)나 $U_\beta$($\beta>\alpha$)에도 속하지 않으므로 반드시 $U_\alpha$에 속한다. 즉 $C_\alpha\subseteq U_\alpha$이다. $X$가 normal이므로 닫힌집합 $C_\alpha$와 이를 포함하는 열린집합 $U_\alpha$에 대하여 열린집합 $V_\alpha$가 존재하여 $C_\alpha\subseteq V_\alpha\subseteq\cl(V_\alpha)\subseteq U_\alpha$이도록 할 수 있다. ([§Urysohn 보조정리와 Tietze 확장정리, ⁋보조정리 1](/ko/math/topology/urysohn_and_tietze#lem1){: data-lid="j2049" }) 그럼 $C_\alpha\subseteq V_\alpha$이므로 $\{V_\beta\mid\beta\leq\alpha\}\cup\{U_\beta\mid\beta>\alpha\}$이 $X$를 덮어 다음 단계의 불변식을 잇는다.
+은 닫힌집합이다. $(\ast_\alpha)$에 의하여 이 합집합의 밖에 있는 점, 곧 $C_\alpha$의 점은 어떤 $V_\beta$($\beta<\alpha$)나 $U_\beta$($\beta>\alpha$)에도 속하지 않으므로 반드시 $U_\alpha$에 속한다. 즉 $C_\alpha\subseteq U_\alpha$이다. $X$가 normal이므로 닫힌집합 $C_\alpha$와 이를 포함하는 열린집합 $U_\alpha$에 대하여 열린집합 $V_\alpha$가 존재하여 $C_\alpha\subseteq V_\alpha\subseteq\cl(V_\alpha)\subseteq U_\alpha$이도록 할 수 있다. ([§Urysohn 보조정리와 Tietze 확장정리, ⁋보조정리 1](/ko/math/topology/urysohn_and_tietze#lem1){: data-lid="j2049" }) 그럼 $C_\alpha\subseteq V_\alpha$이므로 $\{V_\beta\mid\beta\leq\alpha\}\cup\{U_\beta\mid\beta>\alpha\}$이 $X$를 덮고, 따라서 귀납 가정이 $\alpha$에서도 성립한다.
 
 끝으로 이렇게 얻은 $(V_\alpha)_{\alpha\in J}$이 $X$를 덮음을 본다. 점 $x$가 속하는 $U_\gamma$는 유한 개뿐이므로 그 지표 가운데 가장 큰 것을 $\gamma_0$이라 하면, $\gamma_0$ 단계를 마친 뒤 성립하는 덮개성과 $\gamma_0$의 최대성에 의해 앞에서와 같이 $x$는 어떤 $V_\beta$($\beta\leq\gamma_0$)로 덮인다. 따라서 $(V_\alpha)_{\alpha\in J}$는 $X$의 open covering이며 각 $\alpha$에 대해 $\cl(V_\alpha)\subseteq U_\alpha$를 만족한다.
 :::
@@ -203,7 +217,7 @@ $$\sum_{\alpha\in J}\phi_\alpha(x)=\frac{1}{\psi(x)}\sum_{\alpha\in J}\psi_\alph
 과 같다.
 
 ::: 참고 12
-[정리 11](#thm11){: data-lid="xr18y" }의 역도 성립한다. 임의의 open covering $(U_i)_{i\in I}$에 대하여 이에 종속된 partition of unity $(\phi_i)_{i\in I}$이 존재하는 공간 $X$가 주어졌다 하자. 그럼 열린집합 $G_i=\{x\mid\phi_i(x)>0\}$은 $G_i\subseteq\supp\phi_i\subseteq U_i$를 만족하여 $(U_i)$의 open refinement를 이루고, $(\supp\phi_i)$가 locally finite이므로 $(G_i)$도 locally finite이며, $\sum_i\phi_i(x)=1$로부터 각 $x$에서 $\phi_i(x)>0$인 $i$가 존재하여 $(G_i)$가 $X$를 덮는다. 따라서 $X$는 paracompact이다. Hausdorff 조건을 함께 놓으면 이것은 위상공간이 paracompact Hausdorff인 것과 임의의 open covering이 종속 partition of unity를 허락하는 것이 동치라는 사실을 이룬다.
+[정리 11](#thm11){: data-lid="xr18y" }의 역도 성립한다. 임의의 open covering $(U_i)_{i\in I}$에 대하여 이에 종속된 partition of unity $(\phi_i)_{i\in I}$이 존재하는 공간 $X$가 주어졌다 하자. 그럼 열린집합 $G_i=\{x\mid\phi_i(x)>0\}$은 $G_i\subseteq\supp\phi_i\subseteq U_i$를 만족하여 $(U_i)$의 open refinement를 이루고, $(\supp\phi_i)$가 locally finite이므로 $(G_i)$도 locally finite이며, $\sum_i\phi_i(x)=1$로부터 각 $x$에서 $\phi_i(x)>0$인 $i$가 존재하여 $(G_i)$가 $X$를 덮는다. 따라서 $X$는 paracompact이다. 곧 Hausdorff space $X$에 대하여, $X$가 paracompact인 것과 $X$의 임의의 open covering에 종속된 partition of unity가 존재하는 것이 동치이다.
 :::
 
 ## 국소 구성의 대역화
@@ -238,7 +252,15 @@ Hausdorff와 second countability를 요구하는 까닭은 다음 정리에서 �
 Hausdorff이고 locally Euclidean인 위상공간 $M$에 대하여, $M$이 second countable인 것은 $M$이 paracompact이고 가산 개의 connected component를 갖는 것과 동치이다. ([§연결공간, ⁋정의 7](/ko/math/topology/connected_spaces#def7){: data-lid="do7nz" })
 :::
 ::: 증명
-핵심 착상만 밝히고 세부는 **[Lee]**를 따른다. Locally Euclidean 조건에서 각 점은 $\mathbb{R}^m$의 열린집합과 위상동형인 근방을 가지므로 그 공간은 각 점에서 locally compact space처럼 행동한다. Second countable이면 [예시 4](#ex4){: data-lid="32pol" }의 소진 논증을 일반화하여 $M$을 closure가 compact인 가산 개의 열린집합으로 덮을 수 있고, 이로부터 [명제 3](#prop3){: data-lid="a9y8b" }의 유한성 논증과 같은 방식으로 국소유한 세분을 얻어 $M$이 paracompact임과 component가 가산임을 얻는다. 거꾸로 paracompact이고 component가 가산이면 각 component가 Lindelöf가 되어 가산 기저를 가지므로 $M$은 second countable이다.
+$M$의 각 점은 $\mathbb{R}^m$의 열린집합과 homeomorphic한 열린근방을 가지므로 compact neighborhood를 가지고, 따라서 $M$은 LCH space이다. 또 $\mathbb{R}^m$의 열린 공은 connected이므로 $M$은 locally connected이다.
+
+우선 $M$이 second countable이라 하자. 그럼 [예시 4](#ex4){: data-lid="32pol" } 다음에서 본 것과 같이 $M$은 paracompact이다. 한편 [§연결공간, ⁋명제 10](/ko/math/topology/connected_spaces#prop10)에 의하여 $M$의 component들은 열린집합이므로 $M$의 open covering을 이룬다. [§옹골성과 필터의 수렴, ⁋명제 12](/ko/math/topology/filter_convergence#prop12)에 의하여 이 가운데 가산 개만으로 $M$을 덮을 수 있는데, component들은 공집합이 아니고 서로소이므로 이는 $M$의 모든 component이다.
+
+거꾸로 $M$이 paracompact이고 component가 가산 개라 하자. 각 점 $x\in M$에 대하여 $\mathbb{R}^m$의 열린집합과 homeomorphic한 $x$의 열린근방 $U$를 택하면, [§국소 옹골공간과 일점 옹골화, ⁋명제 2](/ko/math/topology/locally_compact_spaces#prop2)에 의하여 $\cl(W)$가 compact이고 $U$에 포함되는 $x$의 열린근방 $W$가 존재한다. 이러한 $W$들로 이루어진 open covering의 locally finite open refinement를 $\mathcal{W}$라 하고, $\mathcal{W}$에서 공집합을 제외하자. $\mathcal{W}$의 각 원소는 $\mathbb{R}^m$의 열린집합과 homeomorphic하므로 second countable이고, 그 closure는 compact이다.
+
+$\mathcal{W}$의 각 원소 $V$는 $\mathcal{W}$의 유한히 많은 원소와만 만난다. $\cl(V)$의 각 점은 $\mathcal{W}$의 유한히 많은 원소와만 만나는 열린근방을 가지고, $\cl(V)$가 compact이므로 이러한 열린근방 유한 개가 $\cl(V)$를 덮기 때문이다. 이제 $M$의 component $C$를 고정하고 $C$와 만나는 $V_0\in\mathcal{W}$를 택하자. $\mathcal{W}_0=\{V_0\}$이라 하고, $\mathcal{W}_n$의 어떤 원소와 만나는 $\mathcal{W}$의 원소들의 모임을 $\mathcal{W}_{n+1}$이라 하면, 귀납적으로 각 $\mathcal{W}_n$은 유한집합이고 따라서 $\mathcal{W}'=\bigcup_{n\geq 0}\mathcal{W}_n$은 가산집합이다. $\mathcal{W}'$에 속하지 않는 $\mathcal{W}$의 원소는 $\mathcal{W}'$의 어떤 원소와도 만나지 않으므로, $\bigcup\mathcal{W}'$과 $\bigcup(\mathcal{W}\setminus\mathcal{W}')$은 서로소인 열린집합이고 이들의 합집합은 $M$이다. $C$는 connected이고 $\bigcup\mathcal{W}'$과 만나므로 $C\subseteq\bigcup\mathcal{W}'$이다.
+
+곧 $M$의 각 component는 $\mathcal{W}$의 가산 개의 원소로 덮인다. Component가 가산 개이므로 $M$은 second countable인 열린집합 가산 개로 덮이고, 이들 각각의 countable base를 모두 모은 것은 $M$의 countable base이다. 따라서 $M$은 second countable이다.
 :::
 
 이 정리의 직접적인 귀결로 임의의 topological manifold $M$은 paracompact Hausdorff space이며, 따라서 [정리 11](#thm11){: data-lid="fmw1e" }에 의하여 $M$의 임의의 좌표 덮개에 종속된 partition of unity가 존재한다. 이 사실 덕분에 각 좌표조각에서 Euclidean space의 언어로 정의한 대상을 다양체 전체로 이어 붙이는 일이 가능해지며, 이것이 partition of unity가 다양체론과 다발 이론에서 필수적인 도구로 쓰이는 이유이다.

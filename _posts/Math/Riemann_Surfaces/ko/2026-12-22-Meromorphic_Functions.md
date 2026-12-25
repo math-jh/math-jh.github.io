@@ -77,7 +77,7 @@ $\mathcal{M}(X)$는 field이다. 또, $0$이 아닌 $f\in\mathcal{M}(X)$의 zero
 
 ## 사영직선 위의 유리형함수
 
-$\mathbb{P}^1$의 coordinate $z$에 대하여, $0$이 아닌 유리함수
+$\mathbb{P}^1$의 coordinate $z$와 서로 다른 $\lambda_1,\ldots,\lambda_m\in\mathbb{C}$에 대하여, $0$이 아닌 유리함수
 
 $$r(z)=c\prod_{i=1}^m(z-\lambda_i)^{e_i},\qquad c\neq 0,\quad e_i\in\mathbb{Z}$$
 
@@ -98,7 +98,7 @@ Order의 합이 $0$이라는 결과는 임의의 compact Riemann surface에서�
 
 ## 곡선 위의 유리형함수
 
-Nonsingular projective plane curve $X$가 homogeneous polynomial $F$로 정의되었다 하자. 같은 degree의 두 homogeneous polynomial $G,H\in\mathbb{C}[\x_0,\x_1,\x_2]$에 대하여, $G/H$의 값은 homogeneous coordinate의 선택에 의존하지 않는다. 만일 $H$가 $F$로 나누어떨어지지 않는다면, $F$는 irreducible이므로 ([§리만 곡면, ⁋정리 8](/ko/math/riemann_surfaces/riemann_surfaces#thm8)의 증명) 두 곡선 $F=0$과 $H=0$은 유한 개의 점에서만 만난다. 따라서 $H$는 $X$에서 항등적으로 $0$이 아니고, $X\cap\{x_0\neq 0\}$에서 $G/H$는 두 holomorphic function $G(1,x,y)$와 $H(1,x,y)$의 비로 주어지므로 $G/H$는 $X$ 위의 유리형함수를 정의한다. 특히 $X$의 서로 다른 두 점 $p,q$에 대하여, $p$에서 $0$이고 $q$에서 $0$이 아닌 degree $1$의 $G$와, $p,q$ 중 어느 곳에서도 $0$이 아닌 degree $1$의 $H$를 택하면 $G/H$는 $p$와 $q$에서 서로 다른 값을 갖는다. 즉 $\mathcal{M}(X)$는 상수가 아닌 원소를 갖는다.
+Nonsingular projective plane curve $X$가 homogeneous polynomial $F$로 정의되었다 하자. 같은 degree의 두 homogeneous polynomial $G,H\in\mathbb{C}[\x_0,\x_1,\x_2]$에 대하여, $G/H$의 값은 homogeneous coordinate의 선택에 의존하지 않는다. 만일 $H$가 $F$로 나누어떨어지지 않는다면, $F$는 irreducible이므로 ([§리만 곡면, ⁋정리 8](/ko/math/riemann_surfaces/riemann_surfaces#thm8)의 증명) 두 곡선 $F=0$과 $H=0$은 공통 성분을 갖지 않고, [\[대수다양체\] §베주 정리, ⁋명제 5](/ko/math/algebraic_varieties/bezout_theorem#prop5)에 의하여 유한 개의 점에서만 만난다. 따라서 $H$는 $X$에서 항등적으로 $0$이 아니고, $X\cap\{x_0\neq 0\}$에서 $G/H$는 두 holomorphic function $G(1,x,y)$와 $H(1,x,y)$의 비로 주어지므로 $G/H$는 $X$ 위의 유리형함수를 정의한다. 특히 $X$의 서로 다른 두 점 $p,q$에 대하여, $p$에서 $0$이고 $q$에서 $0$이 아닌 degree $1$의 $G$와, $p,q$ 중 어느 곳에서도 $0$이 아닌 degree $1$의 $H$를 택하면 $G/H$는 $p$와 $q$에서 서로 다른 값을 갖는다. 즉 $\mathcal{M}(X)$는 상수가 아닌 원소를 갖는다.
 
 Hyperelliptic curve의 경우에는 모든 유리형함수를 명시적으로 적을 수 있다. [§리만 곡면, ⁋명제 12](/ko/math/riemann_surfaces/riemann_surfaces#prop12)에서와 같이 multiple root를 갖지 않는 degree $2g+1$ 혹은 $2g+2$의 polynomial $h(\x)$에 대하여 $\y^2=h(\x)$가 정의하는 compact Riemann surface를 $X=X_0\cup X_\infty$라 하자.
 
@@ -143,7 +143,7 @@ $$\frac{1}{2}(f+f\circ\sigma),\qquad \frac{1}{2y}(f-f\circ\sigma)$$
 
 이제 $\operatorname{Im}\tau>0$인 $\tau$를 고정하고, lattice $\Lambda=\mathbb{Z}+\mathbb{Z}\tau$가 정의하는 복소토러스 $\mathbb{C}/\Lambda$를 생각하자. Quotient map $\mathbb{C}\rightarrow\mathbb{C}/\Lambda$는 국소적으로 biholomorphism이므로, $\mathbb{C}/\Lambda$ 위의 유리형함수는 모든 $\lambda\in\Lambda$에 대하여 $f(z+\lambda)=f(z)$를 만족하는 $\mathbb{C}$ 위의 유리형함수와 같다. 이러한 함수를 *$\Lambda$-periodic*이라 하자.
 
-$\mathbb{P}^1$의 경우에는 원하는 점에서만 단순영점을 갖는 $\mathbb{C}$ 위의 holomorphic function $z-\lambda$들을 곱하고 나누어 모든 유리형함수를 만들 수 있었다. $\mathbb{C}/\Lambda$에서 같은 일을 하기 위해서는 $a+\Lambda$에서만 단순영점을 갖는 $\mathbb{C}$ 위의 holomorphic function이 필요하다. 이 함수가 $\Lambda$-periodic일 수는 없는데, $\Lambda$-periodic인 holomorphic function은 $\mathbb{C}/\Lambda$ 위의 holomorphic function이므로 상수이기 때문이다. 대신 $1$만큼의 translation에 대해서는 invariant이고 $\tau$만큼의 translation에 대해서는 zero를 갖지 않는 함수가 곱해지는 것을 허용한다.
+$\mathbb{P}^1$의 경우에는 원하는 점에서만 단순영점을 갖는 $\mathbb{C}$ 위의 holomorphic function $z-\lambda$들을 곱하고 나누어 모든 유리형함수를 만들 수 있었다. $\mathbb{C}/\Lambda$에서 같은 일을 하기 위해서는 $a+\Lambda$에서만 단순영점을 갖는 $\mathbb{C}$ 위의 holomorphic function이 필요하다. 이 함수가 $\Lambda$-periodic일 수는 없는데, $\Lambda$-periodic인 holomorphic function은 $\mathbb{C}/\Lambda$ 위의 holomorphic function이므로 상수이기 때문이다. 대신 $1$만큼의 translation에 대해서는 invariant이고 $\tau$만큼의 translation에 대해서는 zero를 갖지 않는 함수가 곱해지는 것을 허용한다. 첫째 조건을 만족하는 함수를 $\sum_{n\in\mathbb{Z}}a_ne^{2\pi inz}$으로 적고 $\tau$만큼의 translation에서 $e^{-\pi i(\tau+2z)}$이 곱해지도록 하면, 양변의 계수를 비교하여 $a_{n+1}=e^{\pi i(2n+1)\tau}a_n$을 얻는다. $a_0=1$로 두면 $a_n=e^{\pi in^2\tau}$이다.
 
 ::: 정의 10
 다음의 급수

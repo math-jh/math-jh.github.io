@@ -40,7 +40,7 @@ $\sup S$가 존재하더라도 $S$의 원소일 필요는 없다. $S=[0,1)$의 u
 순서체 $F$가 다음을 만족하면 $F$는 *상한 성질<sub>least upper bound property</sub>*을 갖는다고 하고 *완비*라 한다. 공집합이 아니고 위로 유계인 모든 $S\subseteq F$는 $F$ 안에 $\sup S$를 갖는다.
 :::
 
-실수체 $\mathbb{R}$은 상한 성질을 갖는 순서체로 정의한다. 이 글의 모든 결과는 $\mathbb{R}$이 이 공리를 만족한다는 사실만 사용한다.
+상한 성질을 갖는 순서체는 존재하며, 순서를 보존하는 field isomorphism을 제외하면 하나뿐이다. 이 사실은 증명 없이 받아들이고, 이 순서체를 실수체 $\mathbb{R}$이라 한다. 이 글의 모든 결과는 $\mathbb{R}$이 이 공리를 만족한다는 사실만 사용한다.
 
 하한에 대한 대응 성질은 따로 공리로 둘 필요가 없다. $S$가 공집합이 아니고 아래로 유계이면 $-S=\{-s\mid s\in S\}$는 위로 유계이다. $S$의 lower bound $m$에 대해 $-m$이 $-S$의 upper bound이기 때문이다. 그러면 $\alpha=\sup(-S)$가 존재하고, $m$이 $S$의 lower bound인 것과 $-m$이 $-S$의 upper bound인 것이 동치이므로 $-\alpha$가 $S$의 가장 큰 lower bound, 곧 $\inf S$이다.
 
@@ -61,7 +61,7 @@ $\alpha=\sup S$라 하자. 조건 1은 $\alpha$가 upper bound라는 것 자체�
 역으로 두 조건이 성립한다고 하자. 조건 1에 의해 $\alpha$는 upper bound이다. $\beta<\alpha$인 $\beta$가 upper bound라고 가정하고 $\varepsilon=\alpha-\beta>0$으로 잡으면, 조건 2에 의해 $s>\alpha-\varepsilon=\beta$인 $s\in S$가 존재하여 $\beta$가 upper bound라는 가정에 모순이다. 따라서 모든 upper bound는 $\alpha$ 이상이고 $\alpha=\sup S$이다.
 :::
 
-조건 2에서 $\varepsilon$이 임의의 양수라는 점이 핵심이다. 임의의 $\varepsilon>0$에 대해 $\alpha-\varepsilon$이 upper bound가 아니라는 것은 $\alpha$보다 작은 수는 모두 upper bound가 아니라는 말과 같다. 한 번 지나가는 $\varepsilon$에 대해서만 성립하는 주장으로는 이 동치가 얻어지지 않는다. 이 명제는 이후의 모든 글에서 수열의 극한과 상한을 연결할 때 쓰인다.
+조건 2에서 $\varepsilon$이 임의의 양수라는 점이 핵심이다. 임의의 $\varepsilon>0$에 대해 $\alpha-\varepsilon$이 upper bound가 아니라는 것은 $\alpha$보다 작은 수는 모두 upper bound가 아니라는 말과 같다. 특정한 $\varepsilon$ 하나에 대해서만 $\alpha-\varepsilon$이 upper bound가 아님을 아는 것으로는 이 동치가 얻어지지 않는다. 이 명제는 이후의 모든 글에서 수열의 극한과 상한을 연결할 때 쓰인다.
 
 ## 유리수의 불완비성
 

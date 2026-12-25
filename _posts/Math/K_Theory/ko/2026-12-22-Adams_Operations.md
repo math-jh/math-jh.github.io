@@ -123,12 +123,12 @@ $$2^n(2^n-1)\mu_3=3^n(3^n-1)\mu_2\tag{2}$$
 ::: 예시 6
 처음 두 경우에 식 (2)를 직접 확인해 보자.
 
-1. $n=1$이고 $f$가 [\[대수적 위상수학\] §호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14)의 함수 $S^3\rightarrow S^2$이면 $C_f\cong\CP^2$이다. [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14)에 의하여 $\beta=x$로 둘 수 있고 $x^2$은 $\pm\alpha$이므로 $h(f)=\pm 1$이다. $x^3=0$으로부터
+1. $n=1$이고 $f$가 [\[대수적 위상수학\] §호모토피의 계산, ⁋예시 14](/ko/math/algebraic_topology/fibrations#ex14)의 함수 $S^3\rightarrow\CP^1\cong S^2$이면, $D^4$를 $\mathbb{C}^2$의 단위공으로 볼 때 함수 $D^4\rightarrow\CP^2$, $v\mapsto[v:\sqrt{1-\lvert v\rvert^2}]$은 $S^3$ 위에서 $f$와 같고 $D^4$의 내부에서 $\CP^2\setminus\CP^1$로의 homeomorphism이므로 $C_f\cong\CP^2$이다. [§K-이론의 코호몰로지적 구조, ⁋정리 14](/ko/math/k-theory/k_theory_as_cohomology#thm14)에 의하여 $\beta=x$로 둘 수 있고 $x^2$은 $\pm\alpha$이므로 $h(f)=\pm 1$이다. $x^3=0$으로부터
 
     $$\psi^2(x)=(1+x)^2-1=2x+x^2,\qquad\psi^3(x)=(1+x)^3-1=3x+3x^2$$
 
     이다. $x^2$의 계수는 각각 $1$과 $3$이고, 식 (2)의 양변은 $2\cdot 1\cdot 3=3\cdot 2\cdot 1$이다.
-2. Quaternion algebra $\mathbb{H}$의 projective plane $\mathbb{P}_\mathbb{H}^2$는 $\mathbb{P}_\mathbb{H}^1\cong S^4$에 $D^8$을 붙인 것이고, 이를 붙이는 함수 $f:S^7\rightarrow S^4$는 $S^7\subseteq\mathbb{H}^2$의 점을 그것이 span하는 $\mathbb{H}$-line으로 보낸다. $V$를 $\mathbb{P}_\mathbb{H}^2$의 tautological $\mathbb{H}$-line bundle을 rank $2$ complex vector bundle로 본 것이라 하면, $\mathbb{H}^3\cong\mathbb{C}^6$의 complex line을 그것이 span하는 $\mathbb{H}$-line으로 보내는 $\pi:\CP^5\rightarrow\mathbb{P}_\mathbb{H}^2$는 $V$의 projective bundle이다. Quaternion $j$를 곱하는 것은 $V$ 위에서 conjugate linear이므로 $\pi^\ast V\cong H\oplus\overline{H}\cong H\oplus H^\vee$이고, 따라서 $y=[V]-2$에 대하여
+2. Quaternion algebra $\mathbb{H}$의 projective plane $\mathbb{P}_\mathbb{H}^2$는 같은 방법으로 $\mathbb{P}_\mathbb{H}^1\cong S^4$에 $D^8$을 붙인 것이고, 이를 붙이는 함수 $f:S^7\rightarrow S^4$는 $S^7\subseteq\mathbb{H}^2$의 점을 그것이 span하는 $\mathbb{H}$-line으로 보낸다. $V$를 $\mathbb{P}_\mathbb{H}^2$의 tautological $\mathbb{H}$-line bundle을 rank $2$ complex vector bundle로 본 것이라 하면, $\mathbb{H}^3\cong\mathbb{C}^6$의 complex line을 그것이 span하는 $\mathbb{H}$-line으로 보내는 $\pi:\CP^5\rightarrow\mathbb{P}_\mathbb{H}^2$는 $V$의 projective bundle이다. Quaternion $j$를 곱하는 것은 $V$ 위에서 conjugate linear이다. $V$의 fiber의 $0$이 아닌 $v$와 $c\in\mathbb{C}$에 대하여 $jv=cv$라면 $-v=j(cv)=\overline{c}jv=\lvert c\rvert^2v$가 되어 모순이므로, complex line $\ell$과 $j\ell$은 $0$에서만 만난다. 그러므로 $\pi^\ast V=H\oplus jH\cong H\oplus\overline{H}\cong H\oplus H^\vee$이고, 따라서 $y=[V]-2$에 대하여
 
     $$\pi^\ast y=[H]+[H]^{-1}-2=\frac{x^2}{1+x}=x^2-x^3+x^4-x^5,\qquad\pi^\ast y^2=x^4-2x^5$$
 

@@ -34,7 +34,7 @@ $\mathbb{K}$의 modulus $\mathfrak{m},\mathfrak{n}$과 $\mathfrak{g}=\gcd(\mathf
 
 을 만족하는 $\gamma\in \mathbb{K}^\times$가 존재한다. $\gamma\in \mathbb{K}^{\mathfrak{n},1}$과 $\beta=\alpha/\gamma\in \mathbb{K}^{\mathfrak{m},1}$을 보이면 충분하다. 
 
-우선 $\mathfrak{p}$가 첫째 조건을 만족한다 하자. $v_\mathfrak{p}(\mathfrak{m}_0)=0$이면 $\beta$에 대한 조건은 없고, 그렇지 않으면 $v_\mathfrak{p}(\mathfrak{g}_0)=v_\mathfrak{p}(\mathfrak{m}_0)$이므로 $\alpha$와 $\gamma$는 모두 $U_\mathfrak{p}^{(v_\mathfrak{p}(\mathfrak{m}_0))}$에 속하고 $\beta$ 또한 그러하다. $\mathfrak{p}$가 둘째 조건을 만족하는 경우에도 $v_\mathfrak{p}(\mathfrak{g}_0)=v_\mathfrak{p}(\mathfrak{n}_0)$이고, $\alpha$와 $\beta$의 역할을 바꾸어 같은 논증으로 $\gamma$에 대한 조건을 얻는다. Real place에 대해서는 $v\in \mathfrak{m}_\infty\cap \mathfrak{n}_\infty$인 경우만 확인하면 되고, 이 경우 $\sigma_v(\alpha)>0$이고 $\sigma_v(\gamma)>0$이므로 $\sigma_v(\beta)>0$이다. 
+우선 $\mathfrak{p}$가 첫째 조건을 만족한다 하자. $v_\mathfrak{p}(\mathfrak{m}_0)=0$이면 $\beta$에 대한 조건은 없고, 그렇지 않으면 $v_\mathfrak{p}(\mathfrak{g}_0)=v_\mathfrak{p}(\mathfrak{m}_0)$이므로 $\alpha$와 $\gamma$는 모두 $U_\mathfrak{p}^{(v_\mathfrak{p}(\mathfrak{m}_0))}$에 속하고 $\beta$ 또한 그러하다. $\mathfrak{p}$가 둘째 조건을 만족하는 경우에도 $v_\mathfrak{p}(\mathfrak{g}_0)=v_\mathfrak{p}(\mathfrak{n}_0)$이고, $\beta$와 $\gamma$의 역할을 바꾸어 같은 논증으로 $\gamma$에 대한 조건을 얻는다. Real place에 대해서는 $v\in \mathfrak{m}_\infty\cap \mathfrak{n}_\infty$인 경우만 확인하면 되고, 이 경우 $\sigma_v(\alpha)>0$이고 $\sigma_v(\gamma)>0$이므로 $\sigma_v(\beta)>0$이다. 
 :::
 
 ::: 명제 2
@@ -105,7 +105,7 @@ Real place $v$에 대해서는 $N_{\mathbb{C}/\mathbb{R}}(\mathbb{C}^\times)=\ma
 
 $$(\alpha,\mathbb{L}/\mathbb{K})_v=(\alpha,\mathbb{L}_w/\mathbb{K}_v)\in D(w\mid v)\subseteq\Gal(\mathbb{L}/\mathbb{K})$$
 
-로 정의한다. $\sigma\in\Gal(\mathbb{L}/\mathbb{K})$가 정의하는 isomorphism $\mathbb{L}_w\cong \mathbb{L}_{\sigma w}$는 norm residue symbol을 $\sigma$에 의한 conjugation으로 옮기고 $\Gal(\mathbb{L}/\mathbb{K})$는 abelian group이므로, 이는 $w$의 선택에 의존하지 않는다. $v$가 $\mathbb{L}$에서 unramified인 prime ideal $\mathfrak{p}$로 주어진다면, [정리 6](#thm6)의 셋째 조건에 의하여 
+로 정의한다. 여기서 $(-,\mathbb{L}_w/\mathbb{K}_v)$는 $\mathbb{L}_w$에서 $\mathbb{K}_v$의 algebraic closure로의 $\mathbb{K}_v$-embedding의 image $\mathbb{E}$에 대한 norm residue symbol을 옮긴 것이고, $\Gal(\mathbb{E}/\mathbb{K}_v)$가 abelian group이므로 embedding의 선택에 의존하지 않는다. $\mathbb{L}_{\sigma w}$의 image 또한 $\mathbb{E}$이므로, $\sigma\in\Gal(\mathbb{L}/\mathbb{K})$가 정의하는 isomorphism $\mathbb{L}_w\cong \mathbb{L}_{\sigma w}$는 norm residue symbol을 $\sigma$에 의한 conjugation으로 옮기고 $\Gal(\mathbb{L}/\mathbb{K})$는 abelian group이므로, 이는 $w$의 선택에 의존하지 않는다. $v$가 $\mathbb{L}$에서 unramified인 prime ideal $\mathfrak{p}$로 주어진다면, [정리 6](#thm6)의 셋째 조건에 의하여 
 
 $$(\alpha,\mathbb{L}/\mathbb{K})_\mathfrak{p}=\left(\frac{\mathbb{L}/\mathbb{K}}{\mathfrak{p}}\right)^{v_\mathfrak{p}(\alpha)}\tag{2}$$
 
@@ -123,7 +123,7 @@ $$\prod_v(\alpha,\mathbb{L}/\mathbb{K})_v=1$$
 
 $$\psi_{\mathbb{L}/\mathbb{K},\mathfrak{m}}(\alpha \mathcal{O}_\mathbb{K})=\prod_{\mathfrak{p}\mid \mathfrak{m}_0}(\alpha,\mathbb{L}/\mathbb{K})_\mathfrak{p}^{-1}\prod_{v\mid\infty}(\alpha,\mathbb{L}/\mathbb{K})_v^{-1}\tag{3}$$
 
-과 같다. 즉 $\alpha \mathcal{O}_\mathbb{K}$의 Artin symbol은 $\mathfrak{m}_0$을 나누는 prime ideal과 infinite place에서의 $\alpha$에 의해 결정된다. $\alpha$가 이들 각각의 place에서 norm이기만 하면 우변은 $1$이고, $\mathfrak{m}$을 충분히 크게 잡으면 $\alpha\in \mathbb{K}^{\mathfrak{m},1}$이 이를 보장해 준다. 이것이 Artin 상호법칙에서 modulus가 필요한 이유이다. 
+과 같다. 즉 $\alpha \mathcal{O}_\mathbb{K}$의 Artin symbol은 $\mathfrak{m}_0$을 나누는 prime ideal과 infinite place에서의 $\alpha$에 의해 결정된다. $\alpha$가 이들 각각의 place에서 norm이기만 하면 우변은 $1$이다. $m=[\mathbb{L}_w:\mathbb{K}_\mathfrak{p}]$이라 하면 $\mathbb{K}_\mathfrak{p}^\times$의 원소의 $m$제곱은 norm이고, $1$에 충분히 가까운 $\mathbb{K}_\mathfrak{p}$의 원소는 $m$제곱이다. ([§Valuation과 완비화, ⁋명제 11](/ko/math/algebraic_number_theory/valuations_and_completions#prop11)) 따라서 $\mathfrak{m}_0$의 지수들을 충분히 크게 잡고 ramified인 real place를 모두 $\mathfrak{m}_\infty$에 넣으면 $\alpha\in \mathbb{K}^{\mathfrak{m},1}$이 이를 보장해 준다. 이것이 Artin 상호법칙에서 modulus가 필요한 이유이다. 
 
 ::: 예시 8
 $p^r\geq 3$이라 하고 $\mathbb{L}=\mathbb{Q}(\zeta_{p^r})$이라 하자. $\mathbb{L}$에서 ramified인 place는 $p$와 $\infty$뿐이고, $p$는 totally ramified이므로 $\Gal(\mathbb{Q}_p(\zeta_{p^r})/\mathbb{Q}_p)$는 $\Gal(\mathbb{L}/\mathbb{Q})\cong(\mathbb{Z}/p^r\mathbb{Z})^\times$ 전체이다. 
@@ -235,11 +235,11 @@ $$\widetilde{\tau}^2(\sqrt{\varepsilon})=\frac{s\tau(i)}{\widetilde{\tau}(\sqrt{
 
 이다. 즉 $\widetilde{\tau}$의 order는 $4$이고, $[\mathbb{L}:\mathbb{K}]\leq 4$이므로 $\mathbb{L}/\mathbb{K}$는 $\widetilde{\tau}$로 생성되는 degree $4$ cyclic extension이다. 
 
-이제 $\mathfrak{d}_{\mathbb{L}/\mathbb{E}}$를 계산하자. $\mathcal{O}_\mathbb{E}[\x]$의 polynomial 
+이제 $\mathfrak{d}_{\mathbb{L}/\mathbb{E}}\mid(2)$임을 보이자. $\sqrt{\varepsilon}$의 minimal polynomial $\x^2-\varepsilon$의 discriminant는 $4\varepsilon$이므로 이를 위해서는 다른 원소가 필요하다. $(\varepsilon^2+\sqrt{\varepsilon})/(1-i)$의 minimal polynomial은 $\mathcal{O}_\mathbb{E}[\x]$의 polynomial 
 
 $$g=\x^2-(1+i)\varepsilon^2\x+i\varepsilon^2$$
 
-의 discriminant는, $\varepsilon^2=\varepsilon+1$과 $\varepsilon^2-2=\varepsilon-1=\varepsilon^{-1}$을 이용하면 
+이다. $g$의 discriminant는, $\varepsilon^2=\varepsilon+1$과 $\varepsilon^2-2=\varepsilon-1=\varepsilon^{-1}$을 이용하면 
 
 $$(1+i)^2\varepsilon^4-4i\varepsilon^2=2i\varepsilon^2(\varepsilon^2-2)=2i\varepsilon=(1+i)^2\varepsilon$$
 

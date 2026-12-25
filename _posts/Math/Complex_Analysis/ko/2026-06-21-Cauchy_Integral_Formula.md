@@ -33,7 +33,11 @@ $z \in D(z_0, r)$을 고정한다. Closed 원판이 열린집합 $\Omega$에 들
 
 $$g(w) = \frac{f(w)}{w - z}$$
 
-는 $w = z$를 뺀 $D(z_0, R)$에서 holomorphic이다. 경계원 $C_r : \lvert w - z_0\rvert = r$과, $z$를 중심으로 한 충분히 작은 원 $C_\rho : \lvert w - z\rvert = \rho$ (둘 다 반시계방향, $\rho$은 $\overline{D(z, \rho)} \subseteq D(z_0, r)$이 되도록 작게) 을 생각한다. 두 원은 모두 구멍 뚫린 영역 $D(z_0, R)\setminus\{z\}$ 안의 closed 곡선이고, 이 영역 안에서 서로 homotopic하다. 곧 반지름을 연속적으로 키우거나 중심을 옮기며 한 원을 다른 원으로 변형하되 그 과정에서 점 $z$를 넘지 않을 수 있다. 따라서 [§Cauchy 정리, ⁋정리 6](/ko/math/complex_analysis/cauchy_theorem#thm6){: data-lid="cpzl3" }에 의해
+는 $w = z$를 뺀 $D(z_0, R)$에서 holomorphic이다. 경계원 $C_r : \lvert w - z_0\rvert = r$과, $z$를 중심으로 한 충분히 작은 원 $C_\rho : \lvert w - z\rvert = \rho$ (둘 다 반시계방향, $\rho$은 $\overline{D(z, \rho)} \subseteq D(z_0, r)$이 되도록 작게) 을 생각한다. 두 원은 모두 구멍 뚫린 영역 $D(z_0, R)\setminus\{z\}$ 안의 closed 곡선이고, 이 영역 안에서 closed 곡선으로서 서로 homotopic하다. 실제로 $t \in [0, 2\pi]$, $s \in [0, 1]$에 대하여
+
+$$H(t, s) = (1 - s)(z_0 + re^{it}) + s(z + \rho e^{it})$$
+
+로 두면 $H(t, s)$는 볼록한 $D(z_0, R)$ 안에 있고, $H(t, s) - z = (1 - s)(z_0 - z) + \bigl((1 - s)r + s\rho\bigr)e^{it}$에서 $(1 - s)\lvert z_0 - z\rvert < (1 - s)r + s\rho$이므로 $H(t, s) \neq z$이다. 따라서 [§Cauchy 정리, ⁋정리 6](/ko/math/complex_analysis/cauchy_theorem#thm6){: data-lid="cpzl3" }에 의해
 
 $$\oint_{C_r} g(w)\dd{w} = \oint_{C_\rho} g(w)\dd{w}$$
 
@@ -85,7 +89,7 @@ $$\frac{1}{h}\left( \frac{1}{(w - z - h)^{n+1}} - \frac{1}{(w - z)^{n+1}} \right
 
 $$\frac{(n+1)(w - z)^n}{(w - z)^{2n+2}} = \frac{n+1}{(w - z)^{n+2}}$$
 
-으로 수렴한다. 균등수렴인 까닭은 $w$가 콤팩트집합 $C_r$ 위를 움직일 때 $\lvert w - z\rvert$이 양의 최솟값 $\delta = r - \lvert z - z_0\rvert > 0$을 가져, $\lvert h\rvert < \delta/2$이면 분모의 모든 인수가 $\delta/2$ 이상으로 아래로 유계이고 분자가 위로 유계이기 때문이다. 따라서 차분비의 극한을 적분기호 안으로 옮길 수 있어 ($C_r$ 위 균등수렴이므로 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="jp3oh" }에 의해 극한과 적분의 교환이 정당화된다)
+으로 수렴한다. 균등수렴인 까닭은 $w$가 콤팩트집합 $C_r$ 위를 움직일 때 $\lvert w - z\rvert$이 양의 최솟값 $\delta = r - \lvert z - z_0\rvert > 0$을 가져, 위 식의 우변이 컴팩트집합 $C_r \times \{\lvert h\rvert \leq \delta/2\}$ 위에서 $(w, h)$의 연속함수이고, 따라서 [\[해석학\] §연속함수의 성질, ⁋정리 6](/ko/math/analysis/continuous_functions#thm6)에 의해 균등연속이기 때문이다. 따라서 차분비의 극한을 적분기호 안으로 옮길 수 있어 ($C_r$ 위 균등수렴이므로 [§복소적분, ⁋명제 6](/ko/math/complex_analysis/complex_integration#prop6){: data-lid="jp3oh" }에 의해 극한과 적분의 교환이 정당화된다)
 
 $$f^{(n+1)}(z) = \frac{n!}{2\pi i}\oint_{C_r} f(w)\cdot \frac{n+1}{(w - z)^{n+2}}\dd{w} = \frac{(n+1)!}{2\pi i}\oint_{C_r} \frac{f(w)}{(w - z)^{(n+1)+1}}\dd{w}$$
 
@@ -146,7 +150,7 @@ $$\bigl\lvert f'(z_0)\bigr\rvert \leq \frac{1!M}{r} = \frac{M}{r}$$
 이다. $f$가 평면 전체에서 holomorphic이므로 $r$을 임의로 크게 잡을 수 있고, $r \rightarrow \infty$이면 우변이 $0$으로 가므로 $f'(z_0) = 0$이다. $z_0$이 임의였으므로 $f' \equiv 0$이다. 도함수가 항상 $0$인 holomorphic function은 연결된 영역에서 상수이므로 (실수부와 허수부의 모든 편미분이 $0$이라 [\[해석학\] §다변수 미분, ⁋따름정리 12](/ko/math/analysis/multivariable_differentiation#cor12){: data-lid="uzhwo" }에 의해 $u, v$가 상수이다), $f$는 $\mathbb{C}$에서 상수함수이다.
 :::
 
-[따름정리 5](#cor5){: data-lid="2306q" }는 holomorphicity와 boundedness가 양립하기에는 너무 강한 조건임을 말한다. Entire function이 상수가 아니라면 그 절댓값은 어딘가에서 반드시 무한히 커져야 한다. 가령 $\sin z$나 $e^z$ 같은 비상수 entire function은 ([§복소정칙함수, ⁋정의 10](/ko/math/complex_analysis/holomorphic_functions#def10){: data-lid="7rbzu" }) 실축 위에서는 유계로 보이더라도 허수방향으로 가면 절댓값이 폭발한다. 이 단순한 정리가 대수학에서 가장 기본적인 사실 하나를 증명하는 열쇠가 된다.
+[따름정리 5](#cor5){: data-lid="2306q" }는 holomorphicity와 boundedness가 양립하기에는 너무 강한 조건임을 말한다. Entire function이 상수가 아니라면 그 절댓값은 어딘가에서 반드시 무한히 커져야 한다. 가령 비상수 entire function인 $\sin z$와 $e^z$를 보면 ([§복소정칙함수, ⁋정의 10](/ko/math/complex_analysis/holomorphic_functions#def10){: data-lid="7rbzu" }), $\sin z$는 실축 위에서 유계이지만 $\lvert \sin(iy)\rvert = \sinh\lvert y\rvert$이므로 허수방향에서 발산하고, $e^z$는 허수축 위에서 $\lvert e^{iy}\rvert = 1$이지만 양의 실수방향에서 발산한다. 이 단순한 정리가 대수학에서 가장 기본적인 사실 하나를 증명하는 열쇠가 된다.
 
 ## 대수학의 기본정리
 
@@ -202,7 +206,7 @@ $$f(z_0) = \frac{1}{2\pi i}\int_0^{2\pi} \frac{f(z_0 + r e^{i\theta})}{r e^{i\th
 이다.
 :::
 
-평균값 성질은 holomorphic function이 어떤 점에서도 주위 원을 따른 평균을 그 중심값으로 되돌려 받음을 말한다. 실수부와 허수부를 따로 떼어 보면 이는 조화함수의 평균값 성질이기도 하며 ([§복소정칙함수, ⁋명제 12](/ko/math/complex_analysis/holomorphic_functions#prop12){: data-lid="1pxvc" }에서 holomorphic function의 실허부가 조화함수임), 조화함수가 따르는 최대값 원리와 같은 정성적 결론의 출발점이 된다. 이제 적분공식이 의지하던 Cauchy 정리의 방향을 뒤집는다. Cauchy 정리는 holomorphicity에서 삼각형 적분의 소멸을 끌어냈는데, Morera 정리는 그 역으로 삼각형 적분의 소멸에서 holomorphicity를 회복한다.
+평균값 성질은 holomorphic function이 어떤 점에서도 주위 원을 따른 평균을 그 중심값으로 되돌려 받음을 말한다. Holomorphic function의 실수부와 허수부는 조화함수이므로 ([§복소정칙함수, ⁋명제 12](/ko/math/complex_analysis/holomorphic_functions#prop12){: data-lid="1pxvc" }), 양변의 실수부를 취하면 이들도 같은 성질을 갖는다. 나아가 $\overline{D(z_0, r)}$을 포함하는 열린 원판에서 조화인 임의의 함수 $u$가 평균값 성질을 갖는다. 이 원판에서 $u_x - iu_y$는 [§복소정칙함수, ⁋따름정리 6](/ko/math/complex_analysis/holomorphic_functions#cor6)에 의해 holomorphic이고, [§Cauchy 정리, ⁋정리 3](/ko/math/complex_analysis/cauchy_theorem#thm3)에 의해 원시함수 $F$를 가지며, $\Real F$와 $u$는 편미분이 같아 상수만큼만 다르기 때문이다. 이는 조화함수가 따르는 최대값 원리와 같은 정성적 결론의 출발점이 된다. 이제 적분공식이 의지하던 Cauchy 정리의 방향을 뒤집는다. Cauchy 정리는 holomorphicity에서 삼각형 적분의 소멸을 끌어냈는데, Morera 정리는 그 역으로 삼각형 적분의 소멸에서 holomorphicity를 회복한다.
 
 ::: 정리 8 (Morera)
 $f$가 영역 $\Omega \subseteq \mathbb{C}$에서 연속이고, $\Omega$에 (interior와 boundary를 포함하여) 들어 있는 임의의 삼각형 $T$에 대하여

@@ -156,7 +156,7 @@ $$\frac{y}{r+x}=\frac{r\sin\theta}{r+r\cos\theta}=\tan\frac{\theta}{2}$$
 불연속성은 $x<0$에서 $y\to 0^+$일 때 $r+x=y^2/(r-x)$이므로 $y/(r+x)=(r-x)/y\to+\infty$이고 $\operatorname{Arg}(x+iy)\to\pi$이며, $y\to 0^-$이면 $-\pi$로 가는 데서 따른다. 두 극한의 허수부가 $\pm\pi$로 달라 $\operatorname{Log}$는 연속일 수 없다.
 :::
 
-이때 뺀 ray $(-\infty,0]$를 이 분지의 *분지절단<sub>branch cut</sub>*이라 한다. 분지절단은 $\log$가 유일하게 정의되지 않는다는 사실의 흔적이며, 절단선 자체는 절대적인 것이 아니다. 실수 $\alpha$에 대하여 ray $\{te^{i\alpha}:t\ge 0\}$를 뺀 평면 위에서 $z=re^{i\theta}$ ($\alpha<\theta<\alpha+2\pi$)에 $\ln r+i\theta$를 대응시키면 $\operatorname{Log}$와 같은 방식으로 연속이고, 이는 [정리 8](#thm8){: data-lid="fr0db" }의 $\operatorname{Log}$를 $e^{-i(\alpha+\pi)}z$에 적용하고 $i(\alpha+\pi)$를 더한 것과 같다. 곧 절단선은 원점에서 무한대로 가는 임의의 ray (혹은 곡선)으로 바꿀 수 있고, 절단선을 바꾸면 분지가 바뀐다. 한편 절단선을 아무리 줄이거나 옮겨도 원점을 한 바퀴 도는 폐곡선을 포함하는 영역에서는 분지가 존재할 수 없다.
+이때 뺀 ray $(-\infty,0]$를 이 분지의 *분지절단<sub>branch cut</sub>*이라 한다. 분지절단은 $\log$가 유일하게 정의되지 않는다는 사실의 흔적이며, 절단선 자체는 절대적인 것이 아니다. 실수 $\alpha$에 대하여 ray $\{te^{i\alpha}:t\ge 0\}$를 뺀 평면 위에서 $z=re^{i\theta}$ ($\alpha<\theta<\alpha+2\pi$)에 $\ln r+i\theta$를 대응시키면 $\operatorname{Log}$와 같은 방식으로 연속이고, 이는 [정리 8](#thm8){: data-lid="fr0db" }의 $\operatorname{Log}$를 $e^{-i(\alpha+\pi)}z$에 적용하고 $i(\alpha+\pi)$를 더한 것과 같다. 곧 절단선은 원점에서 무한대로 가는 임의의 ray로 바꿀 수 있고, 절단선을 바꾸면 분지가 바뀐다. 한편 절단선을 아무리 줄이거나 옮겨도 원점을 한 바퀴 도는 폐곡선을 포함하는 영역에서는 분지가 존재할 수 없다.
 
 ::: 정리 9
 $\Omega\subseteq\mathbb{C}\setminus\{0\}$이 어떤 원 $\{\lvert z\rvert=r\}$을 포함하면 $\Omega$ 위에서는 $\log$의 분지가 존재하지 않는다. 특히 $\mathbb{C}\setminus\{0\}$ 위에는 분지가 없다.
@@ -168,12 +168,12 @@ $L$이 $\Omega$ 위의 분지라고 가정한다. $t\in[0,2\pi]$에 대하여 $e
 
 {% interactive Math/Complex_Analysis/Elementary_Functions-2 width="28em" alt="단위원을 한 바퀴 도는 동안 연속으로 고른 편각은 2π까지 자라고 주치 편각은 음의 실수축에서 2π만큼 떨어진다" %}
 
-[정리 9](#thm9){: data-lid="h00id" }는 원점 근방에서 $\log$를 연속적으로 정의하려는 시도가 모두 실패함을 말한다. 임의의 $z_0\ne 0$은 $0$을 포함하지 않는 작은 원판을 가지며, 그 원판은 원점에서 뻗는 ray 중 하나와 만나지 않도록 잡을 수 있어 분지가 존재한다. 그러나 $0$은 어떤 뚫린 원판 $\{0<\lvert z\rvert<\rho\}$ 위에서도 분지를 허락하지 않는다. 일반적으로 함수의 *분지점<sub>branch point</sub>*이란 어떤 뚫린 근방 위에서도 분지를 연속적으로 고를 수 없는 점을 가리키며, $\log$의 분지점은 $0$이다. 분지점은 임의의 다가함수가 가진 이 현상, 곧 점 주위를 한 바퀴 돌았을 때 값이 원래대로 돌아오지 않는 현상이 일어나는 점이다.
+[정리 9](#thm9){: data-lid="h00id" }는 원점 근방에서 $\log$를 연속적으로 정의하려는 시도가 모두 실패함을 말한다. 임의의 $z_0\ne 0$은 $0$을 포함하지 않는 작은 원판을 가지며, 그 원판은 원점에서 뻗는 ray 중 하나와 만나지 않도록 잡을 수 있어 분지가 존재한다. 그러나 $0$은 어떤 뚫린 원판 $\{0<\lvert z\rvert<\rho\}$ 위에서도 분지를 허락하지 않는다. 일반적으로 영역 $\Omega$ 위의 다가함수 $F$의 분지란 모든 $z\in\Omega$에서 $s(z)\in F(z)$인 연속함수 $s$를 말하고, 다가함수의 *분지점<sub>branch point</sub>*이란 어떤 뚫린 근방 위에서도 분지를 연속적으로 고를 수 없는 점을 가리키며, $\log$의 분지점은 $0$이다. 분지점은 임의의 다가함수가 가진 이 현상, 곧 점 주위를 한 바퀴 돌았을 때 값이 원래대로 돌아오지 않는 현상이 일어나는 점이다.
 
 분지가 holomorphic이므로 분지에 holomorphic function을 합성하면 합성이 정의되는 영역에서 다시 holomorphic이다. 다만 정의역에 주의하여야 한다. 합성함수 $\operatorname{Log}(f(z))$는 $f(z)$가 분지절단과 만나는 점에서 불연속일 수 있다.
 
 ::: 예시 10 ($\operatorname{Log}(z^2)\ne 2\operatorname{Log}z$)
-$\operatorname{Log}(z^2)$은 $z^2\in(-\infty,0]$인 점, 곧 $z$가 허수축 위에 있는 점에서 불연속이고 그 밖의 모든 점에서 holomorphic이다. $\Real z>0$이면 $\operatorname{Arg}z\in(-\pi/2,\pi/2)$이므로 $\operatorname{Arg}(z^2)=2\operatorname{Arg}z$이고 $\operatorname{Log}(z^2)=2\operatorname{Log}z$이다. 그러나 $\Real z<0$, $\Img z>0$이면 $\operatorname{Arg}z\in(\pi/2,\pi)$이고 $2\operatorname{Arg}z\in(\pi,2\pi)$이므로 $\operatorname{Arg}(z^2)=2\operatorname{Arg}z-2\pi$, 곧 $\operatorname{Log}(z^2)=2\operatorname{Log}z-2\pi i$이다. $\Img z<0$이면 같은 방식으로 $\operatorname{Log}(z^2)=2\operatorname{Log}z+2\pi i$이다. 따라서 $\operatorname{Log}(z^2)=2\operatorname{Log}z$는 $\Real z>0$에서만 성립한다.
+$\operatorname{Log}(z^2)$은 $z\neq0$에서 정의되고, $z^2$이 음의 실수인 점, 곧 $0$이 아닌 순허수 $z$에서 불연속이며 그 밖의 모든 점에서 holomorphic이다. $\operatorname{Arg}z\in(-\pi/2,\pi/2]$이면 $2\operatorname{Arg}z\in(-\pi,\pi]$이므로 $\operatorname{Arg}(z^2)=2\operatorname{Arg}z$이고 $\operatorname{Log}(z^2)=2\operatorname{Log}z$이다. 그러나 $\operatorname{Arg}z\in(\pi/2,\pi]$이면 $2\operatorname{Arg}z\in(\pi,2\pi]$이므로 $\operatorname{Arg}(z^2)=2\operatorname{Arg}z-2\pi$, 곧 $\operatorname{Log}(z^2)=2\operatorname{Log}z-2\pi i$이다. $\operatorname{Arg}z\in(-\pi,-\pi/2]$이면 같은 방식으로 $\operatorname{Log}(z^2)=2\operatorname{Log}z+2\pi i$이다. 따라서 $\operatorname{Log}(z^2)=2\operatorname{Log}z$는 $\Real z>0$이거나 $z$가 양의 허수축 위에 있을 때에만 성립한다.
 :::
 
 ## 거듭제곱

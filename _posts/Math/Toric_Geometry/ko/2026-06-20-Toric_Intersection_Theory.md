@@ -17,7 +17,7 @@ published: false
 
 [\[대수다양체\] §교차곱, ⁋정의 7](/ko/math/algebraic_varieties/intersection_product#def7){: data-lid="9ts2c" }에서 우리는 smooth variety $X$의 Chow group들 $A^\ast(X) = \bigoplus_k A^k(X)$이 intersection product에 의해 graded ring을 이룸을 보았고, 이를 Chow ring이라 불렀다. 일반적인 variety에서 Chow ring을 명시적으로 계산하는 일은 대단히 어렵지만, toric variety의 경우 모든 것이 fan $\Sigma$의 조합론으로 환원된다. 이번 글의 목표는 smooth complete toric variety $X_\Sigma$에 대해 그 Chow ring을 fan의 데이터로 완전히 기술하고, torus-invariant divisor들의 intersection number를 cone과 polytope으로부터 직접 읽어내는 방법을 정리하는 것이다.
 
-이하에서 $N \cong \mathbb{Z}^n$은 rank $n$의 lattice, $M = \Hom_\mathbb{Z}(N, \mathbb{Z})$는 그 dual lattice이며, $\Sigma$는 $N_\mathbb{R}$ 위의 fan으로 그것이 정의하는 toric variety $X_\Sigma$가 smooth complete라고 가정한다. $\Sigma(d)$로 $\Sigma$의 $d$차원 cone들의 모임을, $\Sigma(1)$로 ray들의 모임을 적으며, 각 $\rho \in \Sigma(1)$에 대해 $v_\rho \in N$은 그 primitive generator이다. $X_\Sigma$가 smooth이므로 ([§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="u24k0" }) 모든 cone $\sigma \in \Sigma$의 generator들은 lattice $N$의 $\mathbb{Z}$-basis의 일부를 이룬다 ([§아핀 토릭 다양체, ⁋정의 8](/ko/math/toric_geometry/affine_toric_varieties#def8){: data-lid="hl2k8" }).
+이하에서 $N \cong \mathbb{Z}^n$은 rank $n$의 lattice, $M = \Hom_\mathbb{Z}(N, \mathbb{Z})$는 그 dual lattice이며, $\Sigma$는 $N_\mathbb{R}$ 위의 fan으로 그것이 정의하는 toric variety $X_\Sigma$가 smooth complete라고 가정한다. $\Sigma(d)$로 $\Sigma$의 $d$차원 cone들의 모임을, $\Sigma(1)$로 ray들의 모임을 적으며, 각 $\rho \in \Sigma(1)$에 대해 $v_\rho \in N$은 그 primitive generator이다. $X_\Sigma$가 smooth이므로 ([§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="u24k0" }) 모든 cone $\sigma \in \Sigma$의 generator들은 lattice $N$의 $\mathbb{Z}$-basis의 일부를 이룬다 ([§아핀 토릭 다양체, ⁋정의 8](/ko/math/toric_geometry/affine_toric_varieties#def8){: data-lid="hl2k8" }). Intersection product와 cycle class map은 projective가 아닌 smooth complete variety에서도 같은 성질을 가지고 정의되므로, $X_\Sigma$가 projective라고 가정하지는 않는다.
 
 ## Cone과 orbit closure의 대응
 
@@ -69,15 +69,21 @@ $$\sum_{\rho \in \Sigma(1)} \langle m, v_\rho \rangle [D_\rho] = 0$$
 :::
 
 ::: 증명
-(1) 먼저 $k = 2$인 경우를 보고 귀납적으로 일반화한다. 두 ray $\rho_1, \rho_2$가 $2$차원 cone $\tau = \rho_1 + \rho_2 \in \Sigma$를 이룬다고 하자. $X_\Sigma$가 smooth이므로 $v_{\rho_1}, v_{\rho_2}$는 $N$의 $\mathbb{Z}$-basis의 일부를 이루며, 두 divisor $D_{\rho_1}, D_{\rho_2}$는 affine chart $U_\tau \cong \mathbb{C}^2 \times (\mathbb{C}^\ast)^{n-2}$ 위에서 서로 다른 두 좌표 hyperplane으로 나타난다. 이 두 hyperplane은 transverse하게 만나므로 그 교차는 정확히 codimension $2$의 부분다양체 $V(\tau) \cap U_\tau$이고, intersection multiplicity는 $1$이다 ([\[대수다양체\] §교차곱, ⁋명제 4](/ko/math/algebraic_varieties/intersection_product#prop4){: data-lid="ljkdm" }). 따라서 $[D_{\rho_1}] \cdot [D_{\rho_2}] = [V(\tau)]$이다.
+먼저 $d$차원 cone $\tau \in \Sigma$와 $\tau$의 ray가 아닌 $\rho \in \Sigma(1)$에 대해 $[V(\tau)] \cdot [D_\rho]$를 계산한다. $\sigma \in \Sigma$의 차원을 $k$라 하면 $\sigma$는 smooth cone이므로 $U_\sigma \cong \mathbb{C}^k \times (\mathbb{C}^\ast)^{n-k}$이고 ([§아핀 토릭 다양체, ⁋명제 9](/ko/math/toric_geometry/affine_toric_varieties#prop9)), $\sigma$의 face $\tau$에 대해 $O(\tau)$는 $\tau$의 ray들에 대응하는 좌표만 $0$이고 나머지 좌표는 모두 $0$이 아닌 곳이다. 따라서 $V(\tau) \cap U_\sigma$는 $\tau$의 ray들에 대응하는 좌표가 모두 $0$인 곳, 즉 $\tau$를 포함하는 $\sigma$의 face들에 대응하는 orbit들의 합집합이다. $\tau$가 $\sigma$의 face가 아니면 $O(\tau)$는 $U_\sigma$와 만나지 않고, $U_\sigma$가 열려 있으므로 $V(\tau) \cap U_\sigma = \emptyset$이다. 그러므로 $V(\tau)$는 $\tau$를 face로 갖는 cone들에 대응하는 orbit들의 합집합이고, $V(\tau) \cap D_\rho$는 $\tau$와 $\rho$를 모두 face로 갖는 cone들에 대응하는 orbit들의 합집합이다. $X_\Sigma$가 smooth이므로 $\Sigma$의 각 cone은 simplicial이고, 따라서 그러한 cone은 $\tau + \rho$도 face로 갖는다.
 
-이제 $\sigma = \rho_1 + \cdots + \rho_k$가 smooth cone이라 하자. Affine chart $U_\sigma \cong \mathbb{C}^k \times (\mathbb{C}^\ast)^{n-k}$ 위에서 $v_{\rho_1}, \ldots, v_{\rho_k}$는 $N$의 basis $v_{\rho_1}, \ldots, v_{\rho_n}$로 확장되며, 각 $D_{\rho_i}$는 이에 dual인 좌표 $\rchi^{v_{\rho_i}^\ast}$의 zero locus, 즉 한 좌표 hyperplane으로 나타난다. 서로 다른 $k$개의 좌표 hyperplane들은 transverse하게 만나 codimension $k$의 부분다양체 $V(\sigma) \cap U_\sigma = O(\sigma)$를 이루고, 그 intersection multiplicity는 모두 $1$이다. Chow ring의 associativity와 ([\[대수다양체\] §교차곱, ⁋명제 6](/ko/math/algebraic_varieties/intersection_product#prop6){: data-lid="wafgm" }) 위 $k=2$ 계산을 반복 적용하면
+만일 $\tau + \rho \in \Sigma$이면 이로부터 $V(\tau) \cap D_\rho = V(\tau + \rho)$이며, 이는 codimension $d + 1$의 irreducible subvariety이다. Affine chart $U_{\tau + \rho} \cong \mathbb{C}^{d+1} \times (\mathbb{C}^\ast)^{n-d-1}$ 위에서 $V(\tau)$는 $\tau$의 ray들에 대응하는 $d$개 좌표의 공통 zero locus로, $D_\rho$는 나머지 한 좌표의 zero locus로 나타나므로 이 둘은 transverse하게 만나고, intersection multiplicity는 $1$이다 ([\[대수다양체\] §교차곱, ⁋명제 4](/ko/math/algebraic_varieties/intersection_product#prop4){: data-lid="ljkdm" }). 따라서 $[V(\tau)] \cdot [D_\rho] = [V(\tau + \rho)]$이다. 반대로 $\tau + \rho \notin \Sigma$이면 $V(\tau) \cap D_\rho = \emptyset$이고, intersection product는 ([\[대수다양체\] §교차곱, ⁋명제 6](/ko/math/algebraic_varieties/intersection_product#prop6){: data-lid="0yzhw" }) 교집합의 component들 위의 합으로 주어지므로 $[V(\tau)] \cdot [D_\rho] = 0$이다.
+
+(1) $\sigma = \rho_1 + \cdots + \rho_k \in \Sigma$이면 각 $j \le k$에 대해 $\rho_1 + \cdots + \rho_j$는 $\sigma$의 face이므로 $\Sigma$에 속한다. Chow ring의 associativity와 ([\[대수다양체\] §교차곱, ⁋명제 6](/ko/math/algebraic_varieties/intersection_product#prop6){: data-lid="wafgm" }) 위의 계산을 $\tau = \rho_1 + \cdots + \rho_{j-1}$, $\rho = \rho_j$에 차례로 적용하면
 
 $$[D_{\rho_1}] \cdots [D_{\rho_k}] = [V(\sigma)]$$
 
 을 얻는다.
 
-(2) $\rho_1, \ldots, \rho_k$가 $\Sigma$의 어떤 cone도 이루지 않는다고 하자. 그러면 어떤 maximal cone도 이들 ray를 모두 포함하지 못한다. Divisor $D_{\rho_i}$의 support는 정확히 ray $\rho_i$를 포함하는 cone들에 대응하는 orbit들의 합집합이므로, 교집합 $\bigcap_i \operatorname{Supp} D_{\rho_i}$는 $\rho_1, \ldots, \rho_k$를 모두 face로 갖는 cone에 대응하는 orbit들로 이루어진다. 그러한 cone이 $\Sigma$에 존재하지 않으므로 이 교집합은 공집합이다. 그런데 이처럼 support들의 교집합이 공집합인 cycle들은 자명하게 properly intersect하고, 그 intersection product는 ([\[대수다양체\] §교차곱, ⁋명제 6](/ko/math/algebraic_varieties/intersection_product#prop6){: data-lid="0yzhw" }) 교집합의 component들 위의 합으로 주어져 빈 합이 된다. 따라서 곱은 $0$이다.
+(2) $\rho_1, \ldots, \rho_k$가 $\Sigma$의 어떤 cone도 이루지 않는다고 하고, $\rho_1 + \cdots + \rho_j \notin \Sigma$인 가장 작은 $j$를 택하자. 각 ray는 $\Sigma$에 속하므로 $j \ge 2$이고, $\tau = \rho_1 + \cdots + \rho_{j-1}$은 $\Sigma$에 속한다. 그럼 (1)과 위의 계산에 의해
+
+$$[D_{\rho_1}] \cdots [D_{\rho_j}] = [V(\tau)] \cdot [D_{\rho_j}] = 0$$
+
+이므로 전체 곱도 $0$이다.
 :::
 
 명제 2의 (2)가 *Stanley-Reisner relation*이다. Fan $\Sigma$의 set of rays $\Sigma(1)$ 위에서, 함께 하나의 cone을 이루는 ray들의 부분집합을 face라 부르면 $\Sigma$는 추상적인 simplicial complex의 구조를 가지며, cone을 이루지 않는 부분집합 $\{\rho_{i_1}, \ldots, \rho_{i_k}\}$을 *non-face*라 부른다. 명제 2의 (2)는 정확히 모든 non-face에 대응하는 monomial $\x_{\rho_{i_1}} \cdots \x_{\rho_{i_k}}$이 사라진다는 진술이다. 이 두 종류의 관계가 Chow ring을 완전히 결정한다는 것이 다음 절의 주제이다.
@@ -87,7 +93,7 @@ $$[D_{\rho_1}] \cdots [D_{\rho_k}] = [V(\sigma)]$$
 
 $$[D_{\rho_1}] \cdots [D_{\rho_k}] = \frac{1}{\mult(\sigma)}\,[V(\sigma)], \qquad [V(\sigma)] = \mult(\sigma)\,[D_{\rho_1}] \cdots [D_{\rho_k}]$$
 
-의 꼴로 나타난다 ([CLS] Proposition 12.5.2). 여기서 $N_\sigma = N \cap \mathbb{R}\sigma$는 $\sigma$가 span하는 부분공간 안의 lattice이다. Smooth cone은 그 generator가 $N_\sigma$의 basis를 이루어 $\mult(\sigma) = 1$이므로, 위 식은 명제 2의 (1)로 환원된다. Simplicial이지만 smooth가 아닌 경우 Chow group이 torsion을 가질 수 있어 위 식은 $A^\ast(X_\Sigma)_\mathbb{Q}$ 위에서만 성립한다.
+의 꼴로 나타난다 ([CLS] Lemma 12.5.2). 여기서 $N_\sigma = N \cap \mathbb{R}\sigma$는 $\sigma$가 span하는 부분공간 안의 lattice이다. Smooth cone은 그 generator가 $N_\sigma$의 basis를 이루어 $\mult(\sigma) = 1$이므로, 위 식은 명제 2의 (1)로 환원된다. Simplicial이지만 smooth가 아닌 경우 Chow group이 torsion을 가질 수 있어 위 식은 $A^\ast(X_\Sigma)_\mathbb{Q}$ 위에서만 성립한다.
 :::
 
 ## Chow 환의 표현
@@ -124,15 +130,57 @@ $$A^\ast(X_\Sigma) \cong \mathbb{Z}[\x_\rho \mid \rho \in \Sigma(1)] / (\mathcal
 
 $\varphi$가 $\mathcal{I}_{SR}$과 $\mathcal{J}_{\mathrm{lin}}$을 모두 $0$으로 보냄은 이미 보았다. 즉 $\mathcal{J}_{\mathrm{lin}}$의 generator는 $\varphi$ 하에서 $\sum_\rho \langle m, v_\rho\rangle [D_\rho] = [\divisor(\rchi^m)] = 0$이 되고 ([§토러스 인자와 선다발, ⁋명제 3](/ko/math/toric_geometry/toric_divisors#prop3){: data-lid="e854a" }), $\mathcal{I}_{SR}$의 generator는 명제 2의 (2)에 의해 $0$이 된다. 따라서 $\varphi$는 quotient ring $\overline{\varphi}: R/(\mathcal{I}_{SR} + \mathcal{J}_{\mathrm{lin}}) \rightarrow A^\ast(X_\Sigma)$로 factor된다.
 
-다음으로 $\overline{\varphi}$의 surjectivity를 본다. $X_\Sigma$가 smooth이므로 Chow group은 orbit closure들로 generate된다. 구체적으로, complete toric variety에 대해 cycle class들 $\{[V(\sigma)] \mid \sigma \in \Sigma\}$이 $A^\ast(X_\Sigma)$를 $\mathbb{Z}$-module로서 generate한다. 이는 fan의 cone들이 주는 affine cell들에 의한 stratification과 [\[대수다양체\] §저우 군, ⁋명제 8](/ko/math/algebraic_varieties/chow_groups#prop8){: data-lid="nl3n0" }를 cone 차원에 대해 귀납적으로 적용하여 얻어진다. 각 $[V(\sigma)]$는 명제 2의 (1)에 의해 $\sigma$를 generate하는 ray들의 divisor 곱 $[D_{\rho_1}] \cdots [D_{\rho_k}]$로 표현되므로 $[D_\rho]$들의 monomial이며, 따라서 $\varphi$의 image에 속한다. 결국 $\overline{\varphi}$는 surjective이다.
+다음으로 $\overline{\varphi}$의 surjectivity를 본다. $X_\Sigma$가 smooth이므로 Chow group은 orbit closure들로 generate된다. 구체적으로, complete toric variety에 대해 cycle class들 $\{[V(\sigma)] \mid \sigma \in \Sigma\}$이 $A^\ast(X_\Sigma)$를 $\mathbb{Z}$-module로서 generate한다. 이를 보기 위해 차원이 $k$ 이하인 orbit들의 합집합을 $X_k$라 하자. $X_k$는 $X_\Sigma$의 closed subset이고, $X_k \setminus X_{k-1}$은 $k$차원 orbit $O(\sigma) \cong (\mathbb{C}^\ast)^k$들의 disjoint union이다. $(\mathbb{C}^\ast)^k$는 $\mathbb{A}^k$의 open subset이므로 [\[대수다양체\] §저우 군, ⁋명제 8](/ko/math/algebraic_varieties/chow_groups#prop8){: data-lid="nl3n0" }과 $\mathbb{A}^k$의 Chow group의 계산으로부터 $A_\ast((\mathbb{C}^\ast)^k)$는 fundamental class로 generate되고, 이 class는 $[V(\sigma)]$의 restriction이다. 따라서 같은 명제를 $X_{k-1} \subseteq X_k$에 적용하면 $A_\ast(X_k)$는 $A_\ast(X_{k-1})$의 image와 $k$차원 orbit들의 $[V(\sigma)]$로 generate되고, $k$에 대한 귀납으로 원하는 결과를 얻는다. 각 $[V(\sigma)]$는 명제 2의 (1)에 의해 $\sigma$를 generate하는 ray들의 divisor 곱 $[D_{\rho_1}] \cdots [D_{\rho_k}]$로 표현되므로 $[D_\rho]$들의 monomial이며, 따라서 $\varphi$의 image에 속한다. 결국 $\overline{\varphi}$는 surjective이다.
 
-마지막으로 injectivity를 본다. 이를 직접 보이는 대신, $X_\Sigma$가 smooth complete일 때 두 graded abelian group이 각 degree에서 같은 finite rank를 가짐을 이용한다. $X_\Sigma$가 smooth complete이면 maximal cone들이 주는 affine cell에 의한 cellular decomposition이 존재하여 $A^k(X_\Sigma)$는 free abelian group이며 그 degree별 rank는 fan의 $h$-vector로 주어진다. 한편 quotient $R/(\mathcal{I}_{SR} + \mathcal{J}_{\mathrm{lin}})$의 degree별 rank도 동일한 $h$-vector로 계산됨이 알려져 있다 ([Sta] 또는 [CLS] Theorem 12.4.4). 두 graded group이 surjection $\overline{\varphi}$로 연결되어 있고 각 degree에서 같은 finite rank를 가지므로, free abelian group 사이의 degree별 surjection이 rank를 보존하면 isomorphism이라는 사실로부터 $\overline{\varphi}$는 isomorphism이다.
+마지막으로 injectivity를 본다. $Q = R/(\mathcal{I}_{SR} + \mathcal{J}_{\mathrm{lin}})$이라 하고 그 $k$차 성분을 $Q_k$라 하자. Field $\mathbb{K}$에 대해 $\mathbb{K}[\Sigma] = (R/\mathcal{I}_{SR}) \otimes \mathbb{K}$, $S = \operatorname{Sym}_\mathbb{K}(M \otimes \mathbb{K})$라 하고, $m \in M$이 $\sum_\rho \langle m, v_\rho \rangle \x_\rho$를 곱하는 것으로 작용하게 하여 $\mathbb{K}[\Sigma]$를 graded $S$-module로 보자. 그럼 $Q \otimes \mathbb{K} = \mathbb{K}[\Sigma] \otimes_S \mathbb{K}$이다. 우리는 먼저 $Q_k$가 free abelian group임을 보이고, 이어서 $Q_k \otimes \mathbb{Q}$의 $0$이 아닌 원소마다 곱이 $Q_n \otimes \mathbb{Q}$에서 $0$이 아닌 $Q_{n-k} \otimes \mathbb{Q}$의 원소가 있음을 보인다.
+
+각 cone $\tau \in \Sigma$에 대해 $\mathbb{K}[\tau] = \mathbb{K}[\x_\rho \mid \rho \subseteq \tau]$를 $\rho \not\subseteq \tau$인 $\x_\rho$를 모두 $0$으로 둔 $\mathbb{K}[\Sigma]$의 quotient로 보자. 각 cone에 orientation을 주되 maximal cone에는 $N_\mathbb{R}$의 고정된 orientation을 주면, cone과 그 facet 사이의 restriction에 orientation이 정하는 부호를 붙여 graded $S$-module의 complex
+
+$$0 \rightarrow \mathbb{K}[\Sigma] \rightarrow \bigoplus_{\sigma \in \Sigma(n)} \mathbb{K}[\sigma] \rightarrow \bigoplus_{\tau \in \Sigma(n-1)} \mathbb{K}[\tau] \rightarrow \cdots \rightarrow \bigoplus_{\tau \in \Sigma(0)} \mathbb{K}[\tau] \rightarrow 0 \tag{1}$$
+
+을 얻는다. 이 complex는 exact이다. 모든 map이 monomial을 monomial의 $\pm 1$배들의 합으로 보내므로 monomial마다 확인하면 된다. $\mathbb{K}[\Sigma]$에서 $0$이 아닌 monomial에 나타나는 변수들의 ray는 한 cone $\sigma \in \Sigma$를 생성하고, 이 monomial은 $\sigma \subseteq \tau$인 $\mathbb{K}[\tau]$들에만 나타난다. $\sigma$의 relative interior의 점에서 임의의 방향으로 조금 움직인 점은 $\sigma$를 포함하는 cone에 속하므로 $\operatorname{Star}(\sigma)$는 complete simplicial fan이고, $\tau \supsetneq \sigma$인 cone들은 $r = n - \dim \sigma$일 때 구면 $S^{r-1}$의 triangulation을 이룬다. 따라서 (1)에서 이 monomial이 이루는 부분은, $\tau = \sigma$인 항을 augmentation으로 갖는 $S^{r-1}$의 augmented simplicial chain complex의 왼쪽 끝에 $\mathbb{K}$를 붙인 것이다. $S^{r-1}$의 reduced homology는 $r-1$차에서만 $0$이 아니며 이는 모든 $(r-1)$-simplex를 같은 orientation으로 더한 fundamental class로 생성되고, 왼쪽 끝의 $\mathbb{K}$는 이 class로 옮겨지므로 이 부분은 exact이다. ($r = 0$이면 이 부분은 $0 \rightarrow \mathbb{K} \rightarrow \mathbb{K} \rightarrow 0$이다.)
+
+$\tau$의 generator들은 $N$의 $\mathbb{Z}$-basis의 일부이므로 $m \mapsto \sum_{\rho \subseteq \tau} \langle m, v_\rho \rangle \x_\rho$는 $M \otimes \mathbb{K}$에서 $\mathbb{K}[\tau]$의 $1$차 성분으로의 surjection이고 그 kernel의 차원은 $n - \dim \tau$이다. 즉 $\mathbb{K}[\tau]$는 polynomial ring $S$를 linearly independent한 $1$차식 $n - \dim \tau$개로 나눈 것이고, 이들은 regular sequence이므로 [\[가환대수학\] §코쥴 복합체, ⁋따름정리 8](/ko/math/commutative_algebra/koszul_complex#cor8)에 의해 $j > n - \dim \tau$이면 $\Tor_j^S(\mathbb{K}[\tau], \mathbb{K}) = 0$이다. (1)에서 $\bigoplus_{\tau \in \Sigma(n-i)} \mathbb{K}[\tau]$를 $C^i$, $C^i \rightarrow C^{i+1}$의 kernel을 $Z^i$라 하면 $Z^0 = \mathbb{K}[\Sigma]$이고, short exact sequence $0 \rightarrow Z^i \rightarrow C^i \rightarrow Z^{i+1} \rightarrow 0$의 $\Tor$의 long exact sequence로부터
+
+$$\Tor_{j+1}^S(Z^{i+1}, \mathbb{K}) \rightarrow \Tor_j^S(Z^i, \mathbb{K}) \rightarrow \Tor_j^S(C^i, \mathbb{K})$$
+
+은 exact이다. $j > i$이면 오른쪽 항은 $0$이므로, $Z^n = C^n$에서 시작하여 $i$에 대한 내림차순 귀납법을 쓰면 모든 $j > i$에 대해 $\Tor_j^S(Z^i, \mathbb{K}) = 0$이다. 특히 $j > 0$이면 $\Tor_j^S(\mathbb{K}[\Sigma], \mathbb{K}) = 0$이다.
+
+Graded vector space $V = \bigoplus_k V_k$에 대해 $H(V, t) = \sum_k (\dim V_k) t^k$라 하자. $M \otimes \mathbb{K}$의 basis에 대한 Koszul complex는 $S$-module $\mathbb{K}$의 free resolution이고, 여기에 $\mathbb{K}[\Sigma]$를 tensor한 complex의 $j$차 항은 $\mathbb{K}[\Sigma] \otimes_\mathbb{K} \bigwedge^j(M \otimes \mathbb{K})$이다. 이 complex의 homology는 $\Tor_j^S(\mathbb{K}[\Sigma], \mathbb{K})$이므로 $0$차의 $Q \otimes \mathbb{K}$뿐이다. $\bigwedge^j(M \otimes \mathbb{K})$의 원소들이 $j$차라는 것을 고려하여 각 degree에서 alternating sum을 취하면
+
+$$H(Q \otimes \mathbb{K}, t) = \sum_{j=0}^n (-1)^j \binom{n}{j} t^j H(\mathbb{K}[\Sigma], t) = (1-t)^n H(\mathbb{K}[\Sigma], t) \tag{2}$$
+
+이다. $\mathbb{K}[\Sigma]$의 각 degree의 차원은 $0$이 아닌 monomial의 개수이므로 $\mathbb{K}$와 무관하고, 따라서 $\dim_\mathbb{K}(Q_k \otimes \mathbb{K})$도 $\mathbb{K}$와 무관하다. $Q_k$는 finitely generated abelian group이고 $\mathbb{K} = \mathbb{Q}$와 모든 $\mathbb{K} = \mathbb{F}_p$에서 이 차원이 같으므로 $Q_k$는 free이다.
+
+이제 $\mathbb{K} = \mathbb{Q}$라 하자. $Q \otimes \mathbb{Q}$의 homogeneous basis를 $\mathbb{Q}[\Sigma]$의 homogeneous 원소 $f_1, f_2, \ldots$로 들어 올리면, degree에 대한 귀납법에 의해 이들은 $S$-module $\mathbb{Q}[\Sigma]$를 생성한다. 즉 $f_i$들을 basis로 갖는 free graded $S$-module에서 $\mathbb{Q}[\Sigma]$로의 surjection이 있다. $H(S, t) = (1-t)^{-n}$이므로 식 (2)에 의해 이 두 graded module의 각 degree의 차원은 같고, 따라서 $\mathbb{Q}[\Sigma]$는 $f_i$들을 basis로 갖는 free $S$-module이다.
+
+$\sigma \in \Sigma(n)$에 대해 $\{v_\rho\}_{\rho \subseteq \sigma}$의 dual basis를 $\{u_\rho^\sigma\}_{\rho \subseteq \sigma} \subseteq M$이라 하고 $e_\sigma = \prod_{\rho \subseteq \sigma} u_\rho^\sigma \in S$라 하자. $\x_\rho \mapsto u_\rho^\sigma$는 $S$-module의 isomorphism $\mathbb{Q}[\sigma] \cong S$를 주며, 이를 통해 $f \in \mathbb{Q}[\Sigma]$의 $\mathbb{Q}[\sigma]$에서의 image를 $f_\sigma \in S$로 본다. $\tau \in \Sigma(n-1)$은 정확히 두 maximal cone $\sigma, \sigma'$의 공통 facet이고, $\rho$가 $\tau$에 속하지 않는 $\sigma$의 ray, $\rho'$이 $\tau$에 속하지 않는 $\sigma'$의 ray이면 $u := u_\rho^\sigma$와 $u_{\rho'}^{\sigma'}$은 모두 $\tau^\perp \cap M \cong \mathbb{Z}$의 generator이며 $\tau$의 서로 반대쪽에서 양수이므로 $u_{\rho'}^{\sigma'} = -u$이다. $\mathbb{Q}[\sigma] \rightarrow \mathbb{Q}[\tau]$는 $S \rightarrow S/(u)$가 되므로, (1)의 exactness는 $f \mapsto (f_\sigma)_\sigma$가 $\mathbb{Q}[\Sigma]$에서, 이러한 모든 $\tau$에 대해 $g_\sigma \equiv g_{\sigma'} \pmod{u}$인 tuple $(g_\sigma)_\sigma \in \bigoplus_{\sigma \in \Sigma(n)} S$들로의 isomorphism이라는 것을 말한다.
+
+이제 $f \in \mathbb{Q}[\Sigma]$에 대해
+
+$$\Phi(f) = \sum_{\sigma \in \Sigma(n)} \frac{f_\sigma}{e_\sigma}$$
+
+라 하면 $\Phi(f) \in S$이다. 이를 보이려면 각 primitive vector $u \in M$에 대해 $\Phi(f)$의 분모에서 $u$가 약분됨을 보이면 충분하다. $e_\sigma$가 $u$로 나누어지는 $\sigma$는 $u$에 수직인 facet $\tau$를 정확히 하나 가지고, 이때 $\tau$를 공유하는 $\sigma'$도 그러하므로 이러한 maximal cone들은 $\tau$를 공유하는 것끼리 둘씩 묶인다. $e_\sigma = pu$, $e_{\sigma'} = -p'u$로 적으면 $p$와 $p'$은 $u$로 나누어지지 않으며, $S/(u)$에서는 둘 다 $\tau$의 generator들의 dual basis의 곱이므로 $p \equiv p' \pmod{u}$이다. 따라서
+
+$$\frac{f_\sigma}{e_\sigma} + \frac{f_{\sigma'}}{e_{\sigma'}} = \frac{f_\sigma p' - f_{\sigma'} p}{u p p'}$$
+
+의 분자는 $u$로 나누어지고, 이 합의 분모에는 $u$가 남지 않는다.
+
+$\Phi: \mathbb{Q}[\Sigma] \rightarrow S$는 degree를 $n$만큼 낮추는 $S$-linear map이다. 우리는 임의의 $S$-linear map $\ell: \mathbb{Q}[\Sigma] \rightarrow S$가 적당한 $g \in \mathbb{Q}[\Sigma]$에 대해 $\ell(f) = \Phi(fg)$로 주어짐을 보인다. $\sigma \in \Sigma(n)$에 대해 $\x_\sigma = \prod_{\rho \subseteq \sigma} \x_\rho$라 하고 $g_\sigma = \ell(\x_\sigma)$라 하자. $\x_\sigma$의 $\mathbb{Q}[\sigma]$에서의 image는 $e_\sigma$이고 다른 maximal cone에서의 image는 $0$이므로 $f \x_\sigma = f_\sigma \cdot \x_\sigma$이다. 그럼 $E = \prod_\sigma e_\sigma$에 대해 $E \cdot f = \sum_\sigma (E/e_\sigma) f_\sigma \cdot \x_\sigma$이고, 여기에 $\ell$을 적용한 뒤 $E$로 나누면
+
+$$\ell(f) = \sum_{\sigma \in \Sigma(n)} \frac{f_\sigma g_\sigma}{e_\sigma}$$
+
+이다. 위와 같은 $\tau = \sigma \cap \sigma'$에 대해 $f = \prod_{\rho \subseteq \tau} \x_\rho$를 대입하면 $\sigma$와 $\sigma'$의 항만 남아 $\ell(f) = (g_\sigma - g_{\sigma'})/u$이고, 이것이 $S$의 원소이므로 $g_\sigma \equiv g_{\sigma'} \pmod{u}$이다. 따라서 $(g_\sigma)_\sigma$는 $\mathbb{Q}[\Sigma]$의 원소 $g$에서 오고, $\ell(f) = \Phi(fg)$이다.
+
+$a \in Q_k \otimes \mathbb{Q}$가 $0$이 아니라 하고, 이를 $\mathbb{Q}[\Sigma]$의 원소 $\sum_i s_i f_i$ ($s_i \in S$)로 들어 올리자. $f_i$들의 image가 $Q \otimes \mathbb{Q}$의 basis이므로 어떤 $s_j$의 상수항은 $0$이 아니다. $\ell(f_i) = \delta_{ij}$인 $S$-linear map $\ell$에 위의 결과를 적용하면 $\Phi((\sum_i s_i f_i) g) = s_j$인 $g \in \mathbb{Q}[\Sigma]$를 얻는다. $\Phi$가 유도하는 map $\overline{\Phi}: Q \otimes \mathbb{Q} \rightarrow S \otimes_S \mathbb{Q} = \mathbb{Q}$는 $n$차가 아닌 성분에서 $0$이므로, $g$의 $n-k$차 성분의 image를 $b \in Q_{n-k} \otimes \mathbb{Q}$라 하면 $\overline{\Phi}(ab)$는 $s_j$의 상수항이다. 따라서 $ab \ne 0$이다. 특히 $k = n$이면 $b \in Q_0 \otimes \mathbb{Q} = \mathbb{Q}$이므로 $\overline{\Phi}$는 $Q_n \otimes \mathbb{Q}$ 위에서 injective이고, $\dim(Q_n \otimes \mathbb{Q}) \le 1$이다.
+
+$X_\Sigma$가 complete이므로 $0$차원 cycle의 degree가 surjection $A^n(X_\Sigma) \rightarrow \mathbb{Z}$을 정의한다. 이를 $\overline{\varphi}$와 합성한 $Q_n \rightarrow \mathbb{Z}$도 surjection이고, $Q_n$은 rank가 $1$ 이하인 free abelian group이므로 이 합성은 injective이다. 따라서 $\overline{\varphi}$는 $Q_n$ 위에서 injective이다. 이제 $0 \ne a \in Q_k$라 하자. $Q_k$가 free이므로 $a$는 $Q_k \otimes \mathbb{Q}$에서도 $0$이 아니고, 위의 결과에서 얻은 원소에 적당한 양의 정수를 곱하면 $ab \ne 0 \in Q_n$인 $b \in Q_{n-k}$가 존재한다. 그럼 $\overline{\varphi}(a)\overline{\varphi}(b) = \overline{\varphi}(ab) \ne 0$이므로 $\overline{\varphi}(a) \ne 0$이다. 즉 $\overline{\varphi}$는 injective이고, 따라서 isomorphism이다.
 :::
 
 정리 5는 smooth complete toric variety의 Chow ring을 fan으로부터 완전히 기계적으로 계산하게 해 준다. 변수는 ray의 개수 $\lvert \Sigma(1) \rvert$만큼이고, linear ideal이 $n$개의 변수를 소거하므로 $A^1(X_\Sigma) \cong \Cl(X_\Sigma)$의 rank가 $\lvert \Sigma(1) \rvert - n$이 되는 것은 [§토러스 인자와 선다발, ⁋명제 4](/ko/math/toric_geometry/toric_divisors#prop4){: data-lid="7w2in" }의 exact sequence와 부합한다.
 
 ::: 참고 6
-정리 5의 표현은 $X_\Sigma$가 smooth complete일 때 위상적 cohomology ring $H^\ast(X_\Sigma, \mathbb{Z})$의 표현과도 일치한다. Smooth complete toric variety는 odd cohomology가 사라지고 cycle class map이 ([\[대수다양체\] §저우 군, ⁋명제 12](/ko/math/algebraic_varieties/chow_groups#prop12){: data-lid="azuqt" }) isomorphism $A^k(X_\Sigma) \cong H^{2k}(X_\Sigma, \mathbb{Z})$을 주기 때문이다. 따라서 위 ideal 표현은 Danilov와 Jurkiewicz에 의한 toric variety의 cohomology ring 계산으로도 알려져 있다.
+정리 5의 표현은 $X_\Sigma$가 smooth complete일 때 위상적 cohomology ring $H^\ast(X_\Sigma, \mathbb{Z})$의 표현과도 일치한다. Smooth complete toric variety는 odd cohomology가 사라지고 $H^\ast(X_\Sigma, \mathbb{Z})$가 torsion을 갖지 않으며, cycle class map이 ([\[대수다양체\] §저우 군, ⁋명제 12](/ko/math/algebraic_varieties/chow_groups#prop12){: data-lid="azuqt" }) isomorphism $A^k(X_\Sigma) \cong H^{2k}(X_\Sigma, \mathbb{Z})$을 주기 때문이다. 우리는 이 사실을 증명 없이 받아들인다. 따라서 위 ideal 표현은 Danilov와 Jurkiewicz에 의한 toric variety의 cohomology ring 계산으로도 알려져 있다.
 :::
 
 ## 교차수와 polytope
@@ -174,11 +222,11 @@ $$D^n = n!\, \vol(P_D)$$
 
 $$\dim_\mathbb{C} H^0(X_\Sigma, \mathcal{O}_{X_\Sigma}(kD)) = \#(kP_D \cap M)$$
 
-이다. $D$가 ample이므로 충분히 큰 $k$에 대해 고차 cohomology가 사라지고, 따라서 좌변은 Euler characteristic $\chi(\mathcal{O}_{X_\Sigma}(kD))$와 같다. Asymptotic Riemann-Roch에 의해 이 Euler characteristic은 $k$에 대한 degree $n$의 다항식이며 그 최고차항은
+이다. $X_\Sigma$가 complete이고 $D$가 ample이므로 $X_\Sigma$는 projective이고, [\[대수다양체\] §사영공간의 코호몰로지, ⁋명제 7](/ko/math/algebraic_varieties/cohomology_of_projective_spaces#prop7)에 의해 충분히 큰 $k$에 대해 고차 cohomology가 사라진다. 따라서 좌변은 Euler characteristic $\chi(\mathcal{O}_{X_\Sigma}(kD))$와 같다. [\[대수다양체\] §Hirzebruch-Riemann-Roch, ⁋정리 2](/ko/math/algebraic_varieties/hirzebruch_riemann_roch#thm2)에 의해 이는 $\sum_i (k^i/i!) D^i \cdot \operatorname{td}(T_{X_\Sigma})$의 $n$차 성분의 degree이고, $\operatorname{td}(T_{X_\Sigma})$의 $0$차 성분은 $1$이므로
 
 $$\chi(\mathcal{O}_{X_\Sigma}(kD)) = \frac{D^n}{n!}\, k^n + O(k^{n-1})$$
 
-이다. 한편 lattice point의 개수 $\#(kP_D \cap M)$는 Ehrhart 다항식으로, 그 최고차항은 $\vol(P_D)\, k^n$이다. 두 다항식의 최고차항을 비교하면 $D^n / n! = \vol(P_D)$, 즉 $D^n = n!\, \vol(P_D)$를 얻는다.
+이다. 한편 $\#(kP_D \cap M) = \#(P_D \cap k^{-1}M)$이고 $k^{-1}M$의 unit cube의 부피는 $k^{-n}$이므로, $k^{-n}\#(kP_D \cap M)$은 $P_D$의 부피의 Riemann 합이고 $k \rightarrow \infty$일 때 $\vol(P_D)$로 수렴한다. 두 결과를 비교하면 $D^n / n! = \vol(P_D)$, 즉 $D^n = n!\, \vol(P_D)$를 얻는다.
 :::
 
 이 결과는 toric variety의 교차 이론과 convex geometry의 격자점 셈을 잇는 다리이다. 가장 단순한 예로 $\mathbb{P}^n$의 hyperplane class $H$는 $P_H$가 standard simplex $\Delta_n$이 되어 $H^n = n! \vol(\Delta_n) = n! \cdot \frac{1}{n!} = 1$을 주며, 이는 $A^\ast(\mathbb{P}^n) = \mathbb{Z}[H]/(H^{n+1})$에서 $H^n = [\mathrm{pt}]$인 것과 일치한다 ([\[대수다양체\] §교차곱, ⁋예시 10](/ko/math/algebraic_varieties/intersection_product#ex10){: data-lid="vptxt" }).
@@ -239,7 +287,7 @@ $$C \cdot C' = (aH_1 + bH_2)(a'H_1 + b'H_2) = (ab' + a'b)\, H_1 H_2 = ab' + a'b$
 
 ## 토릭 blow-up
 
-마지막으로, smooth complete toric variety의 가장 기본적인 birational 변형인 점에서의 blow-up이 교차 이론에서 어떻게 나타나는지를 본다. [§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="4k0wf" } 직후에 보았듯 fan의 refinement는 toric morphism을 주며, 그 중 *star subdivision*은 정확히 torus-fixed point에서의 blow-up에 대응한다. $\mathbb{P}^2$의 한 fixed point를 blow-up하는 경우를 구체적으로 계산한다.
+마지막으로, smooth complete toric variety의 가장 기본적인 birational 변형인 점에서의 blow-up이 교차 이론에서 어떻게 나타나는지를 본다. [§토릭 다양체의 정의, ⁋명제 11](/ko/math/toric_geometry/toric_varieties#prop11){: data-lid="4k0wf" } 직후에 보았듯 fan의 refinement는 toric morphism을 주며, 그 중 smooth maximal cone을 그 generator들의 합 $v_1 + \cdots + v_n$이 생성하는 새 ray로 *star subdivision*하는 것은 이 cone에 대응하는 torus-fixed point에서의 blow-up이다. 실제로 $v_1, \ldots, v_n$의 dual basis가 주는 $\mathbb{C}^n$의 좌표를 $z_1, \ldots, z_n$이라 하자. 새 maximal cone은 $v_j$를 $v_1 + \cdots + v_n$으로 바꾼 $n$개의 cone이고, 그 generator들의 dual basis가 주는 좌표는 $z_i/z_j$ ($i \ne j$)와 $z_j$이다. 이는 $\mathbb{C}^n$의 원점에서의 blow-up의 표준적인 affine chart들이다. $\mathbb{P}^2$의 한 fixed point를 blow-up하는 경우를 구체적으로 계산한다.
 
 ::: 예시 11 ($\mathbb{P}^2$의 점에서의 blow-up)
 $\mathbb{P}^2$의 fan은 $N = \mathbb{Z}^2$에서 ray

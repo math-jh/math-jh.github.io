@@ -23,6 +23,8 @@ $$\prod_{i,j\geq 1}\frac{1}{1-\x_i\y_j}=\sum_\lambda s_\lambda(x)s_\lambda(y)\ta
 
 ## Row insertion
 
+이 전단사는 행렬을 숫자들의 쌍 $(u_k,v_k)$의 수열로 읽은 뒤, $v_k$들을 하나씩 tableau에 끼워 넣어 만든다. 숫자를 끼워 넣을 때마다 칸이 하나씩 늘어나므로, 늘어난 칸에 $u_k$를 적어 두면 shape이 같은 둘째 tableau를 얻는다. 우선 숫자 하나를 끼워 넣는 과정을 정의하자.
+
 ::: 정의 1
 Tableau $T$와 자연수 $x$에 대하여 다음의 과정을 $x$의 $T$로의 *row insertion*이라 부르고, 그 결과를 $T\leftarrow x$로 적는다. 첫째 행에서 시작하여, 현재의 행에 $x$보다 큰 숫자가 없으면 $x$를 그 행의 오른쪽 끝에 새로운 칸을 만들어 적고 끝낸다. $x$보다 큰 숫자가 있으면 그 가운데 가장 왼쪽에 있는 것을 $x$로 바꾸고, 원래 있던 숫자를 새로운 $x$로 하여 다음 행에서 같은 과정을 반복한다. 빈 행에서는 $x$를 첫째 칸에 적고 끝낸다.
 :::
@@ -44,7 +46,7 @@ $T$가 tableau임을 보이자. 행들이 weakly increasing인 것은 분명하�
 두 과정이 서로의 역이라는 것은 한 행에서만 확인하면 된다. Row insertion에서 $x$가 $y$를 밀어냈다면 $x$의 오른쪽에는 $y$ 이상의 숫자들만 있으므로 $x$는 새로운 행에서 $y$보다 작은 숫자 중 가장 오른쪽에 있다. 거꾸로 위의 과정에서 $y$가 $x$를 대신했다면 $y$의 왼쪽에는 $x$ 이하의 숫자들만 있으므로 $y$는 새로운 행에서 $x$보다 큰 숫자 중 가장 왼쪽에 있다.
 :::
 
-두 숫자를 연달아 insertion하였을 때 새로 생기는 칸들의 위치는 두 숫자의 크기로 결정된다.
+두 숫자를 연달아 insertion하였을 때 새로 생기는 칸들의 위치 관계는 두 숫자의 크기로 결정된다. 이는 늘어난 칸들에 적은 숫자들이 실제로 tableau를 이룬다는 것을 보일 때 사용된다.
 
 ::: 보조정리 3
 $T$에 $x$를 row insertion하여 새로 생긴 칸을 $B$, $T\leftarrow x$에 $x'$을 row insertion하여 새로 생긴 칸을 $B'$이라 하자. $x\leq x'$이면 $B'$은 $B$보다 오른쪽 열에 있고 $B$와 같거나 위쪽의 행에 있다. $x>x'$이면 $B'$은 $B$보다 아래쪽 행에 있고 $B$와 같거나 왼쪽의 열에 있다.
@@ -132,7 +134,7 @@ $$\rho=\lambda(i-1,j-1),\qquad\mu=\lambda(i-1,j),\qquad\nu=\lambda(i,j-1)$$
 
 {% diagram Math/Algebraic_Combinatorics/RSK_Correspondence-3.svg width="19.48em" alt="2413에 대한 partition λ(i,j)들의 표" %}
 
-일반적인 행렬은 같은 숫자들에 순서를 주어 permutation의 경우로 옮길 수 있다. Word $w=v_1\cdots v_m$에 대하여, $w$의 숫자들을 작은 것부터, 같은 숫자들은 왼쪽에 있는 것부터 차례로 $1,\ldots,m$으로 바꾸어 얻는 permutation을 $w$의 *standardization*이라 부르고 $\operatorname{st}(w)$로 적는다. 마찬가지로 크기가 $m$인 tableau $T$에 대하여, $T$의 숫자들을 작은 것부터, 같은 숫자들은 왼쪽 열에 있는 것부터 차례로 $1,\ldots,m$으로 바꾼 것을 $\operatorname{st}(T)$로 적는다. $T$의 한 열에는 같은 숫자가 두 번 나타나지 않으므로 이는 잘 정의된다. 또 행 $r_1<r_2$에 같은 숫자가 있으면 아래에 있는 것이 더 왼쪽 열에 있으므로 $\operatorname{st}(T)$는 standard tableau이다. $T$는 $\operatorname{st}(T)$와 weight로 결정된다.
+일반적인 행렬은 같은 숫자들에 순서를 주어 permutation의 경우로 옮길 수 있다. Word $w=v_1\cdots v_m$에 대하여, $w$의 숫자들을 작은 것부터, 같은 숫자들은 왼쪽에 있는 것부터 차례로 $1,\ldots,m$으로 바꾸어 얻는 permutation을 $w$의 *standardization*이라 부르고 $\operatorname{st}(w)$로 적는다. 마찬가지로 크기가 $m$인 tableau $T$에 대하여, $T$의 숫자들을 작은 것부터, 같은 숫자들은 왼쪽 열에 있는 것부터 차례로 $1,\ldots,m$으로 바꾼 것을 $\operatorname{st}(T)$로 적는다. $T$의 한 열에는 같은 숫자가 두 번 나타나지 않으므로 이는 잘 정의된다. $T$의 한 행에서 같은 숫자들은 왼쪽부터 차례로 번호를 받고 한 열의 숫자들은 모두 다르므로, $\operatorname{st}(T)$는 standard tableau이다. $T$는 $\operatorname{st}(T)$와 weight로 결정된다.
 
 ::: 보조정리 8
 Word $w$에 대하여 $P(\operatorname{st}(w))=\operatorname{st}(P(w))$이고 $Q(\operatorname{st}(w))=Q(w)$이다. 또 행렬 $A$에 대응되는 word를 $w=v_1\cdots v_m$이라 하면 $Q(\operatorname{st}(w))=\operatorname{st}(Q(A))$이다.

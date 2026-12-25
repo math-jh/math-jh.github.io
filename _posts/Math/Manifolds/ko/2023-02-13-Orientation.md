@@ -43,13 +43,15 @@ $$\bigwedge\nolimits^n(L):\bigwedge\nolimits^n(V)\rightarrow\bigwedge\nolimits^n
 
 이 잘 정의된다. 한편 $V,W$가 모두 $n$차원이므로 $\bigwedge\nolimits^n(V),\bigwedge\nolimits^n(W)$는 모두 1차원 벡터공간이 되고, 따라서 위의 linear map은 임의의 영이 아닌 벡터가 어디로 옮겨지는지에 의해 유일하게 결정된다. 특히 만일 $V=W$라면, $\bigwedge\nolimits^n(V)$의 영이 아닌 임의의 벡터는 항상 자기 자신의 상수배로 옮겨지게 되며, 이 때의 상수가 $L$의 행렬식과 같다. 이러한 관점에서 $\bigwedge\nolimits^n(L)$을 *determinant map*이라 부르기도 하고, $E$가 manifold $M$ 위에 정의된 $n$차원의 vector bundle이라면 $\bigwedge\nolimits^n(E)$를 $E$의 *determinant bundle*이라 부르기도 한다.
 
-특별히 $m$차원 manifold $M$에 대하여 $E=T^\ast M$인 경우의 determinant bundle $\bigwedge\nolimits^m(T^\ast M)$은 간단히 $\bigwedge\nolimits^m(M)$으로 적기로 하고, 이를 이용하여 다음과 같이 정의한다.
+특별히 $m$차원 manifold $M$에 대하여 $E=T^\ast M$인 경우의 determinant bundle $\bigwedge\nolimits^m(T^\ast M)$은 간단히 $\bigwedge\nolimits^m(M)$으로 적기로 하자. 한 점 $p$에서 $0$이 아닌 원소 $\omega_p\in\bigwedge\nolimits^m(T_p^\ast M)$를 택하면, $T_pM$의 ordered basis $(v_1,\ldots,v_m)$들은 $\omega_p(v_1,\ldots,v_m)$의 부호에 따라 두 종류로 나뉘고, 이 구분은 $\omega_p$에 양수를 곱하여도 바뀌지 않는다. 즉 $T_pM$의 basis의 순서를 정하는 것은 $\bigwedge\nolimits^m(T_p^\ast M)\setminus\{0\}$의 두 component 가운데 하나를 택하는 것과 같다. 이를 모든 점에서 연속적으로 택하기 위해, $\bigwedge\nolimits^m(M)$에서 각 fiber의 영벡터를 모두 제외한 것을 $\bigwedge\nolimits^m(M)\setminus\{0\}$으로 적고 다음과 같이 정의한다.
 
 ::: 정의 1
 $M$이 $m$차원의 connected manifold라 하자. 이 때, $M$이 *orientable*이라는 것은 $\bigwedge\nolimits^m(M)\setminus\{0\}$이 두 개의 component를 갖는 것이고, 이 때 두 component중 하나를 택하는 것을 $M$의 *orientation*이라 부른다. 
 :::
 
 {% diagram Math/Manifolds/Orientation-1.svg width="25.60em" alt="M 안의 loop 위로 제한한 line bundle에서 영단면을 뺀 것: 양끝을 같은 방향으로 붙이면 component가 둘이고, 뒤집어 붙이면 Möbius 띠가 되어 component가 하나이다" %}
+
+$M$이 connected가 아닐 때에는, $M$의 모든 component가 orientable인 것을 $M$이 orientable이라 하고, 각 component마다 orientation을 하나씩 택하는 것을 $M$의 orientation이라 한다.
 
 ::: 명제 2
 $M$이 $m$차원의 connected manifold라 하자. 다음이 모두 동치이다.
@@ -97,7 +99,7 @@ $$\omega=\sum_{i\in I}\phi_i\,\omega_{U_{\alpha(i)}}$$
 :::
 
 ::: 예시 3
-임의의 Lie group은 orientable이다. 이는 [\[리 이론\] §리 군, ⁋정의 13](/ko/math/lie_theory/Lie_groups#def13){: data-lid="xfh4p" }의 $\Omega_\text{l.inv}^1(G)$에서의 임의의 basis $\omega_1,\ldots,\omega_n$을 택한 후, 이들의 wedge $\omega_1\wedge\cdots\wedge\omega_n$을 생각하면 이것이 $G$ 위에서 nonvanishing $n$-form을 정의하기 때문이다.
+임의의 Lie group은 orientable이다. 이는 [\[리 이론\] §리 군, ⁋정의 13](/ko/math/lie_theory/Lie_groups#def13){: data-lid="xfh4p" }의 $\Omega_\text{l.inv}^1(G)$에서의 임의의 basis $\omega_1,\ldots,\omega_n$을 택한 후, 이들의 wedge $\omega_1\wedge\cdots\wedge\omega_n$을 생각하면 이것이 $G$ 위에서 nonvanishing $n$-form을 정의하고, 따라서 $G$의 각 component에 [명제 2](#prop2)를 적용할 수 있기 때문이다.
 :::
 
 ---

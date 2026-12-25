@@ -14,26 +14,26 @@ weight: 13
 published: false
 ---
 
-Holomorphic function의 미분이 한 점에서 평면을 회전·확대하는 닮음변환이라는 사실은 ([§복소정칙함수, ⁋정리 5](/ko/math/complex_analysis/holomorphic_functions#thm5){: data-lid="ltbys" }) 이미 holomorphicity의 대수적 핵심으로 드러난 바 있다. 회전·확대는 길이의 비를 바꿀 수는 있어도 두 방향이 이루는 각은 건드리지 못하므로, 도함수가 $0$이 아닌 holomorphic function은 곡선들이 만나는 각을 크기와 방향까지 보존한다. 이렇게 각을 보존하는 사상을 등각사상이라 하며, complex analysis를 평면기하의 변환이론으로 읽는 관점이 여기서 시작된다. 이 글에서는 먼저 holomorphicity와 등각성이 본질적으로 같은 조건임을 밝히고, 가장 단순하면서도 가장 풍부한 등각사상의 모임인 Möbius 변환을 다룬다. Möbius 변환은 확장복소평면 ([§복소수와 복소평면, ⁋정의 13](/ko/math/complex_analysis/complex_numbers#def13){: data-lid="ilhsq" }) 전체의 holomorphic automorphism을 이루며, 원과 직선을 원과 직선으로 보내고 교차비라는 양을 불변으로 남긴다. 끝으로 이를 단위원판과 상반평면의 automorphism을 분류하는 데 적용한다.
+Holomorphic function의 미분이 한 점에서 평면을 회전·확대하는 닮음변환이라는 사실은 ([§복소정칙함수, ⁋정리 5](/ko/math/complex_analysis/holomorphic_functions#thm5){: data-lid="ltbys" }) 이미 holomorphicity의 대수적 핵심으로 드러난 바 있다. 회전·확대는 길이의 비를 바꿀 수는 있어도 두 방향이 이루는 각은 건드리지 못하므로, 도함수가 $0$이 아닌 holomorphic function은 곡선들이 만나는 각을 크기와 방향까지 보존한다. 이렇게 각을 보존하는 사상을 등각사상이라 하며, complex analysis를 평면기하의 변환이론으로 읽는 관점이 여기서 시작된다. 이 글에서는 먼저 holomorphic function이 한 점에서 등각인 것이 그 점에서 도함수가 $0$이 아닌 것과 같은 조건임을 밝히고, 가장 단순하면서도 가장 풍부한 등각사상의 모임인 Möbius 변환을 다룬다. Möbius 변환은 확장복소평면 ([§복소수와 복소평면, ⁋정의 13](/ko/math/complex_analysis/complex_numbers#def13){: data-lid="ilhsq" }) 전체의 holomorphic automorphism을 이루며, 원과 직선을 원과 직선으로 보내고 교차비라는 양을 불변으로 남긴다. 끝으로 이를 단위원판과 상반평면의 automorphism을 분류하는 데 적용한다.
 
 ## 등각성
 
-곡선이 한 점에서 이루는 각이라는 개념부터 정확히 한다. 점 $z_0$을 지나는 smooth curve $\gamma(t)$ ($\gamma(t_0) = z_0$, $\gamma'(t_0) \neq 0$) 의 그 점에서의 tangent vector는 복소수 $\gamma'(t_0)$이고, 그 편각 $\arg \gamma'(t_0)$이 곡선이 그 점에서 향하는 방향을 준다. 두 곡선 $\gamma_1, \gamma_2$이 $z_0$에서 이루는 각은 두 tangent vector의 편각의 차 $\arg \gamma_2'(t_0) - \arg \gamma_1'(t_0)$로 정의되며, 부호까지 포함한 이 차가 방향이 매겨진 각이다.
+곡선이 한 점에서 이루는 각이라는 개념부터 정확히 한다. 점 $z_0$을 지나는 smooth curve $\gamma(t)$ ($\gamma(t_0) = z_0$, $\gamma'(t_0) \neq 0$) 의 그 점에서의 tangent vector는 복소수 $\gamma'(t_0)$이고, 그 편각 $\arg \gamma'(t_0)$이 곡선이 그 점에서 향하는 방향을 준다. 이 방향은 $t \rightarrow t_0^+$일 때 단위벡터 $(\gamma(t) - z_0)/\lvert \gamma(t) - z_0\rvert$의 극한이 가리키는 방향이기도 하므로, $\gamma'(t_0) = 0$인 곡선에서도 이 극한이 존재하면 그 편각을 곡선이 향하는 방향으로 삼는다. 두 곡선 $\gamma_1, \gamma_2$이 $z_0$에서 이루는 각은 두 방향의 편각의 차로 정의되며, 두 tangent vector가 $0$이 아니면 이는 $\arg \gamma_2'(t_0) - \arg \gamma_1'(t_0)$이다. 부호까지 포함한 이 차가 방향이 매겨진 각이다.
 
 ::: 정의 1
 열린집합 $\Omega \subseteq \mathbb{C}$ 위의 사상 $f : \Omega \rightarrow \mathbb{C}$가 점 $z_0$에서 *conformal<sub>등각</sub>*하다는 것은, $z_0$을 지나는 임의의 두 smooth 곡선이 $z_0$에서 이루는 (방향이 매겨진) 각이 그 상곡선들이 $f(z_0)$에서 이루는 각과 같은 것을 뜻한다. $f$가 $\Omega$의 모든 점에서 등각하면 $f$를 $\Omega$ 위의 *등각사상<sub>conformal map</sub>*이라 한다.
 :::
 
-등각성은 각의 크기뿐 아니라 회전의 방향까지 보존할 것을 요구한다는 점이 핵심이다. 가령 켤레사상 $z \mapsto \bar{z}$는 모든 각의 크기를 보존하지만 방향을 뒤집으므로 (반사이므로) 위의 정의에서는 등각으로 치지 않는다. 이 방향성의 요구가 holomorphicity와 정확히 맞물리며, 다음 명제가 그 동치를 정식으로 적는다.
+등각성은 각의 크기뿐 아니라 회전의 방향까지 보존할 것을 요구한다는 점이 핵심이다. 가령 켤레사상 $z \mapsto \bar{z}$는 모든 각의 크기를 보존하지만 방향을 뒤집으므로 (반사이므로) 위의 정의에서는 등각으로 치지 않는다. Holomorphic function의 미분은 반사가 섞이지 않은 회전과 확대이므로 이 방향성의 요구와 맞물리며, 다음 명제는 holomorphic function이 한 점에서 등각일 조건을 적는다.
 
 ::: 명제 2
-$\Omega \subseteq \mathbb{C}$가 열려 있고 $f : \Omega \rightarrow \mathbb{C}$가 $z_0$에서 복소미분가능하다고 하자. 그러면 $f$가 $z_0$에서 등각인 것은 $f'(z_0) \neq 0$인 것과 동치이다.
+$\Omega \subseteq \mathbb{C}$가 열려 있고 $f : \Omega \rightarrow \mathbb{C}$가 holomorphic이며 $z_0 \in \Omega$이라 하자. 그러면 $f$가 $z_0$에서 등각인 것은 $f'(z_0) \neq 0$인 것과 동치이다.
 :::
 
 ::: 증명
-먼저 $f'(z_0) \neq 0$이라 하자. $z_0$을 지나는 smooth curve $\gamma(t)$ ($\gamma(t_0) = z_0$, $\gamma'(t_0) \neq 0$) 에 대하여 상곡선 $(f \circ \gamma)(t) = f(\gamma(t))$의 tangent vector는 [§복소정칙함수, ⁋명제 3](/ko/math/complex_analysis/holomorphic_functions#prop3){: data-lid="zm5qe" }의 연쇄법칙에 의해
+먼저 $f'(z_0) \neq 0$이라 하자. $z_0$을 지나는 smooth curve $\gamma(t)$ ($\gamma(t_0) = z_0$, $\gamma'(t_0) \neq 0$) 에 대하여 상곡선 $(f \circ \gamma)(t) = f(\gamma(t))$의 tangent vector는 [§복소정칙함수, ⁋명제 3](/ko/math/complex_analysis/holomorphic_functions#prop3){: data-lid="zm5qe" }의 합성 규칙 증명이 실변수 $t$에 대해서도 그대로 통하여
 
-$$(f \circ \gamma)'(t_0) = f'(z_0)\,\gamma'(t_0)$$
+$$(f \circ \gamma)'(t_0) = f'(z_0) \gamma'(t_0)$$
 
 이다. $f'(z_0) \neq 0$이고 $\gamma'(t_0) \neq 0$이므로 이 tangent vector도 $0$이 아니고, 그 편각은
 
@@ -45,12 +45,16 @@ $$\arg (f \circ \gamma_2)'(t_0) - \arg (f \circ \gamma_1)'(t_0) = \arg \gamma_2'
 
 이 보존된다. 따라서 $f$는 $z_0$에서 방향이 매겨진 각을 보존하여 등각이다.
 
-역으로 $f'(z_0) = 0$이라 하자. 그러면 위의 tangent vector 공식에서 모든 smooth 곡선에 대해 $(f \circ \gamma)'(t_0) = f'(z_0)\gamma'(t_0) = 0$이 되어, 상곡선의 일차 tangent vector가 소멸한다. 이때 상곡선이 $f(z_0)$에서 향하는 방향은 일차항이 아니라 처음으로 살아남는 고차항으로 결정되는데, 가령 $f(z) = z^m$ ($m \geq 2$) 을 $z_0 = 0$에서 보면 $\arg f(z) = m \arg z$이므로 원점에서 만나는 두 방향이 이루는 각이 $f$에 의해 $m$배로 늘어난다. 따라서 각이 보존되지 않아 $f$는 $z_0$에서 등각이 아니다.
+역으로 $f'(z_0) = 0$이라 하자. $f$가 $z_0$의 한 근방에서 상수이면 상곡선이 한 점에 머물러 향하는 방향이 없으므로 $f$는 $z_0$에서 등각이 아니다. 그렇지 않으면 $f - f(z_0)$은 $z_0$에서 order $m$인 영점을 가지고, $f'(z_0) = 0$이므로 $m \geq 2$이다. [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6)에 의해 $z_0$의 한 근방에서
+
+$$f(z) - f(z_0) = (z - z_0)^m g(z), \qquad g(z_0) \neq 0$$
+
+인 holomorphic function $g$가 있다. $z_0$에서 편각이 $\theta$인 방향으로 향하는 smooth curve $\gamma$를 여기에 대입하고 $t \rightarrow t_0^+$로 보내면, 상곡선 $f \circ \gamma$가 $f(z_0)$에서 향하는 방향의 편각은 $m\theta + \arg g(z_0)$이다. 따라서 $z_0$에서 두 곡선이 이루는 각은 $f$에 의해 $m$배가 되며, 가령 각 $\pi/m$은 $\pi$로 옮겨진다. $m \geq 2$이므로 각이 보존되지 않아 $f$는 $z_0$에서 등각이 아니다.
 :::
 
 {% diagram Math/Complex_Analysis/Conformal_Maps-1.svg width="25.71em" alt="z^2은 도함수가 0이 아닌 점 1에서 두 곡선의 각을 보존하지만 원점에서는 각을 두 배로 늘린다" %}
 
-[명제 2](#prop2){: data-lid="61m84" }는 등각성이라는 기하적 성질이 "holomorphic이고 도함수가 $0$이 아니다"라는 해석적 조건과 완전히 같음을 말한다. 도함수가 소멸하는 점, 곧 $f'(z_0) = 0$인 점은 *critical point<sub>임계점</sub>*라 부르며, 그 점에서는 order에 따라 각이 정수배로 확대되어 등각성이 깨진다. 영역 전체에서 도함수가 결코 $0$이 되지 않는 holomorphic function은 따라서 각 점에서 무한소적으로 닮음변환처럼 행동하며, 작은 도형을 형태를 유지한 채 회전·확대해 옮긴다. Holomorphic인 전단사사상은 항상 이런 등각사상이 되는데, 이는 단엽 holomorphic function의 도함수가 어디서도 $0$이 아니라는 사실의 귀결이다.
+[명제 2](#prop2){: data-lid="61m84" }는 holomorphic function에 대해서는 등각성이라는 기하적 성질이 도함수가 $0$이 아니라는 해석적 조건과 완전히 같음을 말한다. 도함수가 소멸하는 점, 곧 $f'(z_0) = 0$인 점은 *critical point<sub>임계점</sub>*라 부르며, 그 점에서는 order에 따라 각이 정수배로 확대되어 등각성이 깨진다. 영역 전체에서 도함수가 결코 $0$이 되지 않는 holomorphic function은 따라서 각 점에서 무한소적으로 닮음변환처럼 행동하며, 작은 도형을 형태를 유지한 채 회전·확대해 옮긴다. Holomorphic인 전단사사상은 항상 이런 등각사상이 되는데, 이는 단사인 holomorphic function의 도함수가 어디서도 $0$이 아니라는 사실의 귀결이다.
 
 ::: 명제 3
 $\Omega \subseteq \mathbb{C}$가 열려 있고 $f : \Omega \rightarrow \mathbb{C}$가 holomorphic인 단사사상이라 하자. 그러면 $\Omega$의 모든 점에서 $f'(z) \neq 0$이고, 따라서 $f$는 $\Omega$ 위의 등각사상이다.
@@ -78,7 +82,7 @@ $$T(z) = \frac{az + b}{cz + d}$$
 
 $$T'(z) = \frac{a(cz + d) - c(az + b)}{(cz + d)^2} = \frac{ad - bc}{(cz + d)^2}$$
 
-이므로, $ad - bc \neq 0$인 한 $T'$는 분모가 정의되는 모든 점에서 $0$이 아니다. 따라서 Möbius 변환은 그 holomorphic한 영역에서 [명제 2](#prop2){: data-lid="2us1i" }에 의해 등각사상이다. $\infty$에서의 대응까지 합쳐 보면 Möbius 변환은 $\widehat{\mathbb{C}}$ 전체의 automorphism이 되며, 이들이 group을 이룸을 행렬과의 대응으로 가장 깔끔하게 본다.
+이므로, $ad - bc \neq 0$인 한 $T'$는 분모가 정의되는 모든 점에서 $0$이 아니다. 따라서 Möbius 변환은 그 holomorphic한 영역에서 [명제 2](#prop2){: data-lid="2us1i" }에 의해 등각사상이다. 확장복소평면에서는 $\infty$의 근방에서 $\zeta = 1/z$를 좌표로 쓰고, 값이 $\infty$인 점에서는 $T$ 대신 $1/T$를 보아 holomorphic인지를 정한다. $c \neq 0$이면 $T(1/\zeta) = (a + b\zeta)/(c + d\zeta)$는 $\zeta = 0$에서 holomorphic이고, $z = -d/c$에서 $az + b$의 값은 $-(ad - bc)/c \neq 0$이므로 $1/T(z) = (cz + d)/(az + b)$는 이 점에서 holomorphic이다. $c = 0$이면 $T(\infty) = \infty$이고 $1/T(1/\zeta) = d\zeta/(a + b\zeta)$는 $\zeta = 0$에서 holomorphic이다. 따라서 $T$는 $\widehat{\mathbb{C}}$ 전체에서 holomorphic이고, 아래의 [명제 5](#prop5)에 의해 그 역도 Möbius 변환이므로 $\widehat{\mathbb{C}}$의 automorphism이다. 이들이 group을 이룸을 행렬과의 대응으로 가장 깔끔하게 본다.
 
 ::: 명제 5
 Möbius 변환 전체의 모임은 사상의 합성에 대하여 group을 이룬다. 행렬 $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{GL}(2, \mathbb{C})$에 Möbius 변환 $z \mapsto (az+b)/(cz+d)$를 대응시키는 사상은 group의 homomorphism이며, 그 kernel은 $0$이 아닌 스칼라배의 항등행렬들 $\{\lambda I \mid \lambda \in \mathbb{C}^\times\}$이다. 따라서 Möbius 변환군은
@@ -127,17 +131,17 @@ $$T(z) = \frac{az + b}{cz + d} = \frac{a}{c} + \frac{b - \frac{ad}{c}}{cz + d} =
 ::: 증명
 평면의 원과 직선은 실수 $A, C$와 복소수 $B$가 $\lvert B\rvert^2 > AC$를 만족할 때의 방정식
 
-$$A\,\lvert z\rvert^2 + \overline{B}z + B\bar{z} + C = 0 \tag{$\ast$}$$
+$$A \lvert z\rvert^2 + \overline{B}z + B\bar{z} + C = 0 \tag{$\ast$}$$
 
 으로 한꺼번에 적힌다. 실제로 $z = x + iy$로 풀어 쓰면 이는 $A(x^2 + y^2) + 2\Real(\overline{B}z) + C = 0$ 꼴의 실방정식이고, $A \neq 0$이면 (완전제곱으로 정리하여) 원을, $A = 0$이면 직선을 나타낸다. 조건 $\lvert B\rvert^2 > AC$은 그 자취가 공집합이나 한 점이 아니라 진짜 원 또는 직선이 되도록 보장한다.
 
 [명제 6](#prop6){: data-lid="rl38u" }에 의해 임의의 Möbius 변환이 평행이동, 확대·회전, inversion의 합성이므로, 이 세 기본 변환 각각이 $(\ast)$ 꼴 방정식을 다시 $(\ast)$ 꼴로 보냄을 보이면 충분하다. 평행이동 $z \mapsto z + \beta$와 확대·회전 $z \mapsto \alpha z$은 직선을 직선으로, 원을 원으로 보냄이 기하적으로 분명하고 방정식 차원에서도 $(\ast)$ 꼴이 보존된다. Inversion $w = 1/z$, 곧 $z = 1/w$를 $(\ast)$에 대입하면
 
-$$A\,\frac{1}{\lvert w\rvert^2} + \overline{B}\,\frac{1}{w} + B\,\frac{1}{\bar{w}} + C = 0$$
+$$A \frac{1}{\lvert w\rvert^2} + \overline{B} \frac{1}{w} + B \frac{1}{\bar{w}} + C = 0$$
 
 이고, 양변에 $\lvert w\rvert^2 = w\bar{w}$를 곱하면
 
-$$A + \overline{B}\,\bar{w} + B\,w + C\,\lvert w\rvert^2 = 0, \qquad \text{곧}\quad C\,\lvert w\rvert^2 + B w + \overline{B}\,\bar{w} + A = 0$$
+$$A + \overline{B} \bar{w} + B w + C \lvert w\rvert^2 = 0, \qquad \text{곧}\quad C \lvert w\rvert^2 + B w + \overline{B} \bar{w} + A = 0$$
 
 이 된다. 이는 다시 $(\ast)$ 꼴이며 ($A, C$의 역할과 $B, \overline{B}$의 역할이 바뀌었을 뿐이고, 판별식 $\lvert B\rvert^2 > CA = AC$은 그대로이다), 따라서 inversion도 원-직선을 원-직선으로 보낸다. 세 기본 변환이 모두 $(\ast)$ 꼴을 보존하므로 그 합성인 임의의 Möbius 변환도 그러하다.
 :::
@@ -158,7 +162,7 @@ $$(z_1, z_2; z_3, z_4) = \frac{(z_1 - z_3)(z_2 - z_4)}{(z_1 - z_4)(z_2 - z_3)}$$
 로 정의한다. 네 점 가운데 하나가 $\infty$이면, 그 점이 들어간 두 차의 비를 $1$로 두어 얻는 극한값으로 정의한다.
 :::
 
-가령 $z_4 = \infty$이면 위 정의에서 $(z_2 - z_4)/(z_1 - z_4) \rightarrow 1$이므로 $(z_1, z_2; z_3, \infty) = (z_1 - z_3)/(z_2 - z_3)$이다. 교차비는 네 점의 순서에 의존하며, 우리는 위의 순서 약속을 고정해 쓴다. 이 양의 결정적 성질은 Möbius 변환에 대한 invariance가다.
+가령 $z_4 = \infty$이면 위 정의에서 $(z_2 - z_4)/(z_1 - z_4) \rightarrow 1$이므로 $(z_1, z_2; z_3, \infty) = (z_1 - z_3)/(z_2 - z_3)$이다. 교차비는 네 점의 순서에 의존하며, 우리는 위의 순서 약속을 고정해 쓴다. 이 양의 결정적 성질은 Möbius 변환에 대한 invariance이다.
 
 ::: 명제 9
 임의의 Möbius 변환 $T$와 $\widehat{\mathbb{C}}$의 서로 다른 네 점 $z_1, z_2, z_3, z_4$에 대하여
@@ -191,7 +195,7 @@ $\widehat{\mathbb{C}}$의 서로 다른 세 점 $z_1, z_2, z_3$과 서로 다른
 
 $$S(z) = (z, z_2; z_1, z_3) = \frac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}$$
 
-는 $z$에 대한 일차분수변환이고, $z_2 - z_3, z_2 - z_1$이 $0$이 아닌 상수이므로 nondegenerate하다. 대입하면 $S(z_1) = 0$, $S(z_2) = 1$, $S(z_3) = \infty$이다 ($z_3$에서 분모가 $0$이 된다). 마찬가지로 $w_1, w_2, w_3$을 $0, 1, \infty$로 보내는 $S'(w) = (w, w_2; w_1, w_3)$을 잡으면, 합성 $T = S'^{-1} \circ S$이 Möbius 변환이고 $T(z_i) = S'^{-1}(S(z_i)) = S'^{-1}(\{0, 1, \infty\}\text{의 해당 점}) = w_i$이다.
+는 $z$에 대한 일차분수변환이고, 그 행렬식이 $(z_2 - z_3)(z_2 - z_1)(z_1 - z_3) \neq 0$이므로 nondegenerate하다. 세 점 가운데 하나가 $\infty$이면 [정의 8](#def8)의 약속대로 그 점이 든 두 인수를 뺀 식을 쓰며, 이때도 같은 방식으로 nondegenerate하다. 대입하면 $S(z_1) = 0$, $S(z_2) = 1$, $S(z_3) = \infty$이다 ($z_3$에서 분모가 $0$이 된다). 마찬가지로 $w_1, w_2, w_3$을 $0, 1, \infty$로 보내는 $S'(w) = (w, w_2; w_1, w_3)$을 잡으면, 합성 $T = S'^{-1} \circ S$이 Möbius 변환이고 $T(z_i) = S'^{-1}(S(z_i)) = S'^{-1}(\{0, 1, \infty\}\text{의 해당 점}) = w_i$이다.
 
 유일성을 본다. $T, \widetilde{T}$가 모두 세 점을 같은 image로 보낸다고 하면, $U = \widetilde{T}^{-1} \circ T$은 Möbius 변환이고 $z_1, z_2, z_3$을 모두 고정한다. Möbius 변환이 서로 다른 세 fixed point를 가지면 항등사상임을 보이면 된다. $U(z) = (az + b)/(cz + d)$가 점 $z_0$을 고정하면 $az_0 + b = z_0(cz_0 + d)$, 곧 $cz_0^2 + (d - a)z_0 - b = 0$이다. 이 이차방정식 (만일 $c \neq 0$) 은 많아야 두 해를 가지므로, 유한한 fixed point가 셋 이상이려면 $c = 0$이어야 한다. 그러면 식은 $(d - a)z_0 = b$라는 일차식이 되어, $d \neq a$이면 fixed point가 하나뿐이고 ($\infty$ 포함 둘), $b \neq 0$이고 $d = a$이면 유한 fixed point가 없다. 서로 다른 유한 fixed point가 셋 (또는 둘 이상이면서 $\infty$도 고정) 이려면 $c = 0$, $d = a$, $b = 0$이어야 하고, 이는 $U(z) = z$, 곧 항등사상이다. 따라서 $\widetilde{T}^{-1} \circ T = \id$이고 $T = \widetilde{T}$이다.
 :::
@@ -213,7 +217,7 @@ $$\varphi_a(z) = \frac{z - a}{1 - \bar{a} z}$$
 ::: 증명
 $\varphi_a$는 분자·분모가 일차식이고 행렬식이 $1 \cdot 1 - (-a)(-\bar{a}) = 1 - \lvert a\rvert^2 \neq 0$ ($\lvert a\rvert < 1$이므로) 이라 비퇴화 Möbius 변환이다. 먼저 단위원 위에서의 절댓값을 본다. $\lvert z\rvert = 1$이면 $z\bar{z} = 1$이므로
 
-$$\lvert 1 - \bar{a} z\rvert = \lvert \bar{z}\rvert\,\lvert 1 - \bar{a} z\rvert = \lvert \bar{z}(1 - \bar{a} z)\rvert = \lvert \bar{z} - \bar{a}\rvert = \lvert \overline{z - a}\rvert = \lvert z - a\rvert$$
+$$\lvert 1 - \bar{a} z\rvert = \lvert \bar{z}\rvert \lvert 1 - \bar{a} z\rvert = \lvert \bar{z}(1 - \bar{a} z)\rvert = \lvert \bar{z} - \bar{a}\rvert = \lvert \overline{z - a}\rvert = \lvert z - a\rvert$$
 
 이다 (첫째 등호에서 $\lvert \bar{z}\rvert = \lvert z\rvert = 1$을 썼다). 따라서 $\lvert z\rvert = 1$이면 $\lvert \varphi_a(z)\rvert = \lvert z - a\rvert / \lvert 1 - \bar{a} z\rvert = 1$이므로, $\varphi_a$은 단위원을 단위원으로 보낸다.
 
@@ -231,7 +235,7 @@ $$\varphi_{-a}(\varphi_a(z)) = \frac{\frac{z - a}{1 - \bar{a} z} + a}{1 + \bar{a
 ::: 정리 12 (단위원판의 automorphism)
 $f : \mathbb{D} \rightarrow \mathbb{D}$가 holomorphic 전단사이고 그 역사상도 holomorphic이라 하자. 그러면 어떤 $a \in \mathbb{D}$와 실수 $\theta$가 있어
 
-$$f(z) = e^{i\theta}\,\frac{z - a}{1 - \bar{a} z} = e^{i\theta}\,\varphi_a(z)$$
+$$f(z) = e^{i\theta} \frac{z - a}{1 - \bar{a} z} = e^{i\theta} \varphi_a(z)$$
 
 이다. 역으로 이 꼴의 모든 사상은 $\mathbb{D}$의 holomorphic automorphism이다.
 :::
@@ -243,7 +247,7 @@ $$g(0) = f(\varphi_{-a}(0)) = f(a) = 0$$
 
 이다. 곧 $g$는 원점을 고정하는 $\mathbb{D}$의 holomorphic automorphism이다. 원점을 고정하는 단위원판의 automorphism이 회전뿐이므로 ([§영점과 일치정리, ⁋예시 8](/ko/math/complex_analysis/zeros_and_identity_theorem#ex8){: data-lid="5x14i" }), 어떤 실수 $\theta$에 대해 $g(z) = e^{i\theta} z$이다. 따라서
 
-$$f = g \circ \varphi_a, \qquad f(z) = e^{i\theta}\,\varphi_a(z) = e^{i\theta}\,\frac{z - a}{1 - \bar{a} z}$$
+$$f = g \circ \varphi_a, \qquad f(z) = e^{i\theta} \varphi_a(z) = e^{i\theta} \frac{z - a}{1 - \bar{a} z}$$
 
 이다.
 
@@ -252,12 +256,12 @@ $$f = g \circ \varphi_a, \qquad f(z) = e^{i\theta}\,\varphi_a(z) = e^{i\theta}\,
 
 {% interactive Math/Complex_Analysis/Conformal_Maps-3 width="26em" alt="단위원판의 극좌표 격자가 automorphism에 의해 원과 원호의 격자로 옮겨지고 a가 0으로 간다" %}
 
-[정리 12](#thm12){: data-lid="5vh8r" }는 단위원판의 holomorphic automorphism 전체가 두 매개변수, 곧 $a \in \mathbb{D}$와 회전각 $\theta$로 매개됨을 말한다. 이 automorphism들은 모두 Möbius 변환이므로 단위원판의 automorphism group은 $\mathrm{PSL}(2, \mathbb{C})$의 한 subgroup이며, 그 안에서 단위원을 보존하는 변환들로 이루어진다. 같은 분류는 단위원판 위의 holomorphic map이 자연스러운 거리를 늘리지 않는다는 정량적 결과로 이어지는데, 이것이 Schwarz–Pick 정리이다.
+[정리 12](#thm12){: data-lid="5vh8r" }는 단위원판의 holomorphic automorphism 전체가 두 매개변수, 곧 $a \in \mathbb{D}$와 회전각 $\theta$로 매개됨을 말한다. 이 automorphism들은 모두 Möbius 변환이므로 단위원판의 automorphism group은 $\mathrm{PSL}(2, \mathbb{C})$의 한 subgroup이며, 그 안에서 $\mathbb{D}$를 $\mathbb{D}$로 보내는 변환들로 이루어진다. 같은 분류는 단위원판 위의 holomorphic map이 자연스러운 거리를 늘리지 않는다는 정량적 결과로 이어지는데, 이것이 Schwarz–Pick 정리이다.
 
 ::: 정리 13 (Schwarz–Pick)
 $f : \mathbb{D} \rightarrow \mathbb{D}$가 holomorphic이라 하자. 그러면 모든 $z, w \in \mathbb{D}$에 대하여
 
-$$\left\lvert \frac{f(z) - f(w)}{1 - \overline{f(w)}\,f(z)} \right\rvert \leq \left\lvert \frac{z - w}{1 - \bar{w} z} \right\rvert$$
+$$\left\lvert \frac{f(z) - f(w)}{1 - \overline{f(w)} f(z)} \right\rvert \leq \left\lvert \frac{z - w}{1 - \bar{w} z} \right\rvert$$
 
 이고, 또 모든 $z \in \mathbb{D}$에 대하여
 
@@ -279,19 +283,23 @@ $$F(0) = \varphi_{f(w)}(f(\varphi_{-w}(0))) = \varphi_{f(w)}(f(w)) = 0$$
 
 이제 $\zeta = \varphi_w(z)$를 대입한다. 정의상 $\zeta = (z - w)/(1 - \bar{w} z)$이고, $\varphi_{-w} = \varphi_w^{-1}$이므로 $\varphi_{-w}(\zeta) = z$, 따라서
 
-$$F(\zeta) = \varphi_{f(w)}(f(z)) = \frac{f(z) - f(w)}{1 - \overline{f(w)}\,f(z)}$$
+$$F(\zeta) = \varphi_{f(w)}(f(z)) = \frac{f(z) - f(w)}{1 - \overline{f(w)} f(z)}$$
 
 이다. 부등식 $\lvert F(\zeta)\rvert \leq \lvert \zeta\rvert$을 이 두 표현으로 적으면 첫 부등식
 
-$$\left\lvert \frac{f(z) - f(w)}{1 - \overline{f(w)}\,f(z)} \right\rvert \leq \left\lvert \frac{z - w}{1 - \bar{w} z} \right\rvert$$
+$$\left\lvert \frac{f(z) - f(w)}{1 - \overline{f(w)} f(z)} \right\rvert \leq \left\lvert \frac{z - w}{1 - \bar{w} z} \right\rvert$$
 
 을 얻는다. 미분형은 이 부등식에서 $z \rightarrow w$의 극한을 취해 나온다. 좌변을 $\lvert z - w\rvert$로 나누고 $z \rightarrow w$로 보내면, 좌변의 분자 차분비는 $\lvert f'(w)\rvert$로, 분모는 $1 - \lvert f(w)\rvert^2$로 가고 (분모에서 $\overline{f(w)}f(z) \rightarrow \lvert f(w)\rvert^2$), 우변은 $1/(1 - \lvert w\rvert^2)$로 가므로
 
 $$\frac{\lvert f'(w)\rvert}{1 - \lvert f(w)\rvert^2} \leq \frac{1}{1 - \lvert w\rvert^2}$$
 
-이다. $w \in \mathbb{D}$이 임의였으므로 둘째 부등식이 모든 점에서 성립한다.
+이다. $w \in \mathbb{D}$이 임의였으므로 둘째 부등식이 모든 점에서 성립한다. 한편 $\varphi_{-w}'(0) = 1 - \lvert w\rvert^2$이고 $\varphi_{f(w)}'(f(w)) = 1/(1 - \lvert f(w)\rvert^2)$이므로 연쇄법칙에서
 
-등호의 경우를 본다. 첫 부등식이 어떤 $z_0 \neq w$에서 등호이면 $\lvert F(\zeta_0)\rvert = \lvert \zeta_0\rvert$ ($\zeta_0 = \varphi_w(z_0) \neq 0$) 이고, 둘째 부등식이 어떤 점에서 등호이면 그 점에 대응하는 $w$에서 $\lvert F'(0)\rvert = 1$이다. 어느 경우든 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="a0zde" }의 등호조건에 의해 어떤 $\lambda$ ($\lvert \lambda\rvert = 1$) 가 있어 $F(\zeta) = \lambda \zeta$이다. 그러면 $F$가 $\mathbb{D}$의 automorphism이고, $f = \varphi_{f(w)}^{-1} \circ F \circ \varphi_w$도 automorphism들의 합성이라 automorphism이다. 이때 위의 두 부등식은 $\lvert F(\zeta)\rvert = \lvert \zeta\rvert$, $\lvert F'(0)\rvert = 1$로부터 모든 점에서 등호가 된다.
+$$\lvert F'(0)\rvert = \frac{1 - \lvert w\rvert^2}{1 - \lvert f(w)\rvert^2}\lvert f'(w)\rvert$$
+
+이고, 따라서 $w$에서 둘째 부등식이 등호인 것은 $\lvert F'(0)\rvert = 1$인 것과 동치이다.
+
+등호의 경우를 본다. 첫 부등식이 어떤 $z_0 \neq w$에서 등호이면 $\lvert F(\zeta_0)\rvert = \lvert \zeta_0\rvert$ ($\zeta_0 = \varphi_w(z_0) \neq 0$) 이고, 둘째 부등식이 어떤 점에서 등호이면 그 점에 대응하는 $w$에서 $\lvert F'(0)\rvert = 1$이다. 어느 경우든 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="a0zde" }의 등호조건에 의해 어떤 $\lambda$ ($\lvert \lambda\rvert = 1$) 가 있어 $F(\zeta) = \lambda \zeta$이다. 그러면 $F$가 $\mathbb{D}$의 automorphism이고, $f = \varphi_{f(w)}^{-1} \circ F \circ \varphi_w$도 automorphism들의 합성이라 automorphism이다. 이제 임의의 $w' \in \mathbb{D}$에 대하여 $\varphi_{f(w')} \circ f \circ \varphi_{-w'}$은 원점을 고정하는 $\mathbb{D}$의 automorphism이므로 [§영점과 일치정리, ⁋예시 8](/ko/math/complex_analysis/zeros_and_identity_theorem#ex8)에 의해 회전이다. 따라서 $w'$과 모든 $z$에 대하여 두 부등식이 모두 등호이다.
 :::
 
 Schwarz–Pick 정리는 [§영점과 일치정리, ⁋정리 7](/ko/math/complex_analysis/zeros_and_identity_theorem#thm7){: data-lid="zsl0m" }을 원점이라는 특정 점에 매이지 않게 풀어낸 형태이다. 좌변의 양
@@ -311,7 +319,7 @@ $$C(z) = \frac{z - i}{z + i}$$
 
 은 상반평면 $\mathbb{H}$를 단위원판 $\mathbb{D}$로 보내는 conformal isomorphism이며, 그 역사상은
 
-$$C^{-1}(w) = i\,\frac{1 + w}{1 - w}$$
+$$C^{-1}(w) = i \frac{1 + w}{1 - w}$$
 
 이다. 곧 $C$는 $\mathbb{H}$와 $\mathbb{D}$ 사이의 holomorphic 전단사이다.
 :::
@@ -325,7 +333,7 @@ $$\lvert z + i\rvert^2 - \lvert z - i\rvert^2 = (x^2 + (y+1)^2) - (x^2 + (y-1)^2
 
 다음으로 역사상을 구한다. $w = (z - i)/(z + i)$을 $z$에 대해 푼다. $w(z + i) = z - i$에서 $wz + wi = z - i$, 곧 $z(w - 1) = -i - wi = -i(1 + w)$이므로
 
-$$z = \frac{-i(1 + w)}{w - 1} = \frac{i(1 + w)}{1 - w} = i\,\frac{1 + w}{1 - w}$$
+$$z = \frac{-i(1 + w)}{w - 1} = \frac{i(1 + w)}{1 - w} = i \frac{1 + w}{1 - w}$$
 
 이다. 이것이 $C^{-1}$이며 다시 Möbius 변환이다. $C$가 $\mathbb{H}$를 $\mathbb{D}$ 안으로 보내고 $C^{-1}$이 그 역을 주므로 ($C^{-1}(C(z)) = z$), $C$는 $\mathbb{H}$와 $\mathbb{D}$ 사이의 전단사이고, $C^{-1}(\mathbb{D}) \subseteq \mathbb{H}$임도 같은 거리 논법으로 ($\lvert w\rvert < 1$이 $\Img C^{-1}(w) > 0$과 동치임을 확인하여) 따라 나온다. Möbius 변환은 그 holomorphic한 영역에서 등각이므로 ([명제 2](#prop2){: data-lid="wz6to" }), $C$는 $\mathbb{H}$와 $\mathbb{D}$ 사이의 conformal isomorphism이다.
 :::
@@ -334,9 +342,13 @@ $$z = \frac{-i(1 + w)}{w - 1} = \frac{i(1 + w)}{1 - w} = i\,\frac{1 + w}{1 - w}$
 
 Cayley 변환은 상반평면 위의 문제를 단위원판 위의 문제로, 또는 그 역으로 옮기는 사전 역할을 한다. 가령 [정리 12](#thm12){: data-lid="1uzd9" }의 단위원판 automorphism 분류를 $C$로 옮기면, 상반평면의 holomorphic automorphism이 정확히 실계수 Möbius 변환
 
-$$z \mapsto \frac{\alpha z + \beta}{\gamma z + \delta}, \qquad \alpha, \beta, \gamma, \delta \in \mathbb{R},\ \alpha\delta - \beta\gamma > 0$$
+$$z \mapsto \frac{\alpha z + \beta}{\gamma z + \delta}, \qquad \alpha, \beta, \gamma, \delta \in \mathbb{R}, \alpha\delta - \beta\gamma > 0$$
 
-들, 곧 $\mathrm{PSL}(2, \mathbb{R})$의 원소들임을 얻는다. 단위원이 실축에 대응하고 단위원판의 쌍곡거리가 상반평면의 쌍곡거리로 옮겨지므로, 두 영역은 등각기하의 관점에서 완전히 같은 대상의 두 모형이 된다. 상반평면 모형은 boundary가 직선 (실축) 이라 계산이 간편할 때가 많고, 단위원판 모형은 automorphism $\varphi_a$의 대칭성이 드러나 분류에 유리하여, 문제에 따라 Cayley 변환으로 오가며 둘을 함께 쓴다.
+들, 곧 $\mathrm{PSL}(2, \mathbb{R})$의 원소들임을 얻는다. 실제로 옮겨진 변환 $T$는 $\mathbb{R} \cup \{\infty\}$를 보존하는 Möbius 변환이다. 따라서 $T$가 $0, 1, \infty$로 보내는 세 점은 모두 $\mathbb{R} \cup \{\infty\}$에 있고, [정리 10](#thm10)의 증명에서 이 세 점을 $0, 1, \infty$로 보내는 변환은 실계수로 적힌다. 또 계수가 실수이면
+
+$$\Img T(z) = \frac{(\alpha\delta - \beta\gamma)\Img z}{\lvert \gamma z + \delta\rvert^2}$$
+
+이므로, 실계수 Möbius 변환이 상반평면을 보존하는 것은 $\alpha\delta - \beta\gamma > 0$인 것과 동치이다. 단위원이 실축에 대응하고 단위원판의 쌍곡거리가 상반평면의 쌍곡거리로 옮겨지므로, 두 영역은 등각기하의 관점에서 완전히 같은 대상의 두 모형이 된다. 상반평면 모형은 boundary가 직선 (실축) 이라 계산이 간편할 때가 많고, 단위원판 모형은 automorphism $\varphi_a$의 대칭성이 드러나 분류에 유리하여, 문제에 따라 Cayley 변환으로 오가며 둘을 함께 쓴다.
 
 ---
 

@@ -65,7 +65,7 @@ $$g(-x)=\frac{f(-x)-f(x)}{\lvert f(-x)-f(x)\rvert}=-g(x)$$
 
 ## Antipodal 자기사상의 차수
 
-차원 $1$의 경우는 원의 피복 $\mathbb{R}\rightarrow S^1$과 그 위의 lifting 이론만으로 완결적으로 다룰 수 있다. 이 기초 사례가 이후 일반 차원 귀납의 출발점이 된다.
+차원 $1$의 경우는 원의 피복 $\mathbb{R}\rightarrow S^1$과 그 위의 lifting 이론만으로 완결적으로 다룰 수 있다. 이 경우에는 antipodal 조건이 degree에 어떻게 반영되는지가 lifting의 식에서 바로 보인다.
 
 ::: 보조정리 4
 임의의 antipodal continuous self-map $f:S^1\rightarrow S^1$의 degree $\deg f$는 홀수이다.
@@ -77,7 +77,11 @@ $S^1=\{e^{2\pi i\theta}\mid\theta\in\mathbb{R}\}$으로 보고, covering map $p:
 
 $$p(F(\theta))=f(e^{2\pi i\theta})\qquad(\theta\in\mathbb{R})$$
 
-를 만족하는 연속함수 $F:\mathbb{R}\rightarrow\mathbb{R}$이 유일하게 결정된다. $f(e^{2\pi i(\theta+1)})=f(e^{2\pi i\theta})$이므로 $p(F(\theta+1))=p(F(\theta))$, 곧 $F(\theta+1)-F(\theta)$는 정수이고 연속함수이므로 상수이다. 이 정수 $\deg f=F(1)-F(0)$은 [§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋정의 2](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#def2){: data-lid="0qpr7" }에서 정의한 $S^1$ 자기사상의 degree와 일치하는 회전수이다.
+를 만족하는 연속함수 $F:\mathbb{R}\rightarrow\mathbb{R}$이 유일하게 결정된다. $f(e^{2\pi i(\theta+1)})=f(e^{2\pi i\theta})$이므로 $p(F(\theta+1))=p(F(\theta))$, 곧 $F(\theta+1)-F(\theta)$는 정수이고 연속함수이므로 상수이다. 이 정수를 $d=F(1)-F(0)$이라 하면, 이는 [§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋정의 2](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#def2){: data-lid="0qpr7" }에서 정의한 $\deg f$와 같다. 실제로 $0\leq s\leq 1$에 대하여
+
+$$F_s(\theta)=(1-s)F(\theta)+s\bigl(F(0)+d\theta\bigr)$$
+
+는 $F_s(\theta+1)=F_s(\theta)+d$를 만족하므로 $p\circ F_s$는 $f$에서 $z\mapsto p(F(0))z^d$으로의 homotopy를 정의한다. 다시 상수 $p(F(0))$을 $S^1$ 안에서 $1$로 옮기면 $f$는 $z\mapsto z^d$과 homotopic하고, 이 함수의 degree는 $d$이다. ([§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋예시 12](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#ex12))
 
 이제 $f$가 antipodal이라 하자. 그럼 $f(e^{2\pi i(\theta+1/2)})=-f(e^{2\pi i\theta})=e^{\pi i}f(e^{2\pi i\theta})$이므로
 
@@ -103,17 +107,21 @@ F(\theta+1)&=F\bigl((\theta+\frac{1}{2})+\frac{1}{2}\bigr)=F(\theta+\frac{1}{2})
 $n\geq 1$에 대하여, 임의의 antipodal continuous self-map $f:S^n\rightarrow S^n$의 degree $\deg f$는 홀수이다.
 :::
 ::: 증명
-$n=1$인 경우와 $n\geq 2$인 경우를 나누어 다룬다. $n=1$은 [보조정리 4](#lem4){: data-lid="7jcjt" }에서 이미 확립하였다. 이제 $n\geq 2$라 하자. 이 경우의 증명은 antipode에 의한 quotient space, 곧 real projective space $\RP^n=S^n/(x\sim-x)$을 매개로 진행되며, 여기에서는 그 골격만 제시하고 세부는 [Hat]의 §2.B와 [Mat]에 넘긴다.
+증명은 antipode에 의한 quotient space, 곧 real projective space $\RP^n=S^n/(x\sim-x)$을 매개로 한다. $p:S^n\rightarrow\RP^n$을 quotient map, $a:S^n\rightarrow S^n$을 $a(x)=-x$라 하자. $f$가 antipodal이면 $f(-x)=-f(x)$이므로 $p\circ f=\bar{f}\circ p$를 만족하는 연속함수 $\bar{f}:\RP^n\rightarrow\RP^n$이 잘 정의된다. 이 증명에서 homology의 계수는 모두 $\mathbb{Z}/2$이며 표기에서 생략한다.
 
-첫째, $f$가 antipodal이면 $f(-x)=-f(x)$이므로 이중피복 $p:S^n\rightarrow\RP^n$의 quotient 위에 유도된 연속함수 $\bar{f}:\RP^n\rightarrow\RP^n$이 $p\circ f=\bar{f}\circ p$를 만족하며 잘 정의된다.
+우선 $S^n$과 $\RP^n$의 singular chain을 비교하자. $p$는 covering map이고 $\Delta^k$는 contractible이므로, singular simplex $\sigma:\Delta^k\rightarrow\RP^n$은 정확히 두 개의 lifting $\widetilde{\sigma}$, $a\circ\widetilde{\sigma}$를 갖는다. ([§호모토피의 계산, ⁋명제 6](/ko/math/algebraic_topology/fibrations#prop6)) 이제 $\tau(\sigma)=\widetilde{\sigma}+a\circ\widetilde{\sigma}$로 정의하면, $\widetilde{\sigma}$의 face들은 $\sigma$의 face들의 lifting이므로 $\tau$는 chain map이고, 다음의 수열
 
-둘째, $n\geq 2$일 때 $\pi_1(\RP^n)\cong\mathbb{Z}/2$이다. 이 fundamental group의 generator는 $S^n$에서 한 점 $x$와 그 대척점 $-x$를 잇는 경로가 $p$ 아래에서 이루는 loop로 실현된다. $f$는 antipodal이므로 이 경로를 $f(x)$와 $-f(x)$를 잇는 경로로 보내고, 그 image는 다시 $\RP^n$의 자명하지 않은 loop로 projection된다. 따라서 $\bar{f}$가 유도하는 $\pi_1(\RP^n)\rightarrow\pi_1(\RP^n)$은 항등, 곧 $\mathbb{Z}/2$ 위의 유일한 automorphism이다. ([§피복공간, ⁋보조정리 6](/ko/math/algebraic_topology/covering_spaces#lem6){: data-lid="fg10a" }의 lifting을 사용한다.)
+$$0\rightarrow C_\bullet(\RP^n)\overset{\tau}{\rightarrow}C_\bullet(S^n)\overset{p_\ast}{\rightarrow}C_\bullet(\RP^n)\rightarrow 0$$
 
-셋째, 계수를 $\mathbb{Z}/2$로 잡은 homology에서 이 정보를 최고차까지 밀어올린다. 여기에서 사용하는 것은 이중피복 $p:S^n\rightarrow\RP^n$에 결부된 Gysin exact sequence
+은 exact이다. 서로 다른 $\sigma$의 lifting들은 서로 다르므로 $\tau$는 단사이고, lifting이 존재하므로 $p_\ast$는 전사이다. 또 $S^n$의 chain이 $p_\ast$의 kernel에 속하는 것은 각 $\sigma$에 대하여 $\widetilde{\sigma}$와 $a\circ\widetilde{\sigma}$의 계수의 합이 $\mathbb{Z}/2$에서 $0$인 것, 곧 두 계수가 같은 것이고, 이는 그 chain이 $\tau$의 image에 속한다는 뜻이다. 따라서 long exact sequence
 
-$$\cdots\rightarrow H_i(S^n;\mathbb{Z}/2)\xrightarrow{p_\ast}H_i(\RP^n;\mathbb{Z}/2)\xrightarrow{\cap w}H_{i-1}(\RP^n;\mathbb{Z}/2)\rightarrow H_{i-1}(S^n;\mathbb{Z}/2)\rightarrow\cdots$$
+$$\cdots\rightarrow H_i(\RP^n)\overset{\tau_\ast}{\rightarrow}H_i(S^n)\overset{p_\ast}{\rightarrow}H_i(\RP^n)\overset{\partial}{\rightarrow}H_{i-1}(\RP^n)\overset{\tau_\ast}{\rightarrow}H_{i-1}(S^n)\rightarrow\cdots$$
 
-이며, $w\in H^1(\RP^n;\mathbb{Z}/2)$은 이 이중피복을 분류하는 유일한 비자명 원소이다. $H_i(S^n;\mathbb{Z}/2)$은 $i=0,n$에서만 $\mathbb{Z}/2$이고 그 사이에서는 $0$이므로, $2\leq i\leq n-1$인 중간 degree에서 exact sequence는 $\cap w:H_i(\RP^n;\mathbb{Z}/2)\xrightarrow{\sim}H_{i-1}(\RP^n;\mathbb{Z}/2)$가 isomorphism임을 준다. 최고차 $i=n$에서도 마찬가지인데, $H_{n+1}(\RP^n;\mathbb{Z}/2)=0$이므로 exactness가 전달사상 $H_n(\RP^n;\mathbb{Z}/2)\rightarrow H_n(S^n;\mathbb{Z}/2)$의 단사성을, 따라서 두 group이 모두 $\mathbb{Z}/2$이라는 사실과 합쳐 그 전사성을 주고, 다시 exactness가 $p_\ast:H_n(S^n;\mathbb{Z}/2)\rightarrow H_n(\RP^n;\mathbb{Z}/2)$이 $0$임을 주어 $\cap w$가 단사이며, $H_{n-1}(S^n;\mathbb{Z}/2)=0$이라 전사이기 때문이다. $\bar{f}$는 $p\circ f=\bar{f}\circ p$를 만족하므로 이 exact sequence의 자연스러운 사다리를 유도한다. 둘째 단계에서 $\bar{f}_\ast$가 $H_1(\RP^n;\mathbb{Z}/2)\cong\mathbb{Z}/2$ 위의 항등임을 이미 알고 있고, $H^1(\RP^n;\mathbb{Z}/2)\cong\Hom(H_1(\RP^n;\mathbb{Z}/2),\mathbb{Z}/2)$ 아래에서 $\bar{f}^\ast$는 그 dual이므로 $\bar{f}^\ast w=w$이고, 따라서 그 사다리는 $\cap w$와 가환한다. 그럼 이 $\cap w$-isomorphism들을 따라 degree를 하나씩 올리면 $\bar{f}_\ast$가 모든 $0\leq i\leq n$에서 $H_i(\RP^n;\mathbb{Z}/2)$ 위의 isomorphism임이 따라 나온다. 끝으로 exact sequence의 전달사상이 주는 자연스러운 isomorphism $H_n(\RP^n;\mathbb{Z}/2)\cong H_n(S^n;\mathbb{Z}/2)$과 사다리의 가환성을 결합하면, 최고차에서 $\bar{f}_\ast$가 isomorphism이라는 사실은 $f$가 $H_n(S^n;\mathbb{Z}/2)\cong\mathbb{Z}/2$ 위에서 항등으로 작용함, 곧 $\deg f\equiv 1\pmod{2}$임과 동치이다. 그러므로 $\deg f$는 홀수이다.
+를 얻는다. $f$가 antipodal이므로 $\sigma$의 두 lifting $\widetilde{\sigma}$, $a\circ\widetilde{\sigma}$는 $f$에 의해 $\bar{f}\circ\sigma$의 두 lifting $f\circ\widetilde{\sigma}$, $a\circ f\circ\widetilde{\sigma}$로 옮겨진다. 즉 $f$와 $\bar{f}$가 유도하는 chain map들은 위의 short exact sequence와 가환하고, 따라서 long exact sequence와도 가환한다.
+
+이제 $0\leq i\leq n$인 모든 $i$에 대하여 $H_i(\RP^n)\cong\mathbb{Z}/2$이고 $\bar{f}_\ast$가 그 위의 항등임을 $i$에 대한 귀납법으로 보이자. $\RP^n$이 path-connected이므로 $i=0$일 때는 성립한다. $1\leq i\leq n$이라 하자. [§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋명제 1](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#prop1)의 증명은 계수를 $\mathbb{Z}/2$로 바꾸어도 그대로 성립하므로, $H_i(S^n)$은 $i=0,n$일 때 $\mathbb{Z}/2$이고 그 밖에서는 $0$이다. 우선 $\partial:H_i(\RP^n)\rightarrow H_{i-1}(\RP^n)$은 전사이다. $i\geq 2$이면 $H_{i-1}(S^n)=0$이기 때문이고, $i=1$이면 $\tau_\ast:H_0(\RP^n)\rightarrow H_0(S^n)$이 한 점의 class를 두 점의 합, 곧 $0$으로 보내기 때문이다. $i<n$이면 $H_i(S^n)=0$이므로 $\partial$은 단사이기도 하다. $i=n$인 경우, $\RP^n$은 $0$부터 $n$까지의 각 차원의 cell을 하나씩 갖는 CW complex이므로 $H_{n+1}(\RP^n)=0$이고 ([§CW 복체, ⁋예시 5](/ko/math/algebraic_topology/cw_complexes#ex5), [§코호몰로지, ⁋명제 1](/ko/math/algebraic_topology/cohomology#prop1)), 따라서 $\tau_\ast:H_n(\RP^n)\rightarrow H_n(S^n)\cong\mathbb{Z}/2$는 단사이다. 한편 $\partial$이 전사이고 귀납적 가정에 의하여 $H_{n-1}(\RP^n)\cong\mathbb{Z}/2$이므로 $H_n(\RP^n)\neq 0$이다. 그러므로 $\tau_\ast$는 isomorphism이고, $H_n(\RP^n)\cong\mathbb{Z}/2$이며, 둘의 원소의 개수가 같으므로 $\partial$도 isomorphism이다. 어느 경우에나 $\partial$은 $\bar{f}_\ast$와 가환하는 isomorphism이므로, $H_{i-1}(\RP^n)$ 위에서 $\bar{f}_\ast$가 항등이면 $H_i(\RP^n)$ 위에서도 그러하다.
+
+끝으로 $H_n(\RP^n)$ 위에서 $\bar{f}_\ast$가 항등이고 isomorphism $\tau_\ast:H_n(\RP^n)\rightarrow H_n(S^n)$이 $\bar{f}_\ast$, $f_\ast$와 가환하므로, $f_\ast$는 $H_n(S^n)$ 위의 항등이다. 그런데 계수를 $\mathbb{Z}$에서 $\mathbb{Z}/2$로 줄이는 함수 $H_n(S^n;\mathbb{Z})\rightarrow H_n(S^n;\mathbb{Z}/2)$는 위의 명제 1의 증명에 나오는 isomorphism들과 가환하므로 전사이고, 또 $f_\ast$와도 가환한다. 따라서 $f_\ast$는 $H_n(S^n;\mathbb{Z}/2)$ 위에서 $\deg f$를 곱하는 함수이고, 이것이 항등이므로 $\deg f$는 홀수이다.
 :::
 
 정리 5는 antipodal 자기사상이 degree $0$을 가질 수 없음을 함축하므로, 그러한 morphism은 결코 상수사상과 homotopic하지 않다. 이 결론은 앞선 글에서 얻은 antipodal morphism $a(x)=-x$의 degree 계산과도 정확히 부합한다. [§사상의 차수와 Brouwer·Lefschetz 고정점 정리, ⁋따름정리 5](/ko/math/algebraic_topology/degree_and_fixed_point_theorems#cor5){: data-lid="qwcw5" }에 의하여 $\deg a=(-1)^{n+1}$이므로 $n$의 홀짝과 무관하게 $\deg a=\pm 1$은 늘 홀수이며, 이는 antipodal morphism이 antipodal map의 원형이라는 사실과 잘 어울린다. 이제 이 degree의 홀짝성으로부터 antipodal map $S^n\rightarrow S^{n-1}$의 비존재를 이끌어낸다.
@@ -182,7 +190,7 @@ $$\mu_i(H_u)=\mu_i(H_{-u})=\frac{1}{2}\mu_i(\mathbb{R}^n)$$
 $S^n$이 $n+1$개의 닫힌집합 $A_1,\ldots,A_{n+1}$의 합집합으로 덮인다고 하자. 그럼 어떤 $A_j$은 대척쌍을 포함한다. 곧 $x,-x\in A_j$인 점 $x\in S^n$이 존재하는 $j$가 있다.
 :::
 ::: 증명
-처음 $n$개의 집합까지의 거리를 모아 연속함수
+비어 있는 $A_i$를 한 점으로 이루어진 집합으로 바꾸어도 이들은 여전히 $S^n$을 덮는 닫힌집합들이고, 한 점으로 이루어진 집합은 대척쌍을 포함하지 않으므로 결론도 달라지지 않는다. 따라서 모든 $A_i$가 비어 있지 않다고 가정해도 된다. 이제 처음 $n$개의 집합까지의 거리를 모아 연속함수
 
 $$f:S^n\rightarrow\mathbb{R}^n;\qquad f(x)=\bigl(\operatorname{dist}(x,A_1),\ldots,\operatorname{dist}(x,A_n)\bigr)$$
 
@@ -193,7 +201,7 @@ $$f:S^n\rightarrow\mathbb{R}^n;\qquad f(x)=\bigl(\operatorname{dist}(x,A_1),\ldo
 반대로 모든 $1\leq i\leq n$에서 $\operatorname{dist}(x,A_i)>0$이라면, $x$와 $-x$ 둘 다 $A_1,\ldots,A_n$ 가운데 어느 것에도 속하지 않는다. 그런데 $A_1,\ldots,A_{n+1}$이 $S^n$을 덮으므로 $x\in A_{n+1}$이고 $-x\in A_{n+1}$이어야 한다. 따라서 이 경우에는 $A_{n+1}$이 대척쌍을 포함한다.
 :::
 
-정리 9의 조각 개수 $n+1$은 더 줄일 수 없다는 의미에서 최적이다. 조각을 하나 더 허용하면 antipode를 완전히 피하는 closed covering이 실제로 존재하기 때문이다.
+정리 9의 조각 개수 $n+1$은 더 늘릴 수 없다는 의미에서 최적이다. 조각을 하나 더 허용하면 antipode를 완전히 피하는 closed covering이 실제로 존재하기 때문이다.
 
 ::: 예시 10
 $S^n$은 대척쌍을 하나도 포함하지 않는 $n+2$개의 닫힌집합으로 덮인다. 원점을 interior에 품는 $(n+1)$-simplex $\Delta\subseteq\mathbb{R}^{n+1}$을 택하자. 가령 원점 중심의 정규 simplex를 잡으면 된다. 그 boundary $\partial\Delta$은 $n+2$개의 facet $F_0,\ldots,F_{n+1}$로 이루어지고, 원점이 interior에 있으므로 방사 projection

@@ -21,7 +21,7 @@ published: false
 
 ## Chern character의 정의
 
-Line bundle $L,L'$에 대하여 $c_1(L\otimes L')=c_1(L)+c_1(L')$이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8)) $K$-theory의 곱은 tensor product이므로, line bundle에서 cohomology로의 ring homomorphism을 얻으려면 이 덧셈을 곱으로 바꾸어야 하고, 이를 해 주는 것이 $e^{c_1(L)}$이다. 일반적인 vector bundle에 대해서는 splitting principle을 사용한다. $k\geq 1$에 대하여 power sum $\x_1^k+\cdots+\x_n^k$는 elementary symmetric polynomial $e_1,\ldots,e_n$의 정수계수 polynomial이며 ([\[다중선형대수학\] §대칭텐서, §§대칭함수](/ko/math/multilinear_algebra/symmetric_tensors#대칭함수)), 이를 $s_k(e_1,\ldots,e_n)$으로 적자.
+Line bundle $L,L'$에 대하여 $c_1(L\otimes L')=c_1(L)+c_1(L')$이다. ([\[대수적 위상수학\] §벡터다발의 특성류, ⁋예시 8](/ko/math/algebraic_topology/characteristic_classes#ex8)) $K$-theory의 곱은 tensor product이므로, line bundle에서 cohomology로의 ring homomorphism을 얻으려면 이 덧셈을 곱으로 바꾸어야 하고, 이를 해 주는 것이 $e^{c_1(L)}$이다. 일반적인 vector bundle에 대해서는 splitting principle을 사용한다. $k\geq 1$에 대하여 power sum $\x_1^k+\cdots+\x_n^k$는 elementary symmetric polynomial $e_1,\ldots,e_n$의 정수계수 polynomial이며 ([\[다중선형대수학\] §대칭텐서, §§대칭함수](/ko/math/multilinear_algebra/symmetric_tensors#대칭함수)), 이를 $s_k(e_1,\ldots,e_n)$으로 적자. 인용한 글에서는 elementary symmetric polynomial을 $s_k$로 적었으나, 여기서는 이를 $e_k$로 적고 $s_k$는 power sum을 나타내는 polynomial에 사용한다.
 
 ::: 정의 1
 Rank $n$ vector bundle $E\rightarrow X$의 *Chern character*를
@@ -159,7 +159,11 @@ $K$-theory와 cohomology에는 각각 Thom isomorphism이 있다. $\operatorname
 
 $$\rho^\ast\operatorname{td}(E)=\prod_{i=1}^n\frac{x_i}{1-e^{-x_i}}$$
 
-인 class $\operatorname{td}(E)\in H^{\mathrm{ev}}(X;\mathbb{Q})$를 *Todd class*라 하자. 우변은 $x_1,\ldots,x_n$의 symmetric한 멱급수이므로 $c_i(E)$들의 멱급수로 쓸 수 있고, 상수항이 $1$이므로 가역이다.
+인 class $\operatorname{td}(E)\in H^{\mathrm{ev}}(X;\mathbb{Q})$를 *Todd class*라 하자. 우변은 $x_1,\ldots,x_n$의 symmetric한 멱급수이므로 $c_i(E)$들의 멱급수로 쓸 수 있고, 상수항이 $1$이므로 가역이다. 한편 $E$의 complex structure는 $E$의 방향을 정하고, $E_0$을 $E$에서 zero section을 제외한 것이라 하면
+
+$$\widetilde{H}^\bullet(\operatorname{Th}(E))\cong H^\bullet(D(E),S(E))\cong H^\bullet(E,E_0)$$
+
+이다. 따라서 [\[대수적 위상수학\] §벡터다발의 특성류, ⁋정리 2](/ko/math/algebraic_topology/characteristic_classes#thm2)의 Thom class를 $\widetilde{H}^{2n}(\operatorname{Th}(E);\mathbb{Z})$의 원소로 볼 수 있다.
 
 ::: 명제 9
 Rank $n\geq 1$ vector bundle $E\rightarrow X$에 대하여 $u_E\in\widetilde{K}^0(\operatorname{Th}(E))$를 [§Splitting principle과 Thom isomorphism, ⁋정리 6](/ko/math/k-theory/thom_isomorphism#thm6)의 Thom class, $U_E\in\widetilde{H}^{2n}(\operatorname{Th}(E);\mathbb{Q})$를 cohomology의 Thom class라 하면
@@ -240,14 +244,14 @@ $r>\dim X$이면 $Z_r^{p,q}$는 $K^{p+q}(X,X^{p-1})$의 image이고 $B_r^{p,q}$�
 
 $$\operatorname{ch}:K^{p+q}(X^p,X^{p-1})\rightarrow h^{p+q}(X^p,X^{p-1})\cong H^p(X^p,X^{p-1};\mathbb{Q})$$
 
-는 단사이고 그 image는 $H^p(X^p,X^{p-1};\mathbb{Z})$이다. $\operatorname{ch}$는 connecting homomorphism과 호환되고, $h$의 connecting homomorphism은 (2)를 통해 cohomology의 connecting homomorphism과 degree에만 의존하는 부호를 제외하고 같다. 따라서 $E_1^{\bullet,q}$와 그 differential $d_1$은 부호를 제외하고
+는 단사이고 그 image는 $H^p(X^p,X^{p-1};\mathbb{Z})$이다. $\operatorname{ch}$는 connecting homomorphism과 호환되고, $h$의 connecting homomorphism은 (2)를 통해 cohomology의 connecting homomorphism과 degree에만 의존하는 부호를 제외하고 같다. 실제로 $h$의 connecting homomorphism은 [§K-이론의 코호몰로지적 구조, ⁋정리 5](/ko/math/k-theory/k_theory_as_cohomology#thm5)의 증명에서와 같이 $X\cup CA$에서 $X$를 한 점으로 보내는 quotient map $X\cup CA\rightarrow\Sigma A$로 정의되는데, cohomology의 connecting homomorphism $\delta$도 suspension isomorphism $a\mapsto a\times s$에 이 map의 pullback을 합성한 것과 부호를 제외하고 같고, $\delta(a\times s)=\pm\delta a\times s$이다. 따라서 $E_1^{\bullet,q}$와 그 differential $d_1$은 부호를 제외하고
 
 $$\cdots\rightarrow H^{p-1}(X^{p-1},X^{p-2};\mathbb{Z})\overset{\delta}{\rightarrow}H^p(X^p,X^{p-1};\mathbb{Z})\overset{\delta}{\rightarrow}H^{p+1}(X^{p+1},X^p;\mathbb{Z})\rightarrow\cdots$$
 
 와 같다. 이 complex의 $p$번째 cohomology가 $H^p(X;\mathbb{Z})$임을 보이면 된다. 위에서 spectral sequence를 구성할 때에는 $K^\ast$의 long exact sequence만을 사용하였으므로, 같은 구성을 $H^\ast(-;\mathbb{Z})$에 적용하면 $E_1^{p,q}=H^{p+q}(X^p,X^{p-1};\mathbb{Z})$이고 $H^{p+q}(X;\mathbb{Z})$로 수렴하는 spectral sequence를 얻는다. 이 경우 $q\neq 0$이면 $E_1^{p,q}=0$이므로 $r\geq 2$에 대하여 $d_r=0$이고, 각각의 $H^p(X;\mathbb{Z})$의 filtration에서 $0$이 아닌 quotient는 $E_\infty^{p,0}=E_2^{p,0}$ 하나뿐이다. 즉 위 complex의 $p$번째 cohomology는 $H^p(X;\mathbb{Z})$이다.
 :::
 
-$q$가 홀수이면 $E_r^{p,q}=0$이므로 짝수 $r$에 대하여 $d_r=0$이고, 처음으로 $0$이 아닐 수 있는 differential은 $d_3:H^p(X;\mathbb{Z})\rightarrow H^{p+3}(X;\mathbb{Z})$이다. Atiyah와 Hirzebruch는 이것이 mod $2$ reduction, Steenrod square $\operatorname{Sq}^2:H^p(X;\mathbb{Z}/2)\rightarrow H^{p+2}(X;\mathbb{Z}/2)$, 그리고 $0\rightarrow\mathbb{Z}\overset{2}{\rightarrow}\mathbb{Z}\rightarrow\mathbb{Z}/2\rightarrow 0$의 connecting homomorphism $H^{p+2}(X;\mathbb{Z}/2)\rightarrow H^{p+3}(X;\mathbb{Z})$의 합성임을 보였다. 특히 $2d_3=0$이다. 더 일반적으로 모든 differential은 유리계수에서 사라진다.
+$q$가 홀수이면 $E_r^{p,q}=0$이므로 짝수 $r$에 대하여 $d_r=0$이고, 처음으로 $0$이 아닐 수 있는 differential은 $d_3:H^p(X;\mathbb{Z})\rightarrow H^{p+3}(X;\mathbb{Z})$이다. Atiyah와 Hirzebruch는 이것이 mod $2$ reduction, [\[대수적 위상수학\] §Eilenberg–MacLane 공간, ⁋정리 12](/ko/math/algebraic_topology/eilenberg_maclane_spaces#thm12)의 $\operatorname{Sq}^2:H^p(X;\mathbb{Z}/2)\rightarrow H^{p+2}(X;\mathbb{Z}/2)$, 그리고 $0\rightarrow\mathbb{Z}\overset{2}{\rightarrow}\mathbb{Z}\rightarrow\mathbb{Z}/2\rightarrow 0$의 connecting homomorphism $H^{p+2}(X;\mathbb{Z}/2)\rightarrow H^{p+3}(X;\mathbb{Z})$의 합성임을 보였다. 특히 $2d_3=0$이다. 더 일반적으로 모든 differential은 유리계수에서 사라진다.
 
 ::: 따름정리 11
 [정리 10](#thm10)의 spectral sequence에서 $r\geq 2$에 대한 $d_r$의 image는 모두 torsion group이다. 특히 $H^\bullet(X;\mathbb{Z})$가 torsion-free이면 $E_2=E_\infty$이고

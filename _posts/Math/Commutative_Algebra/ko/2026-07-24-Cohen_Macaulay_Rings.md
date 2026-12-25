@@ -28,7 +28,7 @@ $$\operatorname{depth}M=\dim M$$
 이 성립하는 것이다. Ring $A$가 자기 자신 위의 module로서 Cohen--Macaulay일 때 $A$를 *Cohen--Macaulay local ring*이라 부른다.
 :::
 
-[§Depth, ⁋따름정리 8](/ko/math/commutative_algebra/depth#cor8){: data-lid="1nig3" }에 의하여 언제나 $\operatorname{depth}M\leq \dim M$이므로, Cohen--Macaulay 조건은 depth가 취할 수 있는 가장 큰 값에 도달한다는 것이다. 가장 단순한 예로 $\dim M=0$인 module은 $\operatorname{depth}M=0$이므로 항상 Cohen--Macaulay이며, 특히 $0$차원 Noetherian local ring은 언제나 Cohen--Macaulay local ring이다. 반대편 극단에서, 뒤에서 보겠지만 regular local ring도 Cohen--Macaulay이다. Cohen--Macaulay 조건이 실패하는 것은 module의 서로 다른 성분이 서로 다른 차원을 가질 때인데, 이를 다음 명제가 정확하게 표현한다.
+[§Depth, ⁋따름정리 8](/ko/math/commutative_algebra/depth#cor8){: data-lid="1nig3" }에 의하여 언제나 $\operatorname{depth}M\leq \dim M$이므로, Cohen--Macaulay 조건은 depth가 취할 수 있는 가장 큰 값에 도달한다는 것이다. 가장 단순한 예로 $\dim M=0$인 module은 $\operatorname{depth}M=0$이므로 항상 Cohen--Macaulay이며, 특히 $0$차원 Noetherian local ring은 언제나 Cohen--Macaulay local ring이다. 반대편 극단에서, 뒤에서 보겠지만 regular local ring도 Cohen--Macaulay이다. Module의 서로 다른 성분이 서로 다른 차원을 가지면 Cohen--Macaulay 조건은 실패하는데, 이는 다음 명제에서 따라온다.
 
 ::: 명제 2
 $M$이 Cohen--Macaulay module이면 임의의 $\mathfrak{p}\in \Ass M$에 대하여 $\dim A/\mathfrak{p}=\dim M$이 성립한다. 특히 $M$의 associated prime은 모두 $\ann M$을 포함하는 minimal prime이며, $M$은 minimal이 아닌 associated prime, 곧 *embedded prime*을 갖지 않는다.
@@ -54,7 +54,7 @@ $$\operatorname{depth}(M/xM)=\operatorname{depth}M-1,\qquad \dim(M/xM)=\dim M-1$
 이 성립한다. 따라서 $\operatorname{depth}M=\dim M$인 것과 $\operatorname{depth}(M/xM)=\dim(M/xM)$인 것이 동치이다.
 :::
 
-Cohen--Macaulay 조건은 depth와 차원이라는 서로 다른 두 언어로 정의되었지만, [§매개계](/ko/math/commutative_algebra/system_of_parameters){: data-lid="he7or" }의 system of parameters를 통해 하나의 단일한 조건으로 다시 쓸 수 있다. 다음 정리가 이 글의 핵심이다.
+Cohen--Macaulay 조건은 depth와 차원이라는 서로 다른 두 언어로 정의되었지만, [§매개계](/ko/math/commutative_algebra/system_of_parameters){: data-lid="he7or" }의 system of parameters를 통해 하나의 단일한 조건으로 다시 쓸 수 있다. 이 글에서 system of parameters는 언제나 $\mathfrak{m}$의 원소들로 이루어진 것을 뜻한다. 다음 정리가 이 글의 핵심이다.
 
 ::: 정리 4
 $M$이 $0$이 아닌 finitely generated $A$-module이고 $\dim M=d$라 하자. 그럼 다음이 모두 동치이다.
@@ -64,7 +64,7 @@ $M$이 $0$이 아닌 finitely generated $A$-module이고 $\dim M=d$라 하자. �
 3. $M$의 모든 system of parameters가 $M$-sequence이다.
 :::
 ::: 증명
-세 번째 조건이 두 번째 조건을 함의하는 것은 system of parameters가 언제나 존재하므로 자명하다. ([§매개계, ⁋명제 6](/ko/math/commutative_algebra/system_of_parameters#prop6){: data-lid="akji1" })
+세 번째 조건이 두 번째 조건을 함의하는 것은 system of parameters가 언제나 존재하므로 자명하다. 실제로 [§매개계, ⁋따름정리 1](/ko/math/commutative_algebra/system_of_parameters#cor1)을 $A/\ann(M)$에 적용하여 얻은 $d$개의 원소들을 $\mathfrak{m}$의 원소들로 lift하면, [§매개계, ⁋명제 6](/ko/math/commutative_algebra/system_of_parameters#prop6){: data-lid="akji1" }의 첫째 결과에 의하여 이들은 $M$의 system of parameters이다.
 
 두 번째 조건이 첫 번째 조건을 함의함을 보이자. $M$의 어떤 system of parameters $x_1,\ldots, x_d\in \mathfrak{m}$이 $M$-sequence라 하자. 이는 $\mathfrak{m}$ 안에 놓인 길이 $d$의 $M$-sequence이므로, 이를 maximal한 것으로 연장하면 $\operatorname{depth}M\geq d$이다. 한편 [§Depth, ⁋따름정리 8](/ko/math/commutative_algebra/depth#cor8){: data-lid="m9f9j" }에 의하여 $\operatorname{depth}M\leq \dim M=d$이므로 $\operatorname{depth}M=d=\dim M$, 곧 $M$은 Cohen--Macaulay이다.
 
@@ -94,7 +94,7 @@ Regular local ring $(A,\mathfrak{m})$의 regular system of parameters는 [§정�
 $A$가 Cohen--Macaulay local ring이고 $x_1,\ldots, x_r\in \mathfrak{m}$이 $A$-sequence이면, $A/(x_1,\ldots, x_r)$는 Cohen--Macaulay local ring이다.
 :::
 ::: 증명
-$r$에 대한 귀납법으로 [명제 3](#prop3){: data-lid="noj9p" }을 반복 적용한다. $x_1$은 $A$-regular이므로 곱하기 $x_1$이 $A$ 위에서 injective이고, [명제 3](#prop3){: data-lid="u9xzg" }에 의하여 $A/x_1A$는 Cohen--Macaulay이다. $x_2,\ldots, x_r$은 $A/x_1A$-sequence이므로 $\overline{x}_2$가 $A/x_1A$ 위에서 injective이고, 같은 논증을 반복하면 $A/(x_1,\ldots, x_r)$가 Cohen--Macaulay임을 얻는다.
+$r$에 대한 귀납법으로 [명제 3](#prop3){: data-lid="noj9p" }을 반복 적용한다. $x_1$은 $A$-regular이므로 곱하기 $x_1$이 $A$ 위에서 injective이고, [명제 3](#prop3){: data-lid="u9xzg" }에 의하여 $A/x_1A$는 $A$-module로서 Cohen--Macaulay이다. [§Depth, ⁋명제 9](/ko/math/commutative_algebra/depth#prop9) 뒤에서 본 것처럼 depth와 차원은 $A$ 위에서 재나 $A/x_1A$ 위에서 재나 같으므로, $A/x_1A$는 Cohen--Macaulay local ring이다. $x_2,\ldots, x_r$은 $A/x_1A$-sequence이므로 $\overline{x}_2$가 $A/x_1A$ 위에서 injective이고, 같은 논증을 반복하면 $A/(x_1,\ldots, x_r)$가 Cohen--Macaulay임을 얻는다.
 :::
 
 특히 regular local ring $(A,\mathfrak{m})$은 [§정칙국소환, ⁋따름정리 1](/ko/math/commutative_algebra/regular_local_rings#cor1){: data-lid="l0xbp" }에 의하여 integral domain이므로, $0$이 아닌 non-unit $f\in \mathfrak{m}$은 항상 $A$-regular이고, 따라서 hypersurface $A/(f)$는 [따름정리 6](#cor6){: data-lid="bzed5" }에 의하여 Cohen--Macaulay이다. 가령 formal power series ring $\mathbb{K}[[\x_1,\ldots,\x_n]]$을 $0$이 아닌 non-unit $f$ 하나로 나눈 $\mathbb{K}[[\x_1,\ldots,\x_n]]/(f)$는 언제나 Cohen--Macaulay local ring이다.
@@ -247,7 +247,7 @@ $$\chi_{\mathfrak{q},A}(n)=\length(A/\mathfrak{q})\binom{n+d-1}{d}$$
 ::: 예시 14
 Field $\mathbb{K}$에 대하여 $A=\mathbb{K}[[t^2,t^3]]$을 $\mathbb{K}[[t]]$의 subring으로 보자. 이는 $\x\mapsto t^2$, $\y\mapsto t^3$을 통해 $\mathbb{K}[[\x,\y]]/(\y^2-\x^3)$과 isomorphic하며, 원점에서 cusp를 갖는 곡선 $\y^2=\x^3$의 complete local ring이다. $A$는 $\mathbb{K}[[t]]$의 subring이므로 integral domain이다. 그 차원을 계산하기 위해 위의 isomorphism $A\cong \mathbb{K}[[\x,\y]]/(\y^2-\x^3)$을 쓰자. $\mathbb{K}[[\x,\y]]$는 $2$차원 regular local ring이고 $\y^2-\x^3$은 이 domain의 $0$이 아닌 non-unit이므로 non-zerodivisor이다. 따라서 [§Depth, ⁋명제 9](/ko/math/commutative_algebra/depth#prop9){: data-lid="006dr" }에 의하여 $\dim A=\dim (\mathbb{K}[[\x,\y]]/(\y^2-\x^3))=\dim \mathbb{K}[[\x,\y]]-1=1$이다. Domain이므로 $t^2\in \mathfrak{m}=(t^2,t^3)A$은 non-zerodivisor이고, 따라서 $\operatorname{depth}A\geq 1=\dim A$가 되어 $A$는 Cohen--Macaulay local ring이다.
 
-이제 $\mathfrak{q}=(t^2)A$를 생각하자. $(t^3)^2=t^6=(t^2)^3$이므로 $t^3\in \sqrt{\mathfrak{q}}$이고 $t^2\in \mathfrak{q}$이므로 $\sqrt{\mathfrak{q}}=\mathfrak{m}$이 되어 $\mathfrak{q}$는 parameter ideal이다. $A$는 $\mathbb{K}$-벡터공간으로서 $\{t^a\mid a\in \{0,2,3,4,\ldots\}\}$을 basis로 가지며, $\mathfrak{q}=t^2A$는 $\{t^b\mid b\in \{2,4,5,6,\ldots\}\}$으로 span되므로, $A/\mathfrak{q}$는 $\{1,t^3\}$을 basis로 갖는다. 즉 $\length(A/\mathfrak{q})=2$이다. $A$가 Cohen--Macaulay이므로 [따름정리 13](#cor13){: data-lid="qqztt" }에 의하여 $e(\mathfrak{q};A)=\length(A/\mathfrak{q})=2$이다.
+이제 $\mathfrak{q}=(t^2)A$를 생각하자. $(t^3)^2=t^6=(t^2)^3$이므로 $t^3\in \sqrt{\mathfrak{q}}$이고 $t^2\in \mathfrak{q}$이므로 $\sqrt{\mathfrak{q}}=\mathfrak{m}$이 되어 $\mathfrak{q}$는 parameter ideal이다. $A$는 $t$의 계수가 $0$인 power series 전체이고, $\mathfrak{q}=t^2A$는 $1,t,t^3$의 계수가 모두 $0$인 power series 전체이므로, $\mathbb{K}$-벡터공간 $A/\mathfrak{q}$는 $\{1,t^3\}$을 basis로 갖는다. 즉 $\length(A/\mathfrak{q})=2$이다. $A$가 Cohen--Macaulay이므로 [따름정리 13](#cor13){: data-lid="qqztt" }에 의하여 $e(\mathfrak{q};A)=\length(A/\mathfrak{q})=2$이다.
 
 대조적으로 [예시 7](#ex7){: data-lid="9qy4g" }의 $B=\mathbb{K}[[\x,\y]]/(\x^2,\x\y)$를 보자. $B$는 $\dim B=1$이지만 $\operatorname{depth}B=0$이라 Cohen--Macaulay가 아니었다. Ideal $\mathfrak{q}=(\y)B$에 대하여 $B/\mathfrak{q}=\mathbb{K}[[\x,\y]]/(\x^2,\x\y,\y)\cong \mathbb{K}[[\x]]/(\x^2)$이 유한한 길이를 가지므로 $\mathfrak{q}$는 parameter ideal이고, $\length(B/\mathfrak{q})=\length(\mathbb{K}[[\x]]/(\x^2))=2$이다. 한편 $\mathfrak{q}^n=(\y^n)B$이고
 

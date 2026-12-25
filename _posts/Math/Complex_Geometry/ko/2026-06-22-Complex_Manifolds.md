@@ -106,7 +106,7 @@ $\mathbb{C}^n$ 자체가 단 하나의 차트 $(\mathbb{C}^n, \id)$로 이루어
 
 $$
 \mathbb{CP}^n = \left( \mathbb{C}^{n+1} \setminus \{0\} \right) \big/ \sim, \qquad
-(z_0, \ldots, z_n) \sim (\lambda z_0, \ldots, \lambda z_n) \ \ (\lambda \in \mathbb{C}^\ast)
+(z_0, \ldots, z_n) \sim (\lambda z_0, \ldots, \lambda z_n) \quad (\lambda \in \mathbb{C}^\ast)
 $$
 
 을 equivalence class $[z_0 : \cdots : z_n]$들의 공간으로 두고, quotient topology를 준다. 각 $i = 0, \ldots, n$에 대하여
@@ -131,7 +131,7 @@ $$
 \left( \frac{w_0}{w_j}, \ldots, \frac{w_{i-1}}{w_j}, \frac{1}{w_j}, \frac{w_{i+1}}{w_j}, \ldots, \widehat{\frac{w_j}{w_j}}, \ldots, \frac{w_n}{w_j} \right)
 $$
 
-이 된다. 각 성분은 $w_k / w_j$ 또는 $1/w_j$ 꼴이고, 정의역 $\varphi_i(U_i \cap U_j) = \{ w \mid w_j \neq 0 \}$에서 분모 $w_j$가 결코 $0$이 아니므로, 모든 성분은 $w$의 holomorphic function이다 (다항식을 영점이 아닌 holomorphic function으로 나눈 것이므로). 따라서 $\varphi_j \circ \varphi_i^{-1}$은 holomorphic이고, 대칭으로 $\varphi_i \circ \varphi_j^{-1}$도 holomorphic이다. 곧 모든 transition function이 biholomorphic이며, $\{(U_i, \varphi_i)\}$는 holomorphic atlas이다. $\mathbb{CP}^n$은 콤팩트 Hausdorff space이므로 (단위구면 $S^{2n+1} \subseteq \mathbb{C}^{n+1}$의 연속 전사상이므로) 콤팩트 complex manifold이다.
+이 된다. 각 성분은 $w_k / w_j$ 또는 $1/w_j$ 꼴이고, 정의역 $\varphi_i(U_i \cap U_j) = \{ w \mid w_j \neq 0 \}$에서 분모 $w_j$가 결코 $0$이 아니므로, 모든 성분은 $w$의 holomorphic function이다 (다항식을 영점이 아닌 holomorphic function으로 나눈 것이므로). 따라서 $\varphi_j \circ \varphi_i^{-1}$은 holomorphic이고, 대칭으로 $\varphi_i \circ \varphi_j^{-1}$도 holomorphic이다. 곧 모든 transition function이 biholomorphic이며, $\{(U_i, \varphi_i)\}$는 holomorphic atlas이다. $\mathbb{CP}^n$은 단위구면 $S^{2n+1} \subseteq \mathbb{C}^{n+1}$의 연속 상이므로 콤팩트하고, compact group $U(1)$의 작용에 의한 $S^{2n+1}$의 quotient space이므로 Hausdorff이다. 따라서 $\mathbb{CP}^n$은 콤팩트 complex manifold이다.
 
 다음 예는 lattice에 의한 quotient로, 모든 차원에서 콤팩트 complex manifold를 만들어내는 또 하나의 표준적인 방법이다.
 
@@ -155,7 +155,7 @@ $$
 
 이다. 평행이동은 holomorphic이므로 모든 transition function이 holomorphic이고, $T$는 complex manifold가 된다. 또한 $T$는 기본영역 (lattice의 closed parallelepiped) 의 연속 전사상이므로 콤팩트하다.
 
-복소차원 $1$의 경우 $T = \mathbb{C}/\Lambda$는 *elliptic curve<sub>타원곡선</sub>*의 복소해석적 모습이며 항상 projective variety로 실현된다. 그러나 차원이 올라가면 사정이 달라진다. 일반적인 lattice $\Lambda \subseteq \mathbb{C}^n$ ($n \geq 2$) 에 대한 복소토러스는 어떠한 $\mathbb{CP}^N$에도 holomorphic하게 embedding되지 않는다. 곧 *비대수적*이다. Projective이 되기 위해서는 lattice가 추가적인 정수 대수적 조건 (Riemann 관계식) 을 만족해야 하는데, 이를 만족하는 lattice는 전체 가운데 measure zero인 부분집합을 이루므로 무작위로 잡은 lattice는 이를 만족하지 않는다. 모든 콤팩트 complex manifold가 대수적이지는 않다는 사실의 가장 손쉬운 출처가 바로 이 복소토러스이다.
+복소차원 $1$의 경우 $T = \mathbb{C}/\Lambda$는 *elliptic curve<sub>타원곡선</sub>*의 복소해석적 모습이며 항상 projective variety로 실현된다. 그러나 차원이 올라가면 사정이 달라진다. Complex manifold가 *algebraic*이라는 것은 이것이 어떤 complex algebraic variety의 점들에 해석적 위상과 해석적 구조를 준 것과 biholomorphic하다는 것이다. 일반적인 lattice $\Lambda \subseteq \mathbb{C}^n$ ($n \geq 2$) 에 대한 복소토러스는 어떠한 $\mathbb{CP}^N$에도 holomorphic하게 embedding되지 않는다. Projective이 되기 위해서는 lattice가 추가적인 정수 조건인 *Riemann 관계식*을 만족해야 하는데, 이 조건의 내용과 이를 만족하는 lattice가 measure zero인 부분집합을 이룬다는 것은 [§Kodaira 매장정리, ⁋예시 14](/ko/math/complex_geometry/kodaira_embedding_theorem#ex14)에서 살펴본다. 한편 algebraic인 복소토러스는 projective라는 것이 알려져 있으며, 우리는 이를 증명 없이 받아들인다. 따라서 $n\geq 2$일 때 일반적인 lattice에 대한 복소토러스는 algebraic이 아니다. 모든 콤팩트 complex manifold가 algebraic이지는 않다는 사실의 가장 손쉬운 출처가 바로 이 복소토러스이다.
 
 복소차원 $1$의 complex manifold에는 따로 이름이 붙는다.
 
@@ -184,7 +184,7 @@ $$
 {% interactive Math/Complex_Geometry/Complex_Manifolds-2 width="24em" alt="U_0의 좌표 z를 끌면 U_1의 좌표 w=1/z가 함께 움직이고, z 둘레의 작은 좌표 격자가 직각을 유지한 채 옮겨지며, 단위원 밖의 z는 단위원 안의 w로 간다" %}
 :::
 
-마지막으로, 가장 풍부한 예시의 출처는 projective algebraic geometry이다. $\mathbb{CP}^N$ 안의 smooth projective algebraic variety, 곧 homogeneous polynomial들의 공통 영점집합으로 정의되고 매끄러움 조건 (Jacobian의 최대 계수) 을 만족하는 부분집합은, 자연스럽게 complex manifold 구조를 물려받는다. 음함수 정리의 holomorphic 버전이 국소적으로 그러한 영점집합을 $\mathbb{C}^k$의 그래프로 펴주기 때문이다. 이렇게 얻는 complex manifold는 정의상 projective이며 따라서 algebraic하다. 앞서 본 복소토러스의 예와 합치면, 콤팩트 complex manifold의 세계는 projective인 것 (대수적) 과 non-projective인 것 (비대수적) 으로 갈린다. 어느 쪽인지를 가르는 기준을 추구하는 것이 복소기하학의 한 주된 동력이다.
+마지막으로, 가장 풍부한 예시의 출처는 projective algebraic geometry이다. $\mathbb{CP}^N$ 안의 smooth projective algebraic variety, 곧 homogeneous polynomial들의 공통 영점집합으로 정의되고 각 점에서 이 polynomial들의 Jacobian의 rank가 codimension과 같은 부분집합은, 자연스럽게 complex manifold 구조를 물려받는다. 음함수 정리의 holomorphic 버전이 국소적으로 그러한 영점집합을 $\mathbb{C}^k$의 그래프로 펴주기 때문이다. 이렇게 얻는 complex manifold는 정의상 projective이며 따라서 algebraic하다. 앞서 본 복소토러스의 예와 합치면, 콤팩트 complex manifold의 세계는 projective인 것과 그렇지 않은 것으로 갈린다. 어느 쪽인지를 가르는 기준을 추구하는 것이 복소기하학의 한 주된 동력이다.
 
 ## 복소정칙접공간
 
@@ -228,12 +228,12 @@ $$
 T_p M \otimes_{\mathbb{R}} \mathbb{C} = T_p^{1,0} M \oplus T_p^{0,1} M
 $$
 
-이 성립하고, 양변은 각각 복소차원 $n$이다. 이 분해가 좌표 선택에 무관하다는 것, 곧 다른 holomorphic coordinates로 바꾸어도 같은 부분공간을 얻는다는 것은 transition function이 holomorphic이라는 사실 ($\partial/\partial \bar{z}'_k$가 $\partial/\partial \bar{z}_j$들만의 일차결합으로 표현됨) 에서 나온다. 이 부분공간들을 본질적으로 규정하는 관점, 곧 복소구조에서 유도되는 endomorphism $J$의 $\pm i$-고유공간으로 보는 관점이 있다. $T_p^{1,0}M$은 정확히 $+i$-고유공간이고 $T_p^{0,1}M$은 $-i$-고유공간이다. 이 구조적 시각에서 $(p,q)$형 분해로 나아가는 일반론은 거의 복소구조를 다루는 글의 몫으로 남긴다.
+이 성립하고, 우변의 두 성분은 각각 복소차원 $n$이다. 이 분해가 좌표 선택에 무관하다는 것, 곧 다른 holomorphic coordinates로 바꾸어도 같은 부분공간을 얻는다는 것은 transition function이 holomorphic이라는 사실 ($\partial/\partial \bar{z}'_k$가 $\partial/\partial \bar{z}_j$들만의 일차결합으로 표현됨) 에서 나온다. 이 부분공간들을 본질적으로 규정하는 관점, 곧 복소구조에서 유도되는 endomorphism $J$의 $\pm i$-고유공간으로 보는 관점이 있다. $T_p^{1,0}M$은 정확히 $+i$-고유공간이고 $T_p^{0,1}M$은 $-i$-고유공간이다. 이 구조적 시각에서 $(p,q)$형 분해로 나아가는 일반론은 거의 복소구조를 다루는 글의 몫으로 남긴다.
 
 Holomorphic tangent space들이 점마다 매끄럽게 (실은 holomorphic하게) 변하면 다발을 이룬다.
 
 ::: 정의 11
-Complex manifold $M$ 위의 *holomorphic tangent bundle<sub>정칙접다발</sub>* $T^{1,0} M$은 각 점 $p$에서의 fiber가 $T_p^{1,0} M$인 복소 vector bundle이다. 그 dual bundle을 *holomorphic cotangent bundle<sub>정칙여접다발</sub>* $(T^{1,0}M)^\ast$이라 하고, 그 holomorphic section 전체를 $\Omega^1_{\mathrm{hol}}(M)$으로 적어 *holomorphic 1-form<sub>정칙 1-형식</sub>*들의 공간이라 한다.
+Complex manifold $M$ 위의 *holomorphic tangent bundle<sub>정칙접다발</sub>* $T^{1,0} M$은 각 점 $p$에서의 fiber가 $T_p^{1,0} M$인 complex vector bundle이다. 두 holomorphic coordinate $z_j$와 $w_k$에 대하여 $\partial/\partial z_j=\sum_k(\partial w_k/\partial z_j)\partial/\partial w_k$이므로, 국소 frame $\partial/\partial z_1,\ldots,\partial/\partial z_n$들 사이의 transition matrix는 holomorphic function을 성분으로 갖는다. 이와 같이 transition matrix들이 holomorphic인 국소 frame들이 주어진 complex vector bundle을 *holomorphic vector bundle*이라 하고, 이 frame들에 대한 계수가 holomorphic인 section을 *holomorphic section*이라 한다. $T^{1,0}M$의 dual bundle을 *holomorphic cotangent bundle<sub>정칙여접다발</sub>* $(T^{1,0}M)^\ast$이라 하고, 그 holomorphic section 전체를 $\Omega^1_{\mathrm{hol}}(M)$으로 적어 *holomorphic 1-form<sub>정칙 1-형식</sub>*들의 공간이라 한다.
 :::
 
 Cotangent bundle의 구성은 smooth 경우의 추상적 다발 functor 구성을 ([\[미분다양체\] §접다발과 여접다발, ⁋정의 7](/ko/math/manifolds/tangent_and_cotangent_bundles#def7){: data-lid="qm99v" }) holomorphic 범주에서 반복한 것이다. 국소좌표에서 $\partial/\partial z_j$의 쌍대 기저가 $\dd{z_j}$이고 $\partial/\partial \bar{z}_j$의 쌍대 기저가 $\dd{\bar{z}_j}$이며,
@@ -242,7 +242,7 @@ $$
 \dd{z_j} = \dd{x_j} + i\dd{y_j}, \qquad \dd{\bar{z}_j} = \dd{x_j} - i\dd{y_j}
 $$
 
-이다. Holomorphic 1-form은 국소적으로 $\sum_j f_j\dd{z_j}$ 꼴로 적히되 계수 $f_j$가 holomorphic인 형식이다. $\dd{\bar{z}_j}$ 항이 없다는 점이 핵심이며, 이는 holomorphicity가 antiholomorphic 방향의 부재로 표현된다는 [정의 2](#def2){: data-lid="cbhdd" } 직후의 Cauchy–Riemann 조건과 정확히 같은 내용이다. $\Omega^1_{\mathrm{hol}}$을 비롯한 holomorphic forms의 미분과 cohomology는 다음 글들에서 본격적으로 다룬다.
+이다. Holomorphic 1-form은 국소적으로 $\sum_j f_j\dd{z_j}$ 꼴로 적히되 계수 $f_j$가 holomorphic인 형식이다. 여기에는 서로 다른 두 조건이 들어 있다. $\dd{\bar{z}_j}$ 항이 없다는 것은 이 형식이 각 점에서 $T_p^{0,1}M$ 위에서 소멸한다는 점별 조건이고, 계수 $f_j$가 holomorphic이라는 것은 [정의 2](#def2){: data-lid="cbhdd" } 직후의 Cauchy–Riemann 조건 $\partial f_j/\partial\bar{z}_k=0$이다. 가령 $\bar{z}_1\dd{z_1}$은 첫째 조건만을 만족한다. $\Omega^1_{\mathrm{hol}}$을 비롯한 holomorphic forms의 미분과 cohomology는 다음 글들에서 본격적으로 다룬다.
 
 ## 콤팩트 복소다양체와 최대원리
 
@@ -256,7 +256,7 @@ $U \subseteq \mathbb{C}^n$이 connected open set이고 $f : U \rightarrow \mathb
 $\lvert f \rvert$가 $a$에서 국소 최댓값을 가진다고 하자. $a$를 지나는 임의의 복소 직선
 
 $$
-\ell_v(\zeta) = a + \zeta v, \qquad v \in \mathbb{C}^n,\ \zeta \in \mathbb{C}
+\ell_v(\zeta) = a + \zeta v, \qquad v \in \mathbb{C}^n, \zeta \in \mathbb{C}
 $$
 
 을 생각하면, $\zeta$가 $0$ 근방에서 움직일 때 $g_v(\zeta) = f(a + \zeta v)$는 한 변수 holomorphic function이다 (holomorphic map $\zeta \mapsto a + \zeta v$와 $f$의 합성). $\lvert f \rvert$가 $a$에서 국소 최댓값을 가지므로, 공 $B(a, \varepsilon) \subseteq U$를 충분히 작게 잡아 그 위에서 $\lvert f \rvert \leq \lvert f(a) \rvert$가 되게 할 수 있다. 단위벡터 $v$ ($\lvert v \rvert = 1$) 에 대하여 $g_v(\zeta) = f(a + \zeta v)$는 원판 $\lvert \zeta \rvert < \varepsilon$에서 정의된 한 변수 holomorphic function이고, 그 위에서 $\lvert g_v(\zeta) \rvert \leq \lvert f(a) \rvert = \lvert g_v(0) \rvert$이므로 $\lvert g_v \rvert$가 interior point $\zeta = 0$에서 최댓값을 가진다. 한 변수 최대절대값 원리에 의해 $g_v$는 원판 $\lvert \zeta \rvert < \varepsilon$ 전체에서 상수 $f(a)$이다. 이제 임의의 $b \in B(a, \varepsilon)$에 대하여, $b \neq a$이면 $v = (b - a)/\lvert b - a \rvert$, $\zeta_0 = \lvert b - a \rvert < \varepsilon$로 두어 $f(b) = g_v(\zeta_0) = f(a)$이고 $b = a$이면 자명하므로, $f$는 공 $B(a, \varepsilon)$ 전체에서 상수값 $f(a)$를 가진다.
@@ -267,7 +267,7 @@ $$
 S = \{ z \in U \mid f \text{가 } z \text{의 한 근방에서 상수 } f(a) \}
 $$
 
-를 두면, $S$는 정의상 열려 있고 $a \in S$이므로 공집합이 아니다. $S$가 닫혀 있음을 보이자. $z_0 \in U$가 $S$의 limit point라 하자. $f$는 holomorphic이므로 ([정의 1](#def1){: data-lid="8hi4g" } 직후에서 언급한 해석성에 의해) $z_0$의 한 다중원판 근방에서 수렴 멱급수로 전개된다. $S$의 점들이 $z_0$에 집적하고 그 위에서 $f - f(a)$가 항등적으로 $0$이므로, 멱급수의 모든 계수가 $0$이 되어 $f \equiv f(a)$가 $z_0$의 근방에서 성립한다. 따라서 $z_0 \in S$이고 $S$는 닫혀 있다. $U$가 connected이므로 $S = U$, 곧 $f$는 $U$에서 상수이다.
+를 두면, $S$는 정의상 열려 있고 $a \in S$이므로 공집합이 아니다. $S$가 닫혀 있음을 보이자. $z_0 \in U$가 $S$의 limit point라 하자. $f$는 holomorphic이므로 ([정의 1](#def1){: data-lid="8hi4g" } 직후에서 언급한 해석성에 의해) $z_0$의 한 다중원판 근방에서 수렴 멱급수로 전개된다. $S$의 각 점에서 $f$는 그 근방에서 상수 $f(a)$이므로, $S$ 위에서 $f=f(a)$이고 $f$의 모든 양의 차수의 편미분은 $0$이다. $f$와 그 편미분들은 연속이므로 $S$의 limit point인 $z_0$에서도 같은 식이 성립한다. $z_0$에서의 멱급수의 계수는 $z_0$에서의 편미분들로 정해지므로 상수항 $f(a)$를 제외한 모든 계수가 $0$이고, $f \equiv f(a)$가 $z_0$의 근방에서 성립한다. 따라서 $z_0 \in S$이고 $S$는 닫혀 있다. $U$가 connected이므로 $S = U$, 곧 $f$는 $U$에서 상수이다.
 :::
 
 증명에서 본 두 단계, 곧 직선으로 잘라 한 변수 최대원리를 쓰는 단계와 연결성으로 국소 상수성을 전역으로 퍼뜨리는 단계는, manifold 위에서 그대로 재활용된다. Manifold에는 전역 좌표가 없으므로 직선 대신 차트를 쓰지만, 논리의 골격은 동일하다. 이를 위해 차트로 옮긴 국소 상수성을 준비해 둔다.
@@ -287,7 +287,7 @@ $$
 
 먼저 $S \neq \emptyset$을 보인다. $\lvert f \rvert$가 $p$에서 전역 최댓값을 가지므로, $p$를 포함하는 차트 $(U, \varphi)$를 잡아 $U$를 connected로 택하면, $g = f \circ \varphi^{-1} : \varphi(U) \rightarrow \mathbb{C}$는 holomorphic이고 $\lvert g \rvert$가 interior point $\varphi(p)$에서 (적어도 국소) 최댓값을 가진다. [명제 12](#prop12){: data-lid="lzptz" }에 의해 $g$는 connected open set $\varphi(U)$에서 상수이므로 $f$는 $U$에서 상수이고, 따라서 $p \in S$이다.
 
-다음으로 $S$가 닫혀 있음을 보인다. $q_0 \in M$이 $S$의 limit point라 하자. $q_0$를 포함하는 connected chart $(V, \psi)$를 잡으면 $h = f \circ \psi^{-1} : \psi(V) \rightarrow \mathbb{C}$는 holomorphic이다. $S$의 한 점 $q_1 \in V \cap S$가 존재하고, $f$는 $q_1$의 근방에서 상수 $c = f(q_1)$이다. 그러면 $h - c$는 $\psi(V)$의 한 열린 부분집합 ($q_1$의 근방의 상) 에서 항등적으로 $0$이다. [명제 12](#prop12){: data-lid="i7ty6" }의 증명에서 쓴 해석성 논법에 의해, holomorphic function $h - c$가 connected open set $\psi(V)$의 어떤 열린 부분집합에서 소멸하면 $\psi(V)$ 전체에서 소멸한다. 따라서 $f \equiv c$가 $V$에서 성립하고, 특히 $q_0$의 근방에서 $f$가 상수이므로 $q_0 \in S$이다.
+다음으로 $S$가 닫혀 있음을 보인다. $q_0 \in M$이 $S$의 limit point라 하자. $q_0$를 포함하는 connected chart $(V, \psi)$를 잡으면 $h = f \circ \psi^{-1} : \psi(V) \rightarrow \mathbb{C}$는 holomorphic이다. $S$의 한 점 $q_1 \in V \cap S$가 존재하고, $f$는 $q_1$의 근방에서 상수 $c = f(q_1)$이다. 그러면 $h - c$는 $\psi(V)$의 한 열린 부분집합 ($q_1$의 근방의 상) 에서 항등적으로 $0$이다. 이제 $h-c$가 근방에서 항등적으로 $0$인 $\psi(V)$의 점들의 집합은 정의상 열려 있고 공집합이 아니며, 그 limit point에서는 $h-c$와 그 모든 편미분이 연속성에 의해 $0$이므로 [명제 12](#prop12){: data-lid="i7ty6" }의 증명에서와 같이 멱급수를 보면 닫혀 있기도 하다. $\psi(V)$가 connected이므로 $h-c$는 $\psi(V)$ 전체에서 소멸한다. 따라서 $f \equiv c$가 $V$에서 성립하고, 특히 $q_0$의 근방에서 $f$가 상수이므로 $q_0 \in S$이다.
 
 이로써 $S$는 비어 있지 않고 열려 있으며 닫혀 있다. $M$이 connected이므로 $S = M$이고, $f$는 $M$ 전체에서 (한 근방마다 상수이며 connected이므로) 상수이다.
 :::
@@ -302,7 +302,7 @@ $M$이 콤팩트 connected complex manifold이면, $M$ 위의 모든 holomorphic
 $f \in \mathcal{O}(M)$이라 하자. $f$는 holomorphic이므로 연속이고, 따라서 $\lvert f \rvert : M \rightarrow \mathbb{R}$은 연속함수이다. $M$이 콤팩트이므로 연속함수 $\lvert f \rvert$는 $M$의 어떤 점 $p$에서 전역 최댓값을 가진다. $M$이 connected이므로 [명제 13](#prop13){: data-lid="t99lf" }에 의해 $f$는 $M$에서 상수이다. $f$가 임의의 holomorphic function이었으므로 $\mathcal{O}(M)$의 모든 원소는 상수이고, 상수함수는 모두 holomorphic이므로 $\mathcal{O}(M) = \mathbb{C}$이다.
 :::
 
-이 정리는 complex manifold와 미분다양체의 차이를 한눈에 보여준다. Smooth manifold에서는 partition of unity로 만든 함수들 덕분에 $C^\infty(M)$이 언제나 무한차원으로 풍부하지만, 콤팩트 complex manifold에서는 전역 holomorphic function이 상수밖에 없다. 전역 holomorphic function으로는 점을 구별조차 할 수 없으므로, 콤팩트 complex manifold의 기하를 들여다보려면 함수 대신 더 유연한 대상, 곧 holomorphic 다발의 section이나 전역 유리형 함수를 동원해야 한다. 충분히 많은 section을 모아 $\mathbb{CP}^N$으로의 embedding을 줄 수 있는가 하는 물음이 자연스럽게 떠오르며, 이것이 사영성과 대수성을 가르는 기준으로 이어진다. 앞서 본 복소토러스의 비대수성 ([예시 7](#ex7){: data-lid="5za08" }) 도 정확히 이 section들의 부족으로 설명된다.
+이 정리는 complex manifold와 미분다양체의 차이를 한눈에 보여준다. Smooth manifold에서는 partition of unity로 만든 함수들 덕분에 $C^\infty(M)$이 언제나 무한차원으로 풍부하지만, 콤팩트 complex manifold에서는 전역 holomorphic function이 상수밖에 없다. 전역 holomorphic function으로는 점을 구별조차 할 수 없으므로, 콤팩트 complex manifold의 기하를 들여다보려면 함수 대신 더 유연한 대상, 곧 holomorphic 다발의 section이나 전역 유리형 함수를 동원해야 한다. 충분히 많은 section을 모아 $\mathbb{CP}^N$으로의 embedding을 줄 수 있는가 하는 물음이 자연스럽게 떠오르며, 이것이 사영성을 가르는 기준으로 이어진다. 앞서 본 복소토러스의 비대수성 ([예시 7](#ex7){: data-lid="5za08" }) 도 정확히 이 section들의 부족으로 설명된다.
 
 ---
 

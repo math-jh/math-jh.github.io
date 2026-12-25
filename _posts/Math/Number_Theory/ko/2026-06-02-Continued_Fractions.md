@@ -29,7 +29,7 @@ $$[a_0;a_1,\ldots,a_n]=a_0+\frac{1}{[a_1;a_2,\ldots,a_n]}$$
 
 정의에 의하여 $[a_0;\ldots,a_{k-1},a_k,t]=[a_0;\ldots,a_{k-1},a_k+1/t]$이다. 이후 $a_0$은 임의의 정수, $a_1,a_2,\ldots$는 항상 양의 정수로 둔다.
 
-유클리드 호제법과의 관계는 다음과 같다. 유리수 $x=a/b$ ($b>0$)에 대하여 $x_0=x$로 두고 $x_k$가 정수가 아닐 때까지
+유클리드 호제법과의 관계는 다음과 같다. 유리수 $x=a/b$ ($b>0$)에 대하여 $x_0=x$로 두고 $x_k$가 정수가 될 때까지
 
 $$a_k=\lfloor x_k\rfloor,\qquad x_{k+1}=\frac{1}{x_k-a_k}$$
 
@@ -133,7 +133,7 @@ $\alpha=r/s$ ($s\ge1$)이라 하자. $\alpha\ne c_k$이므로 정수 $rq_k-sp_k$
 
 $$\alpha-c_k=\frac{(-1)^k}{q_k(x_{k+1}q_k+q_{k-1})}$$
 
-이다. 또 $\alpha=[b_0;b_1,\ldots]$ ($b_0\in\mathbb{Z}$, $b_i\ge1$)이면 $b_i=a_i$이다. 즉 무리수의 무한 연분수 표현은 유일하다.
+이다. 또 $\alpha=[b_0;b_1,\ldots]$ ($b_0\in\mathbb{Z}$, $b_i\ge1$)이면 $b_i=a_i$이다. 즉 무리수의 무한 연분수 표현은 유일하다. 이 $x_k$들을 $\alpha$의 *완전 몫<sub>complete quotient</sub>*이라 부른다.
 :::
 
 ::: 증명
@@ -183,7 +183,7 @@ $\alpha$가 무리수이고 정수 $p,q$ ($q\ge1$)가 $\lvert\alpha-p/q\rvert<1/
 :::
 
 ::: 증명
-$p/q$를 기약분수로 바꾸면 $q$는 작아지고 부등식은 더 강해지므로 $\gcd(p,q)=1$이라 가정한다. $q_0=1\le q$이고 $q_k\to\infty$이므로 $q_k\le q<q_{k+1}$인 $k$가 있다. [정리 6](#thm6){: data-lid="mpwyl" }에 의하여 $\lvert q_k\alpha-p_k\rvert\le\lvert q\alpha-p\rvert<1/(2q)$이고, 따라서 $\lvert\alpha-p_k/q_k\rvert<1/(2qq_k)$이다.
+$p/q$를 기약분수로 바꾸면 $q$는 작아지고 $1/(2q^2)$은 커지므로 부등식이 그대로 성립한다. 따라서 $\gcd(p,q)=1$이라 가정한다. $q_0=1\le q$이고 $q_k\to\infty$이므로 $q_k\le q<q_{k+1}$인 $k$가 있다. [정리 6](#thm6){: data-lid="mpwyl" }에 의하여 $\lvert q_k\alpha-p_k\rvert\le\lvert q\alpha-p\rvert<1/(2q)$이고, 따라서 $\lvert\alpha-p_k/q_k\rvert<1/(2qq_k)$이다.
 
 $p/q\ne p_k/q_k$라 가정하면 $pq_k-p_kq$가 $0$이 아닌 정수이므로 $\lvert p/q-p_k/q_k\rvert\ge1/(qq_k)$이다. 한편 삼각부등식에서
 
@@ -192,17 +192,17 @@ $$\frac{1}{qq_k}\le\left\lvert\frac pq-\alpha\right\rvert+\left\lvert\alpha-\fra
 이므로 $1/(2qq_k)<1/(2q^2)$, 즉 $q<q_k$가 되어 $q_k\le q$에 모순이다. 따라서 $p/q=p_k/q_k$이다.
 :::
 
-상수 $1/2$은 줄일 수 없다. 오차가 $1/q^2$ 미만이라는 조건만으로는 점근분수임이 보장되지 않기 때문이다.
+상수 $1/2$을 $1$로 바꿀 수는 없다. 오차가 $1/q^2$ 미만이라는 조건만으로는 점근분수임이 보장되지 않는다.
 
 ::: 예시 9
-$\sqrt2=[1;\overline{2}]$의 점근분수는 $1, 3/2, 7/5, 17/12,\ldots$이다. 분수 $4/3$은 점근분수가 아니지만 $4/3<\sqrt2<17/12=(4/3+3/2)/2$이므로 $3/2$보다 $\sqrt2$에 가깝고, $\sqrt2<13/9=4/3+1/9$이므로 $\lvert\sqrt2-4/3\rvert<1/3^2$이다. 이 값은 $1/(2\cdot3^2)$보다는 크다($\sqrt2>25/18$이 아니라 $\sqrt2<25/18$이므로 $\lvert\sqrt2-4/3\rvert>1/18$).
+$\sqrt2=[1;\overline{2}]$의 점근분수는 $1, 3/2, 7/5, 17/12,\ldots$이다. 분수 $4/3$은 점근분수가 아니지만 $4/3<\sqrt2<17/12=(4/3+3/2)/2$이므로 $3/2$보다 $\sqrt2$에 가깝고, $\sqrt2<13/9=4/3+1/9$이므로 $\lvert\sqrt2-4/3\rvert<1/3^2$이다. 이 값은 $1/(2\cdot3^2)$보다는 크다($\sqrt2>25/18=4/3+1/18$이므로 $\lvert\sqrt2-4/3\rvert>1/18$).
 :::
 
 따라서 [정리 6](#thm6){: data-lid="2jdv4" }은 점근분수가 분모가 작은 쪽의 모든 유리수보다 가깝다는 것을 말할 뿐, 그런 성질을 갖는 분수가 점근분수뿐이라는 것은 아니다. 점근분수와 점근분수 사이에 끼는 분수 $(p_{k-1}+jp_k)/(q_{k-1}+jq_k)$ ($1\le j<a_{k+1}$)도 이 성질을 가질 수 있고, [예시 9](#ex9){: data-lid="r6iup" }의 $4/3=(p_0+p_1)/(q_0+q_1)$이 그 경우이다.
 
 ## 순환연분수와 이차무리수
 
-정수 계수 이차 polynomial의 무리수 근을 *이차무리수<sub>quadratic irrational</sub>*라 한다. 무한 연분수가 어느 항부터 반복되면, 즉 $a_{i+l}=a_i$ ($i\ge m$)인 $m,l\ge 1$이 있으면 이를 *순환연분수*라 하고 $[a_0;\ldots,a_{m-1},\overline{a_m,\ldots,a_{m+l-1}}]$로 적는다. $m=0$인 경우를 순수 순환이라 부른다.
+정수 계수 이차 polynomial의 무리수 근을 *이차무리수<sub>quadratic irrational</sub>*라 한다. 무한 연분수가 어느 항부터 반복되면, 즉 $a_{i+l}=a_i$ ($i\ge m$)인 $m\ge0$, $l\ge 1$이 있으면 이를 *순환연분수*라 하고 $[a_0;\ldots,a_{m-1},\overline{a_m,\ldots,a_{m+l-1}}]$로 적는다. $m=0$인 경우를 순수 순환이라 부른다.
 
 ::: 정리 10 (Euler)
 순환연분수의 값은 이차무리수이다.
@@ -259,7 +259,7 @@ $\omega=a_0+\sqrt d$로 두고 $\mathbb{Q}(\sqrt d)$의 켤레를 $z\mapsto z'$�
 
 (3) 전개의 형태. $\lfloor\omega\rfloor=2a_0$이고 $x_1(\omega)=1/(\omega-2a_0)=1/(\sqrt d-a_0)=x_1(\sqrt d)$이므로 $\omega$의 전개는 $[2a_0;a_1,a_2,\ldots]$이다. (2)에서 $\omega=[\overline{b_0;b_1,\ldots,b_{l-1}}]$ ($b_0=2a_0$, $b_i=a_i$)이고, $\sqrt d=\omega-a_0$이므로 $\sqrt d=[a_0;\overline{a_1,\ldots,a_{l-1},2a_0}]$이다.
 
-(4) 대칭성. $b$의 점근분수 분자·분모로 $N=\begin{pmatrix}p&p'\\q&q'\end{pmatrix}=\begin{pmatrix}P_{l-1}&P_{l-2}\\Q_{l-1}&Q_{l-2}\end{pmatrix}$을 두면 $\omega=[b_0;\ldots,b_{l-1},\omega]$에서 $\omega=(p\omega+p')/(q\omega+q')$이므로
+(4) 대칭성. $-1/\omega'=1/(\sqrt d-a_0)=x_1(\sqrt d)$이므로, $-1/\omega'$이 순환마디를 뒤집은 연분수와 같음을 보이면 된다. $b$의 점근분수 분자·분모로 $N=\begin{pmatrix}p&p'\\q&q'\end{pmatrix}=\begin{pmatrix}P_{l-1}&P_{l-2}\\Q_{l-1}&Q_{l-2}\end{pmatrix}$을 두면 $\omega=[b_0;\ldots,b_{l-1},\omega]$에서 $\omega=(p\omega+p')/(q\omega+q')$이므로
 
 $$q\omega^2+(q'-p)\omega-p'=0\qquad(\mathrm{E}_1)$$
 

@@ -36,7 +36,7 @@ Gauss curvature을 두 기본형식의 좌표 표현으로 적으면 고전적 �
 
 $$\mathrm{I} = \begin{pmatrix} E & F \\ F & G \end{pmatrix}, \qquad \mathrm{II} = \begin{pmatrix} L & M \\ M & N \end{pmatrix}$$
 
-로 적자. 여기서 $E = \langle \mathbf{x}_u, \mathbf{x}_u\rangle$, $F = \langle \mathbf{x}_u, \mathbf{x}_v\rangle$, $G = \langle \mathbf{x}_v, \mathbf{x}_v\rangle$이고 $L = \langle \mathrm{II}(\partial_u, \partial_u), \nu\rangle$ 등이다.
+로 적자. 여기서 $E = \langle \mathbf{x}_u, \mathbf{x}_u\rangle$, $F = \langle \mathbf{x}_u, \mathbf{x}_v\rangle$, $G = \langle \mathbf{x}_v, \mathbf{x}_v\rangle$이고 $L = \langle \mathrm{II}(\partial_u, \partial_u), \nu\rangle$ 등이다. $L, M, N$은 고전적인 표기를 따른 것으로, 성분 $M = \langle \mathrm{II}(\partial_u, \partial_v), \nu\rangle$은 곡면 $M$과 다른 것이다.
 
 ::: 명제 2
 위 표기에서 곡면 $M \subseteq \mathbb{R}^3$의 Gauss curvature은
@@ -81,7 +81,7 @@ $$0 = \langle R(e_1, e_2) e_2, e_1\rangle + \langle \mathrm{II}(e_1, e_2), \math
 
 $$\langle R(e_1, e_2) e_2, e_1\rangle = \langle \mathrm{II}(e_1, e_1), \mathrm{II}(e_2, e_2)\rangle - \lvert \mathrm{II}(e_1, e_2)\rvert^2$$
 
-이다. 이제 우변을 shape operator로 다시 쓴다. Codimension이 $1$이므로 모든 제2기본형식 값은 단위 법벡터 $\nu$의 스칼라배이고, Weingarten 방정식에 의해 $\langle \mathrm{II}(e_i, e_j), \nu\rangle = \langle S(e_i), e_j\rangle =: h_{ij}$이다. 그러면 $\mathrm{II}(e_i, e_j) = h_{ij} \nu$이고 $\lvert \nu\rvert = 1$이므로
+이다. 이제 우변을 shape operator로 다시 쓴다. Codimension이 $1$이므로 모든 제2기본형식 값은 단위 법벡터 $\nu$의 스칼라배이고, Weingarten 방정식에 의해 $\langle \mathrm{II}(e_i, e_j), \nu\rangle = \langle S(e_i), e_j\rangle =: h_{ij}$이다. 그럼 $\mathrm{II}(e_i, e_j) = h_{ij} \nu$이고 $\lvert \nu\rvert = 1$이므로
 
 $$\langle \mathrm{II}(e_1, e_1), \mathrm{II}(e_2, e_2)\rangle - \lvert \mathrm{II}(e_1, e_2)\rvert^2 = h_{11} h_{22} - h_{12}^2 = \det[h_{ij}]$$
 
@@ -101,7 +101,15 @@ $$\langle R(e_1, e_2) e_2, e_1\rangle = K$$
 
 $$K = \frac{\det \begin{pmatrix} -\frac{1}{2} E_{vv} + F_{uv} - \frac{1}{2} G_{uu} & \frac{1}{2} E_u & F_u - \frac{1}{2} E_v \\ F_v - \frac{1}{2} G_u & E & F \\ \frac{1}{2} G_v & F & G \end{pmatrix} - \det \begin{pmatrix} 0 & \frac{1}{2} E_v & \frac{1}{2} G_u \\ \frac{1}{2} E_v & E & F \\ \frac{1}{2} G_u & F & G \end{pmatrix}}{(EG - F^2)^2}$$
 
-이다. 우변에 제2기본형식 $L, M, N$이 전혀 나타나지 않는다는 점이 Theorema Egregium을 좌표 차원에서 다시 확인해 준다. 직교 매개화 ($F = 0$)에서는 이 식이 훨씬 간단해져
+이다. 이를 얻으려면 $\nu = (\mathbf{x}_u \times \mathbf{x}_v)/\sqrt{EG - F^2}$에서 $L = \det(\mathbf{x}_{uu}, \mathbf{x}_u, \mathbf{x}_v)/\sqrt{EG - F^2}$ 등을 [명제 2](#prop2)에 대입한다. 그럼
+
+$$(EG - F^2)^2 K = \det(\mathbf{x}_{uu}, \mathbf{x}_u, \mathbf{x}_v) \det(\mathbf{x}_{vv}, \mathbf{x}_u, \mathbf{x}_v) - \det(\mathbf{x}_{uv}, \mathbf{x}_u, \mathbf{x}_v)^2$$
+
+이고, 우변의 각 곱은 벡터들의 내적을 성분으로 하는 행렬의 행렬식이다. $\langle \mathbf{x}_{uu}, \mathbf{x}_u\rangle = E_u/2$, $\langle \mathbf{x}_{uu}, \mathbf{x}_v\rangle = F_u - E_v/2$ 등에 의해 $(1, 1)$-성분을 제외한 성분은 위 식의 두 행렬과 같다. 두 행렬에서 $(1, 1)$-성분의 cofactor는 모두 $EG - F^2$이므로 $(1, 1)$-성분의 차만 결과에 영향을 주며, 그 차는
+
+$$\langle \mathbf{x}_{uu}, \mathbf{x}_{vv}\rangle - \langle \mathbf{x}_{uv}, \mathbf{x}_{uv}\rangle = \partial_v \langle \mathbf{x}_{uu}, \mathbf{x}_v\rangle - \partial_u \langle \mathbf{x}_{uv}, \mathbf{x}_v\rangle = -\frac{1}{2} E_{vv} + F_{uv} - \frac{1}{2} G_{uu}$$
+
+이다. Brioschi 공식의 우변에 제2기본형식 $L, M, N$이 전혀 나타나지 않는다는 점이 Theorema Egregium을 좌표 차원에서 다시 확인해 준다. 직교 매개화 ($F = 0$)에서는 이 식이 훨씬 간단해져
 
 $$K = -\frac{1}{2\sqrt{EG}}\left( \partial_u \frac{G_u}{\sqrt{EG}} + \partial_v \frac{E_v}{\sqrt{EG}} \right)$$
 
@@ -136,7 +144,7 @@ $$K_M(p) = \langle R(e_1, e_2) e_2, e_1\rangle = \langle R'(\varphi_\ast e_1, \v
 
 [따름정리 6](#cor6){: data-lid="hahth" }은 지도제작이 본질적으로 안고 있는 왜곡의 수학적 근원이다. 구면인 지구의 한 조각을 평면 지도 위에 옮기는 어떤 방법도 모든 거리를 동시에 보존할 수는 없으며, 따라서 면적, 각도, 거리 가운데 적어도 하나는 반드시 왜곡된다. Mercator 도법은 각도를 보존하는 대신 고위도의 면적을 크게 부풀리고, 정적 도법은 면적을 보존하는 대신 모양을 일그러뜨린다. 어느 경우에도 Gauss curvature $1$과 $0$의 불일치를 등거리로 메울 수는 없기 때문에 완벽한 평면 지도는 존재하지 않는다.
 
-반대로 Gauss curvature이 $0$인 곡면은 평면으로 펼칠 수 있다. 원기둥과 원뿔은 한 principal curvature가 $0$이어서 $K \equiv 0$이고, 실제로 종이를 휘어 만들 수 있으므로 평면의 일부와 국소 등거리이다. 이런 곡면을 *developable surface<sub>전개가능 곡면</sub>*라 부른다. Theorema Egregium은 이처럼 어떤 곡면이 평면으로 전개 가능한지를 외재적 모양이 아니라 내재적 곡률 $K$가 가른다는 사실을 분명히 한다.
+반대로 Gauss curvature이 항등적으로 $0$인 곡면은 국소적으로 평면으로 펼칠 수 있다. $2$차원에서 $R$은 [§리만 곡률, ⁋명제 5](/ko/math/riemannian_geometry/curvature#prop5)의 대칭성에 의해 $\langle R(e_1, e_2) e_2, e_1\rangle = K$로 결정되므로, $K \equiv 0$이면 $R \equiv 0$이다. 그럼 한 점의 orthonormal basis를 parallel transport하여 얻은 local frame $(E_1, E_2)$은 [§레비-치비타 접속, ⁋명제 10](/ko/math/riemannian_geometry/Levi-Civita_connection#prop10)에 의해 orthonormal이고, [§리만 곡률, ⁋정의 6](/ko/math/riemannian_geometry/curvature#def6) 뒤에서 보인 것과 같이 $E_i = \partial/\partial t^i$인 local coordinate $(t^1, t^2)$가 존재한다. 이 coordinate에서 $g_{ij} = \langle E_i, E_j\rangle = \delta_{ij}$이므로 $(t^1, t^2)$는 평면으로의 국소 등거리이다. 가령 원기둥과 꼭짓점을 제외한 원뿔은 한 principal curvature가 $0$이어서 $K \equiv 0$이고, 실제로 종이를 휘어 만들 수 있다. 이런 곡면을 *developable surface<sub>전개가능 곡면</sub>*라 부른다. Theorema Egregium은 이처럼 어떤 곡면이 국소적으로 평면으로 전개 가능한지를 외재적 모양이 아니라 내재적 곡률 $K$가 가른다는 사실을 분명히 한다.
 
 ---
 

@@ -15,7 +15,7 @@ published: false
 
 ---
 
-상수가 아닌 holomorphic map $F:X\rightarrow Y$가 compact Riemann surface 사이에 주어지면, branch point들을 포함하는 유한집합 $B\subseteq Y$에 대하여 $F$는 $Y\setminus B$ 위의 covering map이다. ([§정칙사상과 Riemann–Hurwitz 공식, ⁋정리 7](/ko/math/riemann_surfaces/holomorphic_maps#thm7)) 이 글에서는 이 과정을 거꾸로 되돌린다. 즉 $Y\setminus B$의 임의의 finite connected covering space로부터 $X$와 $F$를 복원할 수 있음을 보인다. Covering space는 fundamental group의 action으로 분류되므로, 이를 통해 주어진 branch point를 갖는 holomorphic map들을 찾는 문제는 symmetric group에서의 계산으로 바뀐다.
+상수가 아닌 holomorphic map $F:X\rightarrow Y$가 compact Riemann surface 사이에 주어지면, branch point들을 포함하는 유한집합 $B\subseteq Y$에 대하여 $F$는 $Y\setminus B$ 위의 covering map이다. ([§정칙사상과 Riemann–Hurwitz 공식, ⁋정리 7](/ko/math/riemann_surfaces/holomorphic_maps#thm7)) Connected surface에서 유한 개의 점을 제외한 것은 여전히 connected이므로, 이 covering space $X\setminus F^{-1}(B)$는 connected이다. 이 글에서는 이 과정을 거꾸로 되돌린다. 즉 $Y\setminus B$의 임의의 finite connected covering space로부터 $X$와 $F$를 복원할 수 있음을 보인다. Covering space는 fundamental group의 action으로 분류되므로, 이를 통해 주어진 branch point를 갖는 holomorphic map들을 찾는 문제는 symmetric group에서의 계산으로 바뀐다.
 
 앞으로 $Y$는 compact Riemann surface, $B\subseteq Y$는 유한집합이다. $B$가 $F$의 branch point를 모두 포함할 때 $F$가 $B$ *바깥에서 unramified*라고 말하며, $B$의 모든 점이 branch point일 필요는 없다.
 
@@ -208,7 +208,7 @@ $$2g(X)-2=\lvert G\rvert\left(-2+\frac{1}{2}+\frac{2}{3}+\frac{6}{7}\right)=\fra
 이다. 우변이 양수이므로 $g(X)\geq 2$이고 $\lvert G\rvert=84(g(X)-1)$이다.
 :::
 
-첫째 조건에서 $\lvert G\rvert=84(g-1)$이라면 $X/G$의 genus는 자동으로 $0$이다. Genus가 $0$인 compact Riemann surface는 모두 $\mathbb{P}^1$과 biholomorphic하므로 $X/G\cong\mathbb{P}^1$이라는 가정은 사실 불필요하지만, 위의 증명은 이 사실을 사용하지 않으므로 이를 가정에 포함하였다.
+첫째 조건에서 $\lvert G\rvert=84(g-1)$이라면 $X/G$의 genus는 자동으로 $0$이다. 뒤에서 보일 것과 같이 genus가 $0$인 compact Riemann surface는 모두 $\mathbb{P}^1$과 biholomorphic하므로 ([§Riemann–Roch 정리, ⁋따름정리 8](/ko/math/riemann_surfaces/riemann_roch_theorem#cor8)) $X/G\cong\mathbb{P}^1$이라는 가정은 사실 불필요하지만, 위의 증명은 이 사실을 사용하지 않으므로 이를 가정에 포함하였다.
 
 ::: 예시 14
 $G=\operatorname{PSL}_2(\mathbb{F}_7)=\SL_2(\mathbb{F}_7)/\{\pm I\}$라 하자. $\mathbb{F}_7^2$의 basis의 개수를 세면 $\lvert\GL_2(\mathbb{F}_7)\rvert=48\cdot 42$이므로 $\lvert\SL_2(\mathbb{F}_7)\rvert=48\cdot 42/6=336$이고 $\lvert G\rvert=168$이다. 다음의 행렬

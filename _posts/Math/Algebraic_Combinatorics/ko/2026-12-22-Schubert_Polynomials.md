@@ -68,7 +68,7 @@ $V$의 flag $F_\bullet$을 고정하자. 임의의 $V_\bullet\in\Fl_n$에 대하
 
 $$\dim(V_p\cap F_q)=\lvert\{a\leq p\mid w(a)>n-q\}\rvert\tag{1}$$
 
-을 만족하는 $w\in S_n$이 유일하게 존재한다. 
+을 만족하는 $w\in S_n$이 유일하게 존재한다. 이는 $\GL_n(\mathbb{C})$의 Bruhat decomposition을 flag로 옮긴 것으로 ([\[리 이론\] §Bruhat decomposition, ⁋정리 5](/ko/math/lie_theory/bruhat_decomposition#thm5)), 거기서 두 flag의 상대적인 위치를 나타내는 permutation에 $w_0$을 왼쪽에서 곱한 것이 식 (1)의 $w$이다. 
 
 ::: 정의 2
 식 (1)을 만족하는 flag $V_\bullet$들의 집합을 $\Omega_w^\circ(F_\bullet)$, 그 closure를 $\Omega_w(F_\bullet)$로 적는다. 또
@@ -155,7 +155,7 @@ $\lvert i-j\rvert\geq 2$이면, $w(1)\cdots w(n)$에서 $i,i+1$과 $j,j+1$이 �
 
 ## Schubert polynomial
 
-이제 $\x^\delta=\x_1^{n-1}\x_2^{n-2}\cdots\x_{n-1}$에서 시작하여 divided difference operator들을 적용한다.
+[정리 1](#thm1) 뒤에서 본 것과 같이 $\sigma_{w_0}$은 한 점의 class이고 $x^\delta$와 같다. 한편 flag에서 $V_i$를 잊는 함수 $\pi_i$에 대하여 $\pi_i^\ast\pi_{i\ast}$를 생각하면, 이는 $w(i)>w(i+1)$일 때 $\sigma_w$를 $\sigma_{ws_i}$로 옮기고, polynomial에 대해서는 $\partial_i$와 같다. 이 두 사실은 [정리 10](#thm10)의 증명에서 보일 것이다. 따라서 $\x^\delta=\x_1^{n-1}\x_2^{n-2}\cdots\x_{n-1}$에서 시작하여 divided difference operator들을 적용하면 모든 $\sigma_w$를 나타내는 polynomial을 얻을 수 있다.
 
 ::: 정의 7
 $w\in S_n$에 대하여
@@ -180,15 +180,17 @@ $w\in S_n$에 대하여 다음이 성립한다.
 4. $\mathfrak{S}_{s_i}=\x_1+\cdots+\x_i$이다.
 :::
 ::: 증명
+우선 $S_n$과 $S_{n+1}$에서의 계산을 비교하자. $S_{n+1}$의 가장 긴 원소를 $w_0'$, $c=w_0w_0'$이라 하면, $c(1)=n+1$이고 $a\geq 2$일 때 $c(a)=a-1$이므로 $c=s_ns_{n-1}\cdots s_1$이고 $\ell(c)=n$이다. $\x^{\delta'}=\x_1^n\x_2^{n-1}\cdots\x_n$에 $\partial_1,\ldots,\partial_n$을 차례로 적용하면, $\partial_i$를 적용할 때 $\x_i$와 $\x_{i+1}$의 지수는 각각 $n+1-i$와 $n-i$이고
+
+$$\partial_i(\x_i^{n+1-i}\x_{i+1}^{n-i})=\x_i^{n-i}\x_{i+1}^{n-i}$$
+
+이므로 매 단계에서 $\x_i$의 지수만 $1$씩 낮아진다. 따라서 $\partial_c(\x^{\delta'})=\partial_n\cdots\partial_1(\x^{\delta'})=\x^\delta$이다. 또 $w_0'=w_0c$이고 $\ell(w_0')=\ell(w_0)+n$이므로 $\partial_{w_0'}(\x^{\delta'})=\partial_{w_0}\partial_c(\x^{\delta'})=\partial_{w_0}(\x^\delta)$이고, $n$에 대한 귀납법에 의하여 $\partial_{w_0}(\x^\delta)=1$이다.
+
 1. $\partial_i\mathfrak{S}_w=\partial_i\partial_{w^{-1}w_0}(\x^\delta)$이고 $s_iw^{-1}w_0=(ws_i)^{-1}w_0$이다. $\ell(w^{-1}w_0)=n(n-1)/2-\ell(w)$이므로 곱의 길이가 더해지는 것은 $\ell(ws_i)<\ell(w)$, 즉 $w(i)>w(i+1)$인 것과 같다. 따라서 [명제 6](#prop6)으로부터 원하는 식을 얻는다.
 
-2. $\partial_{w^{-1}w_0}$은 degree를 $n(n-1)/2-\ell(w)$만큼 낮추므로 $\mathfrak{S}_w$의 degree는 $\ell(w)$이다. $\mathfrak{S}_w\neq 0$인 것은 [명제 6](#prop6)에 의하여 $\partial_w\mathfrak{S}_w=\partial_{w_0}\x^\delta$이고, 셋째 결과의 증명의 계산을 반복하면 이것이 $1$이라는 것으로부터 따라온다. $\x^\delta$는 둘째 조건을 만족하므로, 이 조건이 $\partial_i$에 의하여 보존되는 것을 보이면 된다. $\partial_i(\x_i^a\x_{i+1}^b)$는 $c+d=a+b-1$이고 $c,d\leq\max(a,b)-1$인 $\x_i^c\x_{i+1}^d$들의 일차결합이다. $a\leq n-i$이고 $b\leq n-i-1$이면 $c,d\leq n-i-1$이므로 조건은 보존된다.
+2. $\partial_{w^{-1}w_0}$은 degree를 $n(n-1)/2-\ell(w)$만큼 낮추므로 $\mathfrak{S}_w$의 degree는 $\ell(w)$이다. 또 [명제 6](#prop6)에 의하여 $\partial_w\mathfrak{S}_w=\partial_{w_0}(\x^\delta)=1$이므로 $\mathfrak{S}_w\neq 0$이다. $\x^\delta$는 둘째 조건을 만족하므로, 이 조건이 $\partial_i$에 의하여 보존되는 것을 보이면 된다. $\partial_i(\x_i^a\x_{i+1}^b)$는 $c+d=a+b-1$이고 $c,d\leq\max(a,b)-1$인 $\x_i^c\x_{i+1}^d$들의 일차결합이다. $a\leq n-i$이고 $b\leq n-i-1$이면 $c,d\leq n-i-1$이므로 조건은 보존된다.
 
-3. $S_{n+1}$의 가장 긴 원소를 $w_0'$, $c=w_0w_0'$이라 하자. $c(1)=n+1$이고 $a\geq 2$이면 $c(a)=a-1$이므로 $c=s_ns_{n-1}\cdots s_1$이고 $\ell(c)=n$이다. $w^{-1}w_0'=(w^{-1}w_0)c$이고 길이를 비교하면 $\ell(w^{-1}w_0')=\ell(w^{-1}w_0)+\ell(c)$이므로, $\partial_{w^{-1}w_0'}=\partial_{w^{-1}w_0}\partial_n\cdots\partial_1$이다. 이제 $\x_1^n\x_2^{n-1}\cdots\x_n$에 $\partial_1,\ldots,\partial_n$을 차례로 적용하자. $\partial_i$를 적용할 때 $\x_i$와 $\x_{i+1}$의 지수는 각각 $n+1-i$와 $n-i$이고
-
-    $$\partial_i(\x_i^{n+1-i}\x_{i+1}^{n-i})=\x_i^{n-i}\x_{i+1}^{n-i}$$
-
-    이므로, 매 단계에서 $\x_i$의 지수만 $1$씩 낮아진다. 따라서 $\partial_n\cdots\partial_1(\x_1^n\x_2^{n-1}\cdots\x_n)=\x_1^{n-1}\x_2^{n-2}\cdots\x_{n-1}=\x^\delta$이고 원하는 결과를 얻는다.
+3. $w^{-1}w_0'=(w^{-1}w_0)c$이고 길이를 비교하면 $\ell(w^{-1}w_0')=\ell(w^{-1}w_0)+\ell(c)$이다. 따라서 $\partial_{w^{-1}w_0'}(\x^{\delta'})=\partial_{w^{-1}w_0}\partial_c(\x^{\delta'})=\partial_{w^{-1}w_0}(\x^\delta)$이고, 좌변은 $w$를 $S_{n+1}$의 원소로 생각하여 얻은 $\mathfrak{S}_w$이다.
 
 4. $\mathfrak{S}_{s_i}=\sum_jc_j\x_j$는 linear form이다. 셋째 결과에 의하여 첫째 결과는 모든 $j\geq 1$에 대하여 성립하므로 $c_j-c_{j+1}=\partial_j\mathfrak{S}_{s_i}$는 $j=i$일 때 $1$이고 나머지 경우 $0$이다. 충분히 큰 $j$에 대하여 $c_j=0$이므로 원하는 식을 얻는다.
 :::
@@ -269,7 +271,7 @@ Littlewood–Richardson 수의 경우와 같이 $c_{uv}^w$를 어떤 조합론�
 
 ## Grassmannian permutation
 
-$w\in S_n$이 *Grassmannian permutation*이라는 것은 $w(i)>w(i+1)$인 $i$가 많아야 하나인 것이다. 이러한 $i$가 $k$이면 $\mathfrak{S}_w$는 $k$가 아닌 모든 $\partial_i$에 의하여 $0$이 되므로 $\x_1,\ldots,\x_k$에 대한 symmetric polynomial이고, 다른 변수는 나타나지 않는다. 이 polynomial은 Schur polynomial이다. 이를 보이기 위해 $1\leq k\leq n-1$이라 하고, $\lambda\subseteq((n-k)^k)$에 대하여
+$w\in S_n$이 *Grassmannian permutation*이라는 것은 $w(i)>w(i+1)$인 $i$가 많아야 하나인 것이다. 이러한 $i$가 $k$이면 $\mathfrak{S}_w$는 $k$가 아닌 모든 $\partial_i$에 의하여 $0$이 되므로 $\x_1,\ldots,\x_k$에 대하여 symmetric이다. 또 [명제 8](#prop8)의 셋째 결과에 의하여 $w$를 $S_\infty$의 원소로 보면 $i>k$인 모든 $\partial_i$가 $\mathfrak{S}_w$를 $0$으로 보내므로, $\mathfrak{S}_w$는 $\x_{k+1},\x_{k+2},\ldots$를 서로 바꾸어도 변하지 않는다. Polynomial에는 유한 개의 변수만 나타나므로 이 변수들은 $\mathfrak{S}_w$에 나타나지 않는다. 즉 $\mathfrak{S}_w$는 $\x_1,\ldots,\x_k$에 대한 symmetric polynomial이다. 이 polynomial은 Schur polynomial이다. 이를 보이기 위해 $1\leq k\leq n-1$이라 하고, $\lambda\subseteq((n-k)^k)$에 대하여
 
 $$w(\lambda)(i)=i+\lambda_{k+1-i}\quad(1\leq i\leq k)$$
 

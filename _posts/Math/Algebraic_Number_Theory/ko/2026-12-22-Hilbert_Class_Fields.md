@@ -134,7 +134,7 @@ $$\mathfrak{p}_3 \mathcal{O}_\mathbb{H}=\left(\frac{1+i\sqrt{5}}{1+i}\right)=\le
 
 이다. 
 
-$\mathbb{K}=\mathbb{Q}(\sqrt{-23})$의 경우 $\Cl(\mathbb{K})$는 $2$ 위에 있는 prime ideal의 class로 생성된다. $h=\x^3-\x-1$의 세 해 $\theta_1,\theta_2,\theta_3$에 대하여 $\beta=\theta_1^2-\theta_2$라 하면, $\Gal(\mathbb{H}/\mathbb{K})$는 세 해의 cyclic permutation들로 이루어지므로 
+$\mathbb{K}=\mathbb{Q}(\sqrt{-23})$의 경우 $\Cl(\mathbb{K})$는 $2$ 위에 있는 prime ideal의 class로 생성된다. $2$ 위에 있는 두 prime ideal은 principal이 아니므로 $\mathbb{H}/\mathbb{K}$에서 inert이고, 이들 위에 있는 $\mathcal{O}_\mathbb{H}$의 prime ideal의 absolute norm은 $2^3=8$이다. 따라서 absolute norm이 $8$인 $\mathcal{O}_\mathbb{H}$의 원소를 찾으면 된다. $h=\x^3-\x-1$의 세 해 $\theta_1,\theta_2,\theta_3$에 대하여 $\beta=\theta_1^2-\theta_2$라 하면, $\Gal(\mathbb{H}/\mathbb{K})$는 세 해의 cyclic permutation들로 이루어지므로 
 
 $$N_{\mathbb{H}/\mathbb{K}}(\beta)=(\theta_1^2-\theta_2)(\theta_2^2-\theta_3)(\theta_3^2-\theta_1)$$
 
@@ -142,7 +142,7 @@ $$N_{\mathbb{H}/\mathbb{K}}(\beta)=(\theta_1^2-\theta_2)(\theta_2^2-\theta_3)(\t
 
 $$N_{\mathbb{H}/\mathbb{K}}(\beta)=\frac{-3\pm\sqrt{-23}}{2}$$
 
-이고, 그 absolute norm은 $8$이다. $2$ 위에 있는 두 prime ideal은 principal이 아니므로 $\mathbb{H}/\mathbb{K}$에서 inert이고, 이들 위에 있는 $\mathcal{O}_\mathbb{H}$의 prime ideal의 absolute norm은 $2^3=8$이다. 따라서 $(\beta)$는 이들 중 하나이고, $\theta_1$과 $\theta_2$를 서로 바꾸면 나머지 하나의 generator를 얻는다. 즉 $2$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 두 prime ideal은 $\mathcal{O}_\mathbb{H}$에서 모두 principal이다. 
+이고, 그 absolute norm은 $8$이다. 따라서 $(\beta)$는 $2$ 위에 있는 $\mathcal{O}_\mathbb{H}$의 두 prime ideal 중 하나이고, $\theta_1$과 $\theta_2$를 서로 바꾸면 나머지 하나의 generator를 얻는다. 즉 $2$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 두 prime ideal은 $\mathcal{O}_\mathbb{H}$에서 모두 principal이다. 
 :::
 
 ## Narrow Hilbert class field

@@ -42,7 +42,7 @@ $Y$가 compact Hausdorff space라 하자.
 :::
 ::: 증명
 1. $A\cap B$에 속하지 않는 점의 근방에서는 자명하다. $x\in A\cap B$라 하고, $x$의 $A$에서의 closed neighborhood $V$ 위에서 $E_A$의 trivialization을 잡자. 이를 $\varphi$로 옮기면 $V\cap B$ 위에서 $E_B$의 trivialization을 얻고, [보조정리 1](#lem1)을 $B$와 closed subset $V\cap B$에 적용하면 이는 $B$에서 $V\cap B$의 열린근방 $W$ 위의 trivialization으로 확장된다. 이제 $x$의 $Y$에서의 열린근방 $N$을 $N\cap A\subseteq V$, $N\cap B\subseteq W$이도록 잡으면, 두 trivialization은 $N\cap A\cap B$ 위에서 $\varphi$를 통해 일치한다. $N\cap A$와 $N\cap B$는 $N$의 closed subset이므로 이들을 이어 붙인 것은 $N$ 위의 trivialization이다.
-2. $Y$가 normal이므로 $Y/A$는 compact Hausdorff이다. [보조정리 1](#lem1)에 의하여 $h$는 $A$의 열린근방 $U$ 위의 trivialization $\widetilde{h}:E\vert_U\rightarrow U\times\mathbb{C}^n$으로 확장된다. $U/A$는 $Y/A$에서 점 $A/A$의 열린근방이고, $\mathbb{C}^n$이 locally compact Hausdorff이므로 $U\times\mathbb{C}^n\rightarrow(U/A)\times\mathbb{C}^n$은 quotient map이다. 따라서 $\widetilde{h}$는 $E/h$의 $U/A$ 위에서의 trivialization을 유도한다. $Y\setminus A$ 위에서는 $E/h$가 $E$와 같다. 또 $E\rightarrow E/h$는 모든 fiber에서 isomorphism이고 $\pi$를 덮으므로 isomorphism $E\cong\pi^\ast(E/h)$를 준다.
+2. $Y$가 normal이므로 $Y/A$는 compact Hausdorff이다. [보조정리 1](#lem1)에 의하여 $h$는 $A$의 열린근방 $U$ 위의 trivialization $\widetilde{h}:E\vert_U\rightarrow U\times\mathbb{C}^n$으로 확장된다. $U/A$는 $Y/A$에서 점 $A/A$의 열린근방이다. $\pi:Y\rightarrow Y/A$는 closed이고 각 점의 preimage가 compact이므로 [\[위상수학\] §고유사상, ⁋정리 6](/ko/math/topology/proper_maps#thm6)에 의하여 universally closed이고, [\[위상수학\] §고유사상, ⁋명제 3](/ko/math/topology/proper_maps#prop3)에 의하여 그 restriction $U\rightarrow U/A$도 그러하다. 즉 $U\times\mathbb{C}^n\rightarrow(U/A)\times\mathbb{C}^n$은 closed인 전사 연속함수이므로 quotient map이다. 따라서 $\widetilde{h}$는 $E/h$의 $U/A$ 위에서의 trivialization을 유도한다. $Y\setminus A$ 위에서는 $E/h$가 $E$와 같다. 또 $E\rightarrow E/h$는 모든 fiber에서 isomorphism이고 $\pi$를 덮으므로 isomorphism $E\cong\pi^\ast(E/h)$를 준다.
 :::
 
 가장 간단한 적용은 sphere $S^k$를 upper hemisphere $D_+$와 lower hemisphere $D_-$로 나누는 것이다. $D_+\cap D_-=S^{k-1}$이고, 연속함수 $f:S^{k-1}\rightarrow\GL(n;\mathbb{C})$가 주어지면 [보조정리 2](#lem2)로 $D_+\times\mathbb{C}^n$의 $(x,v)$와 $D_-\times\mathbb{C}^n$의 $(x,f(x)v)$를 붙여 $S^k$ 위의 rank $n$ bundle $E_f$를 얻는다. 이 때 $f$를 $E_f$의 *clutching function*이라 부른다.
@@ -320,7 +320,11 @@ $$L^2q=\begin{pmatrix}1&-z&0\\0&1&-z\\2&-5&2\end{pmatrix}=az+b,\qquad\det(a+tb)=
 이다. $a$는 nilpotent이므로 변수변환 (2)가 반드시 필요하다. $a+tb$는 $1/2<t\leq 1$에서 가역이므로 $t=3/4$로 두면 $b_t$의 고윳값은 $2/5$, $4/3$, $5/2$이다. 이 중 단위원 안에 있는 것은 $q$의 root $1/2$에서 오는 $2/5$ 하나이므로 $V_2(\mathbb{C},q)$는 $1$차원이고, $\nu([\mathbb{C},\ell])=1-1=0$으로 $\nu(\varepsilon^1)=0$과 일치한다.
 :::
 
-일반적으로 $X$가 한 점이고 $E=\mathbb{C}$일 때 $V_n(\mathbb{C},q)$의 차원은 단위원 안에 있는 $q$의 root의 개수를 중복도까지 센 것이고, $\nu([\mathbb{C},f])$는 $f:S^1\rightarrow\mathbb{C}^\times$의 회전수이다.
+일반적으로 $X$가 한 점이고 $E=\mathbb{C}$라 하자. $L^nq=az+b$라 하면 [명제 9](#prop9)의 증명에 의하여 $\det(az+b)=q(z)$이므로, $b_t$의 고윳값 $\lambda$는 다음의 식
+
+$$\det\bigl((t-\lambda)a+(1-t\lambda)b\bigr)=(1-t\lambda)^{n+1}q\left(\frac{t-\lambda}{1-t\lambda}\right)=0$$
+
+의 해이다. 즉 $q$의 root $r$마다 고윳값 $(t-r)/(1-tr)$이 하나씩 대응되고, 나머지 $n+1-\deg q$개의 고윳값은 $1/t$이다. [예시 14](#ex14)의 $4/3$이 이 $1/t$이다. $0<t<1$일 때 $r\mapsto(t-r)/(1-tr)$은 단위원의 안과 밖을 각각 보존하고 $1/t>1$이므로, $V_n(\mathbb{C},q)$의 차원은 단위원 안에 있는 $q$의 root의 개수를 중복도까지 센 것이다. 이는 편각원리에 의하여 $q$의 회전수와 같으므로, $z^{-m}q$와 homotopic한 $f:S^1\rightarrow\mathbb{C}^\times$에 대하여 $\nu([\mathbb{C},f])$는 $f$의 회전수이다.
 
 ## Bott 주기성
 
@@ -354,7 +358,7 @@ $$0\rightarrow\widetilde{K}^0(Y/A)\overset{\pi^\ast}{\rightarrow}\widetilde{K}^0
 ::: 증명
 합성 $A\rightarrow Y\rightarrow Y/A$는 상수함수이므로 합성은 $0$이다. $\widetilde{K}^0(Y)$의 원소 $[E]-n$이 $A$ 위에서 $0$이라 하자. [§위상적 K-이론, ⁋명제 7](/ko/math/k-theory/topological_k_theory#prop7)에 의하여, $E$에 trivial bundle을 더하고 $n$을 그만큼 키우면 $E\vert_A$가 rank $n$의 trivial bundle이라 가정할 수 있다. Trivialization $h$를 하나 고르면 [보조정리 2](#lem2)에 의하여 $[E]-n=\pi^\ast([E/h]-n)$이다. 따라서 가운데에서 exact이다.
 
-이제 $Y/A$ 위의 vector bundle $G$에 대하여 $\pi^\ast([G]-n)=0$이고 $n$이 base point $A/A$에서의 $G$의 rank라 하자. 마찬가지로 trivial bundle을 더하여 trivialization $k:\pi^\ast G\rightarrow Y\times\mathbb{C}^n$이 존재한다고 가정할 수 있다. $G$의 점 $A/A$에서의 fiber의 basis를 고르면 $A$ 위에서 $\pi^\ast G$의 또 다른 trivialization $k_0:\pi^\ast G\vert_A\rightarrow A\times\mathbb{C}^n$을 얻고, $k_0\circ(k\vert_A)^{-1}$은 연속함수 $g:A\rightarrow\GL(n;\mathbb{C})$로 주어진다. 가정에 의하여 $g$를 $\widetilde{g}:Y\rightarrow\GL(n;\mathbb{C})$로 확장하면, trivialization $\widetilde{g}\circ k$는 $A$ 위에서 $k_0$과 일치한다. 따라서 그 역함수 $Y\times\mathbb{C}^n\rightarrow\pi^\ast G\rightarrow G$는 $(Y/A)\times\mathbb{C}^n\rightarrow G$를 유도하며, 이는 $Y\times\mathbb{C}^n\rightarrow(Y/A)\times\mathbb{C}^n$이 quotient map이므로 연속이고 모든 fiber에서 isomorphism이다. 즉 $G$는 trivial이고 $[G]-n=0$이다.
+이제 $Y/A$ 위의 vector bundle $G$에 대하여 $\pi^\ast([G]-n)=0$이고 $n$이 base point $A/A$에서의 $G$의 rank라 하자. 마찬가지로 trivial bundle을 더하여 trivialization $k:\pi^\ast G\rightarrow Y\times\mathbb{C}^n$이 존재한다고 가정할 수 있다. $G$의 점 $A/A$에서의 fiber의 basis를 고르면 $A$ 위에서 $\pi^\ast G$의 또 다른 trivialization $k_0:\pi^\ast G\vert_A\rightarrow A\times\mathbb{C}^n$을 얻고, $k_0\circ(k\vert_A)^{-1}$은 연속함수 $g:A\rightarrow\GL(n;\mathbb{C})$로 주어진다. 가정에 의하여 $g$를 $\widetilde{g}:Y\rightarrow\GL(n;\mathbb{C})$로 확장하면, trivialization $\widetilde{g}\circ k$는 $A$ 위에서 $k_0$과 일치한다. 따라서 그 역함수 $Y\times\mathbb{C}^n\rightarrow\pi^\ast G\rightarrow G$는 $(Y/A)\times\mathbb{C}^n\rightarrow G$를 유도하며, 이는 [보조정리 2](#lem2)의 증명에서와 같이 $Y\times\mathbb{C}^n\rightarrow(Y/A)\times\mathbb{C}^n$이 quotient map이므로 연속이고 모든 fiber에서 isomorphism이다. 즉 $G$는 trivial이고 $[G]-n=0$이다.
 :::
 
 ::: 정리 17 (Bott periodicity)
@@ -400,7 +404,7 @@ $$\pi_{k-1}(\Umat(n))\cong\operatorname{Vect}_n(S^k)$$
 
 $$\pi_{k-1}(\Umat)\cong\widetilde{K}^0(S^k);\qquad[f]\mapsto[E_f]-n$$
 
-을 얻는다. Topological group의 homotopy group에서 덧셈은 점마다의 곱으로 주어지고, $f,g:S^{k-1}\rightarrow\Umat(n)$에 대하여 [명제 6](#prop6)의 증명과 같은 방법으로 $\diag(fg,1)\simeq\diag(f,g)$이므로 $[E_{fg}]+n=[E_f]+[E_g]$이다. 즉 이 대응은 group isomorphism이고, 첫째 주장은 [따름정리 18](#cor18)로부터 얻어진다.
+을 얻는다. Topological group의 homotopy group에서 덧셈은 점마다의 곱으로 주어진다. 실제로 $f$는 $f$와 상수함수 $1$을 이어 붙인 것과, $g$는 $1$과 $g$를 이어 붙인 것과 homotopic하고, 이 둘을 점마다 곱하면 $f$와 $g$를 이어 붙인 것이 된다. 또 $f,g:S^{k-1}\rightarrow\Umat(n)$에 대하여 [명제 6](#prop6)의 증명과 같은 방법으로 $\diag(fg,1)\simeq\diag(f,g)$이므로 $[E_{fg}]+n=[E_f]+[E_g]$이다. 즉 이 대응은 group isomorphism이고, 첫째 주장은 [따름정리 18](#cor18)로부터 얻어진다.
 
 둘째 주장을 위해, $\Umat(n+1)$이 $S^{2n+1}\subseteq\mathbb{C}^{n+1}$에 작용하는 것을 첫째 standard basis vector $e_1$에서 보면 fiber가 $\Umat(n)$인 fiber bundle $\Umat(n+1)\rightarrow S^{2n+1}$, $A\mapsto Ae_1$을 얻는다. Fiber bundle은 Serre fibration이므로 [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 10](/ko/math/algebraic_topology/fibrations#thm10)에 의하여
 
@@ -409,7 +413,7 @@ $$\pi_{i+1}(S^{2n+1})\rightarrow\pi_i(\Umat(n))\rightarrow\pi_i(\Umat(n+1))\righ
 이 exact이다. $i<2n$이면 [\[대수적 위상수학\] §호모토피의 계산, ⁋명제 13](/ko/math/algebraic_topology/fibrations#prop13)에 의하여 양 끝이 $0$이므로 가운데 함수는 isomorphism이고, 이를 반복한 뒤 colimit을 취하면 된다.
 :::
 
-가령 $\pi_3(\Umat(2))\cong\mathbb{Z}$이고 $\pi_4(\Umat(3))=0$, $\pi_5(\Umat(3))\cong\mathbb{Z}$이다. [따름정리 19](#cor19)를 classifying space로 옮기면 $\pi_{i+1}(\B\Umat)\cong\pi_i(\Umat)$이므로, $\mathbb{Z}\times\B\Umat$의 homotopy group은 모든 짝수 degree에서 $\mathbb{Z}$, 모든 홀수 degree에서 $0$이다.
+가령 $\pi_3(\Umat(2))\cong\mathbb{Z}$이고 $\pi_4(\Umat(3))=0$, $\pi_5(\Umat(3))\cong\mathbb{Z}$이다. 이를 classifying space로 옮기자. $\E\Umat(n)$이 contractible이므로 fiber bundle $\E\Umat(n)\rightarrow\B\Umat(n)$에 [\[대수적 위상수학\] §호모토피의 계산, ⁋정리 10](/ko/math/algebraic_topology/fibrations#thm10)을 적용하면 $\pi_{i+1}(\B\Umat(n))\cong\pi_i(\Umat(n))$이고, [§위상적 K-이론, ⁋보조정리 11](/ko/math/k-theory/topological_k_theory#lem11)을 사용하여 $n$에 대한 colimit을 취하면 $\pi_{i+1}(\B\Umat)\cong\pi_i(\Umat)$이다. 따라서 [따름정리 19](#cor19)에 의하여 $\mathbb{Z}\times\B\Umat$의 homotopy group은 모든 짝수 degree에서 $\mathbb{Z}$, 모든 홀수 degree에서 $0$이다.
 
 ---
 

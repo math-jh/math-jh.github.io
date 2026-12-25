@@ -189,6 +189,8 @@ $$\frac{\partial f}{\partial z} = \frac{1}{2}\left( (u_x + i v_x) - i(u_y + i v_
 
 다항식 다음으로 자연스러운 holomorphic function의 공급원은 수렴하는 멱급수이다. 멱급수는 수렴원판 안에서 holomorphic일 뿐 아니라 항별로 미분되며, 이로써 지수함수와 삼각함수를 복소변수로 확장하고 그 holomorphicity와 도함수를 한꺼번에 얻는다.
 
+복소수 $a_n$, $z_0$에 대하여 멱급수 $\sum_{n=0}^\infty a_n(z - z_0)^n$의 *수렴반지름<sub>radius of convergence</sub>*은 실수 계수의 멱급수 $\sum_{n=0}^\infty \lvert a_n\rvert x^n$의 수렴반지름 $R$로 정의한다. $\lvert z - z_0\rvert < R$이면 이 급수는 절대수렴하고, 따라서 $\mathbb{C}$의 완비성에 의하여 ([§복소수와 복소평면, ⁋정리 10](/ko/math/complex_analysis/complex_numbers#thm10)) 수렴한다. 반대로 $\lvert z - z_0\rvert > R$이면 일반항이 $0$으로 수렴하지 않으므로 급수는 발산한다.
+
 ::: 정리 9 (멱급수의 holomorphicity와 항별미분)
 멱급수 $\sum_{n=0}^{\infty} a_n (z - z_0)^n$의 수렴반지름이 $R > 0$이라 하자. 그러면 이 급수가 정의하는 함수
 
@@ -237,11 +239,11 @@ $$\frac{d}{\dd{z}}e^z = \sum_{n=1}^{\infty} \frac{n z^{n-1}}{n!} = \sum_{n=1}^{\
 
 $$e^{iz} = \cos z + i\sin z$$
 
-가 성립하며, 이로써 [§복소수와 복소평면, ⁋정의 5](/ko/math/complex_analysis/complex_numbers#def5){: data-lid="qe0ta" }에서 표기상의 약속으로 받아들였던 $e^{i\theta} = \cos\theta + i\sin\theta$가 이제 정의된 함수들 사이의 진짜 등식으로 정당화된다. 특히 $z = x + iy$에 대해 덧셈정리 $e^{z+w} = e^z e^w$ (이는 두 멱급수의 Cauchy 곱으로 증명되며, 절대수렴하는 급수의 곱은 [\[해석학\] §급수의 재배열과 곱, ⁋정리 9](/ko/math/analysis/rearrangements_and_products#thm9){: data-lid="vm9ht" }로 다룬다) 와 결합하면 $e^z = e^x(\cos y + i\sin y)$이고, 이 형태에 [따름정리 6](#cor6){: data-lid="qx7tb" }을 적용해도 holomorphicity와 도함수 $e^z$를 다시 확인할 수 있다.
+가 성립한다. 실수에서 $\cos$과 $\sin$은 자신의 Taylor series와 같으므로 ([\[해석학\] §평균값 정리와 테일러 정리](/ko/math/analysis/mean_value_theorem)), 이로써 [§복소수와 복소평면, ⁋정의 5](/ko/math/complex_analysis/complex_numbers#def5){: data-lid="qe0ta" }에서 표기상의 약속으로 받아들였던 $e^{i\theta} = \cos\theta + i\sin\theta$가 이제 정의된 함수들 사이의 진짜 등식으로 정당화된다. 특히 $z = x + iy$에 대해 덧셈정리 $e^{z+w} = e^z e^w$ (이는 두 멱급수의 Cauchy 곱으로 증명되며, 절대수렴하는 급수의 곱은 [\[해석학\] §급수의 재배열과 곱, ⁋정리 9](/ko/math/analysis/rearrangements_and_products#thm9){: data-lid="vm9ht" }로 다루고, 그 증명은 절댓값만 쓰므로 복소수 항에서도 성립한다) 와 결합하면 $e^z = e^x(\cos y + i\sin y)$이고, 이 형태에 [따름정리 6](#cor6){: data-lid="qx7tb" }을 적용해도 holomorphicity와 도함수 $e^z$를 다시 확인할 수 있다.
 
 ## 조화함수
 
-Holomorphic function의 실수부와 허수부는 단지 smooth한 실함수가 아니라, 평면의 Laplace 방정식을 만족하는 조화함수라는 더 강한 구조를 가진다. 이 사실은 complex analysis와 평면의 potential 이론을 잇는 다리가 된다. 이 절에서는 holomorphic function이 두 번 복소미분가능하다는 사실, 곧 $u, v$가 $C^2$급이라는 사실을 받아들이고 출발한다. 이는 적분 이론에서 증명되는 holomorphic function의 무한미분가능성의 한 귀결이다.
+Holomorphic function의 실수부와 허수부는 단지 smooth한 실함수가 아니라, 평면의 Laplace 방정식을 만족하는 조화함수라는 더 강한 구조를 가진다. 이 사실은 complex analysis와 평면의 potential 이론을 잇는 다리가 된다. 이 절에서는 $u, v$가 $C^2$급이라는 사실을 받아들이고 출발한다. 뒤의 [§Cauchy 적분공식, ⁋따름정리 3](/ko/math/complex_analysis/cauchy_integral_formula#cor3)에서 이 절의 결과를 쓰지 않고 $f$의 모든 차수의 도함수가 holomorphic임을 보인다. 그럼 $f''$은 연속이고, $u, v$의 이계편미분은 부호를 제외하면 $f''$의 실수부나 허수부이므로 모두 연속이다.
 
 ::: 정의 11
 열린집합 $\Omega \subseteq \mathbb{R}^2$ 위의 $C^2$급 실숫값 함수 $u$가 *조화함수<sub>harmonic function</sub>*라는 것은 $\Omega$에서 *Laplace 방정식*

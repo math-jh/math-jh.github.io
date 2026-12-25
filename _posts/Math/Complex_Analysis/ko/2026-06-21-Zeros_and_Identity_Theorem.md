@@ -44,7 +44,7 @@ $z_0$의 한 원판 $D(z_0, R)$에서 $f$가 holomorphic이므로 [§멱급수�
 
 그렇지 않으면 $a_n \neq 0$인 $n$이 존재하므로 $m = \min\{n \mid a_n \neq 0\}$이 잘 정의되고, $a_0 = f(z_0) = 0$이므로 $m \geq 1$이다. 곧 $f$는 $z_0$에서 order $m$인 영점을 가져 ([§멱급수와 해석성, ⁋정의 5](/ko/math/complex_analysis/power_series_and_analyticity#def5){: data-lid="p5txa" }), [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="3ekwf" }에 의해 $z_0$의 어떤 근방에서 holomorphic이고 $g(z_0) \neq 0$인 $g$가 있어
 
-$$f(z) = (z - z_0)^m\,g(z)$$
+$$f(z) = (z - z_0)^m g(z)$$
 
 이다. $g$가 $z_0$에서 holomorphic이므로 연속이고 $g(z_0) \neq 0$이므로, 연속성에 의해 어떤 $\varepsilon > 0$이 있어 $\lvert z - z_0\rvert < \varepsilon$인 모든 $z$에서 $g(z) \neq 0$이다. 이러한 $z$ 가운데 $z \neq z_0$이면 $(z - z_0)^m \neq 0$이고 $g(z) \neq 0$이므로 $f(z) \neq 0$이다. 따라서 $z_0$은 $f$의 영점집합의 isolated point가 되어 경우 (2)가 성립한다.
 
@@ -81,7 +81,7 @@ $A$가 닫혀 있음을 보이기 위해 $\Omega$ 안의 점 $w$가 $A$의 closu
 
 일치정리는 holomorphic function이 그래프의 한 조각으로 전체가 정해지는 대상임을 말한다. Connected domain 위의 holomorphic function은 집적점을 갖는 임의의 집합, 가령 한 점에 모여드는 수열이나 아무리 짧은 곡선 조각 위에서의 값만으로 영역 전체에서 유일하게 결정된다. 실변수의 smooth 함수와의 차이는 여기서 극명하다. 실축의 한 구간에서 $0$이면서 다른 구간에서는 $0$이 아닌 smooth 함수는 얼마든지 있지만, 그러한 함수는 결코 holomorphic일 수 없다.
 
-집적점이 $\Omega$ *안*에 있어야 한다는 조건은 본질적이다. 가령 $\sin(\pi/z)$는 $\Omega = \mathbb{C} \setminus \{0\}$에서 holomorphic이고 그 영점 $1/k$ ($k \in \mathbb{Z} \setminus \{0\}$) 이 $0$으로 집적하지만, 집적점 $0$은 $\Omega$에 속하지 않으므로 함수가 항등적으로 $0$일 필요가 없다. 일치정리의 가장 흔한 쓰임 가운데 하나는 실축에서 알려진 항등식을 복소영역으로 끌어올리는 것이다. 두 holomorphic function이 실축의 한 구간에서 일치하면, 그 구간이 집적점을 가지므로 두 함수가 공통 holomorphic domain 전체에서 일치한다. 실변수의 항등식 $\sin^2 x + \cos^2 x = 1$이나 $e^{x+y} = e^x e^y$이 곧장 복소변수로 넘어가는 것이 이 원리의 사례이다.
+집적점이 $\Omega$ *안*에 있어야 한다는 조건은 본질적이다. 가령 $\sin(\pi/z)$는 $\Omega = \mathbb{C} \setminus \{0\}$에서 holomorphic이고 그 영점 $1/k$ ($k \in \mathbb{Z} \setminus \{0\}$) 이 $0$으로 집적하지만, 집적점 $0$은 $\Omega$에 속하지 않으므로 함수가 항등적으로 $0$일 필요가 없다. 일치정리의 가장 흔한 쓰임 가운데 하나는 실축에서 알려진 항등식을 복소영역으로 끌어올리는 것이다. 두 holomorphic function이 실축의 한 구간에서 일치하면, 그 구간이 집적점을 가지므로 두 함수는 그 구간을 포함하고 둘 다 holomorphic인 임의의 영역 위에서 일치한다. 실변수의 항등식 $\sin^2 x + \cos^2 x = 1$이나 $e^{x+y} = e^x e^y$이 곧장 복소변수로 넘어가는 것이 이 원리의 사례이다.
 
 ::: 예시 4 (항등식의 해석적 접속)
 함수방정식 $e^{z+w} = e^z e^w$을 모든 $z, w \in \mathbb{C}$에 대해 일치정리로 확립한다. $w$를 임의의 고정된 복소수로 두고 두 함수
@@ -116,7 +116,7 @@ $$\frac{1}{2\pi}\int_0^{2\pi}\bigl(\lvert f(z_0)\rvert - \lvert f(z_0 + re^{i\th
 
 이제 holomorphic function의 절댓값이 한 열린집합에서 상수이면 그 함수 자체가 상수임을 본다. $c = \lvert f(z_0)\rvert$이라 하자. $c = 0$이면 $D(z_0, \delta)$에서 $f \equiv 0$이다. $c > 0$이면 $D(z_0, \delta)$에서 $\lvert f\rvert^2 = f\bar{f} = c^2$이 상수이다. $f = u + iv$로 적으면 $u^2 + v^2 = c^2$을 $x, y$로 편미분하여 $u u_x + v v_x = 0$, $u u_y + v v_y = 0$을 얻고, [§복소정칙함수, ⁋정리 5](/ko/math/complex_analysis/holomorphic_functions#thm5){: data-lid="hrgsb" }의 $u_x = v_y$, $u_y = -v_x$을 대입하면 이 둘은
 
-$$u\,u_x - v\,u_y = 0, \qquad u\,u_y + v\,u_x = 0$$
+$$u u_x - v u_y = 0, \qquad u u_y + v u_x = 0$$
 
 이 된다. 이를 $(u_x, u_y)$에 대한 선형방정식으로 보면 계수행렬식이 $u^2 + v^2 = c^2 > 0$이므로 유일해는 $u_x = u_y = 0$이고, 다시 Cauchy–Riemann에서 $v_x = v_y = 0$이다. 따라서 $f' = u_x + i v_x = 0$이 $D(z_0, \delta)$에서 성립하여 $f$가 그 원판에서 상수이다.
 
@@ -139,7 +139,7 @@ $\overline{\Omega}$이 bounded이고 닫혀 있으므로 콤팩트이고, $\lver
 그렇지 않고 $z_\ast \in \Omega$이라 하자. 그러면 $\lvert f\rvert$가 $\overline{\Omega}$ 전체의 최댓값을 interior point $z_\ast$에서 가지므로 특히 $z_\ast$에서 국소적 최댓값에 이르고, [정리 5](#thm5){: data-lid="a07ca" }에 의해 $f$는 connected set $\Omega$에서 상수이다. $f$가 $\overline{\Omega}$에서 연속이므로 $\overline{\Omega}$ 전체에서도 같은 상수이고, 따라서 $\lvert f\rvert$가 $\partial\Omega$ 위에서도 같은 값 $M$을 가진다 (bounded domain의 boundary는 공집합이 아니다). 어느 경우든 최댓값은 boundary에서 달성된다.
 :::
 
-[따름정리 6](#cor6){: data-lid="fjwma" }은 holomorphic function의 절댓값을 추정하는 데 자주 쓰인다. 영역 안에서 $\lvert f\rvert$의 크기를 가늠하려면 boundary에서의 크기만 통제하면 충분하다. 가령 한 영역에서 holomorphic이고 boundary에서 절댓값이 $1$을 넘지 않는 함수는 영역 interior에서도 절댓값이 $1$을 넘지 않는다. 이 관찰이 다음 절의 Schwarz 보조정리에서 결정적으로 쓰인다.
+[따름정리 6](#cor6){: data-lid="fjwma" }은 holomorphic function의 절댓값을 추정하는 데 자주 쓰인다. 영역 안에서 $\lvert f\rvert$의 크기를 가늠하려면 boundary에서의 크기만 통제하면 충분하다. 가령 bounded domain에서 holomorphic이고 그 closure에서 연속이며 boundary에서 절댓값이 $1$을 넘지 않는 함수는 영역 interior에서도 절댓값이 $1$을 넘지 않는다. 이 관찰이 다음 절의 Schwarz 보조정리에서 결정적으로 쓰인다.
 
 ## Schwarz 보조정리
 
@@ -153,7 +153,7 @@ $f : \mathbb{D} \rightarrow \mathbb{D}$가 holomorphic이고 $f(0) = 0$이라 �
 :::
 
 ::: 증명
-$f(0) = 0$이므로 $f$는 원점에서 order $\geq 1$인 영점을 가지고, [§멱급수와 해석성, ⁋명제 6](/ko/math/complex_analysis/power_series_and_analyticity#prop6){: data-lid="g6l1g" }에 의해 $\mathbb{D}$에서 holomorphic인 $g$가 있어 $f(z) = z\,g(z)$이다. 구체적으로 $f(z) = \sum_{n=1}^{\infty} a_n z^n$이면 $g(z) = \sum_{n=1}^{\infty} a_n z^{n-1} = \sum_{k=0}^{\infty} a_{k+1} z^k$이고, 특히 $g(0) = a_1 = f'(0)$이다.
+[§멱급수와 해석성, ⁋정리 1](/ko/math/complex_analysis/power_series_and_analyticity#thm1)에 의해 $\mathbb{D}$에서 $f(z) = \sum_{n=0}^{\infty} a_n z^n$이고, $a_0 = f(0) = 0$이다. 이제 $g(z) = \sum_{k=0}^{\infty} a_{k+1} z^k$로 두면 이 급수는 $f$의 급수와 같은 수렴반지름을 가지므로 $g$는 $\mathbb{D}$에서 holomorphic이고, $f(z) = z g(z)$이다. 특히 $g(0) = a_1 = f'(0)$이다.
 
 이제 $0 < r < 1$을 고정하고 closed 원판 $\overline{D(0, r)}$에 [따름정리 6](#cor6){: data-lid="7r8iv" }을 적용한다. 경계원 $\lvert z\rvert = r$ 위에서는 $\lvert f(z)\rvert < 1$이므로 (치역이 $\mathbb{D}$에 들어 있다)
 
@@ -163,7 +163,7 @@ $$\lvert g(z)\rvert = \frac{\lvert f(z)\rvert}{\lvert z\rvert} < \frac{1}{r}$$
 
 $$\lvert g(z)\rvert \leq 1, \qquad z \in \mathbb{D}$$
 
-이다. 곧 모든 $z \in \mathbb{D}$에서 $\lvert f(z)\rvert = \lvert z\rvert\,\lvert g(z)\rvert \leq \lvert z\rvert$이고, $z = 0$에서 $\lvert f'(0)\rvert = \lvert g(0)\rvert \leq 1$이다. 이로써 (1)이 증명된다.
+이다. 곧 모든 $z \in \mathbb{D}$에서 $\lvert f(z)\rvert = \lvert z\rvert \lvert g(z)\rvert \leq \lvert z\rvert$이고, $z = 0$에서 $\lvert f'(0)\rvert = \lvert g(0)\rvert \leq 1$이다. 이로써 (1)이 증명된다.
 
 (2)를 위해 등호의 경우를 본다. 어떤 $z_0 \neq 0$에서 $\lvert f(z_0)\rvert = \lvert z_0\rvert$이면 $\lvert g(z_0)\rvert = 1$이고, $\lvert f'(0)\rvert = 1$이면 $\lvert g(0)\rvert = 1$이다. 어느 경우든 $\mathbb{D}$ 안의 한 점에서 $\lvert g\rvert$가 그 상한 $1$에 이르므로, $\lvert g\rvert$가 interior point에서 최댓값 $1$을 가진다. [정리 5](#thm5){: data-lid="uqjnf" }에 의해 $g$는 connected domain $\mathbb{D}$에서 상수이고, 그 절댓값이 $1$이므로 $g(z) \equiv \lambda$ ($\lvert\lambda\rvert = 1$) 이다. 따라서 $f(z) = \lambda z$이다.
 :::
@@ -175,7 +175,7 @@ $f : \mathbb{D} \rightarrow \mathbb{D}$가 holomorphic인 전단사이고 그 �
 
 $$\lvert f'(0)\rvert \leq 1, \qquad \lvert (f^{-1})'(0)\rvert \leq 1$$
 
-이다. 한편 $f^{-1}(f(z)) = z$을 미분하고 $z = 0$을 대입하면 연쇄법칙에서 $(f^{-1})'(0)\,f'(0) = 1$이므로 $\lvert f'(0)\rvert\,\lvert (f^{-1})'(0)\rvert = 1$이다. 두 절댓값이 모두 $1$ 이하인데 그 곱이 $1$이려면 각각 정확히 $1$이어야 한다. 따라서 $\lvert f'(0)\rvert = 1$이고, [정리 7](#thm7){: data-lid="t7wle" }의 (2)에 의해 어떤 $\lambda$ ($\lvert\lambda\rvert = 1$) 가 있어 $f(z) = \lambda z$이다. 곧 원점을 고정하는 단위원판의 automorphism은 정확히 회전들이다.
+이다. 한편 $f^{-1}(f(z)) = z$을 미분하고 $z = 0$을 대입하면 연쇄법칙에서 $(f^{-1})'(0) f'(0) = 1$이므로 $\lvert f'(0)\rvert \lvert (f^{-1})'(0)\rvert = 1$이다. 두 절댓값이 모두 $1$ 이하인데 그 곱이 $1$이려면 각각 정확히 $1$이어야 한다. 따라서 $\lvert f'(0)\rvert = 1$이고, [정리 7](#thm7){: data-lid="t7wle" }의 (2)에 의해 어떤 $\lambda$ ($\lvert\lambda\rvert = 1$) 가 있어 $f(z) = \lambda z$이다. 곧 원점을 고정하는 단위원판의 automorphism은 정확히 회전들이다.
 :::
 
 ---
