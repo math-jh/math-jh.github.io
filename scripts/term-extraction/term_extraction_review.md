@@ -5571,3 +5571,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schubert_Calculus.md: 병기 필요 'Schubert class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schubert_Calculus.md: 병기 필요 'special Schubert class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-25 19:15
+
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schubert_Polynomials.md: 병기 필요 'divided difference operator' — 위키 ko 문서 '유한차분' — 병기형 도출 필요
+- _posts/Math/Algebraic_Combinatorics/ko/2026-12-22-Schubert_Polynomials.md: 병기 필요 'Schubert polynomial' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
