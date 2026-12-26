@@ -5673,6 +5673,13 @@ D:
   see:
   - label: Valuation ring
     id: valuation_ring
+- id: discriminant
+  en: discriminant
+  ko: 판별식
+  primary: en
+  defs:
+  - label: '[대수적 정수론] §판별식'
+    url: /ko/math/algebraic_number_theory/discriminants
 - id: disjoint
   en: disjoint
   ko: 서로소
