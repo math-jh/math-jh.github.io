@@ -60,7 +60,7 @@ $H$와 $H'$이 각각 $\mathfrak{m}$과 $\mathfrak{m}'$에 대한 congruence sub
 $\mathbb{L}/\mathbb{K}$가 $\mathfrak{m}$과 $\mathfrak{m}'$에 대한 상호법칙을 모두 만족한다면, $\mathfrak{l}=\lcm(\mathfrak{m},\mathfrak{m}')$에 대하여 $\ker\psi_{\mathbb{L}/\mathbb{K},\mathfrak{m}}$과 $\ker\psi_{\mathbb{L}/\mathbb{K},\mathfrak{m}'}$의 $\mathcal{I}_\mathbb{K}^\mathfrak{l}$과의 교집합은 모두 $\ker\psi_{\mathbb{L}/\mathbb{K},\mathfrak{l}}$이다. 따라서 $\mathbb{L}$은 congruence subgroup의 equivalence class 하나를 정의한다. 
 
 ::: 정의 4
-$\mathfrak{m}$에 대한 congruence subgroup $H$에 대하여, $\mathbb{K}$의 abelian extension $\mathbb{L}$이 $\mathfrak{m}$에 대한 상호법칙을 만족하고 $\ker\psi_{\mathbb{L}/\mathbb{K},\mathfrak{m}}=H$일 때 $\mathbb{L}$을 $H$의 *class field*라 부른다. 
+$\mathfrak{m}$에 대한 congruence subgroup $H$에 대하여, $\mathbb{K}$의 abelian extension $\mathbb{L}$이 $\mathfrak{m}$에 대한 상호법칙을 만족하고 $\ker\psi_{\mathbb{L}/\mathbb{K},\mathfrak{m}}=H$일 때 $\mathbb{L}$을 $H$의 *class field<sub>유체</sub>*라 부른다. 
 :::
 
 $\mathbb{L}$이 $H$의 class field라면 $\Gal(\mathbb{L}/\mathbb{K})\cong \mathcal{I}_\mathbb{K}^\mathfrak{m}/H$이고, $\mathfrak{m}_0$을 나누지 않는 prime ideal $\mathfrak{p}$가 $\mathbb{L}$에서 split completely하는 것은 $\mathfrak{p}\in H$인 것과 동치이다. ([§Artin 상호법칙, ⁋따름정리 3](/ko/math/algebraic_number_theory/artin_reciprocity#cor3){: data-lid="p0sgt" }) $\mathbb{L}$이 클수록 여기에서 split completely하는 prime ideal은 적으므로, $H$와 $\mathbb{L}$ 사이의 대응은 inclusion의 방향을 뒤집는다. 

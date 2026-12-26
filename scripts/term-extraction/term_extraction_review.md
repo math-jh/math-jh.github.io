@@ -5597,3 +5597,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Different_and_Ramification.md: 병기 필요 'different' — 위키 ko 문서 '디퍼런트' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Different_and_Ramification.md: 병기 필요 'relative discriminant' — 위키 ko 문서 '수체의 판별식' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-26 11:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Existence_Theorem.md: 병기 필요 'congruence subgroup' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Existence_Theorem.md: 병기 필요 'ray class field' — 위키 ko 문서 '반직선 유군' — 병기형 도출 필요

@@ -2709,6 +2709,13 @@ C:
   defs:
   - label: '[범주론] §범주'
     url: /ko/math/category_theory/categories
+- id: class_field
+  en: class field
+  ko: 유체
+  primary: en
+  defs:
+  - label: '[대수적 정수론] §존재정리와 분류정리'
+    url: /ko/math/algebraic_number_theory/existence_theorem#def4
 - id: class_function
   en: class function
   ko: 유함수
