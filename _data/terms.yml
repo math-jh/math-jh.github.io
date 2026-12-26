@@ -11892,6 +11892,8 @@ L:
     url: /ko/math/complex_geometry/complex_manifolds
   - label: '[토릭 기하학] §아핀 토릭 다양체'
     url: /ko/math/toric_geometry/affine_toric_varieties
+  - label: '[대수적 정수론] §Minkowski 이론과 class number'
+    url: /ko/math/algebraic_number_theory/minkowski_theory
   see:
   - label: Ordered set
     id: ordered_set
