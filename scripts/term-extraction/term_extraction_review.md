@@ -5635,3 +5635,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-27 03:15
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Ray_Class_Groups.md: 병기 필요 'ray class group' — 위키 ko 문서 '반직선 유군' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-27 05:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Unit_Theorem.md: 병기 필요 'regulator' — 위키 ko 문서 '레귤레이터' — 병기형 도출 필요
