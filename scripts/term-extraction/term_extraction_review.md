@@ -5602,3 +5602,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Existence_Theorem.md: 병기 필요 'congruence subgroup' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Existence_Theorem.md: 병기 필요 'ray class field' — 위키 ko 문서 '반직선 유군' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-26 13:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Extensions_of_Local_Fields.md: 병기 필요 'local field' — 위키 ko 문서 '국소체' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Extensions_of_Local_Fields.md: 병기 필요 'ramified' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
