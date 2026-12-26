@@ -5631,3 +5631,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Number_Fields.md: 병기 필요 'ring of integers' — 위키 ko 문서 '대수적 정수환' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Number_Fields.md: 병기 필요 'trace form' — 위키 ko 문서 '체 대각합' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Number_Fields.md: 병기 필요 'integral basis' — 위키 ko 문서 '자유 아벨 군' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-27 03:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Ray_Class_Groups.md: 병기 필요 'ray class group' — 위키 ko 문서 '반직선 유군' — 병기형 도출 필요
