@@ -11895,12 +11895,12 @@ L:
   defs:
   - label: '[집합론] §유향집합'
     url: /ko/math/set_theory/directed_set
+  - label: '[대수적 정수론] §Minkowski 이론과 class number'
+    url: /ko/math/algebraic_number_theory/minkowski_theory
   - label: '[복소기하학] §복소다양체'
     url: /ko/math/complex_geometry/complex_manifolds
   - label: '[토릭 기하학] §아핀 토릭 다양체'
     url: /ko/math/toric_geometry/affine_toric_varieties
-  - label: '[대수적 정수론] §Minkowski 이론과 class number'
-    url: /ko/math/algebraic_number_theory/minkowski_theory
   see:
   - label: Ordered set
     id: ordered_set
@@ -22304,10 +22304,10 @@ U:
   ko: 비분기
   primary: en
   defs:
-  - label: '[스킴] §매끄러운 사상과 에탈 사상'
-    url: /ko/math/scheme_theory/smooth_and_etale_morphisms
   - label: '[대수적 정수론] §소 아이디얼의 분해'
     url: /ko/math/algebraic_number_theory/factorization_of_primes
+  - label: '[스킴] §매끄러운 사상과 에탈 사상'
+    url: /ko/math/scheme_theory/smooth_and_etale_morphisms
   see:
   - label: 'Étale'
     id: étale
