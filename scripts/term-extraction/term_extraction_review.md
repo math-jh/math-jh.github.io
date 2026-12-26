@@ -5625,3 +5625,9 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-26 21:15
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Minkowski_Theory.md: 병기 필요 'full lattice' — 위키 ko 문서 '격자 (기하학)' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-26 23:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Number_Fields.md: 병기 필요 'ring of integers' — 위키 ko 문서 '대수적 정수환' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Number_Fields.md: 병기 필요 'trace form' — 위키 ko 문서 '체 대각합' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Number_Fields.md: 병기 필요 'integral basis' — 위키 ko 문서 '자유 아벨 군' — 병기형 도출 필요

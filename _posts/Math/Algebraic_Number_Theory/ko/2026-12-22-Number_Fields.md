@@ -21,7 +21,7 @@ published: false
 ## 수체와 정수환
 
 ::: 정의 1
-$\mathbb{Q}$의 finite extension $\mathbb{K}$를 *number field*라 부른다. Number field $\mathbb{K}$의 원소 중 $\mathbb{Z}$에 대해 integral인 것을 *algebraic integer*라 부르고, 이들을 모두 모은 것, 즉 $\mathbb{K}$에서의 $\mathbb{Z}$의 integral closure를 $\mathbb{K}$의 *ring of integers*라 부르고 $\mathcal{O}_\mathbb{K}$로 적는다. 
+$\mathbb{Q}$의 finite extension $\mathbb{K}$를 *number field<sub>수체</sub>*라 부른다. Number field $\mathbb{K}$의 원소 중 $\mathbb{Z}$에 대해 integral인 것을 *algebraic integer<sub>대수적 정수</sub>*라 부르고, 이들을 모두 모은 것, 즉 $\mathbb{K}$에서의 $\mathbb{Z}$의 integral closure를 $\mathbb{K}$의 *ring of integers*라 부르고 $\mathcal{O}_\mathbb{K}$로 적는다. 
 :::
 
 $\mathcal{O}_\mathbb{K}$가 실제로 $\mathbb{K}$의 subring인 것은 [\[가환대수학\] §정수적 확장, ⁋정리 6](/ko/math/commutative_algebra/integral_extension#thm6){: data-lid="diqrp" }의 결과이다. 

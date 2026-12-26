@@ -543,6 +543,13 @@ A:
   see:
   - label: Lie group
     id: lie_group
+- id: algebraic_integer
+  en: algebraic integer
+  ko: 대수적 정수
+  primary: en
+  defs:
+  - label: '[대수적 정수론] §수체와 정수환'
+    url: /ko/math/algebraic_number_theory/number_fields#def1
 - id: algebraic_k_-cycle
   en: algebraic $k$-cycle
   ko: 대수적 $k$-순환
@@ -14767,6 +14774,13 @@ N:
   defs:
   - label: '[가환대수학] §영점정리'
     url: /ko/math/commutative_algebra/nullstellensatz
+- id: number_field
+  en: number field
+  ko: 수체
+  primary: en
+  defs:
+  - label: '[대수적 정수론] §수체와 정수환'
+    url: /ko/math/algebraic_number_theory/number_fields#def1
 - id: numerical_equivalence
   en: numerical equivalence
   ko: 수치적 동치
