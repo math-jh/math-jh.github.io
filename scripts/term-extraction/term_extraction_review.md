@@ -5639,3 +5639,14 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-27 05:15
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Unit_Theorem.md: 병기 필요 'regulator' — 위키 ko 문서 '레귤레이터' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-27 07:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'nonarchimedean' — 위키 ko 문서 '아르키메데스 성질' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'archimedean' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'place' — 위키 ko 문서 '플레이스' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'finite place' — 위키 ko 문서 '대수적 수론' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'infinite place' — 위키 ko 문서 '대수적 수론' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'real place' — 위키 ko 문서 '대수적 수체' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'complex place' — 위키 ko 문서 '대수적 수체' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Valuations_and_Completions.md: 병기 필요 'normalized absolute value' — 소스 없음 (KMS exact ✗, 위키 ko ✗)

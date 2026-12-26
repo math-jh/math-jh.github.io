@@ -212,6 +212,8 @@ A:
   defs:
   - label: '[미적분학] §미분과 도함수'
     url: /ko/math/calculus/derivatives
+  - label: '[대수적 정수론] §Valuation과 완비화'
+    url: /ko/math/algebraic_number_theory/valuations_and_completions
 - id: acceleration
   en: acceleration
   ko: 가속도
