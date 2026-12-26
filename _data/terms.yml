@@ -4824,6 +4824,13 @@ D:
   defs:
   - label: '[대수적 위상수학] §피복공간'
     url: /ko/math/algebraic_topology/covering_spaces
+- id: decomposition_group
+  en: decomposition group
+  ko: 분해군
+  primary: en
+  defs:
+  - label: '[대수적 정수론] §분해군과 Frobenius'
+    url: /ko/math/algebraic_number_theory/frobenius_elements
 - id: decomposition_theorem
   en: decomposition theorem
   ko: 분해정리
@@ -10096,6 +10103,13 @@ I:
   defs:
   - label: '[집합론] §선택공리'
     url: /ko/math/set_theory/axiom_of_choice
+- id: inertia_group
+  en: inertia group
+  ko: 관성군
+  primary: en
+  defs:
+  - label: '[대수적 정수론] §분해군과 Frobenius'
+    url: /ko/math/algebraic_number_theory/frobenius_elements
 - id: infimum
   en: infimum (greatest lower bound)
   ko: 하한 (최대하계)
