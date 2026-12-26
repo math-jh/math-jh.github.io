@@ -5607,3 +5607,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Extensions_of_Local_Fields.md: 병기 필요 'local field' — 위키 ko 문서 '국소체' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Extensions_of_Local_Fields.md: 병기 필요 'ramified' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-26 15:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Factorization_of_Primes.md: 병기 필요 'ramification index' — 위키 ko 문서 '분기화' — 병기형 도출 필요
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Factorization_of_Primes.md: 병기 필요 'residue degree' — 위키 ko 문서 '잉여류체' — 병기형 도출 필요

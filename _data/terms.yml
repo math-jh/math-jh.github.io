@@ -22276,6 +22276,8 @@ U:
   defs:
   - label: '[스킴] §매끄러운 사상과 에탈 사상'
     url: /ko/math/scheme_theory/smooth_and_etale_morphisms
+  - label: '[대수적 정수론] §소 아이디얼의 분해'
+    url: /ko/math/algebraic_number_theory/factorization_of_primes
   see:
   - label: 'Étale'
     id: étale
