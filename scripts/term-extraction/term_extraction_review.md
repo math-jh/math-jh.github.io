@@ -5617,3 +5617,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Frobenius_Elements.md: 병기 필요 'Frobenius element' — 위키 ko 문서 '프로베니우스 사상' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Frobenius_Elements.md: 병기 필요 'Artin symbol' — 위키 ko 문서 '아르틴 상호 법칙' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-26 19:15
+
+- _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Hilbert_Class_Fields.md: 병기 필요 'Hilbert class field' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
