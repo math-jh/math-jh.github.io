@@ -16316,6 +16316,7 @@ P:
   ko: 소수
   alias_en: [prime number]
   primary: en
+  note: '(숫자로서의) 소수일 때는 한글 ''소수'' 허용; 환론·대수적 정수론의 prime element/ideal 문맥에서는 영어 prime 사용'
   defs:
   - label: '[정수론] §소수'
     url: '/ko/math/number_theory/primes'
