@@ -2128,6 +2128,7 @@
 "84z15": {relation: weak, reviewed: true}
 "858xe": {relation: required, reviewed: true}
 "85bpx": {relation: required, reviewed: true}
+"85bzx": {relation: forward, reviewed: true}
 "85hro": {relation: required, reviewed: true}
 "85it1": {relation: required, reviewed: true}
 "85tmq": {relation: weak, reviewed: true}
