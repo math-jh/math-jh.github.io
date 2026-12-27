@@ -183,7 +183,7 @@ $$(\alpha+\mathfrak{p})(\beta+\mathfrak{p})=0+\mathfrak{p}$$
 then $\alpha+\mathfrak{p}=0+\mathfrak{p}$ or $\beta+\mathfrak{p}=0+\mathfrak{p}$. Thus condition 1 implies condition 3, and the argument also works in the reverse direction.
 :::
 
-An ideal $\mathfrak{p}$ satisfying the above equivalent conditions is called a *prime ideal*. Condition 3 generalizes the property of prime numbers in the integers given by [\[Number Theory\] §Primes, ⁋Lemma 2](/en/math/number_theory/primes#lem2). Since every field is an integral domain, every maximal ideal is a prime ideal. The converse does not hold. For example, one can easily check that the only prime ideals of $\mathbb{Z}$ are $(0)$ and the ideals $p\mathbb{Z}$ for primes $p$, and $(0)$ is a prime ideal but not a maximal ideal.
+An ideal $\mathfrak{p}$ satisfying the above equivalent conditions is called a *prime ideal*. Condition 3 generalizes the property of prime numbers in the integers given by [\[Number Theory\] §Primes, ⁋Lemma 2](/en/math/number_theory/primes#lem2){: data-lid="05su1" }. Since every field is an integral domain, every maximal ideal is a prime ideal. The converse does not hold. For example, one can easily check that the only prime ideals of $\mathbb{Z}$ are $(0)$ and the ideals $p\mathbb{Z}$ for primes $p$, and $(0)$ is a prime ideal but not a maximal ideal.
 
 We also have the following.
 
