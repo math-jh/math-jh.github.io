@@ -4431,6 +4431,7 @@
 "hkcry": {relation: weak, reviewed: true}
 "hkdch": {relation: weak, reviewed: true}
 "hkefb": {relation: required, reviewed: true}
+"hkks3": {relation: forward, reviewed: true}
 "hkqu1": {relation: required, reviewed: true}
 "hkty9": {relation: required, reviewed: true}
 "hkuap": {relation: required, reviewed: true}
@@ -4840,6 +4841,7 @@
 "j27o5": {relation: required, reviewed: true}
 "j29sj": {relation: required, reviewed: true}
 "j2a7z": {relation: forward, reviewed: true}
+"j2gfj": {relation: weak, reviewed: true}
 "j2gn0": {relation: weak, reviewed: true}
 "j2le3": {relation: required, reviewed: true}
 "j2sij": {relation: required, reviewed: true}
