@@ -5679,3 +5679,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-28 03:15
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Contractions_of_Curves.md: 병기 필요 'rational singularity' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-28 05:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Del_Pezzo_Surfaces.md: 병기 필요 'del Pezzo surface' — 위키 ko 문서 '델 페초 곡면' — 병기형 도출 필요
