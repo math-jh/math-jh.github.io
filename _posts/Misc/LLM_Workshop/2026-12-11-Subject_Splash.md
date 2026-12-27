@@ -19,7 +19,7 @@ group: theme
 
 ---
 
-관련 파일: [`_plugins/subject_splash.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/subject_splash.rb), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [`_includes/page__hero.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/page__hero.html), [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [7826bec7](https://github.com/math-jh/math-jh.github.io/commit/7826bec7b), [9cf83a91](https://github.com/math-jh/math-jh.github.io/commit/9cf83a913)
+관련 파일: [`_plugins/subject_splash.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/subject_splash.rb), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [`_includes/page__hero.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/page__hero.html), [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [7826bec7](https://github.com/math-jh/math-jh.github.io/commit/7826bec7b), [9cf83a91](https://github.com/math-jh/math-jh.github.io/commit/9cf83a913), [`scripts/hero/misc_splash.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/hero/misc_splash.py), [3efb5466](https://github.com/math-jh/math-jh.github.io/commit/3efb54664a6ed6add3b55a50f61ac67692c28aac)
 {: .notice--info}
 
 과목홈 위쪽 배너에는 과목 색의 그라데이션만 깔려 있었다. 그 전에는 글마다 배경 그림을 두었는데, 손으로 관리하기 어려워 색으로 통일한 것이었다. 다른 세션의 Claude가 올린 PR #57은 손으로 고를 것 없이 그 과목 글이 이미 쓰는 도식으로 배경을 만들자는 것이었고, 내 몫은 그것을 검토해 반영하는 일이었다. 반영된 뒤의 위상수학 과목홈에는 제목 오른쪽에 그 과목 글의 도식이 옅게 깔린다.
@@ -80,7 +80,7 @@ group: theme
 색은 CSS가 입힌다. `page__hero.html`은 `page.splash`가 있는 페이지의 배너 안에 빈 `div`를 하나 깔고, 그 층을 과목의 `hue`·`sat`으로 칠한 다음 만든 SVG를 `mask-image`로 쓴다.
 
 ```scss
-  background: hsl(var(--hero-hue, 220), calc(var(--hero-sat, 42%) + 30%), 78%);
+  background: hsl(var(--hero-hue, 220), #{"min(var(--hero-sat, 42%) * 100, var(--hero-sat, 42%) + 30%)"}, 78%);
   -webkit-mask-image: var(--splash), linear-gradient(90deg, transparent 15%, #000 50%);
   // ...
   mask-image: var(--splash), linear-gradient(90deg, transparent 15%, #000 50%);
@@ -92,6 +92,8 @@ group: theme
 {: data-filename="_sass/_subject-cards.scss · 일부 생략"}
 
 mask의 둘째 층인 그라데이션이 SVG와 교차(`intersect`)해서 왼쪽 15%까지는 완전히 지우고 절반 지점까지 서서히 드러낸다. SVG는 `right center`에 고정되어, 폭이 좁은 화면에서는 오른쪽 일부만 보인다. 생성한 SVG는 저장소에 커밋하지 않는다. 빌드할 때 `_site`에 쓰므로 글에 도식이 늘면 다음 빌드에서 후보가 늘어난다.
+
+그림의 채도는 과목의 `sat`에 30%p를 더한 값이고, `sat`이 0%인 과목에서는 0%다. `min`의 앞 항은 `sat`의 100배라서 0%일 때만 뒤의 덧셈보다 작다. 12월 25일에 배너 그림이 생기는 기타 과목이 이런 무채색 과목이고, 덕분에 그림에도 색이 돌지 않게 된다.
 
 ## 가환도표를 후보에서 뺀 일
 
@@ -117,3 +119,30 @@ PR의 처음 판본은 가환도표를 감점만 했다. TikZ 소스에서 `tikz
 ![호몰로지 대수학 과목홈 배너. 뱀 보조정리 도표, 스펙트럼 열, 팔면체 도표가 짙은 남색 바탕에 옅게 깔려 있다](/assets/images/Misc/LLM_Workshop/Subject_Splash-homological.png)
 
 손으로 고를 것 없는 배경을 만들자던 작업은 9개 과목의 그림을 손으로 고르는 것으로 끝났다. 점수식은 화살표의 모양까지는 보지 않는다.
+
+## 스크립트로 그리는 기타 과목의 배너
+
+플러그인은 이름이 `Math / `로 시작하는 과목에만 배경을 만든다. LLM 작업실·블로그 개발·주변기기에는 글에 쓰려고 그린 SVG 도식이 없어, 후보로 삼을 그림도 마땅치 않다. 12월 25일에는 이 세 과목의 배너를 [`scripts/hero/misc_splash.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/hero/misc_splash.py)가 따로 그리게 된다. LLM 작업실에는 Raspberry Pi 5 기판과 터미널, 토큰 위의 attention 호, 의존성 그래프의 선형 보기가 놓인다. 주변기기는 키보드와 분해한 스위치, 블로그 개발은 커밋 그래프와 글자 윤곽, 층으로 띄운 블로그 화면이다.
+
+![LLM 작업실 과목홈 배너. 회색 바탕 오른쪽에 Raspberry Pi 기판, 의존성 그래프, 터미널 창, 토큰을 잇는 호가 선 그림으로 놓여 있다](/assets/images/Misc/LLM_Workshop/Subject_Splash-llm_workshop.png)
+
+규격은 플러그인의 산출물과 같은 1600×400의 휘도 mask여서 CSS는 그대로 쓴다. 다른 점은 그림에 깊이가 있다는 것이다. 물체는 밑면과 윗면의 윤곽을 가진 볼록한 기둥이고, 모두 같은 각도에서 내려다본 평행투영으로 화면에 옮긴다.
+
+```python
+    def prism(self, low, high, z0, z1, top=.26, side=.09, stroke=.8, width=1.2):
+        lo, hi = self.flat(low, z0), self.flat(high, z1)
+        self.add(d_of(hull(lo + hi)), stroke, width, side)
+        self.add(d_of(hi), stroke, width, top)
+```
+{: data-filename="scripts/hero/misc_splash.py · 일부 발췌"}
+
+옆면은 투영한 두 윤곽을 합친 점들의 볼록껍질을 어두운 회색으로 칠하고, 그 위에 윗면을 덧칠한다. 휘도 mask에서 어두운 칠은 앞서 그린 밝은 선을 덮으므로, 한 물체 안에서 나중에 그린 부품이 뒤의 선을 가린다. 숨은 선을 계산하지 않는 대신 스크립트가 먼 것부터 그려야 한다.
+
+이 세 장은 빌드 때 만들지 않고 스크립트를 돌려 나온 SVG를 커밋한다. 각 과목홈은 frontmatter에서 파일을 직접 가리킨다.
+
+```yaml
+splash: /assets/images/Misc/splash/llm_workshop.svg
+```
+{: data-filename="_pages/ko/Misc-LLM_Workshop.md · 일부 발췌"}
+
+`page__hero.html`이 읽는 것은 `page.splash` 하나라서, 플러그인이 심은 주소든 손으로 적은 주소든 같은 층에 깔린다.
