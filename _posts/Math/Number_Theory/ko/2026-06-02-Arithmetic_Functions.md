@@ -23,7 +23,7 @@ published: false
 양의 정수 전체에서 정의된 복소수값 함수를 *산술적 함수<sub>arithmetic function</sub>*라 한다. 산술적 함수 $f$가 항등적으로 $0$이 아니고, $\gcd(m,n)=1$인 모든 양의 정수 $m,n$에 대하여 $f(mn)=f(m)f(n)$을 만족하면 *multiplicative function<sub>곱셈적 함수</sub>*라 한다.
 :::
 
-$f$가 multiplicative이면 $f(1)=1$이다. $f(n)\neq 0$인 $n$을 하나 잡고 $f(n)=f(n\cdot 1)=f(n)f(1)$을 쓰면 된다. 항등적으로 $0$인 함수를 제외하는 이유가 이것이다. 또 $n=p_1^{e_1}\cdots p_r^{e_r}$의 소인수분해에서 $p_i^{e_i}$들은 서로 소이므로, 귀납법으로 $f(n)=f(p_1^{e_1})\cdots f(p_r^{e_r})$을 얻는다. 따라서 multiplicative function은 소수의 거듭제곱에서의 값으로 완전히 결정되고, 소수 거듭제곱에서의 값을 임의로 주어도 이 곱으로 정의한 함수는 multiplicative이다. 이 정의가 잘 정의됨은 [§소수와 산술의 기본정리, ⁋정리 4](/ko/math/number_theory/primes#thm4){: data-lid="np3na" }의 소인수분해의 유일성이 보장한다.
+$f$가 multiplicative이면 $f(1)=1$이다. $f(n)\neq 0$인 $n$을 하나 잡고 $f(n)=f(n\cdot 1)=f(n)f(1)$을 쓰면 된다. 항등적으로 $0$인 함수를 제외하는 이유가 이것이다. 또 $n=p_1^{e_1}\cdots p_r^{e_r}$의 소인수분해에서 $p_i^{e_i}$들은 서로 소이므로, 귀납법으로 $f(n)=f(p_1^{e_1})\cdots f(p_r^{e_r})$을 얻는다. 따라서 multiplicative function은 소수의 거듭제곱에서의 값으로 완전히 결정되고, 소수 거듭제곱에서의 값을 임의로 주어도 이 곱으로 정의한 함수는 multiplicative이다. 이 정의가 잘 정의됨은 [§소수, ⁋정리 4](/ko/math/number_theory/primes#thm4){: data-lid="np3na" }의 소인수분해의 유일성이 보장한다.
 
 정의에서 $\gcd(m,n)=1$이라는 가정은 빠질 수 없다. 서로소가 아닌 경우에 곱셈 공식이 성립하는 함수는 *completely multiplicative*라 부르는데, 뒤에서 다룰 함수들은 대부분 여기에 해당하지 않는다.
 

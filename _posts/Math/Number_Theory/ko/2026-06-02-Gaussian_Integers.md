@@ -57,7 +57,7 @@ N(\rho) &= N(\beta)N\left(\frac{\alpha}{\beta} - \kappa\right) \\
 
 증명에서 $1/2$라는 수는 임의의 실수에서 가장 가까운 정수까지의 거리가 $1/2$을 넘지 않는다는 사실에서 나온다. 필요한 것은 두 좌표의 제곱합이 $1$보다 작은 것뿐이고, 여기서는 $1/2$로 충분히 여유가 있다. 한편 이 $\kappa, \rho$는 유일하지 않을 수 있다. $u$나 $v$가 $1/2$의 홀수 배이면 가장 가까운 정수가 둘이기 때문이고, 가령 $\alpha = 1$, $\beta = 2$이면 $\kappa \in \{0, 1\}$ 어느 쪽을 택해도 $N(\rho) = 1 < 4$이다. 나눗셈 정리가 나머지의 유일성을 주지 않는다는 점은 $\mathbb{Z}$에서와 다르다. 이는 소인수분해의 유일성에는 영향을 주지 않는다.
 
-[정리 3](#thm3){: data-lid="20ktc" }이 성립하는 정역을 *Euclidean domain*이라 한다. $\mathbb{Z}$에서 [§소수와 산술의 기본정리, ⁋정리 4](/ko/math/number_theory/primes#thm4){: data-lid="c3ccv" }를 얻을 때와 같은 경로로 $\mathbb{Z}[i]$에서도 소인수분해의 유일성이 따라온다. 이를 위해 두 개념을 구별해 둔다. 0도 단원도 아닌 $\pi \in \mathbb{Z}[i]$가 $\pi = \alpha\beta$일 때 $\alpha, \beta$ 중 하나가 반드시 단원이면 $\pi$를 *irreducible*이라 하고, $\pi \mid \alpha\beta$이면 $\pi \mid \alpha$ 또는 $\pi \mid \beta$일 때 *Gaussian prime<sub>가우스 소수</sub>*라 한다. 일반의 정역에서는 prime이면 irreducible이지만 역은 성립하지 않을 수 있다. $\mathbb{Z}[i]$에서는 두 개념이 일치한다.
+[정리 3](#thm3){: data-lid="20ktc" }이 성립하는 정역을 *Euclidean domain*이라 한다. $\mathbb{Z}$에서 [§소수, ⁋정리 4](/ko/math/number_theory/primes#thm4){: data-lid="c3ccv" }를 얻을 때와 같은 경로로 $\mathbb{Z}[i]$에서도 소인수분해의 유일성이 따라온다. 이를 위해 두 개념을 구별해 둔다. 0도 단원도 아닌 $\pi \in \mathbb{Z}[i]$가 $\pi = \alpha\beta$일 때 $\alpha, \beta$ 중 하나가 반드시 단원이면 $\pi$를 *irreducible*이라 하고, $\pi \mid \alpha\beta$이면 $\pi \mid \alpha$ 또는 $\pi \mid \beta$일 때 *Gaussian prime<sub>가우스 소수</sub>*라 한다. 일반의 정역에서는 prime이면 irreducible이지만 역은 성립하지 않을 수 있다. $\mathbb{Z}[i]$에서는 두 개념이 일치한다.
 
 ::: 정리 4
 $\mathbb{Z}[i]$에서 irreducible인 원소는 Gaussian prime이고, 0이 아닌 모든 비단원은 유한 개의 Gaussian prime의 곱으로 쓰인다. 이 표현은 순서와 단원 곱을 무시하면 유일하다.

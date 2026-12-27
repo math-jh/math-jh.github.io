@@ -166,7 +166,7 @@ $$10=2\times 5=(-2)\times (-5)=(-1)^2\times 2\times 5=\cdots$$
 
 and we do not want to count such expressions as different. This is why two elements that differ by a unit are regarded as (essentially) the same in the definition above. 
 
-The distinction between irreducible and prime elements is somewhat subtle, but it must be made clearly in order to define unique factorization domains properly. In number theory a prime number is defined as an integer whose only positive divisors are $1$ and itself, which is the condition for being irreducible, while the condition for being prime in the definition above was a property proved separately in [\[Number Theory\] §Primes and the Fundamental Theorem of Arithmetic, ⁋Lemma 2](/en/math/number_theory/primes#lem2){: data-lid="ilz0g" }. The following proposition is clear. 
+The distinction between irreducible and prime elements is somewhat subtle, but it must be made clearly in order to define unique factorization domains properly. In number theory a prime number is defined as an integer whose only positive divisors are $1$ and itself, which is the condition for being irreducible, while the condition for being prime in the definition above was a property proved separately in [\[Number Theory\] §Primes, ⁋Lemma 2](/en/math/number_theory/primes#lem2){: data-lid="ilz0g" }. The following proposition is clear. 
 
 ::: Proposition 12
 In an integral domain $A$, every prime element is irreducible.

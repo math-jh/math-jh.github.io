@@ -30,7 +30,7 @@ $p \nmid a$인 정수 $a$에 대하여 합동식 $x^2 \equiv a \pmod{p}$가 해�
 :::
 
 ::: 증명
-$x, y \in \{1, \ldots, p-1\}$에 대하여 $x^2 \equiv y^2 \pmod{p}$이면 $p \mid (x-y)(x+y)$이다. $p$가 소수이므로 [§소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="kz5t9" }에 의하여 $p \mid x-y$ 또는 $p \mid x+y$이고, 곧 $y \equiv x$ 또는 $y \equiv -x \pmod{p}$이다. 역으로 이 두 경우에는 $y^2 \equiv x^2$이다.
+$x, y \in \{1, \ldots, p-1\}$에 대하여 $x^2 \equiv y^2 \pmod{p}$이면 $p \mid (x-y)(x+y)$이다. $p$가 소수이므로 [§소수, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="kz5t9" }에 의하여 $p \mid x-y$ 또는 $p \mid x+y$이고, 곧 $y \equiv x$ 또는 $y \equiv -x \pmod{p}$이다. 역으로 이 두 경우에는 $y^2 \equiv x^2$이다.
 
 한편 $p$가 홀수이고 $p \nmid x$이므로 $2x \not\equiv 0$, 곧 $x \not\equiv -x \pmod{p}$이다. 그러므로 $\{1, \ldots, p-1\}$의 각 원소 $x$에 대하여 $x^2$과 같은 제곱을 갖는 원소는 $x$와 $p-x$ 두 개뿐이고, 두 원소는 서로 다르다. 따라서 $p-1$개의 원소가 두 개씩 짝지어 같은 제곱값을 주며, 서로 다른 제곱값은 $(p-1)/2$개이다. 이 제곱값들이 이차 잉여이다. 나머지 $p-1-(p-1)/2 = (p-1)/2$개는 이차 비잉여이다.
 :::

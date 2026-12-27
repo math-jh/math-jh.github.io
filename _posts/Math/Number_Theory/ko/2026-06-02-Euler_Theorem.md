@@ -36,7 +36,7 @@ $\gcd(a,n)=1$이고 $r_1,\ldots,r_{\varphi(n)}$이 법 $n$의 기약잉여계이
 :::
 
 ::: 증명
-먼저 각 $ar_i$가 $n$과 서로소임을 보인다. $n$과 $ar_i$가 공통 소인수 $q$를 가지면, $q$가 소수이므로 [§소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="xppf4" }에 의하여 $q\mid a$ 또는 $q\mid r_i$이고, 어느 쪽이든 $q$가 $n$과 $a$의 공약수이거나 $n$과 $r_i$의 공약수가 되어 가정에 모순이다.
+먼저 각 $ar_i$가 $n$과 서로소임을 보인다. $n$과 $ar_i$가 공통 소인수 $q$를 가지면, $q$가 소수이므로 [§소수, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="xppf4" }에 의하여 $q\mid a$ 또는 $q\mid r_i$이고, 어느 쪽이든 $q$가 $n$과 $a$의 공약수이거나 $n$과 $r_i$의 공약수가 되어 가정에 모순이다.
 
 다음으로 $ar_1,\ldots,ar_{\varphi(n)}$이 법 $n$에서 서로 다름을 보인다. $ar_i\equiv ar_j \pmod{n}$이면 $n\mid a(r_i-r_j)$이고 $\gcd(a,n)=1$이므로 [§나눗셈과 유클리드 호제법, ⁋명제 11](/ko/math/number_theory/euclidean_algorithm#prop11){: data-lid="gpco2" }에 의하여 $n\mid r_i-r_j$이다. $r_i,r_j$는 모두 $1$과 $n$ 사이에 있으므로 $\lvert r_i-r_j\rvert<n$이고, 따라서 $r_i=r_j$이다.
 
@@ -106,7 +106,7 @@ $n\ge2$인 정수 $n$에 대하여 $n$이 소수일 필요충분조건은 $(n-1)
 :::
 
 ::: 증명
-$n=p$가 소수라 하자. $p=2$이면 $1!=1\equiv-1\pmod 2$이므로 $p$가 홀수라 하자. $2\le a\le p-2$인 각 $a$에 대하여 $aa'\equiv1\pmod p$인 $a'\in\{1,\ldots,p-1\}$이 유일하게 존재한다. $a'\ne1,\ p-1$이다. 실제로 $a'=1$이면 $a\equiv1$이고, $a'=p-1\equiv-1$이면 $a\equiv-1$이어서 $2\le a\le p-2$에 모순이다. 따라서 $a'\in\{2,\ldots,p-2\}$이다. 또 $a'=a$이면 $a^2\equiv1$, 곧 $p\mid(a-1)(a+1)$이므로 [§소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="htwnx" }에 의하여 $a\equiv\pm1$이어서 역시 모순이다. 그러므로 $a\mapsto a'$은 $\{2,\ldots,p-2\}$를 서로 다른 두 원소의 쌍 $\{a,a'\}$으로 나누고, 각 쌍의 곱은 $1$과 합동이다. 따라서 $2\cdot3\cdots(p-2)\equiv1$이고
+$n=p$가 소수라 하자. $p=2$이면 $1!=1\equiv-1\pmod 2$이므로 $p$가 홀수라 하자. $2\le a\le p-2$인 각 $a$에 대하여 $aa'\equiv1\pmod p$인 $a'\in\{1,\ldots,p-1\}$이 유일하게 존재한다. $a'\ne1,\ p-1$이다. 실제로 $a'=1$이면 $a\equiv1$이고, $a'=p-1\equiv-1$이면 $a\equiv-1$이어서 $2\le a\le p-2$에 모순이다. 따라서 $a'\in\{2,\ldots,p-2\}$이다. 또 $a'=a$이면 $a^2\equiv1$, 곧 $p\mid(a-1)(a+1)$이므로 [§소수, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="htwnx" }에 의하여 $a\equiv\pm1$이어서 역시 모순이다. 그러므로 $a\mapsto a'$은 $\{2,\ldots,p-2\}$를 서로 다른 두 원소의 쌍 $\{a,a'\}$으로 나누고, 각 쌍의 곱은 $1$과 합동이다. 따라서 $2\cdot3\cdots(p-2)\equiv1$이고
 
 $$(p-1)!=1\cdot\bigl(2\cdots(p-2)\bigr)\cdot(p-1)\equiv p-1\equiv-1\pmod p$$
 

@@ -74,7 +74,7 @@ $$\left(\frac{q}{p}\right) = (-1)^{M_1}, \quad M_1 = \sum_{x=1}^{(p-1)/2}\left\l
 
 이다. 따라서 $M_1 + M_2 = \frac{p-1}{2}\cdot\frac{q-1}{2}$임을 보이면 충분하다.
 
-직사각형 안의 lattice point 집합 $R = \{(x, y) \in \mathbb{Z}^2 : 1 \le x \le (p-1)/2,\ 1 \le y \le (q-1)/2\}$를 생각하면 $R$의 원소 수는 $\frac{p-1}{2}\cdot\frac{q-1}{2}$이다. $R$의 점 $(x, y)$에 대하여 $qx = py$일 수 없다. 그렇다면 $p \mid qx$이고 $p \ne q$가 소수이므로 [§소수와 산술의 기본정리, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="0g1lx" }에 의하여 $p \mid x$인데, $1 \le x < p$이기 때문이다. 따라서 $R$은 $qx > py$인 점들의 집합 $R_1$과 $qx < py$인 점들의 집합 $R_2$의 서로소 합집합이다.
+직사각형 안의 lattice point 집합 $R = \{(x, y) \in \mathbb{Z}^2 : 1 \le x \le (p-1)/2,\ 1 \le y \le (q-1)/2\}$를 생각하면 $R$의 원소 수는 $\frac{p-1}{2}\cdot\frac{q-1}{2}$이다. $R$의 점 $(x, y)$에 대하여 $qx = py$일 수 없다. 그렇다면 $p \mid qx$이고 $p \ne q$가 소수이므로 [§소수, ⁋보조정리 2](/ko/math/number_theory/primes#lem2){: data-lid="0g1lx" }에 의하여 $p \mid x$인데, $1 \le x < p$이기 때문이다. 따라서 $R$은 $qx > py$인 점들의 집합 $R_1$과 $qx < py$인 점들의 집합 $R_2$의 서로소 합집합이다.
 
 {% diagram Math/Number_Theory/Quadratic_Reciprocity-1.svg width="14.38em" alt="p=7, q=11일 때 직사각형 안의 lattice point와 대각선" %}
 

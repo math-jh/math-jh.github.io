@@ -3787,7 +3787,7 @@ C:
   alias_en: [composite]
   primary: ko
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: /ko/math/number_theory/primes
 - id: composition
   en: composition
@@ -6583,7 +6583,7 @@ E:
   ko: 유클리드 보조정리
   primary: en
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: /ko/math/number_theory/primes
 - id: Euclidean_space
   en: Euclidean space
@@ -8035,7 +8035,7 @@ F:
   ko: 산술의 기본정리
   primary: ko
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: /ko/math/number_theory/primes
 - id: fundamental_theorem_of_calculus
   en: fundamental theorem of calculus
@@ -16317,7 +16317,7 @@ P:
   alias_en: [prime number]
   primary: en
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: '/ko/math/number_theory/primes'
 - id: prime_avoidance_lemma
   en: prime avoidance lemma
@@ -16345,7 +16345,7 @@ P:
   ko: 소인수분해
   primary: ko
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: /ko/math/number_theory/primes
 - id: prime_field
   en: prime field
@@ -16375,7 +16375,7 @@ P:
   ko: 소수 정리
   primary: ko
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: /ko/math/number_theory/primes
 - id: primitive
   en: primitive
@@ -19321,7 +19321,7 @@ S:
   ko: 에라토스테네스의 체
   primary: ko
   defs:
-  - label: '[정수론] §소수와 산술의 기본정리'
+  - label: '[정수론] §소수'
     url: /ko/math/number_theory/primes
 - id: sifted_colimit_completion
   en: sifted colimit completion
