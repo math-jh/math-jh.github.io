@@ -14041,6 +14041,8 @@ M:
     url: /ko/math/lie_theory/representations_of_sl2
   - label: '[리 이론] §최고 무게 가군'
     url: /ko/math/lie_theory/highest_weight_modules
+  - label: '[대수곡면] §Blowup과 교차수'
+    url: /ko/math/algebraic_surfaces/blowups_and_intersection_numbers
 - id: multivalued_function
   en: multivalued function
   ko: 다가함수

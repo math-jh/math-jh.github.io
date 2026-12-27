@@ -5656,3 +5656,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Zeta_and_L_Functions.md: 병기 필요 'Dedekind zeta function' — 위키 ko 문서 '데데킨트 제타 함수' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Zeta_and_L_Functions.md: 병기 필요 'Riemann zeta function' — 위키 ko 문서 '리만 제타 함수' — 병기형 도출 필요
 - _posts/Math/Algebraic_Number_Theory/ko/2026-12-22-Zeta_and_L_Functions.md: 병기 필요 'Dirichlet density' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-27 15:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Blowups_and_Intersection_Numbers.md: 병기 필요 'proper transform' — 위키 ko 문서 '푸리에 변환' — 병기형 도출 필요
