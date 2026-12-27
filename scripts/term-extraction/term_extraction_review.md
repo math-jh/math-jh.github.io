@@ -5660,3 +5660,11 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-27 15:15
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Blowups_and_Intersection_Numbers.md: 병기 필요 'proper transform' — 위키 ko 문서 '푸리에 변환' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-27 23:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Compact_Complex_Surfaces.md: 병기 필요 'algebraic dimension' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Compact_Complex_Surfaces.md: 병기 필요 'Hopf surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Compact_Complex_Surfaces.md: 병기 필요 'primary Hopf surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Compact_Complex_Surfaces.md: 병기 필요 'global spherical shell' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Compact_Complex_Surfaces.md: 병기 필요 'Kato surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
