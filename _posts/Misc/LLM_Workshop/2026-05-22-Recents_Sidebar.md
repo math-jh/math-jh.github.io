@@ -18,7 +18,7 @@ group: features
 
 ---
 
-관련 파일: [`_includes/nav_list`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/nav_list), [`_includes/nav_recents.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/nav_recents.html), [`_sass/_recents-sidebar.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_recents-sidebar.scss), [`_layouts/recent.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/recent.html), [`_layouts/single.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/single.html), [`_plugins/recent_comments.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/recent_comments.rb), [`_data/navigation.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/navigation.yml), [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [`_data/post_groups.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/post_groups.yml), [`_sass/_post-groups.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_post-groups.scss)
+관련 파일: [`_includes/nav_list`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/nav_list), [`_includes/nav_recents.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/nav_recents.html), [`_sass/_recents-sidebar.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_recents-sidebar.scss), [`_layouts/recent.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/recent.html), [`_layouts/single.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/single.html), [`_plugins/recent_comments.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/recent_comments.rb), [`_data/navigation.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/navigation.yml), [`_data/categories.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/categories.yml), [`_data/post_groups.yml`](https://github.com/math-jh/math-jh.github.io/blob/main/_data/post_groups.yml), [`_sass/_post-groups.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_post-groups.scss), [`_layouts/categories.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_layouts/categories.html), [`_sass/_subject-cards.scss`](https://github.com/math-jh/math-jh.github.io/blob/main/_sass/_subject-cards.scss), [3efb5466](https://github.com/math-jh/math-jh.github.io/commit/3efb54664a6ed6add3b55a50f61ac67692c28aac)
 {: .notice--info}
 
 글 오른쪽에는 목차만 있어, 짧은 목차 아래로 빈 공간이 남았다. 사용자는 여기에 무언가를 넣어 휑해 보이는 것을 해소하고 싶어 했다. 유력한 후보는 최근 글과 최근 댓글이었다. 최근 글은 이미 있는 글 정보를 날짜순으로 모으면 되므로 구현이 어렵지 않았다. 이 블로그의 댓글은 오랫동안 Disqus였지만, 이 작업을 시작할 무렵에는 Giscus로 옮긴 상태였다. GitHub Discussions API로 댓글 데이터를 읽을 수 있어 최근 댓글 목록도 만들 수 있었다.
@@ -115,11 +115,43 @@ group: features
 
 최근 글 헤더는 원래 `/ko/recent/` 또는 `/en/recent/` 페이지로 이동하는 링크였지만, 현재는 [모달 오버레이](/ko/llm_workshop/theme_overhaul#검색-오버레이를-본뜬-최근-글-창)로 목록을 띄운다. 목록은 같은 언어 필터와 Workshop 제외 규칙으로 최대 50편을 보여주며, 작성일 `date`를 기준으로 최신순으로 정렬한다.
 
+글 페이지의 배치는 이렇게 정리됐다. 예를 들어 1600px 폭의 로컬 미리보기에서 벡터공간 글을 보면, 왼쪽 카테고리 목록 아래에 최근 글·댓글이 이어지고 오른쪽에는 목차가 놓인다.
+
+![벡터공간 글의 왼쪽 카테고리·최근 목록과 오른쪽 목차](/assets/images/Misc/LLM_Workshop/Recents_Sidebar-current.png)
+
+## 카테고리 페이지의 과목 선택과 최근 목록
+
 데스크탑에서 카테고리 페이지는 양쪽 칸을 나누어 왼쪽에 본문, 오른쪽에 최근 글·댓글을 둔다. 카테고리 페이지에는 우측 목차가 없으므로 최근 글과 최근 댓글을 우측 사이드바 자리에 두는 것이 맞다는 사용자의 판단 때문이었다. 이 구획을 만드는 것이 2단 grid로, 만일 단순히 본문 옆에 최근 목록을 `float`로 띄우면 본문 안의 grid 목록이 이를 피하려다 아래로 밀릴 수 있었다. 바깥에서 두 칸을 확보하면 본문과 최근 목록이 각자 자기 칸을 차지하므로 서로를 밀어내지 않는다.
 
-오른쪽 목록은 본문과 위쪽 시작선을 맞추는 대신 아래쪽에 둔다. `align-self: end`가 목록을 오른쪽 칸의 바닥에 맞추고, `position: sticky; bottom: 2em`이 스크롤 중 화면 아래에서 2em 떨어진 경계를 기준으로 위치를 조정한다. 여기에 `transform: translateY(-5em)`으로 목록을 조금 더 올려 위로가기 화살표와 겹치지 않게 했다. 이 이동은 칸의 높이를 늘리지 않고 보이는 위치만 바꾼다. 예를 들어 1600px 폭의 로컬 미리보기에서 벡터공간 글을 보면, 왼쪽 카테고리 목록 아래에 최근 글·댓글이 이어지고 오른쪽에는 목차가 놓인다.
+본문 칸은 위에 과목 표를 두고 아래에 과목별 글 목록을 모두 이어 붙인 구조였고, 표의 과목을 누르면 그 자리로 이동했다. 그만큼 페이지가 길었고, 12월 22일에 사용자는 표를 없애지 않고 이 길이를 줄일 방법을 고민했다.
 
-![현재 벡터공간 글의 왼쪽 카테고리·최근 목록과 오른쪽 목차](/assets/images/Misc/LLM_Workshop/Recents_Sidebar-current.png)
+> 카테고리 페이지는 거슬리긴 하는데, 표가 사실 있어야 빠르게 이동이 가능한 측면도 있어서 고민.
+
+그래서 표는 남기고, 고른 과목의 글만 표 아래에 보이도록 바꿨다. 과목마다 `<section>`이던 것은 `<details>`가 되고, 스크립트가 주소의 `#과목`에 해당하는 것 하나만 연다.
+
+```js
+function show(hash) {
+  var el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  if (hash && sections.indexOf(el) < 0) return; // #page-title 등은 그대로 둔다
+  sections.forEach(function (s) { s.open = s === el; });
+  mark();
+}
+```
+{: data-filename="_layouts/categories.html · 일부 발췌"}
+
+```scss
+  // 표에서 고른 과목만 보인다 (_layouts/categories.html 의 스크립트).
+  .js &:not([open]) { display: none; }
+```
+{: data-filename="_sass/_subject-cards.scss · 일부 발췌"}
+
+접힌 과목은 제목까지 숨기므로 처음에는 표만 남는다. 숨기는 규칙은 `.js` 아래에만 걸려 있어, 스크립트가 꺼진 브라우저에서는 과목 제목이 모두 보이고 눌러서 펼 수 있다. 표를 누를 때는 링크의 기본 이동을 막고 `history.pushState`로 주소만 바꾼다. 목록이 표 바로 아래에 나타나므로 화면을 옮길 필요가 없고, 과목을 연달아 바꿔 볼 수 있다. 과목 주소는 그대로라서 `#과목`이 붙은 링크로 들어와도 그 과목이 열린다. 대신 숨긴 과목의 글은 브라우저의 페이지 내 찾기에 걸리지 않는다.
+
+표만 있는 첫 화면에는 사용자 요청으로 "위에서 과목을 선택하면 글 목록이 나옵니다."라는 안내를 두었다. 펼친 과목의 제목 오른쪽에는 꺾쇠 대신 ×를 그려, 누르면 다시 표만 남는다. 고른 과목은 표에서도 조금 진하게 표시된다.
+
+![과목 표에서 선형대수학을 골라 그 글 목록만 표 아래에 나오고, 오른쪽 아래에 최근 글·댓글이 놓인 카테고리 페이지](/assets/images/Misc/LLM_Workshop/Recents_Sidebar-category.png)
+
+오른쪽 목록은 본문과 위쪽 시작선을 맞추는 대신 아래쪽에 둔다. `align-self: end`가 목록을 오른쪽 칸의 바닥에 맞추고, `position: sticky; bottom: 2em`이 스크롤 중 화면 아래에서 2em 떨어진 경계를 기준으로 위치를 조정한다. 과목을 골라 보게 되면서 본문의 높이가 선택에 따라 크게 달라졌다. 아무것도 고르지 않으면 본문이 표 하나라, 칸의 바닥을 따르는 목록도 함께 올라온다. 그래서 grid 전체에 `min-height: calc(100vh - 9em)`를 주어 칸이 적어도 화면 바닥 근처까지 닿게 했다. 전에 위로가기 화살표를 피하려고 목록을 `transform: translateY(-5em)`으로 올려 두던 것은 이때 걷어 냈다. 사용자는 위와 아래 중 어디가 맞을지 잠시 재어 보고 "맨 아래로 해줘봐."라고 했고, 결과를 본 뒤 그대로 두었다.
 
 ## 오른쪽 목차의 높이와 스크롤
 
