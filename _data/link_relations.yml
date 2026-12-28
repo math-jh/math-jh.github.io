@@ -5538,6 +5538,7 @@
 "ld7r9": {relation: required, reviewed: true}
 "ldjfi": {relation: weak, reviewed: true}
 "ldwcj": {relation: required, reviewed: true}
+"lea4s": {relation: forward, reviewed: true}
 "lengf": {relation: required, reviewed: true}
 "leuea": {relation: required, reviewed: true}
 "lf0vs": {relation: weak, reviewed: true}
@@ -7510,6 +7511,7 @@
 "swg2j": {relation: weak, reviewed: true}
 "swlpr": {relation: required, reviewed: true}
 "swmsf": {relation: weak, reviewed: true}
+"swn54": {relation: weak, reviewed: true}
 "swsqu": {relation: required, reviewed: true}
 "swurw": {relation: required, reviewed: true}
 "swwn3": {relation: weak, reviewed: true}
