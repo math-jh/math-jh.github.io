@@ -5699,3 +5699,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-K3_Lattices_and_Periods.md: 병기 필요 'marking' — 위키 ko 문서 '마킹' — 병기형 도출 필요
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-K3_Lattices_and_Periods.md: 병기 필요 'period domain' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-K3_Lattices_and_Periods.md: 병기 필요 'period point' — 위키 ko 문서 '마침표' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-28 19:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Kodaira_Dimension_Zero.md: 병기 필요 'Enriques surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Kodaira_Dimension_Zero.md: 병기 필요 'bielliptic surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
