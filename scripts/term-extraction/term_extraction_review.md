@@ -5688,3 +5688,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Fibrations.md: 병기 필요 'multiple fiber' — 위키 ko 문서 '섬유' — 병기형 도출 필요
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Fibrations.md: 병기 필요 'relatively minimal fibration' — 위키 ko 문서 '타원 곡면' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-28 15:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Hirzebruch_Surfaces.md: 병기 필요 'elementary transformation' — 위키 ko 문서 '행렬식' — 병기형 도출 필요
