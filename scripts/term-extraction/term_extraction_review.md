@@ -5704,3 +5704,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Kodaira_Dimension_Zero.md: 병기 필요 'Enriques surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Kodaira_Dimension_Zero.md: 병기 필요 'bielliptic surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-28 23:16
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Minimal_Surfaces.md: 병기 필요 'minimal model' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Minimal_Surfaces.md: 병기 필요 'nef divisor' — 위키 ko 문서 '네프 가역층' — 병기형 도출 필요

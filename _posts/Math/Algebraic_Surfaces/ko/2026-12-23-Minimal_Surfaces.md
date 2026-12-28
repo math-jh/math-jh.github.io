@@ -23,7 +23,7 @@ Smooth projective curve는 birational equivalence class마다 정확히 하나�
 ## Minimal surface와 minimal model
 
 ::: 정의 1
-Surface $X$에서 다른 surface로의 모든 birational morphism이 isomorphism이면 $X$를 *minimal surface*라 부른다. Surface $Y$에 대하여, minimal surface $X$와 birational morphism $f:Y\rightarrow X$의 짝을 $Y$의 *minimal model*이라 부른다. 
+Surface $X$에서 다른 surface로의 모든 birational morphism이 isomorphism이면 $X$를 *minimal surface<sub>최소곡면</sub>*라 부른다. Surface $Y$에 대하여, minimal surface $X$와 birational morphism $f:Y\rightarrow X$의 짝을 $Y$의 *minimal model*이라 부른다. 
 :::
 
 혼동의 여지가 없으면 $X$만을 $Y$의 minimal model이라 부르기도 한다. 정의의 조건은 $X$에서 나가는 모든 morphism에 대한 것이지만, 이는 $X$ 위의 curve에 대한 조건으로 바뀐다. 

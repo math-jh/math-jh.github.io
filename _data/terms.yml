@@ -13532,6 +13532,13 @@ M:
   defs:
   - label: '[리만기하학] §제2기본형식'
     url: /ko/math/riemannian_geometry/second_fundamental_form
+- id: minimal_surface
+  en: minimal surface
+  ko: 최소곡면
+  primary: en
+  defs:
+  - label: '[대수곡면] §Minimal surface'
+    url: /ko/math/algebraic_surfaces/minimal_surfaces#def1
 - id: minimum-norm_solution
   en: minimum-norm solution
   ko: 최소노름해
