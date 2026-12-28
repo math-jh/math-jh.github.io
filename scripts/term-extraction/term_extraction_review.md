@@ -5713,3 +5713,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-29 01:15
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Rational_Double_Points.md: 병기 필요 'rational double point' — 위키 ko 문서 '뒤발 특이점' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-29 05:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Ruled_Surfaces.md: 병기 필요 'geometrically ruled surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)

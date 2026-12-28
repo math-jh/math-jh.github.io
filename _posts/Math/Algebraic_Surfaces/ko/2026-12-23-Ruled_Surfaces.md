@@ -23,7 +23,7 @@ Smooth projective curve $B$에 대하여 $B\times\mathbb{P}^1$과 birational한 
 ## Ruled surface
 
 ::: 정의 1
-Surface $X$가 어떤 $B$에 대하여 $B\times\mathbb{P}^1$과 birational하면 $X$를 $B$ 위의 *ruled surface*라 부른다. 한편 surface $X$와 morphism $\varphi:X\rightarrow B$의 짝으로서, 모든 $p\in B$에 대하여 scheme-theoretic fiber $F_p=\varphi^{-1}(p)$가 $\mathbb{P}^1$과 isomorphic한 것을 $B$ 위의 *geometrically ruled surface*라 부른다. 
+Surface $X$가 어떤 $B$에 대하여 $B\times\mathbb{P}^1$과 birational하면 $X$를 $B$ 위의 *ruled surface<sub>선직면</sub>*라 부른다. 한편 surface $X$와 morphism $\varphi:X\rightarrow B$의 짝으로서, 모든 $p\in B$에 대하여 scheme-theoretic fiber $F_p=\varphi^{-1}(p)$가 $\mathbb{P}^1$과 isomorphic한 것을 $B$ 위의 *geometrically ruled surface*라 부른다. 
 :::
 
 $F_p$는 divisor로는 $\varphi^\ast p$이다. Ruled surface는 birational class에 대한 조건이므로 $B$로의 morphism을 가질 필요가 없다. 가령 $\mathbb{P}^2$는 $\mathbb{P}^1\times\mathbb{P}^1$과 birational하므로 $\mathbb{P}^1$ 위의 ruled surface이지만, $\mathbb{P}^2$에서는 임의의 두 curve가 만나므로 $\mathbb{P}^2$에서 곡선으로의 morphism은 상수뿐이다. 거꾸로 geometrically ruled surface가 ruled surface라는 것은 아래의 [정리 3](#thm3){: data-lid="lzaq0" }에서 나온다. 

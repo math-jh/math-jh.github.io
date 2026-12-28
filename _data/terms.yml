@@ -18614,6 +18614,13 @@ R:
   defs:
   - label: '[정수론] §페르마 소정리와 오일러 정리'
     url: /ko/math/number_theory/euler_theorem
+- id: ruled_surface
+  en: ruled surface
+  ko: 선직면
+  primary: en
+  defs:
+  - label: '[대수곡면] §Ruled surface와 Noether–Enriques 정리'
+    url: /ko/math/algebraic_surfaces/ruled_surfaces#def1
 - id: Russell's_paradox
   en: Russell's paradox
   ko: 러셀의 역설
