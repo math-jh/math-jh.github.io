@@ -5717,3 +5717,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-29 05:15
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Ruled_Surfaces.md: 병기 필요 'geometrically ruled surface' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-29 07:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Singular_Fibers.md: 병기 필요 'component group' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
