@@ -5266,6 +5266,7 @@
 "kbir2": {relation: required, reviewed: true}
 "kbmxw": {relation: required, reviewed: true}
 "kbsp2": {relation: required, reviewed: true}
+"kbtpu": {relation: forward, reviewed: true}
 "kc019": {relation: required, reviewed: true}
 "kc1h2": {relation: weak, reviewed: true}
 "kc5tq": {relation: required, reviewed: true}
@@ -6307,6 +6308,7 @@
 "o9o4p": {relation: required, reviewed: true}
 "o9o7x": {relation: required, reviewed: true}
 "o9q4e": {relation: weak, reviewed: true}
+"oaahd": {relation: required, reviewed: true}
 "oad7k": {relation: required, reviewed: true}
 "oamsz": {relation: required, reviewed: true}
 "oap6u": {relation: required, reviewed: true}
