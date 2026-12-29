@@ -5740,3 +5740,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-Eilenberg_MacLane_Spaces.md: 병기 필요 'Eilenberg–MacLane space' — 위키 ko 문서 '에일렌베르크-매클레인 공간' — 병기형 도출 필요
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-Eilenberg_MacLane_Spaces.md: 병기 필요 'cohomology operation' — 위키 ko 문서 '코호몰로지 연산' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-29 17:15
+
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-Homotopy_Excision.md: 병기 필요 'stable homotopy group' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
