@@ -5744,3 +5744,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-29 17:15
 
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-Homotopy_Excision.md: 병기 필요 'stable homotopy group' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-29 19:15
+
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-Postnikov_Towers.md: 병기 필요 'homotopy fiber' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-Postnikov_Towers.md: 병기 필요 'Postnikov tower' — 위키 ko 문서 '포스트니코프 탑' — 병기형 도출 필요
