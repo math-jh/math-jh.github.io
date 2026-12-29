@@ -6863,6 +6863,7 @@
 "qdaxt": {relation: weak, reviewed: true}
 "qdbx7": {relation: weak, reviewed: true}
 "qdct3": {relation: weak, reviewed: true}
+"qdosh": {relation: required, reviewed: true}
 "qduz0": {relation: required, reviewed: true}
 "qdzwg": {relation: required, reviewed: true}
 "qe0ta": {relation: weak, reviewed: true}
