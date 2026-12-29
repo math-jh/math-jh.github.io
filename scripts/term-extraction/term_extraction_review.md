@@ -5754,3 +5754,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-Spectra.md: 병기 필요 'reduced cohomology theory' — 위키 ko 문서 '결정 코호몰로지' — 병기형 도출 필요
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-Spectra.md: 병기 필요 'Brown functor' — 위키 ko 문서 '표현 가능 함자' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-29 23:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Bivariant_Intersection_Theory.md: 병기 필요 'bivariant class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Bivariant_Intersection_Theory.md: 병기 필요 'operational Chow group' — 위키 ko 문서 '저우 군' — 병기형 도출 필요
