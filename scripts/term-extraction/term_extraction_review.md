@@ -5721,3 +5721,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-29 07:15
 
 - _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Singular_Fibers.md: 병기 필요 'component group' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-29 09:15
+
+- _posts/Math/Algebraic_Surfaces/ko/2026-12-23-Surfaces_of_General_Type.md: 병기 필요 'surface of general type' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
