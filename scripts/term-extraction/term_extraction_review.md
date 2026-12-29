@@ -5729,3 +5729,9 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-29 11:15
 
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-Applications_of_Serre_Spectral_Sequence.md: 병기 필요 'Serre class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-29 13:15
+
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-CW_Complexes.md: 병기 필요 'relative CW complex' — 위키 ko 문서 'CW 복합체' — 병기형 도출 필요
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-CW_Complexes.md: 병기 필요 'homotopy extension property' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-CW_Complexes.md: 병기 필요 'weak homotopy equivalence' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
