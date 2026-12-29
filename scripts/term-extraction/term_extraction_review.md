@@ -5735,3 +5735,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-CW_Complexes.md: 병기 필요 'relative CW complex' — 위키 ko 문서 'CW 복합체' — 병기형 도출 필요
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-CW_Complexes.md: 병기 필요 'homotopy extension property' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Algebraic_Topology/ko/2026-12-22-CW_Complexes.md: 병기 필요 'weak homotopy equivalence' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-29 15:15
+
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-Eilenberg_MacLane_Spaces.md: 병기 필요 'Eilenberg–MacLane space' — 위키 ko 문서 '에일렌베르크-매클레인 공간' — 병기형 도출 필요
+- _posts/Math/Algebraic_Topology/ko/2026-12-22-Eilenberg_MacLane_Spaces.md: 병기 필요 'cohomology operation' — 위키 ko 문서 '코호몰로지 연산' — 병기형 도출 필요
