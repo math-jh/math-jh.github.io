@@ -333,6 +333,9 @@ async function mount(root) {
   reset.addEventListener('click', () => { player.stop(); player.fresh = true; Object.assign(state, initial); draw(); });
   figure.appendChild(reset); // 그림 오른쪽 위에 겹친다 (처음 상태에서는 숨김 — 줄을 밀지 않으므로 나타나도 된다)
 
+  // 모듈이 더하는 조작 (space 의 돌리기)
+  for (const m of loaded) m.mount?.({ model, state, svg, stage, figure, handleG, frame, set, ko: isKo() });
+
   // 범례: 그림 상자 안, svg 바로 아래. 견본이 팔레트 속성 색이라 figure.diagram 안에 있어야 테마 색을 받는다.
   const legendEls = model.legend.map((e) => {
     const item = document.createElement('span');

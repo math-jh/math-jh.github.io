@@ -1,0 +1,42 @@
+---
+layout: null
+permalink: /fig
+sitemap: false
+---
+{%- comment -%}
+  그림 하나짜리 페이지. 인쇄본의 QR 이 /fig?<그림 이름>@<SHA> 로 여기를 연다.
+  QR 과 그림 데이터는 _plugins/figure_page.rb, 동작은 assets/js/custom/Fig_page.js,
+  꾸밈은 _sass/_figure-qr.scss. 이미 인쇄된 종이가 이 주소를 들고 있으므로 주소를 바꾸지 않는다.
+
+  주소의 SHA 로 GitHub 에서 받아 온 스펙도 그린다. 남이 만든 커밋을 가리키는 주소도 만들 수 있으므로,
+  아래 CSP 로 이 사이트의 파일이 아닌 스크립트는 돌지 않게 막는다. 그래서 인라인 스크립트를 쓰지
+  않는다. style 의 unsafe-inline 은 KaTeX 와 그림 엔진이 style 속성을 쓰기 때문이다.
+{%- endcomment -%}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="{{ site.data.brand.chrome_dark }}">
+  <title>{{ site.title }}</title>
+  <link rel="icon" href="/assets/favicons/safari-pinned-tab.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" id="theme-css" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <script src="/assets/js/katex-macros.js"></script>
+  <script src="/assets/js/custom/Fig_page.js"></script>
+  <script defer src="/assets/katex/katex.min.js"></script>
+</head>
+<body class="fig-page" data-repo="{{ site.repository }}">
+  <header class="fig-page__site"><a href="/">BLACKBOX</a></header>
+  <main class="fig-page__main">
+    <h1 class="fig-page__title" id="fig-title" hidden></h1>
+    <div class="fig-page__figure" id="fig-figure"></div>
+    <p class="fig-page__status" id="fig-status" role="status"></p>
+    <ul class="fig-page__links" id="fig-links"></ul>
+    <noscript><p class="fig-page__status">그림을 보려면 자바스크립트가 필요합니다. <span lang="en">This page needs JavaScript.</span></p></noscript>
+  </main>
+</body>
+</html>

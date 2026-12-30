@@ -31,6 +31,7 @@ blog-en-sync.json(EN 뒤처짐 기준점 — en_staleness 소유),
 """
 import fcntl
 import glob
+import itertools
 import json
 import os
 import re
@@ -64,7 +65,7 @@ QUOTA = os.path.expanduser("~/Projects/hud-display/state/claude_quota.json")
 PORT = int(os.environ.get("BLOG_DASH_PORT", "8089"))
 CACHE_TTL = 45    # 만료 후 첫 요청은 옛 값을 받고 갱신은 백그라운드 (summary_cached)
 
-# preview 의 운영자 댓글 폼(dev 빌드의 Comments.js)이 POST /api/comment/{new,edit,delete} 로
+# preview 의 운영자 댓글 폼(dev 빌드의 Comments.js)이 POST /api/comment/{new,edit,delete,report} 로
 # 부른다. 파일만 바꾸고 커밋하지 않는다 — 작업 트리가 더러우면 blog-autopush 가 다음 실행에서
 # 커밋하고 바로 push 한다(cron 커밋 defer 를 타지 않는다). 형식·검증은 add_comment.rb 에만 둔다.
 COMMENT_SCRIPT = os.path.join(ROOT, "scripts/comments/add_comment.rb")
@@ -81,7 +82,9 @@ def _touch_thread_page(thread):
     _data 변경만으로는 다시 렌더하지 않는다 — 고쳐진 글은 새로 읽은 site.data 로 렌더한다."""
     permalink = "/" + thread.replace("__", "/")
     pat = re.compile(r"^permalink:\s*['\"]?" + re.escape(permalink) + r"/?['\"]?\s*$", re.M)
-    for dirpath, _dirs, files in os.walk(os.path.join(ROOT, "_posts")):
+    # _pages 는 방명록처럼 댓글이 달리는 페이지
+    for dirpath, _dirs, files in itertools.chain.from_iterable(
+            os.walk(os.path.join(ROOT, d)) for d in ("_posts", "_pages")):
         for fn in files:
             if not fn.endswith(".md"):
                 continue
@@ -147,6 +150,8 @@ WORKERS = [
          log=f"{ROOT}/scripts/translation/translation.log", log_kind="followup"),
     dict(key="terms", name="용어 추출", schedule="홀수 시각 :15", interval=7200,
          log=f"{ROOT}/scripts/term-extraction/term_extract_worker.log"),
+    dict(key="notations", name="기호 추출", schedule="홀수 시각 :25", interval=7200,
+         log=f"{ROOT}/scripts/term-extraction/notation_extract_worker.log"),
     dict(key="dependency", name="의존성 링크 분류", schedule=":05 / :45", interval=1800,
          log=os.path.expanduser("~/.local/state/dependency-classifier.log")),
     dict(key="terms_lint", name="용어 lint", schedule="매일 04:20", interval=86400,
@@ -1054,6 +1059,7 @@ CRON_JOBS = [
     dict(id="blog-translation",      name="번역 워커",        worker="translation"),
     dict(id="blog-translation-followup", name="한글 수정 후속", worker="translation_followup"),
     dict(id="blog-terms",            name="용어 추출",        worker="terms"),
+    dict(id="blog-notations",        name="기호 추출",        worker="notations"),
     dict(id="blog-dependency-classifier", name="의존성 링크 분류", worker="dependency"),
     dict(id="blog-terms-lint",       name="용어 lint",        worker="terms_lint"),
     dict(id="blog-terms-deprecated", name="폐기 용어 점검",   worker=None),
@@ -1532,7 +1538,7 @@ class Handler(BaseHTTPRequestHandler):
         """운영자 댓글: add_comment.rb 를 운영자 이름·role 로 불러 댓글 파일을 바꾼다."""
         def fail(code, msg):
             return self._send(code, json.dumps({"ok": False, "error": msg}, ensure_ascii=False))
-        if action not in ("new", "edit", "delete"):
+        if action not in ("new", "edit", "delete", "report"):
             return fail(404, "없는 동작")
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -1548,6 +1554,8 @@ class Handler(BaseHTTPRequestHandler):
             return fail(400, "잘못된 스레드 키")
         cmd = ["ruby", COMMENT_SCRIPT, "--thread", thread]
         message = str(b.get("message") or "")
+        # 허용값과 상태 전환은 add_comment.rb 가 검사한다 (REPORT_STATES)
+        report = str(b.get("report") or "")
         if action == "new":
             reply = str(b.get("replying_to") or "")
             mentions = b.get("mentions") or []
@@ -1562,11 +1570,17 @@ class Handler(BaseHTTPRequestHandler):
                 cmd += ["--reply-to", reply]
             for m in mentions:
                 cmd += ["--mention", m]
+            if report:
+                cmd += [f"--report={report}"]
         else:
             cid = str(b.get("id") or "")
             if not COMMENT_ID_RE.fullmatch(cid):
                 return fail(400, "잘못된 댓글 id")
-            cmd += ["--edit", cid, "--message-file", "-"] if action == "edit" else ["--delete", cid]
+            cmd += {
+                "edit": ["--edit", cid, "--message-file", "-"],
+                "delete": ["--delete", cid],
+                "report": ["--set-report", cid, f"--report={report}"],
+            }[action]
         try:
             r = subprocess.run(cmd, input=message, capture_output=True, text=True,
                                timeout=30, cwd=ROOT)

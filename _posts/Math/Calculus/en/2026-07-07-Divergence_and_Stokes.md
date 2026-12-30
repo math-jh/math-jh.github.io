@@ -57,7 +57,7 @@ $$\iint_{\partial E} \mathbf{F}\cdot d\mathbf{S}=\iiint_E 3\dd{V}=3\cdot\frac{4}
 
 Stokes' theorem is almost the same as Green's theorem. It too is essentially a theorem about integrals over a $2$-dimensional region enclosed by a $1$-dimensional boundary, and it merely adapts Green's theorem to the case where the region of integration sits *curved* inside $3$-dimensional space.
 
-{% diagram Math/Calculus/Divergence_and_Stokes-1.svg width="25.50em" alt="Normal and boundary orientations on a disk and a hemisphere" %}
+{% interactive Math/Calculus/Divergence_and_Stokes-1 width="25.5em" alt="Normal and boundary orientations on a disk and a hemisphere" %}
 
 ::: Theorem 3 (Stokes)
 Let $S$ be a piecewise smooth oriented surface whose boundary $\partial S$ is a piecewise smooth simple closed curve, oriented compatibly with $S$ (keeping the surface on the left). If $\mathbf{F}$ is $C^1$ on an open set containing $S$, then

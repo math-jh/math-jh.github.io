@@ -273,7 +273,7 @@ $$Q=\{x_1y_2-x_2y_1=0\}$$
 
 이고 직선들은 서로 만나지 않는다. 따라서 $l_4\not\subseteq Q$이면, 네 직선과 모두 만나는 직선들은 $l_4\cap Q$의 점들과 일대일로 대응된다. 
 
-{% diagram Math/Algebraic_Combinatorics/Schubert_Calculus-3.svg width="17.44em" alt="네 직선과 모두 만나는 두 직선" %}
+{% interactive Math/Algebraic_Combinatorics/Schubert_Calculus-3 width="18em" alt="네 직선과 모두 만나는 두 직선" %}
 
 일반의 $l_4$는 $Q$와 서로 다른 두 점에서 만난다. 반면 $l_4\not\subseteq Q$가 $Q$에 접하면 $l_4\cap Q$는 한 점이므로 원하는 직선은 하나뿐이다. 교집합이 유한하면 중복도를 고려하여 센 교점의 개수는 항상 $\int\sigma_1^4=2$이므로, 이 때 해당하는 교점의 중복도는 $2$이다. 마지막으로 $Q$에는 위에서 $[a]$로 매개화한 직선들 외에 또 하나의 직선족 $\{[sa+tTa]\mid[a]\in\mathbb{P}(A)\}$ ($[s:t]\in\mathbb{P}^1$)이 있고, $l_1,l_2,l_3$은 모두 여기에 속한다. 이 족의 직선은 앞의 족의 모든 직선과 만나므로, $l_4$도 이 족에 속하면 네 직선과 모두 만나는 직선은 무한히 많다. 
 :::

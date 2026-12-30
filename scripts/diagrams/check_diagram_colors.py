@@ -24,7 +24,7 @@ EXTRA = {
 }
 
 # img.invert(필터)로 렌더되는 예외 — CSS 색 체계 밖 (plugin의 EXCEPTIONS와 동기)
-SKIP = {'Homology-3.svg', 'Homology-5.svg', 'Poincare_Duality-3.svg', 'Poincare_Duality-5.svg'}
+SKIP = set()
 
 
 def allowlist():

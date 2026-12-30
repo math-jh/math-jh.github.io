@@ -375,3 +375,84 @@ test("edit rejects a wrong key, an unchanged body, and a deleted comment", async
   assert.equal(missing.status, 404);
   assert.equal((await missing.json()).code, "comment_not_found");
 });
+
+// GitHub 를 흉내 내는 fetch. stored 가 있으면 스레드에 그 댓글 파일 하나가 있다.
+function fakeGithub(stored) {
+  const seen = { puts: [], pulls: [] };
+  const path = "_data/comments/ko__math__test_post/comment-a.yml";
+  globalThis.fetch = async (input, init = {}) => {
+    const url = typeof input === "string" ? input : input.url;
+    calls.push({ url, init });
+    if (url.includes("turnstile")) {
+      return Response.json({ success: true, action: "comment_submit", hostname: "math-jh.com" });
+    }
+    if (url.endsWith("/git/ref/heads/main")) return Response.json({ object: { sha: "base-sha" } });
+    if (url.endsWith("/git/refs")) return Response.json({ ref: "ok" }, { status: 201 });
+    if (url.includes("/pulls?state=open")) return Response.json([]);
+    if (url.endsWith("/pulls")) {
+      seen.pulls.push(JSON.parse(init.body));
+      return Response.json({ number: 60, html_url: "https://github.example/pull/60" }, { status: 201 });
+    }
+    if (init.method === "PUT") {
+      seen.puts.push(Buffer.from(JSON.parse(init.body).content, "base64").toString("utf8"));
+      return Response.json({ content: { sha: "new-sha" } });
+    }
+    if (url.includes("/contents/_data/comments/ko__math__test_post?")) {
+      return Response.json([{ type: "file", name: "comment-a.yml", path }]);
+    }
+    if (url.includes("comment-a.yml")) {
+      return Response.json({ sha: "main-sha", content: Buffer.from(stored).toString("base64") });
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+  return seen;
+}
+
+test("an error report is stored as open and named in the PR title and body", async () => {
+  const seen = fakeGithub();
+  const response = await worker.fetch(jsonRequest("/v1/comment", commentPayload({ report: "open" })), testEnv());
+  assert.equal(response.status, 201);
+  assert.match(seen.puts[0], /^report: "open"$/m);
+  assert.equal(seen.pulls[0].title, "오류 제보: Tester — test post");
+  assert.match(seen.pulls[0].body, /^종류: 오류 제보$/m);
+
+  const plain = fakeGithub();
+  await worker.fetch(jsonRequest("/v1/comment", commentPayload()), testEnv());
+  assert.doesNotMatch(plain.puts[0], /report/);
+  assert.equal(plain.pulls[0].title, "댓글: Tester — test post");
+  assert.doesNotMatch(plain.pulls[0].body, /오류 제보/);
+});
+
+test("a forged report state is rejected before any GitHub call", async () => {
+  fakeGithub();
+  for (const extra of [
+    { report: "resolved" }, { report: "dismissed" }, { report: "nonsense" },
+    { report: "open", replying_to: "c-20260828-a3f1c9" }
+  ]) {
+    const response = await worker.fetch(jsonRequest("/v1/comment", commentPayload(extra)), testEnv());
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).code, "invalid_report");
+  }
+  assert.equal(calls.filter((call) => call.url.includes("github.com")).length, 0);
+});
+
+test("a visitor edit keeps the stored report state and cannot change it", async () => {
+  const id = "c-20260828-a3f1c9";
+  for (const report of ["open", "resolved", "dismissed"]) {
+    const env = testEnv();
+    env.COMMENTS_KV.values.set(`del:${id}`, JSON.stringify(await makePasswordRecord("correct-key", env)));
+    const seen = fakeGithub(`id: "${id}"\nname: "Tester"\nmessage: "before"\ndate: "2026-08-28T00:00:00Z"\nlang: "ko"\nreport: "${report}"\n`);
+    const edit = { id, thread: "ko__math__test_post", password: "correct-key", message: "after" };
+
+    const forged = await worker.fetch(jsonRequest("/v1/edit", { ...edit, report: "resolved" }), env);
+    assert.equal(forged.status, 400);
+    assert.equal((await forged.json()).code, "unknown_field");
+    assert.equal(seen.puts.length, 0);
+
+    const response = await worker.fetch(jsonRequest("/v1/edit", edit), env);
+    assert.equal(response.status, 200);
+    assert.match(seen.puts[0], /message: "after"/);
+    assert.ok(seen.puts[0].endsWith(`report: "${report}"\n`));
+    assert.match(seen.pulls[0].body, new RegExp(`오류 제보 상태: ${report}`));
+  }
+});

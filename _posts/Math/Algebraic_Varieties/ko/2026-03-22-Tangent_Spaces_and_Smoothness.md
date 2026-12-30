@@ -227,7 +227,7 @@ $$TC_0 X = Z(\y^2)$$
 
 원점을 제외한 node와 cusp의 $\pi_1$에 의한 preimage를 구하고 그 closure를 그리면 다음과 같다.
 
-{% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-3.svg width="39.82em" alt="node와 cusp의 blowup" %}
+{% interactive Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-3 width="36em" alt="node와 cusp의 blowup" %}
 
 ---
 

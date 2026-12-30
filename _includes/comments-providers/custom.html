@@ -37,6 +37,7 @@
          data-lang="{{ _comment_lang }}"
          data-success="{{ _comment_ui.comment_success_msg | escape }}"
          data-error="{{ _comment_ui.comment_error_msg | escape }}"
+         data-report-error="{{ _comment_ui.comment_report_error | escape }}"
          data-too-fast="{{ _comment_ui.comment_too_fast_msg | escape }}"
          data-delete-confirm="{{ _comment_ui.comment_delete_confirm | escape }}"
          data-delete-success="{{ _comment_ui.comment_delete_success | escape }}"
@@ -58,7 +59,7 @@
   포커스로 열리고(CSS), 터치 기기에서는 클릭 토글로 열린다(Comments_view.js). {%- endcomment -%}
   <div class="comments__head">
     <h2 class="comments__title">
-      {{ _comment_ui.comments_title | default: "Comments" }}
+      {{ page.comments_text.title | default: _comment_ui.comments_title | default: "Comments" }}
       {%- if _visible_comments.size > 0 %}<span class="comments__count">{{ _visible_comments.size }}</span>{% endif -%}
     </h2>
     <div class="comment-info js-comment-info">
@@ -81,7 +82,7 @@
   <div class="js-comments comment-list"
        {%- if _comment_objects.size > 0 %} data-src="{{ _comment_src }}?v={{ site.time | date: '%s' }}"{% endif %}>
     {%- if _comment_objects.size == 0 -%}
-      <p class="comment-list__empty">{{ _comment_ui.comment_empty | escape }}</p>
+      <p class="comment-list__empty">{{ page.comments_text.empty | default: _comment_ui.comment_empty | escape }}</p>
     {%- endif -%}
   </div>
 
@@ -100,7 +101,7 @@
   <div class="comment-form-anchor js-comment-form-anchor"></div>
   <div id="comment-respond" class="page__comments-form js-comment-respond">
     <div class="comments__head comments__head--form">
-      <h2 class="comments__title comments__title--form">{{ _comment_ui.comments_label | default: "Leave a comment" }}{% if _comment_owner %}{% if _comment_lang == "ko" %} (운영자){% else %} (owner){% endif %}{% endif %}</h2>
+      <h2 class="comments__title comments__title--form">{{ page.comments_text.label | default: _comment_ui.comments_label | default: "Leave a comment" }}{% if _comment_owner %}{% if _comment_lang == "ko" %} (운영자){% else %} (owner){% endif %}{% endif %}</h2>
       <button type="button" class="comment__action js-cancel-reply" hidden>{{ _comment_ui.cancel_reply | default: "Cancel reply" }}</button>
     </div>
 
@@ -130,11 +131,20 @@
       {%- endunless %}
 
       <div class="comment-field comment-field--wide">
-        <label class="comment-field__label" for="comment-form-message">{{ _comment_ui.comment_form_comment_label | default: "Comment" }} <span class="required">*</span></label>
+        <label class="comment-field__label" for="comment-form-message">{{ page.comments_text.field | default: _comment_ui.comment_form_comment_label | default: "Comment" }} <span class="required">*</span></label>
         <div class="comment-form__context js-comment-context" hidden></div>
         <div class="comment-form__mentions js-mention-chips" aria-live="polite"></div>
         <textarea rows="5" id="comment-form-message" name="message" maxlength="8000" required></textarea>
       </div>
+
+      {%- comment -%} 오류 제보는 글에만 받는다(방명록 같은 페이지는 제외). 답글을 쓰는
+      동안에는 Comments.js 가 이 칸을 감춘다. {%- endcomment -%}
+      {%- if page.collection == "posts" %}
+      <label class="comment-form__report js-comment-report-field">
+        <input type="checkbox" name="report" value="open">
+        <span>{{ _comment_ui.comment_report_check | escape }}</span>
+      </label>
+      {%- endif %}
 
       {%- if site.comments.custom.turnstile_sitekey and site.comments.custom.turnstile_sitekey != "" and _comment_owner == false -%}
         {%- comment -%} interaction-only 로 렌더한다 — 확인이 필요한 방문자에게만
@@ -160,7 +170,7 @@
         </p>
         <button type="submit" id="comment-form-submit" class="comment-btn comment-btn--primary"
                 {% if site.comments.custom.turnstile_sitekey == blank %}data-missing-turnstile="true"{% endif %}>
-          {{ _comment_ui.comment_btn_submit | default: "Submit comment" }}
+          {{ page.comments_text.submit | default: _comment_ui.comment_btn_submit | default: "Submit comment" }}
         </button>
       </div>
     </form>

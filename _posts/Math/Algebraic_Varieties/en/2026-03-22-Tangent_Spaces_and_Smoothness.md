@@ -220,7 +220,7 @@ In general, as [§Rational Maps, ⁋Example 12](/en/math/algebraic_varieties/rat
 
 If we remove the origin from the node and the cusp, take their preimages under $\pi_1$, and draw the closures, we get the following picture.
 
-{% diagram Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-3.svg width="39.82em" alt="Blowups of the node and the cusp" %}
+{% interactive Math/Algebraic_Varieties/Tangent_Spaces_and_Smoothness-3 width="36em" alt="Blowups of the node and the cusp" %}
 
 ---
 

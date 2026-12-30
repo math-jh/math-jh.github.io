@@ -228,7 +228,7 @@ $$\phi_j(s) = (\x_j/\x_i)\phi_i(s)$$
 
 이 명제는 tautological bundle의 <em-ko>꼬임</em-ko>을 section의 관점에서 보여준다. 가령, $\Gamma(\mathbb{P}^1, \mathcal{O}(-1))=0$이라는 사실은 특히 모든 $x\in \mathbb{P}^1$마다 fiber의 1을 대응시키는 <em-ko>상수함수</em-ko> 또한 존재하지 않는다는 것을 의미한다. 이는, 위의 기하학적 관점에서 보면, $\mathbb{P}^1$을 한 바퀴를 돌아왔을 때 원래의 1이 아니라 (예를 들면) $-1$이 되어있기 때문이다. $\mathbb{K}=\mathbb{R}$인 경우 trivial bundle과 $\mathcal{O}(-1)$을 그리고, 앞쪽 fiber의 1에서 출발하여 $\mathbb{P}^1$을 한 바퀴 돌면 다음과 같다.
 
-{% diagram Math/Algebraic_Varieties/Line_Bundles-1.svg width="35.81em" alt="실수 위의 trivial bundle과 O(-1)" %}
+{% interactive Math/Algebraic_Varieties/Line_Bundles-1 width="34em" alt="실수 위의 trivial bundle과 O(-1)" %}
 
 한편 [예시 16](#ex16){: data-lid="hozyz" }의 계산은 임의의 $d$에 대해서도 확장할 수 있는데, 특히 임의의 $d<0$에 대하여 $\Gamma(\mathbb{P}^1, \mathcal{O}(d))=0$인 것을 동일한 논리로 보일 수 있으며, $d=0$인 경우, 즉 $\mathcal{O}_{\mathbb{P}^n}(0)=\mathcal{O}_{\mathbb{P}^n}$의 경우에는 section들이 homogeneous polynomial of degree $0$, 즉 상수함수들이라는 것을 확인할 수 있으므로 [§준사영다양체, ⁋예시 6](/ko/math/algebraic_varieties/quasi_projective_varieties#ex6){: data-lid="nh4ro" }의 계산이 다시 확인된다. 
 

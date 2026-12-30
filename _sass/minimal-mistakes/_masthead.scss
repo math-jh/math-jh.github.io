@@ -115,7 +115,7 @@
 
 /* ── Right-cluster refinements (structural, applies in light + dark) ───────── */
 
-/* Even spacing among the right-side controls: graph icon · category icon · search · settings.
+/* Even spacing among the right-side controls: graph icon · play icon · category icon · search · settings.
    greedy-nav gives <a> links 1rem side-margins but the search/settings <button>s
    get none, so category↔search read wider than search↔settings. Normalise. */
 .greedy-nav {
@@ -131,12 +131,10 @@
     transform: translateY(0.1em);
   }
 
-  /* The graph glyph's centre lands ~5px tighter to category than the even
-     category↔search↔settings spacing (≈45px centre-to-centre). Widen just the
-     graph→category gap (flex-end packing nudges graph left, leaving the others
-     put) so all four controls read as evenly spaced. Scoped by href to cover
-     both language variants. */
-  .visible-links a[href$="/dependencies"] { margin-right: 0.75rem; }
+  /* 검색 단추는 안쪽 여백 6px 이 더 있어 링크끼리의 사이가 그만큼 좁다. 검색 앞에 오는 카테고리만 빼고 넓혀 간격을 맞춘다. */
+  .visible-links a:not([href$="/categories/"]) { margin-right: 0.75rem; }
+
+  .visible-links a[href$="/play"] .material-icons { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
 }
 
 /* Category is an icon now — drop the growing-underline hover for icon nav links. */

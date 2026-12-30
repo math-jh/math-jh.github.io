@@ -21,5 +21,7 @@
 @import "terms-overlay"; // 찾아보기 검색 팝업 (색인 페이지의 경량판)
 @import "diagram-colors"; // 인라인 다이어그램 색 체계 (다크 전용 역전 규칙은 main_dark.scss 인라인)
 @import "interactive"; // 인터랙티브 그림 조작부 ({% interactive %})
+@import "figure-qr"; // 인쇄본의 QR 과 그림 하나짜리 페이지(/fig)
 @import "not-found"; // 404 페이지 안내·검색창
 @import "draft-dialog"; // 아직 발행하지 않은 글로 가는 링크의 안내 창
+@import "play"; // 놀이터(/ko/play): 오늘의 글, 오늘의 용어

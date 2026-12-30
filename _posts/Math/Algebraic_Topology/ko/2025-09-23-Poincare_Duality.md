@@ -102,7 +102,7 @@ $$\omega_M(U)=\{s\in \or_M(U)\mid s_x \text{ generates } \or_{M,x} \text{ for al
 
 이를 관찰하기 위해 뫼비우스 띠 $M$의 orientation cover를 생각하자. $S^1$과 마찬가지로, 임의의 점 $x\in M$에 대하여 $p^{-1}(x)$는 두 개의 점 $(x,+)$와 $(x,-)$로 이루어지며 이는 $M$의 임의의 점에 대해서도 마찬가지이다. 
 
-{% diagram Math/Algebraic_Topology/Poincare_Duality-3.svg width="40%" alt="orientation_cover_of_M" %}
+{% interactive Math/Algebraic_Topology/Poincare_Duality-3 width="24em" alt="orientation_cover_of_M" %}
 
 그러나 이를 이어붙여 $M$ 전체를 이어붙이려 하면 문제가 생기는데, 이 그림에서 보여지는 두 개의 cover를, orientation을 고려해가며 반시계방향으로 붙여나가면, 다시 $x$로 돌아왔을 때 $(x,+)$와 $(x,-)$가 서로 뒤바뀌어 있으므로 위쪽과 아래쪽 component를 교차해서 붙여야 한다. 이렇게 만들어진 $M$의 double cover는 원기둥과 homeomorphic하게 된다. 
 :::
@@ -446,7 +446,7 @@ $$H^2(T^2;\mathbb{Z})=H^1(S^1;\mathbb{Z})\otimes H^1(S^1;\mathbb{Z})\cong \mathb
 
 이 때, 이들의 cup product가 $\alpha\times \beta$의 $\pm 1$이 아닌 상수배로 나타나지 않는 이유는 기하학적으로 다음과 같다. $\alpha$, $\beta$에 해당하는 homology class들을 $a,b$라 하면, $a$와 $b$의 교집합이 다음 그림과 같이 한 점에서만 만나기 때문이다.
 
-{% diagram Math/Algebraic_Topology/Poincare_Duality-5.svg width="30%" alt="Torus_intersection" %}
+{% interactive Math/Algebraic_Topology/Poincare_Duality-5 width="17em" alt="Torus_intersection" %}
 
 이 때, 두 곡선이 어떻게 만나는지를 분류하여 하나는 양의 방향, 하나는 음의 방향으로 정하는 것이 곧 $T^2$의 orientation을 주는 것과 같다. 
 

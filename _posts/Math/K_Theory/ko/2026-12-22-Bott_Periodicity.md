@@ -47,7 +47,7 @@ $Y$가 compact Hausdorff space라 하자.
 
 가장 간단한 적용은 sphere $S^k$를 upper hemisphere $D_+$와 lower hemisphere $D_-$로 나누는 것이다. $D_+\cap D_-=S^{k-1}$이고, 연속함수 $f:S^{k-1}\rightarrow\GL(n;\mathbb{C})$가 주어지면 [보조정리 2](#lem2){: data-lid="rjxl1" }로 $D_+\times\mathbb{C}^n$의 $(x,v)$와 $D_-\times\mathbb{C}^n$의 $(x,f(x)v)$를 붙여 $S^k$ 위의 rank $n$ bundle $E_f$를 얻는다. 이 때 $f$를 $E_f$의 *clutching function*이라 부른다.
 
-{% diagram Math/K_Theory/Bott_Periodicity-1.svg width="26.54em" alt="두 hemisphere 위의 trivial bundle을 clutching function으로 붙이는 것" %}
+{% interactive Math/K_Theory/Bott_Periodicity-1 width="28em" alt="두 hemisphere 위의 trivial bundle을 clutching function으로 붙이는 것" %}
 
 ::: 명제 3
 임의의 $k\geq 1$과 $n\geq 0$에 대하여, $[f]\mapsto E_f$는 일대일 대응 $[S^{k-1},\GL(n;\mathbb{C})]\rightarrow\operatorname{Vect}_n(S^k)$이다.

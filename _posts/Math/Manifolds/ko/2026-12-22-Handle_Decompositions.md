@@ -285,7 +285,7 @@ $$\sum_{k\leq j}(a-c_k)\lvert z_k\rvert^2\geq\sum_{k>j}(c_k-a)\lvert z_k\rvert^2
 
 [§Morse function, ⁋예시 6](/ko/math/manifolds/morse_functions#ex6){: data-lid="tla1l" }의 torus의 height function은 index가 $0,1,1,2$인 네 개의 critical point를 가지므로, torus는 $0$-cell 하나, $1$-cell 두 개, $2$-cell 하나로 이루어진 CW complex와 homotopically equivalent하다. $M^a$는 최소점을 지난 뒤 나머지 세 critical point를 지날 때마다 다음과 같이 바뀐다.
 
-{% diagram Math/Manifolds/Handle_Decompositions-3.svg width="41.74em" alt="세워 놓은 torus의 sublevel set M^a가 0-handle, 1-handle, 1-handle, 2-handle을 차례로 붙여 커지는 과정" %}
+{% interactive Math/Manifolds/Handle_Decompositions-3 width="28em" alt="세워 놓은 torus의 sublevel set M^a가 0-handle, 1-handle, 1-handle, 2-handle을 차례로 붙여 커지는 과정" %}
 :::
 
 ## Handle decomposition
@@ -314,7 +314,7 @@ Handle의 attaching map은 cell의 attaching map보다 많은 정보를 담고 �
 ::: 예시 15
 $D^2$에 $1$-handle $D^1\times D^1$을 붙이자. Attaching map은 두 구간의 분리합집합 $\{\pm 1\}\times D^1$에서 원 $S^1=\partial D^2$로의 embedding이다. $S^1$에 반시계방향의 방향을 주고, 각각의 구간에서 $D^1$의 양의 방향이 이 방향과 일치하는지를 보자. 두 구간 중 정확히 하나에서만 일치하면 handle은 꼬이지 않은 띠로 붙어 환형 영역을 얻고, 두 구간 모두에서 일치하거나 모두에서 일치하지 않으면 handle은 한 번 꼬인 띠로 붙어 Möbius band를 얻는다.
 
-{% diagram Math/Manifolds/Handle_Decompositions-4.svg width="32.56em" alt="D^2에 1-handle을 붙이는 두 방법: 왼쪽은 환형 영역, 오른쪽은 Möbius band이다" %}
+{% interactive Math/Manifolds/Handle_Decompositions-4 width="32em" alt="D^2에 1-handle을 붙이는 두 방법: 왼쪽은 환형 영역, 오른쪽은 Möbius band이다" %}
 
 두 경우에서 $\varphi_0:\{\pm 1\}\rightarrow S^1$은 homotopic하므로 handle을 core로 줄인 뒤 [보조정리 9](#lem9){: data-lid="drhb6" }를 적용하면 두 공간은 homotopically equivalent하지만, 환형 영역은 orientable이고 Möbius band는 그렇지 않으므로 두 공간은 diffeomorphic하지 않다.
 

@@ -226,7 +226,7 @@ However, since $\phi_i(s) \in \mathbb{K}[\x_0/\x_i, \ldots, \widehat{\x_i/\x_i},
 
 This computation shows the *twist* of the tautological bundle from the viewpoint of sections. For instance, $\Gamma(\mathbb{P}^1, \mathcal{O}(-1))=0$ means in particular that there is not even a *constant function* assigning to every $x\in \mathbb{P}^1$ the element 1 of its fiber. In terms of the geometric picture above, this is because after one trip around $\mathbb{P}^1$ the original 1 has become (for example) $-1$. For $\mathbb{K}=\mathbb{R}$, the following picture shows the trivial bundle and $\mathcal{O}(-1)$, together with a trip around $\mathbb{P}^1$ starting from 1 in the front fiber.
 
-{% diagram Math/Algebraic_Varieties/Line_Bundles-1.svg width="35.81em" alt="The trivial bundle and O(-1) over the real numbers" %}
+{% interactive Math/Algebraic_Varieties/Line_Bundles-1 width="34em" alt="The trivial bundle and O(-1) over the real numbers" %}
 
 The computation in [Example 16](#ex16){: data-lid="hozyz" } extends to arbitrary $d$. For any $d<0$, the same argument shows that $\Gamma(\mathbb{P}^1, \mathcal{O}(d))=0$. For $d=0$, that is, for $\mathcal{O}_{\mathbb{P}^n}(0)=\mathcal{O}_{\mathbb{P}^n}$, the sections are homogeneous polynomials of degree $0$, i.e., constant functions, which recovers the computation in [§Quasi-Projective Varieties, ⁋Example 6](/en/math/algebraic_varieties/quasi_projective_varieties#ex6){: data-lid="nh4ro" }.
 

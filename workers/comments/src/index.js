@@ -72,6 +72,7 @@ async function handleComment(request, env, url) {
     mentions: clean.mentions,
     notify: Boolean(clean.email),
     lang: clean.lang,
+    report: clean.report,
     thread: clean.thread
   };
 
@@ -92,7 +93,8 @@ async function handleComment(request, env, url) {
           replying_to: comment.replying_to || null,
           mentions: comment.mentions,
           notify: comment.notify,
-          lang: comment.lang
+          lang: comment.lang,
+          report: comment.report || null
         },
         pbkdf2: { iterations: passwordRecord.iterations, elapsed_ms: Number(pbkdf2Ms.toFixed(3)) }
       }

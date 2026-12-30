@@ -19,6 +19,20 @@
   var now = new Date();
   var today = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
 
+  // 새해 로고의 숫자판과 이야기는 방문자의 올해를 따른다. ?year=YYYY 로 다른 해를 볼 수 있다.
+  var year = +(/[?&]year=(\d{4})(?:&|$)/.exec(location.search) || [])[1] || now.getFullYear();
+  function setYear(scope) {
+    var digits = String(year), before = String(year - 1);
+    scope.querySelectorAll('[data-wheel]').forEach(function (wheel) {
+      var i = +wheel.getAttribute('data-wheel');
+      wheel.style.setProperty('--n', +digits[i] + 1);
+      wheel.style.setProperty('--r', digits[i] === before[i] ? 0 : 1);
+    });
+    scope.querySelectorAll('[data-year]').forEach(function (part) {
+      part.hidden = +part.getAttribute('data-year') > year; // 아직 오지 않은 해
+    });
+  }
+
   var ready = new Promise(function (resolve) {
     if (document.readyState !== 'loading') resolve();
     else document.addEventListener('DOMContentLoaded', resolve);
@@ -31,6 +45,7 @@
     fit();
     window.addEventListener('resize', fit);
     ready.then(function () {
+      setYear(document);
       if (shown) {
         var item = document.querySelector('[data-doodle="' + shown + '"]');
         var page = document.querySelector('.days__title').textContent;
@@ -90,6 +105,7 @@
     item.querySelector('.doodle').childNodes.forEach(function (node) {
       link.appendChild(document.importNode(node, true));
     });
+    setYear(link);
     var info = document.createElement('a');
     info.className = 'doodle-info';
     info.href = url + '?date=' + date;

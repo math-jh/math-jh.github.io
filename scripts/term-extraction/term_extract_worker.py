@@ -95,7 +95,7 @@ LLM_PROVIDER = os.environ.get("TERM_EXTRACT_PROVIDER", "antigravity")
 _DEFAULT_BIN = {"antigravity": str(Path.home() / ".gemini/bin/agy"),
                 "claude": str(Path.home() / ".local/bin/claude")}
 # Antigravity 는 모델 ID 없이 effort 만 넘긴다 — 모델은 agy 기본값을 따른다
-# (고정한 ID 는 언젠가 낡는다). high 는 예전 gemini-3.8-flash-high 고정의 effort 다.
+# (고정한 ID 는 언젠가 낡는다. 2026-12-30 사용자 확정). 기호 추출(notation_extract_worker)도 이 값을 쓴다.
 _DEFAULT_MODEL = {"antigravity": "", "claude": "haiku"}
 LLM_BIN = os.environ.get("TERM_EXTRACT_LLM",
                          _DEFAULT_BIN.get(LLM_PROVIDER, _DEFAULT_BIN["claude"]))
@@ -216,10 +216,14 @@ def ko_content_commits() -> dict[str, tuple[str, float]]:
 
 def select_post(
     state: dict, excluded: set[str] | None = None,
+    posts: list[str] | None = None,
 ) -> tuple[str | None, str]:
-    """(rel, kind) — kind ∈ first|modified|retry. 없으면 (None, '')."""
+    """(rel, kind) — kind ∈ first|modified|retry. 없으면 (None, '').
+
+    posts 는 후보와 그 순서다. 안 주면 all_ko_posts() 의 path 순
+    (notation_extract_worker 가 발행 글을 앞세운 순서를 넘긴다)."""
     now = time.time()
-    posts = all_ko_posts()
+    posts = all_ko_posts() if posts is None else posts
     st = state["posts"]
     excluded = excluded or set()
 

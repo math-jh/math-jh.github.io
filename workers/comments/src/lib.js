@@ -2,8 +2,13 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 export const COMMENT_FIELDS = new Set([
-  "name", "password", "email", "message", "thread", "replying_to", "mentions"
+  "name", "password", "email", "message", "thread", "replying_to", "mentions", "report"
 ]);
+const OPTIONAL_FIELDS = new Set(["email", "replying_to", "mentions", "report"]);
+// 오류 제보 상태. 방문자는 새 루트 댓글에서 open 만 만들 수 있다. resolved(반영됨)와
+// dismissed(제보 표시 해제)는 운영자가 add_comment.rb --set-report 로 저장소에 직접 쓴다.
+// 필드가 없으면 보통 댓글이다. add_comment.rb 의 REPORT_STATES 와 같게 유지한다.
+export const REPORT_STATES = new Set(["open", "resolved", "dismissed"]);
 export const CONTROL_FIELDS = new Set(["turnstile_token", "honeypot", "elapsed_ms"]);
 export const EDIT_FIELDS = new Set(["id", "thread", "password", "message"]);
 export const COMMENT_ID_RE = /^c-\d{8}-[a-f0-9]{6}$/;
@@ -102,7 +107,7 @@ export function validateCommentPayload(input) {
     if (!allowed.has(key)) throw new PublicError(400, "unknown_field");
   }
   for (const key of [...COMMENT_FIELDS, ...CONTROL_FIELDS]) {
-    if (!(key in input) && !["email", "replying_to", "mentions"].includes(key)) {
+    if (!(key in input) && !OPTIONAL_FIELDS.has(key)) {
       throw new PublicError(400, "missing_field");
     }
   }
@@ -138,11 +143,15 @@ export function validateCommentPayload(input) {
   if (cleanMentions.length !== mentions.length || cleanMentions.some((id) => !COMMENT_ID_RE.test(id))) {
     throw new PublicError(400, "invalid_mentions");
   }
+  if (input.report !== undefined && (input.report !== "open" || replyingTo)) {
+    throw new PublicError(400, "invalid_report");
+  }
 
   return {
     name, password, email, message, thread,
     replying_to: replyingTo || undefined,
     mentions: cleanMentions,
+    report: input.report,
     lang: thread.startsWith("ko__") ? "ko" : "en"
   };
 }
@@ -217,9 +226,13 @@ export function serializeComment(comment) {
   if (comment.role) lines.push(`role: ${JSON.stringify(comment.role)}`);
   if (comment.edited) lines.push(`edited: ${JSON.stringify(comment.edited)}`);
   lines.push(`lang: ${JSON.stringify(comment.lang)}`);
+  // report 는 맨 끝에 둔다. 수정 PR 이 열린 사이 운영자가 main 에서 상태를 바꿔도
+  // 두 변경이 message·edited 줄과 맞닿지 않는다.
+  if (REPORT_STATES.has(comment.report)) lines.push(`report: ${JSON.stringify(comment.report)}`);
   return `${lines.join("\n")}\n`;
 }
 
+// 이름·본문과 함께 report 도 버린다. 내용이 없는 자리에 제보 표시만 남길 이유가 없다.
 export function serializeTombstone(comment) {
   const lines = [
     `id: ${JSON.stringify(comment.id)}`,

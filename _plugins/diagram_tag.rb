@@ -3,7 +3,7 @@
 #   {% diagram Math/Toric_Geometry/Toric_Varieties-1.svg width="20em" alt="..." %}
 #
 # SVG는 페이지에 인라인해 색이 CSS 체계(_sass/_diagram-colors.scss)를 따르게
-# 하고, 색 열거가 불가능한 green-ramp 예외 4파일과 PNG는 종전과 동일한
+# 하고, 색 열거가 불가능한 green-ramp 예외 파일(EXCEPTIONS)과 PNG는 종전과 동일한
 # <img class="invert">로 렌더한다 (다크에서 invert 필터).
 #
 # 인라인 시 dvisvgm 글리프 id(g1-101 등)가 페이지 안에서 충돌하므로 경로
@@ -17,12 +17,8 @@ require 'digest'
 
 module Jekyll
   class DiagramTag < Liquid::Tag
-    EXCEPTIONS = %w[
-      Math/Algebraic_Topology/Homology-3.svg
-      Math/Algebraic_Topology/Homology-5.svg
-      Math/Algebraic_Topology/Poincare_Duality-3.svg
-      Math/Algebraic_Topology/Poincare_Duality-5.svg
-    ].freeze
+    # 지금은 비어 있다 (마지막 green-ramp 그림들이 2026-12-31 에 3D 그림으로 바뀌었다)
+    EXCEPTIONS = %w[].freeze
 
     # 개정 중인 글은 CI에서 과거 판본으로 되돌려 빌드되고(scripts/ci/freeze_revising_posts.py),
     # 그때 내용이 달라진 자산은 frozen/<sha8>/ 아래 전용 사본으로 떠서 참조가 바뀐다.
@@ -60,7 +56,9 @@ module Jekyll
                 .sub(/\A<\?xml[^>]*\?>\s*/, '')
                 .gsub(/<!--.*?-->/m, '')
       svg = namespace_ids(svg, id_prefix(context, path))
-      svg = svg.sub('<svg ', %(<svg style="width:#{width || '100%'};height:auto" ))
+      # % 폭을 svg 에도 그대로 걸면 figure 폭의 % 가 되어 두 번 줄어든다 (20% 가 4% 로)
+      svg_width = width.nil? || width.end_with?('%') ? '100%' : width
+      svg = svg.sub('<svg ', %(<svg style="width:#{svg_width};height:auto" ))
       svg = svg.gsub(/\s*\n\s*/, ' ').strip
       label = alt.empty? ? '' : %( role="img" aria-label="#{attr_escape(alt)}")
       %(<figure class="diagram align-center"#{style}#{label}>#{svg}</figure>)

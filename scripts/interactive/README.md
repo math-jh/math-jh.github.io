@@ -14,6 +14,8 @@ assets/images/<카테고리>/<글>-N.yml       스펙
 assets/images/<카테고리>/<글>-N.svg       같은 이름의 정적 대체 그림 (스펙 옆에 둔다)
 _sass/_interactive.scss                 조작부 꾸밈
 scripts/interactive/test.mjs            엔진 단위 시험
+scripts/interactive/mesh.mjs            음함수 곡면의 그물을 미리 계산해 space 의 mesh 글자열로 낸다
+scripts/interactive/clebsch.mjs         견본 삼차곡면과 직선 27개의 스펙을 만든다
 scripts/interactive/check.mjs           빌드된 _site 의 모든 스펙을 실제 엔진으로 검사 (CI)
 scripts/interactive/fallback.mjs        스펙의 처음 상태로 정적 대체 그림 svg 를 뜬다
 ```
@@ -37,6 +39,23 @@ scripts/interactive/fallback.mjs        스펙의 처음 상태로 정적 대체
   실패하면, 인쇄·RSS·미리보기에서는 이 그림이 그대로 보인다. 브라우저에서는 살아 있는 그림으로
   바뀌고, 이때는 `width` 를 상한으로 화면 폭에 맞춰 줄어든다.
 - 출력은 한 줄이고 스펙은 base64 로 실려서, 목록·인용(`>`)·`:::` 상자 안에서도 깨지지 않는다.
+
+## 인쇄본의 QR 과 `/fig`
+
+인쇄하면 그림마다 오른쪽 아래에 QR 이 찍히고, 찍으면 그 그림만 있는 페이지가 열린다.
+
+```
+https://math-jh.com/fig?Math/Calculus/Taylor_Theorem-1@048643786b     이름 @ 인쇄한 판본의 커밋
+```
+
+- 만드는 쪽은 `_plugins/figure_page.rb`(QR 과 `assets/data/fig/<이름>.json`)와 `_plugins/qr_png.rb`, 여는 쪽은
+  `_pages/common/fig.html`·`assets/js/custom/Fig_page.js`, 꾸밈은 `_sass/_figure-qr.scss`.
+- 페이지는 지금 사이트의 그림을 보이고, 그 커밋의 스펙과 달라졌으면 알리고 인쇄한 때의 것으로 가는 링크를 단다.
+  지금은 없는 이름이면 그 커밋의 스펙을 GitHub 에서 받아 그린다.
+- 스펙이 HEAD 와 다르면(dev 에서 고치는 중) SHA 없이 이름만 찍힌다. 개정 중인 글은 동결된 판본의 SHA 가 찍힌다.
+- **종이는 고칠 수 없다.** `/fig` 주소의 꼴, 스펙의 자리(`assets/images/<이름>.yml`), 저장소 이름을 바꾸거나
+  히스토리를 다시 쓰면 이미 인쇄된 QR 의 옛 판본 찾기가 끊긴다. 엔진이 옛 스펙을 계속 읽어야 하는 까닭에도
+  이것이 더해진다(아래 호환 규칙).
 
 ## 스펙 v1
 
@@ -81,6 +100,7 @@ draw:                 # 위에서부터 그리는 층
 | x 축 끌기 | `a: { drag: x-axis, range, step, value, y: 식, knob }` — `y` 는 손잡이 높이(기본 0, `f(a)` 면 곡선 위 점), `knob: diamond \| dot` (기본 diamond), `size` (손잡이 반지름, viewBox 단위 — 기본 diamond 8 · dot 5. 넓게 놓인 그림에서 줄인다. 아래 두 끌기도 같다) | 수 |
 | 곡선 끌기 | `s: { drag: curve, at: [x(s), y(s)], range: [처음, 끝], step, value, knob }` — 곡선 위 점을 끌면 가장 가까운 매개변수 값 (원 위 점, 세로선 `[c, s]` 위 점 등). knob 기본 dot | 매개변수 |
 | 평면 끌기 | `'(u, v)': { drag: plane, value: [u, v], range: [[u 범위], [v 범위]], step, knob, pick }` — 범위 기본은 보이는 영역. `pick: click` 이면 범위 안의 빈 곳을 눌러도 점이 그리로 간다 | 이름 둘 |
+| 돌리기 (`space`) | `'(az, el)': { orbit: [az, el] }` — 그림의 빈 곳을 끌어 돌린다. 값은 처음 각도(도). 아래 「3차원」 | 이름 둘 (도) |
 | 고르기 | `r: { choice: [이름, …], value: 이름, label }` — 조작부의 단추 묶음. 이름은 글자 그대로, `$…$` 안은 수식. `label`(KaTeX)은 묶음 앞에 붙는 이름 | 고른 번호 (0 부터) |
 
 재생은 처음 상태이거나 고르기를 바꾼 뒤이면 범위의 처음부터, 멈췄다 다시 누르거나 슬라이더를 옮긴 뒤이면 그 자리부터다.
@@ -134,6 +154,7 @@ readout·label 에는 수식만 쓴다(한국어 문장 금지 — 두 언어가
 | `geom` | 그리기 `segment` · `line` · `ray` · `arrow` · `polygon` · `circle` · `angle` · `text` (아래) |
 | `complex` | 상수 `i`, 함수 `re` `im` `arg` `conj` `cis(t)`. import 하면 산술·`^`·`exp` `log` `sqrt` `sin` `cos` `tan` `abs` 가 복소수를 받는다(분지는 주치, $\operatorname{Arg} \in (-\pi, \pi]$, 정수 지수는 거듭 곱). 점 자리를 `[x, y]` 대신 복소수 식 하나로 쓸 수 있다(`point: 'z^2'`, `curve: 'exp(i*t)'`, `segment: [0, z]`, 곡선 끌기 `at: 'cis(s)'`). `\val` 은 `a + bi` 로 쓴다. 미분(`D`)과는 섞지 않는다. import 하면 `i` 를 다른 이름으로 쓸 수 없다 |
 | `calculus` | 함수 `D(f, k)` — k 계 도함수(잘린 멱급수로 정확히), `sum` · `prod` · `maxof` · `minof` `(k, 처음, 끝, 식)` — 유한 모음, `iterate(f, n, x0)` — n 번 합성, `root(f, a, b)` — [a, b] 의 근(부호가 바뀌는 첫 자리), `integrate(f, a, b)` — 정적분(Simpson 400 칸). 그리기 `riemann` |
+| `space` | 조작 `orbit`, 그리기 `surface` · `implicit3` · `curve3` · `segment3` · `arrow3` · `point3` · `text3` (아래 「3차원」) |
 
 그리기 종류. 점은 `[x 식, y 식]`, 점 목록은 `[[x, y], …]` 이다.
 
@@ -154,7 +175,44 @@ readout·label 에는 수식만 쓴다(한국어 문장 금지 — 두 언어가
 
 그림 속 글자(`text`)도 readout 처럼 수식만 쓴다 — 스펙은 두 언어가 같이 쓴다.
 
-모듈 파일은 `export default { functions, draw }` 이다.
+### 3차원 (`space`)
+
+```yaml
+import: [space]
+view: { x: [-1.7, 1.7], y: [-1.45, 1.45], axes: none }   # 화면의 범위. 좌표의 단위와 같다
+params:
+  '(az, el)': { orbit: [20, 18] }
+draw:
+  - surface: ['cos(u)', 'sin(u)', w]
+    over: [[u, 0, 2 * pi], [w, -1, 1]]
+  - segment3: [[1, 0, -1], [1, 0, 1]]
+```
+
+| 종류 | 형식 |
+|---|---|
+| `surface` | `[x(u, v), y(u, v), z(u, v)]` + `over: [[u, 처음, 끝], [v, 처음, 끝]]`, `grid: [u 칸, v 칸]` (기본 `[48, 16]`). 이음매와 극의 겹치는 점은 하나로 모은다. `opacity: 0.2` 를 주면 반투명한 면이 된다: 다른 것을 가리지 않고, 불투명한 면 뒤로 간 쪽은 더 옅으며, 명암과 테두리가 없고 `style` 은 선과 같다. 다른 면을 뚫고 지나가는 평면에 쓴다(만나는 자리가 매끈하다. 테두리는 `segment3` 으로) |
+| `implicit3` | `implicit3: 'F(x, y, z)'`, `ball: R`, `grid: n` (공의 지름을 나누는 칸 수) — 곡면 F = 0 을 원점 중심의 공으로 자른 것. 손으로는 이 세 줄만 적고 `node scripts/interactive/mesh.mjs <이름>` 으로 좌표(`data` 줄)를 채운다. 식을 고치면 다시 돌린다(`test.mjs` 가 어긋난 것을 잡는다). F 에는 `let` 의 이름을 쓸 수 없다 |
+| `curve3` | `[x(t), y(t), z(t)]` + `over`, `samples` (기본 96) |
+| `segment3` | `[[x, y, z], [x, y, z]]` 또는 그런 쌍의 목록 |
+| `arrow3` | `segment3` 과 같고 끝점에 화살촉(뒤가 파인 꼴)이 붙는다. `gap` 은 받지 않지만, 다른 선에 `gap` 이 있으면 그 선들과 앞뒤를 따진다 |
+| `point3` | `[x, y, z]`, `size` |
+| `text3` | KaTeX, `at: [x, y, z]`, `pos`. 가려지지 않는다 |
+
+- 공통 옵션 `shift: [오른쪽, 위]` 는 항목을 화면에서 옮긴다(두 물체를 나란히 두고 함께 돌릴 때). 곡선과 선분은
+  `width`, `hidden: none`(곡면에 가려진 부분을 그리지 않는다. 기본은 옅은 실선), `gap: 2.5`(뒤로 지나는 선을 이 선 둘레에서
+  끊는다. 매듭이나 얽힌 원처럼 곡면이 없는 그림에 쓴다. 서로 지나는 선 모두에 주어야 앞뒤가 맞는다)를 받는다. `clip` 은 쓸 수 없다.
+- 곡면의 `style` 은 `accent` · `accent2` 이고, 옆으로 누운 자리일수록 진하다. 빛의 방향은 없다.
+  뒤로 간 경계는 옅은 실선으로 남고, 뒤로 간 윤곽(접히는 자리)은 그리지 않는다.
+- 정사영이다. az 는 z 축 둘레의 회전(-180–180), el 은 내려다보는 각(-90–90)이고 `view.aspect` 는 1 이어야 한다.
+  어떤 각도에서도 잘리지 않게 view 는 원점에서 가장 먼 점의 거리만큼 잡는다.
+- 가려졌는지 따질 때 봐주는 깊이 차는 그림마다 정할 수 있다: `'(az, el)': { orbit: [az, el], tolerance: 0.001 }`(그림 폭에 대한 비, 0.0005 ~ 0.02, 기본 0.004. 작을수록 판정 칸도 촘촘하다). 면 바로 안쪽을 지나는 선이 밖에 있는 것처럼 진하게 나오면 줄이고, 면 위의 선이 군데군데 옅게 끊기면 키운다.
+- 좌표는 다른 조작 값이 바뀔 때만 다시 계산한다. 그래서 좌표 식에는 orbit 의 두 값을 쓰지 않는다(`text3` 의 `\val` 에는 된다).
+- 3차원 항목은 2차원 항목 위에 함께 그려진다. 곡면끼리 뚫고 지나가는 자리는 삼각형 크기만큼 거칠다.
+- `implicit3` 의 `data` 는 별도 파일로 빼지 않는다. `/fig` 와 동결본이 스펙 yml 하나만 보고 그리기 때문이다.
+- 글자열은 `꼭짓점 수 반지름 글자들` 이고 수 하나가 base64 글자 둘(12 비트)이다. 꼭짓점은 4095 개까지. 이 형식도 아래 호환 규칙을 따른다.
+
+모듈 파일은 `export default { functions, draw }` 이다. 필요하면 `params`(조작 종류) · `finish(ctx, shared)`(항목을 다 그린 뒤 한 번,
+SVG 문자열) · `mount({ model, state, set, … })`(브라우저에서 조작을 붙인다)를 더한다. `space.js` 가 예다.
 
 ```js
 functions: {
@@ -168,7 +226,7 @@ draw: {
 ```
 
 `compile` 이 받는 `api`: `expr(식, 하위이름, 자유변수, 묶음변수)`, `point([x, y])`, `points(목록, over)`,
-`range([t, 처음, 끝])`, `template(TeX)`, `dash`(stroke 속성 조각), `fail(메시지)`. `for` 의 변수는
+`range([t, 처음, 끝])`, `template(TeX)`, `shared`(그림마다 하나, `shared.params` 는 조작 값 목록), `dash`(stroke 속성 조각), `fail(메시지)`. `for` 의 변수는
 engine 이 알아서 묶어 주므로 모듈은 신경 쓰지 않는다. `ctx` 는 `{ env, sx, sy, W, H, view, color, fill, r2, labels }`
 — 그림 속 글자는 `ctx.labels` 에 `{ x, y, tex, pos, style }` 를 넣는다.
 
@@ -198,4 +256,4 @@ node scripts/interactive/check.mjs          # dev 서버 _site 의 모든 그림
 dev 서버 전용 시험장: `/ko/interactive-demo/` (`_pages/ko/interactive-demo.md`, `published: false`) —
 문단·목록·인용 안의 그림, 그리고 어휘별 기능 시험 그림(`assets/images/_demo/`, 정적 그림은
 `assets/images/_demo/`, 밑줄 폴더라 사이트에 복사되지 않는다). `:::` 상자는 글(`_posts`)에서만
-처리되므로 거기서는 안 보인다.
+처리되므로 거기서는 안 보인다. 3차원 견본은 `/ko/interactive-space/` (`_pages/ko/interactive-space.md`).

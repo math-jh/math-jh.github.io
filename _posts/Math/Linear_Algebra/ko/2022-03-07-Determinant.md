@@ -93,7 +93,7 @@ $D(e_1,\ldots, e_n)=1$을 만족하는 alternating multilinear map $D:(\mathbb{K
 
 $n$차원 공간에서 일차독립인 $n$개의 벡터가 주어졌다 하자. 그럼 이들은 $n$차원의 나란히꼴을 만들게 된다. 가령 $n=3$인 경우, 세 개의 벡터 $v_1,v_2,v_3$은 다음과 같이 평행육면체를 만든다.
 
-{% diagram Math/Linear_Algebra/Determinant-1.svg width="16.09em" alt="parallelepiped" %}
+{% interactive Math/Linear_Algebra/Determinant-1 width="17em" alt="parallelepiped" %}
 
 서술의 편의상 앞으로의 내용은 모두 2차원 상에서의 넓이를 이용해 설명하지만, 어렵지 않게 이 내용들을 모두 $n$차원 공간으로 일반화할 수 있다. 
 

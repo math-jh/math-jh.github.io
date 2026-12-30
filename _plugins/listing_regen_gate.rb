@@ -34,11 +34,11 @@
 require "digest"
 
 module ListingRegenGate
-  TERMS_URLS = %w[/ko/terms /ko/notations /assets/data/terms.json].freeze
+  TERMS_URLS = %w[/ko/terms /ko/notations /ko/theorems /assets/data/terms.json].freeze
   STRUCTURE_LAYOUTS = %w[archive_custom categories recent].freeze
   STRUCTURE_URLS = %w[/sitemap.xml].freeze
   EXCLUDED_DATA = %w[link_relations page_urls].freeze
-  TERMS_DATA = %w[terms notations].freeze
+  TERMS_DATA = %w[terms notations theorem_index].freeze
   # archive-single·subject-cards·page__meta·nav_recents·categories·recent 레이아웃과 sitemap 이
   # 글에서 읽는 필드 중 즉시 반영할 것 (last_modified_at·excerpt 는 지연 반영 — 위 주석)
   STRUCTURE_FIELDS = %w[title categories category weight date permalink header link

@@ -1,0 +1,208 @@
+/* ==========================================================================
+   놀이터의 차례(/ko/play)와 낱말 게임(/ko/play_word). 동작은 assets/js/custom/Play.js.
+   ========================================================================== */
+
+.play {
+  margin: 1.5em 0 3em;
+  padding: 0;
+  list-style: none;
+  border-top: 3px double $border-color; // 찾아보기 절 머리와 같은 이중선
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 1.5em;
+    margin: 0;
+    padding: 1.1em 0;
+    border-bottom: 1px solid $border-color;
+  }
+
+  // 바로 위 줄에 딸린 줄: 이름만 들여 쓰고 설명의 자리는 맞춘다
+  &__row:has(+ .play__row--sub) {
+    padding-bottom: 0.35em;
+    border-bottom: 0;
+  }
+
+  // 링크는 이름뿐이고 색으로 드러내지 않는다 (가 본 글도 같은 색)
+  .play__name {
+    flex: 0 0 8em;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: $sans-serif;
+    font-size: 1.1em;
+    font-weight: 700;
+    text-align: left;
+    color: $text-color;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.3em;
+    }
+  }
+
+  // 아직 갈 곳이 없는 이름 (새해 전의 새해 첫날)
+  span.play__name {
+    cursor: default;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &__row--sub {
+    padding-top: 0;
+
+    .play__name {
+      box-sizing: border-box;
+      padding-left: 1.2em;
+      font-weight: 400;
+    }
+  }
+
+  &__what {
+    flex: 1 1 14em;
+  }
+
+  &__note {
+    margin-left: 0.8em;
+    font-family: $sans-serif;
+    font-size: 0.85em;
+    color: $muted-text-color;
+  }
+}
+
+.play-word-page {
+  margin-bottom: 3em;
+
+  .play__rule {
+    margin: 0 0 1.2em;
+  }
+}
+
+.play-word {
+  display: grid;
+  gap: 6px;
+  width: min(100%, calc(var(--n, 5) * 54px));
+  margin: 0 auto;
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 5), 1fr);
+    gap: 6px;
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border: 1px solid $border-color;
+    font-family: $serif;
+    font-size: 1.4em;
+    line-height: 1;
+    color: $text-color;
+
+    &.is-typed {
+      border-color: $muted-text-color;
+    }
+
+    &.is-hit {
+      border-color: $highlight-color;
+      background: $highlight-color;
+      color: $background-color;
+    }
+
+    &.is-near {
+      border: 3px solid $highlight-color;
+    }
+
+    &.is-miss {
+      background: mix($border-color, $background-color, 55%);
+      color: $muted-text-color;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 1.2em;
+    margin-bottom: 0.8em;
+  }
+
+  &__tab {
+    padding: 0.1em 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    font-family: $sans-serif;
+    font-size: 0.95em;
+    color: $muted-text-color;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      border-bottom-color: $highlight-color;
+      color: $text-color;
+      font-weight: 700;
+    }
+  }
+
+  &__message {
+    min-height: 3.4em;
+    margin: 1.2em 0 0.6em;
+    text-align: center;
+  }
+
+  &__keys[hidden] {
+    display: none;
+  }
+
+  &__keyrow {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  &__key {
+    flex: 0 1 40px;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    background: transparent;
+    font-family: $sans-serif;
+    font-size: 0.95em;
+    color: $text-color;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &:hover {
+      border-color: $muted-text-color;
+    }
+
+    &--wide {
+      flex-basis: 62px;
+      font-size: 0.85em;
+    }
+
+    &.is-hit {
+      border-color: $highlight-color;
+      background: $highlight-color;
+      color: $background-color;
+    }
+
+    &.is-near {
+      border: 2px solid $highlight-color;
+    }
+
+    &.is-miss {
+      opacity: 0.4;
+    }
+  }
+}

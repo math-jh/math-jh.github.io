@@ -131,10 +131,13 @@
         <ul>
           {% if lang == "en" %}
             <li><a href="{{ '/en/about' | relative_url }}">About This Site</a></li>
+            <li><a href="{{ '/en/guestbook' | relative_url }}">Guestbook</a></li>
           {% else %}
             <li><a href="{{ '/ko/about' | relative_url }}">블로그 소개</a></li>
+            <li><a href="{{ '/ko/guestbook' | relative_url }}">방명록</a></li>
             <li><a href="{{ '/ko/terms' | relative_url }}">찾아보기</a></li>
             <li><a href="{{ '/ko/notations' | relative_url }}">기호 찾아보기</a></li>
+            <li><a href="{{ '/ko/theorems' | relative_url }}">정리 찾아보기</a></li>
           {% endif %}
         </ul>
       </li>

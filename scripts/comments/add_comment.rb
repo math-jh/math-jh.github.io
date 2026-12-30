@@ -26,6 +26,10 @@ COMMENTS_ROOT = ROOT.join("_data/comments")
 # Worker 의 THREAD_RE·COMMENT_ID_RE 와 같은 규칙 (대소문자 보존, 하이픈 허용).
 THREAD_RE = /\A(?:ko|en)__[A-Za-z0-9_-]{1,116}\z/
 COMMENT_ID_RE = /\Ac-\d{8}-[a-f0-9]{6}\z/
+# 오류 제보 상태. Worker 의 lib.js :: REPORT_STATES 와 같다.
+#   open 오류 제보, resolved 반영됨, dismissed 제보 표시 해제(화면은 보통 댓글과 같다).
+# dismissed 를 남기는 것은 잘못 해제했을 때 되돌릴 대상을 알기 위해서다.
+REPORT_STATES = %w[open resolved dismissed].freeze
 
 options = {
   name: "Marvin",
@@ -50,12 +54,20 @@ parser = OptionParser.new do |opts|
   opts.on("--tombstone ID", "본문·이름을 지우고 삭제 표시만 남긴다 (답글·멘션이 걸린 댓글용)") { |v| options[:tombstone] = v }
   opts.on("--edit ID", "그 댓글의 본문을 --message-file 로 바꾸고 수정 시각을 단다") { |v| options[:edit] = v }
   opts.on("--delete ID", "가리키는 댓글이 있으면 tombstone, 없으면 파일 삭제 (Worker 와 같은 규칙)") { |v| options[:delete] = v }
+  opts.on("--report STATE", REPORT_STATES, "오류 제보 상태 (#{REPORT_STATES.join("|")}). 새 댓글에는 open 만") { |v| options[:report] = v }
+  opts.on("--set-report ID", "오류 제보로 들어온 댓글의 상태를 --report 값으로 바꾼다") { |v| options[:set_report] = v }
   opts.on("--dry-run", "쓰지 않고 결과만 출력") { options[:dry_run] = true }
 end
 parser.parse!
 
-abort parser.banner unless options[:message_file] || options[:tombstone] || options[:delete]
+abort parser.banner unless options[:message_file] || options[:tombstone] || options[:delete] || options[:set_report]
 abort "--edit 에는 --message-file 이 필요하다" if options[:edit] && !options[:message_file]
+abort "--set-report 에는 --report 가 필요하다" if options[:set_report] && !options[:report]
+if options[:report] && !options[:set_report]
+  abort "--report 는 새 댓글이나 --set-report 와 쓴다" if options[:edit] || options[:tombstone] || options[:delete]
+  abort "새 댓글의 --report 는 open 만 된다" unless options[:report] == "open"
+  abort "답글은 오류 제보로 달 수 없다" if options[:reply_to]
+end
 
 # --- 스레드 키 -----------------------------------------------------------------
 thread =
@@ -70,8 +82,8 @@ abort "invalid thread key: #{thread}" unless thread.match?(THREAD_RE) && thread.
 
 # permalink 오타로 아무도 안 보는 스레드가 생기는 것을 막는다.
 permalink = "/#{thread.gsub("__", "/")}"
-unless system("grep", "-rqlF", "permalink: #{permalink}", ROOT.join("_posts").to_s, out: File::NULL)
-  abort "그 permalink 를 쓰는 글이 _posts 에 없다: #{permalink}"
+unless system("grep", "-rqlF", "permalink: #{permalink}", ROOT.join("_posts").to_s, ROOT.join("_pages").to_s, out: File::NULL)
+  abort "그 permalink 를 쓰는 글이나 페이지가 없다: #{permalink}"
 end
 
 # --- 기존 스레드 읽기 ----------------------------------------------------------
@@ -99,6 +111,7 @@ def serialize_comment(c)
   lines << "role: #{c["role"].to_json}" unless c["role"].to_s.empty?
   lines << "edited: #{c["edited"].to_json}" if c["edited"]
   lines << "lang: #{(c["lang"] == "en" ? "en" : "ko").to_json}"
+  lines << "report: #{c["report"].to_json}" if REPORT_STATES.include?(c["report"])
   "#{lines.join("\n")}\n"
 end
 
@@ -148,6 +161,19 @@ if options[:tombstone] || options[:delete]
   exit 0
 end
 
+# --- 오류 제보 상태 (--set-report) ----------------------------------------------
+# 제보로 들어온 댓글만 바꾼다. 보통 댓글에 새로 표시를 다는 경로는 두지 않는다.
+if options[:set_report]
+  target_path, target = existing.find { |_f, v| v["id"].to_s == options[:set_report] }
+  abort "그런 댓글이 없다: #{options[:set_report]}" unless target
+  abort "삭제된 댓글의 상태는 바꿀 수 없다" if target["deleted"]
+  abort "오류 제보로 들어온 댓글이 아니다: #{options[:set_report]}" unless REPORT_STATES.include?(target["report"])
+  abort "이미 그 상태다: #{options[:report]}" if target["report"] == options[:report]
+  emit(target_path, serialize_comment(target.merge("report" => options[:report])),
+       options[:dry_run], "report #{options[:report]}")
+  exit 0
+end
+
 # --- 본문 ----------------------------------------------------------------------
 message = (options[:message_file] == "-" ? $stdin.read : File.read(options[:message_file]))
 message = message.gsub("\r\n", "\n").strip
@@ -157,7 +183,7 @@ abort "본문이 8000자를 넘는다" if message.length > 8000
 abort "본문에 HTML 꺾쇠나 kramdown IAL 이 있다" if message.match?(/[<>]/) || message.match?(/\{::?[^}\n]*\}/)
 
 # --- 수정 (--edit) -------------------------------------------------------------
-# Worker 의 handleEdit 처럼 본문과 edited 만 바꾸고 나머지 필드(notify·role 포함)는 보존한다.
+# Worker 의 handleEdit 처럼 본문과 edited 만 바꾸고 나머지 필드(notify·role·report 포함)는 보존한다.
 if options[:edit]
   target_path, target = existing.find { |_f, v| v["id"].to_s == options[:edit] }
   abort "그런 댓글이 없다: #{options[:edit]}" unless target
@@ -201,6 +227,7 @@ comment = {
   "mentions" => options[:mentions],
   "role" => options[:role],
   "edited" => options[:edited] && utc_stamp(Time.iso8601(options[:edited])),
-  "lang" => thread.start_with?("en__") ? "en" : "ko"
+  "lang" => thread.start_with?("en__") ? "en" : "ko",
+  "report" => options[:report]
 }
 emit(path, serialize_comment(comment), options[:dry_run])

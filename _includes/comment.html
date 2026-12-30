@@ -9,6 +9,13 @@
 {%- endcomment -%}
 {%- assign _role_key = "comment_role_" | append: _c.role -%}
 {%- assign _role_label = _ui[_role_key] -%}
+{%- comment -%}
+  report 는 오류 제보 상태다: open(오류 제보), resolved(반영됨), dismissed(표시 해제, 화면은
+  보통 댓글과 같다). 정의는 workers/comments/README.md 에 있다. 운영자 화면(dev 빌드)에는
+  라벨과 버튼을 다 넣고 지금 상태에 맞는 것만 보인다. data-report-when 이 그 요소가 보이는
+  상태 목록이고, 버튼을 누르면 Comments.js 가 이 값으로 다시 가른다.
+{%- endcomment -%}
+{%- assign _report_labels = "open,resolved" | split: "," -%}
 <article id="comment-{{ _c.id | escape }}"
          class="js-comment comment{% if include.is_reply %} comment--reply{% endif %}{% if _c.deleted %} comment--deleted{% endif %}"
          data-comment-id="{{ _c.id | escape }}"
@@ -23,6 +30,16 @@
         <span itemprop="name">{{ _c.name | escape }}</span>
         {%- if _role_label -%}
           <span class="comment__role" data-role="{{ _c.role | escape }}">{{ _role_label | escape }}</span>
+        {%- endif -%}
+        {%- if _c.report -%}
+          {%- for _state in _report_labels -%}
+            {%- assign _report_key = "comment_report_" | append: _state -%}
+            {%- if include.owner -%}
+              <span class="comment__role comment__role--report" data-report="{{ _state }}" data-report-when="{{ _state }}"{% unless _c.report == _state %} hidden{% endunless %}>{{ _ui[_report_key] | escape }}</span>
+            {%- elsif _c.report == _state -%}
+              <span class="comment__role comment__role--report" data-report="{{ _state }}">{{ _ui[_report_key] | escape }}</span>
+            {%- endif -%}
+          {%- endfor -%}
         {%- endif -%}
       </h3>
       {%- if _c.date -%}
@@ -68,7 +85,18 @@
               data-comment-id="{{ _c.id | escape }}" data-author="{{ _c.name | escape }}">{{ _ui.comment_mention_label | escape }}</button>
       <button type="button" class="comment__action js-comment-edit-toggle">{{ _ui.comment_edit_label | escape }}</button>
       <button type="button" class="comment__action js-comment-delete-toggle">{{ _ui.comment_delete_label | escape }}</button>
+      {%- if include.owner and _c.report %}
+      <button type="button" class="comment__action js-comment-report" data-report="resolved"
+              data-report-when="open"{% unless _c.report == "open" %} hidden{% endunless %}>{{ _ui.comment_report_set_resolved | escape }}</button>
+      <button type="button" class="comment__action js-comment-report" data-report="open"
+              data-report-when="resolved dismissed"{% if _c.report == "open" %} hidden{% endif %}>{{ _ui.comment_report_set_open | escape }}</button>
+      <button type="button" class="comment__action js-comment-report" data-report="dismissed"
+              data-report-when="open resolved"{% if _c.report == "dismissed" %} hidden{% endif %}>{{ _ui.comment_report_set_dismissed | escape }}</button>
+      {%- endif %}
     </div>
+    {%- if include.owner and _c.report %}
+    <p class="js-report-notice comment__form-status" role="status" aria-live="polite"></p>
+    {%- endif %}
     {%- comment -%} 수정은 원문(마크다운 원본)을 다시 채워야 한다 — 렌더된 HTML 이
     아니라 이 data 속성이 원본의 유일한 출처다. {%- endcomment -%}
     {%- comment -%} include.owner 는 dev 빌드의 운영자 폼(custom.html 의 _comment_owner)이다.

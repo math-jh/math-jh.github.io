@@ -11,6 +11,7 @@
 //   readout 그림 아래에 KaTeX 로 쓰는 값 (\val{식})
 //
 // 모듈은 { functions, draw } 를 내보낸다. 형식은 modules/plot.js·calculus.js 를 볼 것.
+// 조작 종류(params) · 장면 끝에 한 번 그리는 finish · 브라우저 조작을 붙이는 mount 도 더할 수 있다 (modules/space.js).
 
 import { compile, ExprError, Fn, Complex, RESERVED } from './expr.js';
 
@@ -102,7 +103,8 @@ export function compileSpec(spec, modules) {
   // import — 모듈이 내보내는 함수·그리기 종류를 모은다
   const imports = spec.import ?? [];
   if (!Array.isArray(imports)) fail('import', '목록이어야 한다');
-  const funcs = {}, draws = {}, origin = {};
+  const funcs = {}, draws = {}, origin = {}, paramKinds = {}, finish = [];
+  const shared = {}; // 모듈이 이 그림에 관해 적어 두는 자리 (params: 조작 값 목록)
   for (const name of imports) {
     const mod = modules[name];
     if (!mod) fail('import', `모듈 '${name}' 이 없다`);
@@ -114,6 +116,8 @@ export function compileSpec(spec, modules) {
       if (origin['draw:' + k]) fail('import', `그리기 '${k}' 가 ${origin['draw:' + k]} 와 ${name} 에 둘 다 있다`);
       draws[k] = d; origin['draw:' + k] = name;
     }
+    Object.assign(paramKinds, mod.params);
+    if (mod.finish) finish.push(mod.finish);
   }
   const hint = (n) => {
     for (const [mname, mod] of Object.entries(modules))
@@ -145,6 +149,7 @@ export function compileSpec(spec, modules) {
   // params — 상태(조작 값)는 모두 스칼라다. 평면 위 점 하나는 스칼라 둘((u, v))로 들어간다.
   // 화면 조작은 handles 가 따로 갖는다: 슬라이더는 조작부, 손잡이(axis·curve·plane)는 그림 위.
   const params = [], handles = [];
+  shared.params = params;
   const scalar = (name, where, kind, range, stepExpr, value) => {
     const step = typeof stepExpr === 'string' ? constNum(stepExpr, `${where}.step`) : stepExpr;
     if (typeof step !== 'number' || step < 0) fail(where, 'step 은 0 이상의 수');
@@ -224,7 +229,11 @@ export function compileSpec(spec, modules) {
       params.push({ name: key, kind: 'choice', min: 0, max: choices.length - 1, step: 1, value: v, choices, ...(p.label != null ? { label: p.label } : {}), ...(startsRow(p, where) ? { newRow: true } : {}) });
     } else if ('drag' in p) {
       fail(where, `drag 는 x-axis · curve · plane 중 하나 (받은 값 ${JSON.stringify(p.drag)})`);
-    } else fail(where, '종류(slider · drag · choice)가 없다');
+    } else {
+      const kind = Object.keys(p).find((k) => paramKinds[k]); // 모듈이 더한 조작
+      if (!kind) fail(where, '종류(slider · drag · choice)가 없다');
+      paramKinds[kind].compile(p, { pairKey, where, fail, checkKeys, claim, scalar, shared });
+    }
   }
 
   // bound: 이 식 안에서만 보이는 이름 (묶음 변수 — for 의 변수, let 함수의 인자 등).
@@ -316,6 +325,7 @@ export function compileSpec(spec, modules) {
     const cond = item.if != null ? expr(src(item.if), `${where}.if`, [], forNames) : null;
 
     const api = {
+      shared,
       expr: (s, sub = kind, free = [], bound = []) => expr(src(s), `${where}.${sub}`, free, [...forNames, ...bound]),
       fail: (msg) => fail(where, msg),
       dash: DASH[item.stroke ?? 'solid'],
@@ -405,7 +415,7 @@ export function compileSpec(spec, modules) {
   const readouts = ro.map((t, i) => compileTemplate(t, `readout[${i}]`, expr));
 
   const H = W * ((view.y[1] - view.y[0]) * aspect) / (view.x[1] - view.x[0]);
-  return { view: { x: view.x, y: view.y, axes: view.axes ?? 'xy' }, W, H, params, handles, lets, items, legend, readouts, clips };
+  return { view: { x: view.x, y: view.y, axes: view.axes ?? 'xy' }, W, H, params, handles, lets, items, legend, readouts, clips, finish, shared };
 }
 
 // 범례 견본: viewBox 0 0 W h 안의 SVG 조각. 색은 그림과 같은 팔레트 속성 색이라 견본을 그림
@@ -528,7 +538,7 @@ export function render(model, state, frame) {
   const env = evaluate(model, state);
   const labels = [];
   const ctx = { ...frame, env, labels };
-  const layers = model.items.map((it) => it.render(ctx)).join('');
+  const layers = model.items.map((it) => it.render(ctx)).join('') + model.finish.map((f) => f(ctx, model.shared)).join('');
   const scene = axes(frame) + `<g clip-path='url(#${frame.clipId})'>${layers}</g>`;
   const handles = model.handles.map((h) => handlePos(h, env, state, frame));
   const fill = (parts) => fillTemplate(parts, env);
@@ -613,6 +623,7 @@ export function texToText(t) {
   return t
     .replace(/\\mathbb\{(\w)\}/g, (_, c) => BB[c] ?? c)
     .replace(/\\mathfrak\{([a-z])\}/g, (_, c) => String.fromCodePoint(0x1d51e + c.charCodeAt(0) - 97))
+    .replace(/\\Spe(?![a-zA-Z])/g, 'Spé')
     .replace(/\\(?:operatorname|mathrm|text|mathit|mathbf)\{([^{}]*)\}/g, '$1')
     .replace(/\\dot\{(\w)\}/g, '$1\u0307')
     .replace(/\\(?:,|;|:|!|quad|qquad)/g, ' ')

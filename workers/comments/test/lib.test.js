@@ -116,3 +116,32 @@ test("serializer carries the hand-added role key and the edit timestamp", () => 
   assert.match(yaml, /role: "bot"/);
   assert.match(yaml, /edited: "2026-08-29T01:00:00Z"/);
 });
+
+test("report accepts only open on a new root comment", () => {
+  assert.equal(validateCommentPayload(commentPayload()).report, undefined);
+  assert.equal(validateCommentPayload(commentPayload({ report: "open" })).report, "open");
+  for (const report of ["resolved", "dismissed", "OPEN", "", null, true, ["open"], { toString: "open" }]) {
+    assert.throws(() => validateCommentPayload(commentPayload({ report })), /invalid_report/);
+  }
+  assert.throws(() => validateCommentPayload(commentPayload({
+    report: "open", replying_to: "c-20260828-a3f1c9"
+  })), /invalid_report/);
+  assert.throws(() => validateEditPayload({
+    id: "c-20260828-a3f1c9", thread: "ko__math__test_post", password: "throwaway-key",
+    message: "after", report: "resolved"
+  }), /unknown_field/);
+});
+
+test("report round trips after lang, unknown values are dropped, and a tombstone forgets it", () => {
+  const base = {
+    id: "c-20260828-a3f1c9", name: "Tester", message: "typo", date: "2026-08-28T00:00:00Z", lang: "ko"
+  };
+  for (const report of ["open", "resolved", "dismissed"]) {
+    const yaml = serializeComment({ ...base, report });
+    assert.ok(yaml.endsWith(`lang: "ko"\nreport: "${report}"\n`));
+    assert.equal(parseCommentYaml(yaml).report, report);
+  }
+  assert.doesNotMatch(serializeComment(base), /report/);
+  assert.doesNotMatch(serializeComment({ ...base, report: "spoof" }), /report/);
+  assert.doesNotMatch(serializeTombstone({ ...base, report: "resolved" }), /report/);
+});

@@ -51,6 +51,8 @@ KEYFRAMES = {
     "wob": "0%,100%{transform:none}25%{transform:scale(1.035,.965)}50%{transform:scale(.975,1.025)}75%{transform:scale(1.012,.988)}",
     "flow": "from{stroke-dashoffset:0}to{stroke-dashoffset:-300}",
     "flowo": "0%,100%{opacity:0}8%,85%{opacity:1}",
+    # 새해: 숫자판이 지난해 숫자에서 올해 숫자로 넘어간다 (한 칸이 28)
+    "wheel": "from{transform:translateY(calc((var(--n) - var(--r))*-28px))}to{transform:translateY(calc(var(--n)*-28px))}",
 }
 
 
@@ -85,6 +87,21 @@ def glyph_x(fs):
 
 def text(c, x, y, fs, extra=""):
     return f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="middle" fill="{IV}" font-size="{fs}" letter-spacing="0" {extra}>{c}</text>'
+
+
+# ── 1월 1일 새해: 워드마크 옆에 연도를 세는 상자 넷 ───────────────────────
+def newyear(s, year="2026"):
+    """숫자판에는 9, 0, 1, …, 9 가 세로로 있고 --n 번째 칸(숫자 + 1)이 보인다. --r 은 넘어가는
+    칸 수. 둘 다 Doodle.js 의 setYear 가 그해에 맞게 고치고, 여기 적힌 해는 처음 값일 뿐이다."""
+    before, out = str(int(year) - 1), ""
+    for i, d in enumerate(year):
+        strip = "".join(f'<text x="10" y="{28*k + 21}">{(k + 9) % 10}</text>' for k in range(11))
+        n, r = int(d) + 1, int(d != before[i])
+        out += (f'<svg x="{24*i + 1}" y="1" width="20" height="28"><g class="dd-mv" data-wheel="{i}" style="--n:{n};--r:{r};'
+                f'transform:translateY(calc(var(--n)*-28px));animation:dd-wheel 1.1s .7s cubic-bezier(.6,-.2,.3,1.25) both">{strip}</g></svg>'
+                f'<rect x="{24*i + 1}" y="1" width="20" height="28" fill="none" stroke="{BR}" stroke-width="1.5"/>')
+    return "BLACKBOX" + svg(94*s, (0, 0, 94, 30), out, f"margin:0 0 {-1.8*s:.1f}px {12*s:g}px",
+                         f'fill="{IV}" font-family="KaTeX_Main,serif" font-size="21" letter-spacing="0" text-anchor="middle"')
 
 
 # ── 1월 14일 세계 논리의 날: A 는 ∀, O 는 ∅ ──────────────────────────────
@@ -396,7 +413,7 @@ def band_lie():
     return f'<div class="day-band__roots">{out}</div>'
 
 
-LOGOS = dict(logic=logic, pi=pi, noether=noether, galois=galois, maclane=maclane, stokes=stokes,
+LOGOS = dict(newyear=newyear, logic=logic, pi=pi, noether=noether, galois=galois, maclane=maclane, stokes=stokes,
              riemann=riemann, quaternion=quaternion, hausdorff=hausdorff, lie=lie)
 BANDS = dict(pi=band_pi, galois=band_galois, quaternion=band_quaternion, lie=band_lie)
 

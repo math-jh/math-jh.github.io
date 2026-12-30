@@ -43,6 +43,7 @@ RESUME_GRACE_SLACK = 15 * 60
 
 TRANSLATION_STATE = BLOG / "scripts/translation/translation_state.json"
 TERMS_STATE = BLOG / "scripts/term-extraction/term_extract_worker_state.json"
+NOTATIONS_STATE = Path.home() / ".local/state/notation-extract-worker.json"  # 형식은 TERMS_STATE 와 같다
 TERMS_QUARANTINE_SEC = 7 * 24 * 3600   # term_extract_worker.QUARANTINE_SEC
 DEPENDENCY_STATE = HOME / ".local/state/dependency-classifier/state.json"
 DEPENDENCY_LOUD_FAILS = 3              # 같은 글·같은 단계가 이만큼 연속으로 실패하면 알린다
@@ -96,9 +97,9 @@ def translation_handled(now: float) -> bool:
     return bool(st.get("failure_notice"))
 
 
-def terms_handled(now: float, interval: float) -> bool:
+def terms_handled(now: float, interval: float, path: Path = TERMS_STATE) -> bool:
     """글 단위 실패는 fails 로 세다가 3회째에 격리하며 알린다."""
-    posts = (load_json(TERMS_STATE) or {}).get("posts", {})
+    posts = (load_json(path) or {}).get("posts", {})
     for ps in posts.values():
         if ps.get("fails", 0) > 0:
             return True
@@ -128,6 +129,7 @@ def dependency_handled(now: float, interval: float) -> bool:
 WORKER_HANDLED = {
     "translation": lambda now, interval: translation_handled(now),
     "terms": terms_handled,
+    "notations": lambda now, interval: terms_handled(now, interval, NOTATIONS_STATE),
     "dependency": dependency_handled,
 }
 

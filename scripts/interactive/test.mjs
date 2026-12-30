@@ -8,8 +8,13 @@ import calculus from '../../assets/js/interactive/modules/calculus.js';
 import plot from '../../assets/js/interactive/modules/plot.js';
 import geom from '../../assets/js/interactive/modules/geom.js';
 import complex from '../../assets/js/interactive/modules/complex.js';
+import space, { packMesh, unpackMesh } from '../../assets/js/interactive/modules/space.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { load as loadYAML } from 'js-yaml';
+import * as clebsch from './clebsch.mjs';
+import { meshFromExpr, fillSpec } from './mesh.mjs';
 
-const modules = { calculus, plot, geom, complex };
+const modules = { calculus, plot, geom, complex, space };
 let n = 0;
 const t = (name, f) => { try { f(); n++; } catch (e) { console.error(`✗ ${name}\n${e.stack}`); process.exitCode = 1; } };
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} ≉ ${b}`);
@@ -292,5 +297,202 @@ t('단위(unit) · 줄바꿈(row)', () => {
   assert.equal(snap(of({ slider: [0, '2 * pi'], step: 'pi / 100', unit: 'π' })[0], 3.14), Math.PI);
   assert.equal(showParam(of({ step: 1, unit: '°' })[0], 45), '45°');
   assert.throws(() => of({ row: 'yes' }), /row/);
+});
+
+// ── space (3차원) ──
+const box = { v: 1, import: ['space'], view: { x: [-2, 2], y: [-2, 2], axes: 'none' } };
+const orbit = { '(az, el)': { orbit: [30, 20] } };
+const draw3 = (spec, state = {}) => { const m = compileSpec({ ...box, params: orbit, ...spec }, modules); return render(m, { ...initialState(m), ...state }, makeFrame(m, 't-')).scene; };
+const demoSpec = (name) => loadYAML(readFileSync(new URL(`../../assets/images/_demo/${name}.yml`, import.meta.url), 'utf8'));
+// 스펙의 좌표 식을 그 스펙의 let 과 조작 값으로 계산한다. vars 는 묶음 변수
+const evalIn = (spec, state = {}) => {
+  const m = compileSpec(spec, modules), env = evaluate(m, { ...initialState(m), ...state });
+  return (srcs, vars = {}) => srcs.map((s) => { const e = Object.assign(Object.create(env), vars), names = new Set([...m.params.map((p) => p.name), ...m.lets.map((l) => l.name), ...Object.keys(vars)]);
+    return compile(String(s), { names, funcs: {}, free: new Set() }).run(e); });
+};
+const sub3 = (a, b) => a.map((c, i) => c - b[i]), dot3 = (a, b) => a.reduce((s, c, i) => s + c * b[i], 0);
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+t('space: 조작과 항목의 오류', () => {
+  assert.throws(() => draw3({ params: { az: { orbit: [0, 0] } }, draw: [] }), /이름 둘/);
+  assert.throws(() => draw3({ params: { '(az, el)': { orbit: [0, 100] } }, draw: [] }), /-90, 90/);
+  assert.throws(() => draw3({ params: { ...orbit, '(p, q)': { orbit: [0, 0] } }, draw: [] }), /하나만/);
+  assert.throws(() => draw3({ draw: [{ point3: [0, 0] }] }), /point3/);
+  assert.throws(() => draw3({ draw: [{ point3: [0, 0, 0], clip: [[0, 1], [0, 1]] }] }), /clip/);
+  assert.throws(() => draw3({ draw: [{ implicit3: 'x', data: '3 1 AAAA' }] }), /mesh\.mjs/);
+  assert.throws(() => draw3({ draw: [{ surface: ['u', 'v', '0'], over: [['u', 0, 1], ['v', 0, 1]], style: 'muted' }] }), /style/);
+  assert.throws(() => compileSpec({ ...box, import: ['plot'], params: orbit, draw: [] }, modules), /종류/); // import 하지 않으면 보이지 않는다
+});
+t('space: 보는 방향', () => {
+  const at = (p, s) => /<circle cx='([-\d.]+)' cy='([-\d.]+)'/.exec(draw3({ draw: [{ point3: p }] }, s)).slice(1).map(Number); // 한 칸 = 150, 가운데 = 300
+  assert.deepEqual(at([1, 0, 0], { az: 0, el: 0 }), [450, 300]);
+  assert.deepEqual(at([0, 0, 1], { az: 70, el: 0 }), [300, 150]);
+  assert.deepEqual(at([0, 1, 0], { az: 0, el: 90 }), [300, 150]); // 위에서 내려다보면 xy 평면 그대로
+  assert.deepEqual(at([1, 0, 0], { az: 90, el: 90 }), [300, 150]); // az 는 z 축 둘레의 반시계 회전
+});
+t('space: 구가 뒤의 선을 가리고, 돌리는 동안 좌표를 다시 계산하지 않는다', () => {
+  let calls = 0;
+  const probe = { functions: { probe: { arity: 1, call: ([v]) => { calls++; return v; } } } };
+  const spec = { ...box, import: ['space', 'probe'], params: { ...orbit, r: { slider: [0.5, 1], value: 1 } }, draw: [
+    { surface: ['probe(r) * sin(u) * cos(w)', 'r * sin(u) * sin(w)', 'r * cos(u)'], over: [['u', 0, 'pi'], ['w', 0, '2*pi']], grid: [16, 32] },
+    { segment3: [[-1.5, 1.2, 0], [1.5, 1.2, 0]] }, { point3: [0, -1, 0] }] };
+  const m = compileSpec(spec, { ...modules, probe }), f = makeFrame(m, 't-'), s = { ...initialState(m), az: 0, el: 0 };
+  const out = render(m, s, f).scene;
+  assert.match(out, /stroke-opacity='0\.3'/); assert.doesNotMatch(out, /fill-opacity='0\.35'/);
+  const once = calls;
+  assert.ok(once > 0);
+  const behind = render(m, { ...s, az: 180 }, f).scene; // 반 바퀴 돌리면 선은 앞, 점은 뒤
+  assert.doesNotMatch(behind, /stroke-opacity/); assert.match(behind, /fill-opacity='0\.35'/);
+  assert.equal(calls, once);
+  render(m, { ...s, r: 0.7 }, f); assert.equal(calls, 2 * once);
+});
+t('space: 반투명한 면은 가리지 않고, 구에 가려진 쪽만 더 옅다', () => {
+  const sheet = (y) => ({ surface: ['u', y, 'v'], over: [['u', -1.4, 1.4], ['v', -1.4, 1.4]], grid: [40, 40], opacity: 0.2 });
+  const ball = { surface: ['sin(u) * cos(w)', 'sin(u) * sin(w)', 'cos(u)'], over: [['u', 0, 'pi'], ['w', 0, '2*pi']], grid: [24, 48] };
+  const area = (out, o) => { // path 의 넓이. 한 칸 = 150
+    const m = new RegExp(`<path d='([^']+)' fill='[^']+' fill-opacity='${o}'`).exec(out);
+    if (!m) return 0;
+    return Math.abs(m[1].split('M').slice(1).reduce((sum, loop) => {
+      const n = loop.match(/-?[\d.]+/g).map(Number); let [x, y] = n, s = 0;
+      for (let i = 2; i < n.length; i += 2) { s += x * (y + n[i + 1]) - (x + n[i]) * y; x += n[i]; y += n[i + 1]; }
+      return sum + s / 2;
+    }, 0)) / 150 ** 2;
+  };
+  const at = (y) => draw3({ draw: [ball, sheet(y)] }, { az: 0, el: 0 });
+  near(area(at(-1.2), '0.2'), 2.8 ** 2, 0.01); assert.equal(area(at(-1.2), '0.06'), 0); // 구 앞: 전부 보인다
+  near(area(at(1.2), '0.06'), Math.PI, 0.25); near(area(at(1.2), '0.2') + area(at(1.2), '0.06'), 2.8 ** 2, 0.03); // 구 뒤: 원만큼 옅다
+  assert.doesNotMatch(draw3({ draw: [sheet(-1.2), { segment3: [[-1, 1, 0], [1, 1, 0]] }] }, { az: 0, el: 0 }), /stroke-opacity/);
+});
+t('space: gap 이 있으면 화살표도 앞뒤를 따진다', () => {
+  const axis = { segment3: [[0, 0, -1], [0, 0, 1]], gap: 2.5, style: 'muted' };
+  const arrow = (y) => draw3({ draw: [axis, { arrow3: [[-1, y, 0], [1, y, 0]] }] }, { az: 0, el: 0 });
+  const over = (out) => out.lastIndexOf("stroke='#fff'"); // 축이 뒤의 화살표를 끊는 흰 선
+  const shaft = (out) => out.indexOf('M150 300');
+  assert.ok(shaft(arrow(1)) < over(arrow(1))); assert.ok(shaft(arrow(-1)) > over(arrow(-1)));
+});
+t('space: 구의 현은 양 끝 가까이까지 안쪽으로 그린다', () => {
+  const ball = { surface: ['sin(u) * cos(w)', 'sin(u) * sin(w)', 'cos(u)'], over: [['u', 0, 'pi'], ['w', 0, '2*pi']], grid: [32, 64] };
+  const c = Math.SQRT1_2, chord = (more) => { const out = draw3({ draw: [ball, { segment3: [[0, -c, c], [c, -c, 0]] }], params: { '(az, el)': { orbit: [30, 20], ...more } } }, { az: 0, el: 0 }); // 앞면의 두 점을 잇는 현
+  let seen = 0, hidden = 0;
+  for (const [, d, rest] of out.matchAll(/<path d='M[-\d.]+ [-\d.]+l([^'MZz]+)'([^>]*fill='none'[^>]*)>/g)) {
+    const v = d.match(/-?[\d.]+/g).map(Number); let l = 0;
+    for (let i = 0; i < v.length; i += 2) l += Math.hypot(v[i], v[i + 1]);
+    if (/stroke-opacity/.test(rest)) hidden += l; else seen += l;
+  }
+  assert.ok(hidden > 0); return seen / (seen + hidden); };
+  const loose = chord({}), tight = chord({ tolerance: 0.001 });
+  assert.ok(loose < 0.12 && tight < 0.7 * loose, `보이는 몫 ${loose}, ${tight}`);
+  assert.throws(() => chord({ tolerance: 1 }), /tolerance/);
+});
+t('space: 이음매가 반올림의 경계에 걸려도 테두리가 생기지 않는다', () => {
+  // 마지막 줄이 첫 줄과 1e-8 만큼 어긋난 원기둥. 꼭짓점의 x 가 반올림 경계(0.5e-6 의 홀수 배)에 놓인다
+  const out = draw3({ draw: [{ surface: ['sin(u)', 'if(u > 6.28, 1e-8, 0) + cos(u) + 5e-7 - 5e-9', 'w'], over: [['u', 0, '2*pi'], ['w', -1, 1]], grid: [32, 4] }] }, { az: 180, el: 0 });
+  const rim = out.slice(out.lastIndexOf("<path d='")), xs = [...rim.matchAll(/M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)/g)].map((m) => m.slice(1).map(Number));
+  assert.ok(xs.length); assert.ok(!xs.some(([x, , p]) => Math.abs(x - 300) < 5 && Math.abs(p - 300) < 5), '이음매가 그려졌다');
+});
+t('space: 그물 압축', () => {
+  const { F, V, T } = meshFromExpr('x^2 + y^2 - z^2 - 1', 2, 14), u = unpackMesh(packMesh(V, T, 2));
+  assert.deepEqual(u.T, T);
+  V.forEach((c, i) => assert.ok(Math.abs(c - u.V[i]) <= 2 / 4095 + 1e-12));
+  const edges = new Map();
+  for (let i = 0; i < V.length; i += 3) assert.ok(Math.abs(F(V[i], V[i + 1], V[i + 2])) < 1e-9);
+  for (let i = 0; i < T.length; i += 3) for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) {
+    const [p, q] = [T[i + a], T[i + b]], k = p < q ? `${p},${q}` : `${q},${p}`;
+    edges.set(k, (edges.get(k) ?? 0) + 1);
+  }
+  for (const [k, n] of edges) { // 구멍이 없다: 삼각형 하나에만 속하는 변은 모두 자른 공 위에 있다
+    assert.ok(n <= 2);
+    if (n === 1) for (const p of k.split(',')) near(Math.hypot(...V.slice(3 * p, 3 * p + 3)), 2, 1e-9);
+  }
+});
+t('일엽쌍곡면 견본: 두 ruling 이 곡면 위에 있고, 다른 쪽 직선과만 만난다', () => {
+  const spec = demoSpec('space_ruled'), h = 1.1;
+  for (const tw of [0, 0.7, 0.6 * Math.PI, 3]) {
+    const ev3 = evalIn(spec, { t: tw }), c = Math.cos(tw / 2), d = Math.sin(tw / 2);
+    const line = (item, k) => spec.draw[item].segment3.map((p) => ev3(p, { k }));
+    for (let k = 0; k < 18; k++) for (const item of [1, 2]) {
+      const [P, Q] = line(item, k);
+      for (const s of [0, 0.2, 0.5, 0.9, 1]) { const [x, y, z] = P.map((v, i) => v + s * (Q[i] - v)); near(x * x + y * y, c * c + (d * z / h) ** 2, 1e-12); }
+    }
+    if (tw === 0) continue;
+    const det = ([p, q], [r, s]) => dot3(cross(sub3(q, p), sub3(s, r)), sub3(r, p)); // 0 이면 한 평면 위 (만나거나 평행)
+    for (let j = 0; j < 18; j++) for (let k = 0; k < 18; k++) {
+      near(det(line(1, j), line(2, k)), 0, 1e-12);
+      if (j !== k) assert.ok(Math.abs(det(line(1, j), line(1, k))) > 1e-3);
+    }
+  }
+});
+t('Clebsch 견본: 직선 27개', () => {
+  const L = clebsch.lines(), R = clebsch.BALL;
+  assert.deepEqual(['R', 'even', 'odd'].map((k) => L.filter((l) => l.kind === k).length), [15, 6, 6]);
+  // P^4 에서: 직선 위의 모든 점이 두 식을 만족한다 (세제곱의 합은 삼차식이라 네 점이면 충분하다)
+  for (const { u, v } of L) for (const s of [0.1, 0.8, 1.7, 2.6]) {
+    const x = u.map((c, i) => c * Math.cos(s) + v[i] * Math.sin(s));
+    near(x.reduce((a, c) => a + c, 0), 0, 1e-12); near(x.reduce((a, c) => a + c ** 3, 0), 0, 1e-12);
+  }
+  // 두 직선이 만난다 ⇔ 네 벡터의 Gram 행렬식이 0. 서로 다른 직선이고 하나마다 정확히 열과 만난다
+  const unit = (v) => { const n = Math.hypot(...v); return v.map((c) => c / n); };
+  const basis = L.map(({ u, v }) => { const a = unit(u), s = dot3(v, a); return [a, unit(v.map((c, i) => c - s * a[i]))]; });
+  const angles = (i, j) => { const m = basis[i].map((a) => basis[j].map((b) => dot3(a, b))), tr = m.flat().reduce((s, c) => s + c * c, 0), dt = m[0][0] * m[1][1] - m[0][1] * m[1][0]; return { same: tr > 2 - 1e-9, meet: Math.abs(1 - tr + dt * dt) < 1e-9 }; };
+  L.forEach((l, i) => {
+    const met = L.filter((_, j) => { if (i === j) return false; const a = angles(i, j); assert.ok(!a.same, `${l.name} = ${L[j].name}`); return a.meet; });
+    assert.equal(met.length, 10);
+    if (l.kind !== 'R') { assert.equal(met.filter((q) => q.kind === l.kind).length, 0); assert.equal(met.filter((q) => q.kind !== 'R').length, 5); } // double six
+  });
+  // 곡면까지의 거리 (일차 근사 |F| / |∇F|)
+  const dist = (p) => { const g = [0, 1, 2].map((a) => { const q = [...p], r = [...p]; q[a] += 1e-5; r[a] -= 1e-5; return (clebsch.F(...q) - clebsch.F(...r)) / 2e-5; }); return Math.abs(clebsch.F(...p)) / Math.hypot(...g); };
+  // 견본 파일의 선분 27개가 이 직선들이고 곡면 위에 있다 (좌표는 소수 넷째 자리까지)
+  const spec = loadYAML(readFileSync(new URL('../../assets/images/Math/Algebraic_Surfaces/Del_Pezzo_Surfaces-2.yml', import.meta.url), 'utf8')), at = evalIn(spec, {});
+  const kinds = spec.draw.filter((d) => d.segment3).map((d) => [0, 1, 2].flatMap((k) => d.segment3.map((s) => s.map((p) => at(p, { k }))))), segs = kinds.flat();
+  assert.deepEqual(kinds.map((s) => s.length), [15, 6, 6]);
+  assert.equal(segs.length, 27);
+  assert.equal(new Set(segs.map((s) => s.flat().join())).size, 27);
+  const want = ['R', 'even', 'odd'].flatMap((k) => L.filter((l) => l.kind === k)).map((l) => clebsch.chord(l));
+  const gap = (s, w) => Math.min(...[[0, 1], [1, 0]].map((o) => Math.max(...o.map((e, i) => Math.hypot(...sub3(s[i], w[e]))))));
+  segs.forEach(([P, Q], i) => {
+    const from = i < 15 ? [0, 15] : i < 21 ? [15, 21] : [21, 27]; // 같은 무리 안의 한 직선과만 맞는다
+    assert.equal(want.slice(...from).filter((w) => gap([P, Q], w) < 2e-4).length, 1);
+    for (const s of [0, 0.25, 0.5, 0.75, 1]) assert.ok(dist(P.map((c, j) => c + s * (Q[j] - c))) < 1e-4);
+  });
+  // 점 일곱은 직선 셋이 만나는 자리
+  const pts = spec.draw.filter((d) => d.point3).flatMap((d) => (d.for ? [0, 1, 2] : [0]).map((k) => at(d.point3, { k })));
+  assert.equal(pts.length, 7);
+  for (const p of pts) assert.equal(want.filter(([P, Q]) => { const d = sub3(Q, P); return Math.hypot(...cross(sub3(p, P), d)) / Math.hypot(...d) < 1e-3; }).length, 3);
+  // 그물의 꼭짓점도 곡면 위에 있다. 압축의 반올림(R/4095)만큼만 벗어난다
+  const { V } = unpackMesh(spec.draw[0].data);
+  for (let i = 0; i < V.length; i += 3) assert.ok(dist([...V.slice(i, i + 3)]) < (2 * R) / 4095);
+});
+t('implicit3: data 가 식과 맞는다', () => {
+  const root = new URL('../../assets/images/', import.meta.url);
+  const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.yml')).map((f) => [f, readFileSync(new URL(f, root), 'utf8')]).filter(([, s]) => /^\s*- implicit3:/m.test(s));
+  assert.ok(files.length);
+  for (const [f, s] of files) assert.ok(fillSpec(s) === s, `${f}: node scripts/interactive/mesh.mjs ${f.slice(0, -4)}`);
+});
+t('Hopf 견본: fiber 는 원이고, base 의 점으로 돌아가며, 둘씩 한 번 얽힌다', () => {
+  const spec = demoSpec('space_hopf'), fiber = spec.draw.find((d) => d.curve3 && d.for).curve3, base = spec.draw.find((d) => d.point3 && d.for).point3;
+  const thick = spec.draw[spec.draw.length - 1].curve3;
+  for (const theta of [0.5, 0.45 * Math.PI, 0.6 * Math.PI]) {
+    const ev3 = evalIn(spec, { theta }), N = 160;
+    const curves = Array.from({ length: 12 }, (_, k) => Array.from({ length: N }, (_, i) => { const q = (2 * Math.PI * i) / N; return k ? ev3(fiber, { q, k }) : ev3(thick, { q }); }));
+    curves.forEach((c, k) => {
+      // 세 점으로 정한 평면과 중심에서 모든 점이 같은 거리
+      const [A, B, C] = [c[0], c[50], c[110]], ab = sub3(B, A), ac = sub3(C, A), n = cross(ab, ac), nn = dot3(n, n);
+      const o = A.map((v, i) => v + (dot3(ac, ac) * cross(n, ab)[i] + dot3(ab, ab) * cross(ac, n)[i]) / (2 * nn)), r = Math.hypot(...sub3(A, o));
+      for (const p of c) { near(dot3(sub3(p, A), n) / Math.sqrt(nn), 0, 1e-9); near(Math.hypot(...sub3(p, o)), r, 1e-9); }
+      // stereographic projection 을 되돌려 z0/z1 을 구하고 다시 S^2 로
+      const want = ev3(base, { k });
+      for (const [x, y, z] of c.filter((_, i) => i % 20 === 0)) {
+        const s = x * x + y * y + z * z, w = 2 / (s + 1), a = [x * w, y * w], b = [z * w, (s - 1) / (s + 1)];
+        const h = [2 * (a[0] * b[0] + a[1] * b[1]), 2 * (a[1] * b[0] - a[0] * b[1]), a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2]; // z0 · conj(z1) 과 |z0|² − |z1|²
+        h.forEach((v, i) => near(v, want[i], 1e-9));
+      }
+    });
+    // Gauss 적분으로 linking number
+    const link = (P, Q) => { let s = 0; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const p = sub3(P[(i + 1) % N], P[i]), q = sub3(Q[(j + 1) % N], Q[j]), r = P[i].map((v, a) => v + p[a] / 2 - Q[j][a] - q[a] / 2);
+      s += dot3(cross(p, q), r) / Math.hypot(...r) ** 3; } return s / (4 * Math.PI); };
+    const ls = [1, 3, 6].map((k) => link(curves[0], curves[k]));
+    ls.forEach((l) => assert.ok(Math.abs(l - Math.sign(ls[0])) < 0.03, `linking ${l}`));
+  }
 });
 console.log(process.exitCode ? `실패 있음 (통과 ${n})` : `통과 ${n}`);

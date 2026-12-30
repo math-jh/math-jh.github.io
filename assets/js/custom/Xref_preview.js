@@ -140,7 +140,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     // 아직 발행하지 않은 글(data-draft-title, _plugins/draft_links.rb)은 가져올 페이지가 없다
-    var links = document.querySelectorAll('.page__content a[href*="#"]:not([data-draft-title])');
+    // 정리 찾아보기(/ko/theorems)의 링크에도 같은 카드를 띄운다
+    var links = document.querySelectorAll('.page__content a[href*="#"]:not([data-draft-title]), .term-index--theorem .term-index__defs a');
     links.forEach(function (a) {
       a.addEventListener('mouseenter', onEnter);
       a.addEventListener('mouseleave', scheduleHide);

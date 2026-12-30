@@ -189,7 +189,7 @@ $(p,s)\mapsto F(p)+s$는 $s$에 대한 미분이 identity이므로 $M\times\math
 
 $C^\infty$ 함수 $M\rightarrow\mathbb{R}^K$를 hyperplane으로 projection할 때, projection의 방향을 잘 고르면 injective immersion이라는 성질을 보존할 수 있다. 피해야 할 방향은 image의 두 점을 잇는 직선의 방향과 image에 접하는 방향이고, $K$가 $M$의 차원에 비해 충분히 크면 [정리 4](#thm4){: data-lid="4usmg" }에 의해 이러한 방향들은 measure가 $0$인 집합을 이룬다. 이로부터 임의의 manifold를 차원이 정해진 유클리드 공간에 넣을 수 있다. 가령 $F(t)=(t,t^2,t^3)$에 대하여 $(1,0,1)$은 $F(1)-F(-1)$과 평행하고 $(1,0,0)$은 $F'(0)$이므로, $a$가 이들일 때 $a$ 방향으로의 projection은 각각 단사와 immersion이라는 성질을 보존하지 않는다.
 
-{% diagram Math/Manifolds/Transversality-2.svg width="35.04em" alt="곡선 (t,t^2,t^3)의 세 방향으로의 projection: a=(0,0,1)이면 embedding이고, 두 점을 잇는 방향이면 자기 자신과 만나며, 접하는 방향이면 cusp를 갖는다" %}
+{% interactive Math/Manifolds/Transversality-2 width="38em" alt="곡선 (t,t^2,t^3)의 세 방향으로의 projection: a=(0,0,1)이면 embedding이고, 두 점을 잇는 방향이면 자기 자신과 만나며, 접하는 방향이면 cusp를 갖는다" %}
 
 ::: 보조정리 11
 Manifold $M$과 열린집합 $U\subseteq M$, 점 $p\in U$에 대하여, $C^\infty$ 함수 $\chi:M\rightarrow[0,1]$이 존재하여 $\supp\chi$는 $U$에 포함되는 compact set이고 $p$의 적당한 근방에서 $\chi=1$이다.

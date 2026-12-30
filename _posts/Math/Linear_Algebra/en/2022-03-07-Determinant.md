@@ -90,7 +90,7 @@ These definitions, too, are merely one way of computing the areas of such figure
 
 Let $n$ linearly independent vectors in $n$-dimensional space be given. They span an $n$-dimensional parallelepiped. For example, when $n=3$, three vectors $v_1,v_2,v_3$ span a parallelepiped as follows.
 
-{% diagram Math/Linear_Algebra/Determinant-1.svg width="16.09em" alt="parallelepiped" %}
+{% interactive Math/Linear_Algebra/Determinant-1 width="17em" alt="parallelepiped" %}
 
 For ease of exposition, we phrase everything below in terms of area in two dimensions, but it is not difficult to generalize all of it to $n$-dimensional space.
 

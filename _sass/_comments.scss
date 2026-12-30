@@ -222,6 +222,16 @@ $comment-rule: mix($text-color, $background-color, 20%);
   white-space: nowrap;
 }
 
+/* 오류 제보 라벨. 역할 라벨과 같은 틀이고, 반영이 끝난 것은 흐린 글자색으로 물러난다. */
+.comment__role--report:lang(en) {
+  padding-bottom: 0.2em; // p 의 꼬리가 테두리에 닿지 않게
+}
+
+.comment__role--report[data-report="resolved"] {
+  border-color: $comment-rule;
+  color: $muted-text-color;
+}
+
 .comment__date {
   flex: none;
   color: $muted-text-color;
@@ -447,6 +457,54 @@ $comment-rule: mix($text-color, $background-color, 20%);
 .comments textarea {
   display: block;
   resize: vertical;
+}
+
+/* 오류 제보 선택. 입력란 아래 한 줄. */
+.comments .comment-form__report {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  width: fit-content;
+  margin: 0 0 0.9rem;
+  color: $muted-text-color;
+  font-family: $sans-serif;
+  font-size: 0.75em;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  // 브라우저 기본 체크박스는 다크에서 하얀 칸으로 뜬다. 입력란과 같은 헤어라인 칸으로 그린다.
+  input {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0;
+    border: 1px solid $muted-text-color;
+    border-radius: 2px;
+    background: transparent;
+    color: $highlight-color;
+    font-size: 1em;
+
+    &:checked {
+      border-color: $highlight-color;
+
+      &::before {
+        content: "\2713";
+        font-size: 0.95em;
+        font-weight: bold;
+        line-height: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $highlight-color;
+      outline-offset: 2px;
+    }
+  }
 }
 
 .comment-form__context {

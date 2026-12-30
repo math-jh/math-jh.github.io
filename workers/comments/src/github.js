@@ -72,10 +72,11 @@ export async function createCommentPullRequest(env, { comment, path, yaml, paren
     const pull = await github(env, "/pulls", {
       method: "POST",
       body: JSON.stringify({
-        title: `댓글: ${comment.name} — ${threadTitle(comment.thread)}`,
+        title: `${comment.report ? "오류 제보" : "댓글"}: ${comment.name} — ${threadTitle(comment.thread)}`,
         head: branch,
         base,
         body: [
+          ...(comment.report ? ["종류: 오류 제보"] : []),
           `스레드: https://math-jh.com${permalink}`,
           `댓글 ID: ${comment.id}${parentQuote}`,
           "",
@@ -144,6 +145,7 @@ export async function createCommentEditPullRequest(env, { comment, path, yaml, p
         body: [
           `스레드: https://math-jh.com${permalink}`,
           `댓글 ID: ${comment.id}`,
+          ...(comment.report ? [`오류 제보 상태: ${comment.report}`] : []),
           "",
           "수정 전 본문:",
           "",

@@ -262,3 +262,31 @@ $ix-thumb: 0.8em;
   .ix-controls,
   .ix-reset { display: none; }
 }
+
+// 3차원 그림 (modules/space.js): 빈 곳을 끌어 돌린다. 세로로 미는 손가락은 페이지 스크롤로 넘긴다.
+// 확대는 막지 않는다. svg 요소의 touch-action 은 iOS 에서 믿기 어려워 바깥 상자에 준다.
+.ix-turn { touch-action: pan-y pinch-zoom; }
+.ix-orbit {
+  cursor: grab;
+  outline: none;
+  .ix-turning & { cursor: grabbing; }
+  &:focus-visible { stroke: mix($diag-accent1, $background-color, 45%); stroke-width: 2; }
+}
+
+// 돌릴 수 있다는 표시: 처음 상태에서만, 초기화 단추가 나올 자리에
+.ix-turn-hint {
+  position: absolute;
+  top: 0.15em;
+  right: 0.2em;
+  width: 1.15em;
+  height: 1.15em;
+  color: mix($text-color, $background-color, 40%);
+  pointer-events: none;
+  .ix-reset:not([hidden]) ~ & { display: none; }
+  .ix-live figure.diagram & svg { fill: none; }
+}
+@media print {
+  .ix-turn-hint { display: none; }
+  // 뒤의 선을 끊는 테(gap)는 화면 배경색이다. 종이는 희므로 희게
+  .ix-live figure.diagram .ix-scene [stroke='#fff'] { stroke: #fff; }
+}

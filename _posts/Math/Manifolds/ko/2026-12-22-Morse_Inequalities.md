@@ -193,7 +193,7 @@ $$\hat{h}:D^m\rightarrow D^m,\qquad\hat{h}(tu)=th(u)\qquad(0\leq t\leq 1, u\in S
 
 로 확장하면, $\hat{h}$는 $h^{-1}$로부터 같은 방식으로 얻은 함수를 역함수로 갖는 homeomorphism이다.
 
-{% diagram Math/Manifolds/Morse_Inequalities-2.svg width="27.86em" alt="M을 이루는 두 원판 M^{1-ε}, N과 그 boundary를 붙이는 h" %}
+{% interactive Math/Manifolds/Morse_Inequalities-2 width="30em" alt="M을 이루는 두 원판 M^{1-ε}, N과 그 boundary를 붙이는 h" %}
 
 $S^m$은 $D^m$ 두 개를 boundary의 identity로 붙인 공간이다. 첫째 $D^m$에서 $\varphi_1\circ\hat{h}$, 둘째 $D^m$에서 $\varphi_2$인 함수는 $u\in S^{m-1}$에서 $\varphi_1(h(u))=\varphi_2(u)$이므로 잘 정의된 연속함수 $S^m\rightarrow M$을 준다. 이는 전단사이고, $S^m$이 compact이고 $M$이 Hausdorff이므로 homeomorphism이다. ([\[위상수학\] §옹골공간, ⁋명제 9](/ko/math/topology/compact_spaces#prop9){: data-lid="is1vc" })
 :::

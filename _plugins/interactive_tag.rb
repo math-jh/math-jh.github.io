@@ -16,6 +16,8 @@
 #
 # 개정 중인 글은 CI 가 과거 판본으로 되돌려 빌드하고, 그때 내용이 달라진 스펙·그림은
 # frozen/<sha8>/ 아래 사본으로 떠서 이름이 바뀐다 (scripts/ci/freeze_revising_posts.py).
+#
+# data-fig 의 이름은 _plugins/figure_page.rb 가 읽어 인쇄용 QR 을 그 자리에 넣는다.
 require 'base64'
 require 'json'
 require 'yaml'
@@ -50,13 +52,22 @@ module Jekyll
       track(site, context, File.join(site.source, 'assets/images', "#{@name}.svg"))
 
       figure = DiagramTag.figure_html(context, "#{@name}.svg", @attrs)
+      # <img> 로 나가면(diagram_tag.rb 의 EXCEPTIONS) core.js 가 살릴 figure 가 없어 정적 그림으로만 남는다
+      raise "interactive: 정적 그림이 인라인되지 않는다 #{@name}.svg (diagram_tag.rb 의 EXCEPTIONS)" unless figure.include?('<figure')
       data = Base64.strict_encode64(JSON.generate(spec))
       script = context.registers[:interactive_script] ? '' : SCRIPT
       context.registers[:interactive_script] = true
-      %(<div class="ix" data-ix="#{data}">#{figure}</div>#{script})
+      %(<div class="ix" data-fig="#{@name}"#{width_style} data-ix="#{data}">#{figure}</div>#{script})
     end
 
     private
+
+    # 살아 있는 그림은 core.js 가 figure 의 폭을 100% 로 바꾼다. 인쇄에서 QR 옆의 그림 칸을 원래 폭으로
+    # 잡으려면(_figure-qr.scss) 그 폭이 따로 남아 있어야 한다.
+    def width_style
+      w = @attrs['width'].to_s
+      w.match?(/\A[\d.]+(?:em|rem|px|%)\z/) ? %( style="--ix-w:#{w}") : ''
+    end
 
     def where
       "interactive #{@name}"

@@ -49,7 +49,7 @@ For an arbitrary matrix $A\in\Mat_{m\times n}(\mathbb{R})$ and $y\in\mathbb{R}^m
 $$A^tAx=A^ty$$
 :::
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.12em" alt="y and its orthogonal projection ŷ" %}
+{% interactive Math/Linear_Algebra/Least_Squares_Method-1 width="17em" alt="y and its orthogonal projection ŷ" %}
 
 The example discussed in the introduction can now be solved as follows.
 

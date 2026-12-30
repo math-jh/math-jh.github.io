@@ -9,7 +9,16 @@
 #      width 는 넓은 화면용 로고의 폭(px). 이야기 페이지에서 로고들의 폭을 똑같이 맞출 때 쓴다
 #      그날만 볼 때 로고 대신 다른 그림을 둘 날은 band: true 와 <id>-band.html
 #   3. 이야기: _includes/doodles/{ko,en}/<id>.md
+#
+# 새해(newyear)는 해마다 이야기를 더한다: 연말에 _includes/doodles/{ko,en}/newyear.md 맨 위에
+# 다음 해의 <div class="day__year" data-year="YYYY"> 를 하나 쓴다. 아직 오지 않은 해는 화면에
+# 나오지 않는다. 미리 보려면 ?date=01-01&year=YYYY.
 
+- id: newyear
+  days: ["01-01"]
+  width: 274
+  ko: {day: "1월 1일", title: "새해 첫날"}
+  en: {day: "January 1", title: "New Year’s Day"}
 - id: logic
   days: ["01-14"]
   width: 165

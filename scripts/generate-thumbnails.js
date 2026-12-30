@@ -79,7 +79,10 @@ order.forEach((key, i) => {
   g.fillText(num, W - 60, 1190);
 
   const buf = c.toBuffer('image/jpeg', { quality: 0.9 });
-  fs.writeFileSync(path.join(OUT, file), buf);
+  // 내용이 같으면 쓰지 않는다. 매일 도는 로컬 크론(reindex-pagefind.sh)이 dev 서버의 watch 를 깨우지 않게.
+  const dest = path.join(OUT, file);
+  if (fs.existsSync(dest) && fs.readFileSync(dest).equals(buf)) return;
+  fs.writeFileSync(dest, buf);
   console.log('wrote', file, `(#${num}, hue ${hue})`);
   n++;
 });

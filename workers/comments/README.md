@@ -22,6 +22,25 @@ the bound `COMMENTS_KV` namespace.
 수정·삭제는 같은 삭제용 암호와 같은 잠금 카운터(`fail:<id>`, 5회 실패 시 1시간)를
 쓴다. 수정은 GitHub API 를 두드리므로 성공 뒤 60초 동안 `edit:<id>` 로 재요청을 막는다.
 
+## 오류 제보 (`report`)
+
+댓글 YAML 의 선택 필드다. 없으면 보통 댓글이고, 있으면 셋 중 하나다.
+
+| 값 | 뜻 | 화면 | 쓰는 쪽 |
+|---|---|---|---|
+| `open` | 오류 제보 | "오류 제보" 라벨 | 방문자(새 루트 댓글), 운영자 |
+| `resolved` | 고쳐서 반영함 | "오류 제보 반영됨" 라벨 | 운영자만 |
+| `dismissed` | 제보 표시 해제 | 라벨 없음(보통 댓글과 같음) | 운영자만 |
+
+Worker 는 새 댓글에서 `open` 만 받는다. 다른 값이나 답글에 붙은 `report` 는 `400 invalid_report`,
+`/v1/edit` 에 실린 `report` 는 `400 unknown_field` 다. 본문 수정은 저장된 값을 그대로 옮기고,
+tombstone 은 값을 버린다. 운영자는 preview 의 댓글 목록이나
+`scripts/comments/add_comment.rb --set-report <id> --report <상태>` 로 바꾼다.
+
+이 필드를 모르는 옛 Worker 는 `report` 가 실린 새 댓글을 `400 unknown_field` 로 거절하고, 본문
+수정 때 저장된 `report` 를 지운다. 그래서 사이트보다 Worker 를 먼저 배포한다. 폼은 체크했을
+때만 필드를 보내므로 보통 댓글은 어느 순서로도 영향이 없다.
+
 ## Provisioning
 
 1. The production `COMMENTS_KV` binding points to the provisioned
@@ -63,7 +82,8 @@ npm run dev
 ```
 
 Send `POST /v1/comment?dry=1` with an allowed `Origin` header and JSON containing
-`turnstile_token`, `honeypot`, `elapsed_ms`, and the seven public form fields.
+`turnstile_token`, `honeypot`, `elapsed_ms`, and the seven public form fields
+(plus the optional `report: "open"`).
 The dry response reports PBKDF2 iterations and elapsed CPU time, but performs no
 GitHub or KV write. Measure multiple warm requests in `wrangler dev`; keep p95
 below the Workers Free 10 ms CPU limit before fixing `PBKDF2_ITERATIONS`.

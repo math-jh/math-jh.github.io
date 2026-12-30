@@ -37,7 +37,7 @@ is a normal vector to the surface. We call a parametrized surface *regular* if, 
 
 If we use such a parametrization to divide the surface into patches corresponding to small rectangles in the parameter domain, each patch is approximated by a small parallelogram in the tangent plane, namely the one spanned by $\mathbf{r}_u\Delta u$ and $\mathbf{r}_v\Delta v$. Its area is $\lVert \mathbf{r}_u \times \mathbf{r}_v\rVert\Delta u\Delta v$, so adding up these areas and taking the limit gives the area of the surface.
 
-{% diagram Math/Calculus/Surface_Integrals-1.svg width="31.58em" alt="A small rectangle in the parameter domain, a patch on the surface, and a parallelogram in the tangent plane" %}
+{% interactive Math/Calculus/Surface_Integrals-1 width="32em" alt="A small rectangle in the parameter domain, a patch on the surface, and a parallelogram in the tangent plane" %}
 
 ::: Definition 2
 The *surface area* of a regular parametrized surface $\mathbf{r}\colon D \rightarrow \mathbb{R}^3$ is

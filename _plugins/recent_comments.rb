@@ -12,6 +12,10 @@ Jekyll::Hooks.register :site, :post_read do |site|
     key = post.url.sub(%r{\A/}, "").gsub("/", "__")
     index[key] = post
   end
+  # 글이 아니면서 댓글을 받는 페이지 (방명록)
+  site.pages.each do |page|
+    posts[page.url.sub(%r{\A/}, "").gsub("/", "__")] = page if page.data["comments"]
+  end
   recent = { "ko" => [], "en" => [] }
 
   (site.data["comments"] || {}).each do |thread, files|

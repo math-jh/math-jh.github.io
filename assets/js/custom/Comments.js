@@ -86,7 +86,7 @@ window.commentsTurnstileLoaded = function () {
       if (!interactionAt) interactionAt = Date.now();
     }
     ["focusin", "pointerdown", "input"].forEach(function (eventName) {
-      form.addEventListener(eventName, markInteraction, { once: true });
+      form.addEventListener(eventName, markInteraction);
     });
 
     function showNotice(message, state) {
@@ -221,8 +221,17 @@ window.commentsTurnstileLoaded = function () {
       });
     }
 
+    // 오류 제보는 루트 댓글만 된다. 글이 아닌 페이지(방명록)에는 이 칸이 없다.
+    var reportField = root.querySelector(".js-comment-report-field");
+
+    function reportValue() {
+      return reportField && !form.elements.replying_to.value && form.elements.report.checked
+        ? "open" : undefined;
+    }
+
     function resetReply() {
       form.elements.replying_to.value = "";
+      if (reportField) reportField.hidden = false;
       context.hidden = true;
       context.textContent = "";
       cancelReply.hidden = true;
@@ -244,6 +253,7 @@ window.commentsTurnstileLoaded = function () {
         var targetThread = root.querySelector('.comment-thread[data-root-id="' + CSS.escape(rootId) + '"]');
         if (!targetThread) return;
         form.elements.replying_to.value = rootId;
+        if (reportField) reportField.hidden = true;
         context.textContent = copy(author + "님에게 답글", "Replying to " + author);
         context.hidden = false;
         cancelReply.hidden = false;
@@ -292,8 +302,33 @@ window.commentsTurnstileLoaded = function () {
         closeInlineForms(showing ? deleteForm : null);
         deleteForm.hidden = !showing;
         if (showing && deleteForm.elements.password) deleteForm.elements.password.focus();
+        return;
       }
+
+      // 운영자 화면에만 있는 버튼이다.
+      var reportButton = event.target.closest(".js-comment-report");
+      if (reportButton && ownerEndpoint) setReport(reportButton);
     });
+
+    // 오류 제보 상태를 바꾸고, 다시 빌드되기 전에도 맞는 라벨과 버튼이 보이게 가른다.
+    async function setReport(button) {
+      var article = button.closest(".js-comment");
+      var reportNotice = article.querySelector(".js-report-notice");
+      var state = button.dataset.report;
+      button.disabled = true;
+      setStatus(reportNotice, "");
+      try {
+        await ownerPost("report", { id: article.dataset.commentId, thread: thread, report: state });
+        article.querySelectorAll("[data-report-when]").forEach(function (item) {
+          item.hidden = item.dataset.reportWhen.split(" ").indexOf(state) < 0;
+        });
+        setStatus(reportNotice, ownerSaved, "success");
+      } catch (error) {
+        setStatus(reportNotice, error.message, "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
 
     cancelReply.addEventListener("click", resetReply);
 
@@ -308,7 +343,8 @@ window.commentsTurnstileLoaded = function () {
             thread: thread,
             message: form.elements.message.value,
             replying_to: form.elements.replying_to.value,
-            mentions: Array.from(mentions.keys())
+            mentions: Array.from(mentions.keys()),
+            report: reportValue()
           });
           form.reset();
           mentions.clear();
@@ -344,6 +380,9 @@ window.commentsTurnstileLoaded = function () {
         replying_to: form.elements.replying_to.value,
         mentions: Array.from(mentions.keys())
       };
+      // 체크했을 때만 싣는다. 이 필드를 모르는 Worker 는 모르는 필드가 있는 요청을 통째로 거절한다.
+      var report = reportValue();
+      if (report) payload.report = report;
       setBusy(true);
       try {
         var response = await fetch(endpoint + "/v1/comment", {
@@ -352,7 +391,7 @@ window.commentsTurnstileLoaded = function () {
           body: JSON.stringify(payload)
         });
         var result = await response.json().catch(function () { return {}; });
-        if (!response.ok || !result.ok) throw new Error("submission_failed");
+        if (!response.ok || !result.ok) throw new Error(result.code || "submission_failed");
         form.reset();
         mentions.clear();
         renderMentions();
@@ -360,8 +399,9 @@ window.commentsTurnstileLoaded = function () {
         interactionAt = 0;
         resetTurnstile();
         showSubmitted(result.delete_token);
-      } catch (_error) {
-        showNotice(root.dataset.error, "error");
+      } catch (error) {
+        showNotice(report && error.message === "unknown_field"
+          ? root.dataset.reportError : root.dataset.error, "error");
         resetTurnstile();
       } finally {
         setBusy(false);

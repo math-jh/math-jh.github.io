@@ -49,7 +49,7 @@ Let $p:E \rightarrow B$ be a continuous map. An open subset $U$ of $B$ is said t
 
 The definition is somewhat involved, but in essence it is enough to keep the following picture in mind.
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-1.svg width="26em" alt="S1_covering" %}
+{% interactive Math/Algebraic_Topology/Covering_Spaces-1 width="26em" alt="S1_covering" %}
 
 This depicts the covering map
 

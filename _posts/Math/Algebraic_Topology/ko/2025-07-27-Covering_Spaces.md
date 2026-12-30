@@ -48,7 +48,7 @@ Continuous map $p:E \rightarrow B$에 대하여, $B$의 열린집합 $U$가 $p$�
 
 정의는 다소 복잡하지만, 본질적으로는 다음의 그림을 염두에 두면 편하다. 
 
-{% diagram Math/Algebraic_Topology/Covering_Spaces-1.svg width="26em" alt="S1_covering" %}
+{% interactive Math/Algebraic_Topology/Covering_Spaces-1 width="26em" alt="S1_covering" %}
 
 이는 covering map 
 

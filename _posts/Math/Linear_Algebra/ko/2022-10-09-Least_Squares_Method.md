@@ -51,7 +51,7 @@ $$A^tAx=A^ty$$
 이 성립하는 것과 동치이다.
 :::
 
-{% diagram Math/Linear_Algebra/Least_Squares_Method-1.svg width="15.12em" alt="y와 그 정사영 ŷ" %}
+{% interactive Math/Linear_Algebra/Least_Squares_Method-1 width="17em" alt="y와 그 정사영 ŷ" %}
 
 도입부에서 다룬 예시는 다음과 같은 방식으로 풀 수 있다.
 

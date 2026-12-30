@@ -325,3 +325,4 @@ head_scripts:
   - /assets/js/custom/Local_graph.js
   - /assets/js/custom/Copy_tex.js
   - /assets/js/custom/Doodle.js
+  - /assets/js/custom/Key_words.js
