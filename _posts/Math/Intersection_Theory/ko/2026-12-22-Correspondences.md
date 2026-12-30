@@ -23,7 +23,7 @@ Projective bundle $\mathbb{P}(\mathcal{E})\rightarrow X$의 Chow group은 $X$의
 Morphism $\varphi:X\rightarrow Y$는 그 graph $\Gamma_\varphi\subseteq X\times Y$로 결정된다. Graph 대신 $X\times Y$ 위의 임의의 class를 허용하면 다음 개념을 얻는다. 
 
 ::: 정의 1
-$X\times Y$ 위의 class $\alpha\in A^\ast(X\times Y)$를 $X$에서 $Y$로의 *correspondence*라 부르고 $\alpha:X\vdash Y$로 적는다. $\alpha\in A^{\dim X+r}(X\times Y)$이면 $\alpha$의 *degree*를 $r$이라 한다. Correspondence $\alpha:X\vdash Y$, $\beta:Y\vdash Z$의 *합성<sub>composition</sub>*을 
+$X\times Y$ 위의 class $\alpha\in A^\ast(X\times Y)$를 $X$에서 $Y$로의 *correspondence<sub>대응</sub>*라 부르고 $\alpha:X\vdash Y$로 적는다. $\alpha\in A^{\dim X+r}(X\times Y)$이면 $\alpha$의 *degree*를 $r$이라 한다. Correspondence $\alpha:X\vdash Y$, $\beta:Y\vdash Z$의 *합성<sub>composition</sub>*을 
 
 $$\beta\circ\alpha=\pr_{XZ\ast}(\pr_{XY}^\ast\alpha\cdot\pr_{YZ}^\ast\beta):X\vdash Z$$
 

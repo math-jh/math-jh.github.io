@@ -3798,6 +3798,8 @@ C:
     url: /ko/math/set_theory/operation_of_binary_relations
   - label: '[범주론] §범주'
     url: /ko/math/category_theory/categories
+  - label: '[교차이론] §Correspondence'
+    url: /ko/math/intersection_theory/correspondences
 - id: composition_of_binary_relations
   en: composition of binary relations
   ko: 이항관계의 합성
@@ -4355,6 +4357,13 @@ C:
   defs:
   - label: '[대수적 구조] §가환군'
     url: /ko/math/algebraic_structures/abelian_groups
+- id: correspondence
+  en: correspondence
+  ko: 대응
+  primary: ko
+  defs:
+  - label: '[교차이론] §Correspondence'
+    url: /ko/math/intersection_theory/correspondences#def1
 - id: coset
   en: coset
   ko: 잉여류
