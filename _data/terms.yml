@@ -5012,6 +5012,8 @@ D:
     url: /ko/math/scheme_theory/sheaf_cohomology_of_schemes
   - label: '[사교기하학] §양자 코호몰로지'
     url: /ko/math/symplectic_geometry/quantum_cohomology
+  - label: '[교차이론] §Cycle과 rational equivalence'
+    url: /ko/math/intersection_theory/cycles_and_rational_equivalence
 - id: degree-genus_formula
   en: degree-genus formula
   ko: 차수-종수 공식
@@ -7999,6 +8001,8 @@ F:
   defs:
   - label: '[스택] §Deligne–Mumford 스택 위의 적분'
     url: /ko/math/stacks/integration_on_deligne_mumford_stacks
+  - label: '[교차이론] §Cycle과 rational equivalence'
+    url: /ko/math/intersection_theory/cycles_and_rational_equivalence
 - id: fundamental_form
   en: fundamental form
   ko: 기본형식
@@ -14063,6 +14067,8 @@ M:
     url: /ko/math/algebraic_surfaces/blowups_and_intersection_numbers
   - label: '[교차이론] §Cone과 Segre class'
     url: /ko/math/intersection_theory/cones_and_segre_classes
+  - label: '[교차이론] §Cycle과 rational equivalence'
+    url: /ko/math/intersection_theory/cycles_and_rational_equivalence
 - id: multivalued_function
   en: multivalued function
   ko: 다가함수
