@@ -31,6 +31,10 @@
     scope.querySelectorAll('[data-year]').forEach(function (part) {
       part.hidden = +part.getAttribute('data-year') > year; // 아직 오지 않은 해
     });
+    // 블로그의 생일(2021년 8월 7일): 촛불을 나이만큼만 켠다. 글자가 여덟이라 여덟까지다
+    scope.querySelectorAll('[data-age]').forEach(function (candle) {
+      candle.style.display = +candle.getAttribute('data-age') > Math.max(1, year - 2021) ? 'none' : '';
+    });
   }
 
   var ready = new Promise(function (resolve) {

@@ -4,17 +4,19 @@
 #
 #   QrPng.data_uri("https://math-jh.com/fig?…")  → "data:image/png;base64,…"
 #
-# 규격(ISO/IEC 18004) 중 쓰는 부분만 있다: 바이트 모드, 오류 정정 M, 버전 1–9 (180 바이트까지).
+# 규격(ISO/IEC 18004) 중 쓰는 부분만 있다: 바이트 모드, 오류 정정 L, 버전 1–9 (230 바이트까지).
+# 오류 정정을 가장 낮은 L 로 두는 까닭은 크기다. 주소 하나가 M 보다 한 버전 작은 그림에 들어가서, 칸의 크기를 지키면서
+# 가장 작게 찍힌다. 종이의 QR 은 로고를 얹거나 긁힐 일이 드물다.
 # 인라인 SVG 대신 1 비트 PNG 를 쓰는 까닭은 크기다. 80 바이트 주소 하나가 SVG path 로는 4KB 쯤,
 # PNG base64 로는 1KB 가 안 된다. 칸마다 SCALE 픽셀이라 종이에서 늘려도 모서리가 번지지 않는다.
 require "zlib"
 require "base64"
 
 module QrPng
-  # 버전 => [블록마다 오류 정정 부호어 수, [블록마다 데이터 부호어 수…]] (오류 정정 M)
+  # 버전 => [블록마다 오류 정정 부호어 수, [블록마다 데이터 부호어 수…]] (오류 정정 L)
   BLOCKS = {
-    1 => [10, [16]], 2 => [16, [28]], 3 => [26, [44]], 4 => [18, [32] * 2], 5 => [24, [43] * 2],
-    6 => [16, [27] * 4], 7 => [18, [31] * 4], 8 => [22, [38, 38, 39, 39]], 9 => [22, [36, 36, 36, 37, 37]]
+    1 => [7, [19]], 2 => [10, [34]], 3 => [15, [55]], 4 => [20, [80]], 5 => [26, [108]],
+    6 => [18, [68] * 2], 7 => [20, [78] * 2], 8 => [24, [97] * 2], 9 => [30, [116] * 2]
   }.freeze
   ALIGN = { 1 => [], 2 => [6, 18], 3 => [6, 22], 4 => [6, 26], 5 => [6, 30], 6 => [6, 34],
             7 => [6, 22, 38], 8 => [6, 24, 42], 9 => [6, 26, 46] }.freeze
@@ -45,6 +47,11 @@ module QrPng
 
   def data_uri(text)
     @cache[text] ||= "data:image/png;base64,#{Base64.strict_encode64(png(matrix(text)))}"
+  end
+
+  # 그림의 한 변 (칸 수, 흰 테두리까지). 찍을 크기를 칸의 크기로 정하는 쪽이 쓴다
+  def side(text)
+    (@sides ||= {})[text] ||= matrix(text).size + 2 * QUIET
   end
 
   # 0/1 의 정사각 배열
@@ -149,7 +156,8 @@ module QrPng
     n = base.size
     flips = (@flips[[n, mask]] ||= Array.new(n) { |r| Array.new(n) { |c| !fixed[r][c] && MASKS[mask].(r, c) ? 1 : 0 } })
     m = base.each_with_index.map { |row, r| row.zip(flips[r]).map { |v, f| v ^ f } }
-    info = ((mask << 10) | bch(mask, 10, 0x537)) ^ 0x5412 # 오류 정정 M 은 00
+    format_bits = (0b01 << 3) | mask # 오류 정정 L 은 01
+    info = ((format_bits << 10) | bch(format_bits, 10, 0x537)) ^ 0x5412
     15.times do |i|
       b = info[i]
       r = i < 6 ? i : (i < 8 ? i + 1 : n - 15 + i)

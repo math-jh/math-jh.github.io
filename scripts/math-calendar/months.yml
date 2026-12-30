@@ -1,0 +1,14 @@
+# 달마다의 그림. svg 는 assets/images/ 아래의 경로, width 는 종이에서의 폭(mm, 넘치면 칸에 맞춰 준다).
+# 그달의 기념일과 이어지는 그림을 골랐다. text 는 그림 아래의 한 줄이다.
+1: {svg: Math/Set_Theory/Ordinals-1, width: 88, text: "자연수를 다 세고 나서도 계속 세어 나간 ordinal들"}
+2: {svg: Math/Number_Theory/Primes-1, width: 165, text: "에라토스테네스의 체, 2의 배수를 지운 첫 단계"}
+3: {svg: Math/Scheme_Theory/From_Varieties_to_Schemes-2, width: 170, text: "정수 위의 affine line, 소수마다 세로선이 하나씩 있다"}
+4: {svg: Math/Algebraic_Topology/Homology-3, width: 125, text: "정사각형의 마주 보는 변을 붙여 만든 torus와 그 위의 두 loop"}
+5: {svg: Math/Field_Theory/Fundamental_Theorem_of_Galois_Theory-1, width: 105, text: "중간의 field와 Galois group의 subgroup 사이의 대응"}
+6: {svg: Math/Calculus/Partial_Derivatives-4, width: 140, text: "두 방향의 이차미분이 서로 반대 부호인 안장점"}
+7: {svg: Math/Calculus/Integration-1, width: 165, text: "직사각형들의 넓이를 더해 구하는 적분"}
+8: {svg: Math/Manifolds/Vector_Fields-1, width: 95, text: "구면 위의 vector field"}
+9: {svg: Math/Algebraic_Varieties/Riemann_Roch_Theorem-1, width: 145, text: "Projective line을 두 겹으로 덮는 genus 2인 곡선"}
+10: {svg: Math/Symplectic_Geometry/Classical_Mechanics-5, width: 125, text: "에너지가 같은 점들을 따라가는 운동"}
+11: {svg: Math/Algebraic_Topology/Homology-5, width: 125, text: "직사각형의 한 쌍의 변을 뒤집어 붙인 뫼비우스 띠"}
+12: {svg: Math/Lie_Theory/Root_Systems-2, width: 100, text: "평면의 root system, v 쪽의 절반이 positive root이다"}

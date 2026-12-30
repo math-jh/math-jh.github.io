@@ -130,7 +130,8 @@ module FigurePage
     html.gsub(FIG_RE) do
       open_tag = Regexp.last_match(1)
       url = address(site, Regexp.last_match(2))
-      url ? %(#{open_tag}<img class="ix-qr" alt="" src="#{QrPng.data_uri(url)}">) : open_tag
+      # 링크로 감싸는 것은 PDF 로 저장했을 때 QR 을 눌러 열 수 있게 하려는 것이다. 크기는 칸 수로 정한다(_figure-qr.scss).
+      url ? %(#{open_tag}<a class="ix-qr" href="#{url}" tabindex="-1" aria-hidden="true" style="--qr:#{QrPng.side(url)}"><img alt="" src="#{QrPng.data_uri(url)}"></a>) : open_tag
     end
   end
 

@@ -92,6 +92,11 @@ $ivory: #f3f1ea; // 스킨의 $masthead-link-color
 
   &__part { content-visibility: auto; }
 
+  // sl. 움직임을 줄인 화면에서는 멈춰 있으므로 옆으로 밀어 볼 수 있게 한다
+  &__rail { overflow: hidden; }
+  &__train { width: max-content; }
+  &__rail:has(&__train--still) { overflow-x: auto; }
+
   &__probe {
     position: absolute;
     top: 0;

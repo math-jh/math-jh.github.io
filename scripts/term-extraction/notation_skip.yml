@@ -1,0 +1,9 @@
+# 기호 찾아보기에서 빼기로 정한 기호 (사용자 룰링). notation_extract_worker.py 가 같은 과목에
+# 다시 넣지 않는다. 비교는 조판 기준이라 표기만 다른 것도 걸린다. notations.yml 의 행은 손으로 지운다.
+skip:
+- category: scheme_theory
+  symbol: j^m(g)
+  why: 한 글에서만 쓰는 임시 기호 (2026-12-31)
+- category: gromov-witten_theory
+  symbol: N_d
+  why: 한 글에서만 쓰는 임시 기호 (2026-12-31)

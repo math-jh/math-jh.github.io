@@ -67,6 +67,23 @@
         {% endfor %}
       {% endif %}
     </div>
+    {% if page.category %}
+      {% comment %}
+        과목을 묶은 PDF. 배포 빌드에서는 숨겨 두고, scripts/book/show-buttons.mjs 가 PDF 가 있는 과목만 hidden 을 뗀다.
+        dev 에서는 assets/dev-preview/books/ (커밋되지 않는다) 에 같은 이름의 견본이 있는 과목만 보인다.
+      {% endcomment %}
+      {% assign book_file = page.url | split: '/' | last | append: '-' | append: lang | append: '.pdf' %}
+      {% assign book_url = '/assets/books/' | append: book_file %}
+      {% assign book_ready = true %}
+      {% if jekyll.environment != 'production' %}
+        {% assign book_url = '/assets/dev-preview/books/' | append: book_file %}
+        {% assign book_sample = site.static_files | where: 'path', book_url | first %}
+        {% unless book_sample %}{% assign book_ready = false %}{% endunless %}
+      {% endif %}
+      {% if book_ready %}
+      <a class="page__hero-book" href="{{ book_url }}"{% if jekyll.environment == 'production' %} hidden{% endif %}><i class="material-icons" aria-hidden="true">picture_as_pdf</i>{% if lang == 'en' %}Read as PDF{% else %}PDF로 읽기{% endif %}</a>
+      {% endif %}
+    {% endif %}
   {% elsif page.header.loop_video %}
     <video src="{{ page.header.loop_video | relative_url }}" poster="{{ page.header.image | relative_url }}" class="page__hero-image" autoplay muted loop playsinline preload="auto" aria-label="{{ image_description }}"></video>
     {% if page.header.scroll_wind %}{% include hero-scroll-wind.html %}{% endif %}

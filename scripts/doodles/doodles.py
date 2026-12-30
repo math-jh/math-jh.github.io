@@ -25,6 +25,8 @@ WORD, LS = "BLACKBOX", 4.8  # LS: 글자 사이 (common.css 의 letter-spacing �
 ADV = {"B": .6505, "L": .6125, "A": .704, "C": .649, "K": .7005, "O": .716, "X": .712}
 
 KEYFRAMES = {
+    # 칸토어: 로고가 둘, 넷, 여덟으로 갈라진다
+    "split": "0%{transform:translateX(var(--a))}30%,36%{transform:translateX(var(--b))}64%,70%{transform:translateX(var(--c))}100%{transform:none}",
     "in": "from{opacity:0}to{opacity:1}",
     "out": "from{opacity:1}to{opacity:0}",
     "flip": "from{transform:rotate(0deg)}to{transform:rotate(180deg)}",
@@ -51,6 +53,8 @@ KEYFRAMES = {
     "wob": "0%,100%{transform:none}25%{transform:scale(1.035,.965)}50%{transform:scale(.975,1.025)}75%{transform:scale(1.012,.988)}",
     "flow": "from{stroke-dashoffset:0}to{stroke-dashoffset:-300}",
     "flowo": "0%,100%{opacity:0}8%,85%{opacity:1}",
+    # 아벨: 두 낱말이 위아래로 비켜 자리를 바꾼다
+    "swap": "from{transform:translate(var(--x),0)}50%{transform:translate(var(--h),var(--y))}to{transform:none}",
     # 새해: 숫자판이 지난해 숫자에서 올해 숫자로 넘어간다 (한 칸이 28)
     "wheel": "from{transform:translateY(calc((var(--n) - var(--r))*-28px))}to{transform:translateY(calc(var(--n)*-28px))}",
 }
@@ -374,6 +378,227 @@ def lie(s):
     return f'BLACKBO{svg(2*v, (-v, -v, 2*v, 2*v), g, f"vertical-align:{-.135 if s == 1 else -.11}em;margin-left:.02em")}'
 
 
+# ── 전체를 SVG 로 쓰는 로고의 글줄 ───────────────────────────────────────
+def word(s, base, h, extra="", skip="", below=""):
+    """글자 여덟을 밑줄 y=base 에 놓는다. extra 는 글자 위, below 는 글자 아래에 깔린다."""
+    fs = 24 if s == 1 else 15
+    xs, total = glyph_x(fs)
+    g = "".join(text(c, x + ADV[c]*fs/2, base, fs) for i, (x, c) in enumerate(zip(xs, WORD)) if str(i) not in skip)
+    return svg(total, (0, 0, round(total, 1), h), below + g + extra, "display:block")
+
+
+# ── 1월 23일 힐베르트의 생일: O 는 힐베르트 곡선 ──────────────────────────
+def hilbert(s):
+    n, w = 8, (20 if s == 1 else 13)
+
+    def spot(d):
+        x = y = 0
+        k = 1
+        while k < n:
+            rx = 1 & (d//2)
+            ry = 1 & (d ^ rx)
+            if ry == 0:
+                if rx:
+                    x, y = k - 1 - x, k - 1 - y
+                x, y = y, x
+            x, y, d, k = x + k*rx, y + k*ry, d//4, k*2
+        return x*w/(n - 1), -y*w/(n - 1)
+    d = line(spot(i) for i in range(n*n))
+    sw = 1.25 if s == 1 else .85
+    p = f'<path pathLength="100" stroke-dasharray="100" d="{d}" stroke="{BR}" stroke-width="{sw}" stroke-linejoin="round" {mv("draw", .5, 2.6, "linear")}/>'
+    return f'BLACKB{svg(w, (0, -w, w, w), p, f"margin:0 {LS + 1.5*s:.1f}px {-1*s:.1f}px {1.5*s:.1f}px")}X'
+
+
+# ── 2월 13일 디리클레의 생일: 칸은 일곱, 글자는 여덟 ─────────────────────
+def dirichlet(s):
+    fs, h, base, cell, wall = (24, 70, 53, 24.5, 21) if s == 1 else (15, 50, 38.5, 15.6, 13.5)
+    total, floor = 7*cell, base + (4 if s == 1 else 2.6)
+    frame = f"M.7 {floor}H{total - .7:.1f}" + "".join(f"M{min(max(i*cell, .7), total - .7):.1f} {floor}v{-wall}" for i in range(8))
+    out = f'<path d="{frame}" stroke="{BR}" stroke-width="{1.4 if s == 1 else 1.1}" stroke-linejoin="round"/>'
+    out += "".join(text(c, (i + .5)*cell, base, fs) for i, c in enumerate(WORD[:7]))
+    y = base - .76*fs
+    out += (f'<g class="dd-mv" style="--d:{-y:.1f}px;animation:dd-lift .75s .7s cubic-bezier(.5,0,.8,.6) both">'
+            f'<g transform="rotate(8 {6.5*cell:.1f} {y:.1f})">{text("X", 6.5*cell, y, fs)}</g></g>')
+    return svg(total, (0, 0, round(total, 1), h), out, "display:block")
+
+
+# ── 3월 3일 칸토어의 생일: 가운데 1/3 을 지워 나간다 ─────────────────────
+def cantor(s):
+    # 글자가 2³개라 로고가 둘, 넷, 여덟으로 갈라지고, 글자마다 막대가 이어서 갈라진다
+    fs, cell, gaps, base, top, gap, bar, h = (24, 17.6, (32, 11, 4), 36, 45, 5.6, 2.3, 70) if s == 1 else (15, 11, (11, 5, 2), 26, 32.5, 4.2, 1.6, 50)
+    lefts = [i*cell + (i >> 2)*gaps[0] + ((i >> 1) - (i >> 2))*gaps[1] + ((i + 1)//2)*gaps[2] for i in range(8)]
+    total = lefts[7] + cell
+    xs, tight = glyph_x(fs)
+    shut = [(total - tight)/2 + x + ADV[c]*fs/2 for x, c in zip(xs, WORD)]
+    mid = [x + cell/2 for x in lefts]
+
+    def moved(i, size):
+        """size 글자짜리 덩어리로만 갈라졌을 때 i 번째 글자가 제자리에서 떨어진 거리."""
+        k = i//size*size
+        return shut[i] - sum(shut[k:k + size])/size + sum(mid[k:k + size])/size - mid[i]
+    out = ""
+    for i, c in enumerate(WORD):
+        a, b, d = (moved(i, n) for n in (8, 4, 2))
+        out += (f'<g class="dd-mv" style="--a:{a:.1f}px;--b:{b:.1f}px;--c:{d:.1f}px;animation:dd-split 2.4s .4s ease-in-out both">'
+                f'{text(c, mid[i], base, fs)}</g>')
+    parts = [(x, x + cell) for x in lefts]
+    for k in range(4 if s == 1 else 3):
+        d = "".join(f"M{a:.2f} {top + k*gap:.1f}h{b - a:.2f}v{bar}h{a - b:.2f}z" for a, b in parts)
+        out += f'<path d="{d}" fill="{BR}" {mv("in", 2.7 + .4*k, .4)}/>'
+        parts = [q for a, b in parts for q in ((a, a + (b - a)/3), (b - (b - a)/3, b))]
+    return svg(total, (0, 0, round(total, 1), h), out, "display:block")
+
+
+# ── 3월 28일 그로텐디크의 생일: 글자마다 Spec Z 의 점 하나 ───────────────
+def grothendieck(s):
+    fs, base, y, h, r = (24, 37, 50, 70, 2.3) if s == 1 else (15, 27, 36, 50, 1.6)
+    xs, total = glyph_x(fs)
+    gid = f"dd-gen{'' if s == 1 else '-s'}"
+    out = (f'<defs><radialGradient id="{gid}"><stop offset="0" stop-color="{BR}" stop-opacity=".95"/><stop offset=".45" stop-color="{BR}" stop-opacity=".4"/><stop offset="1" stop-color="{BR}" stop-opacity="0"/></radialGradient></defs>'
+           f'<path pathLength="100" stroke-dasharray="100" d="M0 {y}H{total:.1f}" stroke="{BR}" stroke-width="1" {mv("draw", .4, .9)}/>')
+    for i, (x, c, p) in enumerate(zip(xs, WORD, (2, 3, 5, 7, 11, 13, 17, "(0)"))):
+        cx = x + ADV[c]*fs/2
+        dot = (f'<circle cx="{cx:.1f}" cy="{y}" r="{r}" fill="{BR}"/>' if i < 7 else
+               f'<circle cx="{cx:.1f}" cy="{y}" r="{r*4.2:.1f}" fill="url(#{gid})"/>')
+        if s == 1:
+            dot += f'<text x="{cx:.1f}" y="{y + 14}" text-anchor="middle" font-family="KaTeX_Main,serif" font-size="9.5" letter-spacing="0" fill="#c3a673">{p}</text>'
+        out += f'<g {mv("in", .7 + .14*i + (.3 if i == 7 else 0), .5)}>{dot}</g>'
+    return word(s, base, h, out)
+
+
+# ── 4월 15일 오일러의 생일: O 는 상자, 꼭짓점 - 모서리 + 면 = 2 ──────────
+def euler(s):
+    w = 21 if s == 1 else 13.5
+    c, q = 10*math.cos(math.pi/6), 5
+    hexa = [(0, -10), (c, -q), (c, q), (0, 10), (-c, q), (-c, -q)]
+    sw = 1.7 if s == 1 else 1.9
+    g = (f'<path d="M0 -10V0M0 0L{-c:.2f} {q}M0 0L{c:.2f} {q}" stroke="{BR}" stroke-opacity=".5" stroke-width="{sw*.6:.2f}" stroke-dasharray="1.6 2"/>'
+         f'<path pathLength="100" stroke-dasharray="100" d="{line(hexa)}z" stroke="{BR}" stroke-width="{sw}" stroke-linejoin="round" {mv("draw", .4, .9)}/>'
+         f'<path pathLength="100" stroke-dasharray="100" d="M0 10V0M0 0L{-c:.2f} {-q}M0 0L{c:.2f} {-q}" stroke="{BR}" stroke-width="{sw}" {mv("draw", 1.2, .6)}/>')
+    if s == 1:
+        g += "".join(f'<circle cx="{x:.2f}" cy="{y}" r="1.7" fill="{IV}" {mv("in", 1.7 + .07*i, .2)}/>' for i, (x, y) in enumerate(hexa + [(0, 0)]))
+    fs, base, low, size, h = (24, 34, 58, 17, 70) if s == 1 else (15, 25, 42, 12, 50)
+    xs, total = glyph_x(fs)
+    k, room = w/21, 5.6*s   # 상자가 O 보다 넓어서 X 를 그만큼 민다
+    total += room
+    letters = "".join(text(c, x + ADV[c]*fs/2 + (room if i == 7 else 0), base, fs) for i, (x, c) in enumerate(zip(xs, WORD)) if i != 6)
+    cube = f'<g transform="translate({xs[6] + (ADV["O"]*fs + room)/2:.2f} {base - .36*fs:.2f}) scale({k:.3f})">{g}</g>'
+    rule = (f'<text x="{total/2:.2f}" y="{low}" text-anchor="middle" fill="#c3a673" font-size="{size}" letter-spacing=".02em" '
+            f'class="dd-mv" style="font-family:KaTeX_Main,serif;animation:dd-in .7s 2.2s both">8 − 12 + 6 = 2</text>')
+    return svg(total, (0, 0, round(total, 1), h), letters + cube + rule, "display:block")
+
+
+# ── 4월 25일 클라인의 생일: O 는 클라인 병 ───────────────────────────────
+def klein(s):
+    w = 27 if s == 1 else 18
+    sw = 1.9 if s == 1 else 2.1
+    # 병의 왼쪽 윤곽에서 목을 넘어 몸통 안으로 들어가는 바깥 선, 그 안쪽 선, 몸통 오른쪽, 바닥
+    outer = "M14 52C2 49 0 36 7 28C13 21 12.5 17 12.5 13C12.5 4 18 1 24.5 1C33 1 38 7 36.5 15C35.5 20.5 32.5 23.5 29.5 26.5"
+    inner = "M20.5 22.5C19.5 19 19.5 16 19.5 13C19.5 9.5 21.5 7.8 24.5 7.8C28.5 7.8 30.3 10.5 29.3 14C28 18.5 23.5 20 20.5 24.5"
+    right = "M33 23.5C41 31 40 48 26 52"
+    tube = "M29.5 26.5C25 31 24.5 40 26 52M20.5 24.5C15.5 32 15.5 42 14 52"
+    g = (f'<path d="{tube}" stroke="{BR}" stroke-width="{sw*.7:.2f}" stroke-opacity=".62" stroke-dasharray="2.4 2.6" {mv("in", 1.7, .7)}/>'
+         f'<ellipse cx="20" cy="52" rx="6" ry="2" stroke="{BR}" stroke-width="{sw*.8:.2f}" {mv("in", 1.4, .5)}/>'
+         + "".join(f'<path pathLength="100" stroke-dasharray="100" d="{d}" stroke="{BR}" stroke-width="{sw}" stroke-linejoin="round" {mv("draw", t, .9)}/>' for d, t in ((outer, .4), (inner, .6), (right, .9))))
+    return f'BLACKB{svg(w, (0, 0, 40, 55), g, f"align-self:center;margin:0 {LS*.8:.1f}px 0 {-1*s:.1f}px")}X'
+
+
+# ── 4월 30일 가우스의 생일: O 는 정십칠각형 ──────────────────────────────
+def gauss(s):
+    w = 21.5 if s == 1 else 13.5
+    pts = [(10*math.sin(2*math.pi*k/17), -10*math.cos(2*math.pi*k/17)) for k in range(17)]
+    r = 1.15 if s == 1 else 1.3
+    g = f'<path pathLength="100" stroke-dasharray="100" d="{line(pts)}z" stroke="{BR}" stroke-width=".8" stroke-linejoin="round" {mv("draw", 1.8, 1.1, "linear")}/>'
+    # 원분다항식의 근이 도는 순서: 3 이 17 을 법으로 하는 원시근이다
+    order = [0] + [pow(3, k, 17) for k in range(16)]
+    g += "".join(f'<circle cx="{pts[k][0]:.2f}" cy="{pts[k][1]:.2f}" r="{r}" fill="{IV}" {mv("in", .4 + .08*i, .25)}/>' for i, k in enumerate(order))
+    return f'BLACKB{svg(w, (-11.2, -11.2, 22.4, 22.4), g, f"margin:0 {LS - .6:.1f}px {-1.9*s:.1f}px 0")}X'
+
+
+# ── 5월 12일 미르자하니의 생일: A 는 pair of pants, 금색은 닫힌 측지선 셋 ───
+def mirzakhani(s):
+    w, sw = (27, 1.6) if s == 1 else (17.5, 1.7)
+    g = f'<path d="M10.5 2.8C10.5 10 1.5 14 1.5 22M19.5 2.8C19.5 10 28.5 14 28.5 22M10.5 22C10.5 15.5 19.5 15.5 19.5 22" stroke="{IV}" stroke-width="{sw}"/>'
+    for i, (x, y) in enumerate(((15, 2.8), (6, 22), (24, 22))):
+        g += (f'<path d="M{x - 4.5} {y}a4.5 1.8 0 0 1 9 0" stroke="{BR}" stroke-width="{sw*(1 if i == 0 else .7):.2f}"{"" if i == 0 else ' stroke-dasharray="1.5 1.8"'} {mv("in", .9 + .4*i, .3)}/>'
+              f'<path pathLength="100" stroke-dasharray="100" d="M{x - 4.5} {y}a4.5 1.8 0 0 0 9 0" stroke="{BR}" stroke-width="{sw}" {mv("draw", .5 + .4*i, .5)}/>')
+    return f'BL{svg(w, (0, 0, 30, 24.5), g, f"margin:0 {LS*.6:.1f}px {-1.8*s:.1f}px {-1.5*s:.1f}px")}CKBOX'
+
+
+# ── 6월 19일 파스칼의 생일: A 는 파스칼의 삼각형, 홀수만 칠한다 ───────────
+def pascal(s):
+    rows, w = 8, (24 if s == 1 else 15.5)
+    g = ""
+    for n in range(rows):
+        dots = "".join(f'<circle cx="{12 + (k - n/2)*2.95:.2f}" cy="{1.4 + n*2.7:.2f}" r="1.25" fill="{BR if math.comb(n, k) % 2 else "#4a4f5c"}"/>' for k in range(n + 1))
+        g += f'<g {mv("in", .4 + .2*n, .3)}>{dots}</g>'
+    return f'BL{svg(w, (0, 0, 24, 21.6), g, f"margin:0 {LS*.6:.1f}px {-.6*s:.1f}px {-1*s:.1f}px")}CKBOX'
+
+
+# ── 7월 1일 라이프니츠의 생일: X 로 적분한다 ─────────────────────────────
+def leibniz(s):
+    w = 15 if s == 1 else 9.8
+    g = f'<path pathLength="100" stroke-dasharray="100" d="M17.5 5.5C16 1 11.8 1.5 10.8 8L7.2 32C6.2 38.5 2 39 .8 34.5" stroke="{BR}" stroke-width="{2.3 if s == 1 else 2.5}" {mv("draw", .4, 1)}/>'
+    sign = svg(w, (0, 0, 18.5, 40), g, f"align-self:center;margin-right:{4*s:.1f}px")
+    d = (f'<span class="dd-mv" style="margin-left:{3*s:.1f}px;margin-right:{1.5*s:.1f}px;letter-spacing:0;font-family:KaTeX_Math,serif;font-style:italic;font-size:1.14em;line-height:1;color:{BR};animation:dd-in .5s 1.2s both">d</span>')
+    return f"{sign}BLACKBO{d}X"
+
+
+# ── 8월 5일 아벨의 생일: BOX + BLACK = BLACK + BOX ───────────────────────
+def abel(s):
+    fs = 24 if s == 1 else 15
+    w1, w2 = (sum(ADV[c]*fs + LS for c in t) for t in ("BLACK", "BOX"))
+    plus = 24*s
+    arm = 5.5*s
+    sign = svg(plus, (0, -18*s, plus, 18*s), f'<path d="M{plus/2 - LS/2 - arm:.1f} {-9*s:.1f}h{2*arm:.1f}M{plus/2 - LS/2:.1f} {-9*s - arm:.1f}v{2*arm:.1f}" stroke="{BR}" stroke-width="{1.7 if s == 1 else 1.4}"/>')
+
+    def part(t, x, y):
+        return (f'<span class="dd-mv" style="display:inline-block;--x:{x:.1f}px;--h:{x/2:.1f}px;--y:{y*s:.0f}px;animation:dd-swap 1.3s .9s ease-in-out both">{t}</span>')
+    # 더하기표는 두 낱말의 길이 차이만큼 함께 움직인다
+    mid = f'<span class="dd-mv" style="display:inline-block;--x:{w2 - w1:.1f}px;--h:{(w2 - w1)/2:.1f}px;--y:0px;animation:dd-swap 1.3s .9s ease-in-out both">{sign}</span>'
+    return part("BLACK", w2 + plus, -15) + mid + part("BOX", -w1 - plus, 15)
+
+
+# ── 8월 7일 블로그의 생일: 글자 위에 촛불이 나이만큼 ─────────────────────
+def birthday(s, age=5):
+    """촛불은 글자마다 하나씩 여덟 개를 그려 두고, data-age 가 나이보다 큰 것은 Doodle.js 가 감춘다."""
+    fs, base, h = (24, 52, 70) if s == 1 else (15, 37.5, 50)
+    xs, _ = glyph_x(fs)
+    out = ""
+    for i, (x, c) in enumerate(zip(xs, WORD)):
+        top = base - .745*fs - 1.5*s
+        # A 는 꼭대기가 뾰족하고 L 은 왼쪽 기둥 위에 선다
+        cx = x + ADV[c]*fs*(.3 if c == "L" else .5)
+        hide = "" if i < age else ' style="display:none"'
+        out += (f'<g data-age="{i + 1}"{hide}><g transform="translate({cx:.1f} {top:.1f}) scale({s})">'
+                f'<path d="M0 0V-9.5" stroke="#f3e6c4" stroke-width="3" stroke-linecap="butt"/><path d="M0 -9.5V-12" stroke="#8a6a3a" stroke-width=".9"/>'
+                f'<g {mv("in", .5 + .22*i, .3)}><path class="dd-mv" d="M0 -20c2 2.9 3 4.3 3 6a3 3 0 0 1-6 0c0-1.7 1-3.1 3-6z" fill="#f2bf63" style="transform-origin:0 -11px;animation:dd-sway {3 + .23*(i % 4):.2f}s {.17*i:.2f}s ease-in-out infinite"/></g></g></g>')
+    return word(s, base, h, out)
+
+
+# ── 11월 17일 뫼비우스의 생일: O 는 뫼비우스 띠 ──────────────────────────
+def mobius(s, n=48):
+    """조각을 뒤에서부터 그린다. 상아색 테두리는 두 바퀴를 돌아 닫히는 하나의 곡선이다."""
+    w, half, tilt, phase = (33 if s == 1 else 21), .43, math.radians(50), math.pi/4
+
+    def at(t, v):
+        r = 1 + v*math.cos(t/2)
+        x, y, z = r*math.cos(t + phase), r*math.sin(t + phase), v*math.sin(t/2)
+        return x, y*math.cos(tilt) - z*math.sin(tilt), y*math.sin(tilt) + z*math.cos(tilt)  # 오른쪽, 아래, 앞
+    quads = []
+    for i in range(n):
+        a, b = 2*math.pi*i/n, 2*math.pi*(i + 1.15)/n
+        q = [at(a, -half), at(a, half), at(b, half), at(b, -half)]
+        u, v = ([q[k][j] - q[0][j] for j in range(3)] for k in (1, 3))
+        nz = u[0]*v[1] - u[1]*v[0]
+        lit = abs(nz)/math.sqrt((u[1]*v[2] - u[2]*v[1])**2 + (u[2]*v[0] - u[0]*v[2])**2 + nz*nz)
+        col = "#" + "".join(f"{round(m + (k - m)*lit):02x}" for m, k in zip((0x4a, 0x36, 0x16), (0xdf, 0xad, 0x57)))
+        quads.append((sum(p[2] for p in q), i, [(10*p[0], 10*p[1]) for p in q], col))
+    out = "".join(f'<g {mv("in", .4 + .03*i, .15)}><path d="{line(q)}z" fill="{col}"/><path d="{line(q[1:3])}{line((q[0], q[3]))}" stroke="{IV}" stroke-width="{.9 if s == 1 else 1.1}"/></g>'
+                  for _, i, q, col in sorted(quads))
+    return f'BLACKB{svg(w, (-13.6, -10.5, 27.2, 21), out, f"margin:0 {LS*.7:.1f}px {-3.4*s:.1f}px {-.5*s:.1f}px")}X'
+
+
 # ── 이야기 머리의 큰 그림. 여기 없는 날은 로고를 크게 쓴다 ─────────────────
 def band_pi():
     ease = "2.8s .5s cubic-bezier(.45,.05,.3,1) both"
@@ -414,7 +639,9 @@ def band_lie():
 
 
 LOGOS = dict(newyear=newyear, logic=logic, pi=pi, noether=noether, galois=galois, maclane=maclane, stokes=stokes,
-             riemann=riemann, quaternion=quaternion, hausdorff=hausdorff, lie=lie)
+             riemann=riemann, quaternion=quaternion, hausdorff=hausdorff, lie=lie,
+             hilbert=hilbert, dirichlet=dirichlet, cantor=cantor, grothendieck=grothendieck, euler=euler, klein=klein,
+             gauss=gauss, mirzakhani=mirzakhani, pascal=pascal, leibniz=leibniz, abel=abel, birthday=birthday, mobius=mobius)
 BANDS = dict(pi=band_pi, galois=band_galois, quaternion=band_quaternion, lie=band_lie)
 
 

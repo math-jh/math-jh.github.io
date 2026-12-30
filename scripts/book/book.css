@@ -1,0 +1,77 @@
+/* book.css — 책으로 묶을 때만 더하는 것. 글의 조판은 사이트의 인쇄 스타일(_print.scss)이 정한다. */
+@page {
+  @bottom-center { content: counter(page); font: 8.5pt MySerifFont, serif; color: #444; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+@page front { @bottom-center { content: none; } }
+
+html, body { background: #fff !important; }
+
+.book-cover {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(150deg, hsl(var(--hue) var(--sat) 40%), hsl(var(--hue) var(--sat) 21%));
+  font-family: MyPrintSansFont, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.cover-art, .cover-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-art { opacity: 0.8; }
+.cover-baked { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; }
+.book-cover:has(.cover-baked) { background: none; }
+.book-cover p, .book-cover h1 { position: absolute; left: 22mm; margin: 0; color: #fff; }
+.book-cover .cover-site { top: 24mm; font-size: 12pt; letter-spacing: 0.16em; }
+.book-cover .cover-title { top: 38mm; right: 22mm; font-size: 44pt; font-weight: bold; line-height: 1.15; word-break: keep-all; }
+.book-cover .cover-title[data-length='long'] { font-size: 34pt; }
+.book-cover .cover-foot { bottom: 16mm; font-size: 9pt; letter-spacing: 0.06em; color: hsl(var(--hue) 20% 88%); }
+
+.book-colophon { page: front; padding-top: 190mm; font-size: 8.5pt; line-height: 1.6; color: #444; }
+.book-colophon p { margin: 0 0 0.35em; }
+
+.book-contents { page: front; break-before: page; }
+.book-contents__title { margin: 0 0 1.4em; border: 0; padding: 0; font: bold 17pt MyPrintSansFont, sans-serif; color: #000; }
+.book-toc { margin: 0; padding: 0; list-style: none; }
+.book-toc li { margin: 0; break-inside: avoid; }
+.book-toc a { display: flex; align-items: baseline; padding: 0.24em 0; color: #000 !important; }
+.toc-n { width: 2.8em; font-family: MyPrintSansFont, sans-serif; font-weight: bold; }
+.toc-dots { flex: 1; height: 0; margin: 0 0.6em; border-bottom: 1px dotted #999; }
+.toc-p { min-width: 2em; text-align: right; font-variant-numeric: tabular-nums; }
+
+.book-cut { break-before: page; }
+/* 글 뒤의 여백이 쪽을 넘기지 않게 */
+#main, .book-chapter, .book-chapter .page__inner-wrap, .book-chapter .page__content { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+
+/* 각주: 표시가 있는 쪽의 맨 아래 (assemble.js 의 placeNotes) */
+.book-strut { float: left; width: 0; }
+.book-foot {
+  float: left;
+  clear: both;
+  width: 130mm;
+  padding-top: 2.2mm;
+  break-inside: avoid;
+  font: 400 7.8pt/1.45 MySerifFont, serif;
+  text-align: justify;
+  text-indent: 0;
+  color: #000;
+}
+.book-foot::before { content: ''; display: block; width: 38mm; margin-bottom: 1.6mm; border-top: 0.5pt solid #777; }
+.book-foot__end { height: 0; }
+.book-note { margin: 0 0 0.25em; padding-left: 1.5em; }
+.book-note p { display: inline; margin: 0; }
+.book-note__n { float: left; margin-left: -1.5em; font-size: 0.85em; }
+
+/* 참고문헌: 쪽을 가르지 않고, 글의 마지막 줄과 같은 쪽에 둔다 */
+.book-refs { display: flow-root; break-inside: avoid; break-before: avoid; }
+/* 끝 표시는 앞 줄에 겹쳐 둔다. 높이가 0 이면 쪽이 꼭 찼을 때 혼자 다음 쪽으로 넘어간다 */
+.book-refs__end { height: 1px; margin-top: -1px; }
+.book-refs > :nth-last-child(2) { margin-bottom: 0; }
+.book-chapter .page__header--lead { margin: 12mm 0 2.6em; }
+
+/* 누를 수 있는 글자는 과목 색으로. QR 과 표지·차례는 그대로 */
+@media print {
+  .book-chapter .page__content a[href]:not(.ix-qr) { color: var(--book-link, #3b3566) !important; }
+}

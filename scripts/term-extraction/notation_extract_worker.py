@@ -16,11 +16,14 @@
   3. 검증(결정론). 하나라도 걸리면 그 항목은 넣지 않고 리뷰 파일로 간다:
      KaTeX 조판(레포 매크로), 증명 밖 수식에 실제로 나오는가, 앵커 실재, 뜻의 형식, 자명한 행,
      같은 과목의 같은 기호(표기만 다른 것 포함, notation_katex.js 의 canon), 추가 상한.
+     빼기로 정한 기호(notation_skip.yml)는 다시 넣지 않는다.
      변수 이름만 다른 비슷한 행이 있으면 LLM 에 한 번 더 묻고, 판정이 없으면 넣지 않는다.
      관례 문자(이 과목에서 늘 그 글자로 적는 대상)는 글 하나로 알 수 없어 후보만 리뷰 파일에 적는다.
   4. 쓰기 게이트: 기존 줄이 전부 순서대로 남는가(추가된 줄만 있는가), 기존 행의 내용, 행 수,
      과목 순서, 새 주소와 라벨. 통과하면 백업하고 원자적으로 쓴다.
   기존 행은 고치거나 지우지 않는다(0 의 라벨만 예외).
+  5. 대조: 정규 틱의 끝에 index_verify.verify_step() 을 부른다. 두 색인에서 새로 생기거나 바뀐
+     줄을 Claude Opus(effort low)로 정의 원문과 맞춰 본다. 실패해도 추출 결과는 그대로다.
 
 notations.yml 에 남의 커밋 전 수정이 있으면 쓰기는 하되 커밋하지 않는다. 그 수정이 크론
 커밋에 딸려 들어가기 때문이다. 그때는 autopush 가 가져간다.
@@ -62,6 +65,7 @@ from common import parse_labels  # noqa: E402
 BLOG_ROOT = tw.BLOG_ROOT
 NOTATIONS_PATH = BLOG_ROOT / "_data/notations.yml"
 KATEX_JS = SCRIPT_DIR / "notation_katex.js"
+SKIP_PATH = SCRIPT_DIR / "notation_skip.yml"   # 빼기로 정한 기호 (사용자 편집)
 _TEST_DIR = os.environ.get("NOTATION_STATE_DIR")
 STATE_PATH = (Path(_TEST_DIR) if _TEST_DIR else Path.home() / ".local/state") \
     / "notation-extract-worker.json"
@@ -491,6 +495,15 @@ class Plan:
     review: list[str] = field(default_factory=list)
 
 
+def load_skip(cat: str) -> list[list[str]]:
+    """notation_skip.yml 에서 이 과목의 기호들 (canon). 표기만 다른 것도 같은 기호로 본다."""
+    if not SKIP_PATH.exists():
+        return []
+    rows = (yaml.safe_load(SKIP_PATH.read_text(encoding="utf-8")) or {}).get("skip") or []
+    return [k["canon"] for k in katex([r["symbol"] for r in rows if r["category"] == cat])
+            if k["ok"]]
+
+
 def norm_meaning(m: str) -> str:
     return re.sub(r"\s+", "", m).lower()
 
@@ -530,6 +543,7 @@ def make_plan(props: list, doc: Doc, groups: list[Group],
                for p in props]
     sym_k = katex(symbols)
     row_k = katex([r.symbol for _, _, r in rows])
+    skip = load_skip(doc.cat)
     seen: list[list[str]] = []
     near: list[tuple[int, Row]] = []
 
@@ -597,6 +611,9 @@ def make_plan(props: list, doc: Doc, groups: list[Group],
         mine = [r for c, r in same if c == doc.cat]
         if mine:
             reject(what, f"이 과목에 같은 기호가 있음 (`{mine[0].symbol}` = {mine[0].meaning})")
+            continue
+        if k["canon"] in skip:
+            reject(what, "빼기로 정한 기호 (notation_skip.yml)")
             continue
         if k["canon"] in seen:
             reject(what, "제안 안의 중복")
@@ -852,6 +869,21 @@ def commit(title: str, detail: str, yml_was_dirty: bool, enabled: bool) -> None:
 
 
 def main() -> int:
+    global _ticked
+    _ticked = False
+    rc = tick()
+    if _ticked:
+        # 추출이 실패했거나 할 일이 없었어도 돈다. 용어 워커(10분 앞)의 새 항목까지 본다.
+        import index_verify  # 이 모듈을 import 하므로 여기서 부른다
+        index_verify.verify_step()
+    return rc
+
+
+_ticked = False  # 잠금을 쥔 정규 틱인가
+
+
+def tick() -> int:
+    global _ticked
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--status", action="store_true")
@@ -875,6 +907,7 @@ def main() -> int:
     if not tw.acquire_lock():
         log("용어 워커나 앞 틱이 도는 중 — 이번 틱 쉼")
         return 0
+    _ticked = not quiet and not args.post
     if not os.access(tw.LLM_BIN, os.X_OK):
         log(f"LLM 바이너리 없음: {tw.LLM_BIN}")
         return 1

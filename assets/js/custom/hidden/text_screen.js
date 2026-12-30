@@ -1,8 +1,8 @@
 /* 고정폭 글자 화면 — 숨은 터미널(terminal.js)의 첫 화면, 폴더, 글을 정해진 칸 수의 줄로 조판한다.
  *
  * DOM 을 모르는 순수 함수만 있어 node 로 바로 시험할 수 있다. 자료와 칸 수를 받아 줄의 배열을 돌려주고,
- * 한 줄은 조각 { t: 글자, c: 색 이름, href: 주소, out } 의 배열이다. 색 이름은 text dim brass link frame 다섯이고,
- * 그림이 들어올 빈자리는 색 이름이 dots 다. out 이면 터미널을 떠나 실제 페이지로 가는 링크다. 줄에 id 가 있으면 글 안의 링크(#def1)가 찾아올 자리다.
+ * 한 줄은 조각 { t: 글자, c: 색 이름, href: 주소, out, run } 의 배열이다. 색 이름은 text dim brass link frame 다섯이고,
+ * 그림이 들어올 빈자리는 색 이름이 dots 다. out 이면 터미널을 떠나 실제 페이지로 가는 링크다. run 이면 누를 때 그 명령을 친 것과 같다. 줄에 id 가 있으면 글 안의 링크(#def1)가 찾아올 자리다.
  * 한글과 한자는 두 칸, 글자 위에 얹히는 부호는 0칸, 나머지는 한 칸으로 센다.
  * 수식은 math_text.js 를 받아 와서 넘겨준 때(open)만 조판하고, 없으면 LaTeX 원문으로 둔다.
  */
@@ -36,7 +36,7 @@
       var last = list[list.length - 1];
       t = t.replace(/\u00a0/g, ' ');
       if (last && last.from === run) last.t += t;
-      else list.push({ t: t, c: run.c, href: run.href, out: run.out, from: run });
+      else list.push({ t: t, c: run.c, href: run.href, out: run.out, run: run.run, from: run });
     }
     function turn() { out.push(now); now = []; used = 0; }
     function flush() {
@@ -177,11 +177,11 @@
     var columns = [
       [say(lang, '지금 있는 곳', 'You are in'), here ? here.title : say(lang, '맨 위', 'the top'), here ? '~/' + here.name : '~', here ? posts(lang, here.posts) : ''],
       [say(lang, '실린 것', 'On the shelves'), say(lang, '과목 ' + info.folders, info.folders + ' subjects'), say(lang, '글 ' + info.posts, posts(lang, info.posts)), ''],
-      [say(lang, '명령', 'Commands')].concat([0, 1, 2].map(function (i) { return info.commands.slice(i * 3, i * 3 + 3).join('  '); }))
+      [say(lang, '명령', 'Commands')].concat([0, 1, 2, 3].map(function (i) { return info.commands.slice(i * 4, i * 4 + 4).join('  '); }))
     ];
     var box = width < 60
       ? table(columns.map(function (c, i) { return [seg(c[0], 'brass'), c.slice(1).filter(Boolean).join(i < 2 ? ', ' : ' ')]; }), width)
-      : table([0, 1, 2, 3].map(function (y) { return columns.map(function (c) { return seg(c[y], y ? 'text' : 'brass'); }); }), width);
+      : table([0, 1, 2, 3, 4].map(function (y) { return columns.map(function (c) { return seg(c[y] || '', y ? 'text' : 'brass'); }); }), width);
     return logo(width).concat([[]], box);
   }
 

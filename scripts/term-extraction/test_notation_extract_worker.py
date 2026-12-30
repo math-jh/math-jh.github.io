@@ -108,6 +108,16 @@ class PlanTest(unittest.TestCase):
     def test_same_symbol_in_other_spelling(self):
         self.assertRejected(self.item("f^{*}", "다른 뜻"), "이 과목에 같은 기호가 있음")
 
+    def test_skipped_symbol_stays_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            skip = Path(d) / "notation_skip.yml"
+            skip.write_text("skip:\n- category: ring_theory\n  symbol: \\Jac_A(R)\n", encoding="utf-8")
+            with patch.object(nw, "SKIP_PATH", skip):
+                self.assertRejected(self.item(r"\Jac_{A} (R)"), "빼기로 정한 기호")
+            skip.write_text("skip:\n- category: calculus\n  symbol: \\Jac_A(R)\n", encoding="utf-8")
+            with patch.object(nw, "SKIP_PATH", skip):
+                self.assertEqual(len(self.plan([self.item(r"\Jac_A(R)")]).new), 1)
+
     def test_same_symbol_twice_in_one_proposal(self):
         plan = self.plan([self.item(r"\Jac_A(R)"), self.item(r"\Jac_{A} (R)", "또 다른 뜻")])
         self.assertEqual(len(plan.new), 1)

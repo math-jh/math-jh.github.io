@@ -8,6 +8,8 @@
  * 화면 속의 글과 과목 링크는 터미널 안에서 열린다. 실제 페이지로 가는 것은 cat 의 주소와 open 머리의 링크다.
  * 이름은 주소의 slug 와 제목 둘 다 통하고, 대소문자와 띄어쓰기와 밑줄은 가리지 않는다.
  * 한 줄에 여럿을 && || ; 로 이어 칠 수 있고, 명령은 앞의 것이 다 끝난 뒤에 하나씩 돈다.
+ * man(용어), fortune, tree, neofetch, guestbook, sl 은 terminal_more.js 에 있고 처음 칠 때 받는다.
+ * 명령이 되물을 것이 있으면 ask() 를 쓴다. 그동안 친 줄은 명령이 아니라 대답이 되고 기록에 남지 않는다.
  * 방문자가 친 글자와 받아 온 글은 모두 textContent 로만 넣는다.
  */
 (function () {
@@ -25,6 +27,11 @@
     ['cat 글', '미리보기와 글의 주소', 'cat post', 'a preview and the address of a post'],
     ['open 글', '글 전체를 여기서 읽습니다', 'open post', 'read the whole post in here'],
     ['find 낱말', '제목에서 찾습니다', 'find word', 'search the titles'],
+    ['man 용어', '용어의 뜻과 그 글', 'man term', 'what a term means and where'],
+    ['tree 글', '먼저 읽어야 할 글', 'tree post', 'what to read before a post'],
+    ['fortune', '아무 정의나 정리 하나', 'fortune', 'a definition or a theorem at random'],
+    ['guestbook', '방명록을 보고, write로 남깁니다', 'guestbook', 'read the guestbook, or write in it'],
+    ['neofetch', '이 블로그의 사양', 'neofetch', 'the specifications of this blog'],
     ['clear', '화면을 비웁니다', 'clear', 'empty the screen'],
     ['exit', '닫습니다. Esc도 됩니다', 'exit', 'close, Esc works too']
   ];
@@ -196,6 +203,7 @@
         var part = s.href ? el('a') : el('span', s.c);
         if (s.href) part.href = s.href;
         if (s.out) part.dataset.out = '';
+        if (s.run) part.dataset.run = s.run;
         if (s.c === 'frame' || s.c === 'dots') part.setAttribute('aria-hidden', 'true');
         if (s.pic) (s.pic.rows = s.pic.rows || [])[s.y] = part;
         row.appendChild(fill(part, s.t));
@@ -219,8 +227,8 @@
   var coarse = window.matchMedia('(pointer: coarse)'); // 화면 키보드를 쓰는 기기
   function promptText() { return '~' + (cwd ? '/' + cwd.name : '') + ' $'; }
   function refresh(top) {                          // top: 방금 친 줄. 결과가 길면 그 줄부터 보인다
-    prompt.textContent = promptText();
-    input.setAttribute('aria-label', say('명령, 지금 있는 곳은 ', 'Command, currently in ') + (cwd ? cwd.title : '/'));
+    prompt.textContent = asking ? asking.label : promptText();
+    input.setAttribute('aria-label', asking ? asking.label : say('명령, 지금 있는 곳은 ', 'Command, currently in ') + (cwd ? cwd.title : '/'));
     screen.scrollTop = screen.scrollHeight;
     if (top) screen.scrollTop = Math.min(screen.scrollTop, top.offsetTop - 14);
   }
@@ -258,7 +266,7 @@
   }
   function hasText(runs) { return runs.some(function (r) { return r.t.trim(); }); }
   function altOf(n) {
-    var img = n.tagName === 'IMG' ? n : n.querySelector('img:not(.ix-qr)'), named = n.matches('[aria-label]') ? n : n.querySelector('[aria-label]'), note = n.querySelector('figcaption');
+    var img = n.tagName === 'IMG' ? n : n.querySelector('img:not(.ix-qr img)'), named = n.matches('[aria-label]') ? n : n.querySelector('[aria-label]'), note = n.querySelector('figcaption');
     var text = ((note && note.textContent) || (img && img.alt) || (named && named.getAttribute('aria-label')) || '').trim();
     return /\s/.test(text) ? text.replace(/\s+/g, ' ') : text.replace(/_+/g, ' '); // torus_2D 는 이름, 'f_n(x) 와 띠' 는 글
   }
@@ -267,9 +275,9 @@
 
   // 그림 하나의 덩어리. from 에 원본을 달아 두고, ready() 가 글을 그리기 전에 plan 을 붙인다
   function figures(n) {
-    var images = n.tagName === 'P' ? n.querySelectorAll('img:not(.ix-qr)') : [n];
+    var images = n.tagName === 'P' ? n.querySelectorAll('img:not(.ix-qr img)') : [n];
     return Array.prototype.map.call(images, function (x) {
-      var img = x.tagName === 'IMG' ? x : x.querySelector('img:not(.ix-qr)'), sized = x.matches('.ix') ? x.querySelector('figure') || x : img || x;
+      var img = x.tagName === 'IMG' ? x : x.querySelector('img:not(.ix-qr img)'), sized = x.matches('.ix') ? x.querySelector('figure') || x : img || x;
       var width = /(?:^|;)\s*width:\s*([\d.]+)(em|%)/.exec(sized.getAttribute('style') || '') || /--ix-w:\s*([\d.]+)(em)/.exec(x.getAttribute('style') || '');
       return { kind: 'figure', text: altOf(x), from: { ix: x.dataset.ix, svg: x.querySelector('svg'), src: img && img.getAttribute('src'), ratio: !width ? 0.6 : Math.min(1, width[1] / (width[2] === '%' ? 100 : TEXT_EM)) } };
     });
@@ -506,6 +514,7 @@
   function follow(e) {
     var a = e.target.closest('a[href]');
     if (!a || 'out' in a.dataset || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+    if (a.dataset.run) { e.preventDefault(); if (!asking) run(a.dataset.run); return; } // 묻는 중에는 대답이 먼저다
     var parts = a.getAttribute('href').split('#'), url = parts[0].replace(/(\.html|\/)$/, ''), id = parts[1];
     try { id = id && decodeURIComponent(id); } catch (err) { /* 적힌 그대로 찾는다 */ }
     if (!url && id) {
@@ -613,7 +622,7 @@
     rm: function () { return fail(say('지우지 않았습니다. 지우면 되살리는 것도 제 일이 됩니다.', 'nothing was deleted. Restoring it would have been my job as well.')); },
     vim: function () { return fail(say('열지 않았습니다. 곧 나가는 법을 물으실 텐데, 그 대답까지 맡고 싶지는 않습니다.', 'I left it closed. You would soon ask how to get out, and I would rather not take that on too.')); },
     git: function () { return fail(say('커밋은 주인이 시킬 때만 합니다. 저도 그 규칙을 어겨서 좋을 것이 없었습니다.', 'I commit only when the owner says so. Breaking that rule has never improved my day.')); },
-    man: function (arg) {
+    man: function (arg, job) {
       var topic = plain(arg);
       if (!topic) return fail(say('무엇의 설명서 말씀입니까.', 'the manual for what?'));
       if (topic === 'marvin' || topic === '마빈') {
@@ -629,9 +638,57 @@
       }
       var row = HELP.filter(function (h) { return h[2].split(' ')[0] === arg; })[0];
       if (row) return draw(T.pairs([ko ? [row[0], row[1]] : [row[2], row[3]]], columns()));
-      return fail(say('그 설명서는 아무도 쓰지 않았습니다. 아마 제가 쓰게 될 겁니다.', 'nobody wrote that manual. I expect I will be asked to.'));
+      return more().then(function (m) { return m.man(arg, job); }, unread);
     }
   };
+
+  // ── 나중에 받는 명령 ──
+
+  var extra = null;
+  function more() {
+    return extra = extra || once('terminal_more.js').then(function () {
+      return window.TerminalMore({
+        LANG: LANG, T: T, say: say, el: el, print: print, paint: paint, put: put, fail: fail, marvin: marvin, missing: missing, refresh: refresh, columns: columns,
+        plain: plain, resolve: resolve, pathOf: pathOf, posts: everyPost, before: before, cutUp: cutUp, ready: ready, ask: ask,
+        unit: function () { return unit; }, math: function () { return M; },
+        loadMath: function () { return M ? Promise.resolve() : once('math_text.js').then(function () { M = M || window.MathText.create(window.KATEX_MACROS || {}, T.size); }); }
+      });
+    }).catch(function (e) { extra = null; throw e; });
+  }
+  function unread(e) {
+    console.warn('terminal', e);
+    return fail(say('그 명령을 받아 오지 못했습니다. 다시 쳐 보십시오.', 'that command could not be fetched. Try it again.'));
+  }
+  ['fortune', 'tree', 'neofetch', 'guestbook', 'sl'].forEach(function (name) {
+    COMMANDS[name] = function (arg, job) { return more().then(function (m) { return job.stop ? false : m[name](arg, job); }, unread); };
+  });
+
+  // 명령이 되묻는다. 대답은 약속으로 주고, Ctrl+C 면 null. secret 이면 친 것을 가린다
+  var asking = null;
+  function ask(label, option) {
+    return new Promise(function (done) {
+      asking = { label: label, secret: !!(option && option.secret), done: done };
+      input.type = asking.secret ? 'password' : 'text';
+      input.setAttribute('autocomplete', asking.secret ? 'new-password' : 'off');
+      hint();
+      refresh();
+    });
+  }
+  function answer(text) {
+    var was = asking;
+    asking = null;
+    input.value = '';
+    input.type = 'text';
+    input.setAttribute('autocomplete', 'off');
+    if (text !== null) {
+      var echo = el('p');
+      echo.appendChild(el('span', 'brass', was.label + ' '));
+      echo.appendChild(document.createTextNode(was.secret ? '****' : text));
+      log.appendChild(echo);
+    }
+    refresh();
+    was.done(text);
+  }
 
   var lost = 0;
   function echoed(text) {
@@ -726,6 +783,7 @@
     round++;
     now.stop = true;
     now.halt(false);
+    if (asking) answer(null);
   }
 
   // ── 자동완성 ──
@@ -746,12 +804,12 @@
   // 커서 앞의 글자에서 마지막 명령의 마지막 낱말을 채울 후보: { head: 그대로 둘 앞부분, stem: 채우던 것, names }
   function candidates(text) {
     var parts = cutLine(text), last = parts[parts.length - 1], before = text.slice(0, last.start), piece = last.text;
-    var m = /^(\s*(\S+)\s+)([\s\S]*)$/.exec(piece), stem, names = [];
+    var m = /^(\s*(tree)\s+-L\s*\d+\s+)([\s\S]*)$/i.exec(piece) || /^(\s*(\S+)\s+)([\s\S]*)$/.exec(piece), stem, names = [];
     if (!m) {
       stem = piece.trim();
       if (last.op === '|') names = ['grep'];
       else {
-        names = HELP.map(function (h) { return h[2].split(' ')[0]; }).concat('help', 'man');
+        names = HELP.map(function (h) { return h[2].split(' ')[0]; }).concat('help');
         // 도움말에 없는 것은 두 글자 이상 맞게 쳤을 때만 아는 척한다
         if (stem.length > 1 && !names.some(function (n) { return starts(n, stem); })) names = Object.keys(COMMANDS).concat(Object.keys(ALIAS));
       }
@@ -762,11 +820,22 @@
     command = Object.prototype.hasOwnProperty.call(ALIAS, command) ? ALIAS[command] : command;
     stem = arg.slice(cut);
     var got = { head: before + m[1] + arg.slice(0, cut), stem: stem, names: names, folder: arg.slice(quote.length, cut) };
-    if (command === 'man') {
-      got.names = HELP.map(function (h) { return h[2].split(' ')[0]; }).concat('marvin').filter(function (n) { return stem && starts(n, stem); });
+    if (command === 'guestbook') {
+      got.names = ['write', 'undo'].filter(function (n) { return stem && starts(n, stem); });
       return got;
     }
-    if (last.op === '|' || !/^(ls|cd|cat|open)$/.test(command)) return got;
+    if (command === 'man') {
+      got = { head: before + m[1], stem: arg };    // 용어에는 빗금이 들기도 하므로 자르지 않는다
+      if (!manual) {                               // 용어의 이름은 여기까지 쳤을 때 받는다
+        manual = true;
+        more().then(function (x) { return x.index().then(function () { manual = x; if (box.open) hint(); }); }).catch(function (e) { manual = null; console.warn('terminal', e); });
+      }
+      stem = arg;
+      got.names = HELP.map(function (h) { return h[2].split(' ')[0]; }).concat('marvin').concat(manual && manual.names ? manual.names() : []).filter(function (n) { return stem && starts(n, stem); });
+      got.names = got.names.filter(function (n, i) { return got.names.indexOf(n) === i; }).sort(function (a, b) { return a.length - b.length; });
+      return got;
+    }
+    if (last.op === '|' || !/^(ls|cd|cat|open|tree|fortune)$/.test(command)) return got;
     var inside = got.folder, at = inside ? resolve(inside) : { dir: command === 'cd' ? null : cwd };
     if (!at || at.post) return got;
     var posts = command === 'cd' ? [] : at.dir ? at.dir.posts : [];
@@ -783,7 +852,9 @@
     return got;
   }
 
+  var manual = null;                               // 용어 이름을 다 받으면 terminal_more.js 의 명령들
   function complete() {
+    if (asking) return;
     var at = input.selectionStart, text = input.value.slice(0, at), rest = input.value.slice(at), got = candidates(text);
     if (got.items && !got.stem && got.items.length > 1) { run('ls ' + (got.folder || '.')); return; } // 폴더 안을 통째로 묻는 셈이다
     if (!got.names.length) return;
@@ -801,7 +872,7 @@
   // 커서 뒤의 옅은 제안. 첫 후보의 나머지를 보이고, 한글을 조합하는 동안과 커서가 줄 끝이 아닐 때는 감춘다
   var ghost, offered = '', composing = false;
   function hint() {
-    var text = input.value, got = !composing && text && input.selectionStart === text.length && input.selectionEnd === text.length ? candidates(text) : null;
+    var text = input.value, got = !composing && !asking && text && input.selectionStart === text.length && input.selectionEnd === text.length ? candidates(text) : null;
     offered = got && got.stem && got.names.length ? got.names[0].slice(got.stem.length) : '';
     ghost.firstChild.textContent = offered ? text : '';
     ghost.lastChild.textContent = offered;
@@ -819,6 +890,7 @@
   try { past = JSON.parse(sessionStorage.getItem('terminal')) || []; } catch (e) { /* 저장소를 못 쓰면 이번 화면에서만 기억한다 */ }
 
   function recall(step) {
+    if (asking) return;
     if (cursor === past.length) draft = input.value;
     cursor = Math.max(0, Math.min(past.length, cursor + step));
     input.value = cursor === past.length ? draft : past[cursor];
@@ -826,6 +898,7 @@
   }
 
   function submit() {
+    if (asking) return answer(input.value);
     var text = input.value;
     input.value = '';
     if (text.trim() && text !== past[past.length - 1]) {

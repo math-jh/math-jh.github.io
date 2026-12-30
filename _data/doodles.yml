@@ -13,6 +13,9 @@
 # 새해(newyear)는 해마다 이야기를 더한다: 연말에 _includes/doodles/{ko,en}/newyear.md 맨 위에
 # 다음 해의 <div class="day__year" data-year="YYYY"> 를 하나 쓴다. 아직 오지 않은 해는 화면에
 # 나오지 않는다. 미리 보려면 ?date=01-01&year=YYYY.
+#
+# 블로그의 생일(birthday)도 같다. 8월 7일이 지나면 python3 scripts/doodles/birthday.py YYYY 가 내는
+# 정리 수로 {ko,en}/birthday.md 에 그해의 <div class="day__year"> 를 더한다. 촛불 수는 Doodle.js 가 센다.
 
 - id: newyear
   days: ["01-01"]
@@ -24,6 +27,21 @@
   width: 165
   ko: {day: "1월 14일", title: "세계 논리의 날"}
   en: {day: "January 14", title: "World Logic Day"}
+- id: hilbert
+  days: ["01-23"]
+  width: 174
+  ko: {day: "1월 23일", title: "다비트 힐베르트의 생일"}
+  en: {day: "January 23", title: "David Hilbert’s Birthday"}
+- id: dirichlet
+  days: ["02-13"]
+  width: 172
+  ko: {day: "2월 13일", title: "디리클레의 생일"}
+  en: {day: "February 13", title: "Dirichlet’s Birthday"}
+- id: cantor
+  days: ["03-03"]
+  width: 211
+  ko: {day: "3월 3일", title: "게오르크 칸토어의 생일"}
+  en: {day: "March 3", title: "Georg Cantor’s Birthday"}
 - id: pi
   days: ["03-14"]
   width: 225
@@ -35,17 +53,62 @@
   width: 163
   ko: {day: "3월 23일", title: "에미 뇌터의 생일"}
   en: {day: "March 23", title: "Emmy Noether’s Birthday"}
+- id: grothendieck
+  days: ["03-28"]
+  width: 164
+  ko: {day: "3월 28일", title: "알렉산더 그로텐디크의 생일"}
+  en: {day: "March 28", title: "Alexander Grothendieck’s Birthday"}
+- id: euler
+  days: ["04-15"]
+  width: 169
+  ko: {day: "4월 15일", title: "레온하르트 오일러의 생일"}
+  en: {day: "April 15", title: "Leonhard Euler’s Birthday"}
+- id: klein
+  days: ["04-25"]
+  width: 176
+  ko: {day: "4월 25일", title: "펠릭스 클라인의 생일"}
+  en: {day: "April 25", title: "Felix Klein’s Birthday"}
+- id: gauss
+  days: ["04-30"]
+  width: 172
+  ko: {day: "4월 30일", title: "카를 프리드리히 가우스의 생일"}
+  en: {day: "April 30", title: "Carl Friedrich Gauss’s Birthday"}
+- id: mirzakhani
+  days: ["05-12"]
+  width: 175
+  ko: {day: "5월 12일", title: "마리암 미르자하니의 생일"}
+  en: {day: "May 12", title: "Maryam Mirzakhani’s Birthday"}
 - id: galois
   days: ["05-29", "05-30"]
   width: 167
   band: true
   ko: {day: "5월 29일과 30일", title: "갈루아의 마지막 밤"}
   en: {day: "May 29 and 30", title: "Galois’s Last Night"}
+- id: pascal
+  days: ["06-19"]
+  width: 172
+  ko: {day: "6월 19일", title: "블레즈 파스칼의 생일"}
+  en: {day: "June 19", title: "Blaise Pascal’s Birthday"}
+- id: leibniz
+  days: ["07-01"]
+  width: 206
+  ko: {day: "7월 1일", title: "라이프니츠의 생일"}
+  en: {day: "July 1", title: "Leibniz’s Birthday"}
 - id: maclane
   days: ["08-04"]
   width: 218
   ko: {day: "8월 4일", title: "손더스 매클레인의 생일"}
   en: {day: "August 4", title: "Saunders Mac Lane’s Birthday"}
+- id: abel
+  days: ["08-05"]
+  width: 191
+  ko: {day: "8월 5일", title: "닐스 헨리크 아벨의 생일"}
+  en: {day: "August 5", title: "Niels Henrik Abel’s Birthday"}
+- id: birthday
+  days: ["08-07"]
+  width: 164
+  ko: {day: "8월 7일", title: "블로그의 생일"}
+  en: {day: "August 7", title: "The Blog’s Birthday"}
 - id: stokes
   days: ["08-13"]
   width: 180
@@ -67,6 +130,11 @@
   width: 190
   ko: {day: "11월 8일", title: "펠릭스 하우스도르프의 생일"}
   en: {day: "November 8", title: "Felix Hausdorff’s Birthday"}
+- id: mobius
+  days: ["11-17"]
+  width: 182
+  ko: {day: "11월 17일", title: "아우구스트 뫼비우스의 생일"}
+  en: {day: "November 17", title: "August Möbius’s Birthday"}
 - id: lie
   days: ["12-17"]
   width: 168

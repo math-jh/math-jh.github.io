@@ -6,11 +6,12 @@
 .ix-qr { display: none; } // 화면에서는 안 보인다
 
 @media print {
-  // 가운데 칸 = 그림(원래 폭), 오른쪽 칸 = QR. 그림이 넓으면 QR 자리(18mm)만큼만 줄어든다.
+  // 가운데 칸 = 그림(원래 폭), 오른쪽 칸 = QR. 그림이 넓으면 QR 자리만큼만 줄어든다.
   // 칸을 본문 폭 안에 두는 까닭: 본문 밖으로 나가면 브라우저가 문서 전체를 줄여 찍는다.
+  // QR 의 한 칸은 0.25mm: 600dpi 로 여섯 점, 휴대전화 카메라로 20cm 앞에서 읽히는 하한에 가깝다. 더 줄이지 말 것.
   .ix:has(> .ix-qr) {
     display: grid;
-    grid-template-columns: 1fr min(var(--ix-w, 100%), 100% - 18mm) minmax(18mm, 1fr);
+    grid-template-columns: 1fr min(var(--ix-w, 100%), 100% - 13mm) minmax(13mm, 1fr);
     max-width: none !important; // core.js 가 그림 폭으로 좁혀 둔 것을 푼다
     break-inside: avoid;
 
@@ -28,11 +29,16 @@
     grid-row: 1;
     align-self: end;
     justify-self: end;
-    width: 15mm;
-    height: 15mm;
-    margin: 0;
-    filter: none;
-    image-rendering: pixelated;
+    width: calc(var(--qr) * 0.25mm);
+    height: calc(var(--qr) * 0.25mm);
+
+    img {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      filter: none;
+      image-rendering: pixelated;
+    }
   }
 }
 

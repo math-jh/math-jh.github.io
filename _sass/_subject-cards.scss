@@ -69,6 +69,36 @@
   }
 }
 
+/* 과목을 묶은 PDF 로 가는 작은 버튼 — 히어로 오른쪽 아래 (page__hero.html) */
+.page__hero-book {
+  position: absolute;
+  right: 1.2em;
+  bottom: 1em;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.75em;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.72em;
+  line-height: 1.5;
+  text-decoration: none;
+
+  &[hidden] { display: none; }
+  .material-icons { font-size: 1.25em; }
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  @media print { display: none; }
+}
+
 .subject-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
