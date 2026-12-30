@@ -5769,3 +5769,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Chern_Classes_of_Singular_Varieties.md: 병기 필요 'constructible function' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Chern_Classes_of_Singular_Varieties.md: 병기 필요 'Chern–Schwartz–MacPherson class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Chern_Classes_of_Singular_Varieties.md: 병기 필요 'Milnor class' — 위키 ko 문서 '존 밀너' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-30 11:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Complete_Conics.md: 병기 필요 'complete conic' — 위키 ko 문서 '포물선' — 병기형 도출 필요
