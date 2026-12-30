@@ -25,8 +25,9 @@ WORD, LS = "BLACKBOX", 4.8  # LS: 글자 사이 (common.css 의 letter-spacing �
 ADV = {"B": .6505, "L": .6125, "A": .704, "C": .649, "K": .7005, "O": .716, "X": .712}
 
 KEYFRAMES = {
-    # 칸토어: 로고가 둘, 넷, 여덟으로 갈라진다
-    "split": "0%{transform:translateX(var(--a))}30%,36%{transform:translateX(var(--b))}64%,70%{transform:translateX(var(--c))}100%{transform:none}",
+    # 칸토어: 줄이 하나씩 아래에서 올라오며 위에 쌓인 것을 민다
+    "push-up": "0%{transform:translateY(var(--p0));animation-timing-function:ease-out}17%,28%{transform:translateY(var(--p1));animation-timing-function:ease-out}"
+               "45%,55%{transform:translateY(var(--p2));animation-timing-function:ease-out}72%,83%{transform:translateY(var(--p3));animation-timing-function:ease-out}100%{transform:none}",
     "in": "from{opacity:0}to{opacity:1}",
     "out": "from{opacity:1}to{opacity:0}",
     "flip": "from{transform:rotate(0deg)}to{transform:rotate(180deg)}",
@@ -424,28 +425,23 @@ def dirichlet(s):
 
 # ── 3월 3일 칸토어의 생일: 가운데 1/3 을 지워 나간다 ─────────────────────
 def cantor(s):
-    # 글자가 2³개라 로고가 둘, 넷, 여덟으로 갈라지고, 글자마다 막대가 이어서 갈라진다
-    fs, cell, gaps, base, top, gap, bar, h = (24, 17.6, (32, 11, 4), 36, 45, 5.6, 2.3, 70) if s == 1 else (15, 11, (11, 5, 2), 26, 32.5, 4.2, 1.6, 50)
-    lefts = [i*cell + (i >> 2)*gaps[0] + ((i >> 1) - (i >> 2))*gaps[1] + ((i + 1)//2)*gaps[2] for i in range(8)]
-    total = lefts[7] + cell
-    xs, tight = glyph_x(fs)
-    shut = [(total - tight)/2 + x + ADV[c]*fs/2 for x, c in zip(xs, WORD)]
-    mid = [x + cell/2 for x in lefts]
-
-    def moved(i, size):
-        """size 글자짜리 덩어리로만 갈라졌을 때 i 번째 글자가 제자리에서 떨어진 거리."""
-        k = i//size*size
-        return shut[i] - sum(shut[k:k + size])/size + sum(mid[k:k + size])/size - mid[i]
-    out = ""
-    for i, c in enumerate(WORD):
-        a, b, d = (moved(i, n) for n in (8, 4, 2))
-        out += (f'<g class="dd-mv" style="--a:{a:.1f}px;--b:{b:.1f}px;--c:{d:.1f}px;animation:dd-split 2.4s .4s ease-in-out both">'
-                f'{text(c, mid[i], base, fs)}</g>')
-    parts = [(x, x + cell) for x in lefts]
-    for k in range(4 if s == 1 else 3):
-        d = "".join(f"M{a:.2f} {top + k*gap:.1f}h{b - a:.2f}v{bar}h{a - b:.2f}z" for a, b in parts)
-        out += f'<path d="{d}" fill="{BR}" {mv("in", 2.7 + .4*k, .4)}/>'
+    # 평소 로고에서 시작해, 1/3 크기의 로고 둘이 아래에서 올라오며 위로 민다. 그다음은 글자가 너무 작아서
+    # 굵은 선으로 잇는다. 줄이 늘 때마다 쌓인 것 전체가 가운데에 오도록 한 번에 밀려 올라간다
+    fs, base, small, top, gap, bar, h = (24, 29, 43, 48.6, 5.6, 2.7, 70) if s == 1 else (15, 21, 30.6, 34.6, 4.3, 2, 50)
+    xs, total = glyph_x(fs)
+    logo = "".join(text(c, x + ADV[c]*fs/2, 0, fs) for x, c in zip(xs, WORD))
+    third = [(0, total/3), (total*2/3, total)]
+    pair = "".join(f'<g transform="translate({a:.2f} {small}) scale({1/3:.5f})">{logo.replace(IV, BR)}</g>' for a, _ in third)
+    rows, parts, foot = [pair], third, [base, small]
+    for k in range(3):
         parts = [q for a, b in parts for q in ((a, a + (b - a)/3), (b - (b - a)/3, b))]
+        d = "".join(f"M{a:.2f} {top + k*gap:.1f}h{b - a:.2f}v{bar}h{a - b:.2f}z" for a, b in parts)
+        rows.append(f'<path d="{d}" fill="{BR}"/>')
+        foot.append(top + k*gap + bar)
+    out = f'<g transform="translate(0 {base})">{logo}</g>'
+    out += "".join(f'<g {mv("in", .7 + .8*k, .2)}>{row}</g>' for k, row in enumerate(rows))
+    low = ";".join(f"--p{k}:{(foot[-1] - y)/2:.1f}px" for k, y in enumerate(foot[:-1]))
+    out = f'<g class="dd-mv" style="{low};animation:dd-push-up 2.9s .7s both">{out}</g>'
     return svg(total, (0, 0, round(total, 1), h), out, "display:block")
 
 

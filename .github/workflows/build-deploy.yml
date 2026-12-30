@@ -86,6 +86,44 @@ jobs:
       - name: Run Pagefind indexing
         run: npx pagefind --site _site
 
+      # 과목별 PDF (scripts/book/README.md). 내용이 그대로인 책은 지난 배포에서 남긴 것을 쓰고
+      # 바뀐 책만 만든다. 캐시가 없으면 배포된 사이트에서 받는다. 만드는 시간(--budget, 분)을
+      # 넘긴 책은 옛것으로 두고 다음 배포에서 만든다. 책 때문에 배포가 막히지는 않는다.
+      # 문장부호와 §, ⁋는 웹 글꼴에 없어 시스템 글꼴로 그려지므로 Pi 와 같은 글꼴을 먼저 깐다.
+      - name: Restore books
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: .books
+          key: books-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: books-
+
+      - name: Make books
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          budget=10
+          sudo apt-get install -y fonts-croscore fonts-dejavu-core fonts-roboto-unhinted || budget=-1   # 새로 만들지 않고 옛 책만 놓는다
+          node scripts/book/make-books.mjs --site _site --reuse .books,https://math-jh.com/assets/books --jobs 3 --budget $budget
+
+      - name: Show book buttons
+        id: books
+        continue-on-error: true
+        run: |
+          node scripts/book/show-buttons.mjs _site || true
+          if ! cmp -s .books/manifest.json _site/assets/books/manifest.json; then
+            rm -rf .books && cp -r _site/assets/books .books
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save books
+        if: steps.books.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .books
+          key: books-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

@@ -39,7 +39,7 @@
   en: {day: "February 13", title: "Dirichlet’s Birthday"}
 - id: cantor
   days: ["03-03"]
-  width: 211
+  width: 163
   ko: {day: "3월 3일", title: "게오르크 칸토어의 생일"}
   en: {day: "March 3", title: "Georg Cantor’s Birthday"}
 - id: pi
