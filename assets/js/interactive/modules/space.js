@@ -592,7 +592,8 @@ export default {
     },
   },
 
-  // 브라우저 (core.js 가 부른다): 그림의 빈 곳을 끌어 돌린다. 세로로 미는 손가락은 그대로 스크롤이다 (touch-action: pan-y).
+  // 브라우저 (core.js 가 부른다): 그림의 빈 곳을 끌어 돌린다. 마우스는 바로 돌리고, 손가락은 한 번 톡 눌러 켠 뒤에만 돌린다 —
+  // 켜기 전에는 어느 쪽으로 밀어도 페이지 스크롤이고, 켠 뒤에는 어느 쪽으로 밀어도 회전이다. 다시 톡 누르거나 그림 바깥에 손을 대면 꺼진다.
   mount({ model, state, svg, stage, figure, handleG, frame, set, ko }) {
     const names = model.shared.orbit;
     if (!names) return;
@@ -612,20 +613,36 @@ export default {
     handleG.prepend(area); // 다른 손잡이가 있으면 그 아래에
     say();
     figure.querySelector('.ix-reset')?.addEventListener('click', say);
-    let last = null;
+    let last = null, held = false, byTouch = false;
+    // 켠 동안 한 손가락은 스크롤로 넘기지 않는다. touch-action 만으로는 iOS 의 svg 에서 믿기 어렵다. 두 손가락(확대)은 둔다
+    const block = (e) => { if (e.touches.length === 1 && e.cancelable) e.preventDefault(); };
+    const outside = (e) => { if (!figure.contains(e.target)) hold(false); };
+    const hold = (on) => {
+      if (on === held) return;
+      held = on;
+      stage.classList.toggle('ix-held', on);
+      stage[on ? 'addEventListener' : 'removeEventListener']('touchmove', block, { passive: false });
+      document[on ? 'addEventListener' : 'removeEventListener']('pointerdown', outside, true);
+    };
+    // click 은 손가락이 거의 움직이지 않았을 때만 온다 (스크롤이나 회전 뒤에는 오지 않거나 moved 가 막는다)
+    let moved = false;
+    area.addEventListener('click', () => { if (byTouch && !moved) hold(!held); });
     area.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || last) return;
-      last = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.pointerType !== 'touch' };
+      byTouch = e.pointerType === 'touch';
+      moved = false;
+      if (byTouch && !held) return;
+      last = { id: e.pointerId, x: e.clientX, y: e.clientY, on: !byTouch };
       area.setPointerCapture(e.pointerId);
       stage.classList.add('ix-turning');
       if (e.pointerType === 'mouse') e.preventDefault(); // 글자 선택을 막는다
     });
     area.addEventListener('pointermove', (e) => {
       if (last?.id !== e.pointerId) return;
-      // 손가락은 가로로 움직이기 시작한 뒤에만 돌린다. 세로로 밀면 브라우저가 스크롤로 가져가는데, 그 사이에 그림이 기울지 않게
+      // 톡 누르는 손가락의 떨림으로 그림이 돌지 않게, 6px 넘게 움직인 뒤부터 돌린다
       if (!last.on) {
-        const dx = Math.abs(e.clientX - last.x);
-        if (dx < 6 || dx < Math.abs(e.clientY - last.y)) return;
+        if (Math.hypot(e.clientX - last.x, e.clientY - last.y) < 6) return;
+        moved = true;
         last = { id: e.pointerId, x: e.clientX, y: e.clientY, on: true };
         return;
       }
@@ -649,5 +666,12 @@ export default {
     hint.setAttribute('aria-hidden', 'true');
     hint.innerHTML = "<svg viewBox='0 0 20 20'><path d='M10 2V18' stroke='currentColor' stroke-width='1' stroke-dasharray='2 2' fill='none'/><path d='M14.5 7.2C17 7.9 18.4 9 18.4 10.2C18.4 12.4 14.6 14 10 14S1.6 12.4 1.6 10.2C1.6 8.6 3.4 7.4 6.2 6.8' stroke='currentColor' stroke-width='1.2' fill='none'/><path d='M9.4 6.3L4.6 4.9L6.2 6.8L5.3 9.2Z' fill='currentColor'/></svg>";
     figure.appendChild(hint);
+    // 손가락으로 쓰는 기기에서만 (_interactive.scss): 눌러서 켠다는 표시. 처음 상태이고 꺼져 있을 때 그림 가운데에 옅게 얹는다.
+    // 모양은 Material Symbols 의 touch_app (Apache 2.0)
+    const tap = document.createElement('span');
+    tap.className = 'ix-tap-hint';
+    tap.setAttribute('aria-hidden', 'true');
+    tap.innerHTML = "<svg viewBox='0 0 24 24'><path fill='currentColor' d='M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z'/></svg>";
+    stage.appendChild(tap);
   },
 };

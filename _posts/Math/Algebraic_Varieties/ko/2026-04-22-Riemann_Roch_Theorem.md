@@ -222,7 +222,7 @@ $$\varphi_{K_C}:C\rightarrow \mathbb{P}^1$$
 
 위의 예시에서 살펴 본 $g=2$의 canonical map $\varphi_{K_C}: C \rightarrow \mathbb{P}^1$은 2:1 branched covering이었다. $\mathbb{K}=\mathbb{C}$일 때 branch point의 개수를 $b$라 하면, branch point 위에서는 두 점이 하나로 겹치므로 Euler characteristic을 비교하여 $2-2g=2\cdot 2-b$, 즉 $b=6$을 얻는다. 따라서 $C$는 여섯 개의 Weierstrass point를 갖는다.
 
-{% diagram Math/Algebraic_Varieties/Riemann_Roch_Theorem-1.svg width="26.63em" alt="genus 2 curve의 canonical map과 여섯 Weierstrass point" %}
+{% interactive Math/Algebraic_Varieties/Riemann_Roch_Theorem-1 width="26.63em" alt="genus 2 curve의 canonical map과 여섯 Weierstrass point" %}
 
 더 일반적으로, 우리는 genus $g \ge 2$인 curve 중 $\mathbb{P}^1$로의 degree 2 covering이 존재하는 것을 *hyperelliptic curve<sub>초타원곡선</sub>*라 부르고, 그렇지 않은 경우를 *non-hyperelliptic curve*라 한다. 관례적으로 genus $0,1$인 경우는 hyperelliptic curve에서 제외하는 것에 유의하자.
 

@@ -222,7 +222,7 @@ Next, we apply Riemann–Roch to the multiples $D=d\cdot p$ of a point $p$ to se
 
 The canonical map $\varphi_{K_C}: C \rightarrow \mathbb{P}^1$ for $g=2$ in the example above is a 2:1 branched covering. When $\mathbb{K}=\mathbb{C}$, let $b$ be the number of branch points. Since the two points over a branch point collapse into one, comparing Euler characteristics gives $2-2g=2\cdot 2-b$, that is, $b=6$. Hence $C$ has six Weierstrass points.
 
-{% diagram Math/Algebraic_Varieties/Riemann_Roch_Theorem-1.svg width="26.63em" alt="The canonical map of a genus 2 curve and its six Weierstrass points" %}
+{% interactive Math/Algebraic_Varieties/Riemann_Roch_Theorem-1 width="26.63em" alt="The canonical map of a genus 2 curve and its six Weierstrass points" %}
 
 More generally, a curve of genus $g \ge 2$ is called a *hyperelliptic curve* if it admits a degree 2 covering of $\mathbb{P}^1$, and a *non-hyperelliptic curve* otherwise. Note that curves of genus $0,1$ are by convention not considered hyperelliptic.
 

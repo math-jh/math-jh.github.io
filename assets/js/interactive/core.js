@@ -9,6 +9,28 @@ import { compileSpec, initialState, render, makeFrame, clipDefs, snap, formatPar
 
 const MODULE_RE = /^[a-z][a-z0-9_]*$/;
 const SVG_NS = 'http://www.w3.org/2000/svg';
+// iOS 의 range 는 손잡이를 정확히 잡아야만 움직인다. 줄의 어디를 잡고 가로로 밀어도 민 만큼 움직이게 한다
+// (세로로 밀면 touch-action: pan-y 라 스크롤이 되고 pointercancel 이 온다). 손잡이를 잡았을 때 브라우저가 내는 값과 같다.
+const IOS = typeof CSS !== 'undefined' && CSS.supports?.('-webkit-touch-callout', 'none');
+function dragTrack(input) {
+  let from = null;
+  input.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') from = { id: e.pointerId, x: e.clientX, y: e.clientY, v: Number(input.value), on: false };
+  });
+  input.addEventListener('pointermove', (e) => {
+    if (from?.id !== e.pointerId) return;
+    const dx = e.clientX - from.x;
+    if (!from.on) {
+      if (Math.abs(dx) < 4 || Math.abs(dx) < Math.abs(e.clientY - from.y)) return;
+      from.on = true;
+    }
+    const thumb = 1.2 * parseFloat(getComputedStyle(input).fontSize); // _interactive.scss 의 $ix-thumb-touch
+    input.value = from.v + dx * (input.max - input.min) / Math.max(1, input.clientWidth - thumb);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  for (const t of ['pointerup', 'pointercancel']) input.addEventListener(t, (e) => { if (from?.id === e.pointerId) from = null; });
+}
+
 const modCache = new Map();
 
 function loadModule(name) {
@@ -241,6 +263,7 @@ async function mount(root) {
     input.value = state[p.name];
     input.setAttribute('aria-label', p.name);
     input.addEventListener('input', () => { player.stop(); player.fresh = false; set(p, Number(input.value)); });
+    if (IOS) dragTrack(input);
     const out = document.createElement('output');
     out.className = 'ix-value';
     // 숫자 칸은 가장 긴 값의 폭으로 고정한다 (3 → 12 처럼 자릿수가 바뀌어도 줄이 흔들리지 않게)

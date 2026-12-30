@@ -142,6 +142,7 @@
 
 $ix-track: mix($text-color, $background-color, 25%);
 $ix-thumb: 0.8em;
+$ix-thumb-touch: 1.2em;
 
 .ix-slider {
   display: inline-flex;
@@ -162,6 +163,7 @@ $ix-thumb: 0.8em;
     box-shadow: none; // 테마의 일반 input 상자 꾸밈을 지운다
     background: transparent;
     cursor: pointer;
+    touch-action: pan-y; // 가로로 미는 손가락은 슬라이더, 세로는 스크롤
 
     &:focus { outline: none; }
 
@@ -204,6 +206,17 @@ $ix-thumb: 0.8em;
     }
     &:active::-moz-range-thumb,
     &:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px $diag-accent1; }
+
+    // 손가락으로 쓰는 기기: 손잡이와 누를 수 있는 높이를 키운다
+    @media (pointer: coarse) {
+      height: 2.4em;
+      &::-webkit-slider-thumb {
+        width: $ix-thumb-touch;
+        height: $ix-thumb-touch;
+        margin-top: calc((2px - #{$ix-thumb-touch}) / 2);
+      }
+      &::-moz-range-thumb { width: $ix-thumb-touch; height: $ix-thumb-touch; }
+    }
   }
 }
 
@@ -263,9 +276,18 @@ $ix-thumb: 0.8em;
   .ix-reset { display: none; }
 }
 
-// 3차원 그림 (modules/space.js): 빈 곳을 끌어 돌린다. 세로로 미는 손가락은 페이지 스크롤로 넘긴다.
+// 3차원 그림 (modules/space.js): 빈 곳을 끌어 돌린다. 손가락은 톡 눌러 켠 동안(.ix-held)에만 돌리고, 그 밖에는 페이지 스크롤이다.
 // 확대는 막지 않는다. svg 요소의 touch-action 은 iOS 에서 믿기 어려워 바깥 상자에 준다.
-.ix-turn { touch-action: pan-y pinch-zoom; }
+.ix-turn {
+  border-radius: 0.3em;
+  -webkit-tap-highlight-color: transparent;
+}
+.ix-held {
+  touch-action: pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 0 0 1px mix($diag-accent1, $background-color, 45%);
+}
 .ix-orbit {
   cursor: grab;
   outline: none;
@@ -285,8 +307,25 @@ $ix-thumb: 0.8em;
   .ix-reset:not([hidden]) ~ & { display: none; }
   .ix-live figure.diagram & svg { fill: none; }
 }
+// 톡 누르라는 손가락 표시: 손가락으로 쓰는 기기에서, 처음 상태이고 꺼져 있을 때만 그림 가운데에
+.ix-tap-hint {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.6em;
+  height: 3.6em;
+  transform: translate(-50%, -50%);
+  color: $text-color;
+  opacity: 0.16;
+  pointer-events: none;
+  @media (hover: none) and (pointer: coarse) { display: block; }
+  .ix-held > &,
+  figure:has(> .ix-reset:not([hidden])) & { display: none; }
+}
 @media print {
-  .ix-turn-hint { display: none; }
+  .ix-turn-hint,
+  .ix-tap-hint { display: none; }
   // 뒤의 선을 끊는 테(gap)는 화면 배경색이다. 종이는 희므로 희게
   .ix-live figure.diagram .ix-scene [stroke='#fff'] { stroke: #fff; }
 }
