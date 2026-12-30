@@ -9,22 +9,38 @@ let:
   c: -1.3
   h(t): -0.44 + 0.066 * t
 draw:
+  # 색칠하는 구간 [0.5, 1] 은 빼고 그린다. 겹쳐 두면 gap 의 앞뒤 판정이 색을 토막낸다
   - curve3: [sin(t), -cos(t), c]
-    over: [t, 0, 2 * pi]
+    over: [t, 1, 0.5 + 2 * pi]
+    samples: 120
     width: 2
+    gap: 2.5
   - curve3: [sin(t), -cos(t), h(t)]
-    over: [t, 0, 8 * pi]
-    samples: 400
+    over: [t, 0, 0.5]
     width: 1.8
+    gap: 2.5
+  - curve3: ['sin(t)', '-cos(t)', 'h(t + 2 * pi * j)']
+    over: [t, 1, 0.5 + 2 * pi]
+    for: [j, 0, 2]
+    samples: 120
+    width: 1.8
+    gap: 2.5
+  - curve3: [sin(t), -cos(t), h(t)]
+    over: [t, 1 + 6 * pi, 8 * pi]
+    samples: 120
+    width: 1.8
+    gap: 2.5
   - curve3: [sin(t), -cos(t), c]
     over: [t, 0.5, 1]
     style: accent
     width: 4.5
+    gap: 2.5
   - curve3: ['sin(t)', '-cos(t)', 'h(t + 2 * pi * j)']
     over: [t, 0.5, 1]
     for: [j, 0, 3]
     style: accent
     width: 4.5
+    gap: 2.5
   - { text3: 'U', at: [sin(0.75), -cos(0.75), c], pos: below, style: accent }
   - { text: 'E', at: [1.5, -0.13] }
   - { text: 'B', at: [1.5, -0.95] }
