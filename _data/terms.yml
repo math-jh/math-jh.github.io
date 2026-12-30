@@ -3856,6 +3856,8 @@ C:
   defs:
   - label: '[대수다양체] §사영다양체'
     url: /ko/math/algebraic_varieties/projective_varieties
+  - label: '[교차이론] §Cone과 Segre class'
+    url: /ko/math/intersection_theory/cones_and_segre_classes
 - id: conformal
   en: conformal
   ko: 등각
@@ -14050,6 +14052,8 @@ M:
     url: /ko/math/lie_theory/highest_weight_modules
   - label: '[대수곡면] §Blowup과 교차수'
     url: /ko/math/algebraic_surfaces/blowups_and_intersection_numbers
+  - label: '[교차이론] §Cone과 Segre class'
+    url: /ko/math/intersection_theory/cones_and_segre_classes
 - id: multivalued_function
   en: multivalued function
   ko: 다가함수
@@ -16692,6 +16696,13 @@ P:
   defs:
   - label: '[대수적 위상수학] §사영다발과 Leray–Hirsch 정리'
     url: /ko/math/algebraic_topology/projective_bundles
+- id: projective_completion
+  en: projective completion
+  ko: 사영적 완비
+  primary: en
+  defs:
+  - label: '[교차이론] §Cone과 Segre class'
+    url: /ko/math/intersection_theory/cones_and_segre_classes#def1
 - id: projective_cover
   en: projective cover
   ko: 사영 덮개

@@ -21,7 +21,7 @@ published: false
 Scheme $X$ 위의 quasi-coherent graded $\mathcal{O}_X$-algebra $\mathcal{A}^\bullet=\bigoplus_{d\geq0}\mathcal{A}^d$가 $\mathcal{A}^0=\mathcal{O}_X$를 만족하고, $\mathcal{A}^1$이 coherent이며 $\mathcal{A}^\bullet$이 $\mathcal{A}^1$로 생성된다 하자. 
 
 ::: 정의 1
-위와 같은 $\mathcal{A}^\bullet$에 대하여 $p:C=\rSpec_X(\mathcal{A}^\bullet)\rightarrow X$를 $X$ 위의 *cone<sub>뿔</sub>*이라 부른다. 또 $C$의 *projective cone*과 *projective completion*을 각각 
+위와 같은 $\mathcal{A}^\bullet$에 대하여 $p:C=\rSpec_X(\mathcal{A}^\bullet)\rightarrow X$를 $X$ 위의 *cone<sub>뿔</sub>*이라 부른다. 또 $C$의 *projective cone*과 *projective completion<sub>사영적 완비</sub>*을 각각 
 
 $$\mathbb{P}(C)=\rProj_X(\mathcal{A}^\bullet),\qquad q:\mathbb{P}(C\oplus1)=\rProj_X(\mathcal{A}^\bullet[\z])\rightarrow X$$
 
