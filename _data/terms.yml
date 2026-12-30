@@ -2150,7 +2150,7 @@ C:
     url: /ko/math/analysis/compactness
 - id: cap_product
   en: cap product
-  ko: 교적
+  ko: 교곱
   primary: en
   defs:
   - label: '[대수적 위상수학] §합곱'
@@ -7713,7 +7713,7 @@ F:
   - label: '[위상수학] §위상공간의 다른 정의들'
     url: /ko/math/topology/equivalent_formulations_of_topology
 - id: fréchet_space
-  en: fréchet space
+  en: Fréchet space
   ko: 프레셰 공간
   primary: en
   defs:
@@ -9316,14 +9316,14 @@ H:
   - label: '[스킴] §스킴의 층 코호몰로지'
     url: /ko/math/scheme_theory/sheaf_cohomology_of_schemes
 - id: hilbert-samuel_function
-  en: Hilbert-samuel function
+  en: Hilbert-Samuel function
   ko: 힐베르트-사무엘 함수
   primary: en
   defs:
   - label: '[가환대수학] §힐베르트-사무엘 함수'
     url: /ko/math/commutative_algebra/hilbert-samuel_function
 - id: hilbert-samuel_polynomial
-  en: Hilbert-samuel polynomial
+  en: Hilbert-Samuel polynomial
   ko: 힐베르트-사무엘 다항식
   primary: en
   defs:
@@ -12483,7 +12483,7 @@ L:
   - label: '[해석학] §상극한과 하극한'
     url: /ko/math/analysis/limsup_and_liminf
 - id: lindelöf
-  en: lindelöf
+  en: Lindelöf
   ko: 린델뢰프
   primary: en
   defs:
@@ -14488,7 +14488,7 @@ N:
     id: artinian
 - id: noetherian_ring
   en: Noetherian ring
-  ko: 뇌더환
+  ko: 뇌터환
   primary: en
   defs:
   - label: '[가환대수학] §기본 개념들'
@@ -15290,7 +15290,7 @@ O:
     url: /ko/math/manifolds/manifolds_with_boundary
 - id: orthogonal
   en: orthogonal
-  ko: 작교
+  ko: 직교
   primary: en
   defs:
   - label: '[미적분학] §곡선과 벡터함수'
@@ -16949,7 +16949,7 @@ P:
   - label: '[위상수학] §준층'
     url: /ko/math/topology/presheaves
 - id: pythagorean_triple
-  en: pythagorean triple
+  en: Pythagorean triple
   ko: 피타고라스 세 쌍
   primary: ko
   defs:

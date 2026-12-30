@@ -4,7 +4,9 @@
 #       meaning(terms.yml primary 우선)·defs[{label("§글제목"),url}]}. 카테고리 순서는
 #       _data/categories.yml subjects 순서. 손으로 고친다. 초안에만 있는 기호는
 #       _plugins/notation_index.rb 가 빌드 때 뺀다. 새 기호와 정의 글은
-#       scripts/term-extraction/notation_extract_worker.py 가 더한다 (기존 행은 안 고친다).
+#       scripts/term-extraction/notation_extract_worker.py 가 더한다 (추출은 기존 행을 안 고치고,
+#       그 끝의 index_verify.py 가 새로 생기거나 바뀐 행의 뜻과 앵커만 고친다). 빼는 기호는
+#       같은 폴더의 notation_skip.yml 에도 적는다.
 - category: calculus
   title: 미적분학
   items:
@@ -16,7 +18,7 @@
     - label: §유향집합
       url: /ko/math/set_theory/directed_set
   - symbol: (a_n)
-    meaning: 점열
+    meaning: 수열
     defs:
     - label: §수열의 극한
       url: /ko/math/calculus/sequences
@@ -158,8 +160,8 @@
     defs:
     - label: §다변수함수와 편미분
       url: /ko/math/calculus/partial_derivatives
-  - symbol: \li(x)
-    meaning: 적분로그
+  - symbol: \mathrm{Li}(x)
+    meaning: 로그적분
     defs:
     - label: §미적분의 기본정리
       url: /ko/math/calculus/fundamental_theorem_of_calculus
@@ -169,7 +171,7 @@
     - label: §미분법
       url: /ko/math/calculus/differentiation_rules
   - symbol: \mathop{dx}
-    meaning: differential
+    meaning: 적분변수의 표시
     defs:
     - label: §적분
       url: /ko/math/calculus/integration
@@ -184,7 +186,7 @@
     - label: §벡터장
       url: /ko/math/calculus/vector_fields
   - symbol: \oint_C
-    meaning: 경로적분
+    meaning: 닫힌곡선 위의 선적분
     defs:
     - label: §선적분
       url: /ko/math/calculus/line_integrals
@@ -1086,8 +1088,6 @@
     defs:
     - label: §모노이드 범주
       url: /ko/math/category_theory/monoidal_categories
-    - label: §하우스도르프 공간
-      url: /ko/math/topology/Hausdorff_spaces#lem5
   - symbol: \End_\mathcal{A}(A)
     meaning: endomorphism monoid
     defs:
@@ -1809,8 +1809,6 @@
       url: /ko/math/algebraic_structures/rings
     - label: §쌍대공간
       url: /ko/math/multilinear_algebra/dual_spaces
-    - label: §중국인의 나머지정리
-      url: /ko/math/ring_theory/chinese_remainder_theorem#prop7
   - symbol: Z(E)
     meaning: center
     defs:
@@ -2102,7 +2100,7 @@
     - label: §대칭텐서
       url: /ko/math/multilinear_algebra/symmetric_tensors#def3
   - symbol: \Sym(u)
-    meaning: symmetric power
+    meaning: $u$가 유도하는 $\Sym(M)$에서 $\Sym(N)$으로의 homomorphism
     defs:
     - label: §대칭텐서
       url: /ko/math/multilinear_algebra/symmetric_tensors
@@ -2387,7 +2385,7 @@
     - label: §유도함자
       url: /ko/math/homological_algebra/derived_functors#def4
   - symbol: '[n]'
-    meaning: $\{1,\ldots,n\}$
+    meaning: complex를 $n$칸 이동시키는 shift functor
     defs:
     - label: §유도범주
       url: /ko/math/homological_algebra/derived_categories
@@ -2750,6 +2748,11 @@
     defs:
     - label: §고유사상
       url: /ko/math/topology/proper_maps
+  - symbol: \Delta_X
+    meaning: $X\times X$의 diagonal
+    defs:
+    - label: §하우스도르프 공간
+      url: /ko/math/topology/Hausdorff_spaces#lem5
   - symbol: \ext A
     meaning: exterior
     defs:
@@ -2951,7 +2954,7 @@
 - category: algebraic_topology
   title: 대수적 위상수학
   conventions:
-  - symbol: \mathscr{L}
+  - symbol: \mathcal{L}
     meaning: local coefficient system
     defs:
     - label: §푸앵카레 쌍대성
@@ -3084,8 +3087,6 @@
     defs:
     - label: §합곱
       url: /ko/math/algebraic_topology/cup_products
-    - label: §저우 군
-      url: /ko/math/algebraic_varieties/chow_groups
   - symbol: F_\bullet
     meaning: 완전 깃발
     defs:
@@ -3315,7 +3316,7 @@
     - label: §접공간
       url: /ko/math/manifolds/tangent_space
   - symbol: \mathcal{C}^\infty_{M,p}
-    meaning: 점 $p$에서의 stalk (germ들의 환), 혼동 없을 때
+    meaning: 점 $p$에서의 stalk (germ들의 환)
     defs:
     - label: §접공간
       url: /ko/math/manifolds/tangent_space
@@ -3366,8 +3367,6 @@
     defs:
     - label: §미분사상
       url: /ko/math/manifolds/differentials
-    - label: §미분형식
-      url: /ko/math/manifolds/differential_forms
   - symbol: \mathbf{f}
     meaning: 함수 $f$의 germ(equivalence class)을 굵은 글씨로 표기
     defs:
@@ -3375,6 +3374,11 @@
       url: /ko/math/manifolds/tangent_space
     - label: §여접공간
       url: /ko/math/manifolds/cotangent_space
+  - symbol: F^\ast
+    meaning: $C^\infty$ 함수 $F$가 유도하는 differential form의 pullback
+    defs:
+    - label: §미분형식
+      url: /ko/math/manifolds/differential_forms
   - symbol: \frac{\partial}{\partial x^i}\bigg\vert_p
     meaning: $x^i$ 방향 방향도함수
     defs:
@@ -3626,7 +3630,7 @@
     - label: §Bruhat decomposition
       url: /ko/math/lie_theory/bruhat_decomposition
   - symbol: \leq
-    meaning: Weyl group 위의 브루하 순서
+    meaning: Weyl group 위의 Bruhat order
     defs:
     - label: §Bruhat decomposition
       url: /ko/math/lie_theory/bruhat_decomposition
@@ -3858,7 +3862,7 @@
     - label: §저우 군
       url: /ko/math/algebraic_varieties/chow_groups
   - symbol: \cl
-    meaning: 순환 특성류 사상
+    meaning: cycle class map
     defs:
     - label: §저우 군
       url: /ko/math/algebraic_varieties/chow_groups
@@ -3953,6 +3957,11 @@
       url: /ko/math/algebraic_varieties/serre_duality
   - symbol: f_\ast
     meaning: pushforward
+    defs:
+    - label: §저우 군
+      url: /ko/math/algebraic_varieties/chow_groups
+  - symbol: f^\ast
+    meaning: flat morphism $f$가 Chow group에서 유도하는 pullback
     defs:
     - label: §저우 군
       url: /ko/math/algebraic_varieties/chow_groups
@@ -4126,8 +4135,6 @@
     defs:
     - label: §준사영다양체
       url: /ko/math/algebraic_varieties/quasi_projective_varieties
-    - label: §아핀스킴
-      url: /ko/math/scheme_theory/affine_schemes#def1
   - symbol: \mathcal{O}_{X,x}
     meaning: local ring
     defs:
@@ -4329,7 +4336,7 @@
     - label: §차원
       url: /ko/math/scheme_theory/dimension
   - symbol: \Gamma(X,\mathcal{O}_X)
-    meaning: global section functor
+    meaning: $X$의 global section들의 ring
     defs:
     - label: §아핀스킴
       url: /ko/math/scheme_theory/affine_schemes#def12
@@ -4343,11 +4350,6 @@
     defs:
     - label: §닫힌 부분스킴
       url: /ko/math/scheme_theory/closed_subschemes#def5
-  - symbol: j^m(g)
-    meaning: 함수 $g$의 $m$-jet
-    defs:
-    - label: §미분과 여접층
-      url: /ko/math/scheme_theory/sheaf_of_differentials
   - symbol: \kappa(y)
     meaning: 점 $y$에서의 잉여체
     defs:
@@ -4397,6 +4399,11 @@
     defs:
     - label: §아핀스킴
       url: /ko/math/scheme_theory/affine_schemes#def7
+  - symbol: \mathcal{O}_X
+    meaning: ringed space $X$의 structure sheaf
+    defs:
+    - label: §아핀스킴
+      url: /ko/math/scheme_theory/affine_schemes#def1
   - symbol: \mathcal{P}^m_{X/S}
     meaning: $S$ 위의 $X$의 $m$-jet들의 sheaf
     defs:
@@ -4475,7 +4482,7 @@
     - label: §사영공간과 Proj 구성
       url: /ko/math/scheme_theory/projective_schemes
   - symbol: X_f
-    meaning: $f_x\neq0$인 점들의 열린집합
+    meaning: residue field에서 $f$의 값이 $0$이 아닌 점들의 열린집합
     defs:
     - label: §스킴
       url: /ko/math/scheme_theory/schemes
@@ -4682,11 +4689,6 @@
     defs:
     - label: §그로모프-위튼 불변량
       url: /ko/math/gromov-witten_theory/gromov-witten_invariants#def1
-  - symbol: N_d
-    meaning: $\mathbb{P}^2$의 general point $3d-1$개를 지나는 degree $d$ rational curve의 개수
-    defs:
-    - label: §그로모프-위튼 불변량
-      url: /ko/math/gromov-witten_theory/gromov-witten_invariants
 - category: mirror_symmetry
   title: 거울대칭
   items:
