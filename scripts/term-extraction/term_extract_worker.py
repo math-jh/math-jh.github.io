@@ -1188,6 +1188,11 @@ def main() -> int:
                                f"{Path(rel).stem} 병기 {len(changes)}건", log=log)
         else:
             log(f"변경 없음: {rel}")
+            # 리뷰 메모만 남긴 틱도 직접 커밋한다. 워킹트리에 남기면 autopush 가
+            # 7일 defer 를 건너뛰고 짝수 시마다 push·배포한다.
+            if not args.dry_run:
+                commit_outputs("Terms (review)", [REL_REVIEW],
+                               f"{Path(rel).stem} 리뷰 메모", log=log)
         return 0
     finally:
         if file_lease is not None:
