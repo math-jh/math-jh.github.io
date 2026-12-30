@@ -129,8 +129,9 @@
     function point(out, x, y, z, rgb, a, size) { out.push(x, y, z, rgb[0], rgb[1], rgb[2], a, size); }
 
     var starRows = [], dustRows = [], glowRows = [], lineRows = [], discRows = [];
+    function starSize(s) { return 0.042 + 0.19 * Math.pow(s.w, 1.3); }
     stars.forEach(function (s) {
-      point(starRows, s.x, s.y, s.z, s.rgb, 0.5 + 0.5 * s.w, 0.042 + 0.19 * Math.pow(s.w, 1.3));
+      point(starRows, s.x, s.y, s.z, s.rgb, 0.5 + 0.5 * s.w, starSize(s));
       // 글 둘레의 잔별은 그 과목의 색을 띤다.
       var r = Math.hypot(s.x, s.y), th = Math.atan2(s.y, s.x), i, q, a;
       for (i = 0; i < 12; i++) {
@@ -265,9 +266,10 @@
       var a = -WIND * Math.log(1 + 3 * Math.hypot(s.x, s.y)), c = Math.cos(a), n = Math.sin(a);
       return [c * s.x - n * s.y, n * s.x + c * s.y, s.z];
     }
-    function zoom(factor) {                        // 손으로 조절한 거리는 바로 따른다
-      var to = clamp(look.now[3] + Math.log(factor), Math.log(0.45), Math.log(6));
-      look.now[3] = look.mid[3] = look.goal[3] = to;
+    function zoom(factor, soft) {                  // 손가락으로 벌린 거리는 바로, 휠은 칸마다 끊기지 않게 부드럽게 따른다
+      var to = clamp((soft ? look.goal : look.now)[3] + Math.log(factor), Math.log(0.45), Math.log(6));
+      look.mid[3] = look.goal[3] = to;
+      if (!soft) look.now[3] = to;
       if (!marks || !marks.selected) home = Math.exp(to);
       wake();
     }
@@ -345,9 +347,14 @@
       use(lineP, bufs.lines, 7); gl.uniform1f(lineP.u.uFade, (1.6 - 1.1 * open01) * dim); gl.drawArrays(gl.LINES, 0, bufs.lines.n);
       if (bufs.hot.n) { use(lineP, bufs.hot, 7); gl.uniform1f(lineP.u.uFade, 1); gl.drawArrays(gl.LINES, 0, bufs.hot.n); }
       // 다가가도 별은 거리만큼 다 커지지는 않는다. 다 커지면 원반이 공처럼 보인다.
-      use(starP, bufs.stars, 8); gl.uniform1f(starP.u.uPx, canvas.height / 2 * Math.pow(clamp(camera.dist / 1.8, 0.1, 1), 0.6 * ease(open01)));
+      var swell = Math.pow(clamp(camera.dist / 1.8, 0.1, 1), 0.6 * ease(open01));
+      use(starP, bufs.stars, 8); gl.uniform1f(starP.u.uPx, canvas.height / 2 * swell);
       gl.drawArrays(gl.POINTS, 0, bufs.stars.n);
-      names.place(function (id) { return project(at[id]); }, W, H);
+      names.place(function (id) {
+        var p = project(at[id]);
+        p.r = Math.min(14, 0.12 * starSize(at[id]) * H / 2 * swell * FOV / Math.max(p.d, 0.05));   // 눈에 띄는 빛은 점 크기의 일부다
+        return p;
+      }, W, H);
     }
 
     /* 프레임 간격으로 화질을 정한다. 셰이더 컴파일이 끼는 첫 프레임들은 재지 않고, 서른 장의
@@ -366,7 +373,7 @@
       if (quality > 0) { quality -= 1; stats.quality = quality; skip = 5; size(); }
       else if (median > 45) { spin = false; stats.spin = false; }
     }
-    function moving() { return open01 !== opening || restless || (spin && !hot && !drag); }
+    function moving() { return open01 !== opening || restless || (spin && !hot && !drag) || coast.busy(); }
     function frame(now) {
       raf = 0;
       var dt = last ? now - last : 16; last = now;
@@ -381,6 +388,8 @@
       var share = still ? 1 : 1 - Math.exp(-step * 9), toShade = marks && marks.selected ? 0.5 : marks && marks.focus ? 0.55 : 1;
       shade += (toShade - shade) * share;
       restless = [paint.step(share), glide(step), Math.abs(toShade - shade) > 0.005].some(Boolean);
+      var slip = coast.step(step);
+      if (slip) swing(slip[0], slip[1]);
       if (spin) wave += step;
       if (spin && !hot && !drag) yaw += SPIN * step * open01;
       render();
@@ -389,6 +398,8 @@
     function wake() { if (!raf && !dead) raf = requestAnimationFrame(frame); }
 
     /* ---------- 짚기 · 돌리기 ---------- */
+    var coast = window.EggMarks.drift(still);
+    function swing(dx, dy) { yaw += dx * 0.006; pitch = clamp(pitch + dy * 0.005, 0, 1.45); }
     var hot = null, drag = null, pinch = 0, dead = false, pointers = {}, marks = null, shade = 1, restless = false;
     function nearest(x, y, reach) {
       var best = null, score = reach;
@@ -418,7 +429,7 @@
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(rows), gl.DYNAMIC_DRAW);
       bufs.hot.n = rows.length / 7;
       paint.set(nodes, next);
-      names.set(next.names, W < 600 ? 7 : 16);
+      names.set(next.names, W < 600 ? 7 : 16, next.links);
       if (was !== next.selected + '|' + next.pair) {
         if (!next.selected) look.goal = [0, 0, 0, Math.log(home)];
         else {
@@ -442,7 +453,7 @@
     }
     canvas.addEventListener('pointerdown', function (e) {
       var p = spot(e);
-      pointers[e.pointerId] = p; canvas.setPointerCapture(e.pointerId); pinch = spread();
+      pointers[e.pointerId] = p; canvas.setPointerCapture(e.pointerId); pinch = spread(); coast.hold();
       drag = { x: p[0], y: p[1], moved: pinch > 0 };
     });
     canvas.addEventListener('pointermove', function (e) {
@@ -453,7 +464,7 @@
       if (now) { if (pinch) zoom(pinch / now); pinch = now; drag.moved = true; return; }
       if (!drag.moved && Math.hypot(p[0] - drag.x, p[1] - drag.y) < 5) return;
       drag.moved = true; setHot(null);
-      yaw += (p[0] - drag.x) * 0.006; pitch = clamp(pitch + (p[1] - drag.y) * 0.005, 0, 1.45);
+      swing(p[0] - drag.x, p[1] - drag.y); coast.move(p[0] - drag.x, p[1] - drag.y, e.timeStamp);
       drag.x = p[0]; drag.y = p[1]; wake();
     });
     function release(e) {
@@ -461,6 +472,7 @@
       delete pointers[e.pointerId]; pinch = spread();
       if (Object.keys(pointers).length) return;
       drag = null; wake();
+      if (was && was.moved && e.type === 'pointerup') coast.let(e.timeStamp);
       if (!was || was.moved || e.type !== 'pointerup') return;
       var p = spot(e), s = nearest(p[0], p[1], e.pointerType === 'touch' ? 24 : 16);
       opt.onPick(s ? s.node.id : null);            // 빈 하늘을 누르면 선택이 풀린다
@@ -471,7 +483,7 @@
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
       // 열자마자 남은 휠 관성이 은하를 밀어내지 않게, 다 펼쳐진 뒤부터 받는다.
-      if (open01 === 1) zoom(Math.exp(clamp(e.deltaY, -60, 60) * 0.0025));
+      if (open01 === 1) zoom(Math.exp(clamp(e.deltaY, -60, 60) * 0.0025), true);
     }, { passive: false });
 
     function onKey(e) { if (e.key === 'Escape') close(); }
@@ -483,7 +495,7 @@
 
     function close() {
       if (closing) return;
-      closing = true; hot = null;
+      closing = true; hot = null; coast.hold();
       yaw = yaw % 6.2832; if (yaw > Math.PI) yaw -= 6.2832; if (yaw < -Math.PI) yaw += 6.2832;
       if (opt.onClose) anchor(opt.onClose());      // 부모가 2D 화면을 맞추고 그 자리를 돌려준다.
       opening = 0; root.classList.add('leaving'); wake();

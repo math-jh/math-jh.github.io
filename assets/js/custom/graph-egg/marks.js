@@ -42,31 +42,44 @@
     };
   }
 
-  /* 글 이름. 중요한 것부터 자리를 잡고, 겹치는 덜 중요한 이름은 숨긴다. avoid 는 이름이 피해야 할 요소들이다. */
+  /* 글 이름. 중요한 것부터 자리를 잡고, 겹치는 덜 중요한 이름은 숨긴다. avoid 는 이름이 피해야 할 요소들이다.
+     이름은 별의 아래·위·오른쪽·왼쪽 가운데 켜진 별과 선을 가장 덜 가리는 쪽에 둔다. 돌아가는 동안
+     이쪽저쪽으로 튀지 않도록, 다른 쪽이 STAY 보다 더 나을 때만 옮긴다. */
+  var SIDES = [[0, 1], [0, -1], [1, 0], [-1, 0]], STAY = 1.5;
   function names(layer, avoid) {
-    var items = [], blocked = [], stale = true;
-    function clear(box, placed) {
-      return !placed.some(function (b) { return box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3]; });
+    var items = [], blocked = [], wires = [], stale = true;
+    function hits(box, b) { return box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3]; }
+    // 선분 p–q 가 상자를 지나는가 (Liang–Barsky)
+    function crosses(box, p, q) {
+      var from = 0, to = 1, dx = q.x - p.x, dy = q.y - p.y;
+      return [[-dx, p.x - box[0]], [dx, box[2] - p.x], [-dy, p.y - box[1]], [dy, box[3] - p.y]].every(function (e) {
+        if (e[0] === 0) return e[1] >= 0;
+        var r = e[1] / e[0];
+        if (e[0] < 0) from = Math.max(from, r); else to = Math.min(to, r);
+        return from <= to;
+      });
     }
     return {
-      set: function (list, most) {
+      // links 는 화면에서 곧은 선일 때만 넘긴다: [{ a, b }]
+      set: function (list, most, links) {
         var kept = {};
         items.forEach(function (it) { kept[it.id] = it; });
         var small = 0;
         items = list.filter(function (n) { return n.main || ++small <= most; }).map(function (n) {
           var it = kept[n.id]; delete kept[n.id];
           if (!it) {
-            it = { id: n.id, el: document.createElement('div') };
+            it = { id: n.id, el: document.createElement('div'), side: -1, on: false };
             it.el.textContent = n.title; layer.appendChild(it.el);
           }
-          it.el.className = 'gx-label' + (n.main ? ' main' : '');
-          it.main = n.main; it.on = false; it.w = it.el.offsetWidth; it.h = it.el.offsetHeight;
+          it.el.className = 'gx-label' + (n.main ? ' main' : '') + (it.on ? ' show' : '');
+          it.main = n.main; it.w = it.el.offsetWidth; it.h = it.el.offsetHeight;
           return it;
         });
         Object.keys(kept).forEach(function (id) { kept[id].el.remove(); });
+        wires = links || [];
         stale = true;
       },
-      // project(id) 는 { x, y, d, hidden } 을 준다. 카메라 뒤이거나 화면 밖이면 이름도 없다.
+      // project(id) 는 { x, y, d, hidden, r } 을 준다. r 은 별빛의 반지름(px)이고 없어도 된다. 카메라 뒤이거나 화면 밖이면 이름도 없다.
       place: function (project, W, H) {
         if (!items.length) return;
         if (stale) {                               // 제목 카드는 표시가 바뀐 뒤에 나타나므로 그릴 때 잰다
@@ -76,18 +89,55 @@
             return [b.left - home.left - 4, b.top - home.top - 4, b.right - home.left + 4, b.bottom - home.top + 4];
           });
         }
+        var spots = items.map(function (it) { return project(it.id); });
+        var lines = wires.map(function (l) { return [project(l.a), project(l.b)]; })
+          .filter(function (l) { return l[0].d > 0 && l[1].d > 0; });
         var placed = blocked.slice();
-        items.forEach(function (it) {
-          var p = project(it.id), on = p.d > 0 && !p.hidden && p.x > 0 && p.x < W && p.y > 0 && p.y < H;
+        items.forEach(function (it, i) {
+          var p = spots[i], best = null;
+          var on = p.d > 0 && !p.hidden && p.x > 0 && p.x < W && p.y > 0 && p.y < H;
+          if (on) SIDES.forEach(function (side, k) {
+            var gap = (side[0] ? (it.main ? 13 : 9) : (it.main ? 11 : 7)) + (p.r || 0);
+            var x = p.x + side[0] * (gap + it.w / 2) - it.w / 2, y = p.y + side[1] * (gap + it.h / 2) - it.h / 2;
+            x = Math.max(8, Math.min(W - it.w - 8, x)); y = Math.max(8, Math.min(H - it.h - 8, y));
+            var box = [x - 3, y - 1, x + it.w + 3, y + it.h + 1], cost = k * 0.2 - (k === it.side ? STAY : 0);
+            if (placed.some(function (b) { return hits(box, b); })) { if (!it.main) return; cost += 20; }
+            spots.forEach(function (q) {
+              if (q.d > 0 && !q.hidden && hits(box, [q.x - 5, q.y - 5, q.x + 5, q.y + 5])) cost += 4;
+            });
+            lines.forEach(function (l) { if (crosses(box, l[0], l[1])) cost += 2; });
+            if (!best || cost < best.cost) best = { cost: cost, side: k, x: x, y: y, box: box };
+          });
+          on = !!best;
           if (on) {
-            var x = Math.max(8, Math.min(W - it.w - 8, p.x - it.w / 2)), y = Math.max(8, Math.min(H - it.h - 8, p.y + (it.main ? 14 : 9)));
-            var box = [x - 3, y - 1, x + it.w + 3, y + it.h + 1];
-            on = it.main || clear(box, placed);
-            if (on) { placed.push(box); it.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+            it.side = best.side; placed.push(best.box);
+            it.el.style.transform = 'translate(' + best.x.toFixed(1) + 'px,' + best.y.toFixed(1) + 'px)';
           }
           if (on !== it.on) { it.on = on; it.el.classList.toggle('show', on); }
         });
       }
+    };
+  }
+
+  /* 끌다 놓은 뒤의 여운. move() 로 끈 양을 적고, 놓으면 let() 이 그 빠르기로 이어 가다 step() 마다 잦아든다. */
+  function drift(still) {
+    var vx = 0, vy = 0, last = 0, free = false;
+    return {
+      hold: function () { vx = vy = 0; last = 0; free = false; },
+      move: function (dx, dy, now) {
+        var dt = Math.max(4, now - last) / 1000;
+        if (last) { vx += (dx / dt - vx) * 0.35; vy += (dy / dt - vy) * 0.35; }
+        last = now;
+      },
+      let: function (now) { free = !still && now - last < 70 && Math.hypot(vx, vy) > 40; },
+      step: function (dt) {                        // 이번 프레임에 더 움직일 양, 다 멎었으면 null
+        if (!free) return null;
+        var out = [vx * dt, vy * dt], keep = Math.exp(-dt * 4.2);
+        vx *= keep; vy *= keep;
+        if (Math.hypot(vx, vy) < 6) free = false;
+        return out;
+      },
+      busy: function () { return free; }
     };
   }
 
@@ -96,5 +146,5 @@
     return kind === 'soft' ? [BRASS, 0.2] : kind === 'out' ? [[0.80, 0.45, 0.16], 0.6] : [[1, 0.86, 0.6], 0.55];
   }
 
-  window.EggMarks = { stars: stars, names: names, ink: ink };
+  window.EggMarks = { stars: stars, names: names, ink: ink, drift: drift };
 }());

@@ -66,7 +66,7 @@
     ' float crest=clamp(.6+.42*(a+b)+.3*c,.07,1.9);float s=aSize*(.8+.3*crest)*uPx*uF/max(d,1.);gl_PointSize=clamp(s,2.,uMax);' +
     ' vColor=vec4(aColor.rgb,aColor.a*uFade*seen*crest*min(1.,s*s)*uT*smoothstep(uNear*.15,uNear,d)*min(1.,uHaze/max(d,1.)));}';
   var FIELD_FS = 'precision mediump float;varying vec4 vColor;void main(){float r=length(gl_PointCoord-.5)*2.;float e=max(0.,1.-r);' +
-    ' gl_FragColor=vec4(mix(vColor.rgb,vec3(1.),.5)*smoothstep(.5,.1,r)+vColor.rgb*e*e*.55,0.)*vColor.a;}';
+    ' gl_FragColor=vec4(mix(vColor.rgb,vec3(1.),.5)*exp(-r*r*22.)*(1.-smoothstep(.7,1.,r))+vColor.rgb*e*e*e*.32,0.)*vColor.a;}';
   /* 반투명한 벽. 바깥 별을 조금 가리고 옅은 제 빛을 더한다. 유리처럼 비스듬히 보이는 먼 쪽일수록 짙고,
      결은 없이 길이 방향의 은은한 윤기만 있다. 목의 창에는 벽이 없어서 반대편 하늘이 더 맑게 보인다. */
   var GLASS_VS = HEAD + 'varying float vAng;varying float vFar;void main(){float d,seen;gl_Position=place(aPos,aAng,d,seen);' +
@@ -197,21 +197,21 @@
         tiny ? 0.22 + 0.4 * rand() : 0.45 + 0.55 * rand(), tiny ? 2.6 + 2 * rand() : 5 + 9 * Math.pow(rand(), 4));
     }
     stars.forEach(function (s) {
-      vertex(starRows, s.x, s.v, 3, s.ang, s.rgb, 0.55 + 0.45 * s.w, 24 + 46 * s.w);
+      vertex(starRows, s.x, s.v, 3, s.ang, s.rgb, 0.7 + 0.3 * s.w, 34 + 52 * s.w);
       // 바깥 별의 일부는 안쪽 글의 과목 색을 옅게 띤다.
       for (i = 0; i < 5; i++) outside(s.x + gauss() * 130, blend(white(), s.rgb, 0.5));
     });
     // 벽의 눈금: 둘레를 온전히 도는 고리와 벽을 따라가는 선. 고리는 목에서 가장 밝다.
     var A0 = x0 - (MOUTH * 0.8) / PACK, A1 = x1 + 620 / PACK, RINGS = 100, AROUND = 72, SPOKES = 20;
     for (i = 0; i <= RINGS; i++) {
-      var rx = mix(A0, A1, i / RINGS), near = Math.exp(-Math.pow((rx - XT) * PACK / 130, 2)), ink = blend(lit(rx), pale, near * 0.6), glow = (0.15 + 0.26 * near) * edge(rx);
+      var rx = mix(A0, A1, i / RINGS), near = Math.exp(-Math.pow((rx - XT) * PACK / 130, 2)), ink = blend(lit(rx), pale, near * 0.6), glow = (0.075 + 0.30 * near) * edge(rx);
       for (k = 0; k < AROUND; k++) {
         vertex(wallRows, rx, 0, 0, 6.2832 * k / AROUND, ink, glow); vertex(wallRows, rx, 0, 0, 6.2832 * (k + 1) / AROUND, ink, glow);
       }
     }
     for (k = 0; k < SPOKES; k++) for (i = 0; i < 90; i++) {
       var ax = mix(A0, A1, i / 90), bx = mix(A0, A1, (i + 1) / 90);
-      vertex(wallRows, ax, 0, 0, 6.2832 * k / SPOKES, lit(ax), 0.10 * edge(ax)); vertex(wallRows, bx, 0, 0, 6.2832 * k / SPOKES, lit(bx), 0.10 * edge(bx));
+      vertex(wallRows, ax, 0, 0, 6.2832 * k / SPOKES, lit(ax), 0.06 * edge(ax)); vertex(wallRows, bx, 0, 0, 6.2832 * k / SPOKES, lit(bx), 0.06 * edge(bx));
     }
     for (i = 0; i < 15000; i++) outside(mix(A0 - 400, A1 + 2600, rand()), white(), i % 2 > 0);
     var COLS = 132, ROWS = 40;
@@ -396,7 +396,7 @@
       // 창의 테두리 고리
       light(view(1, camera.shift[0], camera.shift[1]), camera.window / 0.8, pale, 0.55 * t2 * dim * camera.ring, true);
       use(lineP, bufs.wall, gl.LINES, t2 * calm, 0, 1100);
-      use(lineP, bufs.lines, gl.LINES, mix(0.85, 0.72, t) * dim, 0, 820);
+      use(lineP, bufs.lines, gl.LINES, mix(0.85, 1, t) * dim, 0, 1000);
       if (bufs.hot.n) use(lineP, bufs.hot, gl.LINES, 1, 0, 1500);
       use(starP, bufs.stars, gl.POINTS, mix(0.6, 1, t), 90);
       names.place(function (id) { return project(at[id]); }, W, H);
@@ -418,7 +418,7 @@
       if (quality > 0) { quality -= 1; stats.quality = quality; skip = 5; size(); }
       else if (median > 45) { alive = false; stats.alive = false; }
     }
-    function moving() { return open01 !== opening || (open01 === 1 && glaze < 1) || Math.abs(goal - travel) > 0.5 || restless || alive; }
+    function moving() { return open01 !== opening || (open01 === 1 && glaze < 1) || Math.abs(goal - travel) > 0.5 || restless || alive || coast.busy(); }
     function frame(now) {
       raf = 0;
       var dt = last ? now - last : 16; last = now;
@@ -430,6 +430,8 @@
         if (closing && open01 === 0) { render(); return finish(); }
       }
       glaze = closing ? Math.max(0, glaze - step / 0.12) : open01 < 1 ? 0 : still ? 1 : Math.min(1, glaze + step / 0.8);
+      var slip = coast.step(step);
+      if (slip) swing(slip[0], slip[1]);
       if (alive) wave += step * TEMPO;
       if (!hot && !drag) clock += step;          // 짚거나 끄는 동안 기둥은 서 있다
       // 목표를 두 번 거쳐 따라가서 움직임이 부드럽게 시작하고 부드럽게 멎는다. 고른 글로 갈 때는 더 느긋하다.
@@ -446,6 +448,8 @@
     function wake() { if (!raf && !dead) raf = requestAnimationFrame(frame); }
 
     /* ---------- 짚기 · 움직이기 ---------- */
+    var coast = window.EggMarks.drift(still);
+    function swing(dx, dy) { lookX += dx * 0.0032; lookY = clamp(lookY + dy * 0.0026, -0.9, 0.9); }
     var hot = null, drag = null, pinch = 0, dead = false, pointers = {}, marks = null, shade = 1, restless = false;
     var FAREND = STAND + LEN * PACK - 560;         // 마지막 글들이 아직 앞에 보이는 데까지
     // 목 둘레에는 먼 별이 몰려 있으므로, 비슷하게 가까우면 앞의 별을 고른다.
@@ -493,6 +497,7 @@
       names.set(next.names, W < 600 ? 6 : 14);
       if (was !== next.selected + '|' + next.pair) {
         var one = at[next.selected], two = at[next.pair];
+        coast.hold();
         if (one) follow(two && two.x < one.x ? two : one, two ? 160 : 0);
         else if (chase === 'follow') { chase = 'home'; turned = 0; goal = mid = travel; }
       }
@@ -500,7 +505,7 @@
     }
     function go(amount) {
       if (open01 !== 1) return;                    // 열자마자 남은 휠 관성은 흘려보낸다.
-      setHot(null); chase = '';
+      setHot(null); chase = ''; coast.hold();
       goal = clamp(goal + amount, 0, FAREND); wake();
     }
     function spot(e) { var b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
@@ -510,7 +515,7 @@
     }
     canvas.addEventListener('pointerdown', function (e) {
       var p = spot(e);
-      pointers[e.pointerId] = p; canvas.setPointerCapture(e.pointerId); pinch = apart();
+      pointers[e.pointerId] = p; canvas.setPointerCapture(e.pointerId); pinch = apart(); coast.hold();
       drag = { x: p[0], y: p[1], moved: pinch > 0 };
     });
     canvas.addEventListener('pointermove', function (e) {
@@ -521,8 +526,7 @@
       if (now) { if (pinch) go((now - pinch) * 4); pinch = now; drag.moved = true; return; }
       if (!drag.moved && Math.hypot(p[0] - drag.x, p[1] - drag.y) < 5) return;
       drag.moved = true; setHot(null); chase = '';
-      lookX += (p[0] - drag.x) * 0.0032;
-      lookY = clamp(lookY + (p[1] - drag.y) * 0.0026, -0.9, 0.9);
+      swing(p[0] - drag.x, p[1] - drag.y); coast.move(p[0] - drag.x, p[1] - drag.y, e.timeStamp);
       drag.x = p[0]; drag.y = p[1]; wake();
     });
     function release(e) {
@@ -530,6 +534,7 @@
       delete pointers[e.pointerId]; pinch = apart();
       if (Object.keys(pointers).length) return;
       drag = null; wake();
+      if (was && was.moved && e.type === 'pointerup') coast.let(e.timeStamp);
       if (!was || was.moved || e.type !== 'pointerup') return;
       var p = spot(e), s = nearest(p[0], p[1], e.pointerType === 'touch' ? 24 : 16);
       opt.onPick(s ? s.node.id : null);            // 빈 곳을 누르면 선택이 풀린다
@@ -558,7 +563,7 @@
 
     function close() {
       if (closing) return;
-      closing = true; hot = null;
+      closing = true; hot = null; coast.hold();
       lookX -= 2 * Math.PI * Math.round(lookX / (2 * Math.PI));
       // 지금 앞에 보이는 자리(고른 글을 보고 있었으면 그 글)가 2D 화면 가운데에 오도록 부모가 스크롤을 맞춘다.
       var ahead = chase === 'follow' && marks.selected ? at[marks.selected].x : x0 + Math.max(0, travel - STAND + 200) / PACK;

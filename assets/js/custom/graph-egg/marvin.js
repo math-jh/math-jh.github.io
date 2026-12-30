@@ -1,18 +1,18 @@
-/* marvin.js — 이스터에그(은하·웜홀)에서 나가는 버튼. 플래카드를 양손으로 든 Marvin.
- * MarvinExit.create(lang) 이 버튼 요소를 돌려준다. 그림은 scripts/graph-egg/render_marvin.py 로 렌더한 marvin.webp 이고,
- * 고개를 숙인 장면부터 든 장면까지 열 장이 세로로 이어져 있다.
- * 플래카드의 글자는 언어마다 다르므로 그림 위에 따로 얹는다.
+/* marvin.js — 이스터에그(은하·웜홀)에서 나가는 버튼. 비상구등을 목에 건 Marvin.
+ * MarvinExit.create(lang) 이 버튼 요소를 돌려준다. 그림은 scripts/graph-egg/turn_marvin.py 가 아바타 사진의 머리만 돌려 만든 marvin-turn.webp 이고,
+ * 왼쪽을 보는 장면부터 정면 쪽을 보는 장면까지 열 장이 세로로 이어져 있다.
+ * 등의 글자는 언어마다 다르므로 그림 위에 따로 얹는다.
  */
 (function () {
   'use strict';
 
-  var picture = new URL('marvin.webp', document.currentScript.src).href;
+  var picture = new URL('marvin-turn.webp', document.currentScript.src).href;
   var LAST = 9, STEP = 40;                         // 마지막 장면의 번호, 한 장면의 길이(ms)
   new Image().src = picture;                       // 버튼이 나타나기 전에 받아 둔다
 
   function create(lang) {
     var ko = lang === 'ko';
-    var sign = ko ? '길을 잃었나요?' : 'Are you lost?';
+    var sign = ko ? '나가는 곳' : 'Way out';
     var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var button = document.createElement('button');
     button.type = 'button';
@@ -20,8 +20,7 @@
     button.title = ko ? '그래프로 돌아가기 (Esc)' : 'Back to the graph (Esc)';
     button.setAttribute('aria-label', sign + ' ' + button.title);
     button.innerHTML = '<span class="mv-pic"></span>' +
-      '<svg viewBox="0 0 250 260" aria-hidden="true"><path id="mv-line" d="M20.4 219.7Q127.1 226.2 230.6 215.2" fill="none"/>' +
-      '<text text-anchor="middle"><textPath href="#mv-line" startOffset="50%">' + sign + '</textPath></text></svg>';
+      '<svg viewBox="-14 0 750 780" aria-hidden="true"><text x="395" y="702" text-anchor="middle">' + sign + '</text></svg>';
     var pic = button.firstChild, at = 0, goal = 0, timer = 0;
     pic.style.backgroundImage = 'url("' + picture + '")';
 
@@ -38,7 +37,7 @@
       goal = frame;
       if (at === 0 || !timer) { window.clearTimeout(timer); timer = window.setTimeout(turn, wait); }
     }
-    // 스쳐 지나가는 포인터에는 반응하지 않게 잠깐 머문 뒤에 고개를 든다.
+    // 스쳐 지나가는 포인터에는 반응하지 않게 잠깐 머문 뒤에 돌아본다.
     button.addEventListener('pointerenter', function () { face(LAST, 90); });
     button.addEventListener('pointerleave', function () { face(0, 0); });
     button.addEventListener('focus', function () { face(LAST, 0); });
