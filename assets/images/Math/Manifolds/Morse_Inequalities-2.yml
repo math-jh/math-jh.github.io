@@ -1,0 +1,50 @@
+# 오른쪽: critical point 가 p, q 둘뿐인 M 은 M^{1-ε} 과 N 의 합집합이고 공통의 boundary 가 굵은 원이다. 왼쪽: 두 D^m 과 boundary 를 붙이는 h.
+v: 1
+import: [plot, geom, space]
+view: { x: [-3.1, 2.4], y: [-1.6, 1.6], axes: none }
+params:
+  '(az, el)': { orbit: [-20, 20] }
+let:
+  c: 0.62
+  r: sqrt(1 - c^2)
+  f: -2
+draw:
+  - surface: ['1.15 * sin(v) * cos(u)', '1.15 * sin(v) * sin(u)', '1.15 * cos(v)']
+    over: [[u, 0, 2 * pi], [v, 0, pi]]
+    grid: [56, 28]
+    shift: [1.15, 0]
+  - surface: ['1.155 * sin(v) * cos(u)', '1.155 * sin(v) * sin(u)', '1.155 * cos(v)']
+    over: [[u, 0, 2 * pi], [v, 0, acos(c)]]
+    grid: [48, 12]
+    style: accent
+    opacity: 0.3
+    shift: [1.15, 0]
+  - curve3: [1.15 * r * cos(s), 1.15 * r * sin(s), 1.15 * c]
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.6
+    shift: [1.15, 0]
+  - { point3: [0, 0, 1.15], shift: [1.15, 0] }
+  - { point3: [0, 0, -1.15], shift: [1.15, 0] }
+  - { point3: [1.15 * r * cos(f), 1.15 * r * sin(f), 1.15 * c], shift: [1.15, 0] }
+  - { text3: 'q', at: [0, 0, 1.15], pos: above, shift: [1.15, 0] }
+  - { text3: 'p', at: [0, 0, -1.15], pos: below, shift: [1.15, 0] }
+  - { text3: '\varphi_2(u)', at: [1.15 * r * cos(f), 1.15 * r * sin(f), 1.15 * c], pos: below, shift: [1.15, 0] }
+  - { text: 'M^{1-\varepsilon}', at: [1.15, -0.45] }
+  - { text: 'N', at: [2.05, 1.05], style: accent }
+  - { circle: [-2.2, 0.88], r: 0.6, style: accent, opacity: 0.16 }
+  - { circle: [-2.2, -0.88], r: 0.6, style: accent, opacity: 0.05 }
+  - { segment: [[-2.2, 0.88], [-2.2 + 0.6 * cos(-pi / 6), 0.88 + 0.6 * sin(-pi / 6)]] }
+  - { segment: [[-2.2, -0.88], [-2.2 + 0.6 * cos(pi / 6), -0.88 + 0.6 * sin(pi / 6)]] }
+  - { point: [-2.2 + 0.6 * cos(-pi / 6), 0.88 + 0.6 * sin(-pi / 6)] }
+  - { point: [-2.2 + 0.6 * cos(pi / 6), -0.88 + 0.6 * sin(pi / 6)] }
+  - { text: 'u', at: [-2.2 + 0.6 * cos(-pi / 6), 0.88 + 0.6 * sin(-pi / 6)], pos: right }
+  - { text: 'h(u)', at: [-2.2 + 0.6 * cos(pi / 6), -0.88 + 0.6 * sin(pi / 6)], pos: right }
+  - { text: 'D^m', at: [-2.8, 1.35] }
+  - { text: 'D^m', at: [-2.8, -1.35] }
+  - { arrow: [[-2.2, 0.2], [-2.2, -0.2]] }
+  - { text: 'h', at: [-2.2, 0], pos: left }
+  - { arrow: [[-1.1, 0.95], [-0.05, 0.85]] }
+  - { text: '\varphi_2', at: [-0.6, 0.92], pos: above }
+  - { arrow: [[-1.1, -0.95], [-0.05, -0.7]] }
+  - { text: '\varphi_1', at: [-0.6, -0.84], pos: below }

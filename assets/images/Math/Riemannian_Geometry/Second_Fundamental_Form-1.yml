@@ -1,0 +1,68 @@
+# 곡면 M: z = -0.3 (x² + y²) 위의 곡선 γ 와 X = γ̇. 주변 미분 ∇̄_X Y 를 T_pM 의 성분 ∇_X Y 와 법선 성분 II(X, Y) 로 나눈다.
+# M 과 T_pM 은 반투명한 면이라 아래로 향하는 벡터도 가려지지 않는다.
+v: 1
+import: [space]
+view: { x: [-2.1, 2.1], y: [-1.95, 1.35], axes: none }
+params:
+  '(az, el)': { orbit: [-24, 20] }
+let:
+  M(s, t): -0.3 * (s^2 + t^2)
+  a: 0.55
+  b: 0.95
+  h: -1.05
+draw:
+  - surface: [u, v, 'M(u, v)']
+    over: [[u, -1.4, 1.4], [v, -1.4, 1.4]]
+    grid: [20, 20]
+    style: accent
+    opacity: 0.16
+  - curve3: [s, 0.7 * k, 'M(s, 0.7 * k)']
+    over: [s, -1.4, 1.4]
+    for: [k, -2, 2]
+    style: muted
+    width: 0.8
+  - curve3: [0.7 * k, s, 'M(s, 0.7 * k)']
+    over: [s, -1.4, 1.4]
+    for: [k, -2, 2]
+    style: muted
+    width: 0.8
+  - surface: [u, v, 0]
+    over: [[u, -1.25, 1.25], [v, -1.25, 1.25]]
+    grid: [8, 8]
+    style: muted
+    opacity: 0.16
+  - segment3:
+      - [[-1.25, -1.25, 0], [1.25, -1.25, 0]]
+      - [[1.25, -1.25, 0], [1.25, 1.25, 0]]
+      - [[1.25, 1.25, 0], [-1.25, 1.25, 0]]
+      - [[-1.25, 1.25, 0], [-1.25, -1.25, 0]]
+    style: muted
+  - segment3: [[0, 0, -1.4], [0, 0, 1]]
+    style: muted
+  - curve3: [s, 0.35 * s^2, 'M(s, 0.35 * s^2)']
+    over: [s, -1.3, 1.3]
+    width: 2.2
+  - segment3:
+      - [[a, b, 0], [a, b, h]]
+      - [[0, 0, h], [a, b, h]]
+    style: muted
+  - arrow3: [[0, 0, 0], [1.05, 0, 0]]
+    width: 2
+  - arrow3:
+      - [[0, 0, 0], [a, b, 0]]
+      - [[0, 0, 0], [0, 0, h]]
+    style: accent2
+    width: 2
+  - arrow3: [[0, 0, 0], [a, b, h]]
+    style: accent
+    width: 2
+  - point3: [0, 0, 0]
+  - { text3: 'p', at: [0, 0, 0], pos: above left }
+  - { text3: 'X', at: [1.05, 0, 0], pos: right }
+  - { text3: '\nabla_XY', at: [a, b, 0], pos: above, style: accent2 }
+  - { text3: '\mathrm{II}(X,Y)', at: [0, 0, h], pos: left, style: accent2 }
+  - { text3: '\bar{\nabla}_XY', at: [a, b, h], pos: right, style: accent }
+  - { text3: 'N_pM', at: [0, 0, 1], pos: above }
+  - { text3: '\gamma', at: [-1.3, 0.59, 'M(1.3, 0.59)'], pos: left }
+  - { text3: 'T_pM', at: [1.25, 1.25, 0], pos: right, style: muted }
+  - { text3: 'M', at: [1.4, -1.4, 'M(1.4, 1.4)'], pos: right, style: muted }

@@ -1,0 +1,47 @@
+# Homology-2 의 정사각형을 꼬지 않고 붙여 torus 를 만든다. t = 0 정사각형, 1 원기둥, 2 torus.
+# 색과 화살표는 Homology-2 와 같다. 길이는 보존하지 않는다 (정사각형에서 출발하도록 붙이면서 늘인다).
+v: 1
+import: [space]
+view: { x: [-2.3, 2.3], y: [-1.8, 1.75], axes: none }
+params:
+  '(az, el)': { orbit: [38, 28] }
+  t: { slider: [0, 2], step: 0.01, value: 2, play: 0.5 }
+let:
+  # a: 가로 변을 붙이는 정도, b: 남은 변을 붙이는 정도 (0 으로 나누지 않게 아주 작은 값에서 시작)
+  a: max(min(t, 1), 0.001)
+  b: max(t - 1, 0.001)
+  r: 0.48 + 0.12 * a
+  R: 0.48 + 0.97 * b^2
+  d: -0.1 * b
+  # u, v 는 -π 에서 π 까지. O 는 단면 안의 바깥쪽 거리, Z 는 높이, C 는 가운데를 원점에 두는 이동
+  O(v): r * sin(a * v) / a
+  Z(v): r * (1 - cos(a * v)) / a - r * a
+  C: R * sin(pi * b) / (pi * b * b)
+  p(u, v): (R / b + O(v)) * sin(b * u)
+  q(u, v): (R / b + O(v)) * cos(b * u) - C
+  X(u, v): p(u, v) * cos(d) - q(u, v) * sin(d)
+  Y(u, v): p(u, v) * sin(d) + q(u, v) * cos(d)
+draw:
+  - surface: ['X(u, v)', 'Y(u, v)', Z(v)]
+    over: [[u, -pi, pi], [v, -pi, pi]]
+    grid: [56, 24]
+  - curve3: ['X(u, k * pi)', 'Y(u, k * pi)', Z(k * pi)]
+    over: [u, -pi, pi]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+    width: 2.4
+  - curve3: ['X(k * pi, v)', 'Y(k * pi, v)', Z(v)]
+    over: [v, -pi, pi]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent2
+    width: 2.4
+  - arrow3: [['X(0.3, k * pi)', 'Y(0.3, k * pi)', Z(k * pi)], ['X(0.45, k * pi)', 'Y(0.45, k * pi)', Z(k * pi)]]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+  - arrow3: [['X(k * pi, 1.7)', 'Y(k * pi, 1.7)', Z(1.7)], ['X(k * pi, 1.95)', 'Y(k * pi, 1.95)', Z(1.95)]]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent2

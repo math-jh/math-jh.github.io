@@ -1,24 +1,14 @@
 # 예시 7 (원기둥 좌표계와 구면좌표계) 끝. 슬라이더 ρ, φ, θ 로 점 (ρ, φ, θ) 를 옮긴다.
-# 3 차원은 정사영 U, V 로 평면에 내린다 (Multiple_Integrals-3 과 같은 시점). 정사영이라 구면 ρ = 상수 의 윤곽은
-# 화면에서 반지름 ρ 인 원이고, 적도(z = 0)는 그 안의 타원으로 보인다.
+# 처음 각도는 Multiple_Integrals-3 과 같다. 정사영이라 구면 ρ = 상수 의 윤곽은 어느 각도에서나 반지름 ρ 인 원이다.
 v: 1
-import: [plot, geom]
-view:
-  x: [-2.45, 2.65]
-  y: [-2.25, 2.75]
-  aspect: 1
-  axes: none
+import: [geom, space]
+view: { x: [-2.9, 2.9], y: [-2.9, 2.9], axes: none }
 params:
+  '(az, el)': { orbit: [-122, 28] }
   rho: { slider: [0.3, 2], step: 0.01, value: 1.8 }
   phi: { slider: [0, pi], step: 'pi / 100', value: '0.23 * pi', unit: 'π' }
   theta: { slider: [0, '2 * pi'], step: 'pi / 100', value: '0.31 * pi', unit: 'π' }
 let:
-  cp: cos(122 * pi / 180)
-  sp: sin(122 * pi / 180)
-  cq: cos(62 * pi / 180)
-  sq: sin(62 * pi / 180)
-  U(a, b, c): a * cp + b * sp
-  V(a, b, c): -a * cq * sp + b * cq * cp + c * sq
   Px: rho * sin(phi) * cos(theta)
   Py: rho * sin(phi) * sin(theta)
   Pz: rho * cos(phi)
@@ -26,56 +16,40 @@ draw:
   - circle: [0, 0]
     r: rho
     style: muted
-  - curve: ['U(rho * cos(t), rho * sin(t), 0)', 'V(rho * cos(t), rho * sin(t), 0)']
+    opacity: 0.1
+  - curve3: ['rho * cos(t)', 'rho * sin(t)', 0]
     over: [t, 0, 2 * pi]
     style: muted
     stroke: dotted
-  - arrow: [[0, 0], ['U(2.4, 0, 0)', 'V(2.4, 0, 0)']]
+  - arrow3: [[[0, 0, 0], [2.4, 0, 0]], [[0, 0, 0], [0, 2.4, 0]], [[0, 0, 0], [0, 0, 2.6]]]
     style: muted
-  - arrow: [[0, 0], ['U(0, 2.4, 0)', 'V(0, 2.4, 0)']]
-    style: muted
-  - arrow: [[0, 0], ['U(0, 0, 2.6)', 'V(0, 0, 2.6)']]
-    style: muted
-  - text: 'x'
-    at: ['U(2.4, 0, 0)', 'V(2.4, 0, 0)']
-    pos: below left
-  - text: 'y'
-    at: ['U(0, 2.4, 0)', 'V(0, 2.4, 0)']
-    pos: right
-  - text: 'z'
-    at: ['U(0, 0, 2.6)', 'V(0, 0, 2.6)']
-    pos: above
-  - segment: [[0, 0], ['U(Px, Py, 0)', 'V(Px, Py, 0)']]
+  - { text3: 'x', at: [2.4, 0, 0], pos: below left }
+  - { text3: 'y', at: [0, 2.4, 0], pos: right }
+  - { text3: 'z', at: [0, 0, 2.6], pos: above }
+  - segment3: [[[0, 0, 0], [Px, Py, 0]], [[Px, Py, 0], [Px, Py, Pz]]]
     style: ink
     stroke: dashed
-  - segment: [['U(Px, Py, 0)', 'V(Px, Py, 0)'], ['U(Px, Py, Pz)', 'V(Px, Py, Pz)']]
-    style: ink
-    stroke: dashed
-  - polygon: ['if(k == 0, 0, U(0.6 * cos(theta * (k - 1) / 39), 0.6 * sin(theta * (k - 1) / 39), 0))', 'if(k == 0, 0, V(0.6 * cos(theta * (k - 1) / 39), 0.6 * sin(theta * (k - 1) / 39), 0))']
-    over: [k, 0, 40]
+  - surface: ['0.6 * w * cos(theta * t)', '0.6 * w * sin(theta * t)', 0]
+    over: [[t, 0, 1], [w, 0, 1]]
+    grid: [40, 1]
     style: accent
-    stroke: none
-  - curve: ['U(0.6 * cos(theta * t), 0.6 * sin(theta * t), 0)', 'V(0.6 * cos(theta * t), 0.6 * sin(theta * t), 0)']
+    opacity: 0.25
+  - curve3: ['0.6 * cos(theta * t)', '0.6 * sin(theta * t)', 0]
     over: [t, 0, 1]
     style: accent
-  - polygon: ['if(k == 0, 0, U(0.9 * sin(phi * (k - 1) / 39) * cos(theta), 0.9 * sin(phi * (k - 1) / 39) * sin(theta), 0.9 * cos(phi * (k - 1) / 39)))', 'if(k == 0, 0, V(0.9 * sin(phi * (k - 1) / 39) * cos(theta), 0.9 * sin(phi * (k - 1) / 39) * sin(theta), 0.9 * cos(phi * (k - 1) / 39)))']
-    over: [k, 0, 40]
+  - surface: ['0.9 * w * sin(phi * t) * cos(theta)', '0.9 * w * sin(phi * t) * sin(theta)', '0.9 * w * cos(phi * t)']
+    over: [[t, 0, 1], [w, 0, 1]]
+    grid: [40, 1]
     style: accent
-    stroke: none
-  - curve: ['U(0.9 * sin(phi * t) * cos(theta), 0.9 * sin(phi * t) * sin(theta), 0.9 * cos(phi * t))', 'V(0.9 * sin(phi * t) * cos(theta), 0.9 * sin(phi * t) * sin(theta), 0.9 * cos(phi * t))']
+    opacity: 0.25
+  - curve3: ['0.9 * sin(phi * t) * cos(theta)', '0.9 * sin(phi * t) * sin(theta)', '0.9 * cos(phi * t)']
     over: [t, 0, 1]
     style: accent
-  - segment: [[0, 0], ['U(Px, Py, Pz)', 'V(Px, Py, Pz)']]
+  - segment3: [[0, 0, 0], [Px, Py, Pz]]
     style: accent2
-  - point: ['U(Px, Py, Pz)', 'V(Px, Py, Pz)']
+  - point3: [Px, Py, Pz]
     style: accent
-  - text: '\theta'
-    at: ['U(0.85 * cos(theta / 2), 0.85 * sin(theta / 2), 0)', 'V(0.85 * cos(theta / 2), 0.85 * sin(theta / 2), 0)']
-  - text: '\phi'
-    at: ['U(1.15 * sin(phi / 2) * cos(theta), 1.15 * sin(phi / 2) * sin(theta), 1.15 * cos(phi / 2))', 'V(1.15 * sin(phi / 2) * cos(theta), 1.15 * sin(phi / 2) * sin(theta), 1.15 * cos(phi / 2))']
-  - text: '\rho'
-    at: ['U(0.6 * Px, 0.6 * Py, 0.6 * Pz)', 'V(0.6 * Px, 0.6 * Py, 0.6 * Pz)']
-    pos: right
-  - text: '(\rho, \phi, \theta)'
-    at: ['U(Px, Py, Pz)', 'V(Px, Py, Pz)']
-    pos: above right
+  - { text3: '\theta', at: ['0.85 * cos(theta / 2)', '0.85 * sin(theta / 2)', 0] }
+  - { text3: '\phi', at: ['1.15 * sin(phi / 2) * cos(theta)', '1.15 * sin(phi / 2) * sin(theta)', '1.15 * cos(phi / 2)'] }
+  - { text3: '\rho', at: [0.6 * Px, 0.6 * Py, 0.6 * Pz], pos: right }
+  - { text3: '(\rho, \phi, \theta)', at: [Px, Py, Pz], pos: above right }

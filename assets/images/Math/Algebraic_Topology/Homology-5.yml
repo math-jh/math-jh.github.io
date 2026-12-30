@@ -1,0 +1,44 @@
+# Homology-4 의 정사각형을 화살표 방향이 맞게 꼬아 붙인 뫼비우스 띠. t = 0 정사각형, 1 반 바퀴 꼰 띠, 2 뫼비우스 띠.
+# 화살표가 달린 두 변을 붙이고 짙은 두 변은 이어져 경계가 된다. 길이는 보존하지 않는다.
+v: 1
+import: [space]
+view: { x: [-1.75, 1.75], y: [-1.35, 1.35], axes: none }
+params:
+  '(az, el)': { orbit: [32, 26] }
+  t: { slider: [0, 2], step: 0.01, value: 2, play: 0.5 }
+let:
+  # a: 꼰 정도, b: 둥글게 구부린 정도 (0 으로 나누지 않게 아주 작은 값에서 시작)
+  a: min(t, 1)
+  b: max(t - 1, 0.001)
+  h: 1 - 0.55 * a
+  R: 0.32 + 0.2 * a + 0.68 * b^2
+  d: -1.05 * b
+  # s 는 -π 에서 π 까지로 양 끝이 붙이는 변, w 는 -1 에서 1 까지. q 는 폭 방향이 수직에서 기운 각도로 한쪽 끝만 반 바퀴 돈다
+  q(s): a * (s + pi + 0.95 * sin(s)) / 2
+  C: R * sin(pi * b) / (pi * b * b)
+  M(s, w): R / b - h * w * sin(q(s))
+  p(s, w): -M(s, w) * sin(b * s)
+  g(s, w): M(s, w) * cos(b * s) - C
+  X(s, w): p(s, w) * cos(d) - g(s, w) * sin(d)
+  Y(s, w): p(s, w) * sin(d) + g(s, w) * cos(d)
+  Z(s, w): h * w * cos(q(s))
+draw:
+  - surface: ['X(s, w)', 'Y(s, w)', 'Z(s, w)']
+    over: [[s, -pi, pi], [w, -1, 1]]
+    grid: [80, 8]
+  - curve3: ['X(s, k)', 'Y(s, k)', 'Z(s, k)']
+    over: [s, -pi, pi]
+    for: [k, -1, 1]
+    if: k != 0
+    samples: 120
+    style: accent3
+    width: 2.2
+  - segment3: [['X(k * pi, -1)', 'Y(k * pi, -1)', 'Z(k * pi, -1)'], ['X(k * pi, 1)', 'Y(k * pi, 1)', 'Z(k * pi, 1)']]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+    width: 2.4
+  - arrow3: [['X(k * pi, 0)', 'Y(k * pi, 0)', 'Z(k * pi, 0)'], ['X(k * pi, -0.25 * k)', 'Y(k * pi, -0.25 * k)', 'Z(k * pi, -0.25 * k)']]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent

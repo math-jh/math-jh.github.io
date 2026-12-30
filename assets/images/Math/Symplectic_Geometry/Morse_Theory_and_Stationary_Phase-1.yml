@@ -1,0 +1,36 @@
+# 세워 놓은 torus ((2 + 0.8 cos v) cos u, 0.8 sin v, (2 + 0.8 cos v) sin u) 와 height function h = z 의 등고선.
+# 등고선 z = c 는 v = V sin q, u = asin(c / (2 + 0.8 cos v)) 와 π - u 의 두 갈래이다. c = ±1.2 이 안장점을 지나는 등고선.
+v: 1
+import: [space]
+view: { x: [-3.6, 3.2], y: [-3, 3], axes: none }
+params:
+  '(az, el)': { orbit: [28, 14], tolerance: 0.012 } # 윤곽 바로 뒤에 놓인 임계점도 보이게
+let:
+  V(c): acos(max(-1, min(1, (abs(c) - 2) / 0.8)))
+  rho(c, q): 2 + 0.8 * cos(V(c) * sin(q))
+  u(c, q): asin(max(-1, min(1, c / rho(c, q))))
+draw:
+  - surface: ['(2 + 0.8 * cos(b)) * cos(a)', '0.8 * sin(b)', '(2 + 0.8 * cos(b)) * sin(a)']
+    over: [[a, 0, 2 * pi], [b, 0, 2 * pi]]
+    grid: [64, 28]
+  - curve3: ['(2*j - 1) * rho(0.4*k, q) * cos(u(0.4*k, q))', '0.8 * sin(V(0.4*k) * sin(q))', 'rho(0.4*k, q) * sin(u(0.4*k, q))']
+    over: [q, -pi / 2, pi / 2]
+    for: [[k, -6, 6], [j, 0, 1]]
+    if: abs(k) != 3
+    style: muted
+    width: 1
+    hidden: none
+  - curve3: ['(2*j - 1) * rho(1.2*k, q) * cos(u(1.2*k, q))', '0.8 * sin(V(1.2*k) * sin(q))', 'rho(1.2*k, q) * sin(u(1.2*k, q))']
+    over: [q, -pi / 2, pi / 2]
+    for: [[k, -1, 1], [j, 0, 1]]
+    if: k != 0
+    style: accent2
+    width: 1.8
+  - point3: [0, 0, 'if(k < 2, -1, 1) * if(k == 0, 2.8, if(k == 3, 2.8, 1.2))']
+    for: [k, 0, 3]
+  - { text3: '\lambda=0', at: [0, 0, -2.8], pos: above right }
+  - { text3: '\lambda=1', at: [0, 0, -1.2], pos: above }
+  - { text3: '\lambda=1', at: [0, 0, 1.2], pos: below }
+  - { text3: '\lambda=2', at: [0, 0, 2.8], pos: below right }
+  - { segment3: [[0, 0, -2.8], [0, 0, 2.8]], shift: [-3.3, 0], style: muted }
+  - { text3: 'h', at: [0, 0, 2.8], shift: [-3.3, 0], pos: right }

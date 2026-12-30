@@ -1,0 +1,44 @@
+# 입체사영: 북극 N 과 평면 x_3 = 0 의 점 z = r e^{iθ} 를 잇는 직선이 구면과 다시 만나는 점 σ(z) = N + t(z - N), t = 2/(r² + 1).
+# 직선은 z 와 σ(z) 가운데 먼 쪽까지.
+v: 1
+import: [space]
+view: { x: [-3.4, 3.4], y: [-2.1, 2.1], axes: none }
+params:
+  '(az, el)': { orbit: [-28, 24], tolerance: 0.001 } # N 과 σ(z) 사이의 현이 구면 바로 아래를 지나므로 가림을 세게 따진다
+  r: { slider: [0, 2.3], step: 0.01, value: 1.7, label: '\lvert z\rvert' }
+  theta: { slider: [0, 2 * pi], step: pi / 100, value: 0, unit: 'π', label: '\arg z' }
+let:
+  t: 2 / (r^2 + 1)
+  m: max(t, 1)
+  c: cos(theta)
+  s: sin(theta)
+draw:
+  - surface: ['sin(v) * cos(u)', 'sin(v) * sin(u)', cos(v)]
+    over: [[u, 0, 2 * pi], [v, 0, pi]]
+    grid: [40, 20]
+  - surface: [u, v, 0]
+    over: [[u, -2.4, 2.4], [v, -2.4, 2.4]]
+    grid: [48, 48]
+    style: muted
+    opacity: 0.16
+  - segment3:
+      - [[-2.4, -2.4, 0], [2.4, -2.4, 0]]
+      - [[2.4, -2.4, 0], [2.4, 2.4, 0]]
+      - [[2.4, 2.4, 0], [-2.4, 2.4, 0]]
+      - [[-2.4, 2.4, 0], [-2.4, -2.4, 0]]
+    style: muted
+  - curve3: [cos(u), sin(u), 0]
+    over: [u, 0, 2 * pi]
+    style: muted
+  - { text3: '\mathbb{C}', at: [2.4, 2.4, 0], pos: below left, style: muted }
+  - segment3: [[0, 0, 0], [r * c, r * s, 0]]
+    style: muted
+  - segment3: [[0, 0, 1], [m * r * c, m * r * s, 1 - m]]
+    width: 1.8
+  - point3: [0, 0, 1]
+  - point3: [r * c, r * s, 0]
+  - point3: [t * r * c, t * r * s, 1 - t]
+    style: accent2
+  - { text3: 'N', at: [0, 0, 1], pos: above }
+  - { text3: 'z', at: [r * c, r * s, 0], pos: below right }
+  - { text3: '\sigma(z)', at: [t * r * c, t * r * s, 1 - t], pos: above right, style: accent2 }

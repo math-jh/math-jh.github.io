@@ -1,0 +1,45 @@
+# 왼쪽: 평면 {z = 0} 과 직선 {x = y = 0} 의 합집합과 hyperplane x + z = 0. 굵은 y 축과 원점의 고리가 section 과 그 embedded point.
+# 오른쪽: 두 직선 {xy = 0} 과 x = y (평면 그림이라 돌지 않는다).
+v: 1
+import: [plot, geom, space]
+view: { x: [-2.9, 3.0], y: [-1.85, 1.5], axes: none }
+params:
+  '(az, el)': { orbit: [58, 20] }
+draw:
+  - surface: [u, v, 0]
+    over: [[u, -1.1, 1.1], [v, -1.1, 1.1]]
+    grid: [16, 16]
+    shift: [-1.4, 0]
+  - surface: [u, v, -u]
+    over: [[u, -0.75, 0.75], [v, -1.1, 1.1]]
+    grid: [12, 12]
+    style: muted
+    opacity: 0.16
+    shift: [-1.4, 0]
+  - segment3:
+      - [[-0.75, -1.1, 0.75], [0.75, -1.1, -0.75]]
+      - [[0.75, -1.1, -0.75], [0.75, 1.1, -0.75]]
+      - [[0.75, 1.1, -0.75], [-0.75, 1.1, 0.75]]
+      - [[-0.75, 1.1, 0.75], [-0.75, -1.1, 0.75]]
+    style: muted
+    shift: [-1.4, 0]
+  - segment3: [[0, 0, -1.15], [0, 0, 1.2]]
+    width: 2.2
+    shift: [-1.4, 0]
+  - segment3: [[0, -1.1, 0], [0, 1.1, 0]]
+    style: accent
+    width: 3
+    shift: [-1.4, 0]
+  - { point3: [0, 0, 0], size: 7, style: accent, shift: [-1.4, 0] }
+  - { point3: [0, 0, 0], size: 3, shift: [-1.4, 0] }
+  - { text3: '\{\x=\y=0\}', at: [0, 0, 1.15], pos: right, shift: [-1.4, 0] }
+  - { text3: '\{\mathrm{z}=0\}', at: [1.1, -1.1, 0], pos: right, shift: [-1.4, 0] }
+  - { text3: '\{\x+\mathrm{z}=0\}', at: [0.75, 1.1, -0.75], pos: below, shift: [-1.4, 0] }
+  - { text: '\operatorname{depth}A=1<2=\dim A', at: [-1.4, -1.65] }
+  - { segment: [[0.95, 0], [2.75, 0]], width: 2.2 }
+  - { segment: [[1.85, -0.9], [1.85, 0.9]], width: 2.2 }
+  - { segment: [[1.15, -0.7], [2.55, 0.7]], style: muted, stroke: dashed }
+  - { point: [1.85, 0], style: accent }
+  - { text: '\{\x\y=0\}', at: [1.85, -0.9], pos: below right }
+  - { text: '\{\x-\y=0\}', at: [2.45, 0.7], pos: above }
+  - { text: '\operatorname{depth}A''=1=\dim A''', at: [1.85, -1.65] }

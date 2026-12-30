@@ -1,0 +1,68 @@
+# D² 에 1-handle 을 붙이는 두 방법. 왼쪽은 꼬이지 않은 띠로 환형 영역, 오른쪽은 반 바퀴 꼬인 띠로 Möbius band 를 얻는다.
+# 화살표는 붙이는 두 구간에서의 D^1 의 양의 방향이고, 원판 안의 화살표는 S^1 의 반시계방향이다.
+v: 1
+import: [space]
+view: { x: [-3.3, 3.3], y: [-0.95, 1.65], axes: none }
+params:
+  '(az, el)': { orbit: [-22, 26] }
+draw:
+  - surface: ['v * cos(u)', 'v * sin(u)', 0]
+    over: [[u, 0, 2 * pi], [v, 0, 1]]
+    grid: [56, 8]
+    shift: [-1.65, 0]
+  - surface: ['(1 + w * sin(0)) * cos(s)', 'w * cos(0)', '1.35 * sin(s) + w * sin(0) * sin(s)']
+    over: [[s, 0, pi], [w, -0.28, 0.28]]
+    grid: [48, 6]
+    shift: [-1.65, 0]
+  - curve3: ['(1 + 0.28 * k * sin(0)) * cos(s)', '0.28 * k * cos(0)', '1.35 * sin(s) + 0.28 * k * sin(0) * sin(s)']
+    over: [s, 0, pi]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+    shift: [-1.65, 0]
+  - arrow3: [[1, -0.28, 0], [1, 0.28, 0]]
+    style: accent2
+    width: 2.6
+    shift: [-1.65, 0]
+  - arrow3: [[-1, -0.28, 0], [-1, 0.28, 0]]
+    style: accent2
+    width: 2.6
+    shift: [-1.65, 0]
+  - arrow3: [['0.75 * cos(-pi / 2 + 0.25)', '0.75 * sin(-pi / 2 + 0.25)', 0], ['0.75 * cos(-pi / 2 + 0.4)', '0.75 * sin(-pi / 2 + 0.4)', 0]]
+    shift: [-1.65, 0]
+  - curve3: [0.75 * cos(s), 0.75 * sin(s), 0]
+    over: [s, -pi / 2 - 0.4, -pi / 2 + 0.3]
+    shift: [-1.65, 0]
+  - { text3: 'D^2', at: [0, 0.1, 0], shift: [-1.65, 0] }
+  - { text3: 'D^1', at: [1.1, 0, 0], pos: right, shift: [-1.65, 0], style: accent2 }
+  - { text3: 'D^1', at: [-1.1, 0, 0], pos: left, shift: [-1.65, 0], style: accent2 }
+  - surface: ['v * cos(u)', 'v * sin(u)', 0]
+    over: [[u, 0, 2 * pi], [v, 0, 1]]
+    grid: [56, 8]
+    shift: [1.65, 0]
+  - surface: ['(1 + w * sin((s - 0.95 * sin(s) * cos(s)))) * cos(s)', 'w * cos((s - 0.95 * sin(s) * cos(s)))', '1.35 * sin(s) + w * sin((s - 0.95 * sin(s) * cos(s))) * sin(s)']
+    over: [[s, 0, pi], [w, -0.28, 0.28]]
+    grid: [48, 6]
+    shift: [1.65, 0]
+  - curve3: ['(1 + 0.28 * k * sin((s - 0.95 * sin(s) * cos(s)))) * cos(s)', '0.28 * k * cos((s - 0.95 * sin(s) * cos(s)))', '1.35 * sin(s) + 0.28 * k * sin((s - 0.95 * sin(s) * cos(s))) * sin(s)']
+    over: [s, 0, pi]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+    shift: [1.65, 0]
+  - arrow3: [[1, -0.28, 0], [1, 0.28, 0]]
+    style: accent2
+    width: 2.6
+    shift: [1.65, 0]
+  - arrow3: [[-1, 0.28, 0], [-1, -0.28, 0]]
+    style: accent2
+    width: 2.6
+    shift: [1.65, 0]
+  - arrow3: [['0.75 * cos(-pi / 2 + 0.25)', '0.75 * sin(-pi / 2 + 0.25)', 0], ['0.75 * cos(-pi / 2 + 0.4)', '0.75 * sin(-pi / 2 + 0.4)', 0]]
+    shift: [1.65, 0]
+  - curve3: [0.75 * cos(s), 0.75 * sin(s), 0]
+    over: [s, -pi / 2 - 0.4, -pi / 2 + 0.3]
+    shift: [1.65, 0]
+  - { text3: 'D^2', at: [0, 0.1, 0], shift: [1.65, 0] }
+  - { text3: 'D^1', at: [1.1, 0, 0], pos: right, shift: [1.65, 0], style: accent2 }
+  - { text3: 'D^1', at: [-1.1, 0, 0], pos: left, shift: [1.65, 0], style: accent2 }

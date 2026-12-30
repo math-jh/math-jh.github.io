@@ -1,0 +1,69 @@
+# 왼쪽부터 F_0 (일엽쌍곡면 x² + y² - z² = 1), F_1 (P²의 원점의 blowup), F_2 의 image 인 cone. 셋이 함께 돈다.
+# 가운데: P² 의 점을 원판의 점 r (cos u, sin u) 로 적고 (r = ρ/sqrt(1 + ρ²), ρ 는 원점까지의 거리), 높이를 방향각 u 로 잡은 것.
+# u = 0 과 u = π 는 같은 fiber 이고, 바로 위아래에 놓인 점끼리 같은 점이다. C_∞ 는 직선 y = 0.6.
+v: 1
+import: [space]
+view: { x: [-4.9, 4.9], y: [-2.5, 1.8], axes: none }
+params:
+  '(az, el)': { orbit: [24, 20] }
+let:
+  h(u): 0.75 * (u - pi / 2)
+  q(u): 0.6 / sqrt(0.36 + sin(u)^2)
+draw:
+  # F_0
+  - surface: ['sqrt(1 + w^2) * cos(u)', 'sqrt(1 + w^2) * sin(u)', w]
+    over: [[u, 0, 2 * pi], [w, -1, 1]]
+    grid: [48, 14]
+    shift: [-3.25, 0]
+  - segment3: [['cos(k*pi/5) + sin(k*pi/5)', 'sin(k*pi/5) - cos(k*pi/5)', -1], ['cos(k*pi/5) - sin(k*pi/5)', 'sin(k*pi/5) + cos(k*pi/5)', 1]]
+    for: [k, 0, 9]
+    style: accent2
+    shift: [-3.25, 0]
+    label: 'F'
+  - segment3: [['cos(5) - sin(5)', 'sin(5) + cos(5)', -1], ['cos(5) + sin(5)', 'sin(5) - cos(5)', 1]]
+    width: 2.8
+    shift: [-3.25, 0]
+    label: 'C_0'
+  - segment3: [['cos(3.6) - sin(3.6)', 'sin(3.6) + cos(3.6)', -1], ['cos(3.6) + sin(3.6)', 'sin(3.6) - cos(3.6)', 1]]
+    style: accent
+    width: 2.8
+    shift: [-3.25, 0]
+    label: 'C_\infty'
+  # F_1
+  - surface: ['1.2 * r * cos(u)', '1.2 * r * sin(u)', h(u)]
+    over: [[u, 0, pi], [r, -1, 1]]
+    grid: [40, 12]
+  - segment3: [['-1.2 * cos(k*pi/10)', '-1.2 * sin(k*pi/10)', 'h(k*pi/10)'], ['1.2 * cos(k*pi/10)', '1.2 * sin(k*pi/10)', 'h(k*pi/10)']]
+    for: [k, 1, 9]
+    style: accent2
+  - segment3: [['-1.2 * cos(k*pi)', 0, 'h(k*pi)'], ['1.2 * cos(k*pi)', 0, 'h(k*pi)']]
+    for: [k, 0, 1]
+    style: accent2
+    width: 2.6
+  - segment3: [[0, 0, h(0)], [0, 0, h(pi)]]
+    width: 2.8
+  - curve3: ['1.2 * q(u) * cos(u)', '1.2 * q(u) * sin(u)', h(u)]
+    over: [u, 0, pi]
+    style: accent
+    width: 2.8
+  - { point3: [1.2, 0, h(0)], style: accent, size: 4 }
+  - { point3: [-1.2, 0, h(pi)], style: accent, size: 4 }
+  # F_2 의 image
+  - surface: ['w * cos(u)', 'w * sin(u)', w]
+    over: [[u, 0, 2 * pi], [w, -1.2, 1.2]]
+    grid: [48, 12]
+    shift: [3.25, 0]
+  - segment3: [['-1.2 * cos(k*pi/6)', '-1.2 * sin(k*pi/6)', -1.2], ['1.2 * cos(k*pi/6)', '1.2 * sin(k*pi/6)', 1.2]]
+    for: [k, 0, 11]
+    style: accent2
+    shift: [3.25, 0]
+  - curve3: ['0.75 * cos(u)', '0.75 * sin(u)', 0.75]
+    over: [u, 0, 2 * pi]
+    style: accent
+    width: 2.8
+    shift: [3.25, 0]
+  - { point3: [0, 0, 0], size: 4.6, shift: [3.25, 0] }
+  # 이름표. 원점은 돌려도 움직이지 않는다
+  - { text3: '\mathbb{F}_0', at: [0, 0, 0], shift: [-3.25, -2.1], style: muted }
+  - { text3: '\mathbb{F}_1', at: [0, 0, 0], shift: [0, -2.1], style: muted }
+  - { text3: 'f(\mathbb{F}_2)', at: [0, 0, 0], shift: [3.25, -2.1], style: muted }

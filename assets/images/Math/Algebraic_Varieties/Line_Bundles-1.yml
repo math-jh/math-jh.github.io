@@ -1,0 +1,71 @@
+# RP^1 = 원. 회색 원은 zero section, 굵은 선분은 출발한 fiber. 오른쪽은 fiber 가 한 바퀴에 반 바퀴 도는 Möbius 띠.
+# 출발한 자리는 처음 각도에서 앞쪽(-y 방향)이다. section 은 1 에서 출발해 왼쪽에서는 1 로, 오른쪽에서는 -1 로 돌아온다.
+v: 1
+import: [geom, space]
+view: { x: [-3.7, 3.7], y: [-1.85, 1.75], axes: none }
+params:
+  '(az, el)': { orbit: [0, 28] }
+let:
+  # 각도 s (0 이 출발한 자리), fiber 의 좌표 w. q 는 fiber 가 수직에서 기운 각도로, 앞과 옆에서는 서 있고 뒤에서 주로 꼬인다
+  q(s): (s - 0.95 * sin(s)) / 2
+  X(s, w): (1.25 - 0.5 * w * sin(q(s))) * sin(s)
+  Y(s, w): -(1.25 - 0.5 * w * sin(q(s))) * cos(s)
+  Z(s, w): 0.5 * w * cos(q(s))
+draw:
+  # O
+  - surface: ['1.35 * sin(s)', '-1.35 * cos(s)', 0.5 * w]
+    over: [[s, 0, 2 * pi], [w, -1, 1]]
+    grid: [64, 6]
+    shift: [-1.85, 0]
+  - segment3: [['1.35 * sin(k * pi / 16)', '-1.35 * cos(k * pi / 16)', -0.5], ['1.35 * sin(k * pi / 16)', '-1.35 * cos(k * pi / 16)', 0.5]]
+    for: [k, 1, 31]
+    style: muted
+    width: 0.6
+    shift: [-1.85, 0]
+  - curve3: ['1.35 * sin(s)', '-1.35 * cos(s)', 0]
+    over: [s, 0, 2 * pi]
+    style: muted
+    shift: [-1.85, 0]
+  - segment3: [[0, -1.35, -0.5], [0, -1.35, 0.5]]
+    style: accent2
+    width: 2.6
+    shift: [-1.85, 0]
+  - curve3: ['1.35 * sin(s)', '-1.35 * cos(s)', 0.3]
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.4
+    shift: [-1.85, 0]
+  - { point3: [0, -1.35, 0.3], style: accent, shift: [-1.85, 0] }
+  - { text3: '1', at: [0, -1.35, 0.3], pos: above right, shift: [-1.85, 0] }
+  - { text: '\mathcal{O}', at: [-1.85, -1.6] }
+  # O(-1)
+  - surface: ['X(s, w)', 'Y(s, w)', 'Z(s, w)']
+    over: [[s, 0, 2 * pi], [w, -1, 1]]
+    grid: [80, 8]
+    shift: [1.85, 0]
+  - segment3: [['X(k * pi / 16, -1)', 'Y(k * pi / 16, -1)', 'Z(k * pi / 16, -1)'], ['X(k * pi / 16, 1)', 'Y(k * pi / 16, 1)', 'Z(k * pi / 16, 1)']]
+    for: [k, 1, 31]
+    style: muted
+    width: 0.6
+    shift: [1.85, 0]
+  - curve3: ['X(s, 0)', 'Y(s, 0)', 'Z(s, 0)']
+    over: [s, 0, 2 * pi]
+    style: muted
+    shift: [1.85, 0]
+  - segment3: [[0, -1.25, -0.5], [0, -1.25, 0.5]]
+    style: accent2
+    width: 2.6
+    shift: [1.85, 0]
+  - curve3: ['X(s, 0.6)', 'Y(s, 0.6)', 'Z(s, 0.6)']
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.4
+    shift: [1.85, 0]
+  - point3: [0, -1.25, '0.3 * k']
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+    shift: [1.85, 0]
+  - { text3: '1', at: [0, -1.25, 0.3], pos: above right, shift: [1.85, 0] }
+  - { text3: '-1', at: [0.06, -1.25, -0.3], pos: right, shift: [1.85, 0] }
+  - { text: '\mathcal{O}(-1)', at: [1.85, -1.6] }

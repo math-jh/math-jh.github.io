@@ -47,53 +47,15 @@
   \draw[accent2] (1,1) -- (1,0);
 \end{tikzpicture}
 
-%%FIG torus_3D (Homology-3.svg)
-\begin{tikzpicture}
-  \begin{axis}[view={180}{50}, axis lines=none, colormap/YlGn]
-    \addplot3[surf, shader=faceted interp, samples=40, domain=0:360, y domain=0:360, z buffer=sort, opacity=.8]
-    ( { (3 + cos(x)) * cos(y) }, { (3 + cos(x)) * sin(y) }, { sin(x) } );
-    \addplot3+ [accent1, thick, domain=0:180, samples y=0, mark=none]
-    ( { 4 * cos(x) }, { 4 * sin(x) }, { 0 } );
-    \addplot3+ [accent1, thick, domain=0:110, samples y=0, mark=none, -{stealth}]
-    ( { 4 * cos(x) }, { 4 * sin(x) }, { 0 } );
-    \addplot3+ [accent1, thick, opacity=.2, dashed, domain=180:360, samples y=0, mark=none]
-    ( { 4 * cos(x) }, { 4 * sin(x) }, { 0 } );
-    \addplot3+ [accent2, thick, domain=-70:110, samples y=0, mark=none]
-    ( { (3 + cos(x)) * cos(120) }, { (3 + cos(x)) * sin(120) }, { sin(x) } );
-    \addplot3+ [accent2, thick, domain=-70:30, samples y=0, mark=none, -{stealth}]
-    ( { (3 + cos(x)) * cos(120) }, { (3 + cos(x)) * sin(120) }, { sin(x) } );
-    \addplot3+ [accent2, thick, domain=-70:34, samples y=0, mark=none, -{stealth}]
-    ( { (3 + cos(x)) * cos(120) }, { (3 + cos(x)) * sin(120) }, { sin(x) } );
-    \addplot3+ [accent2, thick, opacity=.1, dashed, domain=110:290, samples y=0, mark=none]
-    ( { (3 + cos(x)) * cos(120) }, { (3 + cos(x)) * sin(120) }, { sin(x) } );
-  \end{axis}
-\end{tikzpicture}
-
 %%FIG mobius_2D (Homology-4.svg)
 \begin{tikzpicture}
-  \draw[-{stealth}, accent1] (0,0) -- (.575,0);
-  \draw[accent1] (0,0) -- (1,0);
-  \draw[-{stealth}, accent1] (1,1) -- (.425,1);
-  \draw[accent1] (0,1) -- (1,1);
-  \draw[green!50!black] (0,0) -- (0,1);
-  \draw[green!50!black] (1,1) -- (1,0);
+  \draw[-{stealth}, accent1] (1,0) -- (1,.575);
+  \draw[accent1] (1,0) -- (1,1);
+  \draw[-{stealth}, accent1] (0,1) -- (0,.425);
+  \draw[accent1] (0,0) -- (0,1);
+  \draw[accent3] (0,0) -- (1,0);
+  \draw[accent3] (0,1) -- (1,1);
 \end{tikzpicture}
-
-%%FIG mobius_3D (Homology-5.svg)
- \begin{tikzpicture}
-    \begin{axis}[hide axis, view = {40}{40}, colormap/YlGn]
-    \addplot3 [color=green!50!black,thick, domain = 360:720,samples y=0, samples=80,]
-    ( {(1+0.5*0.5*cos(x/2)))*cos(x)}, {(1+0.5*0.5*cos(x/2)))*sin(x)}, {0.5*0.5*sin(x/2)} );
-    \addplot3 [surf, shader = faceted interp,opacity = 0.7, point meta = x, samples = 80, samples y = 4, z buffer = sort, domain = 0:360, y domain =-0.5:0.5]
-    ( {(1+0.5*y*cos(x/2)))*cos(x)}, {(1+0.5*y*cos(x/2)))*sin(x)}, {0.5*y*sin(x/2)} );
-    \addplot3 [color=green!50!black,thick, domain = -140:497.5,samples y=0,samples=100,]
-    ( {(1+0.5*0.5*cos(x/2)))*cos(x)}, {(1+0.5*0.5*cos(x/2)))*sin(x)}, {0.5*0.5*sin(x/2)} );
-    \addplot3 [color=accent1,thick, domain = -.5:.5,samples y=0,samples=100,]
-    ( {(1+0.5*x*cos(171)))*cos(342)}, {(1+0.5*x*cos(171)))*sin(342)}, {0.5*x*sin(171)} );
-    \addplot3 [color=accent1,thick, domain = -.5:.05,samples y=0,samples=100,-{stealth}]
-    ( {(1+0.5*x*cos(171)))*cos(342)}, {(1+0.5*x*cos(171)))*sin(342)}, {0.5*x*sin(171)} );
-    \end{axis}
- \end{tikzpicture}
 
 %%FIG Torus_simplicial_decomposition (Homology-6.svg)
 \begin{tikzpicture}
@@ -207,26 +169,6 @@
   \draw[accent1, very thick] (0,0) circle[radius=3];
   \draw[->, ultra thick] (7,0)--(9,0);
   \draw (11,0) node[scale=5] {?};
-\end{tikzpicture}
-
-%%FIG boundary_in_punctured_D3 (Homology-12.svg)
-\begin{tikzpicture}
-  \filldraw[fill=black!50, fill opacity=.2, draw=black, ultra thick] (0,0) circle[radius=5];
-  \draw (-5,0) .. controls (-4,-3) and (4,-3) .. (5,0);
-  \draw[dashed] (-5,0) .. controls (-4,3) and (4,3) .. (5,0);
-  \filldraw[fill=white, draw=black, thick] (0,0) circle[radius=3pt];
-  \draw[accent1, very thick] (0,0) ellipse (3cm and 1.5cm);
-  \draw[->, ultra thick] (7,0)--(9,0);
-  \begin{scope}[shift={(16,0)}]
-    \filldraw[fill=black!50, fill opacity=.2, draw=black, ultra thick] (0,0) circle[radius=5];
-    \draw (-5,0) .. controls (-4,-3) and (4,-3) .. (5,0);
-    \draw[dashed] (-5,0) .. controls (-4,3) and (4,3) .. (5,0);
-    \filldraw[fill=white, draw=black, thick] (0,0) circle[radius=3pt];
-    \fill[accent1, opacity=.2] (3,0) arc (0:180:3cm) arc (180:360:3cm and 1.5cm);
-    \fill[accent1, opacity=.2] (3,0) arc (0:180:3cm) arc (180:0:3cm and 1.5cm);
-    \draw[accent1, very thick] (0,0) ellipse (3cm and 1.5cm);
-    \draw[accent1] (3,0) arc (0:180:3cm);
-  \end{scope}
 \end{tikzpicture}
 
 \end{document}

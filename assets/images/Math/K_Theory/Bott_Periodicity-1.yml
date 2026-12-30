@@ -1,0 +1,49 @@
+# 두 hemisphere 위의 trivial bundle 을 S^{k-1} 위에서 clutching function f 로 붙인다. 굵은 선분은 점 x 위의 fiber 이다.
+v: 1
+import: [geom, space]
+view: { x: [-2.2, 3.0], y: [-1.75, 1.75], axes: none }
+params:
+  '(az, el)': { orbit: [-20, 20] }
+let:
+  # x 는 boundary 위의 점, fiber 는 바깥쪽으로 그린다
+  c: cos(-0.35)
+  d: sin(-0.35)
+  m: 0.62
+draw:
+  - surface: ['sin(v) * cos(u)', 'sin(v) * sin(u)', '1 * cos(v) + m']
+    over: [[u, 0, 2 * pi], [v, 0, pi / 2]]
+    grid: [56, 14]
+    shift: [-1, 0]
+  - curve3: [cos(s), sin(s), m]
+    over: [s, 0, 2 * pi]
+    shift: [-1, 0]
+  - surface: ['sin(v) * cos(u)', 'sin(v) * sin(u)', '-1 * cos(v) + -m']
+    over: [[u, 0, 2 * pi], [v, 0, pi / 2]]
+    grid: [56, 14]
+    shift: [-1, 0]
+  - curve3: [cos(s), sin(s), -m]
+    over: [s, 0, 2 * pi]
+    shift: [-1, 0]
+  - segment3: [[c, d, m], [2.6 * c, 2.6 * d, m]]
+    style: accent
+    width: 2.6
+    shift: [-1, 0]
+  - segment3: [[c, d, -m], [2.6 * c, 2.6 * d, -m]]
+    style: accent2
+    width: 2.6
+    shift: [-1, 0]
+  - arrow3: [[1.55 * c, 1.55 * d, m - 0.08], [2 * c, 2 * d, -m + 0.08]]
+    shift: [-1, 0]
+  - { point3: [c, d, m], shift: [-1, 0] }
+  - { point3: [c, d, -m], shift: [-1, 0] }
+  - { point3: [1.55 * c, 1.55 * d, m], style: accent, shift: [-1, 0] }
+  - { point3: [2 * c, 2 * d, -m], style: accent2, shift: [-1, 0] }
+  - { text3: 'x', at: [c, d, m], pos: above right, shift: [-1, 0] }
+  - { text3: 'x', at: [c, d, -m], pos: below right, shift: [-1, 0] }
+  - { text3: '(x,v)', at: [1.55 * c, 1.55 * d, m], pos: above, shift: [-1, 0] }
+  - { text3: '(x,f(x)v)', at: [2 * c, 2 * d, -m], pos: below, shift: [-1, 0] }
+  - { text3: 'f(x)', at: [1.78 * c, 1.78 * d, 0], pos: right, shift: [-1, 0] }
+  - { text3: '\{x\}\times\mathbb{C}^n', at: [2.6 * c, 2.6 * d, m], pos: right, shift: [-1, 0] }
+  - { text3: '\{x\}\times\mathbb{C}^n', at: [2.6 * c, 2.6 * d, -m], pos: right, shift: [-1, 0] }
+  - { text: 'D_+', at: [-1, 1.2] }
+  - { text: 'D_-', at: [-1, -1.2] }

@@ -1,0 +1,42 @@
+# Hopf fibration p: S^3 → S^2, (z0, z1) ↦ [z0 : z1] 의 fiber 를 stereographic projection 으로 R^3 에 옮긴 것.
+# 왼쪽 구의 점 z0/z1 = cot(theta/2) e^{i psi} 위의 fiber 는 z0 = cos(theta/2) e^{iq}, z1 = sin(theta/2) e^{i(q - psi)} 이고
+# (z0, z1) 을 (Re z0, Im z0, Re z1) / (1 - Im z1) 로 보낸다. z 축 둘레의 회전은 두 그림에 같은 각도로 작용하므로 함께 돈다.
+v: 1
+import: [space]
+view: { x: [-5.6, 3.4], y: [-2.9, 2.9], axes: none }
+params:
+  '(az, el)': { orbit: [30, 28] }
+  theta: { slider: [0, 0.6 * pi], step: pi / 100, value: 0.45 * pi, unit: 'π' }
+let:
+  a: cos(theta / 2)
+  b: sin(theta / 2)
+  m(q, h): 1 / (1 - b * sin(q - h))
+draw:
+  - surface: ['sin(u) * cos(w)', 'sin(u) * sin(w)', cos(u)]
+    over: [[u, 0, pi], [w, 0, 2 * pi]]
+    grid: [18, 36]
+    shift: [-4.3, 0]
+  - curve3: ['sin(theta) * cos(w)', 'sin(theta) * sin(w)', cos(theta)]
+    over: [w, 0, 2 * pi]
+    style: accent2
+    shift: [-4.3, 0]
+  - point3: ['sin(theta) * cos(k * pi / 6)', 'sin(theta) * sin(k * pi / 6)', cos(theta)]
+    for: [k, 1, 11]
+    style: accent2
+    size: 3.4
+    shift: [-4.3, 0]
+  - point3: ['sin(theta)', 0, cos(theta)]
+    size: 4.6
+    shift: [-4.3, 0]
+  - segment3: [[0, 0, -2.7], [0, 0, 2.7]]
+    style: muted
+    gap: 2.5
+  - curve3: ['a * cos(q) * m(q, k * pi / 6)', 'a * sin(q) * m(q, k * pi / 6)', 'b * cos(q - k * pi / 6) * m(q, k * pi / 6)']
+    over: [q, 0, 2 * pi]
+    for: [k, 1, 11]
+    style: accent2
+    gap: 2.5
+  - curve3: ['a * cos(q) * m(q, 0)', 'a * sin(q) * m(q, 0)', 'b * cos(q) * m(q, 0)']
+    over: [q, 0, 2 * pi]
+    width: 2.6
+    gap: 2.5

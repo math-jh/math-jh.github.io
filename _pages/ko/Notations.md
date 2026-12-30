@@ -4,7 +4,6 @@ layout: archive_custom
 regenerate: true
 permalink: /ko/notations
 close_button: false
-published: false
 ---
 
 블로그에서 사용하는 기호와 표기를 카테고리별로 정리해둔 페이지입니다. 관례 문자는 대략적인 관례이며 엄격히 지켜지지는 않습니다.

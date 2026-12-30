@@ -2,7 +2,9 @@
 # 생성: notation-index-sweep workflow (2026-07-24) + build_notations.py v2 결정론 조립.
 # 항목: category(폴더 슬러그)/title/conventions[]/items[] — 각 행 {symbol(KaTeX, $ 없이)·
 #       meaning(terms.yml primary 우선)·defs[{label("§글제목"),url}]}. 카테고리 순서는
-#       _data/categories.yml subjects 순서. 수동 편집 가능 — 재생성 시 병합 주의.
+#       _data/categories.yml subjects 순서. 손으로 고친다. 초안에만 있는 기호는
+#       _plugins/notation_index.rb 가 빌드 때 뺀다. 새 기호와 정의 글은
+#       scripts/term-extraction/notation_extract_worker.py 가 더한다 (기존 행은 안 고친다).
 - category: calculus
   title: 미적분학
   items:
@@ -273,7 +275,7 @@
     - label: §복소내적공간
       url: /ko/math/linear_algebra/complex_inner_product_spaces#prop5
   - symbol: A^{(i,j)}
-    meaning: $A$의 $i$행 $j$열을 없앤 ($n$-1)차 소행렬
+    meaning: '$A$의 $i$행 $j$열을 없앤 $(n-1)$차 소행렬'
     defs:
     - label: §행렬식의 존재성과 유일성
       url: /ko/math/linear_algebra/existence_and_uniqueness_of_determinant
@@ -405,7 +407,7 @@
     - label: §쌍대공간
       url: /ko/math/linear_algebra/dual_space
   - symbol: \Fun(I,\mathbb{R})
-    meaning: $I$에서 $R$로의 함수들이 이루는 벡터공간
+    meaning: '$I$에서 $\mathbb{R}$로의 함수들이 이루는 벡터공간'
     defs:
     - label: §벡터공간
       url: /ko/math/linear_algebra/vector_spaces
@@ -469,12 +471,12 @@
     - label: §최소다항식
       url: /ko/math/linear_algebra/minimal_polynomial
   - symbol: \mathbb{K}[[\x]]
-    meaning: $K$ 계수 형식적 멱급수들의 집합
+    meaning: '$\mathbb{K}$ 계수 형식적 멱급수들의 집합'
     defs:
     - label: §부분공간
       url: /ko/math/linear_algebra/subspaces
   - symbol: \mathbb{K}[\x]
-    meaning: $K$ 계수 $x$에 대한 다항식들의 집합
+    meaning: '$\mathbb{K}$ 계수 다항식들의 집합'
     defs:
     - label: §부분공간
       url: /ko/math/linear_algebra/subspaces
@@ -501,7 +503,7 @@
     - label: §쌍선형형식
       url: /ko/math/linear_algebra/bilinear_form#def1
   - symbol: \langle S\rangle
-    meaning: $S$가 생성하는 가장 작은 subgroup
+    meaning: '$S$가 생성하는 부분공간 또는 subgroup'
     defs:
     - label: §벡터공간의 기저
       url: /ko/math/linear_algebra/basis
@@ -552,12 +554,12 @@
     - label: §최소다항식
       url: /ko/math/linear_algebra/minimal_polynomial#def5
   - symbol: \Mat_m(\mathbb{K})
-    meaning: $n$차 정사각행렬 전체 집합
+    meaning: '$m$차 정사각행렬 전체 집합'
     defs:
     - label: §행렬
       url: /ko/math/linear_algebra/matrices
   - symbol: \Mat_{m\times n}(\mathbb{K})
-    meaning: $K$를 성분으로 갖는 모든 m×$n$ 행렬들의 집합
+    meaning: '$\mathbb{K}$를 성분으로 갖는 $m\times n$ 행렬들의 집합'
     defs:
     - label: §행렬
       url: /ko/math/linear_algebra/matrices
@@ -656,7 +658,7 @@
     - label: §선형사상들의 공간
       url: /ko/math/linear_algebra/space_of_linear_maps
   - symbol: '[v]_\mathcal{B}'
-    meaning: 기저 $B$에 대한 좌표 표현
+    meaning: '기저 $\mathcal{B}$에 대한 좌표 표현'
     defs:
     - label: §벡터공간의 기저
       url: /ko/math/linear_algebra/basis
@@ -755,7 +757,7 @@
     - label: §ZFC 공리계
       url: /ko/math/set_theory/zfc_axioms
   - symbol: \aleph_\alpha
-    meaning: 알레프, α번째 무한 기수
+    meaning: '알레프, $\alpha$번째 무한 기수'
     defs:
     - label: §서수들 사이의 순서관계
       url: /ko/math/set_theory/order_relations_between_ordinals
@@ -782,7 +784,7 @@
     - label: §순서쌍
       url: /ko/math/set_theory/ordered_pair
   - symbol: B^A
-    meaning: $A$에서 $B$로의 함수(그래프)들의 집합, 𝒫(A×$B$)의 부분집합
+    meaning: '$A$에서 $B$로의 함수(그래프)들의 집합, $\mathcal{P}(A\times B)$의 부분집합'
     defs:
     - label: §집합의 곱
       url: /ko/math/set_theory/product_of_sets
@@ -1183,7 +1185,7 @@
     - label: §범주
       url: /ko/math/category_theory/categories
   - symbol: \Man^k
-    meaning: $C^k-$다양체의 category
+    meaning: '$C^k$-다양체의 category'
     defs:
     - label: §범주
       url: /ko/math/category_theory/categories
@@ -2185,7 +2187,7 @@
       url: /ko/math/field_theory/algebraic_extensions
   items:
   - symbol: '[A:\mathbb{K}]'
-    meaning: $\mathbb{K}-$대수 $A$의 차수
+    meaning: '$\mathbb{K}$-대수 $A$의 차수'
     defs:
     - label: §대수적 확장
       url: /ko/math/field_theory/algebraic_extensions#def1
@@ -2205,7 +2207,7 @@
     - label: §대수적 확장
       url: /ko/math/field_theory/algebraic_extensions#rmk
   - symbol: \Aut_\mathbb{K}(\overline{\mathbb{K}})
-    meaning: $\overline{\mathbb{K}}$의 $\mathbb{K}-$automorphism들의 군
+    meaning: '$\overline{\mathbb{K}}$의 $\mathbb{K}$-automorphism들의 군'
     defs:
     - label: §갈루아 확장
       url: /ko/math/field_theory/galois_extension
@@ -2245,7 +2247,7 @@
     - label: §분리가능차수
       url: /ko/math/field_theory/separable_degree#cor4
   - symbol: K(S)
-    meaning: $K\cup$ $S$로 생성되는 $A$의 최소 부분체
+    meaning: '$K\cup S$로 생성되는 $A$의 최소 부분체'
     defs:
     - label: §체
       url: /ko/math/field_theory/fields
@@ -2614,7 +2616,7 @@
     - label: §완비화
       url: /ko/math/commutative_algebra/completion
   - symbol: x/s
-    meaning: localization의 원소 ($x$,$s$)의 representative 표기
+    meaning: 'localization의 원소, $(x,s)$의 equivalence class 표기'
     defs:
     - label: §국소화
       url: /ko/math/commutative_algebra/localization
@@ -2671,6 +2673,24 @@
     defs:
     - label: §유한군의 표현론
       url: /ko/math/representation_theory/representations_of_finite_groups#def3
+- category: number_theory
+  title: 정수론
+  items:
+  - symbol: a\mid b
+    meaning: $a$가 $b$의 약수라는 관계
+    defs:
+    - label: §나눗셈과 유클리드 호제법
+      url: /ko/math/number_theory/euclidean_algorithm#def1
+  - symbol: \gcd(a, b)
+    meaning: $a, b$의 최대공약수
+    defs:
+    - label: §나눗셈과 유클리드 호제법
+      url: /ko/math/number_theory/euclidean_algorithm#def4
+  - symbol: \lcm(a, b)
+    meaning: $a, b$의 최소공배수
+    defs:
+    - label: §나눗셈과 유클리드 호제법
+      url: /ko/math/number_theory/euclidean_algorithm#def12
 - category: topology
   title: 위상수학
   conventions:
@@ -2838,7 +2858,7 @@
     - label: §준층
       url: /ko/math/topology/presheaves
   - symbol: R_1
-    meaning: $R_1-$공간
+    meaning: '$R_1$-공간'
     defs:
     - label: §하우스도르프 공간
       url: /ko/math/topology/Hausdorff_spaces#def3
@@ -2902,7 +2922,7 @@
     - label: §하우스도르프 공간
       url: /ko/math/topology/Hausdorff_spaces#def3
   - symbol: T_1
-    meaning: $T_1-$공간
+    meaning: '$T_1$-공간'
     defs:
     - label: §하우스도르프 공간
       url: /ko/math/topology/Hausdorff_spaces#def3
@@ -3114,6 +3134,11 @@
     defs:
     - label: §합곱
       url: /ko/math/algebraic_topology/cup_products
+  - symbol: \mathbb{H}^m
+    meaning: $m$차원 반공간
+    defs:
+    - label: §위상다양체
+      url: /ko/math/algebraic_topology/topological_manifolds
   - symbol: H_n(X)
     meaning: $n$번째 특이 homology
     defs:
@@ -3596,7 +3621,7 @@
     - label: §리 군
       url: /ko/math/lie_theory/Lie_groups
   - symbol: \Mat_{n\times k}(\mathbb{R})
-    meaning: n×$k$ 행렬들의 공간
+    meaning: '$n\times k$ 행렬들의 공간'
     defs:
     - label: §리 군
       url: /ko/math/lie_theory/Lie_groups
@@ -3651,7 +3676,7 @@
     - label: §원환면의 작용
       url: /ko/math/lie_theory/torus_action
   - symbol: s_\alpha
-    meaning: 근 α에 수직인 초평면에 대한 반사
+    meaning: '근 $\alpha$에 수직인 초평면에 대한 반사'
     defs:
     - label: §근계
       url: /ko/math/lie_theory/root_systems
@@ -3748,7 +3773,7 @@
       url: /ko/math/algebraic_varieties/line_bundles
   items:
   - symbol: \mathbb{A}^1_\mathbb{K}
-    meaning: $K$ 위의 아핀직선
+    meaning: '$\mathbb{K}$ 위의 아핀직선'
     defs:
     - label: §세르 쌍대성
       url: /ko/math/algebraic_varieties/serre_duality
@@ -3835,7 +3860,7 @@
     - label: §유리사상
       url: /ko/math/algebraic_varieties/rational_maps
   - symbol: \Der_\mathbb{K}(A, N)
-    meaning: $K$-미분들의 모임
+    meaning: '$\mathbb{K}$-미분들의 모임'
     defs:
     - label: §표준선다발
       url: /ko/math/algebraic_varieties/canonical_bundle
@@ -4188,7 +4213,7 @@
     - label: §아핀다양체
       url: /ko/math/algebraic_varieties/affine_varieties
   - symbol: \Vect_\mathbb{K}
-    meaning: $K$-벡터공간들의 범주
+    meaning: '$\mathbb{K}$-벡터공간들의 범주'
     defs:
     - label: §층 코호몰로지
       url: /ko/math/algebraic_varieties/sheaf_cohomology
@@ -4243,6 +4268,11 @@
     defs:
     - label: §스킴의 대수구조
       url: /ko/math/scheme_theory/algebra_of_schemes
+  - symbol: \mathbb{A}^n_S
+    meaning: $S$ 위의 relative affine $n$-space
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials
   - symbol: A_{(\mathfrak{p})}
     meaning: 동차 prime에서의 동차 localization
     defs:
@@ -4283,6 +4313,11 @@
     defs:
     - label: §닫힌 부분스킴
       url: /ko/math/scheme_theory/closed_subschemes#def5
+  - symbol: j^m(g)
+    meaning: 함수 $g$의 $m$-jet
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials
   - symbol: \kappa(y)
     meaning: 점 $y$에서의 잉여체
     defs:
@@ -4312,11 +4347,31 @@
     defs:
     - label: §스킴
       url: /ko/math/scheme_theory/schemes#ex7
+  - symbol: \omega_X
+    meaning: canonical sheaf
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials#def11
+  - symbol: \Omega_{X/S}
+    meaning: $S$ 위의 $X$의 cotangent sheaf
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials#def4
+  - symbol: \omega_{X/S}
+    meaning: $S$ 위의 $X$의 relative canonical sheaf
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials
   - symbol: \mathcal{O}_{\Spec A}
     meaning: structure sheaf
     defs:
     - label: §아핀스킴
       url: /ko/math/scheme_theory/affine_schemes#def7
+  - symbol: \mathcal{P}^m_{X/S}
+    meaning: $S$ 위의 $X$의 $m$-jet들의 sheaf
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials
   - symbol: \mathbb{P}^n_\mathbb{K}
     meaning: $\mathbb{K}$ 위의 사영 $n$-공간
     defs:
@@ -4357,6 +4412,16 @@
     defs:
     - label: §스킴
       url: /ko/math/scheme_theory/schemes#def6
+  - symbol: \mathcal{T}_{X/S}
+    meaning: $S$ 위의 $X$의 tangent sheaf
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials#def7
+  - symbol: T_xX
+    meaning: 점 $x$에서의 Zariski tangent space
+    defs:
+    - label: §미분과 여접층
+      url: /ko/math/scheme_theory/sheaf_of_differentials#def8
   - symbol: \varphi^{-1}(y)
     meaning: fiber
     defs:
@@ -4560,12 +4625,12 @@
       url: /ko/math/symplectic_geometry/classical_mechanics
   items:
   - symbol: J_0
-    meaning: $R^{2n}$ 위의 표준 복소구조
+    meaning: '$\mathbb{R}^{2n}$ 위의 표준 복소구조'
     defs:
     - label: §고전역학
       url: /ko/math/symplectic_geometry/classical_mechanics
   - symbol: \omega_0
-    meaning: $R^{2n}$ 위의 표준 symplectic form
+    meaning: '$\mathbb{R}^{2n}$ 위의 표준 symplectic form'
     defs:
     - label: §고전역학
       url: /ko/math/symplectic_geometry/classical_mechanics
@@ -4574,6 +4639,24 @@
     defs:
     - label: §사교벡터공간
       url: /ko/math/symplectic_geometry/linear_symplectic_geometry
+- category: gromov-witten_theory
+  title: 그로모프-위튼 이론
+  items:
+  - symbol: D(A,B;\beta_1,\beta_2)
+    meaning: 분할 $A\sqcup B$, $\beta_1+\beta_2$에 대응하는 boundary divisor
+    defs:
+    - label: §그로모프-위튼 불변량
+      url: /ko/math/gromov-witten_theory/gromov-witten_invariants
+  - symbol: \langle\gamma_1,\ldots,\gamma_n\rangle_{0,n,\beta}
+    meaning: genus $0$, $n$-point, degree $\beta$ Gromov-Witten invariant
+    defs:
+    - label: §그로모프-위튼 불변량
+      url: /ko/math/gromov-witten_theory/gromov-witten_invariants#def1
+  - symbol: N_d
+    meaning: $\mathbb{P}^2$의 general point $3d-1$개를 지나는 degree $d$ rational curve의 개수
+    defs:
+    - label: §그로모프-위튼 불변량
+      url: /ko/math/gromov-witten_theory/gromov-witten_invariants
 - category: mirror_symmetry
   title: 거울대칭
   items:

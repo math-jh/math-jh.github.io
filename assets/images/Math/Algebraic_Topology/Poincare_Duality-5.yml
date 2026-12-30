@@ -1,0 +1,28 @@
+# torus 의 두 cycle a, b 가 한 점에서 만난다 (Homology-3 과 같은 그림에 교점을 더한 것).
+v: 1
+import: [space]
+view: { x: [-2.15, 2.15], y: [-1.75, 1.75], axes: none }
+params:
+  '(az, el)': { orbit: [0, 38] }
+let:
+  X(s, t): (1.45 + 0.6 * cos(t)) * cos(s)
+  Y(s, t): (1.45 + 0.6 * cos(t)) * sin(s)
+  c: -1.05
+draw:
+  - surface: ['X(s, t)', 'Y(s, t)', '0.6 * sin(t)']
+    over: [[s, 0, 2 * pi], [t, 0, 2 * pi]]
+    grid: [64, 32]
+  - curve3: ['X(s, 0)', 'Y(s, 0)', 0]
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.4
+  - curve3: ['X(c, t)', 'Y(c, t)', '0.6 * sin(t)']
+    over: [t, 0, 2 * pi]
+    style: accent2
+    width: 2.4
+  - arrow3: [['2.05 * cos(-1.75)', '2.05 * sin(-1.75)', 0], ['2.05 * cos(-1.68)', '2.05 * sin(-1.68)', 0]]
+    style: accent
+  - arrow3: [['X(c, 0.75)', 'Y(c, 0.75)', '0.6 * sin(0.75)'], ['X(c, 0.95)', 'Y(c, 0.95)', '0.6 * sin(0.95)']]
+    style: accent2
+  - point3: ['X(c, 0)', 'Y(c, 0)', 0]
+    size: 5

@@ -1,0 +1,33 @@
+# 일엽쌍곡면 x² + y² - z² = 1 의 한 ruling 에 놓인 l_1, l_2, l_3 과, 곡면과 두 점에서 만나는 l_4.
+# 두 점을 지나는 다른 ruling 의 두 직선이 네 직선과 모두 만난다.
+v: 1
+import: [space]
+view: { x: [-2.6, 2.6], y: [-2.45, 2.45], axes: none }
+params:
+  '(az, el)': { orbit: [0, 16] }
+let:
+  d: pi / 180
+  m(k): if(k == 0, 235, 295) * d
+  h(k): if(k == 0, 0.45, -0.1)
+  A(k): cos(m(k)) + h(k) * sin(m(k))
+  B(k): sin(m(k)) - h(k) * cos(m(k))
+  g(k): if(k == 1, 205, if(k == 2, 242, 298)) * d
+draw:
+  - surface: ['sqrt(1 + w^2) * cos(u)', 'sqrt(1 + w^2) * sin(u)', w]
+    over: [[u, 0, 2 * pi], [w, -1.5, 1.5]]
+    grid: [64, 20]
+  - segment3: [['cos(g(k)) + 1.5 * sin(g(k))', 'sin(g(k)) - 1.5 * cos(g(k))', -1.5], ['cos(g(k)) - 1.5 * sin(g(k))', 'sin(g(k)) + 1.5 * cos(g(k))', 1.5]]
+    for: [k, 1, 3]
+  - segment3: [['cos(m(k)) - 1.65 * sin(m(k))', 'sin(m(k)) + 1.65 * cos(m(k))', -1.65], ['cos(m(k)) + 1.65 * sin(m(k))', 'sin(m(k)) - 1.65 * cos(m(k))', 1.65]]
+    for: [k, 0, 1]
+    style: accent
+    width: 2.2
+  - segment3: [['1.75 * A(0) - 0.75 * A(1)', '1.75 * B(0) - 0.75 * B(1)', '1.75 * h(0) - 0.75 * h(1)'], ['1.75 * A(1) - 0.75 * A(0)', '1.75 * B(1) - 0.75 * B(0)', '1.75 * h(1) - 0.75 * h(0)']]
+    style: accent2
+    width: 2.2
+  - point3: [A(k), B(k), h(k)]
+    for: [k, 0, 1]
+  - { text3: 'l_1', at: ['cos(g(1)) - 1.7 * sin(g(1))', 'sin(g(1)) + 1.7 * cos(g(1))', 1.7] }
+  - { text3: 'l_2', at: ['cos(g(2)) - 1.7 * sin(g(2))', 'sin(g(2)) + 1.7 * cos(g(2))', 1.7] }
+  - { text3: 'l_3', at: ['cos(g(3)) - 1.7 * sin(g(3))', 'sin(g(3)) + 1.7 * cos(g(3))', 1.7] }
+  - { text3: 'l_4', at: ['1.9 * A(1) - 0.9 * A(0)', '1.9 * B(1) - 0.9 * B(0)', '1.9 * h(1) - 0.9 * h(0)'], style: accent2 }

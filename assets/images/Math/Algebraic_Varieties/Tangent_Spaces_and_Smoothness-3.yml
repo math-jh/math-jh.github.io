@@ -1,0 +1,105 @@
+# 평면의 원점에서의 blowup {((x, y), u) : (x, y) 는 방향각 u 인 직선 위의 점} 을 높이를 u 로 잡아 그린 것 (Hirzebruch_Surfaces-1 의 가운데와 같다).
+# 맨 위와 맨 아래의 fiber 는 같은 직선이다. 아래의 원판이 원래 평면이고 π_1 은 수직으로 내리는 사영이라, 위에서 내려다보면 두 곡선이 겹친다.
+# 기울기 m = tan u 로 node 는 x = m² - 1, cusp 는 x = m² 이다 (y = m x). 화면에는 각각 1.05 배, 1.1 배로 놓는다.
+v: 1
+import: [geom, space]
+view: { x: [-4.4, 4.4], y: [-2.5, 2.4], axes: none }
+params:
+  '(az, el)': { orbit: [-28, 22] }
+let:
+  H(u): 0.75 + 0.55 * u
+  N(u): 1.05 * (tan(u)^2 - 1)
+  C(u): 1.1 * tan(u)^2
+draw:
+  - surface: ['r * cos(u)', 'r * sin(u)', H(u)]
+    over: [[u, '-pi / 2', 'pi / 2'], [r, -1.3, 1.3]]
+    grid: [48, 16]
+    shift: [-2.2, 0]
+  - segment3: [['-1.3 * cos(k * pi / 16)', '-1.3 * sin(k * pi / 16)', 'H(k * pi / 16)'], ['1.3 * cos(k * pi / 16)', '1.3 * sin(k * pi / 16)', 'H(k * pi / 16)']]
+    for: [k, -7, 7]
+    style: muted
+    width: 0.6
+    shift: [-2.2, 0]
+  - segment3: [[0, 0, H(-pi / 2)], [0, 0, H(pi / 2)]]
+    style: accent2
+    width: 2.4
+    shift: [-2.2, 0]
+  - curve3: ['N(u)', 'N(u) * tan(u)', H(u)]
+    over: [u, -0.908, 0.908]
+    style: accent
+    width: 2.6
+    shift: [-2.2, 0]
+  - point3: [0, 0, 'H(k * pi / 4)']
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent2
+    shift: [-2.2, 0]
+  - arrow3: [[0, 0, -0.55], [0, 0, -1.25]]
+    style: muted
+    shift: [-2.2, 0]
+  - surface: ['r * cos(u)', 'r * sin(u)', -1.6]
+    over: [[r, 0, 1.3], [u, 0, '2 * pi']]
+    grid: [1, 64]
+    style: muted
+    opacity: 0.12
+    shift: [-2.2, 0]
+  - curve3: ['1.3 * cos(u)', '1.3 * sin(u)', -1.6]
+    over: [u, 0, '2 * pi']
+    style: muted
+    shift: [-2.2, 0]
+  - curve3: ['N(u)', 'N(u) * tan(u)', -1.6]
+    over: [u, -0.908, 0.908]
+    style: accent
+    width: 2.2
+    shift: [-2.2, 0]
+  - point3: [0, 0, -1.6]
+    style: accent2
+    shift: [-2.2, 0]
+  - { text3: '\pi_1', at: [0, 0, -0.9], pos: right, shift: [-2.2, 0] }
+  - { text3: '\pi_1^{-1}(0,0)', at: [0, 0, H(pi / 2) + 0.12], pos: above left, shift: [-2.2, 0], style: accent2 }
+  - { text: '\y^2=\x^2(\x+1)', at: [-2.2, -2.3], style: accent }
+  - surface: ['r * cos(u)', 'r * sin(u)', H(u)]
+    over: [[u, '-pi / 2', 'pi / 2'], [r, -1.3, 1.3]]
+    grid: [48, 16]
+    shift: [2.2, 0]
+  - segment3: [['-1.3 * cos(k * pi / 16)', '-1.3 * sin(k * pi / 16)', 'H(k * pi / 16)'], ['1.3 * cos(k * pi / 16)', '1.3 * sin(k * pi / 16)', 'H(k * pi / 16)']]
+    for: [k, -7, 7]
+    style: muted
+    width: 0.6
+    shift: [2.2, 0]
+  - segment3: [[0, 0, H(-pi / 2)], [0, 0, H(pi / 2)]]
+    style: accent2
+    width: 2.4
+    shift: [2.2, 0]
+  - curve3: ['C(u)', 'C(u) * tan(u)', H(u)]
+    over: [u, -0.732, 0.732]
+    style: accent
+    width: 2.6
+    shift: [2.2, 0]
+  - point3: [0, 0, H(0)]
+    style: accent2
+    shift: [2.2, 0]
+  - arrow3: [[0, 0, -0.55], [0, 0, -1.25]]
+    style: muted
+    shift: [2.2, 0]
+  - surface: ['r * cos(u)', 'r * sin(u)', -1.6]
+    over: [[r, 0, 1.3], [u, 0, '2 * pi']]
+    grid: [1, 64]
+    style: muted
+    opacity: 0.12
+    shift: [2.2, 0]
+  - curve3: ['1.3 * cos(u)', '1.3 * sin(u)', -1.6]
+    over: [u, 0, '2 * pi']
+    style: muted
+    shift: [2.2, 0]
+  - curve3: ['C(u)', 'C(u) * tan(u)', -1.6]
+    over: [u, -0.732, 0.732]
+    style: accent
+    width: 2.2
+    shift: [2.2, 0]
+  - point3: [0, 0, -1.6]
+    style: accent2
+    shift: [2.2, 0]
+  - { text3: '\pi_1', at: [0, 0, -0.9], pos: right, shift: [2.2, 0] }
+  - { text3: '\pi_1^{-1}(0,0)', at: [0, 0, H(pi / 2) + 0.12], pos: above left, shift: [2.2, 0], style: accent2 }
+  - { text: '\y^2=\x^3', at: [2.2, -2.3], style: accent }

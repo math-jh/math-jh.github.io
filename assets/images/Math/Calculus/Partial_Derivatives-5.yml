@@ -1,0 +1,49 @@
+# 예시 12 (라그랑주 승수) 끝. 제약 단위원 x^2 + y^2 = 1 의 제1사분면 위 점 P = (a, √(1 − a^2)) 를 슬라이더로 옮긴다
+# (슬라이더 값 a 가 P 의 x 좌표, 이름표는 x). P 를 지나는 등위선 xy = c 의 제1사분면 가지와,
+# P 에서 ∇g = (2x, 2y) 와 ∇f = (y, x) 를 (길이를 반으로) 그린다. a ≠ 1/√2 이면 두 기울기가 어긋나 있고,
+# a = 1/√2 에서 등위선이 원에 접하며 두 기울기가 평행해진다 (∇f = λ∇g, λ = 1/2, c = 1/2 이 최댓값).
+v: 1
+import: [plot, geom]
+view:
+  x: [-0.15, 2.45]
+  y: [-0.15, 2.45]
+  aspect: 1
+params:
+  a: { slider: [0.1, 0.99], step: 0.01, value: 0.9, label: 'x' }
+let:
+  Px: a
+  Py: sqrt(1 - a^2)
+  c: Px * Py
+draw:
+  - circle: [0, 0]
+    r: 1
+    style: accent
+  - implicit: x * y - c
+    style: accent2
+  - arrow: [[Px, Py], [2 * Px, 2 * Py]]
+    style: accent
+  - arrow: [[Px, Py], ['Px + Py / 2', 'Py + Px / 2']]
+    style: accent2
+  - point: [Px, Py]
+    style: ink
+  - text: '\frac{1}{2}\nabla g'
+    at: [2 * Px, 2 * Py]
+    pos: above
+    style: accent
+    if: a < 0.705
+  - text: '\frac{1}{2}\nabla g'
+    at: [2 * Px, 2 * Py]
+    pos: right
+    style: accent
+    if: a >= 0.705
+  - text: '\frac{1}{2}\nabla f'
+    at: ['Px + Py / 2', 'Py + Px / 2']
+    pos: below right
+    style: accent2
+    if: a < 0.705
+  - text: '\frac{1}{2}\nabla f'
+    at: ['Px + Py / 2', 'Py + Px / 2']
+    pos: above left
+    style: accent2
+    if: a >= 0.705
+readout: 'xy = \val[3]{c}'

@@ -1,0 +1,40 @@
+# y 와, 평면 im A 로의 정사영 ŷ. y - ŷ 는 평면에 수직이다.
+v: 1
+import: [space]
+view: { x: [-1.75, 1.75], y: [-0.95, 1.6], axes: none }
+params:
+  '(az, el)': { orbit: [-25, 20] }
+let:
+  o: -0.6
+  p: 0.7
+  q: 0.35
+  h: 1.35
+draw:
+  - surface: [u, v, 0]
+    over: [[u, -1.2, 1.2], [v, -1.1, 1.1]]
+    grid: [12, 12]
+    style: muted
+    opacity: 0.16
+  - segment3:
+      - [[-1.2, -1.1, 0], [1.2, -1.1, 0]]
+      - [[1.2, -1.1, 0], [1.2, 1.1, 0]]
+      - [[1.2, 1.1, 0], [-1.2, 1.1, 0]]
+      - [[-1.2, 1.1, 0], [-1.2, -1.1, 0]]
+    style: muted
+  - segment3: [[p, q, 0], [p, q, h]]
+    style: accent
+  # 직각 표시 (ŷ 의 방향으로)
+  - segment3:
+      - [['p - 0.137', 'q - 0.063', 0], ['p - 0.137', 'q - 0.063', 0.15]]
+      - [['p - 0.137', 'q - 0.063', 0.15], [p, q, 0.15]]
+    style: muted
+  - arrow3: [[o, -0.25, 0], [p, q, h]]
+  - arrow3: [[o, -0.25, 0], [p, q, 0]]
+    style: accent2
+    width: 2.2
+  - { point3: [o, -0.25, 0], size: 3.5 }
+  - { text3: '0', at: [o, -0.25, 0], pos: below }
+  - { text3: 'y', at: [p, q, h], pos: above }
+  - { text3: '\hat{y}', at: [p, q, 0], pos: below right, style: accent2 }
+  - { text3: 'y-\hat{y}', at: [p, q, 0.5 * h], pos: right, style: accent }
+  - { text3: '\operatorname{im}A', at: [-0.9, -0.9, 0], pos: above right, style: muted }

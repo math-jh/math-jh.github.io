@@ -1,0 +1,29 @@
+# N 에서만 0 이 되는 S² 위의 벡터장. N 에서의 stereographic projection 으로 평면의 상수벡터장을 옮긴 것이다:
+# (x, y, z) 에서 (1 - z - x², -x y, x (1 - z)) 이고 길이는 1 - z 이다. 북극 근처의
+# 화살표가 보이도록 양의 함수 1 / sqrt(1 - z) 를 곱해 그린다(0 이 되는 점은 그대로 N 뿐이다). 화살표는 붙은 점이 가운데에 오게 그린다.
+v: 1
+import: [space]
+view: { x: [-1.2, 1.2], y: [-1.2, 1.2], axes: none }
+params:
+  '(az, el)': { orbit: [-12, 28] }
+let:
+  Z(i): cos(pi * i / 13)
+  S(i): sin(pi * i / 13)
+  n(i): round(24 * S(i))
+  t(i, j): 2 * pi * (j + 0.5 * mod(i, 2)) / n(i)
+  X(i, j): S(i) * cos(t(i, j))
+  Y(i, j): S(i) * sin(t(i, j))
+  g(i): 0.085 / sqrt(1 - Z(i))
+  a(i, j): 1 - Z(i) - X(i, j)^2
+  b(i, j): -X(i, j) * Y(i, j)
+  c(i, j): X(i, j) * (1 - Z(i))
+draw:
+  - surface: ['sin(v) * cos(u)', 'sin(v) * sin(u)', cos(v)]
+    over: [[u, 0, 2 * pi], [v, 0, pi]]
+    grid: [48, 24]
+  - arrow3: [['X(i, j) - g(i) * a(i, j)', 'Y(i, j) - g(i) * b(i, j)', 'Z(i) - g(i) * c(i, j)'], ['X(i, j) + g(i) * a(i, j)', 'Y(i, j) + g(i) * b(i, j)', 'Z(i) + g(i) * c(i, j)']]
+    for: [[i, 1, 12], [j, 0, 'n(i) - 1']]
+    style: accent2
+    hidden: none
+  - point3: [0, 0, 1]
+    size: 6

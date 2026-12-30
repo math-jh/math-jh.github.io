@@ -28,35 +28,4 @@
 	\end{scope}
 \end{tikzpicture}
 
-%%FIG M을 이루는 두 원판 M^{1-ε}, N과 그 boundary를 붙이는 h (Morse_Inequalities-2.svg)
-\begin{tikzpicture}
-	\fill[black!50, opacity=0.12] (-1.375,1) arc (143.97:396.03:1.7) arc (0:-180:1.375 and 0.28) -- cycle;
-	\fill[accent1, opacity=0.18] (-1.375,1) arc (143.97:36.03:1.7) arc (0:-180:1.375 and 0.28) -- cycle;
-	\draw (0,0) circle (1.7);
-	\draw[black!50, dashed] (1.375,1) arc (0:180:1.375 and 0.28);
-	\draw[accent1, line width=1.2pt] (1.375,1) arc (0:-180:1.375 and 0.28);
-	\fill (0,-1.7) circle (1.6pt) node[below] {$p$};
-	\fill (0,1.7) circle (1.6pt) node[above] {$q$};
-	\node at (0,-0.7) {$M^{1-\varepsilon}$};
-	\node at (0,1.02) {$N$};
-	\fill (-0.6,0.748) circle (1.6pt) node[below] {$\varphi_2(u)$};
-	\begin{scope}[shift={(-5.4,1.5)}]
-		\fill[accent1, opacity=0.18] (0,0) circle (0.95);
-		\draw[accent1, line width=1.2pt] (0,0) circle (0.95);
-		\draw (0,0) -- (-30:0.95);
-		\fill (0,0) circle (1.2pt) (-30:0.95) circle (1.6pt) node[right] {$u$};
-		\node[left] at (-1,0) {$D^m$};
-	\end{scope}
-	\begin{scope}[shift={(-5.4,-1.5)}]
-		\fill[black!50, opacity=0.12] (0,0) circle (0.95);
-		\draw[accent1, line width=1.2pt] (0,0) circle (0.95);
-		\draw (0,0) -- (30:0.95);
-		\fill (0,0) circle (1.2pt) (30:0.95) circle (1.6pt) node[right] {$h(u)$};
-		\node[left] at (-1,0) {$D^m$};
-	\end{scope}
-	\draw[->] (-5.4,0.4) -- node[left] {$h$} (-5.4,-0.4);
-	\draw[->] (-3.9,1.6) -- node[above] {$\varphi_2$} (-1.75,1.35);
-	\draw[->] (-3.9,-1.5) -- node[below] {$\varphi_1$} (-2.0,-0.9);
-\end{tikzpicture}
-
 \end{document}

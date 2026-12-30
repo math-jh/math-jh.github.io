@@ -1,0 +1,117 @@
+# 원뿔 x0² + x1² = x2² 이 정하는 conic X ⊆ P² (K = R).
+# 왼쪽 두 구 안에 원뿔이 있고, 원뿔이 상반구와 만나는 곳이 X 이다. 위의 세로 방향은 x2 이고 X 는 원이다. 아래의 세로 방향은 x1 이라
+# 원뿔이 누워 있고 X 는 두 반원이며, 적도에서 같은 색의 antipodal 끝점끼리 붙어 원이 된다.
+# 오른쪽은 P² = 상반구 x2 ≥ 0 (적도의 antipodal 점을 붙임) 이고, 직선 x1 = 0 과 X 는 두 점에서 만난다.
+v: 1
+import: [geom, space]
+view: { x: [-4.7, 5.2], y: [-2.95, 2.75], axes: none }
+params:
+  '(az, el)': { orbit: [-25, 20] }
+let:
+  r: 0.70711
+draw:
+  - { circle: [-2.6, 1.45], r: 1, style: muted, opacity: 0.1 }
+  - surface: ['v * cos(u)', 'v * sin(u)', 'v']
+    over: [[u, 0, 2 * pi], [v, k * r, 0]]
+    grid: [48, 8]
+    for: [k, -1, 1]
+    if: k != 0
+    shift: [-2.6, 1.45]
+  - surface: [u, v, 0]
+    over: [[u, -1.45, 1.45], [v, -1.45, 1.45]]
+    grid: [12, 12]
+    style: accent2
+    opacity: 0.1
+    shift: [-2.6, 1.45]
+  - segment3:
+      - [[-1.45, -1.45, 0], [1.45, -1.45, 0]]
+      - [[1.45, -1.45, 0], [1.45, 1.45, 0]]
+      - [[1.45, 1.45, 0], [-1.45, 1.45, 0]]
+      - [[-1.45, 1.45, 0], [-1.45, -1.45, 0]]
+    style: accent2
+    shift: [-2.6, 1.45]
+  - curve3: ['cos(s)', 'sin(s)', '0']
+    over: [s, 0, 2 * pi]
+    style: accent2
+    width: 2
+    shift: [-2.6, 1.45]
+  - curve3: ['r * cos(s)', 'r * sin(s)', 'r']
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.4
+    shift: [-2.6, 1.45]
+  - { circle: [-2.6, -1.55], r: 1, style: muted, opacity: 0.1 }
+  - surface: ['v', 'v * cos(u)', 'v * sin(u)']
+    over: [[u, 0, 2 * pi], [v, k * r, 0]]
+    grid: [48, 8]
+    for: [k, -1, 1]
+    if: k != 0
+    shift: [-2.6, -1.55]
+  - surface: [u, v, 0]
+    over: [[u, -1.45, 1.45], [v, -1.45, 1.45]]
+    grid: [12, 12]
+    style: muted
+    opacity: 0.1
+    shift: [-2.6, -1.55]
+  - segment3:
+      - [[-1.45, -1.45, 0], [1.45, -1.45, 0]]
+      - [[1.45, -1.45, 0], [1.45, 1.45, 0]]
+      - [[1.45, 1.45, 0], [-1.45, 1.45, 0]]
+      - [[-1.45, 1.45, 0], [-1.45, -1.45, 0]]
+    style: muted
+    shift: [-2.6, -1.55]
+  - curve3: ['cos(s)', 'sin(s)', '0']
+    over: [s, 0, 2 * pi]
+    style: ink
+    width: 2
+    shift: [-2.6, -1.55]
+  - curve3: ['k * r', 'r * cos(s)', 'r * sin(s)']
+    over: [s, 0, pi]
+    style: accent
+    width: 2.4
+    for: [k, -1, 1]
+    if: k != 0
+    shift: [-2.6, -1.55]
+  - point3: [k * r, k * r, 0]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+    shift: [-2.6, -1.55]
+  - point3: [k * r, -k * r, 0]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent2
+    shift: [-2.6, -1.55]
+  - surface: ['1.75 * sin(v) * cos(u)', '1.75 * sin(v) * sin(u)', '1.75 * cos(v)']
+    over: [[u, 0, 2 * pi], [v, 0, pi / 2]]
+    grid: [56, 14]
+    shift: [2.35, -0.75]
+  - curve3: ['1.75 * cos(s)', '1.75 * sin(s)', '0']
+    over: [s, 0, 2 * pi]
+    style: accent2
+    width: 2
+    shift: [2.35, -0.75]
+  - curve3: ['1.75 * r * cos(s)', '1.75 * r * sin(s)', '1.75 * r']
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.4
+    shift: [2.35, -0.75]
+  - curve3: ['1.75 * cos(s)', '0', '1.75 * sin(s)']
+    over: [s, 0, pi]
+    style: ink
+    width: 2
+    shift: [2.35, -0.75]
+  - point3: ['1.75 * k * r', 0, '1.75 * r']
+    for: [k, -1, 1]
+    if: k != 0
+    shift: [2.35, -0.75]
+  - { arrow: [[-0.95, 0.85], [0.05, 0.4]], style: muted }
+  - { arrow: [[-0.95, -1.05], [0.05, -0.6]], style: muted }
+  - { text3: 'X', at: [0.5, 0.5, 0.72], pos: above right, shift: [-2.6, 1.45], style: accent }
+  - { text3: '\x_2=0', at: [-1.45, -1.45, 0], pos: below right, shift: [-2.6, 1.45], style: accent2 }
+  - { text3: 'X', at: [r, 0, r], pos: above right, shift: [-2.6, -1.55], style: accent }
+  - { text3: '\x_1=0', at: [-1.45, -1.45, 0], pos: below right, shift: [-2.6, -1.55] }
+  - { text3: 'X', at: [1.0, 0.75, 1.25], pos: right, shift: [2.35, -0.75], style: accent }
+  - { text3: '\x_1=0', at: [0, 0, 1.75], pos: above, shift: [2.35, -0.75] }
+  - { text3: '\x_2=0', at: [1.75, 0, 0], pos: below right, shift: [2.35, -0.75], style: accent2 }
+  - { text: '\mathbb{P}^2', at: [0.35, -1.5] }

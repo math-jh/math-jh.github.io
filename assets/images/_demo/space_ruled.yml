@@ -1,0 +1,27 @@
+# 원기둥의 두 밑면을 t 만큼 엇갈리게 돌린 일엽쌍곡면과 두 ruling. t = 0 이면 원기둥, t = π 이면 원뿔이다.
+# 높이 w 에서의 반지름은 sqrt(cos(t/2)^2 + w^2 sin(t/2)^2)
+v: 1
+import: [space]
+view: { x: [-1.7, 1.7], y: [-1.45, 1.45], axes: none }
+params:
+  '(az, el)': { orbit: [20, 18] }
+  t: { slider: [0, pi], step: pi / 100, value: 0.6 * pi, unit: 'π' }
+  s: { slider: [0, 2 * pi], step: pi / 50, value: 1.5 * pi, unit: 'π' }
+let:
+  c: cos(t / 2)
+  d: sin(t / 2)
+  X(u, w): c * cos(u) - w * d * sin(u)
+  Y(u, w): c * sin(u) + w * d * cos(u)
+  rho(w): sqrt(c^2 + w^2 * d^2)
+draw:
+  - surface: ['rho(w) * cos(u)', 'rho(w) * sin(u)', 1.1 * w]
+    over: [[u, 0, 2 * pi], [w, -1, 1]]
+    grid: [48, 14]
+  - segment3: [['X(k * pi / 9, -1)', 'Y(k * pi / 9, -1)', -1.1], ['X(k * pi / 9, 1)', 'Y(k * pi / 9, 1)', 1.1]]
+    for: [k, 0, 17]
+    style: accent2
+  - segment3: [['X(k * pi / 9, 1)', 'Y(k * pi / 9, 1)', -1.1], ['X(k * pi / 9, -1)', 'Y(k * pi / 9, -1)', 1.1]]
+    for: [k, 0, 17]
+    style: muted
+  - segment3: [['X(s, -1)', 'Y(s, -1)', -1.1], ['X(s, 1)', 'Y(s, 1)', 1.1]]
+    width: 2.6

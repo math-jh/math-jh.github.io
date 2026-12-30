@@ -1,0 +1,52 @@
+# 위가 공간곡선 (t², t³, t), 아래가 마지막 좌표를 잊은 cusp. t = 0 에서 접선이 세로이고, 그 화살표가 fiber 의 방향이다.
+v: 1
+import: [geom, space]
+view: { x: [-1.75, 3.0], y: [-1.95, 1.9], axes: none }
+params:
+  '(az, el)': { orbit: [-32, 24] }
+let:
+  # 가운데로 옮긴 좌표. h 는 높이의 배율
+  X(t): t^2 - 0.6
+  Y(t): 0.8 * t^3
+  H(t): 0.75 + 0.75 * t
+  m: -1.1
+draw:
+  - surface: [u, v, m]
+    over: [[u, -1.05, 1.05], [v, -1.15, 1.15]]
+    grid: [8, 8]
+    style: muted
+    opacity: 0.14
+  - segment3:
+      - [[-1.05, -1.15, m], [1.05, -1.15, m]]
+      - [[1.05, -1.15, m], [1.05, 1.15, m]]
+      - [[1.05, 1.15, m], [-1.05, 1.15, m]]
+      - [[-1.05, 1.15, m], [-1.05, -1.15, m]]
+    style: muted
+  - segment3: [[X(k), Y(k), m], [X(k), Y(k), H(k)]]
+    for: [k, -1, 1]
+    style: muted
+    width: 0.8
+  - curve3: [X(t), Y(t), m]
+    over: [t, -1.1, 1.1]
+    width: 2
+  - curve3: [X(t), Y(t), H(t)]
+    over: [t, -1.1, 1.1]
+    width: 2
+  - arrow3: [[X(0), 0, H(0)], [X(0), 0, H(0) + 0.5]]
+    style: accent
+    width: 2.4
+  - point3: [X(0), 0, 'if(k == 0, m, H(0))']
+    for: [k, 0, 1]
+    style: accent
+  - point3: [X(k), Y(k), 'if(n == 0, m, H(k))']
+    for: [[k, -1, 1], [n, 0, 1]]
+    if: k != 0
+    style: accent2
+  - { text3: 't=0', at: [X(0), 0, H(0)], pos: left, style: accent }
+  - { text3: '\mathfrak{m}', at: [X(0), 0, m], pos: left, style: accent }
+  - { text3: 't=1', at: [X(1), Y(1), H(1)], pos: below right, style: accent2 }
+  - { text3: 't=-1', at: [X(-1), Y(-1), H(-1)], pos: above right, style: accent2 }
+  - { text: '\Spec A[t]', at: [2.15, 0.75] }
+  - { text: '\Spec A', at: [2.15, -1.1] }
+  - { arrow: [[1.8, 0.5], [1.8, -0.85]] }
+  - { text: '\scriptstyle (t^2,t^3,t)\mapsto(t^2,t^3)', at: [1.8, -0.17], pos: right }

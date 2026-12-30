@@ -1,0 +1,34 @@
+# 원점을 뺀 3차원 공. 원점을 둘러싸는 폐곡선도 원점을 피해 가는 반구면의 경계이다.
+v: 1
+import: [plot, geom, space]
+view: { x: [-2.6, 2.6], y: [-1.1, 1.1], axes: none }
+params:
+  '(az, el)': { orbit: [0, 24] }
+draw:
+  - { circle: [-1.5, 0], r: 1, style: muted, opacity: 0.12 }
+  - curve3: [cos(s), sin(s), 0]
+    over: [s, 0, 2 * pi]
+    style: muted
+    shift: [-1.5, 0]
+  - curve3: ['0.6 * cos(s)', '0.6 * sin(s)', 0]
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.6
+    shift: [-1.5, 0]
+  - { point: [-1.5, 0], style: hole }
+  - { arrow: [[-0.3, 0], [0.3, 0]] }
+  - { circle: [1.5, 0], r: 1, style: muted, opacity: 0.12 }
+  - curve3: [cos(s), sin(s), 0]
+    over: [s, 0, 2 * pi]
+    style: muted
+    shift: [1.5, 0]
+  - surface: ['0.6 * sin(v) * cos(u)', '0.6 * sin(v) * sin(u)', '0.6 * cos(v)']
+    over: [[u, 0, 2 * pi], [v, 0, pi / 2]]
+    grid: [48, 14]
+    shift: [1.5, 0]
+  - curve3: ['0.6 * cos(s)', '0.6 * sin(s)', 0]
+    over: [s, 0, 2 * pi]
+    style: accent
+    width: 2.6
+    shift: [1.5, 0]
+  - { point3: [0, 0, 0], size: 3.5, shift: [1.5, 0] }

@@ -1,0 +1,107 @@
+# 점 p 에서 X 로 t, Y 로 s 움직인 경로와 Y 로 s, X 로 t 움직인 경로 (t = 2a, s = 2b).
+# 왼쪽: X = ∂/∂x, Y = ∂/∂y. 두 경로가 같은 점에서 끝난다. 오른쪽: X = ∂/∂x + y ∂/∂z. 끝점이 z 방향으로 st 만큼 어긋난다.
+# 오른쪽의 작은 조각은 그 점에서의 distribution. y 는 p 에서 0 이다.
+v: 1
+import: [geom, space]
+view: { x: [-3.1, 3.1], y: [-1.5, 1.62], axes: none }
+params:
+  '(az, el)': { orbit: [22, 28] }
+let:
+  a: 0.8
+  b: 0.45
+  c: -0.42
+  # 조각이 놓이는 네 점과 그 y
+  P(k): if(k < 2, -a, a)
+  Q(k): if(k == 0, -b, b)
+  R(k): if(k == 3, c + 4 * a * b, c)
+draw:
+  - surface: [u, v, c]
+    over: [[u, -1.15, 1.15], [v, -0.8, 0.8]]
+    grid: [8, 8]
+    style: accent
+    opacity: 0.14
+    shift: [-1.6, 0]
+  - surface: ['P(k) + u', 'Q(k) + v', 'R(k) + u * (Q(k) + b)']
+    over: [[u, -0.24, 0.24], [v, -0.24, 0.24]]
+    grid: [4, 4]
+    for: [k, 0, 3]
+    style: muted
+    opacity: 0.3
+    shift: [1.6, 0]
+  - segment3: [[-a, -b, c], [a, -b, c]]
+    style: accent
+    width: 2.2
+    shift: [-1.6, 0]
+  - arrow3: [[-a + 0.5 * (a - -a), -b + 0.5 * (-b - -b), c + 0.5 * (c - c)], [-a + 0.6 * (a - -a), -b + 0.6 * (-b - -b), c + 0.6 * (c - c)]]
+    style: accent
+    shift: [-1.6, 0]
+  - segment3: [[a, -b, c], [a, b, c]]
+    style: accent
+    width: 2.2
+    shift: [-1.6, 0]
+  - arrow3: [[a + 0.5 * (a - a), -b + 0.5 * (b - -b), c + 0.5 * (c - c)], [a + 0.6 * (a - a), -b + 0.6 * (b - -b), c + 0.6 * (c - c)]]
+    style: accent
+    shift: [-1.6, 0]
+  - segment3: [[-a, -b, c], [-a, b, c]]
+    style: accent2
+    width: 2.2
+    shift: [-1.6, 0]
+  - arrow3: [[-a + 0.5 * (-a - -a), -b + 0.5 * (b - -b), c + 0.5 * (c - c)], [-a + 0.6 * (-a - -a), -b + 0.6 * (b - -b), c + 0.6 * (c - c)]]
+    style: accent2
+    shift: [-1.6, 0]
+  - segment3: [[-a, b, c], [a, b, c]]
+    style: accent2
+    width: 2.2
+    shift: [-1.6, 0]
+  - arrow3: [[-a + 0.5 * (a - -a), b + 0.5 * (b - b), c + 0.5 * (c - c)], [-a + 0.6 * (a - -a), b + 0.6 * (b - b), c + 0.6 * (c - c)]]
+    style: accent2
+    shift: [-1.6, 0]
+  - segment3: [[-a, -b, c], [a, -b, c]]
+    style: accent
+    width: 2.2
+    shift: [1.6, 0]
+  - arrow3: [[-a + 0.5 * (a - -a), -b + 0.5 * (-b - -b), c + 0.5 * (c - c)], [-a + 0.6 * (a - -a), -b + 0.6 * (-b - -b), c + 0.6 * (c - c)]]
+    style: accent
+    shift: [1.6, 0]
+  - segment3: [[a, -b, c], [a, b, c]]
+    style: accent
+    width: 2.2
+    shift: [1.6, 0]
+  - arrow3: [[a + 0.5 * (a - a), -b + 0.5 * (b - -b), c + 0.5 * (c - c)], [a + 0.6 * (a - a), -b + 0.6 * (b - -b), c + 0.6 * (c - c)]]
+    style: accent
+    shift: [1.6, 0]
+  - segment3: [[-a, -b, c], [-a, b, c]]
+    style: accent2
+    width: 2.2
+    shift: [1.6, 0]
+  - arrow3: [[-a + 0.5 * (-a - -a), -b + 0.5 * (b - -b), c + 0.5 * (c - c)], [-a + 0.6 * (-a - -a), -b + 0.6 * (b - -b), c + 0.6 * (c - c)]]
+    style: accent2
+    shift: [1.6, 0]
+  - segment3: [[-a, b, c], [a, b, c + 4 * a * b]]
+    style: accent2
+    width: 2.2
+    shift: [1.6, 0]
+  - arrow3: [[-a + 0.5 * (a - -a), b + 0.5 * (b - b), c + 0.5 * (c + 4 * a * b - c)], [-a + 0.6 * (a - -a), b + 0.6 * (b - b), c + 0.6 * (c + 4 * a * b - c)]]
+    style: accent2
+    shift: [1.6, 0]
+  - segment3: [[a, b, c], [a, b, c + 4 * a * b]]
+    style: muted
+    shift: [1.6, 0]
+  - { point3: [-a, -b, c], size: 3.5, shift: [-1.6, 0] }
+  - { point3: [a, b, c], size: 3.5, shift: [-1.6, 0] }
+  - { point3: [-a, -b, c], size: 3.5, shift: [1.6, 0] }
+  - { point3: [a, b, c], size: 3.5, shift: [1.6, 0] }
+  - { point3: [a, b, c + 4 * a * b], size: 3.5, shift: [1.6, 0] }
+  - { text3: 'p', at: [-a, -b, c], pos: below left, shift: [-1.6, 0], style: ink }
+  - { text3: 'X', at: [0, -b, c], pos: below, shift: [-1.6, 0], style: accent }
+  - { text3: 'Y', at: [a, 0, c], pos: right, shift: [-1.6, 0], style: accent }
+  - { text3: 'Y', at: [-a, 0, c], pos: left, shift: [-1.6, 0], style: accent2 }
+  - { text3: 'p', at: [-a, -b, c], pos: below left, shift: [1.6, 0], style: ink }
+  - { text3: 'X', at: [0, -b, c], pos: below, shift: [1.6, 0], style: accent }
+  - { text3: 'Y', at: [a, 0, c], pos: right, shift: [1.6, 0], style: accent }
+  - { text3: 'Y', at: [-a, 0, c], pos: left, shift: [1.6, 0], style: accent2 }
+  - { text3: 'X', at: [0, b, c], pos: above, shift: [-1.6, 0], style: accent2 }
+  - { text3: 'X', at: [0, b, c + 2 * a * b], pos: above, shift: [1.6, 0], style: accent2 }
+  - { text3: 'st', at: [a, b, c + 2 * a * b], pos: right, shift: [1.6, 0], style: muted }
+  - { text: 'X=\partial/\partial x,\quad Y=\partial/\partial y', at: [-1.6, -1.25] }
+  - { text: 'X=\partial/\partial x+y\partial/\partial z,\quad Y=\partial/\partial y', at: [1.55, -1.25] }

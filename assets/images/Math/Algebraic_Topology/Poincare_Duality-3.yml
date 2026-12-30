@@ -1,0 +1,104 @@
+# 뫼비우스 띠 M 의 orientation double cover. 위의 두 조각은 x 근방의 두 lift 이고 화살표(법선)가 orientation 이다.
+# M 전체의 cover 를 그리면 평범한 double cover 처럼 보이므로 일부만 그린다.
+# M 위의 화살표는 x 에서의 한 orientation (위쪽 조각의 색) 을 반시계방향으로 t 만큼 옮긴 것이고,
+# 한 바퀴 돌아온 순간 다른 orientation (아래쪽 조각의 색) 이 된다.
+v: 1
+import: [geom, space]
+view: { x: [-2.0, 2.45], y: [-2.25, 2.2], axes: none }
+params:
+  '(az, el)': { orbit: [-66, 28] }
+  t: { slider: [0, 2 * pi], step: 'pi / 100', value: 0, play: 1.4, unit: 'π' }
+let:
+  # s 는 반시계방향 각도(0 이 x 의 자리), w 는 폭 방향, q 는 폭 방향이 수직에서 기운 각도 (Homology-5 와 같은 띠)
+  q(s): (s - 0.95 * sin(s)) / 2
+  X(s, w): (1.2 - 0.34 * w * sin(q(s))) * sin(s)
+  Y(s, w): -(1.2 - 0.34 * w * sin(q(s))) * cos(s)
+  Z(s, w): 0.34 * w * cos(q(s))
+  # 법선
+  A(s): sin(s) * cos(q(s))
+  B(s): -cos(s) * cos(q(s))
+  C(s): sin(q(s))
+  # 두 조각의 높이 (k = 1 위, -1 아래)
+  H(k): 1.0 + 0.5 * k
+  m: -1.35
+  g: 0.5
+draw:
+  - surface: ['X(s, w)', 'Y(s, w)', 'Z(s, w) + m']
+    over: [[s, 0, 2 * pi], [w, -1, 1]]
+    grid: [72, 8]
+  - curve3: ['X(s, 1)', 'Y(s, 1)', 'Z(s, 1) + m']
+    over: [s, 0, 4 * pi]
+    samples: 160
+    style: accent3
+    width: 1.6
+  - surface: ['X(s, w)', 'Y(s, w)', 'Z(s, w) + m']
+    over: [[s, -g, g], [w, -1, 1]]
+    grid: [16, 6]
+    style: muted
+    opacity: 0.25
+  - curve3: ['X(s, k)', 'Y(s, k)', 'Z(s, k) + m']
+    over: [s, -g, g]
+    for: [k, -1, 1]
+    if: k != 0
+    style: muted
+  - segment3: [['X(k * g, -1)', 'Y(k * g, -1)', 'Z(k * g, -1) + m'], ['X(k * g, 1)', 'Y(k * g, 1)', 'Z(k * g, 1) + m']]
+    for: [k, -1, 1]
+    if: k != 0
+    style: muted
+  - surface: ['X(s, w)', 'Y(s, w)', 'Z(s, w) + H(1)']
+    over: [[s, -g, g], [w, -1, 1]]
+    grid: [16, 6]
+    style: accent
+    opacity: 0.3
+  - curve3: ['X(s, k)', 'Y(s, k)', 'Z(s, k) + H(1)']
+    over: [s, -g, g]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+  - segment3: [['X(k * g, -1)', 'Y(k * g, -1)', 'Z(k * g, -1) + H(1)'], ['X(k * g, 1)', 'Y(k * g, 1)', 'Z(k * g, 1) + H(1)']]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent
+  - surface: ['X(s, w)', 'Y(s, w)', 'Z(s, w) + H(-1)']
+    over: [[s, -g, g], [w, -1, 1]]
+    grid: [16, 6]
+    style: accent2
+    opacity: 0.3
+  - curve3: ['X(s, k)', 'Y(s, k)', 'Z(s, k) + H(-1)']
+    over: [s, -g, g]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent2
+  - segment3: [['X(k * g, -1)', 'Y(k * g, -1)', 'Z(k * g, -1) + H(-1)'], ['X(k * g, 1)', 'Y(k * g, 1)', 'Z(k * g, 1) + H(-1)']]
+    for: [k, -1, 1]
+    if: k != 0
+    style: accent2
+  - arrow3: [['X(k * pi / 4, 0)', 'Y(k * pi / 4, 0)', m], ['X(k * pi / 4, 0) + 0.75 * A(k * pi / 4)', 'Y(k * pi / 4, 0) + 0.75 * B(k * pi / 4)', 'm + 0.75 * C(k * pi / 4)']]
+    for: [k, 0, 7]
+    if: k * pi / 4 < t - 0.1
+    style: muted
+    width: 1
+  - arrow3: [['X(t, 0)', 'Y(t, 0)', m], ['X(t, 0) + 0.75 * A(t)', 'Y(t, 0) + 0.75 * B(t)', 'm + 0.75 * C(t)']]
+    if: t < 2 * pi - 0.01
+    style: accent
+    width: 2.4
+  - arrow3: [['X(t, 0)', 'Y(t, 0)', m], ['X(t, 0) + 0.75 * A(t)', 'Y(t, 0) + 0.75 * B(t)', 'm + 0.75 * C(t)']]
+    if: t >= 2 * pi - 0.01
+    style: accent2
+    width: 2.4
+  - point3: ['X(t, 0)', 'Y(t, 0)', m]
+    size: 3.5
+  - { point3: [0, -1.2, H(1)], style: accent }
+  - { point3: [0, -1.2, H(-1)], style: accent2 }
+  - arrow3: [[0, -1.2, H(1)], [0, -1.9, H(1)]]
+    style: accent
+  - arrow3: [[0, -1.2, H(-1)], [0, -0.5, H(-1)]]
+    style: accent2
+  - { point3: [0, -1.2, m] }
+  - { text3: 'x', at: [0, -1.2, m], pos: below }
+  - { text: '\Spe(\omega_M)', at: [2.05, 0.8] }
+  - { text: 'M', at: [2.05, -1.15] }
+  - { arrow: [[2.05, 0.45], [2.05, -0.8]] }
+  - { text: 'p', at: [2.05, -0.15], pos: right }
+  - { text3: '(x,+)', at: ['X(g, 0)', 'Y(g, 0)', H(1)], pos: right, style: accent }
+  - { text3: '(x,-)', at: ['X(g, 0)', 'Y(g, 0)', H(-1)], pos: right, style: accent2 }

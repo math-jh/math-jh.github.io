@@ -1,0 +1,23 @@
+# 나선 r(t) = (cos t, sin t, t) 와 속도 r', 가속도 r''. r'' 은 길이가 1 이고 z 축에 수직이라 끝점이 늘 축 위에 있다.
+v: 1
+import: [space]
+view: { x: [-2.5, 2.5], y: [-3.7, 3.7], axes: none }
+params:
+  '(az, el)': { orbit: [-30, 20] }
+  t: { slider: [-pi, pi], step: pi / 100, value: -0.25 * pi, unit: 'π', play: 1.2 }
+draw:
+  - segment3: [[0, 0, -3.7], [0, 0, 3.7]]
+    style: muted
+    gap: 2.5
+  - curve3: [cos(s), sin(s), s]
+    over: [s, -pi, pi]
+    gap: 2.5
+  - arrow3: [['cos(t)', 'sin(t)', t], ['cos(t) - sin(t)', 'sin(t) + cos(t)', t + 1]]
+    style: accent2
+    width: 1.8
+    label: '\mathbf{r}''(t)'
+  - arrow3: [['cos(t)', 'sin(t)', t], [0, 0, t]]
+    style: accent
+    width: 1.8
+    label: '\mathbf{r}''''(t)'
+  - point3: ['cos(t)', 'sin(t)', t]

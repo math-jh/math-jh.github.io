@@ -1,6 +1,10 @@
 ########## 마스트헤드 ##########
 # icon: 을 지우면 글자(title)로 돌아감. 책꽂이 느낌을 원하면 lists → library_books 로만 교체.
 main:
+  - title: "놀이터"
+    url: ko/play
+    lang: ko
+    icon: rocket_launch
   - title: "의존성 그래프"
     url: ko/dependencies
     lang: ko
@@ -57,6 +61,8 @@ blog_development-ko:
     children:
       - title: "블로그 소개"
         url: ko/about
+      - title: "방명록"
+        url: ko/guestbook
 
 mirror_symmetry-ko:
   - title: <a href="/ko/mirror_symmetry/" class="sidebar_title">거울대칭</a>
@@ -88,10 +94,14 @@ mirror_symmetry-ko:
     children:
       - title: "블로그 소개"
         url: ko/about
+      - title: "방명록"
+        url: ko/guestbook
       - title: "찾아보기"
         url: ko/terms
       - title: "기호 찾아보기"
         url: ko/notations
+      - title: "정리 찾아보기"
+        url: ko/theorems
 
 mirror_symmetry-ko-research:
   - title: <a href="/ko/mirror_symmetry/" class="sidebar_title">거울대칭 (연구판)</a>
@@ -170,10 +180,14 @@ mirror_symmetry-ko-research:
     children:
       - title: "블로그 소개"
         url: ko/about
+      - title: "방명록"
+        url: ko/guestbook
       - title: "찾아보기"
         url: ko/terms
       - title: "기호 찾아보기"
         url: ko/notations
+      - title: "정리 찾아보기"
+        url: ko/theorems
 
 ########## 메인화면 사이드바 ##########
 
@@ -197,3 +211,5 @@ mirror_symmetry-en:
     children:
       - title: "About This Site"
         url: en/about
+      - title: "Guestbook"
+        url: en/guestbook

@@ -1,0 +1,38 @@
+# 세워 놓은 torus ((2 + 0.8 cos v) cos u, 0.8 sin v, (2 + 0.8 cos v) sin u) 의 sublevel set z ≤ a.
+# v 를 고정한 원에서 z ≤ a 인 부분은 u = -π/2 의 둘레 [-π/2 - φ, -π/2 + φ] 이다.
+# 경계가 v 의 함수로 꺾이는 자리는 v = ±V 뿐이므로 q 를 그 자리에서 나눈다. sin 은 끝의 제곱근 꼴을 펴 준다.
+v: 1
+import: [space]
+view: { x: [-2.95, 2.95], y: [-2.95, 2.95], axes: none }
+params:
+  '(az, el)': { orbit: [28, 14], tolerance: 0.012 } # 윤곽 바로 뒤에 놓인 임계점도 보이게
+  a: { slider: [-2.8, 2.8], step: 0.02, value: 0.3, play: 0.8 }
+let:
+  V: acos(max(-1, min(1, (abs(a) - 2) / 0.8)))
+  v(q): if(q <= 1, V * sin(pi * (q - 0.5)), V + (2 * pi - 2 * V) * (q - 1))
+  rho(q): 2 + 0.8 * cos(v(q))
+  H(k): if(k < 2, -1, 1) * if(mod(k, 3) == 0, 2.8, 1.2)
+  p(q): asin(max(-1, min(1, a / rho(q)))) + pi / 2
+draw:
+  - surface: ['rho(q) * cos(-pi/2 + w * p(q))', '0.8 * sin(v(q))', 'rho(q) * sin(-pi/2 + w * p(q))']
+    over: [[w, -1, 1], [q, 0, 2]]
+    grid: [64, 48]
+  # 임계점. sublevel set 이 아직 닿지 않은 것(a 보다 높은 것)은 회색이다
+  - point3: [0, 0, H(k)]
+    for: [k, 0, 3]
+    if: H(k) <= a
+    style: ink
+    size: 4
+  - point3: [0, 0, H(k)]
+    for: [k, 0, 3]
+    if: H(k) > a
+    style: muted
+    size: 4
+  - { text3: '\lambda=0', at: [0, 0, -2.8], pos: above right, if: a >= -2.8, style: ink }
+  - { text3: '\lambda=0', at: [0, 0, -2.8], pos: above right, if: a < -2.8, style: muted }
+  - { text3: '\lambda=1', at: [0, 0, -1.2], pos: above, if: a >= -1.2, style: ink }
+  - { text3: '\lambda=1', at: [0, 0, -1.2], pos: above, if: a < -1.2, style: muted }
+  - { text3: '\lambda=1', at: [0, 0, 1.2], pos: below, if: a >= 1.2, style: ink }
+  - { text3: '\lambda=1', at: [0, 0, 1.2], pos: below, if: a < 1.2, style: muted }
+  - { text3: '\lambda=2', at: [0, 0, 2.8], pos: below right, if: a >= 2.8, style: ink }
+  - { text3: '\lambda=2', at: [0, 0, 2.8], pos: below right, if: a < 2.8, style: muted }

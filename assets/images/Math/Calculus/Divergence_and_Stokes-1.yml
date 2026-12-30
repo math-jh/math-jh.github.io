@@ -1,0 +1,66 @@
+# 왼쪽은 원판(위쪽 법선), 오른쪽은 반구(바깥쪽 법선). 둘의 경계와 그 방향은 같다. 구도는 정적 그림과 같다.
+# 원판은 2 차원 항목으로 그려 움직이지 않고, 반구만 돌아간다. 원판의 화면 좌표는 (x, 0.35 y + 0.937 z) 이고,
+# 이는 반구의 처음 각도 (az, el) = (0, 20.5°) 에서의 정사영이다.
+v: 1
+import: [plot, geom, space]
+view: { x: [-2.95, 3.25], y: [-1.6, 1.75], axes: none }
+params:
+  '(az, el)': { orbit: [0, 20.5] }
+let:
+  # 원판의 가운데는 (-1.75, 0), 반구의 가운데는 (1.65, 0)
+  U(s): s - 1.75
+  V(s, h): 0.35 * s + 0.937 * h
+  # 원판 위의 세 점
+  P(k): if(k == 0, 0, if(k == 1, 0.35, -0.4))
+  Q(k): if(k == 0, 0, if(k == 1, -0.5, 0.25))
+  # 반구 위의 세 점 (구면좌표의 φ, θ)
+  f(k): if(k == 0, 0, if(k == 1, 40, 45)) * pi / 180
+  t(k): if(k == 1, 300, 215) * pi / 180
+  X(k): sin(f(k)) * cos(t(k))
+  Y(k): sin(f(k)) * sin(t(k))
+  Z(k): cos(f(k))
+draw:
+  # 원판
+  - polygon: ['U(cos(k * pi / 40))', 'V(sin(k * pi / 40), 0)']
+    over: [k, 0, 79]
+    style: accent
+    stroke: none
+  - curve: [U(cos(s)), 'V(sin(s), 0)']
+    over: [s, 0, 2 * pi]
+    style: accent2
+  - arrow: [['U(cos(k * pi - pi / 2 - 0.05))', 'V(sin(k * pi - pi / 2 - 0.05), 0)'], ['U(cos(k * pi - pi / 2 + 0.05))', 'V(sin(k * pi - pi / 2 + 0.05), 0)']]
+    for: [k, 0, 1]
+    style: accent2
+  - arrow: [[U(P(k)), 'V(Q(k), 0)'], [U(P(k)), 'V(Q(k), 0.85)']]
+    for: [k, 0, 2]
+    style: accent
+  - point: [U(P(k)), 'V(Q(k), 0)']
+    for: [k, 0, 2]
+    size: 3.4
+  - { text: '\mathbf{n}', at: [U(0), 'V(0, 0.85)'], pos: above }
+  - { text: '\partial S', at: ['U(cos(-0.35))', 'V(sin(-0.35), 0)'], pos: right }
+  - { text: 'S', at: [U(-0.6), 'V(-0.4, 0)'] }
+  # 반구
+  - surface: ['sin(w) * cos(u)', 'sin(w) * sin(u)', cos(w)]
+    over: [[u, 0, 2 * pi], [w, 0, pi / 2]]
+    grid: [64, 16]
+    shift: [1.65, 0]
+  - curve3: [cos(u), sin(u), 0]
+    over: [u, 0, 2 * pi]
+    style: accent2
+    shift: [1.65, 0]
+  - arrow3: [['cos(k * pi - pi / 2 - 0.05)', 'sin(k * pi - pi / 2 - 0.05)', 0], ['cos(k * pi - pi / 2 + 0.05)', 'sin(k * pi - pi / 2 + 0.05)', 0]]
+    for: [k, 0, 1]
+    style: accent2
+    shift: [1.65, 0]
+  - arrow3: [[X(k), Y(k), Z(k)], [1.5 * X(k), 1.5 * Y(k), 1.5 * Z(k)]]
+    for: [k, 0, 2]
+    style: accent
+    shift: [1.65, 0]
+  - point3: [X(k), Y(k), Z(k)]
+    for: [k, 0, 2]
+    size: 3.4
+    shift: [1.65, 0]
+  - { text3: '\mathbf{n}', at: [0, 0, 1.5], pos: above, shift: [1.65, 0] }
+  - { text3: '\partial S', at: ['cos(-0.35)', 'sin(-0.35)', 0], pos: right, shift: [1.65, 0] }
+  - { text: 'S', at: [1.53, 0.12] }   # 반구의 이름은 돌지 않고 가운데에 머문다

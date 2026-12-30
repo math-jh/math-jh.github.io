@@ -1,101 +1,59 @@
-# 보조정리 6 뒤. -1 (S1_covering) 과 같은 그림 위에서, 호를 열린집합 대신 path 로 읽는다: 원 위의 호가 x_0 에서 출발하는 α,
+# 보조정리 6 뒤. -1 (S1_covering) 과 같은 나선 위에서 호를 열린집합 대신 path 로 읽는다: 원 위의 호가 x_0 에서 출발하는 α,
 # 나선의 호들이 각 j ∈ p^{-1}(x_0) = Z 에서 출발하는 lifting. y_0 ∈ {0, 1, 2, 3} 을 고르면 y_0 에서 출발하는 것이 강조된다.
-# 좌표는 -1 svg 의 좌표(pt, y 는 뒤집음) 그대로: pgfplots view={-20}{-20} 의 투영을 svg 경로에서 최소제곱으로 맞춘
-#   x = 85.2427 sin t - 31.0276 cos t + 21.3059,  y = -(8.3385 sin t + 22.9096 cos t - 1.40736 z + 84.0)
-# (나선은 z = 2 + 4t, t ∈ [0, 8π] 를 -1 과 같은 곳에서 끊고, 원은 z = -50 을 -1 처럼 조금 굵게). 호는 t ∈ [0.5, 1] + 2πj,
-# 출발점은 t = 0.5 쪽, 끝은 stealth 촉(촉 끝·양 날개·안쪽 홈의 사각형, 홈은 길이의 0.675 지점). 선은 촉 홈 앞에서 멈춘다.
 v: 1
-import: [plot, geom]
-view:
-  x: [-70.51, 166.51]
-  y: [-191, 70.51]
-  aspect: 1
-  axes: none
+import: [geom, space]
+view: { x: [-1.08, 1.62], y: [-1.8, 1.55], axes: none }
 params:
+  '(az, el)': { orbit: [-20, 16] }
   n: { choice: ['$0$', '$1$', '$2$', '$3$'], value: '$0$', label: 'y_0' }
 let:
-  X(t): 85.2427 * sin(t) - 31.0276 * cos(t) + 21.3059
-  Y(t): -(8.3385 * sin(t) + 22.9096 * cos(t) - 1.40736 * (2 + 4 * t) + 84.0)
-  Z(t): -(8.3385 * sin(t) + 22.9096 * cos(t) + 1.40736 * 50 + 84.0)
-  TX(t): 85.2427 * cos(t) + 31.0276 * sin(t)
-  TY(t): -(8.3385 * cos(t) - 22.9096 * sin(t) - 5.62944)
-  TZ(t): -(8.3385 * cos(t) - 22.9096 * sin(t))
-  ux(t): TX(t) / sqrt(TX(t) * TX(t) + TY(t) * TY(t))
-  uy(t): TY(t) / sqrt(TX(t) * TX(t) + TY(t) * TY(t))
-  vx(t): TX(t) / sqrt(TX(t) * TX(t) + TZ(t) * TZ(t))
-  vy(t): TZ(t) / sqrt(TX(t) * TX(t) + TZ(t) * TZ(t))
+  # 원과 나선의 높이. Covering_Spaces-1 과 -2 가 같은 틀을 쓴다 (고치면 둘 다 고칠 것)
+  c: -1.3
+  h(t): -0.44 + 0.066 * t
 draw:
-  - curve: ['X(t)', 'Y(t)']
-    over: [t, 0, 2.5]
-    style: ink
-  - curve: ['X(t)', 'Y(t)']
-    over: [t, '2.6 + 2 * pi * k', '2.5 + 2 * pi * (k + 1)']
-    for: [k, 0, 1]
-    style: ink
-  - curve: ['X(t)', 'Y(t)']
-    over: [t, '2.6 + 4 * pi', '8 * pi']
-    style: ink
-  - segment: [['X(pi * k / 60)', 'Z(pi * k / 60)'], ['X(pi * (k + 1) / 60)', 'Z(pi * (k + 1) / 60)']]
-    for: [k, 0, 119]
-    style: ink
-    width: 2.2
-  - segment: [['X(0.5 + k / 40)', 'Z(0.5 + k / 40)'], ['X(0.5 + (k + 1) / 40)', 'Z(0.5 + (k + 1) / 40)']]
-    for: [k, 0, 17]
+  - curve3: [sin(t), -cos(t), c]
+    over: [t, 0, 2 * pi]
+    width: 2
+  - curve3: [sin(t), -cos(t), h(t)]
+    over: [t, 0, 8 * pi]
+    samples: 400
+    width: 1.8
+  - curve3: ['sin(t)', '-cos(t)', 'c']
+    over: [t, 0.5, 0.96]
     style: accent
     width: 3
-  - polygon: [['X(1)', 'Z(1)'], ['X(1) - 8 * vx(1) - 3.2 * vy(1)', 'Z(1) - 8 * vy(1) + 3.2 * vx(1)'], ['X(1) - 5.4 * vx(1)', 'Z(1) - 5.4 * vy(1)'], ['X(1) - 8 * vx(1) + 3.2 * vy(1)', 'Z(1) - 8 * vy(1) - 3.2 * vx(1)']]
+  - arrow3: [['sin(0.93)', '-cos(0.93)', 'c'], ['sin(1)', '-cos(1)', 'c']]
     style: accent
-    stroke: none
-    opacity: 1
-  - segment: [['X(0.5 + 2 * pi * j + k / 40)', 'Y(0.5 + 2 * pi * j + k / 40)'], ['X(0.5 + 2 * pi * j + (k + 1) / 40)', 'Y(0.5 + 2 * pi * j + (k + 1) / 40)']]
-    for: [[j, 0, 3], [k, 0, 17]]
+    width: 3
+  - curve3: ['sin(t)', '-cos(t)', 'h(t + 2 * pi * j)']
+    over: [t, 0.5, 0.96]
     style: accent
     width: 2.2
-  - polygon: [['X(1 + 2 * pi * j)', 'Y(1 + 2 * pi * j)'], ['X(1 + 2 * pi * j) - 7 * ux(1) - 2.8 * uy(1)', 'Y(1 + 2 * pi * j) - 7 * uy(1) + 2.8 * ux(1)'], ['X(1 + 2 * pi * j) - 4.7 * ux(1)', 'Y(1 + 2 * pi * j) - 4.7 * uy(1)'], ['X(1 + 2 * pi * j) - 7 * ux(1) + 2.8 * uy(1)', 'Y(1 + 2 * pi * j) - 7 * uy(1) - 2.8 * ux(1)']]
     for: [j, 0, 3]
-    if: 'n != j'
+    if: n != j
+  - arrow3: [['sin(0.93)', '-cos(0.93)', 'h(0.93 + 2 * pi * j)'], ['sin(1)', '-cos(1)', 'h(1 + 2 * pi * j)']]
     style: accent
-    stroke: none
-    opacity: 1
-  - segment: [['X(0.5 + 2 * pi * n + k / 40)', 'Y(0.5 + 2 * pi * n + k / 40)'], ['X(0.5 + 2 * pi * n + (k + 1) / 40)', 'Y(0.5 + 2 * pi * n + (k + 1) / 40)']]
-    for: [k, 0, 17]
+    width: 2.2
+    for: [j, 0, 3]
+    if: n != j
+  - curve3: ['sin(t)', '-cos(t)', 'h(t + 2 * pi * n)']
+    over: [t, 0.5, 0.96]
     style: accent2
     width: 3.2
-  - polygon: [['X(1 + 2 * pi * n)', 'Y(1 + 2 * pi * n)'], ['X(1 + 2 * pi * n) - 8 * ux(1) - 3.2 * uy(1)', 'Y(1 + 2 * pi * n) - 8 * uy(1) + 3.2 * ux(1)'], ['X(1 + 2 * pi * n) - 5.4 * ux(1)', 'Y(1 + 2 * pi * n) - 5.4 * uy(1)'], ['X(1 + 2 * pi * n) - 8 * ux(1) + 3.2 * uy(1)', 'Y(1 + 2 * pi * n) - 8 * uy(1) - 3.2 * ux(1)']]
+  - arrow3: [['sin(0.93)', '-cos(0.93)', 'h(0.93 + 2 * pi * n)'], ['sin(1)', '-cos(1)', 'h(1 + 2 * pi * n)']]
     style: accent2
-    stroke: none
-    opacity: 1
-  - point: ['X(0.5 + 2 * pi * j)', 'Y(0.5 + 2 * pi * j)']
+    width: 3.2
+  - point3: ['sin(0.5)', '-cos(0.5)', 'h(0.5 + 2 * pi * j)']
     for: [j, 0, 3]
-    style: ink
+    if: n != j
     size: 2.5
-  - point: ['X(0.5)', 'Z(0.5)']
-    style: ink
-    size: 3
-  - text: 'x_0'
-    at: ['X(0.5)', 'Z(0.5) - 3']
-    pos: below
-  - text: '\alpha'
-    at: ['X(0.8)', 'Z(0.8) - 3']
-    pos: below
-    style: accent
-  - point: ['X(0.5 + 2 * pi * n)', 'Y(0.5 + 2 * pi * n)']
-    style: accent2
-    size: 3.5
-  - text: 'y_0'
-    at: ['X(0.5 + 2 * pi * n)', 'Y(0.5 + 2 * pi * n) - 3']
-    pos: below
-    style: accent2
-  - text: '\widetilde{\alpha}'
-    at: ['X(0.8 + 2 * pi * n)', 'Y(0.8 + 2 * pi * n) - 3']
-    pos: below
-    style: accent2
-  - arrow: [[157.48, -93.43], [157.48, -135.4]]
-    style: ink
-  - text: 'E'
-    at: [157.48, -79.3]
-  - text: 'B'
-    at: [157.48, -150.2]
-  - text: 'p'
-    at: [161.5, -114.4]
-    pos: right
+  - { point3: ['sin(0.5)', '-cos(0.5)', 'h(0.5 + 2 * pi * n)'], style: accent2, size: 3.5 }
+  - { point3: [sin(0.5), -cos(0.5), c], size: 3 }
+  - { text3: 'x_0', at: [sin(0.5), -cos(0.5), c], pos: below }
+  - { text3: '\alpha', at: [sin(0.8), -cos(0.8), c], pos: below, style: accent }
+  - { text3: 'y_0', at: ['sin(0.5)', '-cos(0.5)', 'h(0.5 + 2 * pi * n)'], pos: below, style: accent2 }
+  - { text3: '\widetilde{\alpha}', at: ['sin(0.8)', '-cos(0.8)', 'h(0.8 + 2 * pi * n)'], pos: below, style: accent2 }
+  - { text: 'E', at: [1.5, -0.13] }
+  - { text: 'B', at: [1.5, -0.95] }
+  - { arrow: [[1.5, -0.29], [1.5, -0.79]] }
+  - { text: 'p', at: [1.52, -0.54], pos: right }
