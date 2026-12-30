@@ -5789,3 +5789,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-31 03:16
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Cycles_and_Rational_Equivalence.md: 병기 필요 'rationally equivalent to' — 위키 ko 문서 '저우 군' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-31 07:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Degeneracy_Loci.md: 병기 필요 'degeneracy locus' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Degeneracy_Loci.md: 병기 필요 'degeneracy class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
