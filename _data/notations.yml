@@ -42,6 +42,11 @@
     defs:
     - label: §그린 정리
       url: /ko/math/calculus/greens_theorem
+  - symbol: \binom{\alpha}{k}
+    meaning: 실수 $\alpha$에 대한 일반화된 이항계수
+    defs:
+    - label: §테일러 정리
+      url: /ko/math/calculus/taylor_theorem#ex5
   - symbol: C^1
     meaning: 일급
     defs:
@@ -200,11 +205,21 @@
     defs:
     - label: §곡선과 벡터함수
       url: /ko/math/calculus/vector_functions
+  - symbol: P_n(x)
+    meaning: $n$차 테일러 다항식
+    defs:
+    - label: §테일러 정리
+      url: /ko/math/calculus/taylor_theorem#def1
   - symbol: R
     meaning: 수렴반경
     defs:
     - label: §멱급수
       url: /ko/math/calculus/power_series
+  - symbol: R_n(x)
+    meaning: $n$차 테일러 다항식의 Lagrange remainder
+    defs:
+    - label: §테일러 정리
+      url: /ko/math/calculus/taylor_theorem#thm2
   - symbol: \mathbf{r}(t)
     meaning: 벡터값 함수
     defs:
