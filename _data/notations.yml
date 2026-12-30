@@ -2987,6 +2987,16 @@
     defs:
     - label: §분류공간
       url: /ko/math/algebraic_topology/classifying_spaces
+  - symbol: C_\bullet(X;A)
+    meaning: abelian group $A$를 계수로 갖는 singular chain complex
+    defs:
+    - label: §호몰로지의 계산
+      url: /ko/math/algebraic_topology/computation_of_homology
+  - symbol: C^\Delta_\bullet(X;A)
+    meaning: abelian group $A$를 계수로 갖는 simplicial chain complex
+    defs:
+    - label: §호몰로지의 계산
+      url: /ko/math/algebraic_topology/computation_of_homology
   - symbol: c(E)
     meaning: total Chern class
     defs:
@@ -3004,6 +3014,11 @@
     defs:
     - label: §호몰로지
       url: /ko/math/algebraic_topology/homology
+  - symbol: C_k(X,A)
+    meaning: 공간 $X$와 부분공간 $A$의 $k$번째 relative chain group
+    defs:
+    - label: §호몰로지의 계산
+      url: /ko/math/algebraic_topology/computation_of_homology
   - symbol: (C\otimes D)_\bullet
     meaning: tensor product
     defs:
@@ -3134,11 +3149,26 @@
     defs:
     - label: §합곱
       url: /ko/math/algebraic_topology/cup_products
+  - symbol: \widetilde{H}_k(X)
+    meaning: $k$번째 reduced homology
+    defs:
+    - label: §호몰로지의 계산
+      url: /ko/math/algebraic_topology/computation_of_homology
+  - symbol: H_k(X,A)
+    meaning: 공간 $X$와 부분공간 $A$의 $k$번째 relative homology
+    defs:
+    - label: §호몰로지의 계산
+      url: /ko/math/algebraic_topology/computation_of_homology#def1
   - symbol: \mathbb{H}^m
     meaning: $m$차원 반공간
     defs:
     - label: §위상다양체
       url: /ko/math/algebraic_topology/topological_manifolds
+  - symbol: H_n^\Delta(X,A)
+    meaning: 공간 $X$와 부분공간 $A$의 $n$번째 relative simplicial homology
+    defs:
+    - label: §호몰로지의 계산
+      url: /ko/math/algebraic_topology/computation_of_homology
   - symbol: H_n(X)
     meaning: $n$번째 특이 homology
     defs:
