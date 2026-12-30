@@ -5781,3 +5781,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-30 19:15
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Correspondences.md: 병기 필요 'Chow motive' — 위키 ko 문서 '모티브 (수학)' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-30 23:50
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Cycle_Class_Map.md: 병기 필요 'cycle class' — 위키 ko 문서 '켤레류' — 병기형 도출 필요
