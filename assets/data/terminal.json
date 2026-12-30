@@ -1,0 +1,50 @@
+---
+layout: null
+permalink: /assets/data/terminal.json
+sitemap: false
+regenerate: true
+---
+{%- comment -%}
+  숨은 터미널의 neofetch 가 보이는 숫자와, fortune·man·tree 가 거를 초안 주소.
+  터미널에서 그 명령을 처음 칠 때만 받는다 (assets/js/custom/hidden/terminal_more.js).
+
+  언어마다 born=첫 글의 날짜, posts=글 수, theorems=정리·명제·보조정리·따름정리 상자 수,
+  updated=글의 마지막 수정일. 발행된 수학 글만 센다. drafts 는 dev 서버에만 차 있다 —
+  프로덕션 빌드는 초안을 읽지 않으므로 빈 배열이다.
+  상자는 이미 렌더된 글이면 HTML 에서, incremental 이 건너뛴 글이면 원문의 ::: 줄에서 센다.
+{%- endcomment -%}
+{%- assign langs = "ko,en" | split: "," -%}
+{%- assign kinds = "정리,명제,보조정리,따름정리,Theorem,Proposition,Lemma,Corollary" | split: "," -%}
+{
+{%- for lang in langs -%}
+{%- assign root = "/" | append: lang | append: "/math/" -%}
+{%- assign born = "9999" -%}{%- assign updated = "" -%}{%- assign count = 0 -%}{%- assign boxes = 0 -%}
+{%- for p in site.posts -%}
+{%- unless p.url contains root -%}{%- continue -%}{%- endunless -%}
+{%- if p.published == false -%}{%- continue -%}{%- endif -%}
+{%- assign count = count | plus: 1 -%}
+{%- assign day = p.date | date: "%Y-%m-%d" -%}
+{%- if day < born -%}{%- assign born = day -%}{%- endif -%}
+{%- assign day = p.last_modified_at | default: p.date | date: "%Y-%m-%d" -%}
+{%- if day > updated -%}{%- assign updated = day -%}{%- endif -%}
+{%- assign n = p.content | split: '<div class="proposition"' | size | minus: 1 -%}
+{%- if n > 0 -%}{%- assign boxes = boxes | plus: n -%}{%- endif -%}
+{%- if p.content contains "::: " -%}
+{%- for kind in kinds -%}
+{%- assign mark = "::: " | append: kind | append: " " -%}
+{%- assign n = p.content | split: mark | size | minus: 1 -%}
+{%- if n > 0 -%}{%- assign boxes = boxes | plus: n -%}{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor -%}
+"{{ lang }}":{"born":"{{ born }}","posts":{{ count }},"theorems":{{ boxes }},"updated":"{{ updated }}"},
+{%- endfor -%}
+"drafts":[
+{%- assign sep = "" -%}
+{%- for p in site.posts -%}
+{%- if p.published == false and p.url contains "/math/" -%}
+{{ sep }}{{ p.url | jsonify }}
+{%- assign sep = "," -%}
+{%- endif -%}
+{%- endfor -%}
+]}

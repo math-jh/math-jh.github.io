@@ -93,7 +93,7 @@ We can even define exponentiation of cardinals, using the set of functions $B^A$
 Let $\mathfrak{a}$ and $\mathfrak{b}$ be cardinals. The cardinal of the set of functions from $\mathfrak{a}$ to $\mathfrak{b}$ is denoted by $\mathfrak{b}^\mathfrak{a}$.
 :::
 
-Strictly speaking, of course, the representative of the equivalence class of $\mathfrak{b}^\mathfrak{a}$ may differ from the set of functions above, so this is a slight abuse of notation,[^2] but the meaning will be clear from context.
+Strictly speaking, of course, the representative of the equivalence class of $\mathfrak{b}^\mathfrak{a}$ may differ from the set of functions above, so this is a slight abuse of notation, but the meaning will be clear from context.
 
 ::: Proposition 8
 Let $\mathfrak{a}$ and $\mathfrak{b}$ be cardinals, and let $I$ be a set satisfying $\card I=\mathfrak{b}$. If $\mathfrak{a}_i=\mathfrak{a}$ for all $i\in I$, then $\mathfrak{a}^\mathfrak{b}=\prod_{i\in I}\mathfrak{a}_i$.

@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /assets/data/man.json
+sitemap: false
+regenerate: true
+---
+{%- comment -%}
+  숨은 터미널의 man 이 terms.json 과 함께 읽는 것: 다른 이름과 「참고」.
+  { id: { a: [다른 이름, …], s: [참고할 항목의 id, …] } }, 둘 다 없는 용어는 싣지 않는다.
+{%- endcomment -%}
+{%- assign sep = "" -%}
+{
+{%- for pair in site.data.terms -%}
+{%- for t in pair[1] -%}
+{%- if t.see or t.alias or t.alias_en -%}
+{{ sep }}{{ t.id | jsonify }}:{"a":[
+{%- assign inner = "" -%}
+{%- for a in t.alias -%}{{ inner }}{{ a | jsonify }}{%- assign inner = "," -%}{%- endfor -%}
+{%- for a in t.alias_en -%}{{ inner }}{{ a | jsonify }}{%- assign inner = "," -%}{%- endfor -%}
+],"s":[
+{%- assign inner = "" -%}
+{%- for s in t.see -%}{%- if s.id -%}{{ inner }}{{ s.id | jsonify }}{%- assign inner = "," -%}{%- endif -%}{%- endfor -%}
+]}
+{%- assign sep = "," -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+}

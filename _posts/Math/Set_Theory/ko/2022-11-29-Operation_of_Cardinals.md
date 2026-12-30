@@ -102,7 +102,7 @@ $$f(x)=\begin{cases}a&\text{if }x=b\\ x&\text{otherwise}\end{cases}$$
 $\mathfrak{a}$와 $\mathfrak{b}$가 cardinal이라 하자. $\mathfrak{a}$에서 $\mathfrak{b}$로의 함수들의 집합의 cardinal를 $\mathfrak{b}^\mathfrak{a}$로 적는다.
 :::
 
-물론 엄밀히 말하자면 $\mathfrak{b}^\mathfrak{a}$의 equivalence class의 representative는 위의 함수들의 집합과 다를 수도 있으므로 약간의 abuse of notation이 있지만[^2] 문맥상 명확하므로 이렇게 쓰기로 한다.
+물론 엄밀히 말하자면 $\mathfrak{b}^\mathfrak{a}$의 equivalence class의 representative는 위의 함수들의 집합과 다를 수도 있으므로 약간의 abuse of notation이 있지만 문맥상 명확하므로 이렇게 쓰기로 한다.
 
 ::: 명제 8
 $\mathfrak{a}$와 $\mathfrak{b}$가 cardinal이고 $I$가 $\card I=\mathfrak{b}$를 만족하는 집합이라 하자. 만일 모든 $i\in I$에 대하여 $\mathfrak{a}_i=\mathfrak{a}$라면 $\mathfrak{a}^\mathfrak{b}=\prod_{i\in I}\mathfrak{a}_i$이다.
