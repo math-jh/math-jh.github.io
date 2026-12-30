@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/Linear_layout.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Linear_layout.js), [`assets/js/custom/Local_graph.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph.js), [`assets/js/custom/Local_graph_model.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph_model.js), [`_includes/semantic-prerequisites.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/semantic-prerequisites.html), [5eaf2bac](https://github.com/math-jh/math-jh.github.io/commit/5eaf2bac6b6c63834cbd87840505d1d5e474e802)
+관련 파일: [`_plugins/graph_data.rb`](https://github.com/math-jh/math-jh.github.io/blob/main/_plugins/graph_data.rb), [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/Linear_layout.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Linear_layout.js), [`assets/js/custom/Local_graph.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph.js), [`assets/js/custom/Local_graph_model.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Local_graph_model.js), [`_includes/semantic-prerequisites.html`](https://github.com/math-jh/math-jh.github.io/blob/main/_includes/semantic-prerequisites.html), [5eaf2bac](https://github.com/math-jh/math-jh.github.io/commit/5eaf2bac6b6c63834cbd87840505d1d5e474e802), [3efb5466](https://github.com/math-jh/math-jh.github.io/commit/3efb54664a6ed6add3b55a50f61ac67692c28aac)
 {: .notice--info}
 
 사용자는 수학 글 사이의 인용 관계를 한눈에 보고 싶어 했다. 전체 글이 어떻게 이어지는지 살펴보는 화면과, 지금 읽는 글 주변의 선수·후속 글을 보여 주는 작은 그래프가 필요했다. 글을 점으로, 글 사이의 관계를 선으로 그리는 작업은 여기서 시작했다.
@@ -204,7 +204,7 @@ A에서 B로 갈 수 없으면 그 방향의 경로는 없다. 갈 수 있다면
 
 ## 사이드바의 로컬 그래프
 
-수학 글의 목차 아래에는 현재 글 주변만 보여 주는 로컬 그래프가 있다. 필수 선수 관계를 앞뒤로 두 단계씩 따라가 글을 모으고, `weak`와 `forward`는 현재 글에 바로 연결된 것만 더한다. 전역 그래프를 그대로 작게 줄이면 좁은 사이드바에서 점들이 몰리므로, 현재 글을 가운데에 두고 주변 글의 위치를 다시 정한다.
+수학 글에는 현재 글 주변만 보여 주는 로컬 그래프가 있고, 넓은 화면에서 그 자리는 목차 아래다. 필수 선수 관계를 앞뒤로 두 단계씩 따라가 글을 모으고, `weak`와 `forward`는 현재 글에 바로 연결된 것만 더한다. 전역 그래프를 그대로 작게 줄이면 좁은 사이드바에서 점들이 몰리므로, 현재 글을 가운데에 두고 주변 글의 위치를 다시 정한다.
 
 가로로는 선수 글을 왼쪽, 후속 글을 오른쪽에 놓고, 현재 글까지 이어지는 사슬을 기준으로 열을 정한다. 세로로는 앞 절의 첫 부모·레인 함수를 쓰되, 현재 글을 지나는 사슬이 0번 레인에 오게 한다. 첫 부모를 비교하는 깊이와 연결 수는 전역 그래프에서 계산한 값을 가져온다. 작은 그래프 안에 보이는 연결만 세어서 중심 사슬이 달라지는 일을 줄이려는 것이다.
 
@@ -217,6 +217,27 @@ A에서 B로 갈 수 없으면 그 방향의 경로는 없다. 갈 수 있다면
 > 흠... 이걸 원한 건 아니고, 상자 폭보다 길 때 나눴으면 충분해. 글 제목 같은 경우엔 노드에 붙어있게 할 수 없어? 라벨을 회전시켜도 좋고, 그래프 위에 띄워도 좋아. 내 생각엔 이미 우리가 회피하는 로직이 선형그래프에 있지 않던가?
 
 그래서 선형 보기의 제목 배치 코드를 함께 쓴다. 한 줄 제목은 점의 좌우와 비스듬한 위아래를 후보로 삼고, 여러 줄 제목은 점 바로 위아래에 가운데 맞춰 놓는다. 상자 안에 들어가는 후보 중 다른 점을 가장 적게 덮는 자리를 고른다. 선까지 모두 피할 자리는 부족하므로, 제목이 선을 덮는 것은 허용한다.
+
+화면 폭이 1024px보다 좁으면 사이드바가 본문 위로 올라온다. 그대로 두면 본문보다 그래프가 먼저 나오므로, 12월 25일에는 이 폭에서 그래프 상자를 글 끝의 다음 글 목록 뒤로 옮기게 된다.
+
+![폭 800px 화면에서 본 미분과 도함수 글의 끝부분. 읽을만한 글 목록 아래에 로컬 그래프가 있다.](/assets/images/Misc/LLM_Workshop/Dependency_Graph-local-narrow.png)
+
+```js
+    var rail = box.parentNode, article = box.closest('.page__inner-wrap');
+    var wideScreen = window.matchMedia('(min-width: 1024px)');
+    function dockBox() {
+      var home = wideScreen.matches || !article ? rail : article;
+      if (box.parentNode !== home) home.appendChild(box);
+    }
+    dockBox();
+    wideScreen.addEventListener('change', function () {
+      dockBox();
+      if (model) render(canvas, false);
+    });
+```
+{: data-filename="assets/js/custom/Local_graph.js · 일부 발췌"}
+
+`rail`은 상자가 원래 있던 사이드바이고 `article`은 본문을 감싸는 요소다. `dockBox`는 폭에 따라 둘 중 하나를 고르고, 상자가 다른 곳에 있을 때만 옮긴다. 창 크기가 바뀌거나 태블릿을 돌려 1024px 경계를 넘으면 상자를 다시 옮기고, 새 자리의 폭에 맞춰 그래프를 다시 그린다.
 
 ## 사슬이 대신하는 필수 선
 
