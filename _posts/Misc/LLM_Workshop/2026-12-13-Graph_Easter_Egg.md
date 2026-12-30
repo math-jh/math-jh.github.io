@@ -1,7 +1,7 @@
 ---
 
 title: "의존성 그래프의 은하와 웜홀"
-excerpt: "힘 기반 보기를 끝까지 축소하면 은하, 선형 보기의 왼쪽 끝에서 한 번 더 밀면 웜홀이 열리는 WebGL 이스터에그와, 나가기 버튼을 든 Marvin"
+excerpt: "힘 기반 보기를 끝까지 축소하면 은하, 선형 보기의 왼쪽 끝에서 한 번 더 밀면 웜홀이 열리는 WebGL 이스터에그와, 비상구등을 목에 건 Marvin 나가기 버튼"
 
 read_time: false
 
@@ -19,7 +19,7 @@ group: features
 
 ---
 
-관련 파일: [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/graph-egg/galaxy.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/galaxy.js), [`assets/js/custom/graph-egg/wormhole.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/wormhole.js), [`assets/js/custom/graph-egg/marks.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/marks.js), [`assets/js/custom/graph-egg/marvin.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/marvin.js), [`scripts/graph-egg/render_marvin.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/graph-egg/render_marvin.py), [79089f87](https://github.com/math-jh/math-jh.github.io/commit/79089f87)
+관련 파일: [`assets/js/custom/Graph_card.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_card.js), [`assets/js/custom/Graph_force.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_force.js), [`assets/js/custom/Graph_linear.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/Graph_linear.js), [`assets/js/custom/graph-egg/galaxy.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/galaxy.js), [`assets/js/custom/graph-egg/wormhole.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/wormhole.js), [`assets/js/custom/graph-egg/marks.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/marks.js), [`assets/js/custom/graph-egg/marvin.js`](https://github.com/math-jh/math-jh.github.io/blob/main/assets/js/custom/graph-egg/marvin.js), [`scripts/graph-egg/turn_marvin.py`](https://github.com/math-jh/math-jh.github.io/blob/main/scripts/graph-egg/turn_marvin.py), [79089f87](https://github.com/math-jh/math-jh.github.io/commit/79089f87), [484d960b](https://github.com/math-jh/math-jh.github.io/commit/484d960b)
 {: .notice--info}
 
 [의존성 그래프](/ko/llm_workshop/dependency_graph)에는 힘 기반 보기와 선형 보기가 있고, 둘 다 글 사이의 선수 관계를 읽는 도구다. 사용자는 거기에 은하 모양의 3D 보기를 하나 더 얹는 제안을 받아 와서 검토를 맡겼다. 제안은 `3d-force-graph`로 과목을 성운, 글을 별로 그리는 "은하수 보기"를 토글 버튼으로 전환하게 하자는 것이었다. 사용자는 그 방식을 그대로 받지 않았다.
@@ -30,7 +30,7 @@ group: features
 
 > 선형 그래프에선 비슷한 테마 불가능할까? Marvin이랑 엮어서...
 
-그래서 이스터에그는 둘이 됐다. 힘 기반 보기에는 은하, 선형 보기에는 웜홀이 붙고, 두 보기에서 나가는 버튼은 플래카드를 든 Marvin이 맡는다.
+그래서 이스터에그는 둘이 됐다. 힘 기반 보기에는 은하, 선형 보기에는 웜홀이 붙고, 두 보기에서 나가는 버튼은 Marvin이 맡는다.
 
 ## 여는 조건
 
@@ -120,7 +120,7 @@ vec2 p=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
 
 `uWind`가 0이면 평면 그대로이고 1에 가까울수록 감기므로, 같은 식에 열림의 진행 정도를 곱해 평평한 그래프가 은하로 펼쳐지고 닫을 때는 거꾸로 접힌다. 별의 크기와 밝기만 자료이고, 그 값은 그 글을 참조하는 글의 수(`cited`)의 제곱근이다. 나선팔, 먼지 띠, 원반의 두께, 배경의 잔별은 장식이며 자료의 뜻은 없다. 원반의 구름 무늬는 감기기 전의 좌표로 한 번만 텍스처에 구워 두고, 매 프레임에는 감긴 그물에 입히기만 한다. 글이 모인 자리의 과목 색은 64×64 톤 맵으로 만들어 구름에 섞는다. 난수는 모두 고정된 씨앗(`20261213`)에서 뽑아 열 때마다 같은 은하가 나온다.
 
-![힘 기반 보기를 끝까지 축소해 연 은하. 기울어진 원반 위에 글이 별로 놓이고, 오른쪽 아래에 플래카드를 든 Marvin 나가기 버튼이 있다.](/assets/images/Misc/LLM_Workshop/Graph_Easter_Egg-galaxy.png)
+![힘 기반 보기를 끝까지 축소해 연 은하. 기울어진 원반 위에 글이 별로 놓이고, 오른쪽 위에 비상구등을 목에 건 Marvin 나가기 버튼이 있다.](/assets/images/Misc/LLM_Workshop/Graph_Easter_Egg-galaxy.png)
 
 ## 웜홀
 
@@ -140,13 +140,32 @@ vec2 p=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
 
 ## 나가기 버튼의 Marvin
 
-두 보기에서 나가는 버튼은 같은 것을 쓴다. 사용자는 처음에 팻말을 든 모습으로 가자고 했다가 그림을 보고 바꿨다.
+두 보기에서 나가는 버튼은 같은 것을 쓴다. 처음 버튼은 "길을 잃었나요?"라고 적힌 플래카드를 양손으로 든 Marvin이었고, 셰이더로 모델링해 렌더한 그림이었다. 12월 말에 사용자가 이스터에그를 다듬자고 하면서 이유를 하나 덧붙였다.
 
-> 팻말 말고 양손으로 플래카드 들고있는 것처럼 하자.
+> 마빈이 또 못생겨서 그런것도 있어.
 
-그리고 손만 더 기계처럼 보이게 하라는 주문이 이어졌다. 그림은 `scripts/graph-egg/render_marvin.py`가 만든다. 모양은 `marvin.html`의 셰이더에 있고, 스크립트가 Chromium(Playwright)을 띄워 고개를 숙인 장면부터 든 장면까지 열 장을 네 배 크기로 렌더한 뒤 줄여서 세로로 이은 `marvin.webp` 하나로 만든다. 투명한 가장자리에 검은 테가 생기지 않도록 알파를 곱한 채로 줄인다.
+반박할 근거가 없었다. 새 로봇을 열두 가지 그려 냈지만 평가는 "전반적으로 다들 못생겼다"였고, 사용자는 이 글 옆에도 붙어 있는 아바타와 비슷하게 가되 문구를 목에 걸자고 했다.
 
-`marvin.js`는 이 열 장을 `backgroundPosition`으로 넘긴다. CSS `transition`으로 배경 위치를 움직이면 도중에 되돌아갈 때 장면과 장면 사이에 걸려 그림이 위아래로 밀려 보인다. 그래서 코드는 장면 번호만 40ms마다 하나씩 올리거나 내리고, 포인터가 스쳐 지나갈 때는 반응하지 않게 90ms 머문 뒤에 고개를 든다. 플래카드의 글자("길을 잃었나요?" 또는 "Are you lost?")는 언어마다 다르므로 그림 위에 SVG `textPath`로 따로 얹는다. `Esc`로도 나갈 수 있고, `prefers-reduced-motion`이면 고개를 드는 장면을 거치지 않고 바로 바뀐다.
+> 목에 건 판 쪽으로 해 줘. 혹은 비상구등을 목에 매 줘도 되고. 조금은 정면을 향하게 만들고 싶은데...
+
+그래서 지금 버튼은 새로 그린 로봇이 아니라 아바타 사진이다. 문제는 사진 속 얼굴이 옆을 보고 있고 다른 각도의 사진은 없다는 것인데, 머리가 공 모양이라 `scripts/graph-egg/turn_marvin.py`는 사진을 구에 입혀 돌린다. 사진을 통째로 돌리면 머리에 맺힌 하이라이트까지 따라 돌기 때문에, 먼저 사진을 빛과 무늬로 나눈다. 눈과 검은 선을 뺀 자리를 흐리게 해서 얻은 것이 빛 `B`이고, 사진을 `B`로 나눈 것이 무늬 `D`다. 빛은 제자리에 두고 눈과 눈꺼풀 선이 든 무늬만 돌린 뒤 다시 곱한다.
+
+```python
+    face = np.stack([nx, ny, np.sqrt(np.clip(1 - r2, 0, 1))], -1) @ (part(full_turn(), t) @ START)
+    here, other = face @ START.T, (face * [-1, 1, 1]) @ START.T
+    keep = np.clip((here[..., 2] - .20 * t) / .10, 0, 1) if t > 0 else np.ones_like(nx)   # 사진에 없는 쪽은 반대편을 비춘다
+    ...
+    skin = np.clip(B * (sample(here) * keep + sample(other) * (1 - keep)), 0, 255)
+```
+{: data-filename="scripts/graph-egg/turn_marvin.py · 일부 생략"}
+
+`here`는 돌린 머리의 각 점이 원래 사진에서 어디였는지를 나타낸다. 그 자리가 사진에 찍히지 않은 뒤쪽이면 얼굴의 대칭면 너머에 있는 점 `other`에서 무늬를 가져온다. 사진에서 먼 쪽 눈은 비스듬히 찍혀 검은 테두리가 넓은데, 그대로 돌리면 눈의 절반이 검게 남는다. 사용자가 그 자리를 반대쪽 눈처럼 초록색으로 채우라고 해서, 생략한 줄에서는 머리가 돌아가는 동안 그 눈 둘레도 `other`로 바꾼다. 몸은 사진 그대로이고, 목에 건 비상구등은 SVG로 그려 몸 위에 얹는다.
+
+처음에는 돌린 얼굴 하나만 쓰려고 했는데, 사용자가 평소에는 옆을 보다가 포인터를 올리면 돌아보게 하자고 했다. 처음 보는 방향은 왼쪽이라, 다 만든 그림을 좌우로 뒤집는다.
+
+![Marvin 나가기 버튼의 두 상태. 평소에는 왼쪽을 보고, 포인터를 올리면 정면 쪽으로 고개를 돌리면서 목에 건 비상구등의 글자가 밝아진다.](/assets/images/Misc/LLM_Workshop/Graph_Easter_Egg-button.png)
+
+스크립트는 두 각도 사이를 열 장으로 나눠 세로로 이은 `marvin-turn.webp` 하나로 만들고, `marvin.js`가 이 열 장을 `backgroundPosition`으로 넘긴다. CSS `transition`으로 배경 위치를 움직이면 도중에 되돌아갈 때 장면과 장면 사이에 걸려 그림이 위아래로 밀려 보인다. 그래서 코드는 장면 번호만 40ms마다 하나씩 올리거나 내리고, 포인터가 스쳐 지나갈 때는 반응하지 않게 90ms 머문 뒤에 돌아본다. 등의 글자("나가는 곳" 또는 "Way out")는 언어마다 다르므로 그림 위에 SVG `text`로 따로 얹는다. `Esc`로도 나갈 수 있고, `prefers-reduced-motion`이면 돌아보는 장면을 거치지 않고 바로 바뀐다.
 
 ## 같은 선택을 다른 화면에 그리기
 
@@ -156,7 +175,7 @@ vec2 p=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
 
 그래서 보기는 상태를 갖지 않는다. 별을 짚거나 누르면 `onHover(id)`와 `onPick(id)`로 카드에 알리기만 하고, 선택·짚기·검색·필터는 모두 카드(`Graph_card.js`)의 상태로 남는다. 카드는 그 상태를 `marks()`로 정리해 보기의 `mark()`에 돌려준다. 정리된 꼴은 고른 글, 짝으로 짚은 글, 켜진 글의 집합, 켜진 선(`on`·`soft`·`out`), 그리고 이름을 붙일 글의 순서다. 이름의 순서는 선형 보기의 라벨과 같아서 고르거나 짚은 글, 검색어에 맞는 글, 바로 이어진 글, 그 밖의 켜진 글 순이다.
 
-`marks.js`는 두 보기가 같이 쓰는 부분이다. 켜진 별의 색과 밝기를 목표값으로 천천히 옮기고, 이름 라벨은 중요한 것부터 자리를 잡되 앞서 자리 잡은 라벨과 제목 카드에 겹치는 덜 중요한 라벨은 숨긴다. 고른 글이 바뀌면 보기마다 카메라가 다르게 움직인다. 은하는 그 글과 이어진 글들이 들어올 만큼만 다가가고(이웃 몇 편이 아주 멀리 있어도 물러나지 않게, 가까운 쪽 70%만 거리를 잰다), 웜홀은 그 글보다 조금 앞에 서서 고개를 그쪽으로 돌린다. 제목 카드는 나가기 버튼과 겹치지 않도록 왼쪽 아래에 둔다.
+`marks.js`는 두 보기가 같이 쓰는 부분이다. 켜진 별의 색과 밝기를 목표값으로 천천히 옮기고, 이름 라벨은 중요한 것부터 자리를 잡되 앞서 자리 잡은 라벨과 제목 카드에 겹치는 덜 중요한 라벨은 숨긴다. 라벨이 놓일 자리는 별의 아래·위·오른쪽·왼쪽 넷이고, 그 가운데 켜진 별과 선을 가장 덜 가리는 쪽을 고른다. 은하가 도는 동안에는 가장 나은 쪽이 계속 바뀌어 라벨이 튈 수 있으므로, 지금 자리보다 충분히 나을 때만 옮긴다. 고른 글이 바뀌면 보기마다 카메라가 다르게 움직인다. 은하는 그 글과 이어진 글들이 들어올 만큼만 다가가고(이웃 몇 편이 아주 멀리 있어도 물러나지 않게, 가까운 쪽 70%만 거리를 잰다), 웜홀은 그 글보다 조금 앞에 서서 고개를 그쪽으로 돌린다. 제목 카드는 왼쪽 아래에, 나가기 버튼은 오른쪽 위에 둔다.
 
 ## 느린 기기에서의 화질 저하
 
