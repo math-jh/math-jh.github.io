@@ -149,6 +149,8 @@ $$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$$
 
 이다.
 
+{% interactive Math/Calculus/Partial_Derivatives-2 width="24em" alt="곡면 위의 점에서의 접평면" %}
+
 여기에서 [정의 3](#def3){: data-lid="skf2q" }과 [명제 4](#prop4){: data-lid="g60rs" }를 명확하게 분리하여 서술했다는 것을 주목하자. [명제 4](#prop4){: data-lid="ddrsx" }는, <em-ko>만일</em-ko> 함수 $f$가 미분가능하다면, 그 조건을 만족하는 $\mathbf{n}$이 $\nabla f$라는 것이며, 이를 거꾸로 해석하여 모든 편미분이 존재하여 $\nabla f$가 잘 정의되면 함수 $f$가 미분가능하다고 이해하면 <em-ko>안 된다</em-ko>. 가령 함수
 
 $$f(x,y)=\begin{cases}\frac{xy}{x^2+y^2}&\text{if $(x,y)\neq (0,0)$,}\\ 0&\text{if $(x,y)=(0,0)$}\end{cases}$$
@@ -243,7 +245,7 @@ $$D_{\mathbf{u}} f(\mathbf{a})=\nabla f(\mathbf{a})\cdot \mathbf{u}=\lVert\nabla
 
 [명제 8](#prop8){: data-lid="x9iiy" }은 기울기를 따라 내려가며 최솟값을 찾는 경사하강법의 기하학적 근거가 된다. 한편 기울기는 등위면 $f(\mathbf{x})=c$에 수직이다. 등위면 위의 곡선 $\mathbf{x}(t)$에 대해 $f(\mathbf{x}(t))=c$가 상수이므로, [정리 6](#thm6){: data-lid="a6tup" }으로 $\nabla f\cdot \mathbf{x}'(t)=0$이 되어 기울기가 모든 접벡터와 직교하기 때문이다. 따라서 등위면 위 한 점 $\mathbf{a}$에서의 접평면 방정식은 $\nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a})=0$으로 주어진다.
 
-{% interactive Math/Calculus/Partial_Derivatives-2 width="24em" alt="등위선 위의 점에서 기울기와 접선" %}
+{% interactive Math/Calculus/Partial_Derivatives-3 width="24em" alt="등위선 위의 점에서 기울기와 접선" %}
 
 ## 극값과 헤세 행렬
 
@@ -290,9 +292,9 @@ $$2f_{xy}h_1 h_2 + f_{yy}h_2^2=h_2\bigl(2f_{xy}h_1 + f_{yy}h_2\bigr)$$
 판별식이 음일 때 나타나는 안장점은 방향에 따라 함수가 오르내리는 가장 단순한 임계점이라 할 수 있다.
 
 ::: 예시 10 (안장점)
-$f(x,y)=x^2-y^2$은 $\nabla f=(2x, -2y)=0$에서 임계점 $(0,0)$을 가진다. 헤세 행렬은 $\begin{pmatrix} 2 & 0 \\ 0 & -2\end{pmatrix}$로 $\det H=-4<0$이므로 안장점이다. 실제로 $x$축을 따라가면 $f=x^2$로 극소, $y$축을 따라가면 $f=-y^2$로 극대라, 방향에 따라 오르내리는 말안장 모양이다. 아래 그림은 이 곡면 $z=x^2-y^2$의 모습으로, 원점(검은 점)이 안장점이다.
+$f(x,y)=x^2-y^2$은 $\nabla f=(2x, -2y)=0$에서 임계점 $(0,0)$을 가진다. 헤세 행렬은 $\begin{pmatrix} 2 & 0 \\ 0 & -2\end{pmatrix}$로 $\det H=-4<0$이므로 안장점이다. 실제로 $x$축을 따라가면 $f=x^2$로 극소, $y$축을 따라가면 $f=-y^2$로 극대라, 방향에 따라 오르내리는 말안장 모양이다. 아래 그림은 이 곡면 $z=x^2-y^2$의 모습으로, 표시된 점이 안장점이다.
 
-{% diagram Math/Calculus/Partial_Derivatives-3.svg width="21.48em" alt="saddle_surface" %}
+{% interactive Math/Calculus/Partial_Derivatives-4 width="21.48em" alt="saddle_surface" %}
 :::
 
 다만, $D=0$인 경우에는 위의 판별법이 어떠한 정보도 주지 않는 것에 유의하자. 이러한 경우는 각각의 상황에 맞는 방식을 적절히 사용하여야 한다.
@@ -324,7 +326,7 @@ x &= 2\lambda y
 
 이다. 두 식을 곱하면 $xy=4\lambda^2 xy$이므로 $xy=0$이거나 $\lambda^2=1/4$이다. $xy=0$이면 두 식에서 $x=y=0$이 강제되어 제약식을 만족할 수 없으므로 이 경우는 배제된다. $\lambda=\pm 1/2$이면 $y=\pm x$이고 제약식 $2x^2=1$에서 $x=\pm 1/\sqrt{2}$이므로 $f=xy=\pm 1/2$이다. 단위원 위에서 $f$가 갖는 값은 닫힌구간 $[0,2\pi]$ 위의 연속함수 $t\mapsto f(\cos t,\sin t)$의 값이므로 [§연속함수, ⁋정리 4](/ko/math/calculus/continuity#thm4){: data-lid="5rt7c" }에 의해 $f$는 단위원 위에서 최댓값과 최솟값을 가지고, 단위원 위 모든 점에서 $\nabla g=(2x,2y)\neq 0$이므로 [명제 11](#prop11){: data-lid="efcc0" }에 의해 이들은 위 후보들 중에 있다. 따라서 단위원 위에서 $f=xy$의 최댓값은 $1/2$, 최솟값은 $-1/2$이다.
 
-{% interactive Math/Calculus/Partial_Derivatives-4 width="22em" alt="단위원과 등위선 xy=c, 접할 때 평행한 두 기울기" %}
+{% interactive Math/Calculus/Partial_Derivatives-5 width="22em" alt="단위원과 등위선 xy=c, 접할 때 평행한 두 기울기" %}
 :::
 
 ---

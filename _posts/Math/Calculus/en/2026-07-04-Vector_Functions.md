@@ -240,6 +240,8 @@ For the helix $\mathbf{r}(t)=(\cos t, \sin t, t)$, we have $\mathbf{r}'(t)=(-\si
 $$\mathbf{r}' \times \mathbf{r}''=(\sin t, -\cos t, 1), \qquad \lVert \mathbf{r}' \times \mathbf{r}''\rVert=\sqrt{2}$$
 
 and since $\lVert \mathbf{r}'\rVert=\sqrt{2}$, the curvature is constant, equal to $\kappa=\sqrt{2}/(\sqrt{2})^3=1/2$. Because the speed $v=\sqrt{2}$ is constant, [Proposition 9](#prop9){: data-lid="oh44e" } shows that the acceleration has only a normal component, of magnitude $\kappa v^2=(1/2)\cdot 2=1$. Indeed, a direct computation also gives $\lVert \mathbf{r}''(t)\rVert=\lVert(-\cos t, -\sin t, 0)\rVert=1$.
+
+{% interactive Math/Calculus/Vector_Functions-3 width="16em" alt="Velocity and acceleration of the helix" %}
 :::
 
 ---

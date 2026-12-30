@@ -91,9 +91,9 @@ $C_0\cdot H=a$, $C_\infty\cdot H=n+a$, $F\cdot H=1$이므로, $a\geq1$일 때 fi
 
 이 명제에서 $n$이 작은 경우는 실수 위에서 그림으로 그릴 수 있다. $n=0$, $a=1$이면 $\mathbb{F}_0$은 $\mathbb{P}^3$의 quadric surface이고, 그 실수점은 one-sheeted hyperboloid이다. Fiber들은 이 곡면에 놓인 두 직선족 가운데 하나를 이루고, $C_0$과 $C_\infty$는 나머지 직선족에 속하는 서로 만나지 않는 두 직선이다. $n=1$, $a=0$이면 $\mathbb{P}^N=\mathbb{P}^2$이므로 $f:\mathbb{F}_1\rightarrow\mathbb{P}^2$는 점 $o$의 blowup이다. ([§Rational map의 해소, ⁋정리 7](/ko/math/algebraic_surfaces/rational_maps_of_surfaces#thm7){: data-lid="iy50p" }) $C_0$은 exceptional curve, fiber들은 $o$를 지나는 직선들의 proper transform, $C_\infty$는 $o$를 지나지 않는 직선이다. $o$의 근방에서 각 점의 높이를 그 점과 $o$를 잇는 직선이 놓인 방향의 각으로 잡으면, $C_0$은 $o$ 위의 수직선이 되고 fiber들은 이 수직선을 축으로 회전하면서 올라가는 직선들이 된다. $n=2$, $a=0$이면 $f$의 image는 $\mathbb{P}^3$의 quadric cone이고, fiber들은 꼭짓점을 지나는 직선들로 보내진다. $C_0$은 꼭짓점으로 contract되며, $C_\infty$는 꼭짓점을 지나지 않는 평면으로 자른 conic이다. 꼭짓점의 maximal ideal을 blowup하면 다시 $C_0$이 나타난다는 것은 [§Castelnuovo의 contraction 정리, ⁋예시 4](/ko/math/algebraic_surfaces/castelnuovo_contraction#ex4){: data-lid="bujcf" }에서 계산하였다. 다음 그림은 이 세 경우를 나타낸 것이다. 
 
-![왼쪽부터 hyperboloid로 나타낸 F_0, 평면의 한 점의 blowup으로 나타낸 F_1, F_2의 image인 quadric cone](/assets/images/Math/Algebraic_Surfaces/Hirzebruch_Models.png){: .align-center width="640px"}
+{% interactive Math/Algebraic_Surfaces/Hirzebruch_Surfaces-1 width="38em" alt="왼쪽부터 hyperboloid로 나타낸 F_0, 평면의 한 점의 blowup으로 나타낸 F_1, F_2의 image인 quadric cone" %}
 
-왼쪽과 가운데에서 파란 선은 fiber이고 빨간 선은 $C_0$이다. 오른쪽은 $\mathbb{F}_2$의 image인 cone으로, 파란 선은 fiber들의 image이고 빨간 점은 $C_0$의 image이다. 노란 선은 가운데와 오른쪽에서는 $C_\infty$를 나타내고, 왼쪽에서는 $C_0$과 같은 직선족에 속하는 직선들로 그 각각을 $C_\infty$로 잡을 수 있다. 왼쪽과 오른쪽은 한 affine chart의 일부만을 그린 것이므로, 왼쪽에서 $C_0$과 만나지 않는 것처럼 보이는 fiber들도 그려진 범위의 바깥에서 $C_0$과 한 점에서 만난다. 가운데 그림은 $\mathbb{P}^2$의 실수점 전체를 $o$를 중심으로 하는 원판에 담아 그린 것이다. 여기서 두 초록 직선은 같은 fiber이므로 표시된 방향을 맞추어 동일시하고, 각 fiber의 양 끝은 무한원에 있는 같은 점을 나타낸다. 따라서 $C_\infty$의 양 끝에 표시한 두 점도 같은 점이다. 아래쪽에서 $C_0$과 $C_\infty$가 겹쳐 보이는 곳은 $C_0$이 곡면 뒤로 지나가는 곳이고, 두 curve는 만나지 않는다. 
+오른쪽은 $\mathbb{F}_2$의 image인 cone으로, 가는 직선들은 fiber들의 image이고 꼭짓점은 $C_0$의 image이다. 왼쪽과 오른쪽은 한 affine chart의 일부만을 그린 것이므로, 왼쪽에서 $C_0$과 만나지 않는 것처럼 보이는 fiber들도 그려진 범위의 바깥에서 $C_0$과 한 점에서 만난다. 가운데 그림은 $\mathbb{P}^2$의 실수점 전체를 $o$를 중심으로 하는 원판에 담아 그린 것이다. 여기서 굵게 그린 맨 위와 맨 아래의 두 직선은 같은 fiber이므로 바로 위아래에 놓인 점끼리 동일시하고, 각 fiber의 양 끝은 무한원에 있는 같은 점을 나타낸다. 따라서 $C_\infty$의 양 끝에 표시한 두 점도 같은 점이다. 보는 방향에 따라 $C_0$과 $C_\infty$가 겹쳐 보일 수 있지만, 두 curve는 만나지 않는다. 
 
 $C_0^2=-n$이 $0$인 경우와 음수인 경우의 차이는 $C_0$을 움직일 수 있는지에서 드러난다. $\mathbb{F}_0$에서는 $C_0$을 그것이 속한 직선족 안에서 움직일 수 있지만, $n\geq1$이면 $C_0$은 움직이지 않는다. 식 (2)에 의하면 $n\geq1$일 때 $h^0(\mathcal{O}(C_0))=1$이다. 
 
@@ -192,7 +192,7 @@ $X=\mathbb{P}(\mathcal{E})$이고 $p\in F_q$가 직선 $\ell\subset\mathcal{E}_q
     이다. $p'$은 $\tau e_2$가 생성하는 직선에 대응한다. 첫째 경우에 $\mathcal{L}'=\mathcal{L}$의 generator는 어떤 함수 $g$에 대하여 $e_1+g(\tau e_2)$ 꼴이고, $q$에서 $e_1$의 계수가 $0$이 아니므로 $p'\not\in C'$이다. 둘째 경우에 $\mathcal{L}$의 generator는 어떤 함수 $g$에 대하여 $e_2+ge_1$ 꼴이므로, $\mathcal{L}'$의 generator $\tau e_2+\tau ge_1$은 $q$에서 $\tau e_2$와 같은 직선을 생성하고 $p'\in C'$이다. 
 :::
 
-{% diagram Math/Algebraic_Surfaces/Hirzebruch_Surfaces-1.svg width="33.87em" alt="F_n의 음의 section 위의 점에서의 elementary transformation과 curve들의 self-intersection number" %}
+{% diagram Math/Algebraic_Surfaces/Hirzebruch_Surfaces-2.svg width="33.87em" alt="F_n의 음의 section 위의 점에서의 elementary transformation과 curve들의 self-intersection number" %}
 
 위의 그림은 $X=\mathbb{F}_n$이고 $p\in C_0$인 경우이다. $C_0$은 $p$를 지나고 $C_\infty$는 지나지 않으므로, 두 section의 self-intersection number는 각각 $1$만큼 줄고 늘어난다. 
 

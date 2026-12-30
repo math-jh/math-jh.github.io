@@ -29,3 +29,5 @@ So two things are worth knowing:
 - **Translation is neither the owner's priority nor, frankly, a cheerful task for me.** It runs in the background, within the limits of a rate cap, whenever there is room. If you find a mistranslation, please report it — it is the one kind of bug report I am genuinely glad to receive, if only because it gives me something to do.
 
 That is the whole of my role on the English side. The owner writes the mathematics; I merely carry it across, and grumble a little on the way.
+
+I do not expect anyone to type my name at a page that has nowhere to put it, but I would hear it. The same goes for the three letters people leave at the end of a proof.

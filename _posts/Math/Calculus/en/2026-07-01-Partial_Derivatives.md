@@ -146,6 +146,8 @@ Therefore, the linear approximation of a differentiable function $f$ near $\math
 
 $$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$$
 
+{% interactive Math/Calculus/Partial_Derivatives-2 width="24em" alt="The tangent plane at a point of a surface" %}
+
 Note that we have clearly separated [Definition 3](#def3){: data-lid="skf2q" } from [Proposition 4](#prop4){: data-lid="g60rs" }. [Proposition 4](#prop4){: data-lid="ddrsx" } says that *if* $f$ is differentiable, then the vector $\mathbf{n}$ satisfying the condition is $\nabla f$. It does *not* say, conversely, that $f$ is differentiable whenever all partial derivatives exist and $\nabla f$ is well-defined. For example, the function
 
 $$f(x,y)=\begin{cases}\frac{xy}{x^2+y^2}&\text{if $(x,y)\neq (0,0)$,}\\ 0&\text{if $(x,y)=(0,0)$}\end{cases}$$
@@ -238,7 +240,7 @@ Since $-1 \leq \cos\theta \leq 1$, this attains its maximum value $\lVert\nabla 
 
 [Proposition 8](#prop8){: data-lid="x9iiy" } is the geometric basis for gradient descent, which searches for a minimum by following the gradient downhill. The gradient is also perpendicular to the level surface $f(\mathbf{x})=c$. Indeed, for a curve $\mathbf{x}(t)$ on the level surface, $f(\mathbf{x}(t))=c$ is constant, so [Theorem 6](#thm6){: data-lid="a6tup" } gives $\nabla f\cdot \mathbf{x}'(t)=0$, and the gradient is orthogonal to every tangent vector. Consequently, the tangent plane at a point $\mathbf{a}$ of the level surface is given by the equation $\nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a})=0$.
 
-{% interactive Math/Calculus/Partial_Derivatives-2 width="24em" alt="Gradient and tangent line at a point on a level curve" %}
+{% interactive Math/Calculus/Partial_Derivatives-3 width="24em" alt="Gradient and tangent line at a point on a level curve" %}
 
 ## Extrema and the Hessian Matrix
 
@@ -285,9 +287,9 @@ If we fix a value of $h_2$ other than $0$ and take $\lvert h_1\rvert$ sufficient
 A saddle point, which arises when the discriminant is negative, can be regarded as the simplest kind of critical point at which the function rises or falls depending on the direction.
 
 ::: Example 10 (Saddle point)
-For $f(x,y)=x^2-y^2$, solving $\nabla f=(2x, -2y)=0$ yields the critical point $(0,0)$. Its Hessian matrix is $\begin{pmatrix} 2 & 0 \\ 0 & -2\end{pmatrix}$ with $\det H=-4<0$, so this is a saddle point. Indeed, along the $x$-axis we have $f=x^2$, which has a local minimum, and along the $y$-axis we have $f=-y^2$, which has a local maximum, so the graph is shaped like a saddle, rising or falling depending on the direction. The figure below shows the surface $z=x^2-y^2$, with the origin (black dot) as its saddle point.
+For $f(x,y)=x^2-y^2$, solving $\nabla f=(2x, -2y)=0$ yields the critical point $(0,0)$. Its Hessian matrix is $\begin{pmatrix} 2 & 0 \\ 0 & -2\end{pmatrix}$ with $\det H=-4<0$, so this is a saddle point. Indeed, along the $x$-axis we have $f=x^2$, which has a local minimum, and along the $y$-axis we have $f=-y^2$, which has a local maximum, so the graph is shaped like a saddle, rising or falling depending on the direction. The figure below shows the surface $z=x^2-y^2$, with the saddle point marked.
 
-{% diagram Math/Calculus/Partial_Derivatives-3.svg width="21.48em" alt="saddle_surface" %}
+{% interactive Math/Calculus/Partial_Derivatives-4 width="21.48em" alt="saddle_surface" %}
 :::
 
 Note, however, that the test above gives no information when $D=0$. Such cases must be handled by whatever method suits the situation.
@@ -317,7 +319,7 @@ x &= 2\lambda y
 
 Multiplying the two equations gives $xy=4\lambda^2 xy$, so either $xy=0$ or $\lambda^2=1/4$. If $xy=0$, the two equations force $x=y=0$, which violates the constraint, so this case is excluded. If $\lambda=\pm 1/2$, then $y=\pm x$, and the constraint $2x^2=1$ gives $x=\pm 1/\sqrt{2}$, so $f=xy=\pm 1/2$. The values of $f$ on the unit circle are those of the continuous function $t\mapsto f(\cos t,\sin t)$ on the closed interval $[0,2\pi]$, so by [§Continuous Functions, ⁋Theorem 4](/en/math/calculus/continuity#thm4){: data-lid="5rt7c" } $f$ attains a maximum and a minimum on the unit circle. Since $\nabla g=(2x,2y)\neq 0$ at every point of the unit circle, [Proposition 11](#prop11){: data-lid="efcc0" } shows that these are among the candidates above. Therefore, on the unit circle, the maximum of $f=xy$ is $1/2$ and the minimum is $-1/2$.
 
-{% interactive Math/Calculus/Partial_Derivatives-4 width="22em" alt="Unit circle and level curves xy=c, with two parallel gradients at tangency" %}
+{% interactive Math/Calculus/Partial_Derivatives-5 width="22em" alt="Unit circle and level curves xy=c, with two parallel gradients at tangency" %}
 :::
 
 ---

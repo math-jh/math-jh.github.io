@@ -241,6 +241,8 @@ $$\mathbf{r}''=\frac{\dd{v}}{\dd{t}}\mathbf{T}+\kappa v^2\mathbf{N}$$
 $$\mathbf{r}' \times \mathbf{r}''=(\sin t, -\cos t, 1), \qquad \lVert \mathbf{r}' \times \mathbf{r}''\rVert=\sqrt{2}$$
 
 이고 $\lVert \mathbf{r}'\rVert=\sqrt{2}$이므로 곡률은 $\kappa=\sqrt{2}/(\sqrt{2})^3=1/2$로 일정하다. 속력 $v=\sqrt{2}$가 일정하므로 [명제 9](#prop9){: data-lid="oh44e" }에서 가속도는 법선 성분뿐이고 그 크기는 $\kappa v^2=(1/2)\cdot 2=1$이다. 실제로 계산을 해 보면 $\lVert \mathbf{r}''(t)\rVert=\lVert(-\cos t, -\sin t, 0)\rVert=1$로 일치하는 것을 확인할 수 있다.
+
+{% interactive Math/Calculus/Vector_Functions-3 width="16em" alt="나선의 속도와 가속도" %}
 :::
 
 ---

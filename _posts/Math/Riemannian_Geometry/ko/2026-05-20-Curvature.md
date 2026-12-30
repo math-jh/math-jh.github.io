@@ -35,6 +35,8 @@ published: false
 
 결국 닫힌 곡선 $\gamma_1 \cdot \gamma_2 \cdot \gamma_3$를 따라 한 바퀴 parallel transport한 결과 초기 벡터 $(0, 1, 0)$은 $(0, 0, -1)$으로, 즉 *90° 회전된* 벡터로 돌아온다. 
 
+{% interactive Math/Riemannian_Geometry/Curvature-1 width="20em" alt="구면의 측지삼각형을 따라 parallel transport한 벡터" %}
+
 이를 다른 식으로 해석하면, $p_0$에서 $p_1$로 가는 *두 가지 path*, 곧 $\gamma_1 \cdot \gamma_2$로 가는 길과 $\gamma_3$의 역으로 가는 길의 parallel transport가 일치하지 않는다는 것이다. 
 :::
 
