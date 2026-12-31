@@ -5827,3 +5827,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2027-01-01 03:15
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Intersection_Products.md: 병기 필요 'distinguished variety' — 위키 ko 문서 '제이제이 (영화)' — 병기형 도출 필요
+
+## term_extract_worker 2027-01-01 05:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Lines_on_Hypersurfaces.md: 병기 필요 'Fano scheme' — 위키 ko 문서 '파노 다양체' — 병기형 도출 필요
