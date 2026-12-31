@@ -11,7 +11,15 @@
 .room__stage > * { position: absolute; }
 .room__bg, .room__hands { inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; }
 .room__hands { pointer-events: none; }
-.room--px .room__bg, .room--px .room__marvin, .room--px .room__hands { image-rendering: pixelated; }
+/* 걷는 영상은 방 그림 뒤에서 돌고, 달라진 곳만 캔버스(room__walk)가 덧그린다. WebGL 이 없으면(room--plain) 영상을 그대로 보인다 */
+.room__walk, .room__film { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.room__walk { visibility: hidden; }
+.room__walk.is-on { visibility: visible; }
+.room__marvin:has(~ .is-on) { visibility: hidden; }
+.room--plain .room__walk { display: none; }
+.room--plain .room__film { opacity: 0; }
+.room--plain .room__film:has(+ .is-on) { opacity: 1; }
+.room--px :is(.room__bg, .room__marvin, .room__hands, .room__walk, .room__film) { image-rendering: pixelated; }
 .room--soft .room__marvin { -webkit-mask: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000), linear-gradient(#0000, #000 4%, #000 96%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000), linear-gradient(#0000, #000 4%, #000 96%, #0000); mask-composite: intersect; }
 .room__things { inset: 0; }
 .room button, .room select { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }

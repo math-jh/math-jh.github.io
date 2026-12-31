@@ -66,7 +66,7 @@
     ['marks', '포스터', [1146, 200, 1237, 329], 3.2],
     ['board', '칠판', [0, 172, 128, 556], 2.2],
     ['plant', '화분', [1099, 519, 1252, 803], 1.8],
-    ['paper', '종이 뭉치', [529, 776, 1059, 872], 2],
+    ['paper', '종이 뭉치', [262, 790, 480, 974], 2],
     ['marvin', '마빈', [660, 331, 926, 845], 0],
     ['laptop', '노트북', [701, 592, 850, 692], 3],
     ['lamp', '스탠드', [892, 378, 1139, 706], 0],
@@ -104,7 +104,7 @@
 
   function draw() {
     night = +(document.documentElement.getAttribute('data-theme') === 'dark');
-    var name = '/assets/images/room/' + style.k + night;
+    var name = '/assets/images/room/' + style.k + night; // 그림을 바꾸면 ?v= 도 올린다
     root.classList.toggle('room--px', style.k === 'pixel');
     root.classList.toggle('room--soft', style.k === 'r' || style.k === 'c');
     root.style.setProperty('--wall', style.wall[night]);
@@ -112,8 +112,9 @@
     pick(light, night ? 'dark' : 'light');
     hands.style.visibility = 'hidden';
     bg.onload = function () { overlay(); hands.style.visibility = ''; };
-    bg.src = name + '.webp';
+    bg.src = name + '.webp?v=2';
     cast();
+    walk.look();
     if (current === 'plant' && redraw) redraw();
   }
 
@@ -131,7 +132,7 @@
   }
   function zoom() {
     var t = THINGS.filter(function (x) { return x[0] === current; })[0];
-    if (!t || !t[3]) { stage.style.transform = ''; return; }
+    if (!t || !t[3] || panel.hidden) { stage.style.transform = ''; return; }
     var w = root.clientWidth, h = root.clientHeight - 44, phone = w <= 800, s = t[3], b = t[2];
     var left = parseFloat(stage.style.marginLeft), top = parseFloat(stage.style.marginTop), k = height / 1000;
     var roomW = phone ? w : w - Math.min(720, w * .62), roomH = phone ? root.clientHeight * .26 : h;
@@ -172,6 +173,8 @@
       }
     });
     if (z === 1) { g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); }
+    var head = walk.head();
+    if (head) { g.save(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(head[0], head[1], head[2], 0, 7); g.fill(); g.restore(); }
   }
   function dot(g, z, x, y) {
     if (style.k === 'term' && !night) { g.beginPath(); g.arc(x * z + 2, y * z + 2, 1.7, 0, 7); g.fill(); } else g.fillRect(x * z, y * z, z, z);
@@ -290,7 +293,7 @@
     marvin.width = b[2] / z; marvin.height = b[3] / z;
     marvin.style.left = b[0] / 16 + '%'; marvin.style.top = b[1] / 10 + '%';
     marvin.style.width = b[2] / 16 + '%'; marvin.style.height = b[3] / 10 + '%';
-    picture(name + '-h.webp').then(function (im) {
+    picture(name + '-h.webp?v=2').then(function (im) {
       if (cels !== mine) return;
       var w = h[2] / z, n = h[3] / z;
       mine.head = [0, 1, 2].map(function (i) { return sheet(im, i, w, n); });
@@ -300,7 +303,7 @@
       for (var i = 0; i < mine.at.length; i += 4) if (!mine.at[i + 3]) mine.head[0].data[i + 3] = 0; // 머리 밖은 뒤의 방 그림이 비친다
       paintMarvin();
       marvin.style.visibility = '';
-      if (!still) { picture(name + '-l.webp').then(function (im) { mine.leg = im; }); picture(name + '-a.webp').then(function (im) { mine.hand = im; }); }
+      if (!still) { picture(name + '-l.webp?v=2').then(function (im) { mine.leg = im; }); picture(name + '-a.webp?v=2').then(function (im) { mine.hand = im; }); }
     }).catch(function () { /* 못 받으면 얼굴 없이 둔다 */ });
   }
   // 고개를 옆으로 hy, 아래위로 hp 도 돌리고 눈을 eye 만큼 뜬 얼굴
@@ -379,7 +382,7 @@
     var dt = Math.min(.05, (t - last) / 1000);
     last = t;
     if (document.hidden || !plan || !cels || !cels.head) return;
-    var looking = t - seen < 2600, goal = looking ? target : REST;
+    var looking = t - seen < 2600 && !walk.busy(), goal = looking ? target : REST;
     for (var i = 0; i < 2; i++) { // 용수철을 넘치지 않게 눌러 따라간다. 마빈은 서두르지 않는다
       speed[i] += ((goal[i] - pose[i]) * 34 - speed[i] * 11.6) * dt;
       pose[i] += speed[i] * dt;
@@ -387,35 +390,39 @@
     var calm = Math.abs(pose[0]) + Math.abs(pose[1]) < .4;
     if (!looking && calm && Math.abs(speed[0]) + Math.abs(speed[1]) < .6) pose = [0, 0];
     if (looking) next = Math.max(next, t + 1200);
-    if (!act && !looking && calm && t > next) { var r = Math.random(); act = { kind: r < .72 ? 'blink' : 'sigh', from: 0 }; }
+    if (!act && !looking && calm && t > next && !walk.busy()) { var r = Math.random(); act = { kind: r < .72 ? 'blink' : 'sigh', from: 0 }; }
     breath = lid = 0;
+    hush = walk.busy() ? Math.max(0, hush - dt / .5) : 1;
+    if (!hush) { act = kick = typing = null; legsAt = Math.max(legsAt, t + 3000); handsAt = Math.max(handsAt, t + 1500); }
     if (act && (calm || act.from)) {
       act.from = act.from || t;
       var s = (t - act.from) / 1000;
       if (act.kind === 'blink') lid = 4 * (s < .09 ? s / .09 : s < .14 ? 1 : 1 - (s - .14) / .13);
-      else breath = 12 * (s < 1 ? ease(s) : s < 1.7 ? 1 : 1 - ease((s - 1.7) / 1.1));
+      else breath = 12 * ease(hush) * (s < 1 ? ease(s) : s < 1.7 ? 1 : 1 - ease((s - 1.7) / 1.1));
       if (s > (act.kind === 'blink' ? .27 : 2.8)) { act = null; lid = breath = 0; next = t + 1800 + Math.random() * 2800; }
     }
     red = 0;
     if (sip) { var c = (t - sip) / 1000; red = Math.max(0, ease(c / .3) * ease((12 - c) / 2)); if (c > 12) sip = 0; }
     // 다리는 고개와 따로 흔든다
-    if (!kick && cels.leg && t > legsAt) kick = t;
+    if (!kick && cels.leg && t > legsAt && !walk.busy()) kick = t;
     swing = null;
     if (kick) {
       var k = (t - kick) / 1000, size = ease(k / .8) * ease((5.4 - k) / 1.2);
-      swing = 11.5 + 11.5 * size * Math.sin(k * 2 * Math.PI / 1.35);
+      swing = 11.5 + 11.5 * size * ease(hush) * Math.sin(k * 2 * Math.PI / 1.35);
       if (k > 5.4) { kick = null; swing = null; legsAt = t + 6000 + Math.random() * 9000; }
     }
     // 손은 두 손을 번갈아 아주 조금 든다. 몇 자 치고 쉰다
     tap = null;
-    if (!typing && cels.hand && t > handsAt) typing = [t, 1400 + Math.random() * 2600];
+    if (!typing && cels.hand && t > handsAt && !walk.busy()) typing = [t, 1400 + Math.random() * 2600];
     if (typing) {
       var p = (t - typing[0]) / 1000, all = typing[1] / 1000;
       if (p > all) { typing = null; handsAt = t + 1500 + Math.random() * 5000; }
-      else tap = Math.round(5.5 + 5.5 * ease(p / .3) * ease((all - p) / .4) * Math.sin(p * 9.5) * (.55 + .45 * Math.sin(p * 3.1 + 1)));
+      else tap = Math.round(5.5 + 5.5 * ease(hush) * ease(p / .3) * ease((all - p) / .4) * Math.sin(p * 9.5) * (.55 + .45 * Math.sin(p * 3.1 + 1)));
     }
     paintMarvin();
+    if (!act && !kick && !typing && !pose[0] && !pose[1]) walk.ready();
   }
+  var hush = 1; // 일어나기 전에 하던 움직임을 반 초 동안 잦아들게 한다
   var typing = null, handsAt = performance.now() + 3000;
   var legsAt = performance.now() + 5000;
   Promise.all([fetch(MOVES + 'moves.json').then(function (r) { return r.json(); }), picture(MOVES + 'face.png')]).then(function (got) {
@@ -425,6 +432,191 @@
     if (!still) requestAnimationFrame(step);
   });
 
+  // ── 영상의 색을 방 그림에 맞춘다 ──
+
+  /* 브라우저는 영상과 그림의 색을 서로 다른 길로 내보내서, 크기를 줄이는 법도 달라서, 그대로 겹치면 배경의 색과 가는 선이 달라 보인다. 그래서 영상은 방 그림 뒤에서 틀고,
+   * 그 장면을 캔버스에 그리면서 (1) 같은 자리의 방 그림과 견주어 색을 맞추고 (2) 달라지지 않은 곳은 비워서 밑의 방 그림이 그대로 비치게 한다.
+   * WebGL 이 없으면 영상을 그대로 보인다. */
+  function matcher(film, out) {
+    var g = null, W = 800, H = 500, fits = {}, still = '', fit = '', look = {};
+    try { g = out.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); } catch (e) { /* 아래에서 그만둔다 */ }
+    if (!g) return null;
+    function shader(kind, text) { var x = g.createShader(kind); g.shaderSource(x, text); g.compileShader(x); g.attachShader(prog, x); }
+    var prog = g.createProgram();
+    shader(g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}');
+    shader(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 u;uniform sampler2D film,bg,fit;uniform float mode,cell;uniform vec2 key;' +
+      'vec2 n;float f(float v,float y){return texture2D(fit,vec2((v*255.+.5)/256.,y)).r;}' +
+      'vec3 at(vec2 q){vec3 v=texture2D(film,q).rgb;return vec3(f(v.r,1./6.),f(v.g,.5),f(v.b,5./6.));}' +
+      'float far(vec2 q){vec3 d=abs(at(q)-texture2D(bg,q).rgb);return max(d.r,max(d.g,d.b));}' + // 그림과 얼마나 다른가
+      'void main(){n=vec2(1600.,1000.)/cell;vec2 q=cell>1.?(floor(u*n)+.5)/n:u;vec3 v=texture2D(film,q).rgb,s=texture2D(bg,q).rgb;' +
+      'if(mode<.5){gl_FragColor=vec4(v,1.);return;}if(mode<1.5){gl_FragColor=vec4(s,1.);return;}' +
+'vec2 e=(cell>1.?1.:1.5)/n;float d=far(q);d=max(d,max(max(far(q+e),far(q-e)),max(far(q+vec2(e.x,-e.y)),far(q+vec2(-e.x,e.y)))));' + // 둘레까지 보아 옅은 테두리가 남지 않게
+      'float m=smoothstep(key.x,key.y,d);gl_FragColor=vec4(at(q)*m,m);}');
+    g.bindAttribLocation(prog, 0, 'p');
+    g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+    g.useProgram(prog);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
+    g.enableVertexAttribArray(0);
+    g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+    g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE);
+    ['film', 'bg', 'fit'].forEach(function (n, i) {
+      g.activeTexture(g.TEXTURE0 + i);
+      g.bindTexture(g.TEXTURE_2D, g.createTexture());
+      [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i < 1 ? g.LINEAR : g.NEAREST], [g.TEXTURE_MAG_FILTER, i < 1 ? g.LINEAR : g.NEAREST]].forEach(function (x) { g.texParameteri(g.TEXTURE_2D, x[0], x[1]); });
+      g.uniform1i(g.getUniformLocation(prog, n), i);
+    });
+    ['mode', 'cell', 'key'].forEach(function (n) { look[n] = g.getUniformLocation(prog, n); });
+    function show(mode, w, h) { g.viewport(0, 0, w, h); g.uniform1f(look.mode, mode); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }
+    function read(mode) { var a = new Uint8Array(W * H * 4); show(mode, W, H); g.readPixels(0, 0, W, H, g.RGBA, g.UNSIGNED_BYTE, a); return a; }
+    // 가로세로 여덟 점씩 묶은 평균끼리 견주어, 영상의 값마다 얼마를 더하면 그림이 되는지 구한다. 걷는 도중에 불러도 방의 대부분은 그대로라 맞는다
+    function measure() {
+      var a = read(0), b = read(1), t = new Uint8Array(256 * 3 * 4), B = 8, cols = W / B, rows = Math.floor(H / B);
+      for (var c = 0; c < 3; c++) {
+        var at = [], off = [];
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          for (var p = 0, q = 0, n = 0; n < B * B; n++) { var i = (((y * B + (n >> 3)) * W) + x * B + (n & 7)) * 4 + c; p += a[i]; q += b[i]; }
+          at.push(p / 64); off.push((q - p) / 64);
+        }
+        var mid = off.slice().sort(function (u, v) { return u - v; })[off.length >> 1];
+        for (var v = 0; v < 256; v++) {
+          var top = 0, low = 1e-9;
+          for (n = 0; n < at.length; n++) if (Math.abs(off[n] - mid) < 8) { var d = (at[n] - v) * (at[n] - v), w = Math.exp(-d / 100) + 1e-4 * Math.exp(-d / 5000); top += w * off[n]; low += w; }
+          t[(c * 256 + v) * 4] = Math.max(0, Math.min(255, Math.round(v + top / low)));
+        }
+      }
+      return t;
+    }
+    out.addEventListener('webglcontextlost', function () { root.classList.add('room--plain'); });
+    return function (name, cell, soft) { // 지금 장면을 그린다. 아직 그릴 수 없으면 거짓
+      if (film.readyState < 2 || film.seeking || !bg.complete || !bg.naturalWidth) return false;
+      try {
+        if (still !== bg.src) { g.activeTexture(g.TEXTURE1); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, bg); still = bg.src; }
+        g.activeTexture(g.TEXTURE0);
+        g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, film);
+        g.uniform1f(look.cell, cell);
+        g.uniform2f(look.key, (soft ? 3 : cell > 1 ? 6 : 12) / 255, (soft ? 7 : cell > 1 ? 12 : 20) / 255);
+        if (fit !== name) {
+          fits[name] = fits[name] || measure();
+          g.activeTexture(g.TEXTURE2);
+          g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 256, 3, 0, g.RGBA, g.UNSIGNED_BYTE, fits[name]);
+          fit = name;
+        }
+        show(2, 1600, 1000);
+      } catch (e) { root.classList.add('room--plain'); }
+      return true;
+    };
+  }
+
+  // ── 자리에서 일어나는 마빈 ──
+
+  /* 책장, 칠판, 화분은 걸어갔다가 창을 닫으면 돌아온다. 종이 뭉치는 앉은 채 한 장 찢어 던지고, 커피탱크는 받아 와서 마신다.
+   * 동작마다 방 전체를 담은 영상이 하나씩 있고(그림체와 낮밤마다), 멈춰 있는 방 그림 위에 겹쳐 튼다. 첫 장과 끝 장이 앉아 있는
+   * 모습과 같아서 이어진다. 물건의 창은 다 걸어간 다음에(종이는 던진 다음에) 뜬다. 걸어간 뒤에는 끝 장에 멈춰 둔다. walk.json 에 장수와, 시계와 달력을 가리는 장의 머리 자리가 있다.
+   * 영상을 못 받았거나 움직임을 줄인 설정에서는 전처럼 앉아 있는다. */
+  var walk = (function () {
+    var film = $('.room__film'), sheet = $('.room__walk'), info = null, FILMS = MOVES + 'walk/';
+    var PLACES = { shelf: 1, board: 1, plant: 1 }, at = '', want = '', jobs = [], now = null, armed = false, late = 0, then = null; // then: 할 일을 마치면 부를 것
+    if (!still) fetch(FILMS + 'walk.json').then(function (r) { return r.json(); }).then(function (j) { info = j; });
+    var match = still ? null : matcher(film, sheet), fresh = true, drawn = 0;
+    if (!match) root.classList.add('room--plain');
+    function plain() { if (root.classList.contains('room--plain') && film.nextElementSibling !== sheet) sheet.before(film); } // 영상을 그대로 보일 때는 방 그림 앞으로
+    plain();
+    function paint() { var ok = !match || match(style.k + night, style.k === 'pixel' ? 5 : 1, style.k === 'r' || style.k === 'c'); if (ok) { fresh = false; drawn = performance.now(); plain(); } return ok; }
+    function frame() { fresh = true; film.requestVideoFrameCallback(frame); }
+    if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(frame);
+    film.addEventListener('seeked', function () { if (busy()) paint(); });
+    bg.addEventListener('load', function () { if (busy() && film.src) paint(); });
+    function able() { return info && !still; }
+    function busy() { return !!(now || at || want || jobs.length); }
+    function url(name) { return FILMS + style.k + night + '/' + name + '.mp4'; }
+    function pump() { // 다음에 할 동작을 정한다
+      if (now) return;
+      var name = at && (at !== want || jobs.length) ? at + '-back' : !at && jobs.length ? jobs[0] : !at && want ? want + '-go' : '';
+      if (!name) { done(); return; }
+      now = name; armed = false;
+      sip = 0;
+      film.src = url(name);
+      film.load();
+      clearTimeout(late);
+      late = setTimeout(fail, 12000); // 아주 느리면 그만두고 제자리에 둔다
+      if (at) start(); // 서 있을 때는 바로, 앉아 있을 때는 고개와 다리가 멎은 다음에
+    }
+    function done() { var f = then; then = null; if (f) f(); }
+    function start() {
+      if (!now || armed) return;
+      armed = true;
+      var mine = now;
+      film.play().catch(function () { if (now === mine) fail(); });
+    }
+    film.addEventListener('playing', function () { if (now) { clearTimeout(late); if (paint()) sheet.classList.add('is-on'); requestAnimationFrame(watch); } });
+    film.addEventListener('error', function () { if (now) fail(); });
+    film.addEventListener('ended', function () {
+      if (!now) return;
+      var name = now, end = name.split('-');
+      now = null;
+      if (end[1] === 'go') at = end[0];
+      else {
+        at = '';
+        if (jobs[0] === name) jobs.shift();
+        if (name === 'coffee') sip = performance.now() - (info.coffee.n - info.coffee.red) / 24 * 1000; // 영상에서 빨개진 때부터 센다
+        paintMarvin();
+        requestAnimationFrame(function () { requestAnimationFrame(function () { if (!now && !at) sheet.classList.remove('is-on'); }); });
+      }
+      watch();
+      pump();
+    });
+    function fail() {
+      clearTimeout(late);
+      if (jobs[0] === 'coffee') sip = performance.now();
+      now = null; at = ''; jobs = []; want = '';
+      sheet.classList.remove('is-on');
+      film.pause();
+      film.removeAttribute('src');
+      overlay();
+      done();
+    }
+    var hid = '';
+    function head() {
+      if (!sheet.classList.contains('is-on') || !info || !film.src) return null;
+      var name = now || at && at + '-go', c = name && info[name];
+      return c ? c.head[Math.min(c.n - 1, Math.floor(film.currentTime * 24 + .01))] || null : null;
+    }
+    function watch() {
+      if (now && film.readyState > 1 && armed) { // 새 장면이 나왔을 때만 그린다
+        if (fresh || !film.requestVideoFrameCallback || performance.now() - drawn > 120) { if (paint()) sheet.classList.add('is-on'); }
+      } else if (!now) paint();
+      mask();
+      if (now) requestAnimationFrame(watch);
+    }
+    function mask() { // 머리가 시계나 달력을 지나는 동안만 다시 그린다
+      var h = String(head());
+      if (h !== hid) { hid = h; overlay(); }
+    }
+    return {
+      busy: busy, head: head,
+      ready: function () { if (now && !at) start(); },
+      chore: function (name) { if (!able()) return false; if (jobs.indexOf(name) < 0) jobs.push(name); pump(); return true; },
+      to: function (name, f) {
+        then = null;
+        if (!able()) { if (f) f(); return; }
+        want = PLACES[name] ? name : '';
+        if (name === 'paper' && !/paper/.test(jobs)) jobs.push('paper' + Math.floor(Math.random() * 3));
+        if (want || name === 'paper') then = f;
+        else if (f) f();
+        pump();
+      },
+      look: function () { // 그림체나 낮밤이 바뀌었다
+        if (!busy()) return;
+        if (!able()) { var w = want; fail(); want = w && able() ? w : ''; return; }
+        var t = film.currentTime, go = now;
+        film.src = url(now || at + '-go');
+        film.addEventListener('loadedmetadata', function () { film.currentTime = go ? t : film.duration - .02; if (go && armed) film.play(); }, { once: true });
+      }
+    };
+  })();
+
   // ── 물건을 누르면 ──
 
   var data = null, redraw = null, stop = null, opener = null;
@@ -433,11 +625,14 @@
     if (name === 'door') { location.href = '/ko/'; return; }
     if (name === 'laptop') { window.runHidden('terminal', from, true); return; }
     if (name === 'tank') { // 커피를 받으면 눈이 잠시 빨개진다
+      if (current) back();
+      if (walk.chore('coffee')) return;
       if (!still) sip = performance.now();
       else { red = 1; paintMarvin(); clearTimeout(sip); sip = setTimeout(function () { red = sip = 0; paintMarvin(); }, 12000); }
       return;
     }
-    if (name === 'marvin') { if (!still) sighs(); note(); return; }
+    if (name === 'marvin') { if (walk.busy()) return; if (!still) sighs(); note(); return; }
+    if (name === current) return;
     opener = from;
     history.pushState({ room: 1 }, '', '#' + name);
     open(name);
@@ -469,6 +664,13 @@
     if (stop) { stop(); stop = null; }
     redraw = null;
     current = name;
+    root.classList.remove('room--open');
+    panel.hidden = true;
+    zoom();
+    load().catch(function () {}); // 걸어가는 동안 받아 둔다
+    walk.to(name, function () { if (current === name) show(name); });
+  }
+  function show(name) {
     root.classList.add('room--open');
     panel.hidden = false;
     $('#room-head').textContent = HEAD[name];
@@ -488,6 +690,7 @@
     root.classList.remove('room--open');
     panel.hidden = true;
     zoom();
+    walk.to('');
     if (opener) opener.focus({ preventScroll: true });
     opener = null;
   }

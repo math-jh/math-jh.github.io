@@ -17,8 +17,10 @@ sitemap: false
 <main class="room" id="room" role="main">
   <h1 class="room__title">마빈의 방</h1>
   <div class="room__view" tabindex="-1"><div class="room__stage">
+    <video class="room__film" muted playsinline preload="auto" width="1600" height="1000" aria-hidden="true" tabindex="-1"></video>
     <img class="room__bg" alt="검은 벽지의 방. 마빈이 의자에 앉아 있고 책장, 시계, 달력, 액자, 컴퓨터, 화분이 있다." width="1600" height="1000">
     <canvas class="room__marvin" width="480" height="720" aria-hidden="true"></canvas>
+    <canvas class="room__walk" width="1600" height="1000" aria-hidden="true"></canvas>
     <canvas class="room__hands" width="1600" height="1000" aria-hidden="true"></canvas>
     <div class="room__things"></div>
   </div></div>
