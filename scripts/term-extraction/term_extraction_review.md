@@ -5831,3 +5831,9 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2027-01-01 05:15
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Lines_on_Hypersurfaces.md: 병기 필요 'Fano scheme' — 위키 ko 문서 '파노 다양체' — 병기형 도출 필요
+
+## term_extract_worker 2027-01-01 07:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Local_Complete_Intersection_Morphisms.md: 병기 필요 'local complete intersection morphism' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Local_Complete_Intersection_Morphisms.md: 병기 필요 'lci morphism' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Local_Complete_Intersection_Morphisms.md: 병기 필요 'virtual tangent bundle' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
