@@ -8967,10 +8967,10 @@ G:
   defs:
   - label: '[대수적 위상수학] §벡터다발의 특성류'
     url: /ko/math/algebraic_topology/characteristic_classes
-  - label: '[그로모프-위튼 이론] §Refined Gysin morphism'
-    url: /ko/math/gromov-witten_theory/intersection_theory_of_virtual_classes
   - label: '[교차이론] §Divisor와의 교차'
     url: /ko/math/intersection_theory/intersecting_with_divisors
+  - label: '[그로모프-위튼 이론] §Refined Gysin morphism'
+    url: /ko/math/gromov-witten_theory/intersection_theory_of_virtual_classes
 - id: gysin_pullback
   en: Gysin pullback
   ko: 귀진 풀백
