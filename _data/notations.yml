@@ -2263,11 +2263,21 @@
     defs:
     - label: §체
       url: /ko/math/field_theory/fields#def7
+  - symbol: \Ext(\mathbb{L}/\mathbb{K})
+    meaning: $\mathbb{L}/\mathbb{K}$의 subextension들의 모임
+    defs:
+    - label: §갈루아 이론의 기본정리
+      url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#thm1
   - symbol: f'
     meaning: 다항식의 형식적 도함수
     defs:
     - label: §분리가능확대체
       url: /ko/math/field_theory/separable_extensions#prop10
+  - symbol: \mathbb{F}_{p^n}
+    meaning: $p^n$개 원소의 유한 field
+    defs:
+    - label: §갈루아 이론의 기본정리
+      url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#ex5
   - symbol: \Frob_p
     meaning: 프로베니우스 자기준동형
     defs:
@@ -2283,6 +2293,11 @@
     defs:
     - label: §갈루아 확장
       url: /ko/math/field_theory/galois_extension#def12
+  - symbol: g(\mathbb{M})
+    meaning: subextension $\mathbb{M}$을 고정하는 automorphism들의 group
+    defs:
+    - label: §갈루아 이론의 기본정리
+      url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#thm1
   - symbol: \mathbb{K}^{1/p^\infty}
     meaning: perfect closure
     defs:
@@ -2293,6 +2308,11 @@
     defs:
     - label: §대수적 확장
       url: /ko/math/field_theory/algebraic_extensions#def4
+  - symbol: k(G)
+    meaning: Galois group의 subgroup $G$의 fixed field
+    defs:
+    - label: §갈루아 이론의 기본정리
+      url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#thm1
   - symbol: \mathbb{K}^{p^{-\infty}}
     meaning: perfect closure
     defs:
@@ -2313,11 +2333,21 @@
     defs:
     - label: §대수적 폐포
       url: /ko/math/field_theory/algebraically_closed_extensions
+  - symbol: \mathbb{N}^H
+    meaning: field $\mathbb{N}$의 automorphism들의 group $H$의 fixed field
+    defs:
+    - label: §갈루아 이론의 기본정리
+      url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#lem8
   - symbol: \sigma\vert_\mathbb{M}
     meaning: restriction
     defs:
     - label: §갈루아 확장
       url: /ko/math/field_theory/galois_extension#prop13
+  - symbol: \SubGrp_{\cl}(\Gamma)
+    meaning: $\Gamma$의 closed subgroup들의 모임
+    defs:
+    - label: §갈루아 이론의 기본정리
+      url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#thm1
 - category: homological_algebra
   title: 호몰로지 대수학
   conventions:
