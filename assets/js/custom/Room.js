@@ -266,56 +266,34 @@
       plan.pitch.forEach(function (p, i) { if (!small || p === 0 || i % 2 === 0) get('h' + i, function (im) { mine.head[i] = im; }); });
     });
   }
-  // 그림 im 의 i 번째 칸을 자리 at 에. 앞의 것 위에 alpha 만큼 섞는다
-  function cel(im, i, at, alpha) {
-    var z = style.k === 'pixel' ? 5 : 1, w = at[2] / z, h = at[3] / z;
-    pen.globalAlpha = alpha;
-    pen.drawImage(im, i % plan.cols * w, Math.floor(i / plan.cols) * h, w, h, at[0] / z, at[1] / z, w, h);
+  // 그림 im 의 i 번째 칸을 자리 at 에. 두 칸을 섞지 않고 가장 가까운 칸 하나를 그린다 (섞으면 눈이 겹쳐 보인다)
+  function cel(im, i, at) {
+    var z = style.k === 'pixel' ? 5 : 1, w = at[2] / z, h = at[3] / z, e = z === 1 ? 4 : 0; // 가장자리에는 옆 칸의 색이 압축 때 번져 있다
+    pen.drawImage(im, i % plan.cols * w + e, Math.floor(i / plan.cols) * h + e, w - 2 * e, h - 2 * e, at[0] / z + e, at[1] / z + e, w - 2 * e, h - 2 * e);
   }
-  function blend(im, v, at) {
-    var i = Math.floor(v), t = v - i;
-    if (style.cell) { cel(im, Math.round(v), at, 1); return; }
-    cel(im, i, at, 1);
-    if (t > .01) cel(im, i + 1, at, t);
+  function row(p) { // 고개를 숙인 정도가 가장 가까운 줄
+    return Object.keys(cels.head).reduce(function (a, b) { return Math.abs(plan.pitch[b] - p) < Math.abs(plan.pitch[a] - p) ? b : a; });
   }
+  function column(v) { return clip(Math.round((v - plan.yaw[0]) / plan.yaw[1]), 0, plan.yaw[2] - 1); }
   var swing = null, breath = 0, lid = 0;
   function paintMarvin() {
     if (!cels.body) return;
-    var turned = Math.abs(pose[0]) > .15 || Math.abs(pose[1]) > .15, key = [turned ? pose[0].toFixed(2) + ',' + pose[1].toFixed(2) : 0, breath.toFixed(2), lid.toFixed(2), swing === null ? '' : swing.toFixed(2)].join();
+    // 몸 그림은 0 가만히, 1–4 눈 감기, 5–16 한숨
+    var turned = Object.keys(cels.head).length && (Math.abs(pose[0]) > plan.yaw[1] / 2 || Math.abs(pose[1]) > 1.5), body = breath >= .5 ? 4 + Math.round(breath) : Math.round(lid);
+    var head = turned ? [row(pose[1]), column(pose[0])] : null, leg = swing !== null && cels.leg ? Math.round(swing) : -1, key = [body, head, leg].join();
     if (key === drawn) return;
     drawn = key;
-    var whole = [0, 0, plan.box[2], plan.box[3]];
-    if (breath > 0) { // 몸 그림은 0 가만히, 1–4 눈 감기, 5–16 한숨
-      if (style.cell) cel(cels.body, breath < .5 ? 0 : 4 + Math.round(breath), whole, 1);
-      else if (breath < 1) { cel(cels.body, 0, whole, 1); cel(cels.body, 5, whole, breath); } else blend(cels.body, 4 + breath, whole);
-    } else blend(cels.body, lid, whole);
-    if (turned) {
-      var rows = Object.keys(cels.head).map(Number).sort(function (a, b) { return a - b; }), y = plan.yaw, at = clip((pose[0] - y[0]) / y[1], 0, y[2] - 1), i = Math.floor(at), t = at - i, a = rows[0], b = a;
-      rows.forEach(function (r) { if (plan.pitch[r] <= pose[1]) a = r; });
-      b = rows.filter(function (r) { return r > a; })[0];
-      var u = b == null ? 0 : clip((pose[1] - plan.pitch[a]) / (plan.pitch[b] - plan.pitch[a]), 0, 1);
-      if (style.cell) { t = Math.round(t); u = Math.round(u); }
-      var sum = 0;
-      [[a, i, (1 - t) * (1 - u)], [a, i + 1, t * (1 - u)], [b, i, (1 - t) * u], [b, i + 1, t * u]].forEach(function (c) {
-        if (c[2] < .004) return;
-        sum += c[2];
-        cel(cels.head[c[0]], c[1], plan.head, c[2] / sum);
-      });
-    }
-    if (swing !== null && cels.leg) blend(cels.leg, swing, plan.leg);
-    pen.globalAlpha = 1;
+    pen.clearRect(0, 0, marvin.width, marvin.height);
+    cel(cels.body, body, [0, 0, plan.box[2], plan.box[3]]);
+    if (head) cel(cels.head[head[0]], head[1], plan.head);
+    if (leg >= 0) cel(cels.leg, leg, plan.leg);
   }
   root.addEventListener('pointermove', function (e) {
     var b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 1600 - 788, y = (e.clientY - b.top) / b.height * 1000 - 470;
     target = [clip(x / 9 + 14, -60, 60), clip(y / 22, -14, 8)];
     seen = performance.now();
   });
-  // 멈출 자리는 그림이 있는 자세로 맞춘다. 두 그림이 섞인 채로 서 있으면 눈이 겹쳐 보인다
-  function snap(p) {
-    var y = plan.yaw, rows = Object.keys(cels.head), best = rows[0];
-    rows.forEach(function (r) { if (Math.abs(plan.pitch[r] - p[1]) < Math.abs(plan.pitch[best] - p[1])) best = r; });
-    return [y[0] + clip(Math.round((p[0] - y[0]) / y[1]), 0, y[2] - 1) * y[1], plan.pitch[best]];
-  }
+  function snap(p) { return [plan.yaw[0] + column(p[0]) * plan.yaw[1], plan.pitch[row(p[1])]]; } // 그림이 있는 자세에서 멈춘다
   function sighs() { target = REST; seen = -1e9; act = { kind: 'sigh', from: 0 }; }
   function step(t) {
     requestAnimationFrame(step);
