@@ -5811,3 +5811,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Equivariant_Chow_Groups.md: 병기 필요 'approximation' — 게이트 unsure: KMS 단일 후보 '근사(법)' 자동 적용 보류
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Equivariant_Chow_Groups.md: 병기 필요 'equivariant Chow group' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-31 19:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Grassmann_Bundles.md: 병기 필요 'Schur determinant' — 위키 ko 문서 '슈어 다항식' — 병기형 도출 필요
