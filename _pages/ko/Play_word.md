@@ -1,8 +1,7 @@
 ---
 title: "오늘의 용어"
 layout: archive_custom
-# /ko/play/word 로 두면 /ko/play 와 폴더가 겹쳐 서버가 /ko/play/ 로 돌려보낸다
-permalink: /ko/play_word
+permalink: /ko/play/word
 close_button: false
 noindex: true
 sitemap: false

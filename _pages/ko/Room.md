@@ -3,8 +3,7 @@ title: "마빈의 방"
 layout: default
 classes: room-page
 regenerate: true
-published: false
-permalink: /ko/room
+permalink: /ko/play/room
 noindex: true
 sitemap: false
 ---

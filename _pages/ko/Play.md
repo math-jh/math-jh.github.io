@@ -2,29 +2,28 @@
 title: "놀이터"
 layout: archive_custom
 regenerate: true
-permalink: /ko/play
+permalink: /ko/play/ # 끝의 빗금이 없으면 안쪽 페이지(/ko/play/…)의 폴더와 겹친다
 close_button: false
 noindex: true
 sitemap: false
 ---
 {%- comment -%}
   놀이터의 차례. 오늘의 글과 다음 기념일은 날짜로 정해 그 줄이 바로 그 글로 가고
-  (assets/js/custom/Play.js), 낱말 게임은 /ko/play_word, 터미널은 화면 전체로 열린다
+  (assets/js/custom/Play.js), 낱말 게임은 /ko/play/word, 터미널은 화면 전체로 열린다
   (assets/js/custom/Key_words.js 가 data-open-terminal 을 듣는다).
-  마빈의 방은 공개하기 전(published: false)에는 배포본에 줄이 나오지 않는다.
   dev 서버는 초안도 읽으므로 published: false 인 글은 오늘의 글 후보에서 뺀다.
 {%- endcomment %}
 
 <ul class="play">
   <li class="play__row js-play-post"><a class="play__name" href="/ko/">오늘의 글</a><span class="play__what"></span></li>
-  <li class="play__row"><a class="play__name" href="/ko/play_word">오늘의 용어</a><span class="play__what">여섯 번 안에 맞히는 수학 용어</span></li>
-  <li class="play__row"><a class="play__name" href="/ko/days">기념일</a><span class="play__what">로고가 바뀌는 날들</span></li>
-  <li class="play__row play__row--sub js-play-day"><a class="play__name" href="/ko/days">다음 기념일</a><span class="play__what"></span></li>
-  {%- assign room = site.pages | where: "url", "/ko/room" | first -%}
-  {%- if room %}
-  <li class="play__row"><a class="play__name" href="/ko/room">마빈의 방</a><span class="play__what">블로그의 기록이 있는 방</span></li>
-  {%- endif %}
+  <li class="play__row"><a class="play__name" href="/ko/play/word">오늘의 용어</a><span class="play__what">여섯 번 안에 맞히는 수학 용어</span></li>
+  <li class="play__row"><a class="play__name" href="/ko/play/days">기념일</a><span class="play__what">로고가 바뀌는 날들</span></li>
+  <li class="play__row play__row--sub js-play-day"><a class="play__name" href="/ko/play/days">다음 기념일</a><span class="play__what"></span></li>
   <li class="play__row"><button type="button" class="play__name" data-open-terminal="full">터미널</button><span class="play__what">글자로 둘러보는 블로그</span></li>
+  {%- assign room = site.pages | where: "url", "/ko/play/room" | first -%}
+  {%- if room %}
+  <li class="play__row"><a class="play__name" href="/ko/play/room">마빈의 방</a><span class="play__what">블로그의 기록이 있는 방</span></li>
+  {%- endif %}
 </ul>
 
 <script type="application/json" id="play-posts">[
