@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""마빈의 방(/ko/room)의 물건들이 보여 줄 기록을 센다. 나오는 것은 assets/data/room.json 하나다.
+"""마빈의 방(/ko/play/room)의 물건들이 보여 줄 기록을 센다. 나오는 것은 assets/data/room.json 하나다.
 
     python3 scripts/room/records.py [--site _site] [--out assets/data/room.json]
 

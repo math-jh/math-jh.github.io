@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
   <link rel="canonical" href="{{ page.redirect_to | relative_url }}">
-  <script>location.replace("{{ page.redirect_to | relative_url }}");</script>
+  <script>location.replace("{{ page.redirect_to | relative_url }}" + location.search + location.hash);</script>
 </head>
 <body>
   <p>이동 중입니다… <a href="{{ page.redirect_to | relative_url }}">{{ page.redirect_to }}</a></p>

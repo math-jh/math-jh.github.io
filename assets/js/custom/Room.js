@@ -1,9 +1,7 @@
-/* 마빈의 방 (/ko/room). 방 그림 위에 마빈의 움직임, 벽시계의 바늘, 오늘 날짜의 달력을 얹고,
+/* 마빈의 방 (/ko/play/room). 방 그림 위에 마빈의 움직임, 벽시계의 바늘, 오늘 날짜의 달력을 얹고,
  * 물건을 누르면 그쪽으로 다가가면서 옆에 그 물건의 기록을 편다. 물건마다 주소(#clock 등)가 있어 뒤로 가기로 닫힌다.
  *
- * 그림은 1600×1000 좌표로 적는다. 마빈의 움직임은 미리 그린 그림을 이어 붙인 것이다(moves.json 이 자리와 각도):
- * -b 몸 전체 17장(가만히, 눈 감기 4, 한숨 12), -l 다리 24장, -h0… 고개(위아래 한 줄에 한 장, 좌우로 늘어놓음).
- * 자세가 두 그림 사이에 있으면 둘을 섞어 그리므로 화면의 주사율대로 움직인다. 픽셀과 터미널은 섞지 않고 가까운 것을 쓴다.
+ * 그림은 1600×1000 좌표로 적는다. 마빈의 고개는 얼굴을 점마다 계산해 그리고 다리는 그림을 넘긴다(아래 '마빈의 움직임').
  * 낮과 밤은 사이트의 테마(data-theme)이고 스탠드를 누르면 바뀐다. 그림체는 localStorage 에 남긴다.
  * ?day=YYYY-MM-DD 로 다른 날의 달력을 볼 수 있다.
  */
@@ -61,20 +59,21 @@
   ];
   // [이름, 보이는 이름, 자리(왼쪽 위와 오른쪽 아래, 1600×1000), 다가갈 배율]
   var THINGS = [
-    ['shelf', '책장', [222, 228, 612, 778], 1.5],
-    ['clock', '시계', [672, 176, 822, 330], 3],
-    ['calendar', '달력', [860, 246, 942, 350], 3.4],
-    ['year', '결산', [1012, 204, 1134, 298], 3.4],
-    ['marks', '이정표', [1152, 192, 1252, 327], 3.2],
-    ['board', '칠판', [0, 200, 166, 545], 2.2],
-    ['laptop', '컴퓨터', [990, 450, 1140, 574], 3],
-    ['lamp', '스탠드', [1142, 368, 1298, 560], 0],
-    ['plant', '화분', [1216, 476, 1512, 806], 1.8],
-    ['paper', '종이 뭉치', [540, 764, 1058, 858], 2],
-    ['marvin', '마빈', [668, 356, 906, 860], 0],
-    ['box', '상자', [1452, 760, 1600, 938], 0]
+    ['shelf', '책장', [196, 224, 610, 790], 1.5],
+    ['clock', '시계', [668, 176, 823, 330], 3],
+    ['calendar', '달력', [863, 250, 937, 348], 3.4],
+    ['year', '액자', [1010, 210, 1127, 300], 3.4],
+    ['marks', '포스터', [1146, 200, 1237, 329], 3.2],
+    ['board', '칠판', [0, 172, 128, 556], 2.2],
+    ['plant', '화분', [1099, 519, 1252, 803], 1.8],
+    ['paper', '종이 뭉치', [529, 776, 1059, 872], 2],
+    ['marvin', '마빈', [660, 331, 926, 845], 0],
+    ['laptop', '노트북', [701, 592, 850, 692], 3],
+    ['lamp', '스탠드', [892, 378, 1139, 706], 0],
+    ['tank', '커피탱크', [1227, 345, 1476, 747], 0],
+    ['door', '문', [1474, 136, 1600, 903], 0]
   ];
-  var FACE = [682, 187, 811, 320], CAL = [863, 249, 939, 348];
+  var FACE = [680, 188, 811, 319], CAL = [863, 250, 937, 348];
 
   var stage = $('.room__stage'), view = $('.room__view'), bg = $('.room__bg'), marvin = $('.room__marvin');
   var hands = $('.room__hands'), panel = $('.room__panel'), body = $('.room__body'), light = $('.room__light');
@@ -237,70 +236,146 @@
 
   // ── 마빈의 움직임 ──
 
-  var MOVES = '/assets/dev-preview/room-moves/', plan = null, cels = null, pen = marvin.getContext('2d'), drawn = '';
-  var small = matchMedia('(pointer: coarse)').matches; // 휴대폰에서는 고개의 줄을 하나 걸러 받는다
+  /* 머리는 공이라 돌아가도 윤곽과 빛은 그대로이고 얼굴의 선과 눈만 미끄러진다. 그래서 고개는 그림을 넘기지 않고,
+   * 얼굴 없는 머리, 온통 선의 칠, 온통 눈의 칠 세 장(-h)을 두고 점마다 그 자리가 얼굴의 어디인지 계산해 섞는다.
+   * 다리는 스물네 장(-l)을 넘긴다. 자리와 카메라는 moves.json, 얼굴의 무늬는 face.png(빨강 테두리, 초록 눈, 파랑 선). */
+  var MOVES = '/assets/images/room/', plan = null, cels = null, pen = marvin.getContext('2d', { willReadFrequently: true }), drawn = '', faceMap = null;
   var REST = [0, 0], pose = [0, 0], speed = [0, 0], target = REST, seen = -1e9, act = null, kick = null, last = 0, next = performance.now() + 2500;
+  // 화면의 점 하나가 그림의 몇 점인가. 얼굴의 선은 그림보다 두 배 촘촘히 그려야 계단이 지지 않는다
+  function grain() { return style.k === 'pixel' ? 5 : style.k === 'term' ? 1 : .5; }
+  var CELL = { pixel: 5, term: 4 }; // 칸으로 된 그림체는 얼굴도 칸마다 하나로 정한다
 
   function clip(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function ease(t) { t = clip(t, 0, 1); return t * t * (3 - 2 * t); }
-  function cast() { // 지금 그림체의 움직임을 받는다. 몸이 오면 바로 서 있고, 고개는 오는 줄부터 쓴다
-    var mine = cels = { body: null, leg: null, head: {} }, name = style.k + night;
+  function picture(url) {
+    var im = new Image();
+    im.src = url;
+    return (im.decode ? im.decode() : new Promise(function (ok, no) { im.onload = ok; im.onerror = no; })).then(function () { return im; });
+  }
+  function sheet(im, i, w, h) { // 가로로 늘어놓은 것 가운데 i 번째 칸을 w×h 로
+    var c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), one = i === null ? im.naturalWidth : im.naturalWidth / 3;
+    c.width = w; c.height = h;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(im, (i || 0) * one, 0, one, im.naturalHeight, 0, 0, w, h);
+    return g.getImageData(0, 0, w, h);
+  }
+  // 머리 자리의 점(그림 좌표)에서 쏜 빛이 머리에 닿는 곳. 머리가 붙은 몸의 좌표(x 옆, y 위, z 앞)로, 반지름으로 나누지 않은 것
+  function globe(z) {
+    var h = plan.head, w = h[2] / z, n = h[3] / z, out = new Float32Array(w * n * 4), R = plan.radius, C = plan.center, E = plan.eye, f = plan.focal * 1600, S = plan.shift; // S 는 렌즈를 민 만큼
+    var a = plan.yaw * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    function into(v) { return [ca * v[0] + sa * v[1], v[2], sa * v[0] - ca * v[1]]; }
+    var o = into([E[0] - C[0], E[1] - C[1], E[2] - C[2]]);
+    for (var y = 0, i = 0; y < n; y++) for (var x = 0; x < w; x++, i += 4) {
+      var u = (plan.box[0] + h[0] + (x + .5) * z - 800 + S[0] * 1600) / f, v = -(plan.box[1] + h[1] + (y + .5) * z - 500 - S[1] * 1600) / f;
+      var d = into([0, 1, 2].map(function (k) { return plan.right[k] * u + plan.up[k] * v - plan.back[k]; }));
+      var A = 0, B = 0, G = -1;
+      for (var k = 0; k < 3; k++) { A += d[k] * d[k] / R[k] / R[k]; B += d[k] * o[k] / R[k] / R[k]; G += o[k] * o[k] / R[k] / R[k]; }
+      var q = B * B - A * G;
+      if (q <= 0) continue;
+      var t = (-B - Math.sqrt(q)) / A;
+      out[i] = o[0] + d[0] * t; out[i + 1] = o[1] + d[1] * t; out[i + 2] = o[2] + d[2] * t; out[i + 3] = Math.max(.12, Math.sqrt(q / A)); // 넷째는 면이 우리를 향한 정도
+    }
+    return out;
+  }
+  function cast() { // 지금 그림체의 자료를 받는다
+    var mine = cels = { leg: null, hand: null, head: null }, name = MOVES + style.k + night, z = grain();
     drawn = '';
     marvin.style.visibility = 'hidden';
     if (!plan) return;
-    var z = style.k === 'pixel' ? 5 : 1, b = plan.box;
+    var b = plan.box, h = plan.head;
     marvin.width = b[2] / z; marvin.height = b[3] / z;
     marvin.style.left = b[0] / 16 + '%'; marvin.style.top = b[1] / 10 + '%';
     marvin.style.width = b[2] / 16 + '%'; marvin.style.height = b[3] / 10 + '%';
-    function get(file, done) {
-      var im = new Image();
-      im.src = MOVES + name + '-' + file + '.webp';
-      (im.decode ? im.decode() : new Promise(function (ok) { im.onload = ok; })).then(function () { if (cels === mine) { done(im); drawn = ''; } }, function () { /* 못 받은 동작은 하지 않는다 */ });
-    }
-    get('b', function (im) {
-      mine.body = im;
+    picture(name + '-h.webp').then(function (im) {
+      if (cels !== mine) return;
+      var w = h[2] / z, n = h[3] / z;
+      mine.head = [0, 1, 2].map(function (i) { return sheet(im, i, w, n); });
+      mine.out = new ImageData(w, n);
+      mine.at = globe(z);
+      mine.line = new Float32Array(w * n); mine.shine = new Float32Array(w * n);
+      for (var i = 0; i < mine.at.length; i += 4) if (!mine.at[i + 3]) mine.head[0].data[i + 3] = 0; // 머리 밖은 뒤의 방 그림이 비친다
       paintMarvin();
       marvin.style.visibility = '';
-      if (still) return;
-      get('l', function (im) { mine.leg = im; });
-      plan.pitch.forEach(function (p, i) { if (!small || p === 0 || i % 2 === 0) get('h' + i, function (im) { mine.head[i] = im; }); });
-    });
+      if (!still) { picture(name + '-l.webp').then(function (im) { mine.leg = im; }); picture(name + '-a.webp').then(function (im) { mine.hand = im; }); }
+    }).catch(function () { /* 못 받으면 얼굴 없이 둔다 */ });
   }
-  // 그림 im 의 i 번째 칸을 자리 at 에. 두 칸을 섞지 않고 가장 가까운 칸 하나를 그린다 (섞으면 눈이 겹쳐 보인다)
-  function cel(im, i, at) {
-    var z = style.k === 'pixel' ? 5 : 1, w = at[2] / z, h = at[3] / z, e = z === 1 ? 4 : 0; // 가장자리에는 옆 칸의 색이 압축 때 번져 있다
-    pen.drawImage(im, i % plan.cols * w + e, Math.floor(i / plan.cols) * h + e, w - 2 * e, h - 2 * e, at[0] / z + e, at[1] / z + e, w - 2 * e, h - 2 * e);
+  // 고개를 옆으로 hy, 아래위로 hp 도 돌리고 눈을 eye 만큼 뜬 얼굴
+  function face(hy, hp, eye) {
+    var z = grain(), w = plan.head[2] / z, n = plan.head[3] / z, r = Math.PI / 180, R = plan.radius, at = cels.at, D = cels.out.data;
+    var P = cels.head[0].data, K = cels.head[1].data, G = cels.head[2].data;
+    var a = hy * r, b = (plan.tilt[0] + hp) * r, c = plan.tilt[1] * (1 - Math.abs(hy) / 90) * r;
+    var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+    // 거꾸로 돌리는 행렬 (옆, 아래위, 갸웃의 차례로 돌린 것의 전치)
+    var m = [ca * cc + sa * sb * sc, cb * sc, -sa * cc + ca * sb * sc, -ca * sc + sa * sb * cc, cb * cc, sa * sc + ca * sb * cc, sa * cb, -sb, ca * cb];
+    var cell = CELL[style.k] ? CELL[style.k] / z : 0, wave = style.k === 'chalk' ? .006 : 0, foot = .0087 * z, line = cels.line, shine = cels.shine;
+    var A0 = m[0] / R[0], A1 = m[1] / R[0], A2 = m[2] / R[0], B0 = m[3] / R[1], B1 = m[4] / R[1], B2 = m[5] / R[1], C0 = m[6], C1 = m[7], C2 = m[8], N = w * n;
+    var hot = red; // 커피를 마신 눈
+    D.set(P); // 선도 눈도 없는 데는 얼굴 없는 머리 그대로
+    if (cell) { line.fill(0); shine.fill(0); }
+    for (var i = 0, p = 0; p < N; i += 4, p++) {
+      var near = at[i + 3];
+      if (!near) continue;
+      var X = at[i], Y = at[i + 1], Z = at[i + 2], x = A0 * X + A1 * Y + A2 * Z, y = B0 * X + B1 * Y + B2 * Z;
+      if (wave) { y += wave * Math.sin(x * 19 + 1); x += wave * Math.sin(y * 17); }
+      var side = x < 0 ? -x : x, off = Math.abs(side - .835), ink = 0, green = 0;
+      if (off < .16) { // 옆판의 선
+        var g = foot * Math.sqrt(Math.max(.02, 1 - x * x)) / near;
+        if (off < 1.25 * g) ink = Math.min(1, .013 / g) * Math.min(1, 1.25 - off / g) * .65;
+      }
+      if (y > -.62 && y < -.24 && C0 * X + C1 * Y + C2 * Z > .015) { // 눈과 그 위의 선. 무늬는 이웃 넷을 섞어 읽고, 비스듬한 데서는 흐린 것을 읽는다
+        var M = faceMap[near < .5 || z > 1 ? 1 : 0], F = M.data, S = M.width, v = y / 2 + .5, u = (x / 2 + .5) * S - .5, e = (.6484 - (v - .3516) / eye) * S - .5, I = u | 0, J = e | 0, q, a0, a1, b0, b1;
+        if (I >= 0 && I < S - 1 && J >= 0 && J < S - 1) {
+          a1 = u - I; a0 = 1 - a1; b1 = e - J; b0 = 1 - b1; q = (J * S + I) * 4;
+          ink = Math.max(ink, ((F[q] * a0 + F[q + 4] * a1) * b0 + (F[q + 4 * S] * a0 + F[q + 4 * S + 4] * a1) * b1) / 255);
+          green = ((F[q + 1] * a0 + F[q + 5] * a1) * b0 + (F[q + 4 * S + 1] * a0 + F[q + 4 * S + 5] * a1) * b1) / 255;
+          if (side < .835) { // 선은 눈을 감아도 그대로이고, 옆판의 선에서 멈춘다
+            e = (1 - v) * S - .5; J = e | 0; b1 = e - J; b0 = 1 - b1; q = (J * S + I) * 4 + 2;
+            ink = Math.max(ink, ((F[q] * a0 + F[q + 4] * a1) * b0 + (F[q + 4 * S] * a0 + F[q + 4 * S + 4] * a1) * b1) / 255);
+          }
+        }
+      }
+      if (cell) { line[p] = ink; shine[p] = green; } else if (ink + green > .004) mix(i, ink * (1 - green), green);
+    }
+    function mix(i, dark, green) {
+      var rest = 1 - dark - green, top = hot && Math.max(G[i], G[i + 1], G[i + 2]);
+      for (var k = i; k < i + 3; k++) D[k] = P[k] * rest + K[k] * dark + (hot ? G[k] + (top * (k === i ? 1.12 : .15) - G[k]) * hot : G[k]) * green;
+    }
+    if (cell) for (var by = 0; by < n; by += cell) for (var bx = 0; bx < w; bx += cell) { // 칸마다 하나로
+      var l = 0, h = 0, k, o;
+      for (k = 0; k < cell; k++) for (o = 0; o < cell; o++) { l += line[(by + k) * w + bx + o]; h += shine[(by + k) * w + bx + o]; }
+      l = l / cell / cell > .2 ? 1 : 0; h = h / cell / cell > .3 ? 1 : 0;
+      if (l || h) for (k = 0; k < cell; k++) for (o = 0; o < cell; o++) mix(((by + k) * w + bx + o) * 4, h ? 0 : 1, h);
+    }
+    pen.putImageData(cels.out, plan.head[0] / z, plan.head[1] / z);
   }
-  function row(p) { // 고개를 숙인 정도가 가장 가까운 줄
-    return Object.keys(cels.head).reduce(function (a, b) { return Math.abs(plan.pitch[b] - p) < Math.abs(plan.pitch[a] - p) ? b : a; });
-  }
-  function column(v) { return clip(Math.round((v - plan.yaw[0]) / plan.yaw[1]), 0, plan.yaw[2] - 1); }
-  var swing = null, breath = 0, lid = 0;
+  var swing = null, tap = null, breath = 0, lid = 0, red = 0, sip = 0;
   function paintMarvin() {
-    if (!cels.body) return;
-    // 몸 그림은 0 가만히, 1–4 눈 감기, 5–16 한숨
-    var turned = Object.keys(cels.head).length && (Math.abs(pose[0]) > plan.yaw[1] / 2 || Math.abs(pose[1]) > 1.5), body = breath >= .5 ? 4 + Math.round(breath) : Math.round(lid);
-    var head = turned ? [row(pose[1]), column(pose[0])] : null, leg = swing !== null && cels.leg ? Math.round(swing) : -1, key = [body, head, leg].join();
+    if (!cels.head) return;
+    var z = grain(), leg = swing !== null && cels.leg ? Math.round(swing) : -1, down = breath * 1.1, eye = breath ? Math.max(.35, 1 - .065 * breath) : 1 - .94 * lid / 4;
+    var key = [pose[0].toFixed(2), (pose[1] + down).toFixed(2), eye.toFixed(2), leg, tap, red.toFixed(2)].join();
     if (key === drawn) return;
     drawn = key;
     pen.clearRect(0, 0, marvin.width, marvin.height);
-    cel(cels.body, body, [0, 0, plan.box[2], plan.box[3]]);
-    if (head) cel(cels.head[head[0]], head[1], plan.head);
-    if (leg >= 0) cel(cels.leg, leg, plan.leg);
+    if (tap !== null) cel(cels.hand, plan.hand, tap);
+    if (leg >= 0) cel(cels.leg, plan.leg, leg);
+    function cel(im, q, i) { // 모아 둔 그림의 i 번째 칸
+      var u = style.k === 'pixel' ? 5 : 1, w = q[2] / u, h = q[3] / u, e = style.k === 'pixel' ? 0 : 4; // 가장자리에는 옆 칸의 색이 압축 때 번져 있다
+      pen.drawImage(im, i % plan.cols * w + e, Math.floor(i / plan.cols) * h + e, w - 2 * e, h - 2 * e, (q[0] + e) / z, (q[1] + e) / z, (w - 2 * e) * u / z, (h - 2 * e) * u / z);
+    }
+    face(pose[0], pose[1] + down, eye);
   }
   root.addEventListener('pointermove', function (e) {
-    var b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 1600 - 788, y = (e.clientY - b.top) / b.height * 1000 - 470;
-    target = [clip(x / 9 + 14, -60, 60), clip(y / 22, -14, 8)];
+    var b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 1600 - plan.box[0] - plan.head[0] - plan.head[2] / 2, y = (e.clientY - b.top) / b.height * 1000 - plan.box[1] - plan.head[1] - plan.head[3] / 2;
+    target = [clip(x / 14 - plan.yaw, -52, 52), clip(y / 24, -16, 9)];
     seen = performance.now();
   });
-  function snap(p) { return [plan.yaw[0] + column(p[0]) * plan.yaw[1], plan.pitch[row(p[1])]]; } // 그림이 있는 자세에서 멈춘다
   function sighs() { target = REST; seen = -1e9; act = { kind: 'sigh', from: 0 }; }
   function step(t) {
     requestAnimationFrame(step);
     var dt = Math.min(.05, (t - last) / 1000);
     last = t;
-    if (document.hidden || !plan || !cels || !cels.body) return;
-    var looking = t - seen < 2600 && !(act && act.kind === 'sigh') && Object.keys(cels.head).length, goal = looking ? snap(target) : REST;
+    if (document.hidden || !plan || !cels || !cels.head) return;
+    var looking = t - seen < 2600, goal = looking ? target : REST;
     for (var i = 0; i < 2; i++) { // 용수철을 넘치지 않게 눌러 따라간다. 마빈은 서두르지 않는다
       speed[i] += ((goal[i] - pose[i]) * 34 - speed[i] * 11.6) * dt;
       pose[i] += speed[i] * dt;
@@ -310,26 +385,38 @@
     if (looking) next = Math.max(next, t + 1200);
     if (!act && !looking && calm && t > next) { var r = Math.random(); act = { kind: r < .72 ? 'blink' : 'sigh', from: 0 }; }
     breath = lid = 0;
-    if (act && calm) {
+    if (act && (calm || act.from)) {
       act.from = act.from || t;
       var s = (t - act.from) / 1000;
       if (act.kind === 'blink') lid = 4 * (s < .09 ? s / .09 : s < .14 ? 1 : 1 - (s - .14) / .13);
       else breath = 12 * (s < 1 ? ease(s) : s < 1.7 ? 1 : 1 - ease((s - 1.7) / 1.1));
       if (s > (act.kind === 'blink' ? .27 : 2.8)) { act = null; lid = breath = 0; next = t + 1800 + Math.random() * 2800; }
     }
-    // 다리는 고개와 따로 흔든다. 한숨 그림은 몸 전체라 그동안은 쉰다
-    if (!kick && !act && cels.leg && t > legsAt) kick = t;
+    red = 0;
+    if (sip) { var c = (t - sip) / 1000; red = Math.max(0, ease(c / .3) * ease((4 - c) / 1)); if (c > 4) sip = 0; }
+    // 다리는 고개와 따로 흔든다
+    if (!kick && cels.leg && t > legsAt) kick = t;
     swing = null;
     if (kick) {
       var k = (t - kick) / 1000, size = ease(k / .8) * ease((5.4 - k) / 1.2);
       swing = 11.5 + 11.5 * size * Math.sin(k * 2 * Math.PI / 1.35);
-      if (k > 5.4 || breath > 0) { kick = null; swing = null; legsAt = t + 6000 + Math.random() * 9000; }
+      if (k > 5.4) { kick = null; swing = null; legsAt = t + 6000 + Math.random() * 9000; }
+    }
+    // 손은 두 손을 번갈아 아주 조금 든다. 몇 자 치고 쉰다
+    tap = null;
+    if (!typing && cels.hand && t > handsAt) typing = [t, 1400 + Math.random() * 2600];
+    if (typing) {
+      var p = (t - typing[0]) / 1000, all = typing[1] / 1000;
+      if (p > all) { typing = null; handsAt = t + 1500 + Math.random() * 5000; }
+      else tap = Math.round(5.5 + 5.5 * ease(p / .3) * ease((all - p) / .4) * Math.sin(p * 9.5) * (.55 + .45 * Math.sin(p * 3.1 + 1)));
     }
     paintMarvin();
   }
+  var typing = null, handsAt = performance.now() + 3000;
   var legsAt = performance.now() + 5000;
-  fetch(MOVES + 'moves.json').then(function (r) { return r.json(); }).then(function (m) {
-    plan = m;
+  Promise.all([fetch(MOVES + 'moves.json').then(function (r) { return r.json(); }), picture(MOVES + 'face.png')]).then(function (got) {
+    plan = got[0];
+    faceMap = [sheet(got[1], null, 512, 512), sheet(got[1], null, 256, 256)];
     cast();
     if (!still) requestAnimationFrame(step);
   });
@@ -339,8 +426,13 @@
   var data = null, redraw = null, stop = null, opener = null;
   function press(name, from) {
     if (name === 'lamp') return flip();
-    if (name === 'box') { location.href = '/ko/'; return; }
+    if (name === 'door') { location.href = '/ko/'; return; }
     if (name === 'laptop') { window.runHidden('terminal', from, true); return; }
+    if (name === 'tank') { // 커피를 받으면 눈이 잠시 빨개진다
+      if (!still) sip = performance.now();
+      else { red = 1; paintMarvin(); clearTimeout(sip); sip = setTimeout(function () { red = sip = 0; paintMarvin(); }, 3500); }
+      return;
+    }
     if (name === 'marvin') { if (!still) sighs(); note(); return; }
     opener = from;
     history.pushState({ room: 1 }, '', '#' + name);
@@ -356,24 +448,27 @@
     stage.append(add(n, a));
     setTimeout(function () { n.remove(); }, 6000);
   }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('room--tab'); }, true);
+  document.addEventListener('pointerdown', function () { root.classList.remove('room--tab'); }, true);
   THINGS.forEach(function (t) {
     var b = t[2], spot = el('button', 'room__thing room__thing--' + t[0]), name = el('button', '', t[1]);
-    var label = { lamp: '스탠드', box: '블로그로 나가기' }[t[0]] || t[1];
+    var label = t[0] === 'door' ? '문, 블로그로 나가기' : t[1];
     spot.type = name.type = 'button';
     spot.tabIndex = -1; // 자판으로는 아래의 이름 줄을 쓴다
     spot.setAttribute('aria-label', label);
-    spot.append(el('span', '', label));
+    if (label !== t[1]) name.setAttribute('aria-label', label);
+    spot.append(el('span', '', t[1]));
     spot.style.cssText = 'left:' + b[0] / 16 + '%;top:' + b[1] / 10 + '%;width:' + (b[2] - b[0]) / 16 + '%;height:' + (b[3] - b[1]) / 10 + '%';
     spot.addEventListener('click', function () { press(t[0], name); });
     name.addEventListener('click', function () { press(t[0], name); });
-    ['pointerenter', 'focus'].forEach(function (e) { name.addEventListener(e, function () { spot.classList.add('is-named'); }); });
+    name.addEventListener('pointerenter', function () { spot.classList.add('is-named'); });
+    name.addEventListener('focus', function () { if (root.classList.contains('room--tab')) spot.classList.add('is-named'); });
     ['pointerleave', 'blur'].forEach(function (e) { name.addEventListener(e, function () { spot.classList.remove('is-named'); }); });
-    if (t[0] === 'box') name.textContent = '나가기';
     $('.room__things').append(spot);
     if (t[0] !== 'lamp') $('.room__names').append(name);
   });
 
-  var HEAD = { clock: '시계', calendar: '달력', shelf: '책장', plant: '화분', year: '결산', marks: '이정표', paper: '종이 뭉치', board: '칠판' };
+  var HEAD = { clock: '시계', calendar: '달력', shelf: '책장', plant: '화분', year: '액자', marks: '포스터', paper: '종이 뭉치', board: '칠판' };
   function open(name) {
     if (stop) { stop(); stop = null; }
     redraw = null;
@@ -434,7 +529,7 @@
     ['|A_4|', '/ko/math/group_theory/symmetric_groups'], ['\\chi(\\mathbb{CP}^0)', '/ko/math/algebraic_varieties/cohomology_of_projective_spaces'],
     ['\\chi(S^2)', '/ko/math/algebraic_topology/characteristic_classes'], ['\\dim\\mathfrak{sl}_2', '/ko/math/lie_theory/Lie_groups'],
     ['\\dim\\mathbb{H}', '/ko/math/ring_theory/division_rings'], ['|\\mathbb{Z}/5|', '/ko/math/algebraic_structures/quotient_groups'],
-    ['|S_3|', '/ko/math/representation_theory/character_theory'], ['\\dim\\mathbb{O}-1', ''], ['|Q_8|', '/ko/math/ring_theory/division_rings'],
+    ['|S_3|', '/ko/math/representation_theory/character_theory'], ['|\\mathbb{F}_7|', '/ko/math/field_theory/fields'], ['|Q_8|', '/ko/math/ring_theory/division_rings'],
     ['3^2', '/ko/math/number_theory/primes'], ['\\dim\\mathfrak{so}_5', '/ko/math/lie_theory/root_systems'], ['\\binom{11}{1}', '/ko/math/field_theory/fields']
   ];
 
@@ -471,7 +566,6 @@
         under.textContent = '';
         add(under, '지금은 ', tex(HOURS[h][0]), '시입니다.', el('br'));
         if (by[HOURS[h][1]] != null) under.append(link(by[HOURS[h][1]]));
-        else under.append(soft('팔원수를 다룬 글은 아직 없습니다.'));
       }
       tick();
       var timer = setInterval(tick, 1000);
@@ -484,7 +578,7 @@
       var now = sorted.filter(function (x) { return x[0] === md; })[0], next = sorted.filter(function (x) { return x[0] > md; })[0] || sorted[0], p = el('p');
       function party(x, linked) {
         var a = el(linked ? 'a' : 'span', '', x[1]);
-        if (linked) a.href = '/ko/days?date=' + x[0];
+        if (linked) a.href = '/ko/play/days?date=' + x[0];
         return a;
       }
       if (now) p.append('오늘은 ', party(now, true), '. ');
@@ -540,15 +634,20 @@
           var file = k + '-' + lang + '.pdf', book = books[file];
           if (!book) return;
           pages += book.pages; n++;
-          var a = el('a', 'room__spine'), name = lang === 'ko' ? SUBJECTS[k][0] : k.replace(/_/g, ' ').replace(/\b(?!of\b)[a-z]/g, function (c) { return c.toUpperCase(); });
+          var a = el('a', 'room__spine' + ['', ' room__spine--label', ' room__spine--cord'][(k.length * 5 + n) % 3]), name = lang === 'ko' ? SUBJECTS[k][0] : k.replace(/_/g, ' ').replace(/\b(?!of\b)[a-z]/g, function (c) { return c.toUpperCase(); });
           a.href = base + file;
           a.target = '_blank';
           a.rel = 'noopener';
           a.title = name + ', ' + book.pages + '쪽';
           a.style.setProperty('--h', SUBJECTS[k][1]);
-          a.style.width = Math.max(27, book.pages / 3.4) + 'px';
+          a.style.width = Math.max(27, 12 + book.pages / 4.6) + 'px';
           a.style.height = 176 + (k.length * 37 % 5) * 9 + 'px';
-          ul.append(add(el('li'), add(a, el('span', '', name), el('small', '', book.pages))));
+          var label = el('span', '', name);
+          ul.append(add(el('li'), add(a, label, el('small', '', book.pages))));
+          // 긴 제목은 책의 키를 키우고, 그래도 넘치면 글씨를 줄인다 (위아래 줄과 쪽수의 몫이 58px)
+          var tall = parseFloat(a.style.height), size = 13.5;
+          a.style.height = Math.min(214, Math.max(tall, label.offsetHeight + 58)) + 'px';
+          while (label.offsetHeight + 58 > 214 && size > 9) { size -= .5; label.style.fontSize = size + 'px'; }
         });
         under.textContent = n + '권, ' + comma(pages) + '쪽. 두께는 쪽수를 따르고, 누르면 PDF가 열립니다.';
       }
@@ -634,7 +733,7 @@
           g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(name, x + 9, y + 13.5);
         }
         var d = new Date(now);
-        say.textContent = d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월, 글 ' + n + '편과 정리·명제 ' + comma(sum) + '개';
+        say.textContent = d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월, 글 ' + n + '편과 정리와 명제 ' + comma(sum) + '개';
       }
       function find(e) {
         var b = c.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, far = e.pointerType === 'mouse' ? 14 : 24;

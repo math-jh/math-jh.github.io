@@ -3,7 +3,7 @@
 
     python3 scripts/doodles/doodles.py          # 전부 다시 그린다
 
-<id> 는 _data/doodles.yml 의 id 이고, 이야기 페이지 /{ko,en}/days 가 이 조각들을 끼운다
+<id> 는 _data/doodles.yml 의 id 이고, 이야기 페이지 /{ko,en}/play/days 가 이 조각들을 끼운다
 (_layouts/doodle.html). 산출물은 손으로 고치지 않는다.
 
 날을 하나 더하려면 함수 하나를 쓰고 LOGOS 에 넣는다. 함수는 크기 s 를 받아 워드마크

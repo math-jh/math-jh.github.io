@@ -1,7 +1,7 @@
 ---
 # Liquid 처리용 front matter — 날짜표를 _data/doodles.yml 에서 넣는다
 ---
-/* 마스트헤드 기념일 로고와 그 이야기 페이지 /{ko,en}/days.
+/* 마스트헤드 기념일 로고와 그 이야기 페이지 /{ko,en}/play/days.
  *
  * 날은 ?date=MM-DD 로, 없으면 방문자의 현지 날짜로 정한다.
  *
@@ -42,7 +42,7 @@
     else document.addEventListener('DOMContentLoaded', resolve);
   });
 
-  if (/^\/(ko|en)\/days(\.html|\/)?$/.test(location.pathname)) {
+  if (/^\/(ko|en)\/play\/days(\.html|\/)?$/.test(location.pathname)) {
     var root = document.documentElement, shown = DAYS[asked];
     if (shown) root.setAttribute('data-day', shown);
     function fit() { root.style.setProperty('--fit', Math.min(720, root.clientWidth - 50)); } // 본문 폭 (page.css)
@@ -74,7 +74,7 @@
 
   var date = asked || today, id = DAYS[date];
   if (!id || !window.fetch || !window.AbortController) return;
-  var url = (location.pathname.indexOf('/en/') === 0 ? '/en' : '/ko') + '/days';
+  var url = (location.pathname.indexOf('/en/') === 0 ? '/en' : '/ko') + '/play/days';
 
   // 로고가 올 때까지 워드마크를 잠깐 비워 둔다. 늦으면 포기하고 평소 워드마크를 보인다.
   var hide = document.createElement('style');

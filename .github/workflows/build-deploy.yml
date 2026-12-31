@@ -83,7 +83,7 @@ jobs:
           node scripts/interactive/test.mjs
           node scripts/interactive/check.mjs _site
 
-      # 마빈의 방(/ko/room)의 기록을 새로 센다. 실패하면 저장소에 있는 assets/data/room.json 이 그대로 나간다.
+      # 마빈의 방(/ko/play/room)의 기록을 새로 센다. 실패하면 저장소에 있는 assets/data/room.json 이 그대로 나간다.
       - name: Count records for the room
         continue-on-error: true
         run: python3 scripts/room/records.py --site _site --out _site/assets/data/room.json

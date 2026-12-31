@@ -1,4 +1,4 @@
-/* 마빈의 방 (/ko/room). 이 페이지에서만 싣는다. 낮과 밤은 사이트의 data-theme 를 따른다. */
+/* 마빈의 방 (/ko/play/room). 이 페이지에서만 싣는다. 낮과 밤은 사이트의 data-theme 를 따른다. */
 .room-page .masthead, .room-page #footer, .room-page .skip-links { display: none; }
 .room-page { overflow: hidden; padding: 0; margin: 0; }
 .room { --paper: #f7f5ef; --ink: #23231f; --soft: #6d6a61; --line: #d5d0c3; --brass: #8a6a2c; --wall: #2b2e34; --cell: #7b9a63;
@@ -15,13 +15,16 @@
 .room--soft .room__marvin { -webkit-mask: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000), linear-gradient(#0000, #000 4%, #000 96%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000), linear-gradient(#0000, #000 4%, #000 96%, #0000); mask-composite: intersect; }
 .room__things { inset: 0; }
 .room button, .room select { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
-.room :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+/* 초점 네모는 그리지 않는다. Tab 으로 옮겨 다니는 동안에만 밑줄로 자리를 보인다 */
+.room :focus { outline: 0 !important; }
+.room--tab :is(a, button, select, input):focus { text-decoration: underline 2px var(--brass) !important; text-underline-offset: .25em; }
+.room--tab :is(select, input):focus { box-shadow: 0 2px 0 var(--brass); }
 .room #room-head:focus { outline: 0; }
 .room .room__thing { position: absolute; outline: 0 !important; box-shadow: none; -webkit-tap-highlight-color: transparent; }
 .room .room__thing span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .15em .6em; background: #111c; color: #fff; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
 .room .room__thing--board span { left: 1em; transform: translate(0, -50%); }
-.room .room__thing--box span { left: auto; right: 1em; transform: translate(0, -50%); }
-.room__thing:hover span, .room__thing:focus-visible span, .room__thing.is-named span { opacity: 1; }
+.room .room__thing--door span { left: auto; right: 1em; transform: translate(0, -50%); }
+.room__thing:hover span, .room__thing.is-named span { opacity: 1; }
 .room--open .room__thing { visibility: hidden; }
 
 .room__bar { position: absolute; inset: auto 0 0; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 18px; background: #101114; color: #cfccc4; font-size: 14px; }
@@ -59,13 +62,22 @@
 .room__year svg { width: 100%; display: block; }
 .room__year span:last-child { text-align: right; }
 
-.room__shelf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 3px; row-gap: 26px; }
-.room__shelf li { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; height: 216px; box-shadow: 0 7px 0 -1px var(--line); margin-right: -3px; padding-right: 3px; }
-.room__shelf { padding: 0; margin: 1em 0 1.4em; }
-.room .room__spine { display: flex; align-items: center; writing-mode: vertical-rl; padding: 14px 0; color: #fff; background: hsl(var(--h) 26% 34%); font-size: 13.5px; line-height: 1.1; white-space: nowrap; overflow: hidden; justify-content: space-between; box-sizing: border-box; border-inline: 0; }
-[data-theme="dark"] .room .room__spine { background: hsl(var(--h) 24% 29%); }
-.room .room__spine:hover, .room .room__spine:focus-visible { background: hsl(var(--h) 34% 42%); text-decoration: none; }
-.room__spine small { font-size: 11px; opacity: .8; }
+/* 책꽂이: 250px 마다 선반 하나. 책등은 가운데가 둥글게 나온 천 양장이고, 금박 줄과 이름표가 책마다 다르다 */
+.room__shelf { --board: #6d5644; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 34px 1px; margin: 1em 0 1.4em; padding: 0 6px 12px; background: repeating-linear-gradient(#0000 0 216px, color-mix(in srgb, var(--board), #fff 14%) 216px 217px, var(--board) 217px 225px, #0004 225px 226px, #0000 232px 250px); }
+[data-theme="dark"] .room__shelf { --board: #3b2e26; }
+.room__shelf li { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; height: 216px; }
+.room .room__spine { --cloth: hsl(var(--h) 30% 33%); --gilt: #dcc48c; position: relative; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 27px 0 9px; border: 0; border-radius: 3px 3px 1px 1px / 5px 5px 1px 1px; overflow: hidden; color: #f3ead2; line-height: 1.1; white-space: nowrap;
+  background: linear-gradient(90deg, #0008, #0002 9%, #fff3 30%, #fff1 45%, #0001 70%, #0007 97%, #000a), repeating-linear-gradient(0deg, #0000 0 1px, #0000000f 1px 2px), repeating-linear-gradient(90deg, #0000 0 1px, #ffffff0a 1px 2px), var(--cloth); box-shadow: inset 0 2px 1px -1px #fff5, inset 0 -3px 3px -2px #0008; }
+[data-theme="dark"] .room .room__spine { --cloth: hsl(var(--h) 28% 27%); }
+.room .room__spine:hover, .room--tab .room__spine:focus { --cloth: hsl(var(--h) 38% 42%); text-decoration: none; }
+/* 금박 줄: 위의 두 줄과 쪽수를 사이에 둔 아래의 두 줄 */
+.room__spine::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .85; background: linear-gradient(var(--gilt), var(--gilt)) 0 12px / 100% 2px, linear-gradient(var(--gilt), var(--gilt)) 0 17px / 100% 1px, linear-gradient(var(--gilt), var(--gilt)) 0 calc(100% - 28px) / 100% 1px, linear-gradient(var(--gilt), var(--gilt)) 0 calc(100% - 4px) / 100% 1px; background-repeat: no-repeat; }
+.room__spine span { flex: none; writing-mode: vertical-rl; font-size: 13.5px; padding: 7px 3px; }
+.room__spine small { margin-top: auto; font-size: 9px; line-height: 12px; letter-spacing: 0; color: var(--gilt); }
+/* 이름표를 붙인 책 */
+.room__spine--label span { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start; background: linear-gradient(90deg, #000a, #0006 30%, #0006 70%, #000b); box-shadow: 0 -1px var(--gilt), 0 1px var(--gilt); }
+/* 등에 끈이 도드라진 책 */
+.room__spine--cord::before { opacity: 1; background: repeating-linear-gradient(#0006 0 1px, #fff4 1px 2px, #fff1 2px 5px, #0007 5px 7px, #0000 7px 100%) 0 12px / 100% 8px, repeating-linear-gradient(#0006 0 1px, #fff4 1px 2px, #fff1 2px 5px, #0007 5px 7px, #0000 7px 100%) 0 calc(100% - 26px) / 100% 8px; background-repeat: no-repeat; }
 .room__seg button { margin-right: 1em; color: var(--soft); min-height: 36px; }
 .room__seg button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
 
@@ -94,7 +106,8 @@
   .room__panel header { padding: 14px 18px 6px; }
   .room__body { padding: 0 18px 28px; }
   .room__bar { padding: 0 12px; gap: 14px; }
-  .room__list li { grid-template-columns: 5.8em 1fr; }
+  .room__list li { grid-template-columns: 6.8em 1fr; gap: 0 .4em; }
+  .room__list li > :first-child { white-space: nowrap; }
   .room__signs { grid-template-columns: 3em repeat(5, 1fr); padding: .5em 0; row-gap: .5em; }
   .room__signs > span:first-child { grid-row: span 2; }
   .room .room__style { max-width: 5.6em; }

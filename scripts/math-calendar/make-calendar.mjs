@@ -92,7 +92,7 @@ const cover = `<section class="sheet cover"><div class="mark">BLACKBOX</div><div
 const list = `<section class="sheet list"><h2>${year}년의 기념일</h2><dl>${doodles.flatMap((d) => d.days.map((day) => {
   const [m, n] = day.split('-').map(Number);
   return `<dt>${m}월 ${n}일</dt><dd class="w">${WEEK[weekday(m, n)]}</dd><dd>${esc(d.ko.title)}</dd>`;
-})).join('')}</dl><p>이날 math-jh.com에 들어가면 로고가 바뀝니다. 날마다의 이야기는 math-jh.com/ko/days에 있습니다.<br>공휴일은 한국천문연구원의 ${year}년 달력자료를 따랐습니다. 임시공휴일은 들어 있지 않을 수 있습니다.</p></section>`;
+})).join('')}</dl><p>이날 math-jh.com에 들어가면 로고가 바뀝니다. 날마다의 이야기는 math-jh.com/ko/play/days에 있습니다.<br>공휴일은 한국천문연구원의 ${year}년 달력자료를 따랐습니다. 임시공휴일은 들어 있지 않을 수 있습니다.</p></section>`;
 
 // ── 찍기 ───────────────────────────────────────────────────────────────────
 const TYPES = { '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.woff': 'font/woff' };

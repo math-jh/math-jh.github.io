@@ -1,6 +1,6 @@
 /* 입력창 밖에서 친 낱말을 듣는다. qed 는 hidden/qed.js, marvin 은 hidden/terminal.js 를 그때 불러와 연다.
  * 한글 자판에서도 같은 글쇠면 통하게 e.key 가 로마자가 아니면 e.code 를 쓴다. akqls 는 한글로 친 "마빈".
- * 놀이터의 낱말 게임(/ko/play_word)은 글쇠를 직접 받으므로 그 페이지에서는 듣지 않는다.
+ * 놀이터의 낱말 게임(/ko/play/word)은 글쇠를 직접 받으므로 그 페이지에서는 듣지 않는다.
  * [data-open-terminal] 요소를 누르면 낱말 없이도 터미널이 열리고, 닫으면 초점이 그 요소로 돌아온다.
  * 값이 full 이면 겹쳐 뜨는 창이 아니라 화면 전체로 연다. */
 (function () {
@@ -27,7 +27,7 @@
     e.preventDefault();
     run('terminal', opener, opener.getAttribute('data-open-terminal') === 'full');
   });
-  if (/^\/(ko|en)\/play_word\b/.test(location.pathname)) return;
+  if (/^\/(ko|en)\/play\/word\b/.test(location.pathname)) return;
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Shift' || e.repeat) return;
