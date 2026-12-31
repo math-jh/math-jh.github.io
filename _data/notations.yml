@@ -2283,6 +2283,11 @@
     defs:
     - label: §갈루아 확장
       url: /ko/math/field_theory/galois_extension#def12
+  - symbol: \mathbb{K}^{1/p^\infty}
+    meaning: perfect closure
+    defs:
+    - label: §순수비분리확대체
+      url: /ko/math/field_theory/purely_inseparable_extensions
   - symbol: \mathbb{K}(A)
     meaning: $A$를 포함하는 최소 subextension
     defs:
