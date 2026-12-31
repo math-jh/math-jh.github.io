@@ -2489,6 +2489,16 @@
     - label: §환의 정의
       url: /ko/math/algebraic_structures/rings
   items:
+  - symbol: A[\mathfrak{a}t]
+    meaning: Rees algebra
+    defs:
+    - label: §평탄성과 국소화
+      url: /ko/math/commutative_algebra/local_criterion_for_flatness#def5
+  - symbol: A[\mathfrak{a}t, t^{-1}]
+    meaning: extended Rees algebra
+    defs:
+    - label: §평탄성과 국소화
+      url: /ko/math/commutative_algebra/local_criterion_for_flatness#def5
   - symbol: (\mathfrak{a}:\mathfrak{b})
     meaning: 두 ideal의 ideal quotient
     defs:
