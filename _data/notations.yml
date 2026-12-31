@@ -2035,6 +2035,8 @@
     defs:
     - label: §미분가군
       url: /ko/math/multilinear_algebra/differential_modules
+    - label: §미분
+      url: /ko/math/commutative_algebra/differentials#def1
   - symbol: \Der_E(F,N)
     meaning: $E$-linear한 (상대) derivation들의 submodule
     defs:
@@ -2114,6 +2116,8 @@
     defs:
     - label: §미분가군
       url: /ko/math/multilinear_algebra/differential_modules#def9
+    - label: §미분
+      url: /ko/math/commutative_algebra/differentials#def3
   - symbol: \Poly^n(M,N)
     meaning: degree $n$ 동차 다항식 사상들의 모임
     defs:
@@ -2614,6 +2618,16 @@
     defs:
     - label: §정칙국소환
       url: /ko/math/commutative_algebra/regular_local_rings#def6
+  - symbol: \operatorname{NL}_{E/A}
+    meaning: $A$-algebra $E$의 naive cotangent complex
+    defs:
+    - label: §미분
+      url: /ko/math/commutative_algebra/differentials
+  - symbol: \operatorname{NL}(p)
+    meaning: presentation $p$의 naive cotangent complex
+    defs:
+    - label: §미분
+      url: /ko/math/commutative_algebra/differentials#def10
   - symbol: \mathfrak{p}^{-1}
     meaning: ideal의 역
     defs:
