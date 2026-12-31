@@ -5819,3 +5819,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-31 23:15
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Intersecting_with_Divisors.md: 병기 필요 'pseudo-divisor' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2027-01-01 01:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Intersection_Multiplicities.md: 병기 필요 'proper component' — 소스 없음 (KMS exact ✗, 위키 ko ✗)

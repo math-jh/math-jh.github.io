@@ -10717,6 +10717,8 @@ I:
   defs:
   - label: '[대수다양체] §교차곱'
     url: /ko/math/algebraic_varieties/intersection_product
+  - label: '[교차이론] §Intersection multiplicity'
+    url: /ko/math/intersection_theory/intersection_multiplicities
 - id: intersection_number
   en: intersection number
   ko: 교차수
