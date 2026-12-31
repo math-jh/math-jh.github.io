@@ -5815,3 +5815,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2026-12-31 19:15
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Grassmann_Bundles.md: 병기 필요 'Schur determinant' — 위키 ko 문서 '슈어 다항식' — 병기형 도출 필요
+
+## term_extract_worker 2026-12-31 23:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Intersecting_with_Divisors.md: 병기 필요 'pseudo-divisor' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
