@@ -64,6 +64,16 @@
     defs:
     - label: §벡터장
       url: /ko/math/calculus/vector_fields
+  - symbol: \dd{A}
+    meaning: 평면 영역의 넓이 원소
+    defs:
+    - label: §다중적분
+      url: /ko/math/calculus/multiple_integrals
+  - symbol: \dd{V}
+    meaning: 부피 원소
+    defs:
+    - label: §다중적분
+      url: /ko/math/calculus/multiple_integrals
   - symbol: \det
     meaning: 행렬식
     defs:
@@ -145,6 +155,16 @@
     defs:
     - label: §다변수함수와 편미분
       url: /ko/math/calculus/partial_derivatives
+  - symbol: \iiint_E f \dd{V}
+    meaning: 삼중적분
+    defs:
+    - label: §다중적분
+      url: /ko/math/calculus/multiple_integrals
+  - symbol: \iint_R f \dd{A}
+    meaning: 이중적분
+    defs:
+    - label: §다중적분
+      url: /ko/math/calculus/multiple_integrals
   - symbol: \implies
     meaning: 함의
     defs:
@@ -155,6 +175,16 @@
     defs:
     - label: §적분
       url: /ko/math/calculus/integration
+  - symbol: \int_R f \dd{V}
+    meaning: 다중적분
+    defs:
+    - label: §다중적분
+      url: /ko/math/calculus/multiple_integrals#def1
+  - symbol: J_{\mathbf{T}}
+    meaning: 사상 $\mathbf{T}$의 야코비 행렬
+    defs:
+    - label: §다중적분
+      url: /ko/math/calculus/multiple_integrals#thm4
   - symbol: \kappa
     meaning: 곡률
     defs:
