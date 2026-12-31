@@ -27,7 +27,7 @@ Scheme $X$에 대하여, smooth curve $T$와 두 점 $t_0,t_1\in T$, 그리고 $
 
 $$[V(t_1)]-[V(t_0)]$$
 
-들로 생성되는 $Z_k(X)$의 subgroup을 $Z_k(X)_{\mathrm{alg}}$라 하자. $Z_k(X)_{\mathrm{alg}}$의 원소를 *algebraically equivalent to $0$*이라 하고, 차가 $Z_k(X)_{\mathrm{alg}}$에 속하는 두 $k$-cycle을 *algebraically equivalent*하다고 한다. 
+들로 생성되는 $Z_k(X)$의 subgroup을 $Z_k(X)_{\mathrm{alg}}$라 하자. $Z_k(X)_{\mathrm{alg}}$의 원소를 *algebraically equivalent to $0$*이라 하고, 차가 $Z_k(X)_{\mathrm{alg}}$에 속하는 두 $k$-cycle을 *algebraically equivalent<sub>대수적 동치인</sub>*하다고 한다. 
 :::
 
 $V$를 $T$의 smooth projective completion 위에서의 closure로 바꾸어도 $V(t_0)$과 $V(t_1)$은 변하지 않으므로, 위의 정의에서 $T$는 projective라 해도 된다. $T=\mathbb{P}^1$인 경우를 생각하면 rationally equivalent to $0$인 cycle은 algebraically equivalent to $0$이다. 따라서 $Z_k(X)_{\mathrm{alg}}$는 $A_k(X)$의 subgroup $A_k(X)_{\mathrm{alg}}$로부터 결정된다. 

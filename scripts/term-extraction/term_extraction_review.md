@@ -5799,3 +5799,10 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Dual_Varieties.md: 병기 필요 'conormal variety' — 위키 ko 문서 '첨가공식 (대수기하)' — 병기형 도출 필요
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Dual_Varieties.md: 병기 필요 'dual variety' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2026-12-31 11:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Equivalence_Relations_on_Cycles.md: 병기 필요 'algebraically equivalent to' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Equivalence_Relations_on_Cycles.md: 병기 필요 'homologically equivalent to' — 위키 ko 문서 '저우 군' — 병기형 도출 필요
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Equivalence_Relations_on_Cycles.md: 병기 필요 'numerically equivalent to' — 위키 ko 문서 '아브자드 숫자' — 병기형 도출 필요
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Equivalence_Relations_on_Cycles.md: 병기 필요 'Griffiths group' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
