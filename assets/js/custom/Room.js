@@ -50,12 +50,12 @@
   // ── 방 ──
 
   var STYLES = [
-    { k: 'r', n: '3D', hand: ['#15161a', '#15161a'], wall: ['#23262b', '#0f1116'] },
-    { k: 'c', n: '점토', hand: ['#22201c', '#22201c'], wall: ['#2b2e34', '#12141a'] },
+    { k: 'r', n: '기본', hand: ['#15161a', '#15161a'], wall: ['#23262b', '#0f1116'] },
+    { k: 'c', n: '클레이', hand: ['#22201c', '#22201c'], wall: ['#2b2e34', '#12141a'] },
     { k: 'pixel', n: '픽셀', cell: 5, hand: ['#20232c', '#1b1d2a'], wall: ['#2b2e3a', '#12131d'] },
     { k: 'blue', n: '청사진', hand: ['#e8f1ff', '#e8f1ff'], wall: ['#113a78', '#08090b'] },
     { k: 'term', n: '터미널', cell: 4, hand: ['#16241c', '#050806'], wall: ['#f4f3ee', '#050806'] },
-    { k: 'chalk', n: '분필', hand: ['#22252a', '#f4f2e8'], wall: ['#fbfbfa', '#17191a'] }
+    { k: 'chalk', n: '분필/마커', hand: ['#22252a', '#f4f2e8'], wall: ['#fbfbfa', '#17191a'] }
   ];
   // [이름, 보이는 이름, 자리(왼쪽 위와 오른쪽 아래, 1600×1000), 다가갈 배율]
   var THINGS = [
@@ -76,27 +76,30 @@
   var FACE = [680, 188, 811, 319], CAL = [863, 250, 937, 348];
 
   var stage = $('.room__stage'), view = $('.room__view'), bg = $('.room__bg'), marvin = $('.room__marvin');
-  var hands = $('.room__hands'), panel = $('.room__panel'), body = $('.room__body'), light = $('.room__light');
+  var hands = $('.room__hands'), panel = $('.room__panel'), body = $('.room__body'), looks = $('.room__styles'), light = $('.room__light');
   var kept = null;
   try { kept = localStorage.getItem('room-style'); } catch (e) { /* 저장이 막힌 브라우저 */ }
   var wanted = (/[?&]s=(\w+)/.exec(location.search) || [])[1] || kept;
   var style = STYLES.filter(function (s) { return s.k === wanted; })[0] || STYLES[0];
   var night = 0, current = null, width = 0, height = 0;
 
-  STYLES.forEach(function (s) {
-    var o = el('option', '', s.n);
-    o.value = s.k;
-    o.selected = s === style;
-    $('.room__style').append(o);
+  function pick(box, now) { [].forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', b.value === now); }); }
+  function choice(box, value, text, act) {
+    var b = el('button', '', text);
+    b.type = 'button';
+    b.value = value;
+    b.addEventListener('click', act);
+    box.append(b);
+  }
+  STYLES.forEach(function (x) {
+    choice(looks, x.k, x.n, function () {
+      style = x;
+      try { localStorage.setItem('room-style', x.k); } catch (e) { /* 그대로 둔다 */ }
+      draw();
+    });
   });
-  $('.room__style').addEventListener('change', function () {
-    var k = this.value;
-    style = STYLES.filter(function (s) { return s.k === k; })[0];
-    try { localStorage.setItem('room-style', k); } catch (e) { /* 그대로 둔다 */ }
-    draw();
-  });
+  [['light', '낮'], ['dark', '밤']].forEach(function (x) { choice(light, x[0], x[1], function () { window.setTheme(x[0]); }); });
   function flip() { window.setTheme(night ? 'light' : 'dark'); }
-  light.addEventListener('click', flip);
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   function draw() {
@@ -105,7 +108,8 @@
     root.classList.toggle('room--px', style.k === 'pixel');
     root.classList.toggle('room--soft', style.k === 'r' || style.k === 'c');
     root.style.setProperty('--wall', style.wall[night]);
-    light.textContent = night ? '낮으로' : '밤으로';
+    pick(looks, style.k);
+    pick(light, night ? 'dark' : 'light');
     hands.style.visibility = 'hidden';
     bg.onload = function () { overlay(); hands.style.visibility = ''; };
     bg.src = name + '.webp';
@@ -356,7 +360,7 @@
     if (key === drawn) return;
     drawn = key;
     pen.clearRect(0, 0, marvin.width, marvin.height);
-    if (tap !== null) cel(cels.hand, plan.hand, tap);
+    if (tap !== null && cels.hand) cel(cels.hand, plan.hand, tap);
     if (leg >= 0) cel(cels.leg, plan.leg, leg);
     function cel(im, q, i) { // 모아 둔 그림의 i 번째 칸
       var u = style.k === 'pixel' ? 5 : 1, w = q[2] / u, h = q[3] / u, e = style.k === 'pixel' ? 0 : 4; // 가장자리에는 옆 칸의 색이 압축 때 번져 있다
@@ -451,21 +455,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('room--tab'); }, true);
   document.addEventListener('pointerdown', function () { root.classList.remove('room--tab'); }, true);
   THINGS.forEach(function (t) {
-    var b = t[2], spot = el('button', 'room__thing room__thing--' + t[0]), name = el('button', '', t[1]);
-    var label = t[0] === 'door' ? '문, 블로그로 나가기' : t[1];
-    spot.type = name.type = 'button';
-    spot.tabIndex = -1; // 자판으로는 아래의 이름 줄을 쓴다
-    spot.setAttribute('aria-label', label);
-    if (label !== t[1]) name.setAttribute('aria-label', label);
+    var b = t[2], spot = el('button', 'room__thing room__thing--' + t[0]);
+    spot.type = 'button';
+    spot.setAttribute('aria-label', t[0] === 'door' ? '문, 블로그로 나가기' : t[1]);
     spot.append(el('span', '', t[1]));
     spot.style.cssText = 'left:' + b[0] / 16 + '%;top:' + b[1] / 10 + '%;width:' + (b[2] - b[0]) / 16 + '%;height:' + (b[3] - b[1]) / 10 + '%';
-    spot.addEventListener('click', function () { press(t[0], name); });
-    name.addEventListener('click', function () { press(t[0], name); });
-    name.addEventListener('pointerenter', function () { spot.classList.add('is-named'); });
-    name.addEventListener('focus', function () { if (root.classList.contains('room--tab')) spot.classList.add('is-named'); });
-    ['pointerleave', 'blur'].forEach(function (e) { name.addEventListener(e, function () { spot.classList.remove('is-named'); }); });
+    spot.addEventListener('click', function () { press(t[0], spot); });
     $('.room__things').append(spot);
-    if (t[0] !== 'lamp') $('.room__names').append(name);
   });
 
   var HEAD = { clock: '시계', calendar: '달력', shelf: '책장', plant: '화분', year: '액자', marks: '포스터', paper: '종이 뭉치', board: '칠판' };

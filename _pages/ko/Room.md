@@ -22,8 +22,10 @@ sitemap: false
     <canvas class="room__hands" width="1600" height="1000" aria-hidden="true"></canvas>
     <div class="room__things"></div>
   </div></div>
-  <nav class="room__bar" aria-label="방 안의 물건"><div class="room__names"></div>
-    <div class="room__look"><label><span class="room__title">그림체</span><select class="room__style"></select></label><button type="button" class="room__light"></button></div></nav>
+  <div class="room__bar">
+    <div class="room__look room__styles" role="group" aria-label="그림체"></div>
+    <div class="room__look room__light" role="group" aria-label="낮과 밤"></div>
+  </div>
   <section class="room__panel" role="dialog" aria-labelledby="room-head" hidden>
     <header><h2 id="room-head" tabindex="-1"></h2><button type="button" class="room__close" aria-label="닫기"><i class="material-icons" aria-hidden="true">close</i></button></header>
     <div class="room__body"></div>
