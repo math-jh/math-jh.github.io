@@ -397,7 +397,7 @@
       if (s > (act.kind === 'blink' ? .27 : 2.8)) { act = null; lid = breath = 0; next = t + 1800 + Math.random() * 2800; }
     }
     red = 0;
-    if (sip) { var c = (t - sip) / 1000; red = Math.max(0, ease(c / .3) * ease((4 - c) / 1)); if (c > 4) sip = 0; }
+    if (sip) { var c = (t - sip) / 1000; red = Math.max(0, ease(c / .3) * ease((12 - c) / 2)); if (c > 12) sip = 0; }
     // 다리는 고개와 따로 흔든다
     if (!kick && cels.leg && t > legsAt) kick = t;
     swing = null;
@@ -434,7 +434,7 @@
     if (name === 'laptop') { window.runHidden('terminal', from, true); return; }
     if (name === 'tank') { // 커피를 받으면 눈이 잠시 빨개진다
       if (!still) sip = performance.now();
-      else { red = 1; paintMarvin(); clearTimeout(sip); sip = setTimeout(function () { red = sip = 0; paintMarvin(); }, 3500); }
+      else { red = 1; paintMarvin(); clearTimeout(sip); sip = setTimeout(function () { red = sip = 0; paintMarvin(); }, 12000); }
       return;
     }
     if (name === 'marvin') { if (!still) sighs(); note(); return; }
