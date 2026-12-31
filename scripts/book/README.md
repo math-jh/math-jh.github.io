@@ -19,7 +19,7 @@ node scripts/book/make-books.mjs --only linear_algebra --take 3 --out <폴더>  
 - 책마다 내용의 지문을 `manifest.json`에 적는다. `--reuse`에 옛 책이 있는 폴더나 주소를 쉼표로 이어 주면 앞의 것부터 찾아 옛 책을 모두 제자리에 놓고, 지문이 다른 책만 새로 만든다. 지문에는 글의 HTML 말고도 이 폴더의 스크립트와 스타일이 들어가므로 여기를 고치면 모든 책이 새로 만들어진다.
 - `--budget <분>`을 넘기면 남은 책은 옛것으로 두고 끝낸다. 아직 없는 책을 먼저 만든다. 출력 폴더의 `manifest.json`은 처음에 비우므로 같은 폴더를 `--reuse`로 주지 않는다.
 - 과목 페이지의 "PDF로 읽기" 버튼(`_includes/page__hero.html`)은 배포 빌드에서 숨어 있고, `show-buttons.mjs`가 책이 있는 과목만 켠다.
-- dev 서버에서는 `assets/dev-preview/books/<과목>-<언어>.pdf`(커밋되지 않는 자리)에 견본을 두면 그 과목에 버튼이 보인다.
+- dev 서버의 버튼은 로컬 책으로 간다. `bash scripts/book/local.sh [과목]`이 초안과 수정 중인 글까지 묶어 `_site/assets/books`에 놓고(`_config.yml`의 `keep_files`가 지켜 준다), 매일 새벽 `scripts/reindex-pagefind.sh`(크론 `blog-pagefind`)의 끝에서 바뀐 책만 다시 만든다. 책 밖으로 가는 링크는 미리보기 주소로 간다.
 
 `_site`를 읽으면서 만들므로 도는 동안 `full-rebuild.sh`를 돌리지 않는다.
 

@@ -2,6 +2,7 @@
 //
 //   node scripts/book/make-books.mjs [--site _site] [--out _site/assets/books] [--only linear_algebra] [--lang ko]
 //                                    [--reuse 폴더나주소,…] [--budget 분] [--jobs 동시에 만들 권수]
+//                                    [--drafts 1 --origin 주소]   초안도 묶고, 책 밖의 링크를 그 주소로 (로컬 책, local.sh)
 //
 // 글 한 편의 인쇄 모양(_sass/minimal-mistakes/_print.scss, Print_fit.js)을 그대로 쓰고, 여기서는 묶는 일만 한다:
 //   - 표지(과목 색 + 과목홈 스플래시의 그림들), 판권, 차례, 쪽 번호
@@ -25,8 +26,8 @@ import { fileURLToPath } from 'node:url';
 import { load as loadYAML } from 'js-yaml';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const ORIGIN = 'https://math-jh.com';
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
+const ORIGIN = arg('origin', 'https://math-jh.com'), DRAFTS = !!arg('drafts');
 const SITE = arg('site', join(ROOT, '_site')), OUT = arg('out', join(SITE, 'assets/books'));
 const JOBS = Number(arg('jobs', 1)), ONLY = arg('only'), LANG = arg('lang'), REUSE = arg('reuse', '').split(',').filter(Boolean), DEADLINE = Date.now() + 60000 * Number(arg('budget', 1e6));
 const MIN_CHAPTERS = 3;
@@ -44,7 +45,7 @@ function posts(folder, lang) {
   return readdirSync(dir).filter((f) => f.endsWith('.md')).flatMap((f) => {
     const front = readFileSync(join(dir, f), 'utf8').match(/^---\n([\s\S]*?)\n---/);
     const data = front && loadYAML(front[1]);
-    if (!data?.permalink || data.published === false) return [];
+    if (!data?.permalink || (data.published === false && !DRAFTS)) return [];
     return [{ title: String(data.title), url: data.permalink, weight: Number(data.weight ?? 1e9), category: [data.categories].flat()[0] }];
   }).sort((a, b) => a.weight - b.weight || a.url.localeCompare(b.url)).slice(0, TAKE);
 }
@@ -64,12 +65,12 @@ const file = (path) => {
 };
 
 const article = (html) => html.slice(html.indexOf('<section class="page__content'), html.indexOf('<section class="page__share"'));
-const RECIPE = ['scripts/book/make-books.mjs', 'scripts/book/assemble.js', 'scripts/book/book.css', '_sass/minimal-mistakes/_print.scss', '_sass/_figure-qr.scss', 'assets/js/custom/Print_fit.js'];
+const RECIPE = ['scripts/book/make-books.mjs', 'scripts/book/assemble.js', 'scripts/book/book.css', '_sass/minimal-mistakes/_print.scss', '_sass/_figure-qr.scss', '_sass/_diagram-colors.scss', 'assets/js/custom/Print_fit.js'];
 
 function digest(book) {
   const h = createHash('sha256');
   for (const f of RECIPE) h.update(readFileSync(join(ROOT, f)));
-  h.update(JSON.stringify([TEXT[book.lang], book.title, book.info.hue, book.info.sat, book.chapters]));
+  h.update(JSON.stringify([TEXT[book.lang], book.title, book.info.hue, book.info.sat, book.chapters, ...(DRAFTS ? [ORIGIN] : [])]));
   const splash = file(`/assets/images/splash/${book.slug}.svg`);
   if (splash) h.update(readFileSync(splash));
   for (const c of book.chapters) {
@@ -209,7 +210,7 @@ async function piece(browser, book, data) {
 
 async function print(browser, book, revision) {
   const { PDFDocument, PDFName, PDFDict, PDFString, PDFHexString, PDFNumber, PDFNull } = await import('pdf-lib');
-  const base = { slug: book.slug, lang: book.lang, title: book.title, chapters: book.chapters, hue: book.info.hue, sat: book.info.sat, origin: ORIGIN, text: TEXT[book.lang], revision };
+  const base = { slug: book.slug, lang: book.lang, title: book.title, chapters: book.chapters, hue: book.info.hue, sat: book.info.sat, origin: ORIGIN, drafts: DRAFTS, text: TEXT[book.lang], revision };
   const shoot = (part, more) => piece(browser, book, { ...base, part, ...more });
   base.translated = book.chapters.some((c) => readFileSync(file(c.url), 'utf8').includes('class="translation-notice"'));
   const cover = await shoot('cover');

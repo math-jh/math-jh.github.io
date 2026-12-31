@@ -149,7 +149,7 @@ function links(main, n) {
   for (const a of [main.querySelector('.page__content'), ...store.values()].flatMap((e) => [...e.querySelectorAll('a[href]')])) {
     if (a.classList.contains('book-note__n')) continue;
     if (a.classList.contains('ix-qr') || a.closest('svg')) continue;
-    if (a.hasAttribute('data-draft-title')) { a.removeAttribute('href'); continue; } // 초안은 웹에도 없다
+    if (a.hasAttribute('data-draft-title') && !B.drafts) { a.removeAttribute('href'); continue; } // 초안은 웹에도 없다
     const url = new URL(a.getAttribute('href'), B.origin + B.chapters[n - 1].url), frag = decodeURIComponent(url.hash.slice(1));
     const to = url.origin === B.origin && where.get(decodeURIComponent(url.pathname).toLowerCase());
     if (!to) a.href = url.href;

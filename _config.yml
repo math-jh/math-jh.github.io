@@ -179,6 +179,7 @@ exclude:
 keep_files:
   - .git
   - .svn
+  - assets/books  # local-only: scripts/book/local.sh 가 만든 로컬 책. CI 는 빌드 뒤에 만든다
   - pagefind  # local-only: native pagefind binary writes _site/pagefind/; CI regenerates anyway
 encoding: "utf-8"
 markdown_ext: "markdown,mkdown,mkdn,mkd,md"

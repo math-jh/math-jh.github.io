@@ -101,6 +101,11 @@ figure.diagram {
   // mask 절개는 경계 AA가 반투명 잔흔을 남겨 un-mask로 되돌렸다 (2026-07-26).
   [stroke='#fff'] { stroke: $background-color; }
   [fill='#fff'] { fill: $background-color; }
+  // 종이의 바탕은 블로그의 배경색이 아니라 흰색이다 (인쇄와 PDF 책에 네모와 선이 옅게 남았다)
+  @media print {
+    [stroke='#fff'] { stroke: #fff; }
+    [fill='#fff'] { fill: #fff; }
+  }
 
   // #00008b(Partial_Derivatives 메쉬)·#008000은 규칙 없음 — 동일 유지 룰링.
 

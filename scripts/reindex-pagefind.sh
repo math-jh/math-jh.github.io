@@ -23,3 +23,6 @@ rm -rf "$REPO/_site/pagefind"
 
 "${CARGO_HOME:-$HOME/.local/share/cargo}/bin/pagefind" --site "$REPO/_site" --quiet
 echo "Pagefind index refreshed at $REPO/_site/pagefind/"
+
+# 로컬 책도 하루 한 번: 초안과 수정 중인 글까지 묶은 PDF 가운데 바뀐 것만 다시 만든다 (scripts/book/local.sh)
+{ date '+[%F %T]'; bash "$REPO/scripts/book/local.sh"; } >"$HOME/.local/state/blog-local-books.log" 2>&1 || true
