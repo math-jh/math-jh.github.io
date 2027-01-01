@@ -4818,26 +4818,51 @@
     defs:
     - label: §그로모프-위튼 불변량
       url: /ko/math/gromov-witten_theory/gromov-witten_invariants#def1
+  - symbol: \LL_\mu
+    meaning: stable map $\mu$의 marked point를 반영한 상대 여접 복합체
+    defs:
+    - label: §안정사상들의 모듈라이 공간
+      url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
   - symbol: \mathfrak{M}_{g,n}
     meaning: genus $g$, marked point $n$개인 prestable curve의 moduli stack
     defs:
     - label: §마디 곡선의 변형
       url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves#def8
+  - symbol: \overline{\mathcal{M}}_{g,n}(X,\beta)
+    meaning: $X$로의 genus $g$, $n$점, class $\beta$ stable map moduli stack
+    defs:
+    - label: §안정사상들의 모듈라이 공간
+      url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
   - symbol: T^0(C,p_\bullet)
     meaning: prestable curve의 infinitesimal automorphism 공간
     defs:
     - label: §마디 곡선의 변형
       url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
+  - symbol: T^1
+    meaning: stable map의 infinitesimal deformation space
+    defs:
+    - label: §안정사상들의 모듈라이 공간
+      url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
   - symbol: T^1(C,p_\bullet)
     meaning: prestable curve의 first-order deformation space
     defs:
     - label: §마디 곡선의 변형
       url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
+  - symbol: T^2
+    meaning: stable map의 obstruction space
+    defs:
+    - label: §안정사상들의 모듈라이 공간
+      url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
   - symbol: T_p^1
     meaning: node $p$의 first-order local deformation space
     defs:
     - label: §마디 곡선의 변형
       url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
+  - symbol: \vdim
+    meaning: 기대 차원
+    defs:
+    - label: §안정사상들의 모듈라이 공간
+      url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
 - category: mirror_symmetry
   title: 거울대칭
   items:
@@ -4881,6 +4906,8 @@
     defs:
     - label: §Givental J-function과 Mirror Theorem
       url: /ko/math/mirror_symmetry/givental_j_function
+    - label: §안정사상들의 모듈라이 공간
+      url: /ko/math/gromov-witten_theory/moduli_of_stable_maps
   - symbol: \Hess_p(f)
     meaning: Hessian
     defs:
