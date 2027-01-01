@@ -36,6 +36,7 @@ notes/
 *.aux
 *.log
 *.pdf
+!assets/calendar/*.pdf
 *.dvi
 *.ps
 

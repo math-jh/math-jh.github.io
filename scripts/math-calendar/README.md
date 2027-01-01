@@ -3,7 +3,8 @@
 A4 열네 쪽: 표지, 열두 달(블로그 그림 한 장과 날짜 칸), 기념일 목록.
 
 ```bash
-node scripts/math-calendar/make-calendar.mjs 2027 --out <파일.pdf>
+node scripts/math-calendar/make-calendar.mjs 2027 --out assets/calendar/2027-ko.pdf
+node scripts/math-calendar/make-calendar.mjs 2027 --en --out assets/calendar/2027-en.pdf
 ```
 
 - 기념일은 `_data/doodles.yml`에서 읽는다. 두들을 더하면 달력에도 나온다.
@@ -12,4 +13,5 @@ node scripts/math-calendar/make-calendar.mjs 2027 --out <파일.pdf>
 - 달마다의 그림은 `months.yml`에 적는다. 발행된 글의 그림만 쓸 수 있고, 아니면 멈춘다.
 - 그림은 400dpi 그림 한 장으로 굽는다. 반투명과 마스크를 그대로 두면 애플의 PDF 렌더러가 잘못 그린다.
 - 글꼴은 빌드된 `_site`에서 읽는다. 도는 동안 `full-rebuild.sh`를 돌리지 않는다.
-- 사이트에는 연결하지 않았다.
+- 마빈의 방 달력 창에 걸려 있다. 해가 바뀌면 두 벌을 새로 만들고 `assets/js/custom/Room.js`의 `PRINTED`를 그해로 고친다. 그 전에는 링크가 나오지 않는다. 두들이나 그림을 바꿨으면 그해 것도 다시 만든다.
+- 영어판에는 한국의 공휴일을 넣지 않는다. 그림 아래의 글은 `months.yml`의 `en`이다.

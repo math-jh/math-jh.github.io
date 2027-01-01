@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""마빈의 방(/ko/play/room)의 물건들이 보여 줄 기록을 센다. 나오는 것은 assets/data/room.json 하나다.
+"""마빈의 방(/{ko,en}/play/room)의 물건들이 보여 줄 기록을 센다. 나오는 것은 assets/data/room.json 하나다.
 
     python3 scripts/room/records.py [--site _site] [--out assets/data/room.json]
 
 글의 날짜는 front matter 의 date, 고친 날은 git 기록이다. 발행된 한국어 수학 글만 이름이 나오고,
+영어판도 이 기록을 쓰고 제목과 정리 이름만 짝이 되는 영어 글에서 가져온다.
 초안은 "쓴 날들"의 글자 수에만 들어간다. 배포 빌드(build-deploy.yml)가 매번 새로 세어 _site 에 넣고,
 저장소에 있는 파일은 dev 서버와 그 단계가 실패했을 때를 위한 것이다.
 
@@ -38,9 +39,14 @@ SAME = {r"\le": r"\leq", r"\ge": r"\geq", r"\ne": r"\neq", r"\longrightarrow": r
 
 
 # 글이 아닌 이정표. 날짜는 git 기록에서 그 파일이 처음 생긴 날이다
-EXTRA = [["2026-03-06", "text", "첫 영어 글", "/en/"], ["2026-06-07", "text", "마빈이 들어옴", "/ko/about-Marvin"],
-         ["2026-07-18", "text", "찾아보기", "/ko/terms"], ["2026-09-09", "text", "의존성 그래프", "/ko/dependencies"],
-         ["2026-12-10", "text", "첫 움직이는 그림", ""], ["2026-12-31", "text", "과목별 PDF 책", ""]]
+# [날짜, "text", 한국어, 주소, 영어, 주소]
+EXTRA = [["2026-03-06", "text", "첫 영어 글", "/en/", "First post in English", "/en/"],
+         ["2026-06-07", "text", "마빈이 들어옴", "/ko/about-Marvin", "Marvin moves in", "/en/about-Marvin"],
+         ["2026-07-18", "text", "찾아보기", "/ko/terms", "Index of terms (in Korean)", "/ko/terms"],
+         ["2026-09-09", "text", "의존성 그래프", "/ko/dependencies", "Dependency graph", "/en/dependencies"],
+         ["2026-12-10", "text", "첫 움직이는 그림", "", "First interactive figure", ""],
+         ["2026-12-31", "text", "과목별 PDF 책", "", "PDF books by subject", ""]]
+KIND = {"정리": "Theorem", "명제": "Proposition", "보조정리": "Lemma", "따름정리": "Corollary"}
 
 
 def git(*args):
@@ -65,6 +71,16 @@ def posts():
         out[str(path.relative_to(ROOT))] = dict(
             url=field(front, "permalink"), title=field(front, "title"), date=field(front, "date")[:10], body=body,
             labels=labels, theorems=sum(labels[k] for k in THEOREMS))
+    return out
+
+
+def english():
+    """영어 글의 주소마다 제목과 본문."""
+    out = {}
+    for path in (ROOT / "_posts/Math").glob("*/en/*.md"):
+        _, front, body = path.read_text(encoding="utf-8").split("---", 2)
+        if not re.search(r"^published: *false", front, re.M):
+            out[field(front, "permalink")] = (field(front, "title"), body)
     return out
 
 
@@ -235,6 +251,14 @@ def main():
     longest = max(proofs)
     size = [len(re.sub(r"\s", "", p["body"])) for p in items]
 
+    en = english()
+    other = [en.get(p["url"].replace("/ko/", "/en/", 1), (p["title"], "")) for p in items]  # 영어 글이 없으면 한국어 제목
+    label = ""
+    if m := re.match(r"(\S+) *(\d+)", longest[2]):
+        label = f"{KIND[m[1]]} {m[2]}"
+        if found := re.search(rf"^:::+ *({label}(?!\d)[^\n{{]*)", other[longest[1]][1], re.M):
+            label = found[1].strip()
+
     years = {}
     for y in sorted({p["date"][:4] for p in items}):
         own = [p for p in items if p["date"][:4] == y]
@@ -257,9 +281,9 @@ def main():
 
     place, links = plant(items, pathlib.Path(a.site))
     out = dict(
-        posts=[[p["date"], p["url"], p["title"], p["theorems"]] for p in items], place=place, links=[[x, y, int(n)] for x, y, n in links],
+        posts=[[p["date"], p["url"], p["title"], p["theorems"], o[0]] for p, o in zip(items, other)], place=place, links=[[x, y, int(n)] for x, y, n in links],
         calendar=calendar, rewrites=sorted(rewrites), polished=[[n, i] for n, i in polished], years=years, marks=marks,
-        cited=[[n, index[u]] for u, n in cited.most_common(5)], proof=list(longest),
+        cited=[[n, index[u]] for u, n in cited.most_common(5)], proof=[*longest, label],
         long=sorted(((n, i) for i, n in enumerate(size)), reverse=True)[:3],
         totals=dict(chars=sum(size), labels=dict(labels.most_common(12)), proofs=len(proofs),
                     formulas=sum(len(re.findall(r"\$\$.+?\$\$|\$[^$]+\$", p["body"], re.S)) for p in items)))

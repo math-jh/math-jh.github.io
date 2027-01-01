@@ -112,6 +112,7 @@
   .room__body { padding: 0 18px 28px; }
   .room__bar { padding: 0 4px; }
   .room .room__look button { padding: 0 4px; font-size: 13.5px; }
+  :lang(en) .room .room__look button { padding: 0 2px; font-size: 12px; }
   .room__styles { overflow-x: auto; scrollbar-width: none; }
   .room__list li { grid-template-columns: 6.8em 1fr; gap: 0 .4em; }
   .room__list li > :first-child { white-space: nowrap; }

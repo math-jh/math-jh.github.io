@@ -1,15 +1,18 @@
-/* 마빈의 방 (/ko/play/room). 방 그림 위에 마빈의 움직임, 벽시계의 바늘, 오늘 날짜의 달력을 얹고,
+/* 마빈의 방 (/{ko,en}/play/room). 방 그림 위에 마빈의 움직임, 벽시계의 바늘, 오늘 날짜의 달력을 얹고,
  * 물건을 누르면 그쪽으로 다가가면서 옆에 그 물건의 기록을 편다. 물건마다 주소(#clock 등)가 있어 뒤로 가기로 닫힌다.
  *
  * 그림은 1600×1000 좌표로 적는다. 마빈의 고개는 얼굴을 점마다 계산해 그리고 다리는 그림을 넘긴다(아래 '마빈의 움직임').
  * 낮과 밤은 사이트의 테마(data-theme)이고 스탠드를 누르면 바뀐다. 그림체는 localStorage 에 남긴다.
- * ?day=YYYY-MM-DD 로 다른 날의 달력을 볼 수 있다.
+ * ?day=YYYY-MM-DD 로 다른 날의 달력을, ?hour=3 으로 다른 시각의 마빈을 볼 수 있다.
+ * 영어판도 이 파일이다. 화면의 글은 say(한국어, 영어)로 적고, 기록은 한국어 글의 것을 쓰되 제목과 주소만 영어 글로 바꾼다.
  */
 (function () {
   'use strict';
 
   var root = document.getElementById('room');
   if (!root) return;
+  var en = location.pathname.indexOf('/en/') === 0, HOME = en ? '/en/' : '/ko/';
+  function say(korean, english) { return en ? english : korean; }
   function $(s) { return root.querySelector(s); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -28,7 +31,7 @@
   }
   function json(id) { return JSON.parse(document.getElementById(id).textContent); }
   function two(n) { return ('0' + n).slice(-2); }
-  function comma(n) { return n.toLocaleString('ko-KR'); }
+  function comma(n) { return n.toLocaleString(say('ko-KR', 'en-US')); }
   function tex(s) {
     var e = el('span');
     if (window.katex) window.katex.render(s, e, { macros: Object.assign({}, window.KATEX_MACROS), throwOnError: false });
@@ -45,33 +48,36 @@
   var asked = (/[?&]day=(\d{4})-(\d\d)-(\d\d)(?:&|$)/.exec(location.search) || []).slice(1).map(Number);
   function today() { return asked.length ? new Date(asked[0], asked[1] - 1, asked[2]) : new Date(); }
   function iso(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
-  function dots(day) { return day.replace(/-/g, '. ') + '.'; }
+  function dots(day) { return en ? day : day.replace(/-/g, '. ') + '.'; }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function monthDay(m, d) { return say(m + '월 ' + d + '일', ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + d); }
+  function some(n, one) { return comma(n) + ' ' + one + (n === 1 ? '' : 's'); } // 3 posts
 
   // ── 방 ──
 
   var STYLES = [
-    { k: 'r', n: '기본', hand: ['#15161a', '#15161a'], wall: ['#23262b', '#0f1116'] },
-    { k: 'c', n: '클레이', hand: ['#22201c', '#22201c'], wall: ['#2b2e34', '#12141a'] },
-    { k: 'pixel', n: '픽셀', cell: 5, hand: ['#20232c', '#1b1d2a'], wall: ['#2b2e3a', '#12131d'] },
-    { k: 'blue', n: '청사진', hand: ['#e8f1ff', '#e8f1ff'], wall: ['#113a78', '#08090b'] },
-    { k: 'term', n: '터미널', cell: 4, hand: ['#16241c', '#050806'], wall: ['#f4f3ee', '#050806'] },
-    { k: 'chalk', n: '분필/마커', hand: ['#22252a', '#f4f2e8'], wall: ['#fbfbfa', '#17191a'] }
+    { k: 'r', n: say('기본', 'Default'), hand: ['#15161a', '#15161a'], wall: ['#23262b', '#0f1116'] },
+    { k: 'c', n: say('클레이', 'Clay'), hand: ['#22201c', '#22201c'], wall: ['#2b2e34', '#12141a'] },
+    { k: 'pixel', n: say('픽셀', 'Pixel'), cell: 5, hand: ['#20232c', '#1b1d2a'], wall: ['#2b2e3a', '#12131d'] },
+    { k: 'blue', n: say('청사진', 'Blueprint'), hand: ['#e8f1ff', '#e8f1ff'], wall: ['#113a78', '#08090b'] },
+    { k: 'term', n: say('터미널', 'Terminal'), cell: 4, hand: ['#16241c', '#050806'], wall: ['#f4f3ee', '#050806'] },
+    { k: 'chalk', n: say('분필/마커', 'Chalk/Marker'), hand: ['#22252a', '#f4f2e8'], wall: ['#fbfbfa', '#17191a'] }
   ];
   // [이름, 보이는 이름, 자리(왼쪽 위와 오른쪽 아래, 1600×1000), 다가갈 배율]
   var THINGS = [
-    ['shelf', '책장', [196, 224, 610, 790], 1.5],
-    ['clock', '시계', [668, 176, 823, 330], 3],
-    ['calendar', '달력', [863, 250, 937, 348], 3.4],
-    ['year', '액자', [1010, 210, 1127, 300], 3.4],
-    ['marks', '포스터', [1146, 200, 1237, 329], 3.2],
-    ['board', '칠판', [0, 172, 128, 556], 2.2],
-    ['plant', '화분', [1099, 519, 1252, 803], 1.8],
-    ['paper', '종이 뭉치', [262, 790, 480, 974], 2],
-    ['marvin', '마빈', [660, 331, 926, 845], 0],
-    ['laptop', '노트북', [701, 592, 850, 692], 3],
-    ['lamp', '스탠드', [892, 378, 1139, 706], 0],
-    ['tank', '커피탱크', [1227, 345, 1476, 747], 0],
-    ['door', '문', [1474, 136, 1600, 903], 0]
+    ['shelf', say('책장', 'Bookcase'), [196, 224, 610, 790], 1.5],
+    ['clock', say('시계', 'Clock'), [668, 176, 823, 330], 3],
+    ['calendar', say('달력', 'Calendar'), [863, 250, 937, 348], 3.4],
+    ['year', say('액자', 'Frame'), [1010, 210, 1127, 300], 3.4],
+    ['marks', say('포스터', 'Poster'), [1146, 200, 1237, 329], 3.2],
+    ['board', say('칠판', 'Board'), [0, 172, 128, 556], 2.2],
+    ['plant', say('화분', 'Plant'), [1099, 519, 1252, 803], 1.8],
+    ['paper', say('종이 뭉치', 'Crumpled paper'), [262, 790, 480, 974], 2],
+    ['marvin', say('마빈', 'Marvin'), [660, 331, 926, 845], 0],
+    ['laptop', say('노트북', 'Laptop'), [701, 592, 850, 692], 3],
+    ['lamp', say('스탠드', 'Lamp'), [892, 378, 1139, 706], 0],
+    ['tank', say('커피탱크', 'Coffee tank'), [1227, 345, 1476, 747], 0],
+    ['door', say('문', 'Door'), [1474, 136, 1600, 903], 0]
   ];
   var FACE = [680, 188, 811, 319], CAL = [863, 250, 937, 348];
 
@@ -98,13 +104,14 @@
       draw();
     });
   });
-  [['light', '낮'], ['dark', '밤']].forEach(function (x) { choice(light, x[0], x[1], function () { window.setTheme(x[0]); }); });
+  [['light', say('낮', 'Day')], ['dark', say('밤', 'Night')]].forEach(function (x) { choice(light, x[0], x[1], function () { window.setTheme(x[0]); }); });
   function flip() { window.setTheme(night ? 'light' : 'dark'); }
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+  function notes() { return en && style.k === 'blue' ? '-en' : ''; } // 청사진에는 손으로 쓴 메모가 있다. 영어판은 배경, 머리, 영상이 따로 있다
   function draw() {
     night = +(document.documentElement.getAttribute('data-theme') === 'dark');
-    var name = '/assets/images/room/' + style.k + night; // 그림을 바꾸면 ?v= 도 올린다
+    var name = '/assets/images/room/' + style.k + night + notes(); // 그림을 바꾸면 ?v= 도 올린다
     root.classList.toggle('room--px', style.k === 'pixel');
     root.classList.toggle('room--soft', style.k === 'r' || style.k === 'c');
     root.style.setProperty('--wall', style.wall[night]);
@@ -224,7 +231,7 @@
     g.textBaseline = 'middle';
     g.fillStyle = k === 'chalk' ? red : top;
     g.font = '600 10px KaTeX_Main, serif';
-    g.fillText(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()], x + w / 2, y + 9);
+    g.fillText(MONTHS[d.getMonth()], x + w / 2, y + 9);
     g.font = '700 15px KaTeX_Main, serif';
     g.fillText(d.getDate(), x + w / 2, y + 21);
     var first = new Date(d.getFullYear(), d.getMonth(), 1).getDay(), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
@@ -293,7 +300,7 @@
     marvin.width = b[2] / z; marvin.height = b[3] / z;
     marvin.style.left = b[0] / 16 + '%'; marvin.style.top = b[1] / 10 + '%';
     marvin.style.width = b[2] / 16 + '%'; marvin.style.height = b[3] / 10 + '%';
-    picture(name + '-h.webp?v=2').then(function (im) {
+    picture(name + notes() + '-h.webp?v=2').then(function (im) {
       if (cels !== mine) return;
       var w = h[2] / z, n = h[3] / z;
       mine.head = [0, 1, 2].map(function (i) { return sheet(im, i, w, n); });
@@ -356,9 +363,14 @@
     pen.putImageData(cels.out, plan.head[0] / z, plan.head[1] / z);
   }
   var swing = null, tap = null, breath = 0, lid = 0, red = 0, sip = 0;
+  /* 시각마다 다르다. 새벽에는 꾸벅꾸벅 졸고, 밤에는 한숨이 잦고, 아침에는 커피부터 찾는다.
+   * [이 시각부터, 졸 확률, 한숨 쉴 확률, 혼자 할 일 가운데 커피의 몫]. 나머지 확률은 눈 깜박임이다 */
+  var MOODS = [[0, .12, .5, .3], [1, .4, .2, .2], [6, .1, .3, .8], [10, 0, .28, .35], [13, .1, .28, .5], [15, 0, .28, .35], [22, .04, .5, .3]];
+  var clock = +(/[?&]hour=(\d\d?)(?:&|$)/.exec(location.search) || [])[1], sleepy = 0, nap = 0; // sleepy: 얼마나 잠들었나(0–1), nap: 깰 시각
+  function mood() { var h = clock >= 0 ? clock : new Date().getHours(); return MOODS.filter(function (m) { return m[0] <= h; }).pop(); }
   function paintMarvin() {
     if (!cels.head) return;
-    var z = grain(), leg = swing !== null && cels.leg ? Math.round(swing) : -1, down = breath * 1.1, eye = breath ? Math.max(.35, 1 - .065 * breath) : 1 - .94 * lid / 4;
+    var z = grain(), leg = swing !== null && cels.leg ? Math.round(swing) : -1, down = Math.max(breath * 1.1, 12.5 * sleepy), eye = Math.min(breath ? Math.max(.35, 1 - .065 * breath) : 1 - .94 * lid / 4, 1 - .94 * ease(sleepy * 1.5));
     var key = [pose[0].toFixed(2), (pose[1] + down).toFixed(2), eye.toFixed(2), leg, tap, red.toFixed(2)].join();
     if (key === drawn) return;
     drawn = key;
@@ -390,8 +402,10 @@
     var calm = Math.abs(pose[0]) + Math.abs(pose[1]) < .4;
     if (!looking && calm && Math.abs(speed[0]) + Math.abs(speed[1]) < .6) pose = [0, 0];
     if (looking) next = Math.max(next, t + 1200);
-    if (!act && !looking && calm && t > next && !walk.busy()) { var r = Math.random(); act = { kind: r < .72 ? 'blink' : 'sigh', from: 0 }; }
+    if (!act && !nap && !looking && calm && t > next && !walk.busy()) doze(t);
     breath = lid = 0;
+    if (nap && (t > nap || looking || walk.busy())) { nap = 0; next = t + 900 + Math.random() * 3000; } // 누가 오면 고개를 번쩍 든다
+    sleepy = nap ? sleepy + (1 - sleepy) * .55 * dt : sleepy < .01 ? 0 : sleepy * Math.exp(-9 * dt);
     hush = walk.busy() ? Math.max(0, hush - dt / .5) : 1;
     if (!hush) { act = kick = typing = null; legsAt = Math.max(legsAt, t + 3000); handsAt = Math.max(handsAt, t + 1500); }
     if (act && (calm || act.from)) {
@@ -404,7 +418,7 @@
     red = 0;
     if (sip) { var c = (t - sip) / 1000; red = Math.max(0, ease(c / .3) * ease((12 - c) / 2)); if (c > 12) sip = 0; }
     // 다리는 고개와 따로 흔든다
-    if (!kick && cels.leg && t > legsAt && !walk.busy()) kick = t;
+    if (!kick && cels.leg && t > legsAt && !walk.busy() && !nap) kick = t;
     swing = null;
     if (kick) {
       var k = (t - kick) / 1000, size = ease(k / .8) * ease((5.4 - k) / 1.2);
@@ -413,14 +427,35 @@
     }
     // 손은 두 손을 번갈아 아주 조금 든다. 몇 자 치고 쉰다
     tap = null;
-    if (!typing && cels.hand && t > handsAt && !walk.busy()) typing = [t, 1400 + Math.random() * 2600];
+    if (!typing && cels.hand && t > handsAt && !walk.busy() && !nap) typing = [t, 1400 + Math.random() * 2600];
     if (typing) {
       var p = (t - typing[0]) / 1000, all = typing[1] / 1000;
       if (p > all) { typing = null; handsAt = t + 1500 + Math.random() * 5000; }
       else tap = Math.round(5.5 + 5.5 * ease(hush) * ease(p / .3) * ease((all - p) / .4) * Math.sin(p * 9.5) * (.55 + .45 * Math.sin(p * 3.1 + 1)));
     }
     paintMarvin();
-    if (!act && !kick && !typing && !pose[0] && !pose[1]) walk.ready();
+    if (!act && !kick && !typing && !pose[0] && !pose[1] && !sleepy) walk.ready();
+    alone(t);
+  }
+  function doze(t) {
+    var m = mood(), r = Math.random();
+    if (r < m[1]) nap = t + 7000 + Math.random() * 9000;
+    else act = { kind: r < m[1] + m[2] ? 'sigh' : 'blink', from: 0 };
+  }
+  // 아무도 손대지 않으면 스스로 일어난다. 처음은 1분쯤 뒤, 그다음부터는 몇 분에 한 번
+  var quiet = performance.now(), wait = 50000 + Math.random() * 30000, stroll = 0;
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (k) { document.addEventListener(k, function () { quiet = performance.now(); }, { passive: true, capture: true }); });
+  function alone(t) {
+    if (walk.busy() || current || nap || document.querySelector('dialog[open]')) { quiet = Math.max(quiet, t - wait * .5); return; }
+    if (t - quiet < wait || navigator.connection && navigator.connection.saveData) return;
+    quiet = t; wait = 120000 + Math.random() * 150000;
+    var coffee = mood()[3], r = Math.random();
+    if (r < coffee) { walk.chore('coffee'); return; }
+    var place = ['paper', 'plant', 'board', 'shelf'][Math.floor((r - coffee) / (1 - coffee) * 4)];
+    walk.to(place, place === 'paper' ? null : function () { // 잠시 서 있다가 돌아온다. 그사이 물건을 누르면 그 말을 따른다
+      clearTimeout(stroll);
+      stroll = setTimeout(function () { if (!current) walk.to(''); }, 2500 + Math.random() * 3000);
+    });
   }
   var hush = 1; // 일어나기 전에 하던 움직임을 반 초 동안 잦아들게 한다
   var typing = null, handsAt = performance.now() + 3000;
@@ -530,7 +565,7 @@
     bg.addEventListener('load', function () { if (busy() && film.src) paint(); });
     function able() { return info && !still; }
     function busy() { return !!(now || at || want || jobs.length); }
-    function url(name) { return FILMS + style.k + night + '/' + name + '.mp4'; }
+    function url(name) { return FILMS + style.k + night + notes() + '/' + name + '.mp4'; }
     function pump() { // 다음에 할 동작을 정한다
       if (now) return;
       var name = at && (at !== want || jobs.length) ? at + '-back' : !at && jobs.length ? jobs[0] : !at && want ? want + '-go' : '';
@@ -622,7 +657,7 @@
   var data = null, redraw = null, stop = null, opener = null;
   function press(name, from) {
     if (name === 'lamp') return flip();
-    if (name === 'door') { location.href = '/ko/'; return; }
+    if (name === 'door') { location.href = HOME; return; }
     if (name === 'laptop') { window.runHidden('terminal', from, true); return; }
     if (name === 'tank') { // 커피를 받으면 눈이 잠시 빨개진다
       if (current) back();
@@ -640,8 +675,8 @@
   function note() {
     var old = $('.room__note');
     if (old) old.remove();
-    var n = el('div', 'room__note'), a = el('a', '', '마빈에 대하여');
-    a.href = '/ko/about-Marvin';
+    var n = el('div', 'room__note'), a = el('a', '', say('마빈에 대하여', 'About Marvin'));
+    a.href = HOME + 'about-Marvin';
     n.style.left = 788 / 16 + '%';
     n.style.top = '89%';
     stage.append(add(n, a));
@@ -652,14 +687,15 @@
   THINGS.forEach(function (t) {
     var b = t[2], spot = el('button', 'room__thing room__thing--' + t[0]);
     spot.type = 'button';
-    spot.setAttribute('aria-label', t[0] === 'door' ? '문, 블로그로 나가기' : t[1]);
+    spot.setAttribute('aria-label', t[0] === 'door' ? say('문, 블로그로 나가기', 'Door, back to the blog') : t[1]);
     spot.append(el('span', '', t[1]));
     spot.style.cssText = 'left:' + b[0] / 16 + '%;top:' + b[1] / 10 + '%;width:' + (b[2] - b[0]) / 16 + '%;height:' + (b[3] - b[1]) / 10 + '%';
     spot.addEventListener('click', function () { press(t[0], spot); });
     $('.room__things').append(spot);
   });
 
-  var HEAD = { clock: '시계', calendar: '달력', shelf: '책장', plant: '화분', year: '액자', marks: '포스터', paper: '종이 뭉치', board: '칠판' };
+  var HEAD = {};
+  THINGS.forEach(function (t) { if (t[0] !== 'marvin' && t[0] !== 'laptop' && t[3]) HEAD[t[0]] = t[1]; });
   function open(name) {
     if (stop) { stop(); stop = null; }
     redraw = null;
@@ -681,7 +717,7 @@
     $('#room-head').focus({ preventScroll: true });
     load().then(function () {
       if (current === name) FILL[name]();
-    }, function () { if (current === name) body.append(el('p', '', '기록을 불러오지 못했습니다.')); });
+    }, function () { if (current === name) body.append(el('p', '', say('기록을 불러오지 못했습니다.', 'The records could not be loaded.'))); });
   }
   function close() {
     if (!current) return;
@@ -708,9 +744,11 @@
   }
   var room = null;
 
+  function name(i) { return room.posts[i][en ? 4 : 2]; }
+  function there(url) { return en ? url.replace('/ko/', '/en/') : url; }
   function link(i) {
-    var a = el('a', '', room.posts[i][2]);
-    a.href = room.posts[i][1];
+    var a = el('a', '', name(i));
+    a.href = there(room.posts[i][1]);
     return title(a);
   }
   function rows(list) {
@@ -724,6 +762,7 @@
   }
   function soft(text) { return el('span', 'room__soft', text); }
 
+  var PRINTED = 2027; // 달력 PDF 가 있는 해. 해마다 scripts/math-calendar 로 두 벌을 새로 만들고 올린다
   var HOURS = [ // 열두 시부터
     ['|A_4|', '/ko/math/group_theory/symmetric_groups'], ['\\chi(\\mathbb{CP}^0)', '/ko/math/algebraic_varieties/cohomology_of_projective_spaces'],
     ['\\chi(S^2)', '/ko/math/algebraic_topology/characteristic_classes'], ['\\dim\\mathfrak{sl}_2', '/ko/math/lie_theory/Lie_groups'],
@@ -747,8 +786,8 @@
       face.append(s);
       var label = HOURS.map(function (h, n) {
         var known = by[h[1]] != null, a = el(known ? 'a' : 'span');
-        if (known) { a.href = h[1]; a.title = room.posts[by[h[1]]][2]; }
-        a.setAttribute('aria-label', (n || 12) + '시');
+        if (known) { a.href = there(h[1]); a.title = name(by[h[1]]); }
+        a.setAttribute('aria-label', (n || 12) + say('시', " o'clock"));
         a.style.left = 50 + 38 * Math.sin(n * Math.PI / 6) + '%';
         a.style.top = 50 - 38 * Math.cos(n * Math.PI / 6) + '%';
         face.append(add(a, tex(h[0])));
@@ -763,7 +802,7 @@
         lit = h;
         label.forEach(function (a, n) { a.classList.toggle('is-now', n === h); });
         under.textContent = '';
-        add(under, '지금은 ', tex(HOURS[h][0]), '시입니다.', el('br'));
+        add(under, say('지금은 ', 'It is '), tex(HOURS[h][0]), say('시입니다.', " o'clock."), el('br'));
         if (by[HOURS[h][1]] != null) under.append(link(by[HOURS[h][1]]));
       }
       tick();
@@ -773,49 +812,57 @@
 
     calendar: function () {
       var d = today(), day = iso(d), md = day.slice(5), sorted = DAYS.slice().sort();
-      body.append(el('p', 'room__today', d.getMonth() + 1 + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일'));
+      body.append(el('p', 'room__today', say('', ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()] + ', ') + monthDay(d.getMonth() + 1, d.getDate()) + say(' ' + '일월화수목금토'[d.getDay()] + '요일', '')));
       var now = sorted.filter(function (x) { return x[0] === md; })[0], next = sorted.filter(function (x) { return x[0] > md; })[0] || sorted[0], p = el('p');
       function party(x, linked) {
         var a = el(linked ? 'a' : 'span', '', x[1]);
-        if (linked) a.href = '/ko/play/days?date=' + x[0];
+        if (linked) a.href = HOME + 'play/days?date=' + x[0];
         return a;
       }
-      if (now) p.append('오늘은 ', party(now, true), '. ');
+      if (now) p.append(say('오늘은 ', 'Today is '), party(now, true), '. ');
       // 새해 이야기는 그해가 되어야 나온다
-      add(p, '다음 기념일은 ' + +next[0].slice(0, 2) + '월 ' + +next[0].slice(3) + '일, ', party(next, next[2] !== 'newyear'));
+      add(p, say('다음 기념일은 ', 'The next day to remember is ') + monthDay(+next[0].slice(0, 2), +next[0].slice(3)) + ', ', party(next, next[2] !== 'newyear'), say('', '.'));
       body.append(p);
+      if (d.getFullYear() === PRINTED) {
+        var sheets = el('a', '', say(PRINTED + '년 수학 달력', 'A Calendar of Mathematics ' + PRINTED));
+        sheets.href = '/assets/calendar/' + PRINTED + say('-ko', '-en') + '.pdf';
+        sheets.target = '_blank';
+        sheets.rel = 'noopener';
+        body.append(add(el('p'), sheets, soft(say(' PDF, 달마다 그림 한 장과 기념일', ' PDF, with a picture and the days to remember for each month'))));
+      }
 
       var past = {};
       function mark(date, i, what) { if (date < day) (past[date.slice(5)] = past[date.slice(5)] || []).push([date.slice(0, 4), i, what]); }
-      room.posts.forEach(function (x, i) { mark(x[0], i, '씀'); });
-      room.rewrites.forEach(function (x) { mark(x[0], x[1], '크게 고침'); });
+      room.posts.forEach(function (x, i) { mark(x[0], i, say('씀', 'written')); });
+      room.rewrites.forEach(function (x) { mark(x[0], x[1], say('크게 고침', 'rewritten')); });
       var found = null, back = new Date(d), away = 0;
       for (; away < 366 && !found; away++) { found = past[iso(back).slice(5)]; if (!found) back.setDate(back.getDate() - 1); }
       if (found) {
         found = found.filter(function (x) { return !(x[0] === String(d.getFullYear()) && away === 1); }).sort().reverse();
-        body.append(el('h3', '', '몇 해 전 오늘'));
-        if (away > 1) body.append(add(el('p'), soft('오늘 날짜에 쓴 글은 없습니다. 가장 가까운 ' + (back.getMonth() + 1) + '월 ' + back.getDate() + '일의 기록입니다.')));
-        body.append(rows(found.map(function (x) { return [x[0] + '년', link(x[1]), ' ', soft(x[2])]; })));
+        body.append(el('h3', '', say('몇 해 전 오늘', 'On this day')));
+        if (away > 1) body.append(add(el('p'), soft(say('오늘 날짜에 쓴 글은 없습니다. 가장 가까운 ' + monthDay(back.getMonth() + 1, back.getDate()) + '의 기록입니다.', 'Nothing was written on this date. This is the nearest one, ' + monthDay(back.getMonth() + 1, back.getDate()) + '.'))));
+        body.append(rows(found.map(function (x) { return [x[0] + say('년', ''), link(x[1]), ' ', soft(x[2])]; })));
       }
 
-      body.append(el('h3', '', '쓴 날들'));
+      body.append(el('h3', '', say('쓴 날들', 'Days of writing')));
       var count = {}, total = 0;
       Object.keys(room.calendar).forEach(function (k) { count[k.slice(0, 4)] = (count[k.slice(0, 4)] || 0) + 1; total++; });
       Object.keys(count).sort().reverse().forEach(function (y) {
-        var s = svg('svg', { viewBox: '0 0 370 49', role: 'img', 'aria-label': y + '년에 쓴 날 ' + count[y] + '일' }), at = new Date(+y, 0, 1), shift = at.getDay();
+        var s = svg('svg', { viewBox: '0 0 370 49', role: 'img', 'aria-label': say(y + '년에 쓴 날 ' + count[y] + '일', some(count[y], 'day') + ' of writing in ' + y) }), at = new Date(+y, 0, 1), shift = at.getDay();
         for (var n = 0; at.getFullYear() === +y; n++, at.setDate(at.getDate() + 1)) {
           var key = iso(at), v = room.calendar[key] || 0, r = svg('rect', { x: Math.floor((n + shift) / 7) * 7, y: (n + shift) % 7 * 7, width: 5.8, height: 5.8, fill: v ? 'var(--cell)' : 'var(--line)', opacity: v ? .25 + v * .1875 : .45 });
           if (key === day) { r.setAttribute('stroke', 'var(--brass)'); r.setAttribute('stroke-width', 1.4); }
           if (v) { var t = svg('title', {}); t.textContent = dots(key); r.append(t); }
           s.append(r);
         }
-        body.append(add(el('div', 'room__year'), el('span', '', y), s, el('span', '', count[y] + '일')));
+        body.append(add(el('div', 'room__year'), el('span', '', y), s, el('span', '', count[y] + say('일', ' d'))));
       });
-      body.append(add(el('p'), soft('글을 새로 쓰거나 고친 날이 모두 ' + total + '일입니다. 많이 쓴 날일수록 짙고, 자동으로 고친 것은 세지 않았습니다. 2022년 7월 이전은 글의 날짜만 남아 있습니다.')));
+      body.append(add(el('p'), soft(say('글을 새로 쓰거나 고친 날이 모두 ' + total + '일입니다. 많이 쓴 날일수록 짙고, 자동으로 고친 것은 세지 않았습니다. 2022년 7월 이전은 글의 날짜만 남아 있습니다.',
+        some(total, 'day') + ' on which a post was written or revised. The more was written, the darker the day; automatic edits are not counted. Before July 2022 only the dates of the posts remain. The dates here are those of the Korean originals.'))));
     },
 
     shelf: function () {
-      var lang = 'ko', seg = el('p', 'room__seg'), ul = el('ul', 'room__shelf'), under = el('p', 'room__soft');
+      var lang = say('ko', 'en'), seg = el('p', 'room__seg'), ul = el('ul', 'room__shelf'), under = el('p', 'room__soft');
       add(body, seg, ul, under);
       var base = '/assets/books/'; // 로컬 책을 아직 만들지 않은 dev 서버에서는 배포된 것을 쓴다
       function list() { return fetch(base + 'manifest.json').then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
@@ -833,11 +880,11 @@
           var file = k + '-' + lang + '.pdf', book = books[file];
           if (!book) return;
           pages += book.pages; n++;
-          var a = el('a', 'room__spine' + ['', ' room__spine--label', ' room__spine--cord'][(k.length * 5 + n) % 3]), name = lang === 'ko' ? SUBJECTS[k][0] : k.replace(/_/g, ' ').replace(/\b(?!of\b)[a-z]/g, function (c) { return c.toUpperCase(); });
+          var a = el('a', 'room__spine' + ['', ' room__spine--label', ' room__spine--cord'][(k.length * 5 + n) % 3]), name = SUBJECTS[k][lang === 'ko' ? 0 : 2];
           a.href = base + file;
           a.target = '_blank';
           a.rel = 'noopener';
-          a.title = name + ', ' + book.pages + '쪽';
+          a.title = name + ', ' + book.pages + say('쪽', ' pages');
           a.style.setProperty('--h', SUBJECTS[k][1]);
           a.style.width = Math.max(27, 12 + book.pages / 4.6) + 'px';
           a.style.height = 176 + (k.length * 37 % 5) * 9 + 'px';
@@ -848,21 +895,21 @@
           a.style.height = Math.min(214, Math.max(tall, label.offsetHeight + 58)) + 'px';
           while (label.offsetHeight + 58 > 214 && size > 9) { size -= .5; label.style.fontSize = size + 'px'; }
         });
-        under.textContent = n + '권, ' + comma(pages) + '쪽. 두께는 쪽수를 따르고, 누르면 PDF가 열립니다.';
+        under.textContent = say(n + '권, ' + comma(pages) + '쪽. 두께는 쪽수를 따르고, 누르면 PDF가 열립니다.', some(n, 'book') + ', ' + comma(pages) + ' pages. The more pages, the thicker the spine. Each one opens as a PDF.');
       }
       list().catch(function () { base = 'https://math-jh.com/assets/books/'; return list(); }).then(function (b) { if (current === 'shelf') fill(b); })
-        .catch(function () { if (current === 'shelf') under.textContent = '책 목록을 불러오지 못했습니다.'; });
+        .catch(function () { if (current === 'shelf') under.textContent = say('책 목록을 불러오지 못했습니다.', 'The list of books could not be loaded.'); });
     },
 
     plant: function () {
-      var P = room.posts, box = el('div', 'room__plant'), c = el('canvas'), say = el('p'), grow = el('div', 'room__grow'), play = el('button'), bar = el('input'), ticks = el('div', 'room__ticks');
+      var P = room.posts, box = el('div', 'room__plant'), c = el('canvas'), line = el('p'), grow = el('div', 'room__grow'), play = el('button'), bar = el('input'), ticks = el('div', 'room__ticks');
       var icon = svg('svg', { viewBox: '0 0 24 24', width: 24, height: 24, fill: 'currentColor' }), shape = svg('path', { d: 'M7 5v14l12-7z' }), start = Date.parse('2021-08-01'), end = Math.max(Date.parse(P[P.length - 1][0]), Date.parse(iso(new Date())));
       var at = P.map(function (p) { return Date.parse(p[0]); }), now = end, g = c.getContext('2d'), spot = [], hot = -1, raf = 0;
       bar.type = 'range'; bar.min = 0; bar.max = 1000; bar.value = 1000;
-      bar.setAttribute('aria-label', '날짜');
+      bar.setAttribute('aria-label', say('날짜', 'Date'));
       play.type = 'button';
       play.style.height = '44px';
-      play.setAttribute('aria-label', '처음부터 자라게 하기');
+      play.setAttribute('aria-label', say('처음부터 자라게 하기', 'Grow from the beginning'));
       icon.setAttribute('aria-hidden', 'true');
       icon.append(shape);
       play.append(icon);
@@ -875,7 +922,7 @@
         b.addEventListener('click', function () { halt(); go(Date.parse(m[0])); });
         ticks.append(b);
       });
-      add(body, say, add(box, c), add(grow, play, bar, ticks));
+      add(body, line, add(box, c), add(grow, play, bar, ticks));
       function go(t) {
         now = t;
         bar.value = (t - start) / (end - start) * 1000;
@@ -927,12 +974,12 @@
         g.fillRect(w / 2 - pot * .92, soil, pot * 1.84, 13);
         if (hot >= 0 && spot[hot]) {
           g.font = '600 14px ' + getComputedStyle(root).fontFamily;
-          var name = P[hot][2].replace(/\$/g, ''), wide = g.measureText(name).width + 18, x = clip(spot[hot][0] - wide / 2, 0, w - wide), y = Math.max(0, spot[hot][1] - 40);
+          var label = name(hot).replace(/\$/g, ''), wide = g.measureText(label).width + 18, x = clip(spot[hot][0] - wide / 2, 0, w - wide), y = Math.max(0, spot[hot][1] - 40);
           g.fillStyle = '#111e'; g.fillRect(x, y, wide, 26);
-          g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(name, x + 9, y + 13.5);
+          g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(label, x + 9, y + 13.5);
         }
         var d = new Date(now);
-        say.textContent = d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월, 글 ' + n + '편과 정리와 명제 ' + comma(sum) + '개';
+        line.textContent = say(d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월, 글 ' + n + '편과 정리와 명제 ' + comma(sum) + '개', MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ', ' + some(n, 'post') + ' and ' + some(sum, 'theorem'));
       }
       function find(e) {
         var b = c.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, far = e.pointerType === 'mouse' ? 14 : 24;
@@ -943,7 +990,7 @@
       c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && hot >= 0) { hot = -1; paint(); } });
       c.addEventListener('click', function (e) { // 손가락은 한 번에 이름, 두 번째에 글
         var i = find(e);
-        if (i >= 0 && (i === hot)) location.href = P[i][1];
+        if (i >= 0 && (i === hot)) location.href = there(P[i][1]);
         else { hot = i; paint(); }
       });
       function halt() { cancelAnimationFrame(raf); raf = 0; shape.setAttribute('d', 'M7 5v14l12-7z'); }
@@ -968,52 +1015,56 @@
     year: function () {
       Object.keys(room.years).sort().reverse().forEach(function (y) {
         var r = room.years[y], facts = el('div', 'room__facts');
-        [[r.posts, '새 글'], [r.theorems, '정리와 명제'], [r.days, '쓴 날']].forEach(function (f) { add(facts, add(el('div'), el('b', '', comma(f[0])), f[1])); });
-        var names = r.subjects.map(function (s) { return (SUBJECTS[s[0]] || [s[0]])[0] + ' ' + s[1] + '편'; }).join(', ');
-        add(body, el('h3', '', y + '년'), facts, add(el('p'), '많이 쓴 과목은 ' + names + '. 가장 긴 글은 ', link(r.longest[1]), '.'));
+        [[r.posts, say('새 글', 'new posts')], [r.theorems, say('정리와 명제', 'theorems')], [r.days, say('쓴 날', 'days of writing')]].forEach(function (f) { add(facts, add(el('div'), el('b', '', comma(f[0])), f[1])); });
+        var names = r.subjects.map(function (s) { return (SUBJECTS[s[0]] || [s[0], 0, s[0]])[en ? 2 : 0] + say(' ' + s[1] + '편', ' (' + s[1] + ')'); }).join(', ');
+        add(body, el('h3', '', y + say('년', '')), facts, add(el('p'), say('많이 쓴 과목은 ', 'Mostly ') + names + say('. 가장 긴 글은 ', '. The longest post is '), link(r.longest[1]), '.'));
       });
     },
 
     marks: function () {
       body.append(rows(room.marks.slice().reverse().map(function (m) {
         if (m[1] !== 'text') return [dots(m[0]), milestone(m) + ', ', link(m[3])];
-        var a = el(m[3] ? 'a' : 'span', '', m[2]);
-        if (m[3]) a.href = m[3];
+        var url = m[en ? 5 : 3], a = el(url ? 'a' : 'span', '', m[en ? 4 : 2]);
+        if (url) a.href = url;
         return [dots(m[0]), a];
       })));
-      body.append(add(el('p'), soft('정리의 수에는 명제, 보조정리, 따름정리도 넣었습니다. 글은 적힌 날짜 순서로 셉니다.')));
+      body.append(add(el('p'), soft(say('정리의 수에는 명제, 보조정리, 따름정리도 넣었습니다. 글은 적힌 날짜 순서로 셉니다.', 'Propositions, lemmas and corollaries count as theorems. Posts are counted in the order of their dates, which are those of the Korean originals.'))));
     },
 
     paper: function () {
       var t = room.totals, L = t.labels, facts = el('div', 'room__facts');
-      [[room.posts.length, '글'], [L['정의'], '정의'], [(L['정리'] || 0) + (L['명제'] || 0) + (L['보조정리'] || 0) + (L['따름정리'] || 0), '정리와 명제'],
-        [t.proofs, '증명'], [L['예시'], '예시'], [t.formulas, '수식']].forEach(function (f) { add(facts, add(el('div'), el('b', '', comma(f[0] || 0)), f[1])); });
-      add(body, facts, el('h3', '', '가장'), rows([
-        ['긴 글', link(room.long[0][1]), ' ', soft(comma(room.long[0][0]) + '자')],
-        ['긴 증명', link(room.proof[1]), ' ', soft(room.proof[2].replace(/\$/g, ''))],
-        ['많이 인용된 글', link(room.cited[0][1]), ' ', soft(room.cited[0][0] + '번')]
-      ]), el('h3', '', '오래 다듬은 글'), rows(room.polished.map(function (p) { return [p[0] + '일', link(p[1])]; })),
-        add(el('p'), soft('글자 수에는 수식을 적은 글자도 들어 있습니다. 오래 다듬은 글은 내용을 고친 날이 많은 순서입니다.')));
+      [[room.posts.length, say('글', 'posts')], [L['정의'], say('정의', 'definitions')], [(L['정리'] || 0) + (L['명제'] || 0) + (L['보조정리'] || 0) + (L['따름정리'] || 0), say('정리와 명제', 'theorems')],
+        [t.proofs, say('증명', 'proofs')], [L['예시'], say('예시', 'examples')], [t.formulas, say('수식', 'formulas')]].forEach(function (f) { add(facts, add(el('div'), el('b', '', comma(f[0] || 0)), f[1])); });
+      add(body, facts, el('h3', '', say('가장', 'The most')), rows([
+        [say('긴 글', 'Longest post'), link(room.long[0][1]), ' ', soft(comma(room.long[0][0]) + say('자', ' characters'))],
+        [say('긴 증명', 'Longest proof'), link(room.proof[1]), ' ', soft(room.proof[en ? 3 : 2].replace(/\$/g, ''))],
+        [say('많이 인용된 글', 'Most cited'), link(room.cited[0][1]), ' ', soft(room.cited[0][0] + say('번', ' times'))]
+      ]), el('h3', '', say('오래 다듬은 글', 'Longest in the making')), rows(room.polished.map(function (p) { return [p[0] + say('일', ' days'), link(p[1])]; })),
+        add(el('p'), soft(say('글자 수에는 수식을 적은 글자도 들어 있습니다. 오래 다듬은 글은 내용을 고친 날이 많은 순서입니다.', 'Lengths include the characters of the formulas. The last list is ordered by the number of days on which a post was revised. Everything is counted on the Korean originals.'))));
     },
 
     board: function () {
       var seen = {};
-      body.append(add(el('p'), '해마다 새 글에 많이 쓴 기호 열 개입니다. ', soft('처음 열 안에 든 기호는 색이 다릅니다.')));
+      body.append(add(el('p'), say('해마다 새 글에 많이 쓴 기호 열 개입니다. ', 'The ten symbols used most in the new posts of each year. '), soft(say('처음 열 안에 든 기호는 색이 다릅니다.', 'A symbol new to the ten is in another color.'))));
       Object.keys(room.years).sort().forEach(function (y, n) {
         var line = el('div', 'room__signs');
         line.append(el('span', '', y));
         room.years[y].signs.forEach(function (s) {
           var cell = add(el('span', n && !seen[s[0]] ? 'is-new' : ''), tex(s[0]));
-          cell.title = comma(s[1]) + '번';
+          cell.title = comma(s[1]) + say('번', ' times');
           line.append(cell);
           seen[s[0]] = 1;
         });
         body.append(line);
       });
-      body.append(add(el('p'), soft('어느 해에나 많은 ∈, →, ⊆ 같은 기호는 뺐습니다.')));
+      body.append(add(el('p'), soft(say('어느 해에나 많은 ∈, →, ⊆ 같은 기호는 뺐습니다.', 'Symbols common in every year, such as ∈, → and ⊆, are left out.'))));
     }
   };
-  function milestone(m) { return m[1] === 'post' ? (m[2] === 1 ? '첫 글' : m[2] + '번째 글') : comma(m[2]) + '번째 정리'; }
+  function nth(n) { return comma(n) + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+  function milestone(m) {
+    if (m[1] === 'post') return m[2] === 1 ? say('첫 글', 'First post') : say(m[2] + '번째 글', nth(m[2]) + ' post');
+    return say(comma(m[2]) + '번째 정리', nth(m[2]) + ' theorem');
+  }
 
   // ── 시작 ──
 

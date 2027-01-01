@@ -1,4 +1,4 @@
-/* Play.js — 놀이터(/ko/play)의 오늘의 글과 다음 기념일, 낱말 게임(/ko/play/word).
+/* Play.js — 놀이터(/{ko,en}/play)의 오늘의 글과 다음 기념일, 낱말 게임(/ko/play/word).
  *
  * 날마다 하나를 고를 때는 후보마다 hash(날짜 + 후보)를 내어 가장 큰 것을 쓴다. 글이나 용어가
  * 새로 늘어도 그 새 후보가 뽑히는 날이 아니면 그날의 답이 바뀌지 않는다. 지난 30일의 1등은
@@ -65,7 +65,7 @@
   if (dayRow) {
     var days = json('play-days').sort(), today = day.slice(5);
     var next = days.filter(function (d) { return d[0] >= today; })[0] || days[0];
-    fill(dayRow, '/ko/play/days?date=' + next[0], next[2], next[1]);
+    fill(dayRow, (location.pathname.indexOf('/en/') === 0 ? '/en' : '/ko') + '/play/days?date=' + next[0], next[2], next[1]);
     // 새해 이야기는 그해가 되어야 나온다(Doodle.js 의 setYear). 그 전에는 날만 알리고 링크를 걸지 않는다
     if (next[3] === 'newyear' && next[0] !== today) {
       var link = dayRow.querySelector('.play__name');
