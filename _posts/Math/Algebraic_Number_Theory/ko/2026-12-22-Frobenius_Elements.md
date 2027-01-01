@@ -189,7 +189,7 @@ $\mathbb{L}$이 cyclotomic field이고 $\mathbb{K}=\mathbb{Q}$인 경우 위의 
 ::: 명제 12
 $\mathbb{L}=\mathbb{Q}(\zeta_n)$이라 하고 $\Gal(\mathbb{L}/\mathbb{Q})$를 $(\mathbb{Z}/n\mathbb{Z})^\times$와 같은 것으로 보자. 그럼 다음이 성립한다. 
 
-1. $p\nmid n$인 prime $p$에 대하여 $\left(\frac{\mathbb{L}/\mathbb{Q}}{(p)}\right)=\sigma_p$이다. 따라서 $n$과 서로소인 양의 정수 $a$에 대하여 $\left(\frac{\mathbb{L}/\mathbb{Q}}{(a)}\right)=\sigma_a$이다. 
+1. $p\nmid n$인 소수 $p$에 대하여 $\left(\frac{\mathbb{L}/\mathbb{Q}}{(p)}\right)=\sigma_p$이다. 따라서 $n$과 서로소인 양의 정수 $a$에 대하여 $\left(\frac{\mathbb{L}/\mathbb{Q}}{(a)}\right)=\sigma_a$이다. 
 2. $n=p^rm$, $p\nmid m$이라 하고 $\mathfrak{P}$가 $p$ 위에 있는 prime ideal이라 하자. $I(\mathfrak{P}\mid p)$는 $(\mathbb{Z}/n\mathbb{Z})^\times\rightarrow(\mathbb{Z}/m\mathbb{Z})^\times$의 kernel이고, $D(\mathfrak{P}\mid p)$는 $p$로 생성되는 $(\mathbb{Z}/m\mathbb{Z})^\times$의 subgroup의 preimage이다. 
 3. $n\geq 3$이라면 $\mathbb{L}$의 임의의 infinite place의 decomposition group은 $\{1,\sigma_{-1}\}$이다. 
 :::
@@ -214,7 +214,7 @@ $$\left(\frac{\mathbb{L}/\mathbb{K}}{\mathfrak{b}}\right)=\left(\frac{\mathbb{Q}
 
 이다. $2$ 위에 있는 유일한 prime ideal $\mathfrak{p}_2=(2,1+\sqrt{-5})$에 대해서는 $\mathbb{L}=\mathbb{K}\cdot \mathbb{Q}(\sqrt{5})$임을 이용하자. $f(\mathfrak{p}_2\mid 2)=1$이고, $5\equiv 1\pmod{4}$이지만 $5\not\equiv 1\pmod{8}$이므로 $2$는 $\mathbb{Q}(\sqrt{5})$에서 inert이다. ([§이차체와 원분체, ⁋정리 2](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm2){: data-lid="fhmlh" }) 따라서 $\left(\frac{\mathbb{L}/\mathbb{K}}{\mathfrak{p}_2}\right)=-1$이다. 
 
-이 결과를 $\Cl(\mathbb{K})\cong \mathbb{Z}/2\mathbb{Z}$와 비교하자. ([§Minkowski 이론과 class number, ⁋예시 8](/ko/math/algebraic_number_theory/minkowski_theory#ex8){: data-lid="ix46l" }) $\mathfrak{b}=(a+b\sqrt{-5})$가 principal ideal이고 $2$와 서로소라면 $\mathfrak{N}(\mathfrak{b})=a^2+5b^2$은 홀수이고, 이는 $a,b$ 중 하나만이 홀수라는 뜻이므로 법 $4$에 대하여 $1$과 합동이다. 따라서 $\mathfrak{b}$의 Artin symbol은 $1$이다. 한편 $\mathfrak{p}_3=(3,1+\sqrt{-5})$는 principal이 아니고 $\mathfrak{N}(\mathfrak{p}_3)=3$이므로 그 Artin symbol은 $-1$이다. $2$ 위에 있지 않은 임의의 non-principal prime ideal $\mathfrak{q}$에 대하여 $\mathfrak{q}\mathfrak{p}_3$은 principal ideal이므로 $\mathfrak{q}$의 Artin symbol은 $-1$이다. $\mathfrak{p}_2$ 또한 principal이 아니므로, $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal이 $\mathbb{L}$에서 split completely하는 것과 principal인 것이 동치이다. 
+이 결과를 $\Cl(\mathbb{K})\cong \mathbb{Z}/2\mathbb{Z}$와 비교하자. ([§Minkowski 이론과 class number, ⁋예시 8](/ko/math/algebraic_number_theory/minkowski_theory#ex8){: data-lid="ix46l" }) $\mathfrak{b}=(a+b\sqrt{-5})$가 principal ideal이고 $2$와 서로소라면 $\mathfrak{N}(\mathfrak{b})=a^2+5b^2$은 홀수이고, 이는 $a,b$ 중 하나만이 홀수라는 뜻이므로 modulo $4$에 대하여 $1$과 합동이다. 따라서 $\mathfrak{b}$의 Artin symbol은 $1$이다. 한편 $\mathfrak{p}_3=(3,1+\sqrt{-5})$는 principal이 아니고 $\mathfrak{N}(\mathfrak{p}_3)=3$이므로 그 Artin symbol은 $-1$이다. $2$ 위에 있지 않은 임의의 non-principal prime ideal $\mathfrak{q}$에 대하여 $\mathfrak{q}\mathfrak{p}_3$은 principal ideal이므로 $\mathfrak{q}$의 Artin symbol은 $-1$이다. $\mathfrak{p}_2$ 또한 principal이 아니므로, $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal이 $\mathbb{L}$에서 split completely하는 것과 principal인 것이 동치이다. 
 :::
 
 마지막으로 Galois group이 abelian이 아닌 경우를 살펴보자. 

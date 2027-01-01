@@ -14,7 +14,7 @@ weight: 8
 published: false
 ---
 
-$\mathbb{R}$은 $\mathbb{Q}$에 보통의 절댓값으로 거리를 주어 얻은 completion이다. 한편 prime $p$를 고정하면 $p$로 많이 나누어떨어지는 수를 작은 수로 보는 다른 거리를 $\mathbb{Q}$에 줄 수 있고, 이에 대한 completion에서는 법 $p^k$에 대한 합동식들을 모든 $k$에 대하여 한꺼번에 다룰 수 있다. 이번 글에서는 number field에 줄 수 있는 이러한 거리를 모두 결정하고, 각각에 대한 completion의 구조를 살펴본다. 
+$\mathbb{R}$은 $\mathbb{Q}$에 보통의 절댓값으로 거리를 주어 얻은 completion이다. 한편 소수 $p$를 고정하면 $p$로 많이 나누어떨어지는 수를 작은 수로 보는 다른 거리를 $\mathbb{Q}$에 줄 수 있고, 이에 대한 completion에서는 modulo $p^k$에 대한 합동식들을 모든 $k$에 대하여 한꺼번에 다룰 수 있다. 이번 글에서는 number field에 줄 수 있는 이러한 거리를 모두 결정하고, 각각에 대한 completion의 구조를 살펴본다. 
 
 ## Absolute value
 
@@ -114,7 +114,7 @@ $$\sum_{i=m}^\infty a_i\pi^i,\qquad a_i\in S,\quad a_m\neq 0$$
 으로 유일하게 나타난다. $x\in\widehat{\mathcal{O}}$에 대하여 $x\equiv a_0\pmod{\pi}$인 $a_0\in S$가 유일하게 존재하고, $(x-a_0)/\pi$에 같은 과정을 반복하면 되기 때문이다. 
 
 ::: 예시 7
-Prime $p$에 대하여, 유리수 $x\neq 0$을 $x=p^{v_p(x)}a/b$ ($p\nmid ab$)로 쓰고 $\lvert x\rvert_p=p^{-v_p(x)}$라 하자. 이에 대한 $\mathbb{Q}$의 completion을 $\mathbb{Q}_p$, 그 valuation ring을 $\mathbb{Z}_p$로 적고, 각각의 원소를 *$p$-adic number*, *$p$-adic integer*라 부른다. $\lvert-\rvert_p$의 $\mathbb{Q}$에서의 valuation ring은 $\mathbb{Z}_{(p)}$이고 $\mathbb{Z}_{(p)}/p^k\mathbb{Z}_{(p)}\cong \mathbb{Z}/p^k\mathbb{Z}$이므로 [명제 6](#prop6){: data-lid="vcddm" }에 의하여 $\mathbb{Z}_p\cong\varprojlim_k \mathbb{Z}/p^k\mathbb{Z}$이다. 
+소수 $p$에 대하여, 유리수 $x\neq 0$을 $x=p^{v_p(x)}a/b$ ($p\nmid ab$)로 쓰고 $\lvert x\rvert_p=p^{-v_p(x)}$라 하자. 이에 대한 $\mathbb{Q}$의 completion을 $\mathbb{Q}_p$, 그 valuation ring을 $\mathbb{Z}_p$로 적고, 각각의 원소를 *$p$-adic number*, *$p$-adic integer*라 부른다. $\lvert-\rvert_p$의 $\mathbb{Q}$에서의 valuation ring은 $\mathbb{Z}_{(p)}$이고 $\mathbb{Z}_{(p)}/p^k\mathbb{Z}_{(p)}\cong \mathbb{Z}/p^k\mathbb{Z}$이므로 [명제 6](#prop6){: data-lid="vcddm" }에 의하여 $\mathbb{Z}_p\cong\varprojlim_k \mathbb{Z}/p^k\mathbb{Z}$이다. 
 
 $S=\{0,1,\ldots,p-1\}$에 대한 급수로 $\mathbb{Z}_p$의 원소를 나타내면 가령 
 
@@ -128,10 +128,10 @@ $$-1=\sum_{i=0}^\infty(p-1)p^i,\qquad \frac{1}{1-p}=\sum_{i=0}^\infty p^i$$
 ## Ostrowski의 정리와 place
 
 ::: 정리 8 (Ostrowski)
-$\mathbb{Q}$ 위의 임의의 nontrivial absolute value는 보통의 절댓값 $\lvert-\rvert_\infty$이거나, 유일한 prime $p$에 대한 $\lvert-\rvert_p$와 equivalent이다. 
+$\mathbb{Q}$ 위의 임의의 nontrivial absolute value는 보통의 절댓값 $\lvert-\rvert_\infty$이거나, 유일한 소수 $p$에 대한 $\lvert-\rvert_p$와 equivalent이다. 
 :::
 ::: 증명
-$\lvert-\rvert$가 nonarchimedean이라 하자. 그럼 $\{m\in \mathbb{Z}\mid \lvert m\rvert<1\}$은 $\mathbb{Z}$의 prime ideal이고, $\lvert-\rvert$가 nontrivial이므로 $0$이 아니다. 따라서 이는 적당한 prime $p$에 대하여 $(p)$이고, $p$와 서로소인 정수의 absolute value는 $1$이므로 $x\in \mathbb{Q}^\times$에 대하여 $\lvert x\rvert=\lvert p\rvert^{v_p(x)}$이다. 서로 다른 prime $p,q$에 대하여 $\lvert p\rvert_p<1$이고 $\lvert p\rvert_q=1$이므로 $p$는 유일하다. 
+$\lvert-\rvert$가 nonarchimedean이라 하자. 그럼 $\{m\in \mathbb{Z}\mid \lvert m\rvert<1\}$은 $\mathbb{Z}$의 prime ideal이고, $\lvert-\rvert$가 nontrivial이므로 $0$이 아니다. 따라서 이는 적당한 소수 $p$에 대하여 $(p)$이고, $p$와 서로소인 정수의 absolute value는 $1$이므로 $x\in \mathbb{Q}^\times$에 대하여 $\lvert x\rvert=\lvert p\rvert^{v_p(x)}$이다. 서로 다른 소수 $p,q$에 대하여 $\lvert p\rvert_p<1$이고 $\lvert p\rvert_q=1$이므로 $p$는 유일하다. 
 
 이제 $\lvert-\rvert$가 archimedean이라 하자. 임의의 두 정수 $m,n>1$과 $k\geq 1$에 대하여 $m^k$을 $n$진법으로 
 
@@ -177,7 +177,7 @@ Number field $\mathbb{K}$ 위의 nontrivial absolute value들의 equivalence cla
 
 $$\mathcal{O}_\mathbb{K}/\mathfrak{p}^k\cong \mathcal{O}_\mathfrak{p}/\mathfrak{p}^k\mathcal{O}_\mathfrak{p},\qquad \mathcal{O}_\mathfrak{p}\cong\varprojlim_k \mathcal{O}_\mathbb{K}/\mathfrak{p}^k\tag{1}$$
 
-이 존재한다. 즉 $\mathcal{O}_\mathfrak{p}$는 $\mathcal{O}_\mathbb{K}$의 $\mathfrak{p}$-adic completion이다. $\mathfrak{p}$를 법으로 하는 합동식은 $\mathcal{O}_\mathbb{K}$와 $\mathcal{O}_\mathfrak{p}$ 중 어디에서 생각해도 같으므로, 앞으로는 $x,y\in \mathcal{O}_\mathfrak{p}$에 대해서도 $x\equiv y\pmod{\mathfrak{p}^k}$로 적는다. 
+이 존재한다. 즉 $\mathcal{O}_\mathfrak{p}$는 $\mathcal{O}_\mathbb{K}$의 $\mathfrak{p}$-adic completion이다. Modulo $\mathfrak{p}$에 대한 합동식은 $\mathcal{O}_\mathbb{K}$와 $\mathcal{O}_\mathfrak{p}$ 중 어디에서 생각해도 같으므로, 앞으로는 $x,y\in \mathcal{O}_\mathfrak{p}$에 대해서도 $x\equiv y\pmod{\mathfrak{p}^k}$로 적는다. 
 
 ## Hensel의 보조정리와 unit group
 
@@ -207,11 +207,11 @@ $\mathcal{O}_\mathbb{K}$의 nonzero prime ideal $\mathfrak{p}$에 대하여 $q=\
 :::
 
 ::: 예시 12
-$p$가 홀수 prime이고 $u\in \mathbb{Z}_p^\times$라 하자. $\x^2-u$에 Hensel의 보조정리를 적용하면 $u$가 $\mathbb{Q}_p$에서 제곱인 것과 $u\bmod p$가 $\mathbb{F}_p$에서 제곱인 것이 동치이다. 가령 $\x^2+1$은 $\mathbb{F}_5$에서 해 $2$를 가지므로 $\mathbb{Z}_5$에서 $2$와 합동인 해를 하나 갖고, 이는 
+$p$가 홀수 소수이고 $u\in \mathbb{Z}_p^\times$라 하자. $\x^2-u$에 Hensel의 보조정리를 적용하면 $u$가 $\mathbb{Q}_p$에서 제곱인 것과 $u\bmod p$가 $\mathbb{F}_p$에서 제곱인 것이 동치이다. 가령 $\x^2+1$은 $\mathbb{F}_5$에서 해 $2$를 가지므로 $\mathbb{Z}_5$에서 $2$와 합동인 해를 하나 갖고, 이는 
 
 $$2+1\cdot 5+2\cdot 5^2+1\cdot 5^3+3\cdot 5^4+4\cdot 5^5+\cdots$$
 
-이다. $p=2$일 때 [명제 11](#prop11){: data-lid="p4zxi" }의 셋째 결과는 $u\equiv 1\pmod{8}$인 $u$가 $\mathbb{Q}_2$에서 제곱이라는 것이고, 홀수의 제곱은 항상 법 $8$에 대하여 $1$과 합동이므로 그 역도 성립한다. 따라서 $\mathbb{Q}_p^\times/(\mathbb{Q}_p^\times)^2$의 order는 $p$가 홀수이면 $4$, $p=2$이면 $8$이다. 
+이다. $p=2$일 때 [명제 11](#prop11){: data-lid="p4zxi" }의 셋째 결과는 $u\equiv 1\pmod{8}$인 $u$가 $\mathbb{Q}_2$에서 제곱이라는 것이고, 홀수의 제곱은 항상 modulo $8$에 대하여 $1$과 합동이므로 그 역도 성립한다. 따라서 $\mathbb{Q}_p^\times/(\mathbb{Q}_p^\times)^2$의 order는 $p$가 홀수이면 $4$, $p=2$이면 $8$이다. 
 
 이제 다음의 polynomial
 

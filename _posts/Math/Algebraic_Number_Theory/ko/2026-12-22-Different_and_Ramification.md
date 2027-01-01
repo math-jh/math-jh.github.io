@@ -80,7 +80,7 @@ $A=\mathbb{Z}$인 경우 ideal의 norm은 양의 정수 하나로 나타낼 수 
 
 $$\mathfrak{N}(\mathfrak{a})=\lvert \mathcal{O}_\mathbb{K}/\mathfrak{a}\rvert$$
 
-으로 정의하자. 이는 유한하고 ([§수체와 정수환, ⁋따름정리 10](/ko/math/algebraic_number_theory/number_fields#cor10){: data-lid="dbf09" }), 중국인의 나머지 정리와 $\mathfrak{p}^j/\mathfrak{p}^{j+1}\cong \mathcal{O}_\mathbb{K}/\mathfrak{p}$로부터 $\mathfrak{N}(\prod \mathfrak{p}^{m_\mathfrak{p}})=\prod \mathfrak{N}(\mathfrak{p})^{m_\mathfrak{p}}$이다. $\mathfrak{p}$가 prime $p$ 위에 있다면 $\mathfrak{N}(\mathfrak{p})=p^{f(\mathfrak{p}\mid p)}$이므로, $N_{\mathbb{K}/\mathbb{Q}}(\mathfrak{a})$는 $\mathfrak{N}(\mathfrak{a})$로 생성되는 $\mathbb{Z}$의 ideal이다. 특히 $\mathfrak{N}$은 곱을 보존하고, [명제 3](#prop3){: data-lid="g4z8z" }의 둘째 결과에 의하여 $0$이 아닌 $\alpha\in \mathcal{O}_\mathbb{K}$에 대하여 $\mathfrak{N}(\alpha \mathcal{O}_\mathbb{K})=\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert$이다. $\mathfrak{N}$ 또한 곱을 보존하도록 $\mathcal{O}_\mathbb{K}$의 nonzero fractional ideal 전체로 확장한다. 
+으로 정의하자. 이는 유한하고 ([§수체와 정수환, ⁋따름정리 10](/ko/math/algebraic_number_theory/number_fields#cor10){: data-lid="dbf09" }), 중국인의 나머지 정리와 $\mathfrak{p}^j/\mathfrak{p}^{j+1}\cong \mathcal{O}_\mathbb{K}/\mathfrak{p}$로부터 $\mathfrak{N}(\prod \mathfrak{p}^{m_\mathfrak{p}})=\prod \mathfrak{N}(\mathfrak{p})^{m_\mathfrak{p}}$이다. $\mathfrak{p}$가 소수 $p$ 위에 있다면 $\mathfrak{N}(\mathfrak{p})=p^{f(\mathfrak{p}\mid p)}$이므로, $N_{\mathbb{K}/\mathbb{Q}}(\mathfrak{a})$는 $\mathfrak{N}(\mathfrak{a})$로 생성되는 $\mathbb{Z}$의 ideal이다. 특히 $\mathfrak{N}$은 곱을 보존하고, [명제 3](#prop3){: data-lid="g4z8z" }의 둘째 결과에 의하여 $0$이 아닌 $\alpha\in \mathcal{O}_\mathbb{K}$에 대하여 $\mathfrak{N}(\alpha \mathcal{O}_\mathbb{K})=\lvert N_{\mathbb{K}/\mathbb{Q}}(\alpha)\rvert$이다. $\mathfrak{N}$ 또한 곱을 보존하도록 $\mathcal{O}_\mathbb{K}$의 nonzero fractional ideal 전체로 확장한다. 
 
 ## Different
 
@@ -228,7 +228,7 @@ $$\sum_{\mathfrak{P}\mid \mathfrak{p}}v_\mathfrak{P}(\mathfrak{D}_{\mathbb{L}/\m
 ::: 따름정리 12
 다음이 성립한다. 
 
-1. $A$의 nonzero prime ideal $\mathfrak{p}$가 $\mathbb{L}$에서 ramified인 것과 $\mathfrak{p}$가 $\mathfrak{d}_{\mathbb{L}/\mathbb{K}}$를 나누는 것이 동치이다. 특히 prime $p$가 number field $\mathbb{K}$에서 ramified인 것과 $p\mid \Delta_\mathbb{K}$인 것이 동치이다. 
+1. $A$의 nonzero prime ideal $\mathfrak{p}$가 $\mathbb{L}$에서 ramified인 것과 $\mathfrak{p}$가 $\mathfrak{d}_{\mathbb{L}/\mathbb{K}}$를 나누는 것이 동치이다. 특히 소수 $p$가 number field $\mathbb{K}$에서 ramified인 것과 $p\mid \Delta_\mathbb{K}$인 것이 동치이다. 
 2. $\mathfrak{p}$ 위에 있는 prime ideal들 $\mathfrak{P}_1,\ldots, \mathfrak{P}_g$의 residue degree를 $f_1,\ldots, f_g$라 하면 $v_\mathfrak{p}(\mathfrak{d}_{\mathbb{L}/\mathbb{K}})\geq n-\sum_{i=1}^gf_i$이고, 등호가 성립하는 것은 모든 $\mathfrak{P}_i$가 tamely ramified인 것과 동치이다. 
 3. Finite separable extension $\mathbb{M}/\mathbb{L}$에 대하여 $\mathfrak{d}_{\mathbb{M}/\mathbb{K}}=\mathfrak{d}_{\mathbb{L}/\mathbb{K}}^{[\mathbb{M}:\mathbb{L}]}N_{\mathbb{L}/\mathbb{K}}(\mathfrak{d}_{\mathbb{M}/\mathbb{L}})$이다. 특히 number field들 $\mathbb{K}\subseteq \mathbb{L}$에 대하여 $\Delta_\mathbb{K}^{[\mathbb{L}:\mathbb{K}]}$는 $\Delta_\mathbb{L}$을 나눈다. 
 :::

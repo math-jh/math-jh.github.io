@@ -45,10 +45,10 @@ $$\mathcal{O}_\mathbb{K}=\mathbb{Z}\left[\frac{\Delta+\sqrt{\Delta}}{2}\right]$$
 이다. 이제 prime의 분해를 구하자. $n=efg=2$이므로 가능한 경우는 ramified, split completely, inert의 세 가지이다. 
 
 ::: 정리 2
-Quadratic field $\mathbb{K}=\mathbb{Q}(\sqrt{d})$와 prime $p$에 대하여 다음이 성립한다. 
+Quadratic field $\mathbb{K}=\mathbb{Q}(\sqrt{d})$와 소수 $p$에 대하여 다음이 성립한다. 
 
 1. $p\mid \Delta_\mathbb{K}$라면 $p$는 $\mathbb{K}$에서 ramified이고, $p\mathcal{O}_\mathbb{K}=\mathfrak{p}^2$이다. 
-2. $p$가 $\Delta_\mathbb{K}$를 나누지 않는 홀수 prime이라면, $d$가 법 $p$의 이차 잉여인 경우 $p$는 split completely하고, $d$가 법 $p$의 이차 비잉여인 경우 $p$는 inert이다. 
+2. $p$가 $\Delta_\mathbb{K}$를 나누지 않는 홀수 소수라면, $d$가 modulo $p$의 이차 잉여인 경우 $p$는 split completely하고, $d$가 modulo $p$의 이차 비잉여인 경우 $p$는 inert이다. 
 3. $2\nmid \Delta_\mathbb{K}$라면, $d\equiv 1\pmod{8}$인 경우 $2$는 split completely하고, $d\equiv 5\pmod{8}$인 경우 $2$는 inert이다. 
 :::
 ::: 증명
@@ -76,7 +76,7 @@ Primitive $n$-th root of unity $\zeta_n$에 대하여, $\mathbb{Q}(\zeta_n)$은 
 우선 $n$이 prime의 거듭제곱인 경우를 살펴보자. 
 
 ::: 명제 3
-Prime $p$와 $r\geq 1$에 대하여 $q=p^r$이라 하고, $\zeta=\zeta_q$, $\mathbb{K}=\mathbb{Q}(\zeta)$라 하자. 그럼 다음이 성립한다. 
+소수 $p$와 $r\geq 1$에 대하여 $q=p^r$이라 하고, $\zeta=\zeta_q$, $\mathbb{K}=\mathbb{Q}(\zeta)$라 하자. 그럼 다음이 성립한다. 
 
 1. $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\zeta]$이다. 
 2. $p\mathcal{O}_\mathbb{K}=(1-\zeta)^{\varphi(q)}$이고 $(1-\zeta)$는 residue degree $1$의 prime ideal이다. 즉 $p$는 $\mathbb{K}$에서 totally ramified이다. 
@@ -114,7 +114,7 @@ $$\Delta_\mathbb{K}=(-1)^{\varphi(n)/2}\frac{n^{\varphi(n)}}{\prod_{p\mid n}p^{\
 이다. 
 :::
 ::: 증명
-우선 $n\geq 1$에 대하여 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\zeta_n]$이고 $\lvert\Delta_\mathbb{K}\rvert$가 주어진 식의 절댓값과 같다는 것을 $n$의 서로 다른 소인수의 개수에 대한 귀납법으로 보이자. $n=1$이면 자명하고, $n=p^r$인 경우는 [명제 3](#prop3){: data-lid="hyzrb" }이다. 이제 $q,m>1$이 서로소이고 $q$가 prime $p$의 거듭제곱이라 하고 $n=qm$이라 하자. $\zeta_n^m$과 $\zeta_n^q$는 각각 primitive $q$-th root of unity와 primitive $m$-th root of unity이고 $\zeta_n$은 이들의 거듭제곱의 곱이므로 $\mathbb{Q}(\zeta_n)$은 $\mathbb{Q}(\zeta_q)$와 $\mathbb{Q}(\zeta_m)$의 compositum이며, $\varphi(n)=\varphi(q)\varphi(m)$이다. 귀납적 가정에 의하여 $\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert$는 $p$의 거듭제곱이고 $\Delta_{\mathbb{Q}(\zeta_m)}$의 소인수는 모두 $m$의 약수이므로 이들은 서로소이다. 따라서 [§판별식, ⁋명제 11](/ko/math/algebraic_number_theory/discriminants#prop11){: data-lid="kfkit" }에 의하여 $\mathcal{O}_\mathbb{K}$는 $\zeta_q^i\zeta_m^j$들로 생성되고, 이들은 모두 $\mathbb{Z}[\zeta_n]$의 원소이다. 또 $\lvert\Delta_\mathbb{K}\rvert=\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert^{\varphi(m)}\lvert\Delta_{\mathbb{Q}(\zeta_m)}\rvert^{\varphi(q)}$이므로 주어진 식을 얻는다. 
+우선 $n\geq 1$에 대하여 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\zeta_n]$이고 $\lvert\Delta_\mathbb{K}\rvert$가 주어진 식의 절댓값과 같다는 것을 $n$의 서로 다른 소인수의 개수에 대한 귀납법으로 보이자. $n=1$이면 자명하고, $n=p^r$인 경우는 [명제 3](#prop3){: data-lid="hyzrb" }이다. 이제 $q,m>1$이 서로소이고 $q$가 소수 $p$의 거듭제곱이라 하고 $n=qm$이라 하자. $\zeta_n^m$과 $\zeta_n^q$는 각각 primitive $q$-th root of unity와 primitive $m$-th root of unity이고 $\zeta_n$은 이들의 거듭제곱의 곱이므로 $\mathbb{Q}(\zeta_n)$은 $\mathbb{Q}(\zeta_q)$와 $\mathbb{Q}(\zeta_m)$의 compositum이며, $\varphi(n)=\varphi(q)\varphi(m)$이다. 귀납적 가정에 의하여 $\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert$는 $p$의 거듭제곱이고 $\Delta_{\mathbb{Q}(\zeta_m)}$의 소인수는 모두 $m$의 약수이므로 이들은 서로소이다. 따라서 [§판별식, ⁋명제 11](/ko/math/algebraic_number_theory/discriminants#prop11){: data-lid="kfkit" }에 의하여 $\mathcal{O}_\mathbb{K}$는 $\zeta_q^i\zeta_m^j$들로 생성되고, 이들은 모두 $\mathbb{Z}[\zeta_n]$의 원소이다. 또 $\lvert\Delta_\mathbb{K}\rvert=\lvert\Delta_{\mathbb{Q}(\zeta_q)}\rvert^{\varphi(m)}\lvert\Delta_{\mathbb{Q}(\zeta_m)}\rvert^{\varphi(q)}$이므로 주어진 식을 얻는다. 
 
 $n\geq 3$이라면 $\mathbb{K}$의 $\mathbb{C}$로의 embedding은 $\zeta_n$을 실수가 아닌 복소수로 보내므로 모두 complex embedding이다. 즉 $r_2=\varphi(n)/2$이고, [§판별식, ⁋정리 12](/ko/math/algebraic_number_theory/discriminants#thm12){: data-lid="b09fb" }에 의하여 $\Delta_\mathbb{K}$의 부호는 $(-1)^{\varphi(n)/2}$이다. 
 :::
@@ -124,7 +124,7 @@ $n\geq 3$이라면 $\mathbb{K}$의 $\mathbb{C}$로의 embedding은 $\zeta_n$을 
 ## 원분체에서의 소수의 분해
 
 ::: 정리 5
-Prime $p$와 양의 정수 $n$에 대하여 $n=p^rm$, $p\nmid m$이라 하자. 그럼 $\mathbb{Q}(\zeta_n)$에서 $p$ 위에 있는 prime ideal들의 ramification index $e$, residue degree $f$, 개수 $g$는 다음과 같다. 
+소수 $p$와 양의 정수 $n$에 대하여 $n=p^rm$, $p\nmid m$이라 하자. 그럼 $\mathbb{Q}(\zeta_n)$에서 $p$ 위에 있는 prime ideal들의 ramification index $e$, residue degree $f$, 개수 $g$는 다음과 같다. 
 
 1. $e=\varphi(p^r)$이다. 
 2. $f$는 $(\mathbb{Z}/m\mathbb{Z})^\times$에서의 $p$의 order, 즉 $p^f\equiv 1\pmod{m}$인 가장 작은 양의 정수이다. 
@@ -145,7 +145,7 @@ $$e\geq \varphi(p^r),\qquad f\geq f_m,\qquad g\geq g_m$$
 :::
 
 ::: 따름정리 6
-$n\not\equiv 2\pmod{4}$라 하자. Prime $p$가 $\mathbb{Q}(\zeta_n)$에서 ramified인 것과 $p\mid n$인 것이 동치이고, split completely하는 것과 $p\equiv 1\pmod{n}$인 것이 동치이다. 
+$n\not\equiv 2\pmod{4}$라 하자. 소수 $p$가 $\mathbb{Q}(\zeta_n)$에서 ramified인 것과 $p\mid n$인 것이 동치이고, split completely하는 것과 $p\equiv 1\pmod{n}$인 것이 동치이다. 
 :::
 ::: 증명
 $\varphi(p^r)=1$인 것은 $r=0$이거나 $p^r=2$인 것과 동치이고, $n\not\equiv 2\pmod{4}$이므로 뒤의 경우는 일어나지 않는다. 따라서 첫째 주장을 얻는다. $p$가 split completely하는 것은 $e=f=1$인 것과 동치이고, 이는 $p\nmid n$이고 $p\equiv 1\pmod{n}$인 것과 동치이다. 
@@ -159,12 +159,12 @@ $n=23$이라 하면 $2^{11}-1=2047=23\cdot 89$이고 $11$은 prime이므로 $(\m
 
 ## 이차체와 원분체
 
-마지막으로 두 종류의 number field를 비교하자. 홀수 prime $p$에 대하여 $p^\ast=(-1)^{(p-1)/2}p$라 하면 $p^\ast\equiv 1\pmod{4}$이다. 
+마지막으로 두 종류의 number field를 비교하자. 홀수 소수 $p$에 대하여 $p^\ast=(-1)^{(p-1)/2}p$라 하면 $p^\ast\equiv 1\pmod{4}$이다. 
 
 ::: 명제 8
 다음이 성립한다. 
 
-1. 홀수 prime $p$에 대하여, $\mathbb{Q}(\zeta_p)$에 포함된 quadratic field는 $\mathbb{Q}(\sqrt{p^\ast})$ 하나뿐이다. 
+1. 홀수 소수 $p$에 대하여, $\mathbb{Q}(\zeta_p)$에 포함된 quadratic field는 $\mathbb{Q}(\sqrt{p^\ast})$ 하나뿐이다. 
 2. 임의의 quadratic field $\mathbb{K}$는 $\mathbb{Q}(\zeta_D)$, $D=\lvert\Delta_\mathbb{K}\rvert$에 포함된다. 
 :::
 ::: 증명
@@ -181,21 +181,21 @@ $$\chi:(\mathbb{Z}/D\mathbb{Z})^\times\cong\Gal(\mathbb{Q}(\zeta_D)/\mathbb{Q})\
 을 정의한다. 
 
 ::: 정리 9
-Quadratic field $\mathbb{K}$와 $D=\lvert\Delta_\mathbb{K}\rvert$에 대하여, $D$를 나누지 않는 임의의 prime $p$는 $\chi_\mathbb{K}(p)=\chi(p\bmod D)$를 만족한다. 특히 $p$가 $\mathbb{K}$에서 split completely하는지는 $p$를 $D$로 나눈 나머지에만 의존한다. 
+Quadratic field $\mathbb{K}$와 $D=\lvert\Delta_\mathbb{K}\rvert$에 대하여, $D$를 나누지 않는 임의의 소수 $p$는 $\chi_\mathbb{K}(p)=\chi(p\bmod D)$를 만족한다. 특히 $p$가 $\mathbb{K}$에서 split completely하는지는 $p$를 $D$로 나눈 나머지에만 의존한다. 
 :::
 ::: 증명
 $\mathbb{L}=\mathbb{Q}(\zeta_D)$라 하고 $\sigma=\sigma_p\in\Gal(\mathbb{L}/\mathbb{Q})$라 하자. [정리 4](#thm4){: data-lid="lq7dz" }에 의하여 $\mathcal{O}_\mathbb{L}$의 임의의 원소는 $x=\sum_ic_i\zeta_D^i$ ($c_i\in \mathbb{Z}$)의 꼴이고, 
 
 $$x^p\equiv\sum_ic_i^p\zeta_D^{ip}\equiv\sum_ic_i\zeta_D^{ip}=\sigma(x)\pmod{p\mathcal{O}_\mathbb{L}}$$
 
-이다. $x\in \mathcal{O}_\mathbb{K}$라면 $(x^p-\sigma(x))/p$는 $\mathbb{K}\cap \mathcal{O}_\mathbb{L}=\mathcal{O}_\mathbb{K}$의 원소이므로, 이 합동식은 $p\mathcal{O}_\mathbb{K}$를 법으로 해서도 성립한다. $p\nmid \Delta_\mathbb{K}$이므로 $p$는 $\mathbb{K}$에서 unramified이다. 
+이다. $x\in \mathcal{O}_\mathbb{K}$라면 $(x^p-\sigma(x))/p$는 $\mathbb{K}\cap \mathcal{O}_\mathbb{L}=\mathcal{O}_\mathbb{K}$의 원소이므로, 이 합동식은 $p\mathcal{O}_\mathbb{K}$를 modulus로 해서도 성립한다. $p\nmid \Delta_\mathbb{K}$이므로 $p$는 $\mathbb{K}$에서 unramified이다. 
 
 만일 $\sigma\vert_\mathbb{K}=\id_\mathbb{K}$라면, $p$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 prime ideal $\mathfrak{p}$에 대하여 $\mathcal{O}_\mathbb{K}/\mathfrak{p}$의 모든 원소는 $\x^p-\x$의 해이다. 따라서 $\lvert \mathcal{O}_\mathbb{K}/\mathfrak{p}\rvert\leq p$, 즉 $f(\mathfrak{p}\mid p)=1$이고 $p$는 split completely한다. 
 
 거꾸로 $p$가 split completely하여 $p\mathcal{O}_\mathbb{K}=\mathfrak{p}\mathfrak{p}'$, $\mathfrak{p}\neq \mathfrak{p}'$라 하자. 임의의 $x\in \mathfrak{p}$에 대하여 $\sigma(x)\equiv x^p\equiv 0\pmod{\mathfrak{p}}$이므로 $\sigma(\mathfrak{p})=\mathfrak{p}$이다. [§소 아이디얼의 분해, ⁋명제 4](/ko/math/algebraic_number_theory/factorization_of_primes#prop4){: data-lid="ddpdc" }에 의하여 $\Gal(\mathbb{K}/\mathbb{Q})$의 항등원이 아닌 원소는 $\mathfrak{p}$와 $\mathfrak{p}'$를 서로 바꾸므로, $\sigma\vert_\mathbb{K}=\id_\mathbb{K}$이다. 
 :::
 
-홀수 prime $q$에 대하여 $\mathbb{K}=\mathbb{Q}(\sqrt{q^\ast})$라 하면 $D=q$이고, $\chi$는 cyclic group $\mathbb{F}_q^\times$에서 $\{\pm 1\}$로의 유일한 surjective homomorphism이므로 르장드르 기호 $(-/q)$와 같다. 따라서 [정리 9](#thm9){: data-lid="z8mrl" }로부터 $q$와 다른 홀수 prime $p$에 대하여 $(q^\ast/p)=(p/q)$를 얻는다. 한편 [\[정수론\] §이차 잉여, ⁋따름정리 5](/ko/math/number_theory/quadratic_residues#cor5){: data-lid="9ftlr" }에 의하여 
+홀수 소수 $q$에 대하여 $\mathbb{K}=\mathbb{Q}(\sqrt{q^\ast})$라 하면 $D=q$이고, $\chi$는 cyclic group $\mathbb{F}_q^\times$에서 $\{\pm 1\}$로의 유일한 surjective homomorphism이므로 르장드르 기호 $(-/q)$와 같다. 따라서 [정리 9](#thm9){: data-lid="z8mrl" }로부터 $q$와 다른 홀수 소수 $p$에 대하여 $(q^\ast/p)=(p/q)$를 얻는다. 한편 [\[정수론\] §이차 잉여, ⁋따름정리 5](/ko/math/number_theory/quadratic_residues#cor5){: data-lid="9ftlr" }에 의하여 
 
 $$\left(\frac{q^\ast}{p}\right)=\left(\frac{-1}{p}\right)^{(q-1)/2}\left(\frac{q}{p}\right)=(-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}\left(\frac{q}{p}\right)$$
 

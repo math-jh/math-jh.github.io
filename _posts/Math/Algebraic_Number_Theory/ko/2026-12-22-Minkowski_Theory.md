@@ -146,7 +146,7 @@ $\mathfrak{a}$의 소인수의 absolute norm은 $\mathfrak{N}(\mathfrak{a})$ 이
 
 $\Cl(\mathbb{K})$의 order를 $\mathbb{K}$의 *class number*라 부르고 $h_\mathbb{K}$로 적는다. $h_\mathbb{K}=1$인 것과 $\mathcal{O}_\mathbb{K}$가 PID인 것이 동치이다. 
 
-[정리 7](#thm7){: data-lid="bqqbk" }을 이용하여 class number를 계산하는 과정은 다음과 같다. 우선 $M_\mathbb{K}$ 이하의 prime $p$들을 $\mathcal{O}_\mathbb{K}$에서 분해하여 absolute norm이 $M_\mathbb{K}$ 이하인 prime ideal을 모두 구한다. 그 후 absolute norm이 작은 principal ideal들을 분해하여 이들의 class 사이의 관계식을 얻고, 방정식 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=\pm N$의 해가 존재하지 않는다는 것을 보여 어떤 ideal이 principal이 아님을 확인한다. 
+[정리 7](#thm7){: data-lid="bqqbk" }을 이용하여 class number를 계산하는 과정은 다음과 같다. 우선 $M_\mathbb{K}$ 이하의 소수 $p$들을 $\mathcal{O}_\mathbb{K}$에서 분해하여 absolute norm이 $M_\mathbb{K}$ 이하인 prime ideal을 모두 구한다. 그 후 absolute norm이 작은 principal ideal들을 분해하여 이들의 class 사이의 관계식을 얻고, 방정식 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=\pm N$의 해가 존재하지 않는다는 것을 보여 어떤 ideal이 principal이 아님을 확인한다. 
 
 ::: 예시 8
 $\mathbb{K}=\mathbb{Q}(\sqrt{-5})$라 하자. $n=2$, $r_2=1$, $\Delta_\mathbb{K}=-20$이므로 
@@ -188,7 +188,7 @@ $$(1+\omega)=\mathfrak{p}_2'^3$$
 :::
 
 ::: 예시 10
-$\mathbb{K}=\mathbb{Q}(\sqrt{10})$이라 하면 $\Delta_\mathbb{K}=40$, $r_2=0$이므로 $M_\mathbb{K}=\sqrt{40}/2<3.17$이다. $2$는 ramified이고 $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이며, $10\equiv 1\pmod{3}$이므로 $3\mathcal{O}_\mathbb{K}=\mathfrak{p}_3\mathfrak{p}_3'$이다. $N_{\mathbb{K}/\mathbb{Q}}(2+\sqrt{10})=-6$이므로 $\mathfrak{p}_3$과 $\mathfrak{p}_3'$ 중 하나와 $\mathfrak{p}_2$의 곱은 principal이고, $\mathfrak{p}_2$의 class의 order는 $2$의 약수이므로 $\mathfrak{p}_3$과 $\mathfrak{p}_3'$은 모두 $\mathfrak{p}_2$와 같은 class에 속한다. 만일 $\mathfrak{p}_2$가 principal이라면 $a^2-10b^2=\pm 2$가 정수해를 가져야 하지만, $\pm 2$는 법 $5$의 이차 비잉여이므로 이는 불가능하다. 따라서 $h_\mathbb{K}=2$이다. 
+$\mathbb{K}=\mathbb{Q}(\sqrt{10})$이라 하면 $\Delta_\mathbb{K}=40$, $r_2=0$이므로 $M_\mathbb{K}=\sqrt{40}/2<3.17$이다. $2$는 ramified이고 $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이며, $10\equiv 1\pmod{3}$이므로 $3\mathcal{O}_\mathbb{K}=\mathfrak{p}_3\mathfrak{p}_3'$이다. $N_{\mathbb{K}/\mathbb{Q}}(2+\sqrt{10})=-6$이므로 $\mathfrak{p}_3$과 $\mathfrak{p}_3'$ 중 하나와 $\mathfrak{p}_2$의 곱은 principal이고, $\mathfrak{p}_2$의 class의 order는 $2$의 약수이므로 $\mathfrak{p}_3$과 $\mathfrak{p}_3'$은 모두 $\mathfrak{p}_2$와 같은 class에 속한다. 만일 $\mathfrak{p}_2$가 principal이라면 $a^2-10b^2=\pm 2$가 정수해를 가져야 하지만, $\pm 2$는 modulo $5$의 이차 비잉여이므로 이는 불가능하다. 따라서 $h_\mathbb{K}=2$이다. 
 
 $\mathbb{K}=\mathbb{Q}(\sqrt{-19})$라 하면 $M_\mathbb{K}=2\sqrt{19}/\pi<2.78$이고, $-19\equiv 5\pmod{8}$이므로 $2$는 inert이다. ([§이차체와 원분체, ⁋정리 2](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm2){: data-lid="8k8op" }) 즉 absolute norm이 $2$인 ideal은 존재하지 않으므로 $h_\mathbb{K}=1$이다. 
 

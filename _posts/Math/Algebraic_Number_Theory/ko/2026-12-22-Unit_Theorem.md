@@ -194,7 +194,7 @@ $d=2$일 때 $\iota(\mathcal{O}_\mathbb{K})$의 원소 중 unit에 해당하는 
 
 {% diagram Math/Algebraic_Number_Theory/Unit_Theorem-1.svg width="40.60em" alt="이차체의 unit과 logarithm에 의한 image" %}
 
-Fundamental unit의 norm이 $-1$이라면 $d$의 홀수인 소인수는 모두 $4$로 나눈 나머지가 $1$인데, 이는 $a^2-\Delta b^2=-4$로부터 $-1$이 이러한 소인수를 법으로 하는 이차 잉여가 되기 때문이다. $34=2\cdot 17$은 그 역이 성립하지 않는다는 것을 보여준다. 
+Fundamental unit의 norm이 $-1$이라면 $d$의 홀수인 소인수는 모두 $4$로 나눈 나머지가 $1$인데, 이는 $a^2-\Delta b^2=-4$로부터 $-1$이 이러한 소인수를 modulus로 하는 이차 잉여가 되기 때문이다. $34=2\cdot 17$은 그 역이 성립하지 않는다는 것을 보여준다. 
 :::
 
 ## 펠 방정식과의 비교

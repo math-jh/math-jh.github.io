@@ -126,7 +126,7 @@ $C$의 두 행을 바꾸거나, 한 행의 정수배를 다른 행에 더하는 
 Degree $n$의 number field $\mathbb{K}$의 $\mathbb{Q}$-basis를 이루는 $\alpha_1,\ldots, \alpha_n\in \mathcal{O}_\mathbb{K}$에 대하여, $M=\bigoplus_i \mathbb{Z}\alpha_i$라 하자. 그럼 다음이 성립한다. 
 
 1. $\Delta_{\mathbb{K}/\mathbb{Q}}(\alpha_1,\ldots, \alpha_n)=[\mathcal{O}_\mathbb{K}:M]^2\Delta_\mathbb{K}$이다. 특히 이 값이 제곱인수를 갖지 않는다면 $\alpha_1,\ldots, \alpha_n$은 integral basis이다. 
-2. Prime $p$가 $[\mathcal{O}_\mathbb{K}:M]$을 나누는 것과, 모두 $0$은 아닌 정수 $0\leq c_1,\ldots, c_n<p$가 존재하여 
+2. 소수 $p$가 $[\mathcal{O}_\mathbb{K}:M]$을 나누는 것과, 모두 $0$은 아닌 정수 $0\leq c_1,\ldots, c_n<p$가 존재하여 
 
     $$\frac{c_1\alpha_1+\cdots+c_n\alpha_n}{p}\in \mathcal{O}_\mathbb{K}$$
 
@@ -139,7 +139,7 @@ Integral basis $\omega_1,\ldots, \omega_n$을 택하고 $\alpha_i=\sum_j c_{ij}\
 2. $p$가 $\det C$를 나누는 것은 $C$를 $\Mat_n(\mathbb{F}_p)$의 원소로 보았을 때 가역이 아닌 것과 동치이고, 이는 다시 모두 $0$은 아닌 정수 $0\leq c_1,\ldots, c_n<p$가 존재하여 행벡터 $(c_1,\ldots, c_n)C$의 모든 성분이 $p$의 배수인 것과 동치이다. 그런데 이 행벡터의 성분들은 $c_1\alpha_1+\cdots+c_n\alpha_n$을 $\omega_1,\ldots, \omega_n$에 대해 나타낸 계수들이므로, 이는 $c_1\alpha_1+\cdots+c_n\alpha_n\in p\mathcal{O}_\mathbb{K}$인 것과 같다. 
 :::
 
-따라서 algebraic integer $\alpha_1,\ldots, \alpha_n$으로부터 시작하여 integral basis를 찾는 것은 유한한 과정이다. $p^2$이 이들의 discriminant를 나누는 prime $p$는 유한히 많고, 각각의 $p$마다 유한히 많은 $c_1,\ldots, c_n$에 대하여 위의 원소가 algebraic integer인지를 확인하면 되며, 이러한 원소가 존재한다면 이를 $M$에 추가하여 index를 줄일 수 있다. 
+따라서 algebraic integer $\alpha_1,\ldots, \alpha_n$으로부터 시작하여 integral basis를 찾는 것은 유한한 과정이다. $p^2$이 이들의 discriminant를 나누는 소수 $p$는 유한히 많고, 각각의 $p$마다 유한히 많은 $c_1,\ldots, c_n$에 대하여 위의 원소가 algebraic integer인지를 확인하면 되며, 이러한 원소가 존재한다면 이를 $M$에 추가하여 index를 줄일 수 있다. 
 
 ::: 예시 8
 $f=\x^3-\x-1$은 $\pm 1$을 해로 갖지 않으므로 $\mathbb{Q}[\x]$에서 irreducible이고, [명제 4](#prop4){: data-lid="swrq5" }에 의하여
@@ -160,7 +160,7 @@ $$\Delta(f)=5^5\cdot(-1)^4+(-4)^4\cdot(-1)^5=3125-256=2869=19\cdot 151$$
 Discriminant가 제곱인수를 갖는 경우에는 [명제 7](#prop7){: data-lid="bzlle" }의 둘째 조건을 직접 확인해야 한다. 다음 명제는 minimal polynomial의 꼴로부터 이 확인을 생략할 수 있는 경우를 알려준다. 
 
 ::: 명제 9
-Polynomial $f=\x^n+a_{n-1}\x^{n-1}+\cdots+a_0\in \mathbb{Z}[\x]$와 prime $p$에 대하여, $p$가 $a_0,\ldots, a_{n-1}$을 모두 나누고 $p^2$이 $a_0$을 나누지 않는다 하자. 그럼 $f$는 $\mathbb{Q}[\x]$에서 irreducible이고, $f$의 해 $\theta$와 $\mathbb{K}=\mathbb{Q}(\theta)$에 대하여 $p$는 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\theta]]$를 나누지 않는다. 
+Polynomial $f=\x^n+a_{n-1}\x^{n-1}+\cdots+a_0\in \mathbb{Z}[\x]$와 소수 $p$에 대하여, $p$가 $a_0,\ldots, a_{n-1}$을 모두 나누고 $p^2$이 $a_0$을 나누지 않는다 하자. 그럼 $f$는 $\mathbb{Q}[\x]$에서 irreducible이고, $f$의 해 $\theta$와 $\mathbb{K}=\mathbb{Q}(\theta)$에 대하여 $p$는 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\theta]]$를 나누지 않는다. 
 :::
 ::: 증명
 우선 $f$가 degree $1$ 이상의 두 monic polynomial $g,h\in \mathbb{Q}[\x]$의 곱이라 하자. 그럼 [\[체론\] §원분확대, ⁋보조정리 3](/ko/math/field_theory/cyclotomic_extensions#lem3){: data-lid="8m0wt" }에 의하여 $g,h\in \mathbb{Z}[\x]$이다. 이제 이를 $\mathbb{F}_p[\x]$로 보내면 $\x^n=\bar{g}\bar{h}$이고, $\mathbb{F}_p[\x]$는 UFD이므로 $\bar{g}$와 $\bar{h}$는 모두 $\x$의 거듭제곱이다. 따라서 $g$와 $h$의 상수항은 모두 $p$의 배수이고 $a_0=g(0)h(0)$은 $p^2$의 배수가 되어 모순이다. 

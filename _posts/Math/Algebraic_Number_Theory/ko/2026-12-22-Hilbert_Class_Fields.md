@@ -50,7 +50,7 @@ Number field $\mathbb{K}$의 Hilbert class field $\mathbb{H}$에 대하여 다�
 $\mathbb{K}$가 imaginary quadratic field라면 principal ideal의 absolute norm은 하나의 이차식의 값이다. $\Delta_\mathbb{K}=-4n$인 경우 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\sqrt{-n}]$이고 $N_{\mathbb{K}/\mathbb{Q}}(x+y\sqrt{-n})=x^2+ny^2$이다. $\Delta_\mathbb{K}=-n$이 홀수인 경우에는 $\omega=(1+\sqrt{-n})/2$에 대하여 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\omega]$이고 $N_{\mathbb{K}/\mathbb{Q}}(x+y\omega)=x^2+xy+\frac{n+1}{4}y^2$이다. 
 
 ::: 명제 3
-Imaginary quadratic field $\mathbb{K}$와 그 Hilbert class field $\mathbb{H}$, 그리고 $\Delta_\mathbb{K}$를 나누지 않는 prime $p$에 대하여, $p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)$인 $\alpha\in \mathcal{O}_\mathbb{K}$가 존재하는 것과 $p$가 $\mathbb{H}$에서 split completely하는 것이 동치이다. 
+Imaginary quadratic field $\mathbb{K}$와 그 Hilbert class field $\mathbb{H}$, 그리고 $\Delta_\mathbb{K}$를 나누지 않는 소수 $p$에 대하여, $p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)$인 $\alpha\in \mathcal{O}_\mathbb{K}$가 존재하는 것과 $p$가 $\mathbb{H}$에서 split completely하는 것이 동치이다. 
 :::
 ::: 증명
 $p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)$라 하자. $\mathfrak{p}=(\alpha)$의 absolute norm은 $p$이므로 $\mathfrak{p}$는 residue degree가 $1$인 prime ideal이고, $p$는 $\mathbb{K}$에서 unramified이므로 split completely한다. $p$ 위에 있는 다른 prime ideal은 $\alpha$의 conjugate로 생성되므로 역시 principal이다. 따라서 [정리 2](#thm2){: data-lid="4kfzq" }에 의하여 두 prime ideal은 모두 $\mathbb{H}$에서 split completely하고, $p$는 $\mathbb{H}$에서 split completely한다. 
@@ -65,7 +65,7 @@ $p$가 $2,5$가 아닌 prime이라 하자. [명제 3](#prop3){: data-lid="jv60a"
 
 $$p=x^2+5y^2\iff p\equiv 1,9\pmod{20}$$
 
-이다. 가령 $29=3^2+5\cdot 2^2$, $41=6^2+5\cdot 1^2$, $61=4^2+5\cdot 3^2$이다. 제외한 두 prime 중 $5=0^2+5\cdot 1^2$은 이 꼴이고 $2$는 그렇지 않다. 
+이다. 가령 $29=3^2+5\cdot 2^2$, $41=6^2+5\cdot 1^2$, $61=4^2+5\cdot 3^2$이다. 제외한 두 소수 중 $5=0^2+5\cdot 1^2$은 이 꼴이고 $2$는 그렇지 않다. 
 
 $\mathbb{K}$에서 split completely하는 나머지 prime은 $p\equiv 3,7\pmod{20}$인 것들이다. ([§이차체와 원분체, ⁋예시 10](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#ex10){: data-lid="awcp0" }) 이러한 $p$ 위에 있는 $\mathfrak{p}$는 principal이 아니므로 $\mathfrak{p}_2=(2,1+\sqrt{-5})$와 같은 class에 속하고, $\mathfrak{p}_2^2=(2)$이므로 $\mathfrak{p}\mathfrak{p}_2=(a+b\sqrt{-5})$의 꼴이다. $a^2+5b^2=2p$이므로 $a$와 $b$의 홀짝은 같고, $a=2x+y$, $b=y$로 두면 
 
@@ -106,13 +106,13 @@ $$x^2+xy+6y^2=\left(x+\frac{y}{2}\right)^2+23\left(\frac{y}{2}\right)^2$$
 
 이므로 위의 조건은 $p=x^2+23y^2$이 정수해를 갖는 것과도 동치이다. 가령 $59=6^2+23$이고 $101=3^2+23\cdot 2^2$이다. 
 
-$59\equiv 13\pmod{23}$이지만 $59$와 $13$은 [예시 5](#ex5){: data-lid="wpwmq" }에서 서로 다른 종류에 속한다. 즉 $p$를 $\lvert\Delta_\mathbb{K}\rvert$로 나눈 나머지로는 이들을 구별할 수 없고, 이는 다른 어떤 법을 사용하더라도 마찬가지이다. 
+$59\equiv 13\pmod{23}$이지만 $59$와 $13$은 [예시 5](#ex5){: data-lid="wpwmq" }에서 서로 다른 종류에 속한다. 즉 $p$를 $\lvert\Delta_\mathbb{K}\rvert$로 나눈 나머지로는 이들을 구별할 수 없고, 이는 다른 어떤 modulus를 사용하더라도 마찬가지이다. 
 
 ::: 명제 6
-$\mathbb{Q}$의 Galois extension $\mathbb{L}$과 양의 정수 $N$, 그리고 $(\mathbb{Z}/N\mathbb{Z})^\times$의 subset $A$가 주어졌다 하자. 유한히 많은 예외를 제외한 모든 prime $p$에 대하여 $p$가 $\mathbb{L}$에서 split completely하는 것과 $p\bmod N\in A$인 것이 동치라면, $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 특히 $\mathbb{L}/\mathbb{Q}$는 abelian extension이다. 
+$\mathbb{Q}$의 Galois extension $\mathbb{L}$과 양의 정수 $N$, 그리고 $(\mathbb{Z}/N\mathbb{Z})^\times$의 subset $A$가 주어졌다 하자. 유한히 많은 예외를 제외한 모든 소수 $p$에 대하여 $p$가 $\mathbb{L}$에서 split completely하는 것과 $p\bmod N\in A$인 것이 동치라면, $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 특히 $\mathbb{L}/\mathbb{Q}$는 abelian extension이다. 
 :::
 ::: 증명
-$\mathbb{L}\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 무한히 많고 ([§Zeta 함수와 L-함수, ⁋명제 13](/ko/math/algebraic_number_theory/zeta_and_l_functions#prop13){: data-lid="j2556" }), 이러한 $p$는 $\mathbb{L}$과 $\mathbb{Q}(\zeta_N)$에서 모두 split completely한다. $N\equiv 2\pmod{4}$라면 $N$을 $N/2$로 바꾸어도 $\mathbb{Q}(\zeta_N)$과 홀수 prime에 대한 조건은 달라지지 않으므로, $N\not\equiv 2\pmod{4}$라 해도 좋다. 그럼 유한 개를 제외한 이러한 $p$는 $p\equiv 1\pmod{N}$이고 ([§이차체와 원분체, ⁋따름정리 6](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#cor6){: data-lid="md30a" }), 따라서 $1\in A$이다. 그럼 유한히 많은 예외를 제외하고 $p\equiv 1\pmod{N}$인 모든 prime은 $\mathbb{L}$에서 split completely한다. 즉 $\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 유한 개를 제외하고 $\mathbb{L}$에서도 split completely하므로, [§Zeta 함수와 L-함수, ⁋따름정리 14](/ko/math/algebraic_number_theory/zeta_and_l_functions#cor14){: data-lid="3kwbt" }에 의하여 $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 
+$\mathbb{L}\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 무한히 많고 ([§Zeta 함수와 L-함수, ⁋명제 13](/ko/math/algebraic_number_theory/zeta_and_l_functions#prop13){: data-lid="j2556" }), 이러한 $p$는 $\mathbb{L}$과 $\mathbb{Q}(\zeta_N)$에서 모두 split completely한다. $N\equiv 2\pmod{4}$라면 $N$을 $N/2$로 바꾸어도 $\mathbb{Q}(\zeta_N)$과 홀수 소수에 대한 조건은 달라지지 않으므로, $N\not\equiv 2\pmod{4}$라 해도 좋다. 그럼 유한 개를 제외한 이러한 $p$는 $p\equiv 1\pmod{N}$이고 ([§이차체와 원분체, ⁋따름정리 6](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#cor6){: data-lid="md30a" }), 따라서 $1\in A$이다. 그럼 유한히 많은 예외를 제외하고 $p\equiv 1\pmod{N}$인 모든 prime은 $\mathbb{L}$에서 split completely한다. 즉 $\mathbb{Q}(\zeta_N)$에서 split completely하는 prime은 유한 개를 제외하고 $\mathbb{L}$에서도 split completely하므로, [§Zeta 함수와 L-함수, ⁋따름정리 14](/ko/math/algebraic_number_theory/zeta_and_l_functions#cor14){: data-lid="3kwbt" }에 의하여 $\mathbb{L}\subseteq \mathbb{Q}(\zeta_N)$이다. 
 :::
 
 $\mathbb{Q}(\sqrt{-23})$의 Hilbert class field는 $\mathbb{Q}$ 위에서의 Galois group이 $S_3$이므로, $p=x^2+xy+6y^2$이 정수해를 갖는지를 $p$에 대한 합동식으로 판정하는 것은 불가능하다. 이 경우 $\x^3-\x-1$의 $\mathbb{F}_p$에서의 해의 개수가 그 역할을 대신한다. 
@@ -193,7 +193,7 @@ $$\widetilde{\tau}^2(\sqrt{a})=\frac{-s\sqrt{17}}{s\sqrt{17}/\sqrt{a}}=-\sqrt{a}
 
 이다. 즉 $\widetilde{\tau}$의 order는 $4$이고, $[\mathbb{L}:\mathbb{K}]\leq 4$이므로 $\mathbb{L}/\mathbb{K}$는 $\widetilde{\tau}$로 생성되는 degree $4$의 cyclic extension이고, $h_\mathbb{K}^+=4$이므로 [명제 9](#prop9){: data-lid="ju0ve" }에 의하여 $\mathbb{L}=\mathbb{H}^+$이다. $\sqrt{2}$를 $\pm\sqrt{2}$ 중 어느 것으로 보내더라도 $a$의 image는 음수이므로 $\mathbb{H}$의 네 real place는 모두 $\mathbb{H}^+$에서 ramified이다. 
 
-$\mathbb{K}$에서 split completely하는 홀수 prime $p$를 생각하자. 모든 unit의 norm은 $1$이므로, $p$ 위에 있는 prime ideal이 totally positive generator를 갖는 것은 $p=x^2-34y^2$이 정수해를 갖는 것과, principal이지만 totally positive generator를 갖지 않는 것은 $-p=x^2-34y^2$이 정수해를 갖는 것과 동치이다. 위의 결과에 의하여 $2$가 법 $p$의 이차 비잉여라면 $p$와 $-p$는 모두 $x^2-34y^2$의 꼴이 아니다. $2$가 법 $p$의 이차 잉여라면 $s^2\equiv 2\pmod{p}$인 $s$를 택할 때, $-(5+2s)$가 이차 잉여인 경우 $p$가, 이차 비잉여인 경우 $-p$가 $x^2-34y^2$의 꼴이다. $p=3$은 첫째 경우이다. $p=47$이면 $s=7$로 둘 때 $-(5+2s)\equiv 28\equiv 13^2$이고 $47=9^2-34$이다. $p=127$이면 $s=16$으로 둘 때 $-(5+2s)\equiv 90$이 이차 비잉여이고 $-127=3^2-34\cdot 2^2$이다. 
+$\mathbb{K}$에서 split completely하는 홀수 소수 $p$를 생각하자. 모든 unit의 norm은 $1$이므로, $p$ 위에 있는 prime ideal이 totally positive generator를 갖는 것은 $p=x^2-34y^2$이 정수해를 갖는 것과, principal이지만 totally positive generator를 갖지 않는 것은 $-p=x^2-34y^2$이 정수해를 갖는 것과 동치이다. 위의 결과에 의하여 $2$가 modulo $p$의 이차 비잉여라면 $p$와 $-p$는 모두 $x^2-34y^2$의 꼴이 아니다. $2$가 modulo $p$의 이차 잉여라면 $s^2\equiv 2\pmod{p}$인 $s$를 택할 때, $-(5+2s)$가 이차 잉여인 경우 $p$가, 이차 비잉여인 경우 $-p$가 $x^2-34y^2$의 꼴이다. $p=3$은 첫째 경우이다. $p=47$이면 $s=7$로 둘 때 $-(5+2s)\equiv 28\equiv 13^2$이고 $47=9^2-34$이다. $p=127$이면 $s=16$으로 둘 때 $-(5+2s)\equiv 90$이 이차 비잉여이고 $-127=3^2-34\cdot 2^2$이다. 
 :::
 
 ---

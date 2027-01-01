@@ -95,7 +95,7 @@ $$\{1,5\}\leftrightarrow \mathbb{Q}(i),\qquad \{1,7\}\leftrightarrow \mathbb{Q}(
 
 이다. 임의의 두 subgroup의 교집합은 자명하고 곱은 전체이므로, 이는 임의의 두 quadratic subfield의 compositum이 $\mathbb{Q}(\zeta_{12})$이고 intersection이 $\mathbb{Q}$라는 것과 일치한다. 
 
-{% diagram Math/Algebraic_Number_Theory/Existence_Theorem-1.svg width="34.84em" alt="법 12에 대한 congruence subgroup과 class field의 대응" %}
+{% diagram Math/Algebraic_Number_Theory/Existence_Theorem-1.svg width="34.84em" alt="modulo 12에 대한 congruence subgroup과 class field의 대응" %}
 
 $\mathfrak{m}$ 대신 $(12)$를 사용하면 $-1$로 대표되는 원소 $11$이 모든 congruence subgroup에 포함되어야 하므로, $\mathbb{Q}$와 $\mathbb{Q}(\sqrt{3})$만이 $(12)$에 대한 상호법칙을 만족한다. 
 :::
@@ -162,23 +162,23 @@ $\mathbb{Q}$의 임의의 abelian extension $\mathbb{L}$은 적당한 $m$에 대
 
 Ray class field들의 compositum은 최소공배수에 대한 ray class field와 일치하지 않을 수 있다. 가령 $\mathbb{Q}((3))=\mathbb{Q}((4))=\mathbb{Q}$이지만 [예시 6](#ex6){: data-lid="jf70d" }에서 살펴본 것과 같이 $\mathbb{Q}((12))=\mathbb{Q}(\sqrt{3})$이다. 
 
-일반적인 $\mathbb{K}$에서도 $\zeta_m$은 $\mathbb{K}$의 ray class field의 일부를 만든다. $\mathfrak{m}_0=m\mathcal{O}_\mathbb{K}$이고 $\mathfrak{m}_\infty$가 $\mathbb{K}$의 모든 real place들의 집합이라 하자. $\alpha\in \mathbb{K}^{\mathfrak{m},1}$이라면 $\alpha$의 conjugate들도 모두 법 $m$으로 $1$과 합동이므로 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)\equiv 1\pmod{m}$이고, $N_{\mathbb{K}/\mathbb{Q}}(\alpha)>0$이다. 따라서 [§분해군과 Frobenius, ⁋명제 11](/ko/math/algebraic_number_theory/frobenius_elements#prop11){: data-lid="5uiwa" }의 둘째 결과에 의하여 $\mathbb{K}(\zeta_m)/\mathbb{K}$에 대한 $\alpha \mathcal{O}_\mathbb{K}$의 Artin symbol은 $1$이고, $\mathbb{K}(\zeta_m)\subseteq \mathbb{K}(\mathfrak{m})$이다. 
+일반적인 $\mathbb{K}$에서도 $\zeta_m$은 $\mathbb{K}$의 ray class field의 일부를 만든다. $\mathfrak{m}_0=m\mathcal{O}_\mathbb{K}$이고 $\mathfrak{m}_\infty$가 $\mathbb{K}$의 모든 real place들의 집합이라 하자. $\alpha\in \mathbb{K}^{\mathfrak{m},1}$이라면 $\alpha$의 conjugate들도 모두 modulo $m$으로 $1$과 합동이므로 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)\equiv 1\pmod{m}$이고, $N_{\mathbb{K}/\mathbb{Q}}(\alpha)>0$이다. 따라서 [§분해군과 Frobenius, ⁋명제 11](/ko/math/algebraic_number_theory/frobenius_elements#prop11){: data-lid="5uiwa" }의 둘째 결과에 의하여 $\mathbb{K}(\zeta_m)/\mathbb{K}$에 대한 $\alpha \mathcal{O}_\mathbb{K}$의 Artin symbol은 $1$이고, $\mathbb{K}(\zeta_m)\subseteq \mathbb{K}(\mathfrak{m})$이다. 
 
 ::: 예시 13
-$\mathbb{K}=\mathbb{Q}(i)$라 하자. $\mathcal{O}_\mathbb{K}=\mathbb{Z}[i]$는 PID이고 unit은 $\pm 1,\pm i$이다. 서로 다른 두 unit의 차의 absolute norm은 $2$ 또는 $4$이므로, $\mathfrak{N}(\mathfrak{m})>4$라면 이들은 법 $\mathfrak{m}$으로 서로 다르고 [§Ray class group, ⁋정리 5](/ko/math/algebraic_number_theory/ray_class_groups#thm5){: data-lid="txphu" }에 의하여 $h_\mathfrak{m}=\varphi(\mathfrak{m})/4$이다. 
+$\mathbb{K}=\mathbb{Q}(i)$라 하자. $\mathcal{O}_\mathbb{K}=\mathbb{Z}[i]$는 PID이고 unit은 $\pm 1,\pm i$이다. 서로 다른 두 unit의 차의 absolute norm은 $2$ 또는 $4$이므로, $\mathfrak{N}(\mathfrak{m})>4$라면 이들은 modulo $\mathfrak{m}$으로 서로 다르고 [§Ray class group, ⁋정리 5](/ko/math/algebraic_number_theory/ray_class_groups#thm5){: data-lid="txphu" }에 의하여 $h_\mathfrak{m}=\varphi(\mathfrak{m})/4$이다. 
 
 1. $\mathfrak{m}=(3)$이라 하자. $3$은 $\mathbb{K}$에서 inert이므로 $\varphi(\mathfrak{m})=8$이고 $h_\mathfrak{m}=2$이다. 위의 논의에 의하여 $\mathbb{K}(\zeta_3)\subseteq \mathbb{K}(\mathfrak{m})$이고 $[\mathbb{K}(\zeta_3):\mathbb{K}]=2$이므로 $\mathbb{K}((3))=\mathbb{K}(\zeta_3)=\mathbb{Q}(\zeta_{12})$이다. 
 2. $\mathfrak{m}=(4)$라 하면 $\varphi(\mathfrak{m})=8$이고 $h_\mathfrak{m}=2$이다. 그런데 $\zeta_4\in \mathbb{K}$이므로 위의 논의만으로는 $\mathbb{K}(\mathfrak{m})$을 얻을 수 없다. $\alpha=1+4\beta$, $\beta\in \mathbb{Z}[i]$라 하면 $\tr_{\mathbb{K}/\mathbb{Q}}(\beta)$는 짝수이므로 
 
     $$N_{\mathbb{K}/\mathbb{Q}}(\alpha)=1+4\tr_{\mathbb{K}/\mathbb{Q}}(\beta)+16N_{\mathbb{K}/\mathbb{Q}}(\beta)\equiv 1\pmod{8}$$
 
-    이다. $\mathbb{K}^{\mathfrak{m},1}$의 원소의 분모와 분자에 적당한 $\mathbb{Z}[i]$의 원소를 곱하면 분모, 따라서 분자 또한 법 $4$로 $1$과 합동이도록 할 수 있으므로, 이는 이러한 $\alpha$들의 비이다. 따라서 $\mathbb{K}(\zeta_8)/\mathbb{K}$에 대한 $\mathcal{P}_\mathbb{K}^\mathfrak{m}$의 원소의 Artin symbol은 모두 $1$이고, $\mathbb{K}((4))=\mathbb{Q}(\zeta_8)$이다. 
+    이다. $\mathbb{K}^{\mathfrak{m},1}$의 원소의 분모와 분자에 적당한 $\mathbb{Z}[i]$의 원소를 곱하면 분모, 따라서 분자 또한 modulo $4$로 $1$과 합동이도록 할 수 있으므로, 이는 이러한 $\alpha$들의 비이다. 따라서 $\mathbb{K}(\zeta_8)/\mathbb{K}$에 대한 $\mathcal{P}_\mathbb{K}^\mathfrak{m}$의 원소의 Artin symbol은 모두 $1$이고, $\mathbb{K}((4))=\mathbb{Q}(\zeta_8)$이다. 
 :::
 
 위의 두 예시에서 $\mathbb{K}(\mathfrak{m})$은 $\mathbb{Q}$의 abelian extension이고, 따라서 여기에서의 분해는 $\mathbb{Q}$ 위의 합동식으로 결정된다. 일반적으로는 그렇지 않다. 
 
 ::: 예시 14
-$\omega=\zeta_3$에 대하여 $\mathbb{K}=\mathbb{Q}(\omega)$이고 $\mathfrak{m}=(6)$이라 하자. $M_\mathbb{K}=2\sqrt{3}/\pi<2$이므로 $h_\mathbb{K}=1$이고 ([§Minkowski 이론과 class number, ⁋정리 7](/ko/math/algebraic_number_theory/minkowski_theory#thm7){: data-lid="9p8yv" }), unit은 여섯 개의 $\pm\omega^i$이다. $\lambda=1-\omega$라 하면 $(3)=(\lambda)^2$이고 $2$는 inert이므로 $\varphi(\mathfrak{m})=3\cdot 6=18$이다. 서로 다른 두 unit의 차의 absolute norm은 $1,3,4$ 중 하나이고 $\mathfrak{N}(\mathfrak{m})=36$이므로 unit들은 법 $6$으로 모두 다르고, $h_\mathfrak{m}=18/6=3$이다. 즉 $\mathbb{K}((6))$은 $\mathbb{K}$의 degree $3$ cyclic extension이다. 우리의 주장은 다음의 식
+$\omega=\zeta_3$에 대하여 $\mathbb{K}=\mathbb{Q}(\omega)$이고 $\mathfrak{m}=(6)$이라 하자. $M_\mathbb{K}=2\sqrt{3}/\pi<2$이므로 $h_\mathbb{K}=1$이고 ([§Minkowski 이론과 class number, ⁋정리 7](/ko/math/algebraic_number_theory/minkowski_theory#thm7){: data-lid="9p8yv" }), unit은 여섯 개의 $\pm\omega^i$이다. $\lambda=1-\omega$라 하면 $(3)=(\lambda)^2$이고 $2$는 inert이므로 $\varphi(\mathfrak{m})=3\cdot 6=18$이다. 서로 다른 두 unit의 차의 absolute norm은 $1,3,4$ 중 하나이고 $\mathfrak{N}(\mathfrak{m})=36$이므로 unit들은 modulo $6$으로 모두 다르고, $h_\mathfrak{m}=18/6=3$이다. 즉 $\mathbb{K}((6))$은 $\mathbb{K}$의 degree $3$ cyclic extension이다. 우리의 주장은 다음의 식
 
 $$\mathbb{K}((6))=\mathbb{K}(\sqrt[3]{2})$$
 
@@ -188,18 +188,18 @@ $\omega\in \mathbb{K}$이므로 적당한 $a\in \mathbb{K}^\times$에 대하여 
 
 $$a=\omega^i\lambda^j2^k,\qquad i,j,k\in\{0,1,2\}$$
 
-라 할 수 있다. 이제 $\alpha\equiv 1\pmod{6}$인 prime element $\alpha$에 대하여, $(\alpha)$는 $\mathbb{K}((6))$에서 split completely하므로 [§국소체의 확대, ⁋정리 13](/ko/math/algebraic_number_theory/extensions_of_local_fields#thm13){: data-lid="0fqzs" }의 둘째 결과에 의하여 $a$는 법 $\alpha$로 세제곱이다. 
+라 할 수 있다. 이제 $\alpha\equiv 1\pmod{6}$인 prime element $\alpha$에 대하여, $(\alpha)$는 $\mathbb{K}((6))$에서 split completely하므로 [§국소체의 확대, ⁋정리 13](/ko/math/algebraic_number_theory/extensions_of_local_fields#thm13){: data-lid="0fqzs" }의 둘째 결과에 의하여 $a$는 modulo $\alpha$로 세제곱이다. 
 
 $\alpha=1+6\omega$라 하면 $N_{\mathbb{K}/\mathbb{Q}}(\alpha)=1-6+36=31$이고 $\mathcal{O}_\mathbb{K}/(\alpha)\cong \mathbb{F}_{31}$에서 $\omega=5$, $\lambda=-4$이다. $x\in \mathbb{F}_{31}^\times$가 세제곱인 것은 $x^{10}=1$인 것과 동치이다. $2^{10}=1024=33\cdot 31+1$이므로 $2$와 $\lambda=-2^2$은 세제곱이고, $5^3=125=4\cdot 31+1$로부터 $5^{10}=5\neq 1$이므로 $\omega$는 세제곱이 아니다. 따라서 $i=0$이다. 
 
-$\alpha=-5$라 하면 이는 법 $6$으로 $1$과 합동이고, $5$는 $\mathbb{K}$에서 inert이므로 $\mathcal{O}_\mathbb{K}/(\alpha)\cong \mathbb{F}_{25}$이다. $x\in \mathbb{F}_{25}^\times$가 세제곱인 것은 $x^8=1$인 것과 동치이다. $2^8=16^2=1$이므로 $2$는 세제곱이다. 한편 $\lambda^2=1-2\omega+\omega^2=-3\omega$이므로 $\lambda^8=81\omega^4=\omega\neq 1$이고 $\lambda$는 세제곱이 아니다. 따라서 $j=0$이다. 그럼 $k\neq 0$이고, $\mathbb{K}(\sqrt[3]{4})=\mathbb{K}(\sqrt[3]{2})$이므로 원하는 결과를 얻는다. 
+$\alpha=-5$라 하면 이는 modulo $6$으로 $1$과 합동이고, $5$는 $\mathbb{K}$에서 inert이므로 $\mathcal{O}_\mathbb{K}/(\alpha)\cong \mathbb{F}_{25}$이다. $x\in \mathbb{F}_{25}^\times$가 세제곱인 것은 $x^8=1$인 것과 동치이다. $2^8=16^2=1$이므로 $2$는 세제곱이다. 한편 $\lambda^2=1-2\omega+\omega^2=-3\omega$이므로 $\lambda^8=81\omega^4=\omega\neq 1$이고 $\lambda$는 세제곱이 아니다. 따라서 $j=0$이다. 그럼 $k\neq 0$이고, $\mathbb{K}(\sqrt[3]{4})=\mathbb{K}(\sqrt[3]{2})$이므로 원하는 결과를 얻는다. 
 :::
 
-이제 [명제 10](#prop10){: data-lid="a1lbt" }의 둘째 결과를 적용하면 prime에 대한 구체적인 판정을 얻는다. Prime $p$가 $p\equiv 1\pmod{3}$을 만족한다 하면 $p$는 $\mathbb{Q}(\omega)$에서 두 prime ideal의 곱 $\mathfrak{p}\mathfrak{p}'$이고 $\mathcal{O}_\mathbb{K}/\mathfrak{p}\cong \mathbb{F}_p$이다. $2$가 법 $p$로 세제곱인 것은 $\mathfrak{p}$가 $\mathbb{K}(\sqrt[3]{2})$에서 split completely하는 것과 동치이고, [예시 14](#ex14){: data-lid="fmfbu" }에 의하여 이는 $\mathfrak{p}=(\alpha)$, $\alpha\equiv 1\pmod{6}$인 $\alpha$가 존재하는 것과 동치이다. $\alpha=a+6c\omega$, $a\equiv 1\pmod{6}$이라 하면 
+이제 [명제 10](#prop10){: data-lid="a1lbt" }의 둘째 결과를 적용하면 소수에 대한 구체적인 판정을 얻는다. 소수 $p$가 $p\equiv 1\pmod{3}$을 만족한다 하면 $p$는 $\mathbb{Q}(\omega)$에서 두 prime ideal의 곱 $\mathfrak{p}\mathfrak{p}'$이고 $\mathcal{O}_\mathbb{K}/\mathfrak{p}\cong \mathbb{F}_p$이다. $2$가 modulo $p$로 세제곱인 것은 $\mathfrak{p}$가 $\mathbb{K}(\sqrt[3]{2})$에서 split completely하는 것과 동치이고, [예시 14](#ex14){: data-lid="fmfbu" }에 의하여 이는 $\mathfrak{p}=(\alpha)$, $\alpha\equiv 1\pmod{6}$인 $\alpha$가 존재하는 것과 동치이다. $\alpha=a+6c\omega$, $a\equiv 1\pmod{6}$이라 하면 
 
 $$p=N_{\mathbb{K}/\mathbb{Q}}(\alpha)=a^2-6ac+36c^2=(a-3c)^2+27c^2$$
 
-이다. 거꾸로 $p=x^2+27y^2$이라면 $\alpha=x+3y\sqrt{-3}=(x+3y)+6y\omega$의 norm은 $p$이고, $p$가 홀수이며 $3$으로 나누어떨어지지 않으므로 $x+3y$는 $6$과 서로소이다. 즉 $\alpha$와 $-\alpha$ 중 하나가 법 $6$으로 $1$과 합동이다. 필요하다면 $\mathfrak{p}$와 $\mathfrak{p}'$을 바꾸어 다음의 동치
+이다. 거꾸로 $p=x^2+27y^2$이라면 $\alpha=x+3y\sqrt{-3}=(x+3y)+6y\omega$의 norm은 $p$이고, $p$가 홀수이며 $3$으로 나누어떨어지지 않으므로 $x+3y$는 $6$과 서로소이다. 즉 $\alpha$와 $-\alpha$ 중 하나가 modulo $6$으로 $1$과 합동이다. 필요하다면 $\mathfrak{p}$와 $\mathfrak{p}'$을 바꾸어 다음의 동치
 
 $$\text{$2$ is a cube modulo $p$}\iff p=x^2+27y^2\text{ for some $x,y\in \mathbb{Z}$}$$
 

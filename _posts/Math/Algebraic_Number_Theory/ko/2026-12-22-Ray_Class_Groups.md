@@ -14,7 +14,7 @@ weight: 12
 published: false
 ---
 
-$\mathbb{Q}(\zeta_n)/\mathbb{Q}$의 Artin symbol은 $n$과 서로소인 양의 정수 $a$에 대하여 $(a)$를 $\sigma_a$로 보낸다. ([§분해군과 Frobenius, ⁋명제 12](/ko/math/algebraic_number_theory/frobenius_elements#prop12){: data-lid="zq1ka" }) 따라서 그 kernel은 $a\equiv 1\pmod{n}$인 양의 유리수 $a$로 생성되는 fractional ideal들로 이루어지고, $n$과 서로소인 fractional ideal들의 group을 이 kernel로 나눈 것이 $(\mathbb{Z}/n\mathbb{Z})^\times$이다. 여기에는 $n$을 법으로 하는 합동식과 부호라는 두 종류의 조건이 함께 나타난다. 이번 글에서는 임의의 number field에서 이러한 조건을 하나의 대상으로 다루고, 그에 따른 class group을 정의하여 그 order를 계산한다. 
+$\mathbb{Q}(\zeta_n)/\mathbb{Q}$의 Artin symbol은 $n$과 서로소인 양의 정수 $a$에 대하여 $(a)$를 $\sigma_a$로 보낸다. ([§분해군과 Frobenius, ⁋명제 12](/ko/math/algebraic_number_theory/frobenius_elements#prop12){: data-lid="zq1ka" }) 따라서 그 kernel은 $a\equiv 1\pmod{n}$인 양의 유리수 $a$로 생성되는 fractional ideal들로 이루어지고, $n$과 서로소인 fractional ideal들의 group을 이 kernel로 나눈 것이 $(\mathbb{Z}/n\mathbb{Z})^\times$이다. 여기에는 modulo $n$에 대한 합동식과 부호라는 두 종류의 조건이 함께 나타난다. 이번 글에서는 임의의 number field에서 이러한 조건을 하나의 대상으로 다루고, 그에 따른 class group을 정의하여 그 order를 계산한다. 
 
 ## Modulus
 
@@ -98,7 +98,7 @@ $\mathcal{O}_\mathbb{K}^\times\subseteq \mathbb{K}^\mathfrak{m}$이고, $\mathca
 [명제 2](#prop2){: data-lid="lwb73" }에 의하여 $\mathbb{K}^\mathfrak{m}/\mathbb{K}^{\mathfrak{m},1}$은 order가 $2^{\lvert \mathfrak{m}_\infty\rvert}\varphi(\mathfrak{m}_0)$인 finite group이고, [§Minkowski 이론과 class number, ⁋정리 7](/ko/math/algebraic_number_theory/minkowski_theory#thm7){: data-lid="n6in5" }에 의하여 $\Cl(\mathbb{K})$ 또한 유한하다. 따라서 exact sequence로부터 나머지 주장을 얻는다. 
 :::
 
-즉 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\Cl(\mathbb{K})$를 $\mathfrak{m}$을 법으로 하는 합동식과 부호로 세분한 것이고, principal ideal의 generator가 unit만큼의 자유도를 가지므로 $\mathcal{O}_\mathbb{K}^\times$의 image만큼 그 크기가 줄어든다. 
+즉 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\Cl(\mathbb{K})$를 modulo $\mathfrak{m}$에 대한 합동식과 부호로 세분한 것이고, principal ideal의 generator가 unit만큼의 자유도를 가지므로 $\mathcal{O}_\mathbb{K}^\times$의 image만큼 그 크기가 줄어든다. 
 
 ::: 예시 6
 $\mathbb{K}=\mathbb{Q}$라 하고 $m$을 양의 정수라 하자. $h_\mathbb{Q}=1$이므로 [정리 5](#thm5){: data-lid="3ci09" }에 의하여 $\Cl_\mathfrak{m}(\mathbb{Q})$는 $\mathbb{Q}^\mathfrak{m}/\mathbb{Q}^{\mathfrak{m},1}$을 $-1$의 image로 생성되는 subgroup으로 나눈 것이다. 
@@ -110,17 +110,17 @@ $\mathbb{K}=\mathbb{Q}$라 하고 $m$을 양의 정수라 하자. $h_\mathbb{Q}=
     을 정의한다. 이는 $m$과 서로소인 양의 정수 $a$에 대하여 $(a)$의 class를 $a$로 보낸다. 
 2. $\mathfrak{m}=(m)$이라 하면 $\mathbb{Q}^\mathfrak{m}/\mathbb{Q}^{\mathfrak{m},1}\cong(\mathbb{Z}/m\mathbb{Z})^\times$이고 $\Cl_{(m)}(\mathbb{Q})\cong(\mathbb{Z}/m\mathbb{Z})^\times/\{\pm 1\}$이다. 이 경우 $(a)=(-a)$이므로 $a$와 $-a$를 구별할 수 없다. 
 
-첫째 결과에 의하여 법 $m$에 대한 Dirichlet character는 $\Cl_{(m)\infty}(\mathbb{Q})$에서 $\mathbb{C}^\times$로의 homomorphism과 같은 것이다. 
+첫째 결과에 의하여 modulo $m$에 대한 Dirichlet character는 $\Cl_{(m)\infty}(\mathbb{Q})$에서 $\mathbb{C}^\times$로의 homomorphism과 같은 것이다. 
 :::
 
 ::: 예시 7
 Imaginary quadratic field에는 real place가 없으므로 $\mathfrak{m}=\mathfrak{m}_0$이고, unit group은 유한하다. 
 
-1. $\mathbb{K}=\mathbb{Q}(i)$이고 $\mathfrak{m}=(1+i)^3$이라 하자. $\mathfrak{N}(\mathfrak{m})=8$이므로 $\varphi(\mathfrak{m})=4$이다. $1-(-1)=2$는 $(1+i)^3$으로 나누어떨어지지 않고 $1-(\pm i)$는 $(1+i)^2$으로도 나누어떨어지지 않으므로 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}=1$이고, 따라서 $h_\mathfrak{m}=1\cdot 4/4=1$이다. 이는 $2$와 서로소인 $\mathbb{Z}[i]$의 임의의 ideal이 법 $(1+i)^3$으로 $1$과 합동인 generator를 유일하게 갖는다는 것을 의미한다. 다음 그림에서 색칠한 점들이 법 $(1+i)^3$으로 $1$과 합동인 원소들이고, $\alpha=3+2i$이다. 
+1. $\mathbb{K}=\mathbb{Q}(i)$이고 $\mathfrak{m}=(1+i)^3$이라 하자. $\mathfrak{N}(\mathfrak{m})=8$이므로 $\varphi(\mathfrak{m})=4$이다. $1-(-1)=2$는 $(1+i)^3$으로 나누어떨어지지 않고 $1-(\pm i)$는 $(1+i)^2$으로도 나누어떨어지지 않으므로 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}=1$이고, 따라서 $h_\mathfrak{m}=1\cdot 4/4=1$이다. 이는 $2$와 서로소인 $\mathbb{Z}[i]$의 임의의 ideal이 modulo $(1+i)^3$으로 $1$과 합동인 generator를 유일하게 갖는다는 것을 의미한다. 다음 그림에서 색칠한 점들이 modulo $(1+i)^3$으로 $1$과 합동인 원소들이고, $\alpha=3+2i$이다. 
 
-    {% diagram Math/Algebraic_Number_Theory/Ray_Class_Groups-1.svg width="23.10em" alt="법 (1+i)^3으로 1과 합동인 Gauss 정수" %}
+    {% diagram Math/Algebraic_Number_Theory/Ray_Class_Groups-1.svg width="23.10em" alt="modulo (1+i)^3으로 1과 합동인 Gauss 정수" %}
 
-2. $\mathbb{K}=\mathbb{Q}(\sqrt{-5})$이고 $\mathfrak{m}=(2)$라 하자. $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이므로 $\varphi(\mathfrak{m})=4\cdot\frac{1}{2}=2$이고, $(\mathcal{O}_\mathbb{K}/2\mathcal{O}_\mathbb{K})^\times$는 $1$과 $\sqrt{-5}$의 class로 이루어진다. $-1\equiv 1\pmod{2}$이므로 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}=\mathcal{O}_\mathbb{K}^\times$이고 $h_\mathfrak{m}=2\cdot 2=4$이다. $\mathfrak{p}_3=(3,1+\sqrt{-5})$의 class의 order를 구하자. $2-\sqrt{-5}=3-(1+\sqrt{-5})$는 $\mathfrak{p}_3$의 원소이고 norm이 $9$이며 $3$으로 나누어떨어지지 않으므로 $\mathfrak{p}_3^2=(2-\sqrt{-5})$이다. 이 ideal의 generator는 $\pm(2-\sqrt{-5})$뿐이고 이들은 모두 법 $2$로 $\sqrt{-5}$와 합동이므로, $\mathfrak{p}_3^2$의 class는 자명하지 않다. 따라서 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\mathfrak{p}_3$의 class로 생성되는 order $4$의 cyclic group이다. 즉 [정리 5](#thm5){: data-lid="n6hsh" }에서 $\Cl_\mathfrak{m}(\mathbb{K})$는 일반적으로 $\Cl(\mathbb{K})$와 kernel의 곱으로 분해되지 않는다. 
+2. $\mathbb{K}=\mathbb{Q}(\sqrt{-5})$이고 $\mathfrak{m}=(2)$라 하자. $2\mathcal{O}_\mathbb{K}=\mathfrak{p}_2^2$이므로 $\varphi(\mathfrak{m})=4\cdot\frac{1}{2}=2$이고, $(\mathcal{O}_\mathbb{K}/2\mathcal{O}_\mathbb{K})^\times$는 $1$과 $\sqrt{-5}$의 class로 이루어진다. $-1\equiv 1\pmod{2}$이므로 $\mathcal{O}_\mathbb{K}^{\mathfrak{m},1}=\mathcal{O}_\mathbb{K}^\times$이고 $h_\mathfrak{m}=2\cdot 2=4$이다. $\mathfrak{p}_3=(3,1+\sqrt{-5})$의 class의 order를 구하자. $2-\sqrt{-5}=3-(1+\sqrt{-5})$는 $\mathfrak{p}_3$의 원소이고 norm이 $9$이며 $3$으로 나누어떨어지지 않으므로 $\mathfrak{p}_3^2=(2-\sqrt{-5})$이다. 이 ideal의 generator는 $\pm(2-\sqrt{-5})$뿐이고 이들은 모두 modulo $2$로 $\sqrt{-5}$와 합동이므로, $\mathfrak{p}_3^2$의 class는 자명하지 않다. 따라서 $\Cl_\mathfrak{m}(\mathbb{K})$는 $\mathfrak{p}_3$의 class로 생성되는 order $4$의 cyclic group이다. 즉 [정리 5](#thm5){: data-lid="n6hsh" }에서 $\Cl_\mathfrak{m}(\mathbb{K})$는 일반적으로 $\Cl(\mathbb{K})$와 kernel의 곱으로 분해되지 않는다. 
 :::
 
 ## Narrow class group

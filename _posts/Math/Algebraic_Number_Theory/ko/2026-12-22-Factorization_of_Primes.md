@@ -14,7 +14,7 @@ weight: 3
 published: false
 ---
 
-$\mathbb{Z}$의 prime $p$는 $\mathbb{Z}[i]$에서 $p=2$이면 한 prime element의 제곱의 unit배가 되고, $p\equiv 3\pmod{4}$이면 그대로 prime element로 남으며, $p\equiv 1\pmod{4}$이면 서로 다른 두 prime element의 곱이 된다. ([\[정수론\] §가우스 정수와 두 제곱수의 합, ⁋정리 6](/ko/math/number_theory/gaussian_integers#thm6){: data-lid="t9j2k" }) 일반적인 number field $\mathbb{K}$에서는 원소 대신 ideal $p\mathcal{O}_\mathbb{K}$를 분해해야 하고, 이번 글에서는 이 분해가 어떠한 모양을 갖는지, 그리고 이를 어떻게 계산하는지를 살펴본다. 
+$\mathbb{Z}$의 소수 $p$는 $\mathbb{Z}[i]$에서 $p=2$이면 한 prime element의 제곱의 unit배가 되고, $p\equiv 3\pmod{4}$이면 그대로 prime element로 남으며, $p\equiv 1\pmod{4}$이면 서로 다른 두 prime element의 곱이 된다. ([\[정수론\] §가우스 정수와 두 제곱수의 합, ⁋정리 6](/ko/math/number_theory/gaussian_integers#thm6){: data-lid="t9j2k" }) 일반적인 number field $\mathbb{K}$에서는 원소 대신 ideal $p\mathcal{O}_\mathbb{K}$를 분해해야 하고, 이번 글에서는 이 분해가 어떠한 모양을 갖는지, 그리고 이를 어떻게 계산하는지를 살펴본다. 
 
 이 글의 결과들은 뒤에서 $\mathbb{Z}$가 아닌 ring에 대해서도 사용되므로, 우리는 이 글 전체에서 Dedekind domain $A$와 $\mathbb{K}=\Frac(A)$, degree $n$의 finite separable extension $\mathbb{L}/\mathbb{K}$, 그리고 $\mathbb{L}$에서의 $A$의 integral closure $B$를 고정한다. 그럼 [§수체와 정수환, ⁋정리 9](/ko/math/algebraic_number_theory/number_fields#thm9){: data-lid="hdxsm" }에 의하여 $B$ 또한 Dedekind domain이고, [§수체와 정수환, ⁋정리 8](/ko/math/algebraic_number_theory/number_fields#thm8){: data-lid="441cw" }에 의하여 finitely generated $A$-module이다. 
 
@@ -165,7 +165,7 @@ $$\x^3-\x-1=(\x-3)(\x-10)^2$$
 [정리 5](#thm5){: data-lid="gy7zu" }의 가정을 만족하는 $\theta$가 항상 존재하는 것은 아니다. $k[\x]$에서 주어진 degree를 갖는 monic irreducible polynomial의 개수가 제한되어 있기 때문이다. Number field $\mathbb{K}$의 ring of integers가 적당한 $\theta$에 대하여 $\mathcal{O}_\mathbb{K}=\mathbb{Z}[\theta]$의 꼴이라면 $1,\theta,\ldots,\theta^{n-1}$을 $\mathbb{K}$의 *power basis*라 부르자. 
 
 ::: 따름정리 8
-Number field $\mathbb{K}$와 prime $p$, 그리고 자연수 $d$에 대하여, $p$ 위에 있는 residue degree $d$의 prime ideal의 개수가 $\mathbb{F}_p[\x]$의 degree $d$ monic irreducible polynomial의 개수보다 크다 하자. 그럼 $\mathbb{K}=\mathbb{Q}(\theta)$를 만족하는 임의의 $\theta\in \mathcal{O}_\mathbb{K}$에 대하여 $p$는 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\theta]]$를 나눈다. 특히 $\mathbb{K}$는 power basis를 갖지 않는다. 
+Number field $\mathbb{K}$와 소수 $p$, 그리고 자연수 $d$에 대하여, $p$ 위에 있는 residue degree $d$의 prime ideal의 개수가 $\mathbb{F}_p[\x]$의 degree $d$ monic irreducible polynomial의 개수보다 크다 하자. 그럼 $\mathbb{K}=\mathbb{Q}(\theta)$를 만족하는 임의의 $\theta\in \mathcal{O}_\mathbb{K}$에 대하여 $p$는 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\theta]]$를 나눈다. 특히 $\mathbb{K}$는 power basis를 갖지 않는다. 
 :::
 ::: 증명
 만일 $p$가 $[\mathcal{O}_\mathbb{K}:\mathbb{Z}[\theta]]$를 나누지 않는다면 [정리 5](#thm5){: data-lid="1whhq" }에 의하여 $p$ 위에 있는 residue degree $d$의 서로 다른 prime ideal들은 $\mathbb{F}_p[\x]$의 서로 다른 degree $d$ monic irreducible polynomial들에 대응되므로 가정에 모순이다. 

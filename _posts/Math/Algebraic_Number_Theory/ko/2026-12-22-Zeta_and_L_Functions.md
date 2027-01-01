@@ -14,7 +14,7 @@ weight: 11
 published: false
 ---
 
-급수 $\sum_{n\geq 1}n^{-1}$은 발산한다. Euler는 이 급수를 형식적으로 모든 prime $p$에 대한 $(1-p^{-1})^{-1}$들의 곱으로 나타낼 수 있다는 것으로부터 prime이 무한히 많을 뿐 아니라 $\sum_pp^{-1}$ 또한 발산한다는 것을 알아내었다. 이번 글에서는 이 논증을 number field의 prime ideal로 확장한다. 이를 통해 특정한 방식으로 분해되는 prime ideal이 전체에서 차지하는 비율을 계산할 수 있고, 특히 Galois extension은 그 안에서 split completely하는 prime ideal들의 집합으로 결정된다는 것을 알게 된다. 
+급수 $\sum_{n\geq 1}n^{-1}$은 발산한다. Euler는 이 급수를 형식적으로 모든 소수 $p$에 대한 $(1-p^{-1})^{-1}$들의 곱으로 나타낼 수 있다는 것으로부터 소수가 무한히 많을 뿐 아니라 $\sum_pp^{-1}$ 또한 발산한다는 것을 알아내었다. 이번 글에서는 이 논증을 number field의 prime ideal로 확장한다. 이를 통해 특정한 방식으로 분해되는 prime ideal이 전체에서 차지하는 비율을 계산할 수 있고, 특히 Galois extension은 그 안에서 split completely하는 prime ideal들의 집합으로 결정된다는 것을 알게 된다. 
 
 ## Dedekind zeta function
 
@@ -40,7 +40,7 @@ $\sigma>1$을 실수라 하고 $n=[\mathbb{K}:\mathbb{Q}]$라 하자. $x>0$에 �
 
 $$\prod_{\mathfrak{N}(\mathfrak{p})\leq x}\left(1-\frac{1}{\mathfrak{N}(\mathfrak{p})^\sigma}\right)^{-1}=\sum_{\mathfrak{a}\in J_x}\frac{1}{\mathfrak{N}(\mathfrak{a})^\sigma}\tag{1}$$
 
-이다. 각각의 prime $p$ 위에는 많아야 $n$개의 prime ideal이 있고 이들의 absolute norm은 $p$ 이상이므로, 좌변은 
+이다. 각각의 소수 $p$ 위에는 많아야 $n$개의 prime ideal이 있고 이들의 absolute norm은 $p$ 이상이므로, 좌변은 
 
 $$\prod_{p\leq x}\left(1-\frac{1}{p^\sigma}\right)^{-n}\leq\left(\sum_{m\geq 1}\frac{1}{m^\sigma}\right)^n$$
 
@@ -75,7 +75,7 @@ $$\frac{2^{r_1}(2\pi)^{r_2}h_\mathbb{K}R_\mathbb{K}}{\lvert\mu_\mathbb{K}\rvert\
 
 ## Dirichlet L-function
 
-양의 정수 $m$에 대하여, group homomorphism $\chi:(\mathbb{Z}/m\mathbb{Z})^\times\rightarrow \mathbb{C}^\times$를 법 $m$에 대한 *Dirichlet character*라 부른다. 정수 $a$가 $m$과 서로소이면 $\chi(a)=\chi(a\bmod m)$, 그렇지 않으면 $\chi(a)=0$으로 두어 $\chi$를 $\mathbb{Z}$에서 정의된 함수로 본다. 그럼 임의의 정수 $a,b$에 대하여 $\chi(ab)=\chi(a)\chi(b)$이다. $(\mathbb{Z}/m\mathbb{Z})^\times$ 위에서 항상 $1$인 Dirichlet character를 $\chi_0$으로 적자. 
+양의 정수 $m$에 대하여, group homomorphism $\chi:(\mathbb{Z}/m\mathbb{Z})^\times\rightarrow \mathbb{C}^\times$를 modulo $m$에 대한 *Dirichlet character*라 부른다. 정수 $a$가 $m$과 서로소이면 $\chi(a)=\chi(a\bmod m)$, 그렇지 않으면 $\chi(a)=0$으로 두어 $\chi$를 $\mathbb{Z}$에서 정의된 함수로 본다. 그럼 임의의 정수 $a,b$에 대하여 $\chi(ab)=\chi(a)\chi(b)$이다. $(\mathbb{Z}/m\mathbb{Z})^\times$ 위에서 항상 $1$인 Dirichlet character를 $\chi_0$으로 적자. 
 
 Dirichlet character를 다루기 위해 일반적인 finite abelian group $G$를 생각하고, group homomorphism $G\rightarrow \mathbb{C}^\times$들이 곱셈에 대해 이루는 group을 $\widehat{G}$라 하자. 
 
@@ -95,7 +95,7 @@ Finite abelian group $G$에 대하여 다음이 성립한다.
 :::
 
 ::: 정의 5
-법 $m$에 대한 Dirichlet character $\chi$의 *Dirichlet $L$-function*은 $\Real(s)>1$에서 
+Modulo $m$에 대한 Dirichlet character $\chi$의 *Dirichlet $L$-function*은 $\Real(s)>1$에서 
 
 $$L(s,\chi)=\sum_{n=1}^\infty\frac{\chi(n)}{n^s}$$
 
@@ -116,7 +116,7 @@ $$L(s,\chi_0)=\zeta(s)\prod_{p\mid m}\left(1-\frac{1}{p^s}\right)\tag{3}$$
 다음이 성립한다. 
 
 1. $\zeta(s)$는 $\Real(s)>0$에서 정의된 유리형함수로 확장되고, 그 극은 $s=1$에서의 residue가 $1$인 단순극 하나뿐이다. 
-2. 법 $m$에 대한 Dirichlet character $\chi\neq\chi_0$에 대하여, $\sum_n\chi(n)n^{-s}$은 $\Real(s)>0$에서 수렴하고 이 영역에서 holomorphic이다. 
+2. Modulo $m$에 대한 Dirichlet character $\chi\neq\chi_0$에 대하여, $\sum_n\chi(n)n^{-s}$은 $\Real(s)>0$에서 수렴하고 이 영역에서 holomorphic이다. 
 :::
 ::: 증명
 1. $\Real(s)>1$이라면 $\frac{1}{s-1}=\int_1^\infty x^{-s}\dd{x}$이므로 
@@ -138,10 +138,10 @@ $$L(s,\chi_0)=\zeta(s)\prod_{p\mid m}\left(1-\frac{1}{p^s}\right)\tag{3}$$
 증명에서 얻은 식은 $L(1,\chi)$의 값을 어림하는 데에도 유용하며, 이는 아래의 [예시 10](#ex10){: data-lid="w7cos" }에서 사용한다. 이제 다음이 이번 글에서 필요한 핵심적인 결과이다. 
 
 ::: 정리 7
-법 $m$에 대한 Dirichlet character $\chi\neq \chi_0$에 대하여 $L(1,\chi)\neq 0$이다. 
+Modulo $m$에 대한 Dirichlet character $\chi\neq \chi_0$에 대하여 $L(1,\chi)\neq 0$이다. 
 :::
 ::: 증명
-$G=(\mathbb{Z}/m\mathbb{Z})^\times$라 하고, 모든 $\chi\in\widehat{G}$에 대한 곱 $F(s)=\prod_\chi L(s,\chi)$를 생각하자. 어떤 $\chi\neq\chi_0$에 대하여 $L(1,\chi)=0$이면 $L(s,\chi_0)$의 단순극이 상쇄되어 $F(s)$는 $\Real(s)>0$에서 holomorphic이 된다. 우리는 이것이 $F(s)$를 나타내는 급수의 계수가 음이 아니라는 것과 모순임을 보인다. $p\nmid m$인 prime $p$의 $G$에서의 order를 $f_p$라 하고 $g_p=\varphi(m)/f_p$라 하면, [보조정리 4](#lem4){: data-lid="6sy9v" }의 넷째 결과에 의하여 
+$G=(\mathbb{Z}/m\mathbb{Z})^\times$라 하고, 모든 $\chi\in\widehat{G}$에 대한 곱 $F(s)=\prod_\chi L(s,\chi)$를 생각하자. 어떤 $\chi\neq\chi_0$에 대하여 $L(1,\chi)=0$이면 $L(s,\chi_0)$의 단순극이 상쇄되어 $F(s)$는 $\Real(s)>0$에서 holomorphic이 된다. 우리는 이것이 $F(s)$를 나타내는 급수의 계수가 음이 아니라는 것과 모순임을 보인다. $p\nmid m$인 소수 $p$의 $G$에서의 order를 $f_p$라 하고 $g_p=\varphi(m)/f_p$라 하면, [보조정리 4](#lem4){: data-lid="6sy9v" }의 넷째 결과에 의하여 
 
 $$\prod_{\chi\in\widehat{G}}(1-\chi(p)\x)=\prod_{\zeta^{f_p}=1}(1-\zeta\x)^{g_p}=(1-\x^{f_p})^{g_p}\tag{5}$$
 
@@ -167,12 +167,12 @@ $$\sum_{n=1}^\infty\frac{a_n}{n^{1/\varphi(m)}}\geq\sum_{\gcd(k,m)=1}\frac{1}{k}
 ::: 명제 8
 $\Real(s)>1$에서 다음이 성립한다. 
 
-1. $\mathbb{K}=\mathbb{Q}(\zeta_m)$이라 하면, 법 $m$에 대한 모든 Dirichlet character $\chi$에 대한 곱으로서 
+1. $\mathbb{K}=\mathbb{Q}(\zeta_m)$이라 하면, modulo $m$에 대한 모든 Dirichlet character $\chi$에 대한 곱으로서 
 
     $$\zeta_\mathbb{K}(s)=\prod_{\mathfrak{p}\mid m}\left(1-\frac{1}{\mathfrak{N}(\mathfrak{p})^s}\right)^{-1}\prod_\chi L(s,\chi)$$
 
     이다. 여기서 $\mathfrak{p}\mid m$은 $\mathfrak{p}$가 $m$의 소인수 위에 있는 prime ideal이라는 뜻이다. 
-2. $\mathbb{K}$가 quadratic field이고 $D=\lvert\Delta_\mathbb{K}\rvert$라 하면, prime $p$에 대하여 $\chi_\mathbb{K}(p)$의 값을 갖는 법 $D$에 대한 Dirichlet character $\chi_\mathbb{K}$가 존재하고 $\zeta_\mathbb{K}(s)=\zeta(s)L(s,\chi_\mathbb{K})$이다. 
+2. $\mathbb{K}$가 quadratic field이고 $D=\lvert\Delta_\mathbb{K}\rvert$라 하면, 소수 $p$에 대하여 $\chi_\mathbb{K}(p)$의 값을 갖는 modulo $D$에 대한 Dirichlet character $\chi_\mathbb{K}$가 존재하고 $\zeta_\mathbb{K}(s)=\zeta(s)L(s,\chi_\mathbb{K})$이다. 
 :::
 ::: 증명
 1. $p\nmid m$이라면 [§이차체와 원분체, ⁋정리 5](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm5){: data-lid="itunp" }에 의하여 $p$ 위에는 absolute norm이 $p^{f_p}$인 $g_p$개의 prime ideal이 있다. 따라서 이들에 대한 Euler product의 인수는 식 (5)에 $\x=p^{-s}$을 대입한 것의 역수이다. $p\mid m$인 경우 모든 $\chi$에 대하여 $\chi(p)=0$이다. 
@@ -241,10 +241,10 @@ $$\delta(S)=\lim_{s\rightarrow 1^+}\frac{\sum_{\mathfrak{p}\in S}\mathfrak{N}(\m
 식 (6)에 의하여 모든 prime ideal의 집합의 density는 $1$이고, finite set의 density는 $0$이다. 따라서 density가 $0$이 아닌 집합은 무한집합이다. 또, 서로소인 두 집합의 density가 존재한다면 이들의 합집합의 density는 그 합이고, density가 $0$인 집합을 더하거나 빼는 것은 density를 바꾸지 않는다. 특히 $f(\mathfrak{p}\mid p)\geq 2$인 $\mathfrak{p}$들의 집합은 $\sum_\mathfrak{p}\mathfrak{N}(\mathfrak{p})^{-s}\leq [\mathbb{K}:\mathbb{Q}]\sum_pp^{-2}$이므로 density가 $0$이다. 
 
 ::: 정리 12 (Dirichlet)
-양의 정수 $m$과 서로소인 정수 $a$에 대하여, $p\equiv a\pmod{m}$인 prime $p$들의 집합의 Dirichlet density는 $1/\varphi(m)$이다. 특히 이러한 prime은 무한히 많다. 
+양의 정수 $m$과 서로소인 정수 $a$에 대하여, $p\equiv a\pmod{m}$인 소수 $p$들의 집합의 Dirichlet density는 $1/\varphi(m)$이다. 특히 이러한 소수는 무한히 많다. 
 :::
 ::: 증명
-법 $m$에 대한 Dirichlet character $\chi$에 대하여, 식 (6)을 얻을 때와 같은 방식으로 실수 $s>1$에 대하여 $\log L(s,\chi)=\sum_p\chi(p)p^{-s}+O(1)$이다. 여기에 $\chi(a)^{-1}$을 곱하고 모든 $\chi$에 대해 더하면, [보조정리 4](#lem4){: data-lid="u71cl" }의 둘째 결과를 $pa^{-1}\in(\mathbb{Z}/m\mathbb{Z})^\times$에 적용하여 
+Modulo $m$에 대한 Dirichlet character $\chi$에 대하여, 식 (6)을 얻을 때와 같은 방식으로 실수 $s>1$에 대하여 $\log L(s,\chi)=\sum_p\chi(p)p^{-s}+O(1)$이다. 여기에 $\chi(a)^{-1}$을 곱하고 모든 $\chi$에 대해 더하면, [보조정리 4](#lem4){: data-lid="u71cl" }의 둘째 결과를 $pa^{-1}\in(\mathbb{Z}/m\mathbb{Z})^\times$에 적용하여 
 
 $$\sum_\chi\chi(a)^{-1}\log L(s,\chi)=\sum_p\left(\sum_\chi\chi(pa^{-1})\right)\frac{1}{p^s}+O(1)=\varphi(m)\sum_{p\equiv a}\frac{1}{p^s}+O(1)$$
 

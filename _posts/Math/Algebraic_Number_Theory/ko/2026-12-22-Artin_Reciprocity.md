@@ -14,7 +14,7 @@ weight: 13
 published: false
 ---
 
-Quadratic field $\mathbb{K}$에서 prime $p$가 split completely하는지는 $p$를 $\lvert\Delta_\mathbb{K}\rvert$로 나눈 나머지에만 의존한다. ([§이차체와 원분체, ⁋정리 9](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm9){: data-lid="gkhr4" }) 앞선 글의 언어로 표현하면, 이는 $p$의 분해가 $\mathbb{Q}$의 어떤 ray class group에서의 $(p)$의 class로 결정된다는 것이다. 이번 글에서 다룰 Artin 상호법칙은 임의의 number field $\mathbb{K}$와 그 abelian extension $\mathbb{L}$에 대하여 같은 결과가 성립한다는 것이며, 더 나아가 $\Gal(\mathbb{L}/\mathbb{K})$를 $\mathbb{K}$의 ray class group의 quotient로 나타내어 준다. 
+Quadratic field $\mathbb{K}$에서 소수 $p$가 split completely하는지는 $p$를 $\lvert\Delta_\mathbb{K}\rvert$로 나눈 나머지에만 의존한다. ([§이차체와 원분체, ⁋정리 9](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm9){: data-lid="gkhr4" }) 앞선 글의 언어로 표현하면, 이는 $p$의 분해가 $\mathbb{Q}$의 어떤 ray class group에서의 $(p)$의 class로 결정된다는 것이다. 이번 글에서 다룰 Artin 상호법칙은 임의의 number field $\mathbb{K}$와 그 abelian extension $\mathbb{L}$에 대하여 같은 결과가 성립한다는 것이며, 더 나아가 $\Gal(\mathbb{L}/\mathbb{K})$를 $\mathbb{K}$의 ray class group의 quotient로 나타내어 준다. 
 
 ## Artin map
 
@@ -130,11 +130,11 @@ $\mathbb{Q}(\sqrt{-19})$의 class number는 $1$이므로 ([§Minkowski 이론과
 
 [§이차체와 원분체, ⁋정리 9](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm9){: data-lid="c7rcp" } 이후에서 우리는 $\mathbb{Q}(\sqrt{q^\ast})$이 $\mathbb{Q}(\zeta_q)$에 포함된다는 것으로부터 이차 상호법칙을 얻었다. [정리 2](#thm2){: data-lid="jc73r" }를 사용하면 $\mathbb{Q}(\sqrt{q^\ast})$에서 ramified인 place가 무엇인지만으로 같은 결과를 얻는다. 
 
-$q$가 홀수 prime이고 $q^\ast=(-1)^{(q-1)/2}q$라 하자. $\mathbb{L}=\mathbb{Q}(\sqrt{q^\ast})$의 discriminant는 $q^\ast$이므로 $\mathbb{L}$에서 ramified인 prime은 $q$뿐이고, [정리 2](#thm2){: data-lid="tny3o" }에 의하여 적당한 $k\geq 1$에 대하여 $\mathbb{L}/\mathbb{Q}$는 $(q^k)\infty$에 대한 상호법칙을 만족한다. 따라서 Artin map은 surjective homomorphism
+$q$가 홀수 소수이고 $q^\ast=(-1)^{(q-1)/2}q$라 하자. $\mathbb{L}=\mathbb{Q}(\sqrt{q^\ast})$의 discriminant는 $q^\ast$이므로 $\mathbb{L}$에서 ramified인 prime은 $q$뿐이고, [정리 2](#thm2){: data-lid="tny3o" }에 의하여 적당한 $k\geq 1$에 대하여 $\mathbb{L}/\mathbb{Q}$는 $(q^k)\infty$에 대한 상호법칙을 만족한다. 따라서 Artin map은 surjective homomorphism
 
 $$(\mathbb{Z}/q^k\mathbb{Z})^\times\cong\Cl_{(q^k)\infty}(\mathbb{Q})\rightarrow\{\pm 1\}$$
 
-을 정의하고, 이는 $q$와 다른 홀수 prime $p$를 $\chi_\mathbb{L}(p)=(q^\ast/p)$로 보낸다. 그런데 $(\mathbb{Z}/q^k\mathbb{Z})^\times$는 cyclic group이므로 ([\[정수론\] §원시근, ⁋정리 11](/ko/math/number_theory/primitive_roots#thm11){: data-lid="ltprx" }) $\{\pm 1\}$로의 surjective homomorphism은 하나뿐이고, $a\mapsto(a/q)$가 그러한 homomorphism이다. 따라서 
+을 정의하고, 이는 $q$와 다른 홀수 소수 $p$를 $\chi_\mathbb{L}(p)=(q^\ast/p)$로 보낸다. 그런데 $(\mathbb{Z}/q^k\mathbb{Z})^\times$는 cyclic group이므로 ([\[정수론\] §원시근, ⁋정리 11](/ko/math/number_theory/primitive_roots#thm11){: data-lid="ltprx" }) $\{\pm 1\}$로의 surjective homomorphism은 하나뿐이고, $a\mapsto(a/q)$가 그러한 homomorphism이다. 따라서 
 
 $$\left(\frac{q^\ast}{p}\right)=\left(\frac{p}{q}\right)$$
 
@@ -144,7 +144,7 @@ $$\left(\frac{q^\ast}{p}\right)=\left(\frac{p}{q}\right)$$
 
 $$(\mathbb{Z}/2^k\mathbb{Z})^\times/\{\pm 1\}\cong\Cl_{(2^k)}(\mathbb{Q})\rightarrow\{\pm 1\}$$
 
-을 정의한다. 임의의 $j\geq 0$에 대하여 $5^{2^j}-1$을 나누는 $2$의 가장 큰 거듭제곱은 $2^{j+2}$이므로 $5$의 $(\mathbb{Z}/2^k\mathbb{Z})^\times$에서의 order는 $2^{k-2}$이고, $5$의 거듭제곱은 법 $4$로 $1$과 합동이므로 $-1$과 같을 수 없다. 따라서 $(\mathbb{Z}/2^k\mathbb{Z})^\times/\{\pm 1\}$은 $5$로 생성되는 order $2^{k-2}$의 cyclic group이고, index $2$의 subgroup을 정확히 하나 갖는다. 법 $8$로 $\pm 1$과 합동인 원소들이 그러한 subgroup을 이루므로, 홀수 prime $p$에 대하여 $(2/p)=1$인 것은 $p\equiv\pm 1\pmod{8}$인 것과 동치이다. ([\[정수론\] §이차 잉여, ⁋정리 9](/ko/math/number_theory/quadratic_residues#thm9){: data-lid="z3mr8" }) 이 경우에는 $\infty$가 unramified라는 정보가 필요하다. $(\mathbb{Z}/2^k\mathbb{Z})^\times$는 $\{\pm 1\}$로의 surjective homomorphism을 세 개 갖고, 이들은 각각 $\mathbb{Q}(\sqrt{-1})$, $\mathbb{Q}(\sqrt{2})$, $\mathbb{Q}(\sqrt{-2})$에 대응되기 때문이다. 
+을 정의한다. 임의의 $j\geq 0$에 대하여 $5^{2^j}-1$을 나누는 $2$의 가장 큰 거듭제곱은 $2^{j+2}$이므로 $5$의 $(\mathbb{Z}/2^k\mathbb{Z})^\times$에서의 order는 $2^{k-2}$이고, $5$의 거듭제곱은 modulo $4$로 $1$과 합동이므로 $-1$과 같을 수 없다. 따라서 $(\mathbb{Z}/2^k\mathbb{Z})^\times/\{\pm 1\}$은 $5$로 생성되는 order $2^{k-2}$의 cyclic group이고, index $2$의 subgroup을 정확히 하나 갖는다. Modulo $8$로 $\pm 1$과 합동인 원소들이 그러한 subgroup을 이루므로, 홀수 소수 $p$에 대하여 $(2/p)=1$인 것은 $p\equiv\pm 1\pmod{8}$인 것과 동치이다. ([\[정수론\] §이차 잉여, ⁋정리 9](/ko/math/number_theory/quadratic_residues#thm9){: data-lid="z3mr8" }) 이 경우에는 $\infty$가 unramified라는 정보가 필요하다. $(\mathbb{Z}/2^k\mathbb{Z})^\times$는 $\{\pm 1\}$로의 surjective homomorphism을 세 개 갖고, 이들은 각각 $\mathbb{Q}(\sqrt{-1})$, $\mathbb{Q}(\sqrt{2})$, $\mathbb{Q}(\sqrt{-2})$에 대응되기 때문이다. 
 
 ---
 

@@ -167,7 +167,7 @@ Local field의 degree $n$ finite separable extension $\mathbb{L}/\mathbb{K}$와 
 ::: 증명
 $\mathfrak{P}$를 $B$의 maximal ideal이라 하고 $e=e(\mathbb{L}/\mathbb{K})$라 하자. $a\in \mathbb{K}^\times$에 대하여 $v_\mathfrak{P}(a)=e\cdot v_\mathfrak{p}(a)$이다. 
 
-1. $e=n$이므로, 모두 $0$은 아닌 $c_0,\ldots,c_{n-1}\in \mathbb{K}$에 대하여 $0$이 아닌 $c_i\Pi^i$들의 $v_\mathfrak{P}$는 법 $n$에 대하여 $i$와 합동이고 따라서 서로 다르다. 그럼 
+1. $e=n$이므로, 모두 $0$은 아닌 $c_0,\ldots,c_{n-1}\in \mathbb{K}$에 대하여 $0$이 아닌 $c_i\Pi^i$들의 $v_\mathfrak{P}$는 modulo $n$에 대하여 $i$와 합동이고 따라서 서로 다르다. 그럼 
 
     $$v_\mathfrak{P}\left(\sum_{i=0}^{n-1}c_i\Pi^i\right)=\min_i\bigl(n\cdot v_\mathfrak{p}(c_i)+i\bigr)$$
 
@@ -189,7 +189,7 @@ $\x^n-\pi$는 Eisenstein polynomial이고 $p\nmid n$이므로 separable이다. �
 이를 [정리 8](#thm8){: data-lid="qfu7u" }과 합치면, 임의의 tamely ramified extension $\mathbb{L}/\mathbb{K}$는 $\mathbb{K}_{(f)}$에 그 uniformizer의 $e$제곱근을 추가하여 얻어진다. 
 
 ::: 예시 12
-Prime $p$와 $\zeta=\zeta_{p^r}$에 대하여, [§이차체와 원분체, ⁋명제 3](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#prop3){: data-lid="2whfx" }에 의하여 $p$는 $\mathbb{Q}(\zeta)$에서 totally ramified이므로 $\mathbb{Q}_p(\zeta)/\mathbb{Q}_p$는 degree $\varphi(p^r)$의 totally ramified extension이고 $1-\zeta$는 uniformizer이다. $\varphi(p^r)=p^{r-1}(p-1)$이므로 이는 $r=1$일 때 tamely ramified이고, $r\geq 2$일 때 wildly ramified이다. 
+소수 $p$와 $\zeta=\zeta_{p^r}$에 대하여, [§이차체와 원분체, ⁋명제 3](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#prop3){: data-lid="2whfx" }에 의하여 $p$는 $\mathbb{Q}(\zeta)$에서 totally ramified이므로 $\mathbb{Q}_p(\zeta)/\mathbb{Q}_p$는 degree $\varphi(p^r)$의 totally ramified extension이고 $1-\zeta$는 uniformizer이다. $\varphi(p^r)=p^{r-1}(p-1)$이므로 이는 $r=1$일 때 tamely ramified이고, $r\geq 2$일 때 wildly ramified이다. 
 
 $r=1$이고 $p$가 홀수일 때 [정리 11](#thm11){: data-lid="naqqx" }의 uniformizer를 구하자. $\lambda=1-\zeta$라 하면 $p=\prod_{i=1}^{p-1}(1-\zeta^i)$이고 $(1-\zeta^i)/\lambda=1+\zeta+\cdots+\zeta^{i-1}\equiv i\pmod{\lambda}$이다. $\mathbb{F}_p^\times$의 모든 원소의 곱은 $-1$이므로 
 
@@ -210,7 +210,7 @@ Number field $\mathbb{K}$와 $a\in \mathbb{K}^\times$, 양의 정수 $n$에 대�
     $$e(\mathfrak{P}\mid \mathfrak{p})=\frac{n}{\gcd(n,v_\mathfrak{p}(a))}$$
 
     이다. 특히 $\mathfrak{p}$가 $\mathbb{L}$에서 unramified인 것과 $n\mid v_\mathfrak{p}(a)$인 것이 동치이다. 
-2. $\mathbb{K}$가 primitive $n$-th root of unity를 포함하고 $v_\mathfrak{p}(a)=0$이라 하자. 그럼 $f(\mathfrak{P}\mid \mathfrak{p})$는 $a^f$가 법 $\mathfrak{p}$에 대하여 $n$제곱인 가장 작은 양의 정수 $f$이다. 특히 $\mathfrak{p}$가 split completely하는 것과 $\x^n\equiv a\pmod{\mathfrak{p}}$가 해를 갖는 것이 동치이다. 
+2. $\mathbb{K}$가 primitive $n$-th root of unity를 포함하고 $v_\mathfrak{p}(a)=0$이라 하자. 그럼 $f(\mathfrak{P}\mid \mathfrak{p})$는 $a^f$가 modulo $\mathfrak{p}$에 대하여 $n$제곱인 가장 작은 양의 정수 $f$이다. 특히 $\mathfrak{p}$가 split completely하는 것과 $\x^n\equiv a\pmod{\mathfrak{p}}$가 해를 갖는 것이 동치이다. 
 :::
 ::: 증명
 $\mathfrak{P}$에 대응되는 place를 $w$라 하고 $\mathbb{L}_w$에서의 $\sqrt[n]{a}$의 image를 $\alpha$라 하면, [정리 3](#thm3){: data-lid="0bfez" }에 의하여 $\mathbb{L}_w=\mathbb{K}_\mathfrak{p}(\alpha)$이고 $\alpha^n=a$이다. 
@@ -219,10 +219,10 @@ $\mathfrak{P}$에 대응되는 place를 $w$라 하고 $\mathbb{L}_w$에서의 $\
 2. $q=\mathfrak{N}(\mathfrak{p})$라 하자. $\x^n-1$은 $\mathbb{F}_q$에서 중근을 갖지 않으므로 $\mathbb{F}_q$는 primitive $n$-th root of unity를 포함하고, 따라서 $n\mid q-1$이다. [보조정리 7](#lem7){: data-lid="dvjx6" }에 의하여 $\mathbb{L}_w$의 residue field는 $\mathbb{F}_q(\overline{\alpha})$이다. $\overline{\alpha}^q=\overline{\alpha}\cdot\overline{a}^{(q-1)/n}$이고 $\overline{a}^{(q-1)/n}\in \mathbb{F}_q$이므로, 임의의 $i\geq 1$에 대하여 $\overline{\alpha}^{q^i}=\overline{\alpha}\cdot\overline{a}^{i(q-1)/n}$이다. $[\mathbb{F}_q(\overline{\alpha}):\mathbb{F}_q]$는 $\overline{\alpha}^{q^i}=\overline{\alpha}$인 가장 작은 $i\geq 1$이므로, 이는 $(\overline{a}^i)^{(q-1)/n}=1$인 가장 작은 $i\geq 1$과 같다. $\mathbb{F}_q^\times$는 order $q-1$의 cyclic group이므로 이 조건은 $\overline{a}^i$가 $n$제곱인 것과 동치이다. 
 :::
 
-$\mathfrak{p}\mid n$인 경우에는 $v_\mathfrak{p}(a)=0$이더라도 $\mathfrak{p}$가 ramified일 수 있고, 이는 $a$가 법 $\mathfrak{p}$의 높은 거듭제곱에 대하여 $n$제곱인지에 의존한다. $n=p$가 prime이고 $\mathbb{K}$가 primitive $p$-th root of unity를 포함하는 경우를 살펴보자. 이 경우 $\mathbb{L}/\mathbb{K}$는 자명하거나 degree $p$의 cyclic extension이므로 $\mathfrak{p}$는 totally ramified이거나 inert이거나 split completely한다. 
+$\mathfrak{p}\mid n$인 경우에는 $v_\mathfrak{p}(a)=0$이더라도 $\mathfrak{p}$가 ramified일 수 있고, 이는 $a$가 modulo $\mathfrak{p}$의 높은 거듭제곱에 대하여 $n$제곱인지에 의존한다. $n=p$가 prime이고 $\mathbb{K}$가 primitive $p$-th root of unity를 포함하는 경우를 살펴보자. 이 경우 $\mathbb{L}/\mathbb{K}$는 자명하거나 degree $p$의 cyclic extension이므로 $\mathfrak{p}$는 totally ramified이거나 inert이거나 split completely한다. 
 
 ::: 정리 14
-Prime $p$와 primitive $p$-th root of unity $\zeta$를 포함하는 number field $\mathbb{K}$, 그리고 $\mathbb{K}$에서 $p$제곱이 아닌 $a\in \mathbb{K}^\times$에 대하여 $\mathbb{L}=\mathbb{K}(\sqrt[p]{a})$라 하자. $\mathfrak{p}$가 $p$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 prime ideal이고 $\lambda=1-\zeta$라 하면 다음이 성립한다. 
+소수 $p$와 primitive $p$-th root of unity $\zeta$를 포함하는 number field $\mathbb{K}$, 그리고 $\mathbb{K}$에서 $p$제곱이 아닌 $a\in \mathbb{K}^\times$에 대하여 $\mathbb{L}=\mathbb{K}(\sqrt[p]{a})$라 하자. $\mathfrak{p}$가 $p$ 위에 있는 $\mathcal{O}_\mathbb{K}$의 prime ideal이고 $\lambda=1-\zeta$라 하면 다음이 성립한다. 
 
 1. $p\nmid v_\mathfrak{p}(a)$라면 $\mathfrak{p}$는 $\mathbb{L}$에서 totally ramified이다. 
 2. $v_\mathfrak{p}(a)=0$이라 하자. $\mathfrak{p}$가 $\mathbb{L}$에서 unramified인 것은 $\x^p\equiv a\pmod{\lambda^p\mathcal{O}_\mathfrak{p}}$가 해를 갖는 것과 동치이고, $\mathfrak{p}$가 split completely하는 것은 $\x^p\equiv a\pmod{\lambda^p\mathfrak{p}\mathcal{O}_\mathfrak{p}}$가 해를 갖는 것과 동치이다. 
@@ -237,9 +237,9 @@ $\mathfrak{p}$ 위에 있는 place $w$를 고정하고, $\mathbb{L}_w=\mathbb{K}
 
     $$g(\x)=\frac{(1+\lambda\x)^p-1}{\lambda^p}-c=\x^p+\sum_{i=1}^{p-1}\binom{p}{i}\lambda^{i-p}\x^i-c$$
 
-    의 해이다. $1\leq i\leq p-1$에 대하여 $v_\mathfrak{p}\left(\binom{p}{i}\lambda^{i-p}\right)=(p-1)s+(i-p)s=(i-1)s$이므로 $g\in \mathcal{O}_\mathfrak{p}[\x]$이고, 법 $\mathfrak{p}$에 대하여 $i=1$인 항만이 남아 $\overline{g}=\x^p-\x-\overline{c}$이다. $\overline{g}'=-1$이므로 $\overline{g}$는 중근을 갖지 않고, [보조정리 7](#lem7){: data-lid="2fwgr" }에 의하여 $\mathbb{L}_w=\mathbb{K}_\mathfrak{p}(y)$는 $\mathbb{K}_\mathfrak{p}$ 위에서 unramified이다. 만일 $a\equiv b^p\pmod{\lambda^p\mathfrak{p}\mathcal{O}_\mathfrak{p}}$였다면 $\overline{c}=0$이고 $\overline{g}=\x^p-\x$는 해 $0$을 가지므로, Hensel의 보조정리에 의하여 $g$는 $\mathcal{O}_\mathfrak{p}$에서 해를 갖는다. 그럼 $a$는 $\mathbb{K}_\mathfrak{p}$에서 $p$제곱이고 $\zeta\in \mathbb{K}$이므로 $\x^p-a$는 $\mathbb{K}_\mathfrak{p}[\x]$에서 일차식들의 곱이며, [정리 3](#thm3){: data-lid="iie5f" }에 의하여 $\mathfrak{p}$는 split completely한다. 
+    의 해이다. $1\leq i\leq p-1$에 대하여 $v_\mathfrak{p}\left(\binom{p}{i}\lambda^{i-p}\right)=(p-1)s+(i-p)s=(i-1)s$이므로 $g\in \mathcal{O}_\mathfrak{p}[\x]$이고, modulo $\mathfrak{p}$에 대하여 $i=1$인 항만이 남아 $\overline{g}=\x^p-\x-\overline{c}$이다. $\overline{g}'=-1$이므로 $\overline{g}$는 중근을 갖지 않고, [보조정리 7](#lem7){: data-lid="2fwgr" }에 의하여 $\mathbb{L}_w=\mathbb{K}_\mathfrak{p}(y)$는 $\mathbb{K}_\mathfrak{p}$ 위에서 unramified이다. 만일 $a\equiv b^p\pmod{\lambda^p\mathfrak{p}\mathcal{O}_\mathfrak{p}}$였다면 $\overline{c}=0$이고 $\overline{g}=\x^p-\x$는 해 $0$을 가지므로, Hensel의 보조정리에 의하여 $g$는 $\mathcal{O}_\mathfrak{p}$에서 해를 갖는다. 그럼 $a$는 $\mathbb{K}_\mathfrak{p}$에서 $p$제곱이고 $\zeta\in \mathbb{K}$이므로 $\x^p-a$는 $\mathbb{K}_\mathfrak{p}[\x]$에서 일차식들의 곱이며, [정리 3](#thm3){: data-lid="iie5f" }에 의하여 $\mathfrak{p}$는 split completely한다. 
 
-    거꾸로 $\mathfrak{p}$가 split completely한다면 $\alpha\in \mathbb{K}_\mathfrak{p}$이므로 $\x=\alpha$가 임의의 법에 대하여 주어진 합동식의 해이다. 이제 $\mathfrak{p}$가 unramified이지만 $\x^p\equiv a\pmod{\lambda^p\mathcal{O}_\mathfrak{p}}$가 해를 갖지 않는다 하자. Residue field는 perfect이므로 $a\equiv b^p\pmod{\mathfrak{p}}$인 $b\in \mathcal{O}_\mathfrak{p}^\times$가 존재하고, 가정에 의하여 이러한 $b$에 대한 $v_\mathfrak{p}(a/b^p-1)$의 값은 $1$ 이상 $ps$ 미만이다. 이 값이 최대가 되는 $b$를 택하고 $a$를 $a/b^p$로 바꾸어 $a=1+x$, $m=v_\mathfrak{p}(x)<ps$라 하자. $\overline{\alpha}^p=1$이므로 $\overline{\alpha}=1$이고, 따라서 $\alpha=1+y$, $y\in \mathfrak{P}$이다. $\mathbb{L}_w/\mathbb{K}_\mathfrak{p}$는 unramified이므로 $v_\mathfrak{P}$는 $v_\mathfrak{p}$의 확장이고, 이를 같은 기호 $v_\mathfrak{p}$로 적자. $t=v_\mathfrak{p}(y)\geq 1$에 대하여 다음의 식
+    거꾸로 $\mathfrak{p}$가 split completely한다면 $\alpha\in \mathbb{K}_\mathfrak{p}$이므로 $\x=\alpha$가 임의의 modulus에 대하여 주어진 합동식의 해이다. 이제 $\mathfrak{p}$가 unramified이지만 $\x^p\equiv a\pmod{\lambda^p\mathcal{O}_\mathfrak{p}}$가 해를 갖지 않는다 하자. Residue field는 perfect이므로 $a\equiv b^p\pmod{\mathfrak{p}}$인 $b\in \mathcal{O}_\mathfrak{p}^\times$가 존재하고, 가정에 의하여 이러한 $b$에 대한 $v_\mathfrak{p}(a/b^p-1)$의 값은 $1$ 이상 $ps$ 미만이다. 이 값이 최대가 되는 $b$를 택하고 $a$를 $a/b^p$로 바꾸어 $a=1+x$, $m=v_\mathfrak{p}(x)<ps$라 하자. $\overline{\alpha}^p=1$이므로 $\overline{\alpha}=1$이고, 따라서 $\alpha=1+y$, $y\in \mathfrak{P}$이다. $\mathbb{L}_w/\mathbb{K}_\mathfrak{p}$는 unramified이므로 $v_\mathfrak{P}$는 $v_\mathfrak{p}$의 확장이고, 이를 같은 기호 $v_\mathfrak{p}$로 적자. $t=v_\mathfrak{p}(y)\geq 1$에 대하여 다음의 식
 
     $$x=(1+y)^p-1=y^p+\sum_{i=1}^{p-1}\binom{p}{i}y^i$$
 
@@ -268,7 +268,7 @@ Number field $\mathbb{K}$와 제곱이 아닌 $a\in \mathbb{K}^\times$에 대하
 :::
 
 ::: 예시 16
-제곱인수를 갖지 않는 정수 $d\neq 1$에 대하여 $\mathbb{K}=\mathbb{Q}$, $\mathbb{L}=\mathbb{Q}(\sqrt{d})$라 하자. $d$가 홀수일 때, 홀수의 제곱은 법 $8$에 대하여 $1$과 합동이므로 [따름정리 15](#cor15){: data-lid="ypmjy" }는 $2$가 unramified인 것이 $d\equiv 1\pmod{4}$인 것과 동치이고, split completely하는 것이 $d\equiv 1\pmod{8}$인 것과 동치라는 것이다. 이는 [§이차체와 원분체, ⁋정리 2](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm2){: data-lid="mytcb" }와 일치한다. 
+제곱인수를 갖지 않는 정수 $d\neq 1$에 대하여 $\mathbb{K}=\mathbb{Q}$, $\mathbb{L}=\mathbb{Q}(\sqrt{d})$라 하자. $d$가 홀수일 때, 홀수의 제곱은 modulo $8$에 대하여 $1$과 합동이므로 [따름정리 15](#cor15){: data-lid="ypmjy" }는 $2$가 unramified인 것이 $d\equiv 1\pmod{4}$인 것과 동치이고, split completely하는 것이 $d\equiv 1\pmod{8}$인 것과 동치라는 것이다. 이는 [§이차체와 원분체, ⁋정리 2](/ko/math/algebraic_number_theory/quadratic_and_cyclotomic_fields#thm2){: data-lid="mytcb" }와 일치한다. 
 
 $\mathbb{Q}_2^\times/(\mathbb{Q}_2^\times)^2$의 order는 $8$이고 ([§Valuation과 완비화, ⁋예시 12](/ko/math/algebraic_number_theory/valuations_and_completions#ex12){: data-lid="0ao13" }) 그 representative로 $\pm 1,\pm 5,\pm 2,\pm 10$을 택할 수 있으므로, $\mathbb{Q}_2$의 quadratic extension은 $d=5,-1,-5,\pm 2,\pm 10$에 대한 $\mathbb{Q}_2(\sqrt{d})$의 일곱 개이다. 이 중 $\mathbb{Q}_2(\sqrt{5})$만이 unramified이고 나머지 여섯 개는 모두 wildly ramified이다. 대응되는 $\mathbb{Q}(\sqrt{d})$의 discriminant를 나누는 $2$의 거듭제곱은 $d=-1,-5$일 때 $4$, $d=\pm 2,\pm 10$일 때 $8$이다. 
 :::
