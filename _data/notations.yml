@@ -2333,6 +2333,11 @@
     defs:
     - label: §대수적 폐포
       url: /ko/math/field_theory/algebraically_closed_extensions
+  - symbol: \mu_n
+    meaning: $n$-th root of unity들의 group
+    defs:
+    - label: §거듭제곱근 가해성
+      url: /ko/math/field_theory/solvability_by_radicals#def2
   - symbol: \mathbb{N}^H
     meaning: field $\mathbb{N}$의 automorphism들의 group $H$의 fixed field
     defs:
