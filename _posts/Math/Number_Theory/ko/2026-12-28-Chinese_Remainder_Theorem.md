@@ -37,7 +37,7 @@ $$a-b=n(q_1-q_2)+(r_1-r_2)$$
 
 이고 이 때$\lvert r_1-r_2\rvert < n$이므로, $n \mid (a-b)$인 것은 $r_1=r_2$인 것과 같다. 즉 $a$와 $b$를 $n$으로 나눈 나머지가 같다는 것과 $a \equiv b \pmod{n}$은 동치이다. 
 
-따라서 합동은 정수 위의 동치관계이다 ([\[집합론\] §동치관계, ⁋정의 1](/ko/math/set_theory/equivalence_relations#def1)). 즉, $n\mid (a-a)$이므로 $\equiv$는 reflective하고, 만일 $n\mid (a-b)$라면 $n\mid(b-a)$이므로 $\equiv$는 symmetric하며, 마지막으로 만일 $n\mid (a-b)$이고 $n\mid (a-c)$라면
+따라서 합동은 정수 위의 동치관계이다 ([\[집합론\] §동치관계, ⁋정의 1](/ko/math/set_theory/equivalence_relations#def1){: data-lid="l8rli" }). 즉, $n\mid (a-a)$이므로 $\equiv$는 reflective하고, 만일 $n\mid (a-b)$라면 $n\mid(b-a)$이므로 $\equiv$는 symmetric하며, 마지막으로 만일 $n\mid (a-b)$이고 $n\mid (a-c)$라면
 
 $$n\mid \bigl((a-b)+(b-c)\bigr)$$
 
@@ -145,7 +145,7 @@ $$x_0=a_1 N_1 y_1+a_2 N_2 y_2+\cdots+a_k N_k y_k$$
 유일성을 보인다. $x, x'$가 모두 해이면 모든 $i$에 대해 $n_i \mid (x-x')$이다. $m=x-x'$라 하자. $k$에 대한 귀납법으로 $N \mid m$을 보인다. $k=1$은 자명하다. $n_1 \cdots n_{k-1} \mid m$이라 가정하고 $m=n_1 \cdots n_{k-1} t$라 쓰자. 위와 같이 $n_1 \cdots n_{k-1}$은 $n_k$와 서로소이고 $n_k \mid m$이므로 [§나눗셈과 유클리드 호제법, ⁋명제 11](/ko/math/number_theory/euclidean_algorithm#prop11){: data-lid="jl3su" }에 의하여 $n_k \mid t$이다. 따라서 $N \mid m$이다.
 :::
 
-환론의 관점에서 보면, 대응 $\mathbb{Z}/N\mathbb{Z} \rightarrow \mathbb{Z}/n_1\mathbb{Z} \times \cdots \times \mathbb{Z}/n_k\mathbb{Z}$, $[x] \mapsto ([x], \dots, [x])$는 [명제 2](#prop2){: data-lid="2xihs" }에 의해 ring homomorphism으로 잘 정의되고, [정리 8](#thm8)의 존재와 유일성이 각각 전사성과 단사성을 주므로 ring isomorphism이 된다 ([\[환론\] §중국인의 나머지정리](/ko/math/ring_theory/chinese_remainder_theorem){: data-lid="yahg5" }). 또한 증명의 존재 부분은 해를 구성하는 공식을 주며, 해는 $x_0 \bmod N$이다.
+환론의 관점에서 보면, 대응 $\mathbb{Z}/N\mathbb{Z} \rightarrow \mathbb{Z}/n_1\mathbb{Z} \times \cdots \times \mathbb{Z}/n_k\mathbb{Z}$, $[x] \mapsto ([x], \dots, [x])$는 [명제 2](#prop2){: data-lid="2xihs" }에 의해 ring homomorphism으로 잘 정의되고, [정리 8](#thm8){: data-lid="892g9" }의 존재와 유일성이 각각 전사성과 단사성을 주므로 ring isomorphism이 된다 ([\[환론\] §중국인의 나머지정리](/ko/math/ring_theory/chinese_remainder_theorem){: data-lid="yahg5" }). 또한 증명의 존재 부분은 해를 구성하는 공식을 주며, 해는 $x_0 \bmod N$이다.
 
 ::: 예시 9
 $x \equiv 2 \pmod 3$, $x \equiv 3 \pmod 5$, $x \equiv 2 \pmod 7$을 푼다. $N=105$이고 $N_1=35$, $N_2=21$, $N_3=15$이다. $35 \equiv 2 \pmod 3$이므로 $y_1=2$ ($2 \cdot 2=4 \equiv 1$), $21 \equiv 1 \pmod 5$이므로 $y_2=1$, $15 \equiv 1 \pmod 7$이므로 $y_3=1$이다. 따라서
@@ -173,7 +173,7 @@ $$x_0=2 \cdot 35 \cdot 2+3 \cdot 21 \cdot 1+2 \cdot 15 \cdot 1=140+63+30=233 \eq
 $x \equiv 2 \pmod{12}$, $x \equiv 8 \pmod{18}$을 푼다. $\gcd(12, 18)=6$이고 $6 \mid (8-2)=6$이므로 해가 존재하며 modulo $\lcm(12, 18)=36$에 대해 유일하다. $x=2+12t$를 둘째 조건에 넣으면 $12 t \equiv 6 \pmod{18}$이다. $\gcd(12, 18)=6$으로 양변과 $18$을 함께 나누면 $2t \equiv 1 \pmod 3$이고 $t \equiv 2 \pmod 3$이다. 따라서 $x=2+12 \cdot 2=26$이고 해는 $x \equiv 26 \pmod{36}$이다. $26=2 \cdot 12+2=18+8$이므로 두 조건을 만족한다.
 :::
 
-합동식이 셋 이상일 때에도 해의 존재 조건은 둘씩 짝지은 조건으로 충분하다. 각 $n_i$를 소인수분해해 소수 거듭제곱들에 대한 합동식으로 쪼개면, 짝별 조건 덕에 같은 소수에 대해서는 지수가 가장 큰 조건 하나만 남고, 서로 다른 소수 거듭제곱들은 쌍마다 서로소이므로 결국 [정리 8](#thm8)로 귀결된다.
+합동식이 셋 이상일 때에도 해의 존재 조건은 둘씩 짝지은 조건으로 충분하다. 각 $n_i$를 소인수분해해 소수 거듭제곱들에 대한 합동식으로 쪼개면, 짝별 조건 덕에 같은 소수에 대해서는 지수가 가장 큰 조건 하나만 남고, 서로 다른 소수 거듭제곱들은 쌍마다 서로소이므로 결국 [정리 8](#thm8){: data-lid="eguao" }로 귀결된다.
 
 ::: 명제 12
 양의 정수 $n_1, \dots, n_k$와 정수 $a_1, \dots, a_k$에 대해 연립합동식 $x \equiv a_i \pmod{n_i}$ ($1 \le i \le k$)이 해를 가질 필요충분조건은 모든 $i, j$에 대해 $\gcd(n_i, n_j) \mid (a_i-a_j)$인 것이다. 해가 존재하면 해는 modulo $L=\lcm(n_1, \dots, n_k)$에 대해 유일하다.
