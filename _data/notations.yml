@@ -2343,6 +2343,16 @@
     defs:
     - label: §갈루아 이론의 기본정리
       url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#lem8
+  - symbol: \Phi_n(\x)
+    meaning: $n$번째 cyclotomic polynomial
+    defs:
+    - label: §원분확대
+      url: /ko/math/field_theory/cyclotomic_extensions#def1
+  - symbol: \mathbb{Q}(\zeta_n)
+    meaning: $n$번째 cyclotomic field
+    defs:
+    - label: §원분확대
+      url: /ko/math/field_theory/cyclotomic_extensions#def6
   - symbol: \sigma\vert_\mathbb{M}
     meaning: restriction
     defs:
@@ -2353,6 +2363,16 @@
     defs:
     - label: §갈루아 이론의 기본정리
       url: /ko/math/field_theory/fundamental_theorem_of_galois_theory#thm1
+  - symbol: \varphi(n)
+    meaning: $1$ 이상 $n$ 이하의 자연수 중 $n$과 서로소인 것의 개수
+    defs:
+    - label: §원분확대
+      url: /ko/math/field_theory/cyclotomic_extensions
+  - symbol: \zeta_n
+    meaning: 고정된 primitive $n$-th root of unity
+    defs:
+    - label: §원분확대
+      url: /ko/math/field_theory/cyclotomic_extensions#def6
 - category: homological_algebra
   title: 호몰로지 대수학
   conventions:
