@@ -378,6 +378,11 @@
     defs:
     - label: §벡터공간의 기저
       url: /ko/math/linear_algebra/basis
+  - symbol: \bigoplus_{i\in I}W_i
+    meaning: 부분공간 $W_i$들의 direct sum
+    defs:
+    - label: §고유공간분해
+      url: /ko/math/linear_algebra/eigenspace_decomposition#def1
   - symbol: \mathbb{C}
     meaning: 복소수 집합
     defs:
