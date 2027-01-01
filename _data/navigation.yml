@@ -5,6 +5,10 @@ main:
     url: ko/play/
     lang: ko
     icon: rocket_launch
+  - title: "Playground"
+    url: en/play/
+    lang: en
+    icon: rocket_launch
   - title: "의존성 그래프"
     url: ko/dependencies
     lang: ko
