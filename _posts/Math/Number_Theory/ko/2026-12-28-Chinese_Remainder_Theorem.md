@@ -37,7 +37,11 @@ $$a-b=n(q_1-q_2)+(r_1-r_2)$$
 
 이고 이 때$\lvert r_1-r_2\rvert < n$이므로, $n \mid (a-b)$인 것은 $r_1=r_2$인 것과 같다. 즉 $a$와 $b$를 $n$으로 나눈 나머지가 같다는 것과 $a \equiv b \pmod{n}$은 동치이다. 
 
-따라서 합동은 정수 위의 동치관계이다 ([\[집합론\] §동치관계, ⁋정의 1](/ko/math/set_theory/equivalence_relations#def1)). Reflexivity는 $n \mid 0$에서, symmetry는 $a-b$와 $b-a$가 서로 배수와 약수 관계라는 데서, transitivity는 $a-c=(a-b)+(b-c)$에서 나온다.
+따라서 합동은 정수 위의 동치관계이다 ([\[집합론\] §동치관계, ⁋정의 1](/ko/math/set_theory/equivalence_relations#def1)). 즉, $n\mid (a-a)$이므로 $\equiv$는 reflective하고, 만일 $n\mid (a-b)$라면 $n\mid(b-a)$이므로 $\equiv$는 symmetric하며, 마지막으로 만일 $n\mid (a-b)$이고 $n\mid (a-c)$라면
+
+$$n\mid \bigl((a-b)+(b-c)\bigr)$$
+
+이므로 $n\mid(a-c)$가 되어 transitivity 또한 얻어진다. 뿐만 아니라 위의 논의를 뜯어보면 우리는 더 일반적인 다음의 규칙을 증명할 수 있다.
 
 ::: 명제 2
 $a \equiv b \pmod{n}$이고 $c \equiv d \pmod{n}$이면 다음의 합동식
