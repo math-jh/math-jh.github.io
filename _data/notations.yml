@@ -4818,6 +4818,26 @@
     defs:
     - label: §그로모프-위튼 불변량
       url: /ko/math/gromov-witten_theory/gromov-witten_invariants#def1
+  - symbol: \mathfrak{M}_{g,n}
+    meaning: genus $g$, marked point $n$개인 prestable curve의 moduli stack
+    defs:
+    - label: §마디 곡선의 변형
+      url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves#def8
+  - symbol: T^0(C,p_\bullet)
+    meaning: prestable curve의 infinitesimal automorphism 공간
+    defs:
+    - label: §마디 곡선의 변형
+      url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
+  - symbol: T^1(C,p_\bullet)
+    meaning: prestable curve의 first-order deformation space
+    defs:
+    - label: §마디 곡선의 변형
+      url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
+  - symbol: T_p^1
+    meaning: node $p$의 first-order local deformation space
+    defs:
+    - label: §마디 곡선의 변형
+      url: /ko/math/gromov-witten_theory/deformations_of_nodal_curves
 - category: mirror_symmetry
   title: 거울대칭
   items:
