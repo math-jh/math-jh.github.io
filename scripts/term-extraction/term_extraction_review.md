@@ -5837,3 +5837,8 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Local_Complete_Intersection_Morphisms.md: 병기 필요 'local complete intersection morphism' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Local_Complete_Intersection_Morphisms.md: 병기 필요 'lci morphism' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Local_Complete_Intersection_Morphisms.md: 병기 필요 'virtual tangent bundle' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2027-01-01 17:15
+
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Residual_Intersections.md: 병기 필요 'double point scheme' — 위키 ko 문서 '스킴 (수학)' — 병기형 도출 필요
+- _posts/Math/Intersection_Theory/ko/2026-12-22-Residual_Intersections.md: 병기 필요 'double point class' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
