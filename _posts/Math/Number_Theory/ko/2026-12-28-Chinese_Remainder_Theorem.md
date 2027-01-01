@@ -35,9 +35,9 @@ $$a=nq_1+r_1, \quad b=nq_2+r_2 \qquad (0 \leq r_1,r_2 < n)$$
 
 $$a-b=n(q_1-q_2)+(r_1-r_2)$$
 
-이고 이 때$\lvert r_1-r_2\rvert < n$이므로, $n \mid (a-b)$인 것은 $r_1=r_2$인 것과 같다. 즉 $a$와 $b$를 $n$으로 나눈 나머지가 같다는 것과 $a \equiv b \pmod{n}$은 동치이다. 
+이고 이 때 $\lvert r_1-r_2\rvert < n$이므로, $n \mid (a-b)$인 것은 $r_1=r_2$인 것과 같다. 즉 $a$와 $b$를 $n$으로 나눈 나머지가 같다는 것과 $a \equiv b \pmod{n}$은 동치이다. 
 
-따라서 합동은 정수 위의 동치관계이다 ([\[집합론\] §동치관계, ⁋정의 1](/ko/math/set_theory/equivalence_relations#def1){: data-lid="l8rli" }). 즉, $n\mid (a-a)$이므로 $\equiv$는 reflective하고, 만일 $n\mid (a-b)$라면 $n\mid(b-a)$이므로 $\equiv$는 symmetric하며, 마지막으로 만일 $n\mid (a-b)$이고 $n\mid (a-c)$라면
+따라서 합동은 정수 위의 동치관계이다 ([\[집합론\] §동치관계, ⁋정의 1](/ko/math/set_theory/equivalence_relations#def1){: data-lid="l8rli" }). 즉, $n\mid (a-a)$이므로 $\equiv$는 reflexive하고, 만일 $n\mid (a-b)$라면 $n\mid(b-a)$이므로 $\equiv$는 symmetric하며, 마지막으로 만일 $n\mid (a-b)$이고 $n\mid (b-c)$라면
 
 $$n\mid \bigl((a-b)+(b-c)\bigr)$$
 
@@ -46,16 +46,29 @@ $$n\mid \bigl((a-b)+(b-c)\bigr)$$
 ::: 명제 2
 $a \equiv b \pmod{n}$이고 $c \equiv d \pmod{n}$이면 다음의 합동식
 
-$$a+c \equiv b+d, \qquad a-c \equiv b-d, \qquad ac \equiv bd \pmod{n}$$
+$$a+c \equiv b+d, \qquad ac \equiv bd \pmod{n}$$
 
-이 성립한다. 특히 모든 자연수 $k$에 대해 $a^k \equiv b^k \pmod{n}$이다.
+이 성립한다.
 :::
-
 ::: 증명
-$(a+c)-(b+d)=(a-b)+(c-d)$와 $(a-c)-(b-d)=(a-b)-(c-d)$는 $n$의 배수 둘의 합과 차이므로 [§나눗셈과 유클리드 호제법, ⁋명제 2](/ko/math/number_theory/euclidean_algorithm#prop2){: data-lid="w6kcx" }의 (2)에 의하여 $n$의 배수이다. 곱에 대해서는 $ac-bd=a(c-d)+d(a-b)$가 $n$의 배수이다. 거듭제곱은 곱셈 규칙을 $k$번 적용하면 된다.
+만일 $a \equiv b \pmod{n}$이고 $c \equiv d \pmod{n}$이라면, $n \mid (a-b)$이고 $n \mid (c-d)$이므로 [§나눗셈과 유클리드 호제법, ⁋명제 2](/ko/math/number_theory/euclidean_algorithm#prop2){: data-lid="w6kcx" }의 둘째 결과에 의하여
+
+$$n \mid \bigl((a-b)+(c-d)\bigr)$$
+
+이며, 이 때 $(a-b)+(c-d)=(a+c)-(b+d)$이므로 첫째 식이 성립한다. 곱셈의 경우
+
+$$ac-bd=a(c-d)+d(a-b)$$
+
+를 사용하면 된다.
 :::
 
-[명제 2](#prop2){: data-lid="mfpnk" }는 합동식의 양변에 같은 수를 더하거나 곱해도 합동이 유지되고, 합동인 수끼리는 덧셈, 뺄셈, 곱셈 안에서 서로 바꿔 넣을 수 있음을 뜻한다. (즉, modulo $n$에 대한 합동은 $\mathbb{Z}$의 두 이항연산과 compatible한 동치관계이다; [\[대수적 구조\] §대수적 구조, ⁋정의 9](/ko/math/algebraic_structures/algebraic_structures#def9){: data-lid="89jhl" }) 가령 $7^{100}$을 $10$으로 나눈 나머지는 $7^2=49 \equiv -1 \pmod{10}$에서 $7^{100}=(7^2)^{50} \equiv (-1)^{50}=1$로 구한다. 반면 나눗셈은 일반적으로 허용되지 않는다. $2 \cdot 3 \equiv 2 \cdot 0 \pmod{6}$이지만 $3 \not\equiv 0 \pmod{6}$이다. 나눗셈이 어느 범위에서 허용되는지는 다음 명제가 정확히 말해 준다.
+특히 만일 $a \equiv b \pmod{n}$이라면 임의의 양의 정수 $k$에 대하여 $a^k \equiv b^k \pmod{n}$이 성립한다. 예를 들어 $7^{100}$을 $10$으로 나눈 나머지는 
+
+$$7^2=49 \equiv -1 \pmod{10}\implies 7^{100}=(7^2)^{50} \equiv (-1)^{50}=1 \pmod{10}$$
+
+와 같은 방식으로 구할 수 있다. 
+
+반면 $k$가 음의 정수인 경우, 즉 나눗셈을 생각하는 경우 이는 그대로 성립하지는 않는다. 가령 $2 \cdot 3 \equiv 2 \cdot 0 \pmod{6}$이지만, 양변을 $2$로 나눈 $3 \equiv 0 \pmod{6}$은 성립하지 않는다. 나눗셈이 어느 범위에서 허용되는지는 다음 명제가 정확히 말해 준다.
 
 ::: 명제 3 (약분 법칙)
 $n$이 양의 정수이고 $c \ne 0$이 정수라 하자. $d=\gcd(c, n)$일 때
@@ -75,15 +88,13 @@ $c=dc'$, $n=dn'$이라 쓰면 $\gcd(c', n')=1$이다. 실제로 [§나눗셈과 
 $12 \cdot 2 \equiv 12 \cdot 5 \pmod{18}$이다($24-60=-36$). $\gcd(12, 18)=6$이므로 [명제 3](#prop3){: data-lid="bih3f" }에 의하여 얻는 결론은 $2 \equiv 5 \pmod{3}$이고, 이는 참이다. 주의할 점은 modulo $18$인 채로 약분해 $2 \equiv 5 \pmod{18}$이라고 하면 거짓이 되며, 약분한 인수 $d=\gcd(12,18)=6$만큼 나누어 $18/6=3$으로 줄여야 한다는 것이다. 이처럼 $n$이 $n/d$로 줄어든다는 것은 $d$가 클수록 약분 후의 정보가 약해진다는 뜻이며, $c$가 $n$의 배수($d=n$)인 극단에서는 $ac \equiv bc \equiv 0$이 항상 성립하여 $a, b$에 대한 정보가 전혀 남지 않는다.
 :::
 
-## 잉여류와 ℤ/nℤ
+## 잉여류와 합동식
 
 Modulo $n$에 대한 합동은 동치관계이므로 정수 전체를 equivalence class로 나눈다. $a$를 포함하는 equivalence class $[a]=\{a+nk : k \in \mathbb{Z}\}$를 modulo $n$에 대한 *residue class*라 하고, 이들의 모임을 $\mathbb{Z}/n\mathbb{Z}$로 적는다. 나머지가 $0, 1, \dots, n-1$인 정수가 각각 정확히 하나의 residue class를 정하므로 $\mathbb{Z}/n\mathbb{Z}$는 $n$개의 원소 $[0], [1], \dots, [n-1]$로 이루어진다. 일반적으로 modulo $n$에 대한 *complete residue system<sub>완전잉여계</sub>*이란 residue class마다 정확히 하나씩의 representative를 뽑은 정수 $n$개의 모임이다. $\{0, 1, \dots, n-1\}$이 표준적인 선택이고, $\{1, 2, \dots, n\}$이나 $n$이 홀수일 때의 $\{-(n-1)/2, \dots, (n-1)/2\}$도 complete residue system이다. 정수 $n$개가 complete residue system인 것은 이들이 modulo $n$에 대해 서로 합동이 아닌 것과 동치이다.
 
-[명제 2](#prop2){: data-lid="6tw7b" }는 $[a]+[b]=[a+b]$, $[a][b]=[ab]$가 representative의 선택과 무관하게 잘 정의됨을 말한다. 이 연산으로 $\mathbb{Z}/n\mathbb{Z}$는 단위원 $[1]$을 갖는 commutative ring이 되며, 환론에서는 이를 ideal $n\mathbb{Z}$에 의한 $\mathbb{Z}$의 quotient ring으로 다룬다 ([\[대수적 구조\] §몫환, 환 동형사상, ⁋정의 1](/ko/math/algebraic_structures/quotient_rings#def1){: data-lid="iepau" }). 환의 공리는 $\mathbb{Z}$에서 그대로 옮겨진다. 이 환에서 $[a]$가 곱셈 역원을 갖는지의 여부는 다음 절에서 결정된다.
+[명제 2](#prop2){: data-lid="6tw7b" }에 의하여 modulo $n$에 대한 합동은 $\mathbb{Z}$의 두 이항연산과 compatible한 동치관계이므로 ([\[대수적 구조\] §대수적 구조, ⁋정의 9](/ko/math/algebraic_structures/algebraic_structures#def9){: data-lid="89jhl" }), $[a]+[b]=[a+b]$와 $[a][b]=[ab]$가 representative의 선택과 무관하게 잘 정의된다. 이 연산으로 $\mathbb{Z}/n\mathbb{Z}$는 단위원 $[1]$을 갖는 commutative ring이 되며, 환론에서는 이를 ideal $n\mathbb{Z}$에 의한 $\mathbb{Z}$의 quotient ring으로 다룬다 ([\[대수적 구조\] §몫환, 환 동형사상, ⁋정의 1](/ko/math/algebraic_structures/quotient_rings#def1){: data-lid="iepau" }). 환의 공리는 $\mathbb{Z}$에서 그대로 옮겨진다.
 
-## 일차 합동식
-
-일차 합동식 $ax \equiv b \pmod{n}$을 푼다는 것은 이를 만족하는 정수 $x$ 전체를 구하는 것이다. 만약 $x$가 해라면 임의의 정수 $k$에 대하여
+이제 $\mathbb{Z}/n\mathbb{Z}$에서 $[a]$가 곱셈 역원을 갖는지의 여부를 포함하여, 더 일반적으로 일차 합동식 $ax \equiv b \pmod{n}$의 해를 살펴보자. 이 합동식을 푼다는 것은 이를 만족하는 정수 $x$ 전체를 구하는 것이다. 만약 $x$가 해라면 임의의 정수 $k$에 대하여
 
 $$a(x+nk)=ax+n(ak) \equiv ax \equiv b \pmod{n}$$
 

@@ -64,6 +64,12 @@ so they are all $C^\infty$.
 
 We denote the collection of $C^\infty$ vector fields on $M$ by $\mathfrak{X}(M)$, and from now on assume that all vector fields are $C^\infty$. Using a partition of unity, we can arrange for a vector field defined only on an open set $U$ of $M$ to agree, on a sufficiently small neighborhood of each point $p\in U$, with a vector field defined on all of $M$. ([§Tangent Space, ⁋footnote 1](/en/math/manifolds/tangent_space#fn:1){: data-lid="h3g4f" })
 
+By [§Tangent Space, ⁋Definition 3](/en/math/manifolds/tangent_space#def3), a vector field $X\in\mathfrak{X}(M)$ defines an $\mathbb{R}$-linear map $C^\infty(M)\rightarrow C^\infty(M)$ satisfying the Leibniz rule
+
+$$X(fg)=fX(g)+gX(f)$$
+
+that is, a *derivation* of $C^\infty(M)$. Conversely, given a derivation $D$, the value $D(f)(p)$ depends only on the values of $f$ near $p$, so setting $X_p(f)=D(f)(p)$ yields a vector field $X$. Thus there is a natural isomorphism between the set $\mathfrak{X}(M)$ of vector fields and the set of derivations of $C^\infty(M)$, and we will therefore identify the two without further comment.
+
 ## Local frame
 
 The sum of two elements $X,Y$ of $\mathfrak{X}(M)$ is well-defined by
