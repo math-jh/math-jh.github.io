@@ -26,11 +26,11 @@
   function seg(t, c, href) { return href ? { t: t, c: c || 'link', href: href } : { t: t, c: c || 'text' }; }
 
   // 글자나 조각(들)을 폭에 맞춰 줄로 나눈다. 낱말 사이에서 끊고, 한 줄보다 긴 낱말은 밑줄이나 빗금 뒤에서,
-  // 없으면 글자 사이에서 끊는다.
+  // 없으면 글자 사이에서 끊는다. \u2028 은 원문이 정한 줄바꿈(<br>)이다.
   var BLANK = seg(' ');
   function lay(cell, width) {
     var runs = typeof cell === 'string' ? [seg(cell)] : Array.isArray(cell) ? cell : [cell];
-    if (runs.length === 1 && !/\n/.test(runs[0].t) && size(runs[0].t) <= width) return [[runs[0].t.indexOf('\u00a0') < 0 ? runs[0] : seg(runs[0].t.replace(/\u00a0/g, ' '), runs[0].c, runs[0].href)]]; // 들어가면 띄어쓰기를 그대로 둔다
+    if (runs.length === 1 && !/[\n\u2028]/.test(runs[0].t) && size(runs[0].t) <= width) return [[runs[0].t.indexOf('\u00a0') < 0 ? runs[0] : seg(runs[0].t.replace(/\u00a0/g, ' '), runs[0].c, runs[0].href)]]; // 들어가면 띄어쓰기를 그대로 둔다
     var out = [], now = [], used = 0, word = [], long = 0, gap = null;
     function put(list, run, t) {
       var last = list[list.length - 1];
@@ -63,8 +63,9 @@
       long = 0;
     }
     runs.forEach(function (run) {
-      run.t.split(/([ \t\n\r]+)/).forEach(function (part) {
+      run.t.split(/([ \t\n\r]+|\u2028)/).forEach(function (part) {
         if (!part) return;
+        if (part === '\u2028') { flush(); turn(); gap = null; return; }
         if (/^[ \t\n\r]/.test(part)) { flush(); gap = gap || run; return; }
         put(word, run, part);
         long += size(part);

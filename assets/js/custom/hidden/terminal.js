@@ -224,6 +224,26 @@
     }, columns()));
     marvin(say('부르셨습니까. help를 치시면 제가 여기서 할 줄 아는 일이 나옵니다. 길지 않습니다.', 'you called. Type help for what I can do in here. The list is short.'));
   }
+
+  // 받거나 그리는 동안 화면 아래에서 도는 표시. 모양은 Zed 에이전트 패널의 것(생성 중의 SpinnerLabel)이다.
+  // CSS 가 아니라 타이머로 돌리므로 화면이 정말 굳으면 같이 멈춘다
+  var DOTS = Array.from('⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var spin, tasks = [], beat = 0, frame = 0;
+  function working(work, job) {                    // work 가 끝날 때까지 돌린다. 금방 끝나는 일에는 보이지 않는다
+    var task = { job: job || {}, since: performance.now() };
+    tasks.push(task);
+    if (!beat) beat = setInterval(turn, calm.matches ? 500 : 100);
+    function end() { tasks.splice(tasks.indexOf(task), 1); turn(); }
+    work.then(end, end);
+    return work;
+  }
+  function turn() {
+    var time = performance.now();
+    spin.hidden = !tasks.some(function (t) { return !t.job.stop && time - t.since > 150; });
+    if (!spin.hidden) spin.textContent = DOTS[frame++ % DOTS.length];
+    if (!tasks.length) { clearInterval(beat); beat = 0; }
+  }
+
   var coarse = window.matchMedia('(pointer: coarse)'); // 화면 키보드를 쓰는 기기
   function promptText() { return '~' + (cwd ? '/' + cwd.name : '') + ' $'; }
   function refresh(top) {                          // top: 방금 친 줄. 결과가 길면 그 줄부터 보인다
@@ -252,7 +272,7 @@
       if (n.nodeType === 3) return add(n.textContent, href);
       if (n.nodeType !== 1 || n.matches('script, style, svg, button, input, .reversefootnote, .thm-head .thm-head')) return;
       if (n.matches('a.footnote')) return add('[' + n.textContent.trim() + ']', n.getAttribute('href'));
-      if (n.tagName === 'BR') return add(' ', href);
+      if (n.tagName === 'BR') return add('\u2028', href); // text_screen.js 의 lay 가 여기서 줄을 바꾼다
       if (n.tagName === 'IMG') return n.alt && add(' [' + n.alt.replace(/_/g, ' ') + '] ', href);
       if (n.tagName === 'SUB') { add(' (', href); walk(n, href); add(')', href); return; } // 용어의 원어
       walk(n, n.tagName === 'A' ? n.getAttribute('href') || href : href);
@@ -378,14 +398,14 @@
   function dot(pic) {
     if (pic.done) return;
     pic.done = true;
-    window.FigureDots.draw(pic).then(function (lines) {
+    working(window.FigureDots.draw(pic).then(function (lines) {
       measure(lines.map(function (l) { return l.map(function (s) { return s.t; }).join(''); }).join(''));
       lines.forEach(function (l, y) {
         pic.rows[y].textContent = '';
         l.forEach(function (s) { pic.rows[y].appendChild(fill(el('span', s.c), s.t)); });
       });
       pic.rows = null;
-    }).catch(function (e) { console.warn('terminal', e); });
+    }).catch(function (e) { console.warn('terminal', e); }));
   }
 
   // 받아 온 페이지의 본문을 text_screen.js 가 받는 덩어리로 자른다
@@ -468,11 +488,11 @@
   // 글 전체를 그린다. 한 번에 몇 줄씩만 그려 긴 글에서도 화면이 멈추지 않는다
   // 다 그리면 true, 못 받았거나 멈췄으면 false 로 끝나는 약속을 준다. job.stop 이면 그리다 만다
   function read(post, target, job) {
-    var block = print(el('p', 'dim', '…')), echo = block.previousSibling;
+    var block = print(), echo = block.previousSibling;
     if (!echo || echo.className) echo = block;     // 이어 친 줄의 두 번째부터는 앞이 명령 줄이 아니라 앞 명령의 결과다
     block.setAttribute('aria-live', 'off');        // 긴 글을 통째로 읽어 내리지 않게
     if (coarse.matches) input.blur();              // 화면 키보드를 내려 읽을 자리를 낸다
-    return Promise.all([load(post), M || script('math_text.js')]).then(function (got) {
+    return working(Promise.all([load(post), M || script('math_text.js')]).then(function (got) {
       M = M || window.MathText.create(window.KATEX_MACROS || {}, T.size);
       return Promise.resolve(ready(got[0].blocks)).then(function () { return got; });
     }).then(function (got) {
@@ -507,7 +527,7 @@
       if (job.stop) block.remove();
       else { sorry(block, post); refresh(echo); }
       return false;
-    });
+    }), job);
   }
 
   // 화면 속의 링크. 글과 과목은 터미널 안에서, 나머지는 보통 링크처럼 연다
@@ -580,8 +600,8 @@
       var at = resolve(arg);
       if (!at) return missing(arg);
       if (!at.post) return fail(say('폴더는 읽을 수 없습니다. ls로 안을 보십시오.', 'that is a folder. ls shows what is inside.'));
-      var post = at.post, block = print(el('p', 'dim', '…'));
-      return load(post).then(function (p) {
+      var post = at.post, block = print();
+      return working(load(post).then(function (p) {
         if (job.stop) return false;
         block.textContent = '';
         put(block, T.preview(p, LANG, columns()));
@@ -590,7 +610,7 @@
         if (job.stop) block.remove();
         else if (block.isConnected) refresh(job.echo);
         return good;
-      });
+      }), job);
     },
     open: function (arg, job) {
       if (!arg) return fail(say('문을 여는 일이라면 익숙합니다. 어느 문인지만 적어 주십시오.', 'opening doors is what I am for. Tell me which one.'));
@@ -646,14 +666,14 @@
 
   var extra = null;
   function more() {
-    return extra = extra || once('terminal_more.js').then(function () {
+    return extra = extra || working(once('terminal_more.js').then(function () {
       return window.TerminalMore({
-        LANG: LANG, T: T, say: say, el: el, print: print, paint: paint, put: put, fail: fail, marvin: marvin, missing: missing, refresh: refresh, columns: columns,
+        LANG: LANG, T: T, say: say, el: el, print: print, paint: paint, put: put, working: working, fail: fail, marvin: marvin, missing: missing, refresh: refresh, columns: columns,
         plain: plain, resolve: resolve, pathOf: pathOf, posts: everyPost, before: before, cutUp: cutUp, ready: ready, ask: ask,
         unit: function () { return unit; }, math: function () { return M; },
         loadMath: function () { return M ? Promise.resolve() : once('math_text.js').then(function () { M = M || window.MathText.create(window.KATEX_MACROS || {}, T.size); }); }
       });
-    }).catch(function (e) { extra = null; throw e; });
+    }).catch(function (e) { extra = null; throw e; }));
   }
   function unread(e) {
     console.warn('terminal', e);
@@ -962,7 +982,11 @@
     field.appendChild(input);
     field.appendChild(ghost);
     line.appendChild(field);
+    spin = el('div', 'spin');
+    spin.hidden = true;
+    spin.setAttribute('aria-hidden', 'true');
     screen.appendChild(log);
+    screen.appendChild(spin);
     screen.appendChild(line);
     box.appendChild(screen);
     var shut = el('button', 'close', say('닫기', 'Close'));

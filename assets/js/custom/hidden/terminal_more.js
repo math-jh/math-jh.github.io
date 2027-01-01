@@ -60,8 +60,8 @@ window.TerminalMore = function (A) {
   }
   // 받는 동안 자리를 잡아 두고, 다 되면 그 자리에 그린다. work 는 줄의 배열(이나 약속), 또는 false 를 준다
   function later(job, work) {
-    var block = A.print(el('p', 'dim', '…'));
-    return Promise.resolve().then(work).then(function (lines) {
+    var block = A.print();
+    return A.working(Promise.resolve().then(work).then(function (lines) {
       if (job.stop || !lines) { block.remove(); return false; }
       block.textContent = '';
       A.put(block, lines);
@@ -74,7 +74,7 @@ window.TerminalMore = function (A) {
       A.fail(say('자료를 받아 오지 못했습니다. 다시 치시면 다시 해 보겠습니다.', 'the data could not be fetched. Type it again and I will try again.'));
       A.refresh(job.echo);
       return false;
-    });
+    }), job);
   }
 
   // ── man ──
