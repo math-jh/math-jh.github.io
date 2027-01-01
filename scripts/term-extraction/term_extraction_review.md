@@ -5850,3 +5850,7 @@ Decide whether each one is a definition and add it to `_data/terms.yml` (then ru
 ## term_extract_worker 2027-01-01 23:15
 
 - _posts/Math/Intersection_Theory/ko/2026-12-22-Zero_Cycles.md: 병기 필요 'Albanese variety' — 소스 없음 (KMS exact ✗, 위키 ko ✗)
+
+## term_extract_worker 2027-01-02 01:15
+
+- _posts/Math/K_Theory/ko/2026-12-22-Adams_Operations.md: 병기 필요 'Hopf invariant' — 위키 ko 문서 '호프 불변량' — 병기형 도출 필요
